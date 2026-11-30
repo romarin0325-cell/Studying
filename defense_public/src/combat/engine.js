@@ -86,10 +86,18 @@ export function goldBreathPower(s,u,delay=GOLD_DRAGON.charge){
   const board=s.board.map(a=>a?{...a,disabled:Math.max(0,a.disabled-delay),...(a.uid===u.uid?{cursed:false}:{})}:a),future={...s,board,waveTime:s.waveTime+delay,buffs:Object.fromEntries(Object.entries(s.buffs).map(([k,v])=>[k,Math.max(0,v-delay)]))};
   return combatStats(future,board.find(a=>a?.uid===u.uid)||u).damage;
 }
-export function goldBreathTarget(s,u){
-  const alive=s.enemies.filter(e=>e.hp>0),bosses=u.priority==='boss'?alive.filter(e=>e.boss):[],pool=bosses.length?bosses:alive;
-  return pool.reduce((a,b)=>!a?b:u.priority==='strong'?(a.hp>=b.hp?a:b):u.priority==='last'?(a.progress<=b.progress?a:b):(a.progress>=b.progress?a:b),null);
+// Enemy-centred area ultimates choose the largest living pack. When two packs contain the same number
+// of enemies, the one farther along the path wins so the result is stable and protects the core first.
+export function areaTargets(s,radius){
+  const alive=s.enemies.filter(e=>e.hp>0);let centre=null,targets=[];
+  for(const candidate of alive){
+    const p=pathPoint(candidate.progress),near=alive.filter(e=>{const q=pathPoint(e.progress);return Math.hypot(p.x-q.x,p.y-q.y)<=radius;});
+    if(near.length>targets.length||near.length===targets.length&&(!centre||candidate.progress>centre.progress)){centre=candidate;targets=near;}
+  }
+  return {centre,targets};
 }
+export const goldBreathTargets=s=>areaTargets(s,GOLD_DRAGON.radius);
+export const goldBreathTarget=s=>goldBreathTargets(s).centre;
 export const crushRadius=s=>CRUSH.radius*(1+(s.upgrades.behemoth||0)*CRUSH.trainingRadius);
 // Galaxy whale harvests divine marks into the blast (8x, +100% per mark, 3 marks = 32x) and does not stun.
 export const WHALE=Object.freeze({factor:8,perMark:1});
@@ -926,11 +934,7 @@ export function demonDebuffTypes(s,e){
   return [...types];
 }
 export const deathhandFactor=(s,e)=>DEATHHAND.base+DEATHHAND.perDebuff*demonDebuffTypes(s,e).length;
-export function deathhandTargets(s){
-  const alive=s.enemies.filter(e=>e.hp>0);let best=null,targets=[];
-  for(const centre of alive){const p=pathPoint(centre.progress),near=alive.filter(e=>{const q=pathPoint(e.progress);return Math.hypot(p.x-q.x,p.y-q.y)<=DEATHHAND.radius;});if(near.length>targets.length||near.length===targets.length&&(!best||centre.progress>best.progress)){best=centre;targets=near;}}
-  return {centre:best,targets};
-}
+export const deathhandTargets=s=>areaTargets(s,DEATHHAND.radius);
 function debuffCount(s,e){
   const live=list=>Array.isArray(list)?list.filter(effect=>effect&&effect.until-s.time>1e-9).length:0;
   if(!Array.isArray(e.statusEffects)&&!Array.isArray(e.slowEffects)){
@@ -1054,9 +1058,8 @@ export function cast(s,id){
   else if(type==='avalanche'){for(const e of targets){damage(s,e,base*(e.controlTime>0?12:4),id);addSlow(s,e,source,.5,4);}}
   else if(type==='dragon'){
     // Dragon Breath lands on the densest pack (radius 180) instead of the whole field.
-    const near=e=>targets.filter(t=>t.hp>0&&Math.hypot(pathPoint(t.progress).x-pathPoint(e.progress).x,pathPoint(t.progress).y-pathPoint(e.progress).y)<=180);
-    const centre=targets.reduce((best,e)=>{const n=near(e).length;return !best||n>best.n||n===best.n&&e.progress>best.e.progress?{e,n}:best;},null)?.e;
-    visualTargets=centre?near(centre):[];for(const e of visualTargets){damage(s,e,base*14,id);addStatus(s,e,'burn',source,id,base*BURN.skill,BURN.skillSeconds);}
+    const {centre,targets:pack}=areaTargets(s,180);
+    visualTargets=pack;for(const e of visualTargets){damage(s,e,base*14,id);addStatus(s,e,'burn',source,id,base*BURN.skill,BURN.skillSeconds);}
     // Where the breath lands (presentation only: the sequence draws the real radius around it).
     if(centre)look={blast:pathPoint(centre.progress),radius:180};
   }
@@ -1131,9 +1134,8 @@ export function cast(s,id){
       if(invincible(s,pick.i))event(s,'ward',{...cellPoint(pick.i),hero:wardHero(s,pick.i)});
       else{s.board[pick.i]=null;syncTimeRuler(s);s.stats.sacrificed=(s.stats.sacrificed||0)+1;event(s,'reduce',{hero:pick.ally.hero,by:'ash',index:pick.i,...cellPoint(pick.i)});}
     }
-    const near=e=>targets.filter(t=>t.hp>0&&Math.hypot(pathPoint(t.progress).x-pathPoint(e.progress).x,pathPoint(t.progress).y-pathPoint(e.progress).y)<=ARMAGEDDON.radius);
-    const centre=targets.reduce((best,e)=>{const n=near(e).length;return !best||n>best.n||n===best.n&&e.progress>best.e.progress?{e,n}:best;},null)?.e;
-    visualTargets=centre?near(centre):[];for(const e of visualTargets)damage(s,e,base*ARMAGEDDON.factor,id);
+    const {centre,targets:pack}=areaTargets(s,ARMAGEDDON.radius);
+    visualTargets=pack;for(const e of visualTargets)damage(s,e,base*ARMAGEDDON.factor,id);
     if(centre)event(s,'armageddonBlast',{...pathPoint(centre.progress),radius:ARMAGEDDON.radius});
   }
   else if(type==='venomplague'){
@@ -1257,9 +1259,7 @@ export function castPreview(s,id){
     else lines.push(`기절·빙결 ${on}명에게 ${allHit(12)}, 나머지에게 ${allHit(4)}를 줍니다.`);
     lines.push(`4초 동안 ${pct(slowOf(.5))}% 느려집니다.`);
   }else if(type==='dragon'){
-    const near=e=>targets.filter(t=>Math.hypot(pathPoint(t.progress).x-pathPoint(e.progress).x,pathPoint(t.progress).y-pathPoint(e.progress).y)<=180);
-    const centre=targets.reduce((best,e)=>{const n=near(e).length;return !best||n>best.n||n===best.n&&e.progress>best.e.progress?{e,n}:best;},null)?.e;
-    const pack=centre?near(centre):[];
+    const {centre,targets:pack}=areaTargets(s,180);
     lines.push(pack.length?`가장 밀집한 반경 180 안의 적 ${pack.length}명에게 공격력 14배, ${hit(14)}를 줍니다.`:`반경 180 안에서 가장 밀집한 적에게 공격력 14배, ${hit(14)}를 줍니다.`);
     lines.push(`맞은 적은 ${BURN.skillSeconds}초 동안 초당 ${burnPerSecond}의 화상을 입습니다.`);
   }else if(type==='inferno'){
@@ -1387,9 +1387,9 @@ export function castPreview(s,id){
     lines.push(`가장 밀집한 반경 ${ARMAGEDDON.radius}의 적에게 공격력 ${ARMAGEDDON.factor}배, ${hit(ARMAGEDDON.factor)}를 줍니다.`);
   }else if(type==='ultimate_breath'){
     const remaining=charging(s,u)?Math.max(0,s.goldCharge.ends-s.time):GOLD_DRAGON.charge;
-    const opening=s.waveTime+remaining<GOLD_DRAGON.opening-1e-9,projected=goldBreathPower(s,u,remaining);
-    lines.push(`차지 ${sec(remaining)} · 반경 ${GOLD_DRAGON.radius} · 공격력 ${GOLD_DRAGON.factor}배.`);
-    lines.push(`현재 배치로 발사 예상 ${num(projected*GOLD_DRAGON.factor)} 피해. 실제 피해는 발사 순간에 정해집니다.`);
+    const opening=s.waveTime+remaining<GOLD_DRAGON.opening-1e-9,projected=goldBreathPower(s,u,remaining),pack=goldBreathTargets(s).targets;
+    lines.push(`${sec(remaining)} 뒤 적이 가장 밀집한 곳에 광선을 내려 반경 ${GOLD_DRAGON.radius} 안의 적 ${pack.length}명을 공격합니다.`);
+    lines.push(`공격력 ${GOLD_DRAGON.factor}배 · 현재 배치 기준 대상당 ${num(projected*GOLD_DRAGON.factor)} 피해. 실제 대상과 피해는 발사 순간에 정해집니다.`);
     boost={on:opening,label:opening?'강화 발사 예상':'일반 발사 예상',hint:''};
   }else if(type==='venomplague'){
     lines.push(`적 전체에게 공격력 ${VENOM_PLAGUE.factor}배, ${allHit(VENOM_PLAGUE.factor)}를 주고 중독을 ${VENOM_PLAGUE.stacks}중첩 쌓습니다.`);
@@ -1523,9 +1523,9 @@ function releaseGoldBreath(s){
   const u=s.board.find(u=>u?.uid===charge.source&&u.hero==='gold_dragon');
   if(!u||charge.wave!==s.wave){s.goldCharge=null;return;}
   if(s.time<charge.ends-1e-9)return;
-  // No target or damage is banked at the button press. Unit priority is read at release,
-  // independently of the basic cross's fixed row/column intersection.
-  const target=goldBreathTarget(s,u);
+  // No target or damage is banked at the button press. The densest living pack is read at release,
+  // independently of the basic cross's normal target and fixed row/column intersection.
+  const target=goldBreathTargets(s).centre;
   const origin=cellPoint(s.board.indexOf(u)),opening=goldOpening(s);
   if(target){
     const to=pathPoint(target.progress),life=GOLD_DRAGON.flight;
