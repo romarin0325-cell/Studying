@@ -104,10 +104,9 @@ function ultValue(s,m,id,gv){
   switch(type){
     case 'ultimate_breath':{
       if(rem<E.GOLD_DRAGON.charge+E.GOLD_DRAGON.flight)return 0;
-      const target=E.goldBreathTarget(s,u);if(!target)return 0;
-      const centre=E.pathPoint(target.progress),factor=E.goldBreathPower(s,u)/Math.max(1e-9,P)*E.GOLD_DRAGON.factor;
-      const group=list.filter(e=>{const p=E.pathPoint(e.progress);return Math.hypot(p.x-centre.x,p.y-centre.y)<=E.GOLD_DRAGON.radius;});
-      return Math.max(0,group.reduce((n,e)=>n+hit(factor,e),0)-unitValue(s,u,s.board.indexOf(u))*m.scale*E.GOLD_DRAGON.charge);
+      const pack=E.goldBreathTargets(s).targets;if(!pack.length)return 0;
+      const factor=E.goldBreathPower(s,u)/Math.max(1e-9,P)*E.GOLD_DRAGON.factor;
+      return Math.max(0,pack.reduce((n,e)=>n+hit(factor,e),0)-unitValue(s,u,s.board.indexOf(u))*m.scale*E.GOLD_DRAGON.charge);
     }
     case 'deathhand':return E.deathhandTargets(s).targets.reduce((n,e)=>n+hit(E.deathhandFactor(s,e),e),0);
     case 'miracle_eclose':{
@@ -169,9 +168,7 @@ function ultValue(s,m,id,gv){
     }
     // A one- or two-enemy pack is not worth deleting an ally, unless a boss is standing in it.
     case 'armageddon':{
-      const near=e=>{const p=E.pathPoint(e.progress);return list.filter(t=>{const q=E.pathPoint(t.progress);return Math.hypot(q.x-p.x,q.y-p.y)<=E.ARMAGEDDON.radius;});};
-      const centre=list.reduce((best,e)=>{const n=near(e).length;return !best||n>best.n||n===best.n&&e.progress>best.e.progress?{e,n}:best;},null);
-      const best=centre?near(centre.e):[];
+      const best=E.areaTargets(s,E.ARMAGEDDON.radius).targets;
       if(best.length<3&&!best.some(e=>e.boss))return 0;
       const vic=CELLS.map(i=>s.board[i]&&s.board[i].uid!==u.uid?{i,ally:s.board[i]}:null).filter(Boolean).sort((a,b)=>a.ally.rank-b.ally.rank||a.ally.uid-b.ally.uid)[0];
       const lost=vic&&!E.invincible(s,vic.i)?unitValue(s,vic.ally,vic.i)*m.scale*Math.min(24,rem)*.15:0;
@@ -181,7 +178,7 @@ function ultValue(s,m,id,gv){
     case 'crush':{if(!list.length)return 0;let sum=0;for(const e of list){const p=E.pathPoint(e.progress);sum+=list.reduce((n,t)=>{const q=E.pathPoint(t.progress);return n+(Math.hypot(q.x-p.x,q.y-p.y)<=E.crushRadius(s)?hit(E.CRUSH.factor,t):0);},0);}return sum/list.length*E.CRUSH.hits;}
     case 'freeze':return strike(3)+control(E.SNOW_RABBIT.freeze*scale+E.SNOW_RABBIT.skillSlow*scale*E.SNOW_RABBIT.seconds)+thunderCancel();
     case 'avalanche':return list.reduce((n,e)=>n+hit(e.controlTime>0?12:4,e),0)+control(2);
-    case 'dragon':{let best=[];for(const e of list){const p=E.pathPoint(e.progress),near=list.filter(t=>{const q=E.pathPoint(t.progress);return Math.hypot(q.x-p.x,q.y-p.y)<=180;});if(near.length>best.length)best=near;}return best.reduce((n,e)=>n+hit(14,e)+hit(.6*5*.5,e),0);}
+    case 'dragon':return E.areaTargets(s,180).targets.reduce((n,e)=>n+hit(14,e)+hit(.6*5*.5,e),0);
     case 'flurry':return [...list].sort((a,b)=>b.progress-a.progress).slice(0,9+2*new Set(s.board.filter(a=>a&&a.hero!=='night_rabbit'&&a.hero.endsWith('_rabbit')).map(a=>a.hero)).size).reduce((n,e)=>n+hit(9,e),0);
     case 'vortex':return strike(5)+control(1.5*scale+2.4)*1.2+thunderCancel();
     case 'singularity':return list.reduce((n,e)=>n+hit(E.WHALE.factor*(1+E.WHALE.perMark*(e.divine||0)),e),0)+control(1)+thunderCancel();

@@ -30,7 +30,7 @@ export function currentValues(){
     '','| 토벌 난이도 | 보스 체력 배율 | 보상 배율 | 완주 보상 |','|---|---:|---:|---:|',
     ...Object.entries(TIERS).map(([id,t])=>`| ${t.name} | ${t.monthly} | ${t.reward} | ${monthlyReward({tier:id,round:CHALLENGE_WAVES})} |`),'');
   lines.push('## 규칙','',
-    '- **필살기 피해:** 필살기는 시전 순간 동료 정보에 보이는 공격력(`combatStats().damage`)에 배율을 곱한다. 골드드래곤은 5초 차지가 끝난 발사 순간에 계산한다. 성급·훈련·강화·온실·수집 보너스에 더해 배치 오라, 켜져 있는 필살기 버프, 유물 공격력 보너스가 모두 들어간다. 같은 종류 안에서는 가장 센 것 하나(유물은 합산)이고 종류끼리는 곱한다. 그 시전이 거는 버프·노출은 그 시전의 피해에 들어가지 않는다.',
+    '- **필살기 피해:** 필살기는 시전 순간 동료 정보에 보이는 공격력(`combatStats().damage`)에 배율을 곱한다. 골드드래곤은 5초 차지가 끝난 발사 순간에 공격력과 가장 밀집한 적 무리를 정한다. 성급·훈련·강화·온실·수집 보너스에 더해 배치 오라, 켜져 있는 필살기 버프, 유물 공격력 보너스가 모두 들어간다. 같은 종류 안에서는 가장 센 것 하나(유물은 합산)이고 종류끼리는 곱한다. 그 시전이 거는 버프·노출은 그 시전의 피해에 들어가지 않는다.',
     '- **받는 피해 증가 효과(노출, 확대경, 왕의 인장 등):** 위와 별개로 적에게 걸려 필살기와 일반 공격 모두에 적용된다.',
     `- **메인 스테이지:** ${MAIN_STAGES}개. ${PARTS.map(x=>`제${x.id}부 「${x.name}」 ${x.first}–${x.last}(${x.chapters.length}개 장 × 9)`).join(', ')}. 1장은 입문 장이고, 스테이지 10부터는 레벨 n-9의 체력 곡선을 따른다(레벨 18부터 기존 직선, 그 전은 낮게 휜 곡선, docs/STAGES.md). 제2부는 스테이지 ${PART_STAGES}를 클리어하면 열린다.`,
     `- **스테이지 ${PART_STAGES} 첫 클리어:** 제2부와 새벽 온실이 열리고 베히모스·베놈 등 신규 동료가 정규 소환 풀에 합류한다. 동료를 확정 지급하지 않으며 기존 보유 개체는 유지한다.`,
@@ -49,7 +49,7 @@ export function currentValues(){
   lines.push('## 필살기 상수','',
     '| 항목 | 값 |','|---|---|',
     `| 별빛 수급 | 합성 +${E.MERGE_STARLIGHT}, 전투 중 초당 +${E.STARLIGHT_PER_SECOND} (휴식 중 없음) |`,
-    `| 골드드래곤 | 개전 ${E.GOLD_DRAGON.opening}초간 공격력 +${E.GOLD_DRAGON.bonus*100}%, 얼티밋브레스 차지 ${E.GOLD_DRAGON.charge}초 뒤 ${E.GOLD_DRAGON.factor}배 · 반경 ${E.GOLD_DRAGON.radius} · 광선 비행 ${E.GOLD_DRAGON.flight}초 |`,
+    `| 골드드래곤 | 개전 ${E.GOLD_DRAGON.opening}초간 공격력 +${E.GOLD_DRAGON.bonus*100}%, 얼티밋브레스 차지 ${E.GOLD_DRAGON.charge}초 뒤 가장 밀집한 적 무리에 ${E.GOLD_DRAGON.factor}배 · 반경 ${E.GOLD_DRAGON.radius} · 광선 비행 ${E.GOLD_DRAGON.flight}초 |`,
     `| 가디언 대륙의 맥동 | 공격력 ${E.QUAKE_FACTOR}배 |`,
     `| 혹한의마녀 겨울 노출 | ${E.WINTER_EXPOSURE*100}% (겨울이 이어지는 동안) |`,
     `| 은하고래 수확 | 공격력 ${E.WHALE.factor}배 + 성광 중첩당 +${E.WHALE.perMark*100}% |`,
