@@ -460,6 +460,25 @@ test('changed Shooter tests and their source mappings execute each command once'
   );
 });
 
+test('full-roster balance lab owns focused contracts, report, build and mobile browser checks', () => {
+  const plan = createPlan(changes(
+    'defense_test_lab/src/model.js',
+    'defense_test_lab/src/app.js',
+    'defense_test_lab/docs/BALANCE_EVIDENCE.json',
+    'defense_test_lab/dist/StarGardenFullRosterBalanceLab.html'
+  ));
+  assert.deepEqual([...games(plan)], ['defense_test_lab']);
+  assert.deepEqual(ids(plan), [
+    'defense_test_lab:browser',
+    'defense_test_lab:build',
+    'defense_test_lab:contracts',
+    'defense_test_lab:report'
+  ]);
+  assert.deepEqual(plan.browsers, ['chromium']);
+  assert.equal(plan.needsInstall, true);
+  assert.deepEqual(plan.warnings, []);
+});
+
 function runGit(cwd, args) {
   const result = spawnSync('git', args, { cwd, encoding: 'utf8' });
   assert.equal(result.status, 0, String(result.stderr || result.stdout));
