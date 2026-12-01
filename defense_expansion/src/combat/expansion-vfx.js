@@ -163,6 +163,7 @@ export function drawExpansionShot(fx,shot,s,{x,y,angle,t,target=shot.to}){
 const visibleSkillCentre=point=>({x:Math.max(150,Math.min(570,point.x)),y:Math.max(180,Math.min(620,point.y))});
 function skillCentre(skill){
   if(['victoria','archangel'].includes(skill.hero))return {x:360,y:405};
+  if(skill.hero==='mimic'&&skill.origin)return visibleSkillCentre(skill.origin);
   const targets=skill.targets||[];if(!targets.length)return {x:360,y:405};
   if(['gumiho','crystal_dancer'].includes(skill.hero))return visibleSkillCentre(targets[0]);
   return visibleSkillCentre({x:targets.reduce((n,p)=>n+p.x,0)/targets.length,y:targets.reduce((n,p)=>n+p.y,0)/targets.length});
@@ -202,7 +203,6 @@ export function drawExpansionSkill(fx,skill){
     case 'dainichi_nyorai':{
       ctx.save();ctx.globalAlpha*=out*.65;for(let i=0;i<12;i++)petal(ctx,c.x+Math.cos(i*Math.PI/6+age*.1)*size*.3,c.y-15+Math.sin(i*Math.PI/6+age*.1)*size*.13,28*pop,i%2?spec.primary:spec.accent,i*Math.PI/6+Math.PI/2);for(let i=0;i<3;i++)ring(ctx,c.x,c.y-15,size*(.13+i*.1)*pop,'#fff2b6',2.4-i*.4,.42);ctx.restore();break;
     }
-    case 'gumiho':for(let i=0;i<9;i++){const a=-Math.PI*.8+i*Math.PI*1.6/8,r=size*.34;drawMotif(ctx,'foxFire',c.x+Math.cos(a)*r,c.y+Math.sin(a)*r*.55-18,14+5*Math.sin(age*4+i),a+Math.PI/2,spec.primary,i%2?spec.accent:'#dffcff',age);}break;
     case 'archangel':{
       ctx.save();ctx.globalAlpha*=out*.7;for(const side of [-1,1])for(let i=0;i<5;i++){const a=side*(.22+i*.13);stroke(ctx,[[c.x+side*16,c.y-10],[c.x+side*size*(.17+i*.045),c.y-size*(.12+i*.035)]],i%2?spec.primary:spec.accent,7-i*.8);}
       for(const p of expansionAllyPoints(skill).slice(0,16)){ring(ctx,p.x,p.y-23,14+pop*12,'#fff4b6',1.6,.3);for(const side of [-1,1])drawMotif(ctx,'angelFeather',p.x+side*12,p.y-34,8,side*.5,spec.primary,spec.accent,age);}ctx.restore();break;
@@ -229,26 +229,40 @@ export function drawExpansionSkill(fx,skill){
       ctx.save();ctx.globalAlpha*=out*.68;for(let i=0;i<(fx.reduced?5:11);i++){const a=i*Math.PI*2/11+age*.28,r=size*(.08+hash(c.x,i)*.28);disk(ctx,c.x+Math.cos(a)*r,c.y-18+Math.sin(a)*r*.45,10+hash(c.y,i)*16,i%3?spec.primary:spec.accent);}ring(ctx,c.x,c.y+18,size*.34*pop,'#fff4e8',3,.32);ctx.restore();break;
     }
     case 'mimic':{
-      ctx.save();ctx.globalAlpha*=out*.78;for(let i=0;i<(fx.reduced?5:12);i++){const a=i*Math.PI*2/12+age*1.2,r=size*(.15+.12*(i%2));disk(ctx,c.x+Math.cos(a)*r,c.y-25+Math.sin(a)*r*.5,6,i%2?spec.accent:'#fff0a4');stroke(ctx,[[c.x+Math.cos(a)*r-4,c.y-25+Math.sin(a)*r*.5],[c.x+Math.cos(a)*r+4,c.y-25+Math.sin(a)*r*.5]],'#6d4720',1);}ctx.restore();break;
+      ctx.save();ctx.globalAlpha*=out*.78;for(let i=0;i<(fx.reduced?5:12);i++){const a=i*Math.PI*2/12+age*1.2,r=size*(.15+.12*(i%2));disk(ctx,c.x+Math.cos(a)*r,c.y-25+Math.sin(a)*r*.5,6,i%2?spec.accent:'#fff0a4');stroke(ctx,[[c.x+Math.cos(a)*r-4,c.y-25+Math.sin(a)*r*.5],[c.x+Math.cos(a)*r+4,c.y-25+Math.sin(a)*r*.5]],'#6d4720',1);}
+      if(Number.isInteger(skill.gold)){
+        ctx.globalAlpha*=pop;ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#493126';ctx.fillStyle='#fff0a4';
+        const amount=`+${skill.gold}G`,y=c.y-64-pop*18;ctx.strokeText(amount,c.x,y);ctx.fillText(amount,c.x,y);
+      }
+      ctx.restore();break;
     }
     case 'silent_librarian':{
       ctx.save();ctx.globalAlpha*=out*.62;ring(ctx,c.x,c.y+8,size*.34*pop,spec.accent,4,.34);ctx.setLineDash([4,8]);ring(ctx,c.x,c.y+8,size*.27*pop,spec.primary,2,.34);ctx.setLineDash([]);for(let i=0;i<(fx.reduced?3:7);i++){const a=-1.2+i*.4;page(ctx,c.x+Math.cos(a)*size*.28,c.y-30+Math.sin(a)*size*.16,20,28,'#eaf4ef',a*.35);}ctx.restore();break;
     }
   }
-  targetReceipts(fx,skill,age,spec);return true;
+  if(skill.hero!=='gumiho')targetReceipts(fx,skill,age,spec);
+  return true;
 }
 
 export function expansionSkillEvents(fx,e){
   if(e.type!=='skill'||!EXPANSION_VFX[e.hero])return false;
   // Sequenced ultimates (ur-vfx.js: Victoria, Sakura) draw their own receipts on their own timeline.
   if(urReady(fx,e.hero))return true;
+  if(e.hero==='gumiho'){
+    for(const [i,p] of (e.foxShots||[]).entries()){
+      const delay=.15+i*.1,life=delay+.43;
+      fx.add({...p,type:'foxShot',hero:e.hero,origin:e.origin,delay,life,total:life});
+    }
+    return true;
+  }
+  for(const p of e.freed||[])fx.add({...p,type:'expansionSupport',hero:e.hero,freed:true,life:.88,total:.88});
   const type=e.support?'expansionSupport':'expansionReceipt',life=e.support?.72:.58;
   for(const p of e.targets||[])fx.add({...p,type,hero:e.hero,life,total:life});
   return true;
 }
 
 export function expansionEvent(fx,e){
-  if(e.type==='archiveBurst')fx.add({...e,hero:'silent_librarian',type:'expansionArea',life:.72,total:.72});
+  if(e.type==='mergeStatus')for(const p of e.targets)fx.add({...p,hero:e.hero,type:'expansionReceipt',life:.72,total:.72});
   else if(e.type==='sunBless')fx.add({type:'expansionField',hero:'marshmallow',x:360,y:405,radius:300,life:.8,total:.8});
   else if(e.type==='crystalRiposte'){
     const target=fx.enemies.get(e.target)?.point||{x:e.x,y:e.y-90};fx.add({type:'expansionRiposte',hero:'crystal_dancer',from:{x:e.x,y:e.y},x:target.x,y:target.y,life:.62,total:.62});
@@ -257,6 +271,15 @@ export function expansionEvent(fx,e){
 
 export function drawExpansionImpact(fx,e,t,clarity=1){
   const spec=EXPANSION_VFX[e.hero];if(!spec)return false;const ctx=fx.ctx,k=ease(t),a=fade(t,.2)*clarity;
+  if(e.type==='foxShot'){
+    const age=e.total-e.life-e.delay;if(age<0)return true;
+    const o=e.origin,p=fx.point(e.uid,e),progress=span(age,0,.24);
+    if(progress<1){
+      const x=o.x+(p.x-o.x)*progress,y=o.y+(p.y-o.y)*progress-Math.sin(Math.PI*progress)*48-18;
+      drawMotif(ctx,'foxFire',x,y,18,Math.atan2(p.y-o.y,p.x-o.x)+Math.PI/2,spec.primary,spec.accent,age);
+    }else ring(ctx,p.x,p.y+5,10+36*span(age,.24,.43),spec.primary,2,.6*(1-span(age,.24,.43)));
+    return true;
+  }
   if(e.type==='impact'||e.type==='expansionReceipt'){
     ctx.save();ctx.globalAlpha*=a;ring(ctx,e.x,e.y+5,8+k*(e.type==='impact'?24:32),spec.primary,1.8*(1-t)+.6,.34);ctx.restore();
     const artSize=(e.type==='impact'?46:58)*(1+k*.28);
@@ -266,9 +289,9 @@ export function drawExpansionImpact(fx,e,t,clarity=1){
     return true;
   }
   if(e.type==='expansionSupport'){
-    ctx.save();ctx.globalAlpha*=a*.75;drawMotif(ctx,spec.motif,e.x+22,e.y-27-t*18,16,e.angle||0,spec.primary,spec.accent,t);ring(ctx,e.x,e.y+22,16+k*18,spec.primary,1.4,.32);ctx.restore();return true;
+    ctx.save();ctx.globalAlpha*=a*.75;drawMotif(ctx,spec.motif,e.x+22,e.y-27-t*18,e.freed?25:16,e.angle||0,spec.primary,spec.accent,t);ring(ctx,e.x,e.y+22,16+k*18,spec.primary,1.4,e.freed?.65:.32);ctx.restore();return true;
   }
-  if(e.type==='expansionArea'||e.type==='expansionField'){
+  if(e.type==='expansionField'){
     const radius=e.radius||180;ctx.save();ctx.globalAlpha*=a*.72;ring(ctx,e.x,e.y,radius*(.35+.65*k),spec.primary,4*(1-t)+1,.34);drawMotif(ctx,spec.motif,e.x,e.y-18,30+k*14,t*.4,spec.primary,spec.accent,t);ctx.restore();return true;
   }
   if(e.type==='expansionRiposte'){

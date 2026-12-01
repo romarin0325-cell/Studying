@@ -1380,7 +1380,7 @@ export function victoriaCharge(fx,p,facing,progress,foreground){
 // and marked divine is also stunned (sealed). One talisman, one blast: petals gather at her hand while she draws the talisman; she
 // throws it in an arc onto the middle of the pack, it sticks there upright and the sakura seal unfolds on the ground at the real
 // radius; the seal draws in and the talisman catches fire; then a pillar of pink flame erupts from it, the talisman bursts into
-// blossoms and a petal storm, every enemy in the seal is struck, and a sealed enemy gets a talisman slapped on it for its stun.
+// blossoms and a petal storm. The talisman on each stunned enemy follows the engine's stun receipt.
 // On the top road (under the cut-in band) she holds the talisman until the band lifts.
 const SAKURA_HAND={down:{x:-33,y:-21},up:{x:33,y:-21},left:{x:-19,y:-16},right:{x:19,y:-16}};
 const SAKURA_BAND_Y=262;
@@ -1439,11 +1439,11 @@ const sakura={
       if(!R)for(let i=0;i<14;i++){const t0=hash(u.seed,i+170)*.3,k=span(h,t0,t0+.7);if(k<=0||k>=1)continue;
         kit(fx,KIT.flare,'fire',B.x+(hash(u.seed,i+180)-.5)*u.radius*1.4+Math.sin(age*6+i)*10,B.y-10-k*(90+hash(u.seed,i+190)*80),10+hash(u.seed,i)*8,undefined,k*4,bell(k));}
     }
-    // Each enemy in the seal is struck as the blast reaches it; a sealed one gets a talisman slapped on for its stun.
+    // Each enemy in the seal is struck as the blast reaches it.
     for(const q of skill.targets||[]){
       const c=age-u.at.get(q.uid);if(c<0||c>1)continue;const P=fx.point(q.uid,q),bg=bossOf(fx,q)?1.4:1,cy=P.y-(bg>1?40:22);
-      if(c<.5){kitStanding(fx,KIT3.flame,'sakuraFire',P.x,P.y+6,lerp(40,64,easeOut(span(c,0,.2)))*bg,easeBack(span(c,0,.12))*(1-span(c,.25,.5)),1,0,1,'lighter','ur-kit3');kit(fx,KIT.flare,'sakuraFire',P.x,cy,110*bg*(1-span(c,0,.2)),undefined,.4,1-span(c,.03,.25));}
-      if(q.sealed){const k=span(c,.08,.2),gone=span(c,.7,1);if(k>0&&gone<1){const s=lerp(58,38,easeOut(k))*bg;kit4(fx,KIT4.talisman,'paper',P.x,cy-6,s,s,-.15,1-gone,'source-over');kit(fx,KIT.ring,'sakuraFire',P.x,P.y+6,(54+(R?0:8*Math.sin(age*8)))*bg,23*bg,0,.8*(1-gone));}}
+      if(c<.25)kit(fx,KIT.flare,'sakuraFire',P.x,cy,110*bg*(1-span(c,0,.2)),undefined,.4,1-span(c,.03,.25));
+      if(q.stunned){const k=span(c,.08,.2),gone=span(c,.7,1);if(k>0&&gone<1){const s=lerp(58,38,easeOut(k))*bg;kit4(fx,KIT4.talisman,'paper',P.x,cy-6,s,s,-.15,1-gone,'source-over');kit(fx,KIT.ring,'sakuraFire',P.x,P.y+6,(54+(R?0:8*Math.sin(age*8)))*bg,23*bg,0,.8*(1-gone));}}
     }
   },
   // She turns to the pack, winds up with the talisman and snaps forward on the throw.
