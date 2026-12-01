@@ -14,10 +14,6 @@
     "build:survivor": "node survivor/scripts/build.mjs",
     "test:survivor": "node --test survivor/tests/*.test.mjs",
     "test:survivor:browser": "node survivor/tests/browser.mjs && node survivor/tests/browser-webkit.mjs",
-    "build:card-astra": "node card_astra/build.mjs",
-    "test:card-astra": "node card_astra/tests/smoke.mjs",
-    "build:card-lumen": "node card_lumen/build.mjs",
-    "test:card-lumen": "node card_lumen/tests/smoke.mjs",
     "build:defense": "node defense/scripts/build.mjs",
     "sd:defense": "node defense/scripts/art/sd-pipeline/pipeline.mjs",
     "sd:brief:defense": "node defense/scripts/art/sd-pipeline/init-brief.mjs",
@@ -39,7 +35,6 @@
     "test:defense-public:browser": "node defense_public/tests/browser.mjs",
     "serve:defense-public": "node defense_public/scripts/serve.mjs",
     "build:card-legacy": "node card_legacy/build.mjs",
-    "build:card-uis": "npm run build:card-legacy && npm run build:card-astra && npm run build:card-lumen",
     "test:card-uis": "node scripts/verify_card_uis.mjs"
   },
   "dependencies": {

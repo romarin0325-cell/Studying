@@ -16,10 +16,7 @@ Functional correctness of the browser app is more important than refactoring or 
 
 ## Targets
 - `card/`: Card game (`card/dist/DREAMWEAVER.html`)
-- `card_legacy/`: Original dark UI using the current `card/game` source and loader manifest (`card_legacy/dist/DREAMWEAVER-Legacy.html`). Build with `npm run build:card-legacy`; focused three-UI check: `npm run test:card-uis`.
-- `card_astra/`: Refined Astra UI; shares `card/game`, `card/src/astra.js` and base styles (`card_astra/dist/DREAMWEAVER-Astra.html`). Build with `npm run build:card-astra`; focused browser check: `npm run test:card-astra`.
-- `card_lumen/`: Lumen UI (bright Postcard language shared with Star Garden Bright, chain challenge summons); shares `card/game` and `card/src/astra.js` but not the `card/src` base styles (`card_lumen/dist/DREAMWEAVER-Lumen.html`). Build with `npm run build:card-lumen`; focused browser check: `npm run test:card-lumen`.
-- `card_claude/`: Claude UI comparison build of the card game; reads `card/game` and `card/assets` (`card_claude/dist/DREAMWEAVER-Claude.html`)
+- `card_legacy/`: Original dark UI using the current `card/game` source and loader manifest (`card_legacy/dist/DREAMWEAVER-Legacy.html`). Build with `npm run build:card-legacy`; focused Legacy check: `npm run test:card-uis`.
 - `card_pixel/`: Pixel relay roguelite renewal of the card game: plan (`card_pixel/plan/`), work history (`card_pixel/history/`), sprite sources (`card_pixel/art/`) and the RELAYMARE game (`card_pixel/game/dist/Relaymare.html`), whose battle rules live in `card_pixel/game/core/` (copied from `card/game` on 2026-11-21, now independent). Rules for this folder are in `card_pixel/AGENTS.md`. Build `node card_pixel/game/build.mjs`; tests `node --test card_pixel/game/tests/bridge.test.mjs card_pixel/game/tests/rules.test.mjs card_pixel/game/tests/run.test.mjs card_pixel/game/tests/music.test.mjs card_pixel/game/tests/daily.test.mjs card_pixel/game/tests/assets.test.mjs card_pixel/game/tests/rulebook.test.mjs card_pixel/game/tests/effect-plan.test.mjs`; screen gallery `node card_pixel/game/tests/screens.mjs`.
 - `shooter/`: Astral Bloom shooter (`shooter/dist/AstralBloom.html`)
 - `defense/`: Star Garden defense (`defense/dist/StarGardenDefense.html`, Bright skin `defense/dist/StarGardenDefenseBright.html`). Build both with `npm run build:defense`; rules for this game are in `defense/AGENTS.md`.
@@ -29,6 +26,8 @@ Functional correctness of the browser app is more important than refactoring or 
 
 The former `defense_legacy/`, `idle/`, `english_vocab_version/` and the old Hero Core Defense were removed; recover them from Git history if ever needed. `defense/` was promoted from `defense_test/` (Star Garden) and is the only Defense.
 
+`card_astra/`, `card_lumen/`, `card_claude/` and `card_meridian/` were retired on 2026-12-01 (last included in `39f3af06`); only `card/` and `card_legacy/` remain as Card presentations. See `docs/archive/card-ui-variants.md`.
+
 ## Core guidelines
 
 - Defense SD character generation, regeneration, proportions, four-direction consistency or portrait-art work starts with `.agents/skills/star-garden-sd-art/SKILL.md` and `defense/docs/art/sd-pipeline/RUNBOOK.md`. Use the repository's A–G runner and complete cumulative checks; previous chat context is not the workflow store. This does not change unrelated games or imply permission to publish or regenerate approved art.
@@ -36,4 +35,4 @@ The former `defense_legacy/`, `idle/`, `english_vocab_version/` and the old Hero
 - If UI behavior cannot be fully verified, state exactly what remains unverified.
 - For frontend tasks, use image inputs/output when helpful and compare against the requested behavior.
 
-`card_legacy/` now provides a fresh comparison build of the current `card/game/index.html`; do not restore its former outdated data or rules. All three comparison builds use the shared ordered loader manifest.
+`card_legacy/` now provides a fresh comparison build of the current `card/game/index.html`; do not restore its former outdated data or rules. It uses the same shared ordered loader manifest as `card/`.

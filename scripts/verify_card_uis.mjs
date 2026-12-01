@@ -6,15 +6,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
-// A focused comparison of the three shipped bundles, served byte-for-byte on
+// A focused check of the shipped Legacy bundle, served byte-for-byte on
 // loopback because managed Chromium may prohibit file:// navigation.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'test-results/card-uis');
 await fs.mkdir(output, { recursive: true });
 const editions = [
-  { name: 'legacy', file: 'card_legacy/dist/DREAMWEAVER-Legacy.html' },
-  { name: 'astra', file: 'card_astra/dist/DREAMWEAVER-Astra.html' },
-  { name: 'lumen', file: 'card_lumen/dist/DREAMWEAVER-Lumen.html' }
+  { name: 'legacy', file: 'card_legacy/dist/DREAMWEAVER-Legacy.html' }
 ];
 const bundles = new Map();
 for (const edition of editions) {
@@ -38,12 +36,10 @@ let dataCounts;
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 async function ready(page, edition) {
-  await page.waitForFunction(name => {
+  await page.waitForFunction(() => {
     if (typeof RPG === 'undefined' || !RPG._featuresInstalled || typeof CardProgressTransfer === 'undefined') return false;
-    if (name === 'lumen') return typeof LumenUI !== 'undefined' && LumenUI.ready;
-    if (name === 'astra' && !(typeof AstraEdition !== 'undefined' && AstraEdition.ready)) return false;
     return typeof CardChainChallenge !== 'undefined' && !!document.getElementById('cc-chain-gacha');
-  }, edition.name);
+  });
   await page.evaluate(() => document.fonts.ready);
 }
 async function open(edition, viewport = { width: 360, height: 640 }) {
@@ -128,8 +124,8 @@ async function answer(page, seq, correct) {
   await page.locator('#quiz-options .menu-btn').getByText(pick, { exact: true }).click();
 }
 async function chain(page, edition) {
-  const button = edition.name === 'lumen' ? '#lm-chain-gacha' : '#cc-chain-gacha';
-  const stop = edition.name === 'lumen' ? '#lm-chain button' : '#cc-chain button';
+  const button = '#cc-chain-gacha';
+  const stop = '#cc-chain button';
   await seed(page, { tickets: 3, inventory: ['luna'] });
   await quizProbe(page);
   await reachable(page, button);
@@ -140,7 +136,7 @@ async function chain(page, edition) {
   await answer(page, 3, true);
   await page.locator('#modal-gacha.active').waitFor();
   assert.deepEqual(await page.evaluate(() => ({ tickets: RPG.state.tickets, owned: RPG.state.inventory.length })), { tickets: 0, owned: 3 }, 'Three paid quizzes award exactly two cards');
-  assert.equal(await page.locator(edition.name === 'lumen' ? '.lm-batch-card' : '.cc-result-card').count(), 2, 'Both awarded cards appear in the result');
+  assert.equal(await page.locator('.cc-result-card').count(), 2, 'Both awarded cards appear in the result');
   await noHorizontalOverflow(page, '#modal-gacha .modal-content');
   await reachable(page, '#modal-gacha button');
   await shot(page, `${edition.name}-chain-result-360`);
@@ -179,10 +175,6 @@ async function mobileSurfaces(page, edition, viewport) {
   await page.setViewportSize(viewport);
   await seed(page);
   await fullscreen(page);
-  if (edition.name === 'lumen') {
-    await reachable(page, '#lm-foe');
-    await reachable(page, '.lm-foe-route');
-  }
   await shot(page, `${edition.name}-lobby-${viewport.width}x${viewport.height}`);
   await page.evaluate(() => RPG.openMissionHub());
   await noHorizontalOverflow(page, '#modal-mission-hub .modal-content');
@@ -212,8 +204,7 @@ try {
     const page = await open(edition);
     const current = await page.evaluate(() => ({ cards: GameUtils.getAllCards(), vocab: VOCAB_DATA, collocations: COLLOCATION_DATA,
       grammar: GRAMMAR_DATA, toeic: TOEIC_DATA, listening: LISTENING_DATA, rates: GACHA_RATES, keys: Storage.keys }));
-    if (signature) assert.equal(hash(current), signature, `${edition.name}: identical current rules/data/storage contracts`);
-    else signature = hash(current);
+    signature = hash(current);
     dataCounts ||= { cards: current.cards.length, uniqueCards: new Set(current.cards.map(card => card.id)).size,
       vocabulary: current.vocab.length, collocations: current.collocations.length, grammar: current.grammar.length,
       toeic: current.toeic.length, listening: current.listening.length };
@@ -262,10 +253,8 @@ try {
     reports.push(`${edition.name}: imports and resumes the same saved progress`);
     await chain(page, edition);
     reports.push(`${edition.name}: correct/wrong chain costs, reward count, stop and mode guards`);
-    if (edition.name !== 'lumen') {
-      await autoPlacement(page, edition);
-      reports.push(`${edition.name}: three empty slots auto-advance; occupied replacement retains selection`);
-    }
+    await autoPlacement(page, edition);
+    reports.push(`${edition.name}: three empty slots auto-advance; occupied replacement retains selection`);
     for (const viewport of [{ width: 320, height: 568 }, { width: 360, height: 640 }, { width: 390, height: 844 }]) await mobileSurfaces(page, edition, viewport);
     reports.push(`${edition.name}: 320×568, 360×640 and 390×844 missions, sets, battle skills and upper-right fullscreen enter/exit`);
     await page.context().close();
@@ -273,7 +262,7 @@ try {
   assert.deepEqual(errors, [], 'No uncaught browser errors');
   assert.deepEqual(external, [], 'No remote UI dependencies');
   await fs.writeFile(path.join(output, 'verification.json'), JSON.stringify({ transport: 'loopback HTTP serving the exact standalone HTML; file:// blocked by managed Chromium policy', dataCounts, dataSignature: signature, reports, errors, external }, null, 2));
-  console.log(`PASS three Card UIs (loopback HTTP): ${reports.join('; ')}`);
+  console.log(`PASS Card Legacy UI (loopback HTTP): ${reports.join('; ')}`);
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
