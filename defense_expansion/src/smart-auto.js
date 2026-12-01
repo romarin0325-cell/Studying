@@ -141,6 +141,10 @@ function ultValue(s,m,id,gv){
     case 'glassfall':{const top=E.topCinderella(s),i=top?s.board.indexOf(top):-1;return strike(E.CINDERELLA.ult)+(top?unitValue(s,top,i)*m.scale*1.9*Math.min(10,rem):0);}
     case 'gift':return (summonValue(s)*m.scale*timeLeft(s))+buff(fam('festive','speed',E.ULT_BUFF.festive.speed*scale),E.ULT_BUFF.festive.seconds);
     case 'dividend':return strike(4)+(E.QUEEN_TAX+(s.edictWave!==s.wave?E.waveIncome(s.wave)*.5:0))*gv;
+    case 'treasure_bite':{
+      const {minGold,maxGold}=E.EXPANSION_RULES.mimic;
+      return (minGold+maxGold)*.5*gv;
+    }
     case 'fortune':return strike(E.fortuneFactor(s.gold-E.skillGoldCost(id),s.upgrades[id]||0))-E.skillGoldCost(id)*gv;
     case 'expose':{const ex=E.detectiveExposure(s,u),lasting=list.reduce((n,e)=>n+e.hp,0)>dps*4;return strike(3)+(lasting?dps*ex*Math.min(10,rem):0)+follow()*ex;}
     case 'mirror':{if(!strongest)return 0;const share=strongest.boss?.75:1/Math.max(1,list.length);return Math.min(strongest.hp,12*P+E.mirrorRatio(s,u)*(dps*5*share+follow()*share));}

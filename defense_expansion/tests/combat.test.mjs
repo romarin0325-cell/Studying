@@ -2821,7 +2821,7 @@ test('동행의 악수 counts every support aura (Miracle Wing, Cure Master too)
   assert.ok(E.combatStats(crown,crown.board[12],12,true).bonuses.some(b=>b.startsWith('작은 왕관 +')));
 });
 
-test('동행의 악수 follows Victoria lines and adjacent Archangel and Scientist support',()=>{
+test('동행의 악수 follows Victoria lines and Scientist support but excludes Archangel',()=>{
   const effect=(s,index)=>{const u=s.board[index],withGuild=E.combatStats(s,u,index).damage;s.artifacts=s.artifacts.filter(id=>id!=='guild');const withoutGuild=E.combatStats(s,u,index).damage;s.artifacts.push('guild');return withGuild/withoutGuild;};
   const bonus=1+E.RELIC_VALUES.guild.power;
   for(const source of [10,2,14,22]){
@@ -2834,13 +2834,14 @@ test('동행의 악수 follows Victoria lines and adjacent Archangel and Scienti
     close(effect(s,12),1,`Victoria does not reach ${source}`);
   }
   const self=traitArena([{hero:'victoria',index:12}],{artifacts:['guild']});close(effect(self,12),1,'Victoria does not command herself');
-  for(const hero of ['archangel','mad_scientist']){
-    const s=traitArena([{hero:'star_boy',index:12},{hero,index:13}],{artifacts:['guild']});
-    close(effect(s,12),bonus,`${hero} adjacent aura`);
-    s.board[13].disabled=2;close(effect(s,12),bonus,`${hero} aura remains active while stunned`);
-    s.board[13].cursed=true;close(effect(s,12),1,`${hero} cursed aura`);
-    const far=traitArena([{hero:'star_boy',index:12},{hero,index:14}],{artifacts:['guild']});close(effect(far,12),1,`${hero} does not reach two cells away`);
-  }
+  const archangel=traitArena([{hero:'star_boy',index:12},{hero:'archangel',index:13}],{artifacts:['guild']});
+  close(effect(archangel,12),1,'Archangel has no placement aura');
+  const scientist=traitArena([{hero:'star_boy',index:12},{hero:'mad_scientist',index:13}],{artifacts:['guild']});
+  close(effect(scientist,12),bonus,'Scientist adjacent aura');
+  scientist.board[13].disabled=2;close(effect(scientist,12),bonus,'Scientist aura remains active while stunned');
+  scientist.board[13].cursed=true;close(effect(scientist,12),1,'cursed Scientist gives no aura');
+  const far=traitArena([{hero:'star_boy',index:12},{hero:'mad_scientist',index:14}],{artifacts:['guild']});
+  close(effect(far,12),1,'Scientist does not reach two cells away');
   const overlapping=traitArena([{hero:'star_boy',index:12},{hero:'victoria',index:10},{hero:'archangel',index:13},{hero:'mad_scientist',index:7}],{artifacts:['guild']});
   close(effect(overlapping,12),bonus,'overlapping support sources grant the relic bonus once');
 });

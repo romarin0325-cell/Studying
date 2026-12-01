@@ -20,20 +20,45 @@ export const EXPANSION_RARITIES=Object.freeze({
 });
 
 export const EXPANSION_IDS=Object.freeze(Object.values(EXPANSION_RARITIES).flat());
+
+// Shared burn rules for basic attacks and ultimates. Ember spread has its own duration.
+export const BURN=Object.freeze({attack:.3,attackSeconds:4,skill:.7,skillSeconds:7});
+
+// Expansion tuning used by combat, skill previews and companion descriptions.
+export const EXPANSION_RULES=Object.freeze({
+  ancientSoul:Object.freeze({base:4,perDebuff:1.5,divineSeconds:7,damage:54,interval:1.5,range:520,radius:24,shape:'beam'}),
+  victoria:Object.freeze({auraPower:.12,trainingPower:.02,auraSpeed:.1,trainingSpeed:.015}),
+  deepLord:Object.freeze({threshold:3,basicBonus:.75,base:3,empowered:9,push:180,stun:1.2}),
+  sakura:Object.freeze({radius:90,every:4,exposure:.1,factor:8,skillRadius:150,stun:2}),
+  dainichi:Object.freeze({perBuff:.08,traitCap:.4,divineBonus:.25,base:3,perBuffSkill:1.5}),
+  gumiho:Object.freeze({factor:2,shots:9}),
+  archangel:Object.freeze({factor:2.5,marked:1.5,statusSeconds:6}),
+  sylphid:Object.freeze({opening:10,maxExtension:4,killExtension:.5,openingPower:.7,openingSpeed:.3,factor:3,slow:.3,slowSeconds:5,galePower:.35,galeSpeed:.4,galeSeconds:12}),
+  succubus:Object.freeze({factor:4,radius:160,every:4,basicStun:2,basicSlow:.35,basicSlowSeconds:5,skillSlow:.4,seconds:6,exposure:.15,stun:1.2}),
+  skullDragon:Object.freeze({isolatedPower:.5,factor:14,radius:190}),
+  madScientist:Object.freeze({auraPower:.25,trainingPower:.03,auraSpeed:.15,trainingSpeed:.02,lockSeconds:3,base:7,controlled:12,radius:150,poison:3,poisonSeconds:10,exposure:.15,exposureSeconds:7}),
+  crystalDancer:Object.freeze({cooldown:10,reflectFactor:4,reflectStun:1,base:6,controlled:12,targets:5,extendStun:1}),
+  blessingTail:Object.freeze({damage:26,factor:6,marked:12,mergeSeconds:8}),
+  marshmallow:Object.freeze({shape:'beam',beamWidth:22,mergeChance:.5,mergeSpeed:.2,mergeSeconds:8,factor:5,radius:150,slow:.3,slowSeconds:4,burnSeconds:7}),
+  mimic:Object.freeze({bossGold:20,rankGold:5,minGold:10,maxGold:30,cost:65}),
+  silentLibrarian:Object.freeze({exposure:.2,mergeSeconds:7,skillSeconds:6,factor:2,stun:2}),
+});
+const {ancientSoul,victoria,sakura,gumiho,archangel,succubus,skullDragon,madScientist,blessingTail,marshmallow,mimic,silentLibrarian}=EXPANSION_RULES;
+const percent=value=>Math.round(value*100);
 // The memorial viewer uses this list to show its explicit "준비 중" state.
 export const PENDING_MEMORIAL_IDS=Object.freeze([...EXPANSION_IDS]);
 
 export const EXPANSION_HEROES=Object.freeze([
   {
     id:'ancient_soul',name:'에인션트소울',title:'성염을 품은 오래된 혼',color:'#f2b15f',art:art('ancient_soul'),
-    damage:40,interval:1.15,range:520,radius:62,shape:'splash',attack:'fire',heightGroup:'medium',role:'화상·성광 · 영혼 수확',
-    trait:{type:'burn_divine',text:'기본 공격이 7초간 화상과 성광을 부여합니다. 두 효과가 모두 있는 적에게 기본 공격 피해가 40% 증가합니다.'},
-    skill:{name:'영혼수확',cost:80,type:'soul_harvest',text:'적 전체에 공격력 2배 피해를 주고, 각 적의 디버프 종류 1개당 피해가 +1.5배씩 증가합니다. 화상·성광·중독·감속·기절·노출·빙결은 유지됩니다.'},
+    damage:ancientSoul.damage,interval:ancientSoul.interval,range:ancientSoul.range,radius:ancientSoul.radius,shape:ancientSoul.shape,attack:'fire',heightGroup:'medium',role:'관통 · 화상·성광',
+    trait:{type:'burn_divine',text:`기본 공격이 관통하며 ${ancientSoul.divineSeconds}초간 성광과 ${BURN.attackSeconds}초간 화상을 부여합니다.`},
+    skill:{name:'영혼수확',cost:80,type:'soul_harvest',text:`적 전체에 공격력 ${ancientSoul.base}배 피해를 주고, 각 적의 디버프 종류 1개당 피해가 +${ancientSoul.perDebuff}배씩 증가합니다. 화상·성광·중독·감속·기절·노출·빙결은 유지됩니다.`},
   },
   {
     id:'victoria',name:'빅토리아',title:'기적을 지휘하는 금장',color:'#f1d26f',art:art('victoria'),
     damage:24,interval:1.2,range:550,radius:24,shape:'beam',attack:'light',heightGroup:'medium',role:'대열 지휘 · 전체 강화',
-    trait:{type:'formation_command',text:'같은 행과 열의 다른 동료는 공격력이 12%, 공격 속도가 10% 증가합니다. 여러 빅토리아의 효과는 중첩되지 않습니다.'},
+    trait:{type:'formation_command',text:`같은 행·열의 다른 동료는 공격력이 ${percent(victoria.auraPower)}%, 공격 속도가 ${percent(victoria.auraSpeed)}% 증가합니다. 여러 빅토리아의 효과는 중첩되지 않습니다.`},
     skill:{name:'기적의증명',cost:80,type:'miracle_proof',text:'5초 차지 후 8초간 모든 동료의 공격력을 70%, 공격 속도를 40% 증가시킵니다.'},
   },
   {
@@ -44,9 +69,9 @@ export const EXPANSION_HEROES=Object.freeze([
   },
   {
     id:'sakura',name:'사쿠라',title:'불꽃 부적의 무녀',color:'#ef8ea0',art:art('sakura'),
-    damage:32,interval:.85,range:560,radius:0,shape:'single',attack:'fire',heightGroup:'medium',role:'봉인 부적 · 빠른 단일',
-    trait:{type:'sakura_seal',text:'4번째 기본 공격마다 분홍 부적이 터져 대상과 반경 90의 적에게 7초간 화상과 성광을 함께 부여합니다.'},
-    skill:{name:'폭염부',cost:70,type:'blazing_seal',text:'적이 가장 밀집한 반경 150 범위에 공격력 6배 피해를 주고 화상을 부여합니다. 이미 화상과 성광이 모두 있는 적은 1.5초간 기절하며 기존 디버프는 유지됩니다.'},
+    damage:32,interval:.85,range:560,radius:0,shape:'single',attack:'fire',heightGroup:'medium',role:'강한 화상·노출 · 광역 기절',
+    trait:{type:'sakura_seal',text:`${sakura.every}번째 기본 공격마다 대상과 반경 ${sakura.radius}의 적에게 ${BURN.skillSeconds}초간 강한 화상과 노출 ${percent(sakura.exposure)}%를 부여합니다.`},
+    skill:{name:'폭염부',cost:70,type:'blazing_seal',text:`적이 가장 밀집한 반경 ${sakura.skillRadius} 범위에 공격력 ${sakura.factor}배 피해를 주고 맞은 적을 ${sakura.stun}초간 기절시킵니다.`},
   },
   {
     id:'dainichi_nyorai',name:'대일여래',title:'연화 광배의 현신',color:'#e8c86f',art:art('dainichi_nyorai'),
@@ -58,13 +83,13 @@ export const EXPANSION_HEROES=Object.freeze([
     id:'gumiho',name:'구미호',title:'물결을 놀리는 아홉 꼬리',color:'#8fd0e7',art:art('gumiho'),
     damage:38,interval:1.15,range:500,radius:145,shape:'bounce',attack:'fire',heightGroup:'medium',role:'동급 편성 · 여우불',
     trait:{type:'same_rarity',text:'편성한 5명의 등급이 모두 같으면 구미호의 공격력이 100% 증가합니다. 소환된 임시 동료는 편성 조건을 바꾸지 않습니다.'},
-    skill:{name:'요화천벌',cost:75,type:'fox_judgment',text:'가장 앞선 적과 주변 4명에게 공격력 6배 피해를 줍니다. 화상 또는 성광이 있으면 9배, 둘 다 있으면 12배 피해를 주며 효과는 유지됩니다.'},
+    skill:{name:'요화천벌',cost:75,type:'fox_judgment',text:`무작위 적에게 여우불 ${gumiho.shots}발을 차례로 날려 한 발마다 공격력 ${gumiho.factor}배 피해를 줍니다. 같은 적을 여러 번 맞힐 수 있습니다.`},
   },
   {
     id:'archangel',name:'대천사',title:'별빛 성역의 지휘자',color:'#f4dd83',art:art('archangel'),
-    damage:25,interval:1.1,range:540,radius:24,shape:'beam',attack:'light',heightGroup:'medium',role:'성광 · 성역 지원',
-    trait:{type:'holy_balance',text:'기본 공격이 관통하며 명중한 적에게 6초간 성광을 부여합니다. 인접한 동료는 기절에서 회복하는 속도가 50% 빠릅니다.'},
-    skill:{name:'성역전개',cost:70,type:'sanctuary',text:'적 전체에 공격력 2.5배 피해와 성광을 부여합니다. 8초간 모든 동료의 공격력을 20% 증가시키고 다음 기절 1회를 무시하는 성역을 펼칩니다.'},
+    damage:25,interval:1.1,range:540,radius:24,shape:'beam',attack:'light',heightGroup:'medium',role:'성광 연계 · 성역 해제',
+    trait:{type:'holy_balance',text:`기본 공격이 관통하며 성광이 있는 적에게 ${archangel.marked}배 피해를 줍니다.`},
+    skill:{name:'성역전개',cost:70,type:'sanctuary',text:`적 전체에 공격력 ${archangel.factor}배 피해를 주고 ${archangel.statusSeconds}초간 성광을 부여합니다. 모든 동료의 기절과 저주를 풀고 각자의 다음 기절 1회를 막습니다. 8초간 모든 동료의 공격력이 20% 증가합니다.`},
   },
   {
     id:'sylphid',name:'실피드',title:'질풍을 가르는 러너',color:'#9bdf62',art:art('sylphid'),
@@ -74,20 +99,20 @@ export const EXPANSION_HEROES=Object.freeze([
   },
   {
     id:'succubus',name:'서큐버스',title:'초승달빛 달콤한 꿈',color:'#e889bd',art:art('succubus'),
-    damage:26,interval:.95,range:500,radius:0,shape:'single',attack:'shadow',heightGroup:'short',role:'유혹 · 밀쳐내기',
-    trait:{type:'fatal_charm',text:'4번째 기본 공격마다 대상을 경로 뒤로 약간 밀치고 3초간 35% 감속시킵니다. 보스는 밀쳐내기 거리가 절반입니다.'},
+    damage:26,interval:.95,range:500,radius:0,shape:'single',attack:'shadow',heightGroup:'short',role:'유혹 · 기절·감속',
+    trait:{type:'fatal_charm',text:`${succubus.every}번째 기본 공격마다 대상을 ${succubus.basicStun}초간 기절시키고 ${succubus.basicSlowSeconds}초간 ${percent(succubus.basicSlow)}% 감속시킵니다.`},
     skill:{name:'다크판타지',cost:75,type:'dark_fantasy',text:'적이 가장 밀집한 반경 160 범위에 공격력 4배 피해를 주고 6초간 노출(받는 피해 +15%)과 40% 감속을 부여합니다. 이미 감속 중인 적은 추가로 1.2초간 기절합니다.'},
   },
   {
     id:'skull_dragon',name:'스컬드래곤',title:'보라 불씨의 독룡',color:'#8560b8',art:art('skull_dragon'),
     damage:45,interval:1.75,range:480,radius:92,shape:'splash',attack:'shadow',heightGroup:'tall',role:'독거 · 위험한 브레스',
-    trait:{type:'solitary_dragon',text:'상하좌우 인접한 칸에 동료가 하나도 없으면 공격력이 80%, 범위가 25% 증가합니다. 하나라도 생기면 즉시 해제됩니다.'},
-    skill:{name:'스컬브레스',cost:85,type:'skull_breath',text:'적이 가장 밀집한 반경 190 범위에 공격력 14배 피해를 줍니다. 발동 후 반동으로 스컬드래곤은 3초간 기절합니다.'},
+    trait:{type:'solitary_dragon',text:`상하좌우 인접한 칸에 동료가 하나도 없으면 공격력이 ${percent(skullDragon.isolatedPower)}% 증가합니다.`},
+    skill:{name:'스컬브레스',cost:85,type:'skull_breath',text:`적이 가장 밀집한 반경 ${skullDragon.radius} 범위에 공격력 ${skullDragon.factor}배 피해를 줍니다. 반동으로 스컬드래곤은 이번 웨이브가 끝날 때까지 기절합니다.`},
   },
   {
     id:'mad_scientist',name:'매드사이언티스트',title:'한계를 두 배로 시험하는 연구자',color:'#58bea9',art:art('mad_scientist'),
     damage:22,interval:1.3,range:470,radius:58,shape:'splash',attack:'syringe',heightGroup:'medium',role:'인접 촉매 · 고비용 실험',
-    trait:{type:'mad_aura',text:'상하좌우 인접한 다른 동료의 공격력이 15%, 공격 속도가 10% 증가합니다. 여러 매드사이언티스트의 효과는 중첩되지 않습니다.'},
+    trait:{type:'mad_aura',text:`상하좌우 인접한 다른 동료의 공격력이 ${percent(madScientist.auraPower)}%, 공격 속도가 ${percent(madScientist.auraSpeed)}% 증가합니다. 효과를 받는 동안과 벗어난 뒤 ${madScientist.lockSeconds}초간 그 영웅의 필살기가 잠깁니다. 여러 매드사이언티스트의 효과는 중첩되지 않습니다.`},
     skill:{name:'익스페리먼트',cost:100,type:'experiment',text:'적이 가장 밀집한 반경 150 범위에 공격력 7배 피해를 주고 10초간 중독과 7초간 노출(받는 피해 +15%)을 부여합니다. 기절 또는 감속 중인 적에게는 12배 피해를 줍니다.'},
   },
   {
@@ -98,27 +123,27 @@ export const EXPANSION_HEROES=Object.freeze([
   },
   {
     id:'blessing_tail',name:'블레싱테일',title:'별 축복을 담은 흰 꼬리',color:'#f1d478',art:art('blessing_tail'),
-    damage:14,interval:1.05,range:520,radius:22,shape:'beam',attack:'light',heightGroup:'medium',role:'성광 · 합성 축복',
-    trait:{type:'blessing_tail',text:'기본 공격이 관통하며 적에게 5초간 성광을 부여합니다. 합성 재료 또는 결과가 될 때 가장 앞선 적과 주변 적에게 8초간 성광을 부여합니다.'},
-    skill:{name:'스타폭스테일',cost:60,type:'blessing_beam',text:'별빛 꼬리가 경로를 훑어 적 전체에 공격력 3배 피해를 주고 8초간 성광을 부여합니다. 성광이 있는 적은 4.5배 피해를 받습니다.'},
+    damage:blessingTail.damage,interval:1.05,range:520,radius:22,shape:'beam',attack:'light',heightGroup:'medium',role:'관통 · 합성 성광',
+    trait:{type:'blessing_tail',text:`합성 결과가 블레싱테일이면 살아 있는 적 전체에 ${blessingTail.mergeSeconds}초간 성광을 부여합니다.`},
+    skill:{name:'스타폭스테일',cost:60,type:'blessing_beam',text:`적 전체에 공격력 ${blessingTail.factor}배 피해를 줍니다. 성광이 있는 적은 ${blessingTail.marked}배 피해를 받습니다.`},
   },
   {
     id:'marshmallow',name:'마시멜로',title:'녹아도 달콤한 구름',color:'#f39bc1',art:art('marshmallow'),
-    damage:20,interval:.9,range:430,radius:62,shape:'splash',attack:'sugar',heightGroup:'medium',role:'화상 · 태양의 축복',
-    trait:{type:'melting_blessing',text:'기본 공격이 6초간 화상을 부여합니다. 합성 재료가 될 때 50% 확률로 8초간 모든 동료의 공격 속도를 20% 높이는 태양의 축복을 남깁니다.'},
+    damage:20,interval:.9,range:430,radius:marshmallow.beamWidth,shape:marshmallow.shape,attack:'sugar',heightGroup:'medium',role:'관통 화상 · 태양의 축복',
+    trait:{type:'melting_blessing',text:`기본 공격이 관통하며 ${BURN.attackSeconds}초간 화상을 부여합니다. 합성 재료가 될 때 ${percent(marshmallow.mergeChance)}% 확률로 ${marshmallow.mergeSeconds}초간 모든 동료의 공격 속도를 ${percent(marshmallow.mergeSpeed)}% 높이는 태양의 축복을 남깁니다.`},
     skill:{name:'멜팅허그',cost:60,type:'marshmallow_bomb',text:'적이 가장 밀집한 반경 150 범위에 공격력 5배 피해를 주고 7초간 화상과 4초간 30% 감속을 부여합니다.'},
   },
   {
     id:'mimic',name:'미믹',title:'웃는 자물쇠의 미끼',color:'#9b68be',art:art('mimic'),
-    damage:28,interval:1.5,range:440,radius:76,shape:'splash',attack:'cards',heightGroup:'medium',role:'골드 약탈 · 보물상자',
-    trait:{type:'mimic_loot',text:'미믹의 공격으로 적을 처치하면 1G를 추가로 얻습니다. 이 효과로 얻는 골드는 웨이브당 10G로 제한됩니다.'},
-    skill:{name:'서프라이즈체스트',cost:65,type:'treasure_bite',text:'적이 가장 밀집한 반경 170 범위에 공격력 7배 피해를 줍니다. 이 공격으로 적을 처치하면 웨이브 추가 골드 제한과 무관하게 적당 2G를 얻습니다.'},
+    damage:28,interval:1.5,range:440,radius:76,shape:'splash',attack:'cards',heightGroup:'medium',role:'보스 전리품 · 보물상자',
+    trait:{type:'mimic_loot',text:`보스를 처치할 때 전장에 저주받지 않은 미믹이 있으면 전리품을 한 번 얻습니다. 가장 높은 성급의 미믹을 기준으로 1성 ${mimic.bossGold}G, 이후 1성마다 +${mimic.rankGold}G입니다.`},
+    skill:{name:'서프라이즈체스트',cost:mimic.cost,type:'treasure_bite',text:`보물상자를 열어 무작위로 ${mimic.minGold}~${mimic.maxGold}G를 얻습니다.`},
   },
   {
     id:'silent_librarian',name:'침묵의사서',title:'한 줄의 소음도 놓치지 않는 사서',color:'#799eb0',art:art('silent_librarian'),
-    damage:18,interval:1.15,range:570,radius:0,shape:'single',attack:'cards',heightGroup:'medium',role:'노출 · 합성 파동',
-    trait:{type:'silent_tome',text:'5번째 기본 공격마다 대상에게 7초간 노출(받는 피해 +10%)을 부여합니다. 합성 재료 또는 결과가 될 때 자기 주변 반경 180의 적에게 공격력 3배 피해를 줍니다.'},
-    skill:{name:'사일런스',cost:55,type:'silent_archive',text:'적 전체에 공격력 2배 피해를 주고 6초간 노출(받는 피해 +10%)과 0.8초 기절을 부여합니다. 노출이 있던 적은 대신 1.4초간 기절합니다.'},
+    damage:18,interval:1.15,range:570,radius:0,shape:'single',attack:'cards',heightGroup:'medium',role:'합성 노출 · 광역 기절',
+    trait:{type:'silent_tome',text:`합성 결과가 침묵의사서이면 살아 있는 적 전체에 ${silentLibrarian.mergeSeconds}초간 노출(받는 피해 +${percent(silentLibrarian.exposure)}%)을 부여합니다.`},
+    skill:{name:'사일런스',cost:55,type:'silent_archive',text:`적 전체에 공격력 ${silentLibrarian.factor}배 피해를 주고 ${silentLibrarian.skillSeconds}초간 노출(받는 피해 +${percent(silentLibrarian.exposure)}%)과 ${silentLibrarian.stun}초 기절을 부여합니다.`},
   },
 ]);
 

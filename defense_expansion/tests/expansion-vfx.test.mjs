@@ -106,7 +106,13 @@ test('real engine attacks and casts route every expansion hero through dedicated
     if(id==='archangel'){assert.equal(skillEvent.support,false);assert.deepEqual(expansionAllyPoints(skillEvent),skillEvent.allies);assert.ok(skillEvent.targets.every(p=>s.enemies.some(e=>e.uid===p.uid)),'sanctuary damage receipts stay on enemies');}
     const skillView=effect(s);skillView.fx.event(skillEvent);
     assert.ok(skillView.fx.impacts.every(e=>!['ultimate','support'].includes(e.type)),id+' borrowed a generic target emblem');
-    assert.ok(skillView.fx.impacts.every(e=>e.type==='expansionReceipt'||e.type==='expansionSupport'),id+' non-dedicated skill receipt');
+    assert.ok(skillView.fx.impacts.every(e=>['expansionReceipt','expansionSupport','foxShot'].includes(e.type)),id+' non-dedicated skill receipt');
+    if(id==='gumiho'){
+      const shots=skillView.fx.impacts;
+      assert.deepEqual(shots.map(p=>p.uid),skillEvent.foxShots.map(p=>p.uid));
+      assert.equal(shots.length,9);
+      for(const [i,p] of shots.entries())assert.ok(Math.abs(p.delay-(.15+i*.1))<1e-9);
+    }
     const skill={...skillEvent,uid:99,life:1.05,total:1.6},beforeSkill=skillView.ctx.ops;
     skillView.fx.drawSkillField(skill);skillView.fx.draw(.05);
     assert.ok(skillView.ctx.ops>beforeSkill,id+' dedicated ultimate did not draw');assert.equal(skillView.ctx.depth,0,id+' skill context');

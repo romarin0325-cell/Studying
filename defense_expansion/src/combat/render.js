@@ -1,5 +1,5 @@
 import {HERO,ASSET_PATHS,BOSSES,CHAPTERS,TRANSFORM_ART} from '../content.js';
-import {BOARD,cellPoint,pathPoint,PATH,canMerge,charging,unitForm,unitHero,topCinderella} from './engine.js';
+import {BOARD,cellPoint,pathPoint,PATH,canMerge,charging,formationCells,neighbors,unitForm,unitHero,unitStunned,topCinderella} from './engine.js';
 import {CombatFX,drawAttackRange,isUR} from './effects.js';
 import {COMPANION_VISUALS} from './companion-vfx.js';
 import {RAGNAROK_LIFE} from './blade-vfx.js';
@@ -177,8 +177,11 @@ export class Renderer {
       const a=s.board[this.selected];
       const at=cellPoint(this.selected);drawAttackRange(ctx,unitHero(s,a),at,a.aim,this.reduced?0:this.clock);
       for(let i=0;i<25;i++)if(i===this.selected||canMerge(a,s.board[i],s)){const p=cellPoint(i);rounded(ctx,p.x-42,p.y-42,84,82,8);ctx.strokeStyle=i===this.selected?'#fff1b9':'#baf6df';ctx.lineWidth=i===this.selected?3:4;ctx.stroke();if(i!==this.selected){ctx.fillStyle=`rgba(164,246,208,${.1+Math.sin(this.clock*5)*.035})`;ctx.fill();star(ctx,p.x,p.y-30,9,'#daffe4',Math.PI/4);}}
-      if(['hasteAura','powerAura','harmonyAura','critAura'].includes(unitHero(s,a).trait.type)){
-        const i=this.selected,p=cellPoint(i);for(const j of [i%5>0?i-1:-1,i%5<4?i+1:-1,i>=5?i-5:-1,i<20?i+5:-1])if(j>=0&&s.board[j]){const b=cellPoint(j);line(ctx,[[p.x,p.y],[b.x,b.y]],HERO[a.hero].color+'aa',3);}
+      const type=unitHero(s,a).trait.type;
+      const recipients=type==='formation_command'&&!a.cursed?formationCells(this.selected):
+        (['hasteAura','powerAura','harmonyAura','critAura'].includes(type)||type==='mad_aura'&&!a.cursed)?neighbors(this.selected):[];
+      for(const j of recipients)if(s.board[j]){
+        const b=cellPoint(j);line(ctx,[[at.x,at.y],[b.x,b.y]],HERO[a.hero].color+'aa',3);
       }
     }
     const dragged=this.drag?s.board.find(u=>u?.uid===this.drag.uid):null;
@@ -236,12 +239,12 @@ export class Renderer {
     if(u.pose>0){const t=1-u.pose/.3,pulse=Math.sin(t*Math.PI);dx+=Math.cos(aim)*pulse*4;dy+=Math.sin(aim)*pulse*4;angle+=Math.cos(aim)*pulse*.025;squash*=1+pulse*.035;}
     const slam=u.hero==='underdog'&&this.skills.find(skill=>skill.hero===u.hero&&skill.origin?.x===p.x&&skill.origin?.y===p.y&&skill.total-skill.life<.24);
     if(slam&&!this.reduced){const t=(slam.total-slam.life)/.24,pulse=Math.sin(t*Math.PI);dy+=pulse*8;dx+=pulse*4;angle+=pulse*.12;}
-    this.art.hero(ctx,u.hero,p.x+dx,p.y+31+dy+(1-ease)*15,126*(.8+.2*ease)*(pressed?1.05:1),{direction:body?.direction||u.facing||'down',alpha:(charging(s,u)?1:u.disabled>0||u.cursed?.52:1)*(body?.alpha??1),angle,squash,form:body&&'form' in body?body.form:form});
+    this.art.hero(ctx,u.hero,p.x+dx,p.y+31+dy+(1-ease)*15,126*(.8+.2*ease)*(pressed?1.05:1),{direction:body?.direction||u.facing||'down',alpha:(charging(s,u)?1:unitStunned(u)||u.cursed?.52:1)*(body?.alpha??1),angle,squash,form:body&&'form' in body?body.form:form});
     if(u.windup>0){star(ctx,p.x+Math.cos(aim)*14,p.y+5+Math.sin(aim)*10,4,HERO[u.hero].color,this.clock*3);}
     const start=p.x-(u.rank-1)*6;
     for(let i=0;i<u.rank;i++)star(ctx,start+i*12,p.y+36,4.8,u.rank>=4?'#fff3c7':'#efd295');
     if(u.cursed&&!charging(s,u)){ctx.save();ctx.globalAlpha=.85;ctx.strokeStyle='#b77bff';ctx.lineWidth=3;for(const k of [-1,1]){ctx.beginPath();ctx.moveTo(p.x-30,p.y-50+k*8);ctx.quadraticCurveTo(p.x,p.y-30+k*16,p.x+30,p.y-10+k*8);ctx.stroke();}ctx.fillStyle='rgba(60,20,90,.35)';rounded(ctx,p.x-40,p.y-40,80,80,8);ctx.fill();star(ctx,p.x,p.y-56,8,'#d8a8ff',this.clock);ctx.restore();}
-    if(u.disabled>0&&!charging(s,u)){ctx.strokeStyle='#c9a5ef';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y-16,20,-Math.PI/2,-Math.PI/2+Math.PI*2*u.disabled/3.2);ctx.stroke();star(ctx,p.x,p.y-16,9,'#e2cbff');}
+    if(unitStunned(u)&&!charging(s,u)){ctx.strokeStyle='#c9a5ef';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y-16,20,-Math.PI/2,-Math.PI/2+Math.PI*2*(u.waveStun?1:u.disabled/3.2));ctx.stroke();star(ctx,p.x,p.y-16,9,'#e2cbff');}
   }
   drawClock(s,u,p){
     const ctx=this.ctx,hour=u.clock||0,midnight=s.buffs.midnight>0,ready=hour>=(midnight?9:11),pulse=ready?.6+Math.sin(this.clock*10)*.4:1,cx=p.x,cy=p.y+28,rx=42,ry=16;
