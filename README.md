@@ -8,6 +8,7 @@
 | --- | --- | --- | --- |
 | `defense/` | 드림위버: 별빛 정원 · Star Garden (정식 Defense) | [README](defense/README.md) · [AGENTS](defense/AGENTS.md) · [docs](defense/docs/README.md) | `defense/dist/StarGardenDefense.html` (Bright: `StarGardenDefenseBright.html`) |
 | `defense_public/` | 별빛 정원 공개판 · 웹 공개 테스트용(몇 시간 주기, 학습 퀴즈 없음) | [README](defense_public/README.md) · [AGENTS](defense_public/AGENTS.md) · [템포](defense_public/docs/PUBLIC_TEMPO.md) | `defense_public/dist/StarGardenPublic.html` (Bright: `StarGardenPublicBright.html`) |
+| `defense_expansion/` | 별빛 정원 확장본 · 원본 + 카드 동료 16명(본편 편입은 추후 판단) | [README](defense_expansion/README.md) · [AGENTS](defense_expansion/AGENTS.md) | `defense_expansion/dist/StarGardenExpansion.html` (Bright: `StarGardenExpansionBright.html`, 랩: `StarGardenExpansionBalanceLab.html`) |
 | `card/` | DREAMWEAVER · Card | [card/README](card/README.md) · [doc](card/doc/README.md) | `card/dist/DREAMWEAVER.html` |
 | `card_legacy/` | DREAMWEAVER · Legacy (기존 어두운 화면, 최신 공통 기능) | [README](card_legacy/README.md) | `card_legacy/dist/DREAMWEAVER-Legacy.html` |
 | `shooter/` | 별의 잔향 · ASTRAL BLOOM | [README](shooter/README.md) · [doc](shooter/doc/README.md) | `shooter/dist/AstralBloom.html` |

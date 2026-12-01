@@ -34,6 +34,11 @@
     "test:defense-public": "node --test defense_public/tests/*.test.mjs",
     "test:defense-public:browser": "node defense_public/tests/browser.mjs",
     "serve:defense-public": "node defense_public/scripts/serve.mjs",
+    "build:defense-expansion": "node defense_expansion/scripts/build.mjs",
+    "build:defense-expansion:lab": "node defense_expansion/scripts/build-lab.mjs",
+    "test:defense-expansion": "node --test defense_expansion/tests/*.test.mjs",
+    "test:defense-expansion:browser": "node defense_expansion/tests/browser.mjs",
+    "serve:defense-expansion": "node defense_expansion/scripts/serve.mjs",
     "build:card-legacy": "node card_legacy/build.mjs",
     "test:card-uis": "node scripts/verify_card_uis.mjs"
   },

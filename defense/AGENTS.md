@@ -3,6 +3,8 @@
 상위 `AGENTS.md`의 기능·범위별 검증 원칙을 따른다. 이 폴더의 규칙은 두 부분이다: 사용자가 반복해 지적한 작업 지침(아래 "작업 지침"), 그리고 빌드·에셋 배포 규칙(그 뒤 "빌드와 에셋 배포").
 
 > 공개판(`defense_public/`)과의 차이와 그 의도: [../defense_public/docs/ORIGINAL_DIFFERENCES.md](../defense_public/docs/ORIGINAL_DIFFERENCES.md). 원본을 고칠 때 공개판에도 적용할지는 이 문서로 정한다.
+>
+> 확장본(`defense_expansion/`, 카드 동료 16명 추가, 본편 편입은 추후 판단)은 원본의 새 진행을 따라간다. 원본을 고치면 확장본에도 옮길지 함께 정한다([../defense_expansion/AGENTS.md](../defense_expansion/AGENTS.md)).
 
 ## 작업 지침
 사용자가 여러 번 반복해서 지적한 내용을 정리한 규칙이다. 지시를 받으면 먼저 여기에 비추어 본다.
