@@ -21,37 +21,27 @@ function games(plan) {
   return new Set(plan.steps.map(step => step.game));
 }
 
-test('Astra edition builds before its focused browser check and never selects unrelated games', () => {
-  const plan = createPlan(changes('card_astra/src/edition.js', 'card_astra/src/edition.css', 'card_astra/tests/smoke.mjs'));
-  assert.deepEqual([...games(plan)], ['card']);
-  assert.ok(ids(plan).indexOf('card:astra:build') < ids(plan).indexOf('card:astra:smoke'));
-  assert.deepEqual(plan.browsers, ['chromium']);
-  assert.equal(plan.steps.filter(step => step.args.includes('card_astra/tests/smoke.mjs') && !step.args.includes('--check')).length, 1);
-  assert.deepEqual(plan.warnings, []);
-  const removed = createPlan([{status:'D', paths:['card_deepseek/build.mjs']}, {status:'D', paths:['card_deepseek/dist/DREAMWEAVER-DeepSeek.html']}]);
-  assert.deepEqual(removed.steps, []);
-  assert.deepEqual(removed.warnings, []);
-  assert.deepEqual(createPlan(changes('card_astra/README.md')).steps, []);
+test('retired Card folders select no checks and raise no unmapped-file warning when deleted', () => {
+  for (const folder of ['card_deepseek', 'card_astra', 'card_lumen', 'card_claude', 'card_meridian']) {
+    const removed = createPlan([
+      { status: 'D', paths: [folder + '/build.mjs'] },
+      { status: 'D', paths: [folder + '/src/main.js'] },
+      { status: 'D', paths: [folder + '/dist/index.html'] }
+    ]);
+    assert.deepEqual(removed.steps, [], folder);
+    assert.deepEqual(removed.warnings, [], folder);
+    assert.deepEqual(removed.blocked, [], folder);
+  }
 });
 
-test('Lumen edition builds before its own browser check and leaves Astra alone', () => {
-  const plan = createPlan(changes('card_lumen/src/lumen.js', 'card_lumen/src/lumen.css', 'card_lumen/tests/smoke.mjs'));
-  assert.deepEqual([...games(plan)], ['card']);
-  assert.ok(ids(plan).indexOf('card:lumen:build') < ids(plan).indexOf('card:lumen:smoke'));
-  assert.equal(ids(plan).some(id => id.startsWith('card:astra:')), false);
-  assert.deepEqual(plan.warnings, []);
-  assert.deepEqual(createPlan(changes('card_lumen/README.md')).steps, []);
-});
-
-test('Legacy inputs and the cross-UI scenario build all consumed outputs before one browser check', () => {
+test('Legacy inputs and its browser scenario build the Legacy output before one browser check', () => {
   for (const file of ['card_legacy/src/legacy.css', 'card_legacy/build.mjs', 'scripts/verify_card_uis.mjs']) {
     const plan = createPlan(changes(file));
     assert.deepEqual([...games(plan)], ['card'], file);
     const smoke = ids(plan).indexOf('card:uis:smoke');
-    for (const edition of ['legacy', 'astra', 'lumen']) {
-      const build = ids(plan).indexOf(`card:${edition}:build`);
-      assert.ok(build >= 0 && build < smoke, file + ' ' + edition);
-    }
+    const build = ids(plan).indexOf('card:legacy:build');
+    assert.ok(build >= 0 && build < smoke, file);
+    assert.equal(ids(plan).some(id => /^card:(?:astra|lumen):/.test(id)), false, file);
     assert.equal(plan.steps.filter(step => step.args.includes('scripts/verify_card_uis.mjs')).length, 1, file);
     assert.deepEqual(plan.browsers, ['chromium'], file);
     assert.deepEqual(plan.warnings, [], file);
@@ -64,7 +54,7 @@ test('Legacy inputs and the cross-UI scenario build all consumed outputs before 
 
 test('shared Card data rebuilds all consumers without selecting unrelated browser scenarios', () => {
   const plan = createPlan(changes('card/game/data.js'));
-  for (const id of ['card:build', 'card:legacy:build', 'card:astra:build', 'card:lumen:build']) {
+  for (const id of ['card:build', 'card:legacy:build']) {
     assert.equal(ids(plan).filter(candidate => candidate === id).length, 1, id);
   }
   assert.deepEqual([...games(plan)], ['card']);
@@ -74,7 +64,7 @@ test('shared Card data rebuilds all consumers without selecting unrelated browse
 
 test('shared chain and transfer behavior select the cross-UI check after fresh builds', () => {
   const plan = createPlan(changes('card/game/progress_transfer.js', 'card/game/chain_challenge.js', 'card/game/chain_challenge.css', 'scripts/verify_card_uis.mjs'));
-  for (const id of ['card:build', 'card:legacy:build', 'card:astra:build', 'card:lumen:build']) {
+  for (const id of ['card:build', 'card:legacy:build']) {
     assert.ok(ids(plan).indexOf(id) < ids(plan).indexOf('card:uis:smoke'), id);
     assert.equal(ids(plan).filter(candidate => candidate === id).length, 1, id);
   }
@@ -83,17 +73,14 @@ test('shared chain and transfer behavior select the cross-UI check after fresh b
   assert.deepEqual([...games(plan)], ['card']);
 });
 
-test('shared Astra controller rebuilds only its presentations and shared CSS leaves Lumen alone', () => {
-  const controller = createPlan(changes('card/src/astra.js'));
-  assert.ok(ids(controller).includes('card:build'));
-  assert.ok(ids(controller).includes('card:astra:build'));
-  assert.ok(ids(controller).includes('card:lumen:build'));
-  assert.equal(ids(controller).includes('card:legacy:build'), false);
-  assert.deepEqual(controller.browsers, []);
-  const styles = createPlan(changes('card/src/mobile.css'));
-  assert.ok(ids(styles).includes('card:astra:build'));
-  assert.equal(ids(styles).includes('card:lumen:build'), false);
-  assert.equal(ids(styles).includes('card:legacy:build'), false);
+test('Card base controller and styles rebuild only Card, not Legacy', () => {
+  for (const file of ['card/src/astra.js', 'card/src/mobile.css']) {
+    const plan = createPlan(changes(file));
+    assert.ok(ids(plan).includes('card:build'), file);
+    assert.equal(ids(plan).includes('card:legacy:build'), false, file);
+    assert.equal(ids(plan).some(id => /^card:(?:astra|lumen):/.test(id)), false, file);
+    assert.deepEqual(plan.browsers, [], file);
+  }
 });
 
 test('Star Garden is an isolated target with one build and no commands for other games', () => {

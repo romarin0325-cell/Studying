@@ -220,39 +220,22 @@ function planCard(plan, files) {
   }
 }
 
-// Each standalone presentation reads current card/game inputs; its browser scenario
-// is selected only for its own presentation changes.
-function planCardEdition(plan, currentFiles, folder, id, name, smoke, rebuild = false) {
-  const product = currentFiles.filter(file => file.startsWith(folder + '/') && !isDocumentation(file));
-  const inputs = product.filter(file => /^[^/]+\/(?:(?:src|assets)\/|(?:build\.mjs|package\.json)$)/.test(file));
-  for (const file of product.filter(file => /\.(?:js|mjs)$/.test(file))) addNodeCheck(plan, 'card', file);
-  if (inputs.length || rebuild) {
-    addStep(plan, makeStep(`card:${id}:build`, 'card', `Build the standalone ${name} presentation`, 'node', [`${folder}/build.mjs`]));
-  }
-  if (inputs.length || product.some(file => file.startsWith(folder + '/tests/'))) {
-    addBrowserScript(plan, 'card', `card:${id}:smoke`, smoke, `${folder}/tests/smoke.mjs`);
-  }
-}
-
-function planCardAstra(plan, files, currentFiles) {
+// The standalone Legacy presentation reads current card/game inputs. Its browser scenario
+// (progress transfer, chain challenge, mobile surfaces) runs only for Legacy or shared-behavior changes.
+function planCardLegacy(plan, files, currentFiles) {
   const legacy = currentFiles.filter(file => /^card_legacy\/(?:(?:src|assets)\/|(?:build\.mjs|package\.json)$)/.test(file) && !isDocumentation(file));
-  const crossUI = legacy.length > 0 || files.some(file => (
+  const legacyBrowser = legacy.length > 0 || files.some(file => (
     file === 'scripts/verify_card_uis.mjs'
     || /^card\/game\/(?:progress_transfer\.js|chain_challenge\.(?:js|css))$/.test(file)
   ));
   const sharedGame = files.some(file => file.startsWith('card/game/') && !isDocumentation(file));
-  const sharedPresentation = files.some(file => file.startsWith('card/assets/') && !isDocumentation(file));
-  const astraInput = files.some(file => /^card\/src\/(?:astra\.js|(?:astra|mobile|themes|polish)\.css)$/.test(file));
-  const lumenInput = files.includes('card/src/astra.js');
 
   for (const file of legacy.filter(file => /\.(?:js|mjs)$/.test(file))) addNodeCheck(plan, 'card', file);
-  if (sharedGame || crossUI) {
+  if (sharedGame || legacyBrowser) {
     addStep(plan, makeStep('card:legacy:build', 'card', 'Build the standalone Legacy presentation', 'node', ['card_legacy/build.mjs']));
   }
-  planCardEdition(plan, currentFiles, 'card_astra', 'astra', 'Astra', 'Check Astra navigation, card paging, formation and combat', sharedGame || sharedPresentation || astraInput || crossUI);
-  planCardEdition(plan, currentFiles, 'card_lumen', 'lumen', 'Lumen', 'Check Lumen journey, formation, chain challenge, combat and themes', sharedGame || sharedPresentation || lumenInput || crossUI);
-  if (crossUI) {
-    addBrowserScript(plan, 'card', 'card:uis:smoke', 'Check Legacy, Astra and Lumen progress transfer and portrait UI', 'scripts/verify_card_uis.mjs');
+  if (legacyBrowser) {
+    addBrowserScript(plan, 'card', 'card:uis:smoke', 'Check Legacy progress transfer, chain challenge and mobile UI', 'scripts/verify_card_uis.mjs');
   }
 }
 
@@ -475,7 +458,7 @@ function createPlan(changes, options = {}) {
   const plan = {
     files,
     detectedGames: ALL_GAMES.filter(game => files.some(file => file.startsWith(game + '/') || (
-      game === 'card' && /^(?:card_(?:legacy|astra|lumen)\/|card_pixel\/game\/)/.test(file)
+      game === 'card' && /^(?:card_legacy\/|card_pixel\/game\/)/.test(file)
     ))),
     steps: [],
     skipped: [],
@@ -506,7 +489,7 @@ function createPlan(changes, options = {}) {
   const shouldPlan = game => !onlyGame ? ACTIVE_ROOT_GAMES.includes(game) : onlyGame === game;
   if (shouldPlan('card')) {
     planCard(plan, files);
-    planCardAstra(plan, files, currentFiles);
+    planCardLegacy(plan, files, currentFiles);
     planCardPixel(plan, files, currentFiles);
   }
   if (shouldPlan('shooter')) planShooter(plan, files, currentFiles);
@@ -528,9 +511,9 @@ function createPlan(changes, options = {}) {
   const mapped = new Set([
     ...files.filter(isVerificationPath),
     ...files.filter(file => ALL_GAMES.some(game => file.startsWith(game + '/'))),
-    ...files.filter(file => /^card_(?:legacy|astra|lumen)\//.test(file)),
+    ...files.filter(file => file.startsWith('card_legacy/')),
     ...files.filter(file => file.startsWith('card_pixel/game/')),
-    ...files.filter(file => file.startsWith('card_deepseek/') && !currentFiles.includes(file)),
+    ...files.filter(file => /^card_(?:deepseek|astra|lumen|claude|meridian)\//.test(file) && !currentFiles.includes(file)),
     ...files.filter(file => file.startsWith('scripts/verify_card_')),
     ...files.filter(file => file === 'scripts/verify_gemini_api_models.js'),
     ...ordinaryDocs,

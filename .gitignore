@@ -4,10 +4,7 @@ defense/test-results/
 defense_public/test-results/
 defense/.media-review/
 card/test-results/
-card_astra/test-results/
-card_lumen/test-results/
 test-results/card-uis/
-test-results/meridian/
 
 # card_pixel: screenshots from the play test; full-size generated strips stay local (the 1x archive in art/strips-1x is committed)
 card_pixel/game/tests/shots/
