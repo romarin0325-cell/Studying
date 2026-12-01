@@ -1,45 +1,63 @@
+import {findings,verdictIndex,withNames,riskFor} from './verdicts.js';
+
 const data=window.__FULL_ROSTER_BALANCE__;
-const $=id=>document.getElementById(id),fmt=n=>Number.isFinite(n)?n.toLocaleString('ko-KR',{maximumFractionDigits:1}):'—',pct=n=>`${n>=0?'+':''}${(n*100).toFixed(1)}%`,esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+const fmt=n=>Number.isFinite(n)?n.toLocaleString('ko-KR',{maximumFractionDigits:1}):'—',pct=n=>`${n>=0?'+':''}${(n*100).toFixed(1)}%`,sec=n=>`${fmt(n)}초`;
 const shapes={single:'단일',splash:'범위',pulse:'주변 범위',beam:'관통',cross:'십자 관통',chain:'연쇄',bounce:'도탄',zone:'장판',cleave:'부채꼴'};
-const comparison=new Map(data.comparisons.map(x=>[x.id,x]));
+const STATE_NAMES={off:'조건 꺼짐',representative:'대표 조건',max:'최대 조건'};
+const VERDICT={complete:'완전 상위호환',budget:'예산 우위'};
+const comparison=new Map(data.comparisons.map(x=>[x.id,x])),index=withNames(verdictIndex(data),data);
 const state={scenario:'representative'};
 
-$('summary').innerHTML=`<span><b>${data.roster.total}</b>시험판 전체</span><span><b>${data.roster.expansion}</b>신규 동료</span><span><b>${Object.keys(data.conditions).length}</b>전용 조건 모델</span><span><b>3</b>조건 구간</span>`;
-const shapeValues=[...new Set(data.rows.map(r=>r.hero.shape))];$('shape').innerHTML+=shapeValues.map(x=>`<option value="${x}">${shapes[x]||x}</option>`).join('');
-const skillValues=[...new Set(data.rows.flatMap(r=>r.hero.skillTags))];$('skill').innerHTML+=skillValues.map(x=>`<option>${x}</option>`).join('');
+$('summary').innerHTML=`<span><b>${data.roster.total}</b>시험판 전체</span><span><b>${data.roster.expansion}</b>신규 동료</span><span><b>${Object.keys(data.conditions).length}</b>전용 조건 모델</span><span><b>${data.method.states.length}</b>조건 구간</span>`;
+for(const x of [...new Set(data.rows.map(r=>r.hero.shape))])$('shape').insertAdjacentHTML('beforeend',`<option value="${x}">${shapes[x]||x}</option>`);
+for(const x of [...new Set(data.rows.flatMap(r=>r.hero.skillTags))])$('skill').insertAdjacentHTML('beforeend',`<option>${esc(x)}</option>`);
 
-const fixedFindings=[
-  {level:'위험',title:'에인션트소울 평타 ↔ 자스민',body:'같은 UR 범위·성광 계열에서 기본 공격력·사거리·반경이 모두 높고 화상까지 동시에 부여합니다. 자스민의 필살기 지원은 별도이므로 “캐릭터 전체”가 아니라 평타 파트의 완전 상위호환 위험입니다.'},
-  {level:'주의',title:'마시멜로 평타 ↔ 애쉬',body:'C 마시멜로의 단일 표적 직격 DPS와 화상 지속은 SR 애쉬보다 높습니다. 애쉬는 사거리·반경·5기 20초 총피해가 우위라 완전 상위호환은 아니지만, 등급 예산 역전 여부를 검토해야 합니다.'},
-  {level:'주의',title:'빅토리아 지원 ↔ 자스민',body:'5초 차지 뒤 8초의 실제 4인 표본 DPS 상승은 +128.8%입니다. 자스민의 +50%보다 높지만, 자스민은 즉시 전체 피해와 기절·저주 해제가 있어 완전 상위호환은 아닙니다.'},
-  {level:'주의',title:'팀 지원은 피해와 분리',body:'빅토리아·대천사·대일여래·매드사이언티스트는 본인 DPS 순위만으로 평가하지 않습니다. 실제 4인 표본의 배치/필살기 상승률과 방호·제어를 별도 축으로 표시합니다.'},
-];
-$('findings').innerHTML=fixedFindings.map(x=>`<article class="finding" data-level="${x.level}"><b>${x.level} · ${x.title}</b><small>${x.body}</small></article>`).join('');
+// Findings come from the evidence itself. Danger items stay open; the rest fold so the cards stay reachable on a phone.
+const allFindings=findings(data),findingHtml=x=>`<article class="finding" data-level="${x.level}"><b>${x.level} · ${esc(x.title)}</b><small>${esc(x.body)}</small></article>`;
+const urgent=allFindings.filter(x=>x.level==='위험'),rest=allFindings.filter(x=>x.level!=='위험');
+$('findings').innerHTML=`<div class="finding-grid">${urgent.map(findingHtml).join('')}</div>${rest.length?`<details class="more"><summary>주의·참고 ${rest.length}건 더 보기</summary><div class="finding-grid">${rest.map(findingHtml).join('')}</div></details>`:''}`;
+$('method').innerHTML=`<p>${esc(data.method.dominance)}</p><ul>${data.method.limits.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 
-function riskFor(row,c){
-  if(row.hero.id==='ancient_soul'||row.hero.id==='marshmallow')return {label:'평타 상위호환 위험',danger:true};
-  if(row.hero.id==='victoria')return {label:'지원 수치 우위 검토',danger:false};
-  if(c.attackDominates.length||c.skillDominates.length)return {label:'정규화 우위 검토',danger:false};
-  const off=row.measurements.off,max=row.measurements.max;
-  if(max.normalDps>off.normalDps*1.5||max.skillValue>off.skillValue*1.5)return {label:'조건 의존 큼',danger:false};
-  return {label:'역할 분리 확인',danger:false};
+function peerHtml(title,peers,main){
+  const list=peers.slice(0,6).map(p=>`<div class="peer"><b>${esc(p.name)} · ${p.rarity}${p.verdict?` <span class="verdict ${p.verdict}">${VERDICT[p.verdict]}</span>`:''}${p.valid?'':' <span class="verdict">판정 제외</span>'}</b>정규화 ${fmt(p.main)}${p.weaker?.length?`<br>이 동료가 열세: ${esc(p.weaker.join('·'))}`:''}${p.missing?.length?`<br>이 동료에게 없는 효과: ${esc(p.missing.join('·'))}`:''}</div>`).join('');
+  return `<div><b>${title}</b><small class="own">이 동료 정규화 ${fmt(main)}</small>${list||'<small>비교 대상 없음</small>'}</div>`;
 }
-function peerHtml(title,peers){return `<div><b>${title}</b>${peers.slice(0,4).map(p=>`<div class="peer"><b>${esc(p.name)} · ${p.rarity}</b>정규화 ${fmt(p.value)} · 실제 ${fmt(p.raw)}<br>${p.utility.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`).join('')||'<small>비교 대상 없음</small>'}</div>`;}
+function eventText(e){
+  if(!e)return '';
+  if(e.kind==='kill')return e.hp?`처치 실측: 체력 ${fmt(e.hp)} 일반 적 ${e.kills}기 처치 · 미믹 추가 ${e.gold}G`:'처치 없음 · 미믹 추가 0G';
+  if(e.kind==='sunBless')return `합성 실측 ${e.samples}회 중 태양의 축복 ${(e.rate*100).toFixed(1)}% 발동 · 발동 시 4인 팀 ${data.method.teamWindow}초 평균 ${pct(e.triggeredWindow)}${e.fired===null?` · 합성 1회 기대 팀 피해 ${fmt(e.teamExtra)}`:e.fired?' · 이 상태는 발동 후 측정':''}`;
+  if(e.kind==='riposte')return `보스(${e.boss}) 기절 패턴 실행: 반격 ${e.ripostes}회 · 1회 피해 ${fmt(e.damagePerRiposte)} · 보스 기절 ${sec(e.bossStun)} · 자신 기절 ${sec(e.selfDisabled)}`;
+  if(e.kind==='merge')return `합성 실행${e.merged?'':' 실패'}${e.damage?` · 파동 피해 ${fmt(e.damage)}`:''}${e.marked?` · 성광 ${e.marked}기`:''}${e.sunBless?' · 태양의 축복 발동':''}`;
+  return '';
+}
+function axesHtml(h,m){
+  const support=h.skillTags.includes('보조'),b=m.basicControl,s=m.skill.control,chips=[
+    b.stun&&`평타 기절 ${sec(b.stun)}`,b.slow&&`평타 감속 ${sec(b.slow)}`,b.push&&`평타 밀침 ${fmt(b.push)}`,b.exposure&&`평타 노출 ${fmt(b.exposure)}`,
+    s.stun&&`필살기 기절 ${sec(s.stun)}/100`,s.slow&&`필살기 감속 ${sec(s.slow)}/100`,s.push&&`필살기 밀침 ${fmt(s.push)}/100`,s.exposure&&`필살기 노출 ${fmt(s.exposure)}/100`,
+    m.team.protection&&`기절 보호 ${sec(m.team.protection)}`,m.team.skillProtection&&`필살기 기절 보호 ${sec(m.team.skillProtection)}`,
+    support?m.team.delay>=1&&`팀 효과 지연 ${sec(m.team.delay)}`:m.skill.delay>=1&&`필살기 피해 지연 ${sec(m.skill.delay)}`,m.skill.selfDisabled&&`자기 기절 ${sec(m.skill.selfDisabled)}`,m.economy.gold&&`골드 +${m.economy.gold}G`,
+  ].filter(Boolean);
+  return chips.length?`<div class="axes">${chips.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:'';
+}
 function card(row){
-  const h=row.hero,m=row.measurements[state.scenario],off=row.measurements.off,c=comparison.get(h.id),risk=riskFor(row,c),condition=data.conditions[h.id];
-  const normalDelta=off.normalDps?pct(m.normalDps/off.normalDps-1):'—',skillDelta=off.skillValue?pct(m.skillValue/off.skillValue-1):m.skillValue?'신규':'—';
-  const team=Math.max(m.team.placement,m.team.skill);
-  return `<article class="card"><div class="card-head"><div><span class="badge">${h.rarity}</span><span class="badge">${shapes[h.shape]||h.shape}</span><h2 style="color:${h.color||'#fff'}">${esc(h.name)}</h2></div><span class="risk ${risk.danger?'danger':''}">${risk.label}</span></div>
-    <div>${h.skillTags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-    <div class="metrics"><div class="metric"><small>20초 평타 DPS</small><b>${fmt(m.normalDps)}</b><span class="delta"> ${normalDelta}</span></div><div class="metric"><small>필살기 순증/별빛100</small><b>${fmt(m.skillValue)}</b><span class="delta"> ${skillDelta}</span></div><div class="metric"><small>팀 DPS 기여</small><b>${team?pct(team):'별도 효용'}</b></div><div class="metric"><small>사거리 / 반경</small><b>${h.range} / ${h.radius}</b></div></div>
-    <p class="condition"><b>${esc(condition.kind)} · ${esc(m.condition)}</b><br>${esc(condition.note)}</p>
-    <p class="copy"><b>특성</b> ${esc(h.trait.text)}<br><b>${esc(h.skill.name)} · ${h.skill.cost}</b> ${esc(h.skill.text)}</p>
-    <details><summary>동일 유형 근거 보기</summary><div class="peers">${peerHtml('같은 평타',c.attackPeers)}${peerHtml(`필살기 · ${c.primarySkill}`,c.skillPeers)}</div><p class="copy">자동 판정: 평타 우위 ${c.attackDominates.map(x=>x.name).join('·')||'없음'} / 필살기 우위 ${c.skillDominates.map(x=>x.name).join('·')||'없음'}. 자동 판정은 보고서의 수동 역할 검토와 함께 사용합니다.</p></details>
+  const h=row.hero,modelled=!!row.measurements.off,key=modelled?state.scenario:'representative',m=row.measurements[key],off=row.measurements.off||m,c=comparison.get(h.id),risk=riskFor(row,index),condition=data.conditions[h.id];
+  const delta=(a,b)=>modelled&&key!=='off'&&b?`<span class="delta">${pct(a/b-1)}</span>`:'';
+  const t=m.team,place=t.placement>.001,burst=Math.abs(t.skillWindow)>.001;
+  const teamText=place||burst?[place&&`배치 ${pct(t.placement)} · ${t.beneficiaries}명`,burst&&`필살기 ${pct(t.skillWindow)}`].filter(Boolean).join('<br>'):'없음';
+  const same=condition?.same?.[key],event=eventText(m.event);
+  const conditionHtml=condition?`<p class="condition"><b>${esc(condition.kind)} · ${esc(m.condition)}</b>${same?` <small>(${STATE_NAMES[same]}와 같은 조건)</small>`:''}<br>${esc(condition.note)}${event?`<br><span class="event">${esc(event)}</span>`:''}</p>`:'<p class="condition"><b>기존 동료 · 조건 모델 없음</b><br>대표 상태 하나만 측정합니다. 상태 선택과 무관합니다.</p>';
+  return `<article class="card" data-id="${h.id}"><div class="card-head"><div><span class="badge">${h.rarity}</span><span class="badge">${shapes[h.shape]||h.shape}</span>${h.new?'<span class="badge new">신규</span>':''}<h2 style="color:${esc(h.color||'#fff')}">${esc(h.name)}</h2></div><div class="risk-box"><span class="risk ${risk.danger?'danger':''}">${risk.label}</span>${risk.detail.length?`<small>${esc(risk.detail.slice(0,4).join(' · '))}${risk.detail.length>4?` 외 ${risk.detail.length-4}`:''}</small>`:''}</div></div>
+    <div>${h.skillTags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
+    <div class="metrics"><div class="metric"><small>단일 DPS</small><b>${fmt(m.singleDps)}</b>${delta(m.singleDps,off.singleDps)}</div><div class="metric"><small>5기 DPS</small><b>${fmt(m.normalDps)}</b>${delta(m.normalDps,off.normalDps)}</div><div class="metric"><small>필살기/별빛100 (5기·단일)</small><b>${m.skill.ok?`${fmt(m.skill.value)} · ${fmt(m.skill.single)}`:'발동 불가'}</b></div><div class="metric"><small>팀 기여</small><b>${teamText}</b></div></div>
+    ${axesHtml(h,m)}${conditionHtml}
+    <p class="copy"><b>특성</b> ${esc(h.trait.text)}<br><b>${esc(h.skill.name)} · ${h.skill.cost}</b> ${esc(h.skill.text)}${h.skillUnmeasured?`<br><small class="warn">필살기 판정 제외: ${esc(h.skillUnmeasured)}</small>`:''}</p>
+    <details><summary>동일 유형 근거 보기</summary><p class="copy">사거리 ${m.range} · 반경 ${fmt(m.radius)} · 평타 효과 ${esc([...h.traitUtility,...h.traitUnique].join('·')||'없음')} · 필살기 효과 ${esc([...h.skillUtility,...h.skillUnique].join('·')||'없음')}</p><div class="peers">${peerHtml('같은 평타',c.attackPeers,c.own.attackMain)}${peerHtml(`필살기 · ${c.primarySkill}`,c.skillPeers,c.own.skillMain)}</div><p class="copy">비교 대상은 이 동료의 대표 적 상태(${esc(c.environment.join('·')||'없음')})에서 다시 측정했습니다. 완전 상위호환은 조건 꺼짐과 디버프 7종 환경에서도 성립해야 합니다.</p></details>
   </article>`;
 }
 function render(){
   state.scenario=$('scenario').value;const q=$('search').value.trim();
-  const rows=data.rows.filter(r=>(!$('newOnly').checked||r.hero.new)&&(!$('rarity').value||r.hero.rarity===$('rarity').value)&&(!$('shape').value||r.hero.shape===$('shape').value)&&(!$('skill').value||r.hero.skillTags.includes($('skill').value))&&(!q||`${r.hero.name} ${r.hero.trait.text} ${r.hero.skill.text}`.includes(q)));
+  const rows=data.rows.filter(r=>(!$('newOnly').checked||r.hero.new)&&(!$('rarity').value||r.hero.rarity===$('rarity').value)&&(!$('shape').value||r.hero.shape===$('shape').value)&&(!$('skill').value||r.hero.skillTags.includes($('skill').value))&&(!$('risky').checked||riskFor(r,index).label!=='역할 분리')&&(!q||`${r.hero.name} ${r.hero.trait.text} ${r.hero.skill.text}`.includes(q)));
   $('status').textContent=`${rows.length}명 · ${$('scenario').selectedOptions[0].textContent} · ${data.method.seconds}초 / ${data.method.targets}표적 · 출처 ${data.source}`;
   $('cards').innerHTML=rows.map(card).join('')||'<p>조건에 맞는 동료가 없습니다.</p>';
 }

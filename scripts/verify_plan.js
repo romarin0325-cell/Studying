@@ -474,13 +474,13 @@ function planDefenseTestLab(plan, files) {
     game + '/tests/model.test.mjs',
     game + '/tests/report.test.mjs'
   ]);
-  if (changed.some(file => /^(?:defense_test_lab\/(?:src\/(?:model|test-game-adapter)\.js|scripts\/generate-report\.mjs|docs\/BALANCE_(?:EVIDENCE\.json|REPORT_2026-11-30\.md)))$/.test(file))) {
+  if (changed.some(file => /^(?:defense_test_lab\/(?:src\/(?:model|test-game-adapter|verdicts|mechanics)\.js|scripts\/generate-report\.mjs|docs\/BALANCE_(?:EVIDENCE\.json|REPORT\.md)))$/.test(file))) {
     addStep(plan, makeStep(game + ':report', game, 'Verify the committed full-roster balance evidence and report', 'node', [game + '/scripts/generate-report.mjs', '--check']));
   }
   if (product.some(file => /^(?:defense_test_lab\/(?:src\/|lab\.html$|package\.json$|scripts\/build\.mjs$|dist\/StarGardenFullRosterBalanceLab\.html$))/.test(file))) {
     addStep(plan, makeStep(game + ':build', game, 'Verify the independent full-roster balance lab build', 'node', [game + '/scripts/build.mjs', '--check'], { needsInstall: true }));
   }
-  if (product.some(file => /^(?:defense_test_lab\/(?:src\/(?:app\.js|style\.css)|lab\.html$|scripts\/build\.mjs$|dist\/StarGardenFullRosterBalanceLab\.html$|tests\/browser\.mjs$))/.test(file))) {
+  if (product.some(file => /^(?:defense_test_lab\/(?:src\/(?:app|verdicts)\.js|src\/style\.css|lab\.html$|scripts\/build\.mjs$|dist\/StarGardenFullRosterBalanceLab\.html$|tests\/browser\.mjs$))/.test(file))) {
     addBrowserScript(plan, game, game + ':browser', 'Check test-lab filters, evidence details and mobile overflow', game + '/tests/browser.mjs');
   }
 }
