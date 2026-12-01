@@ -1,0 +1,10 @@
+{
+  "name": "star-garden-full-roster-balance-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "report": "node scripts/generate-report.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

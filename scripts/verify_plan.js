@@ -2,8 +2,8 @@
 
 const path = require('path');
 
-const ACTIVE_ROOT_GAMES = Object.freeze(['card', 'shooter', 'survivor', 'defense', 'defense_public']);
-const ALL_GAMES = Object.freeze(['card', 'shooter', 'defense', 'survivor', 'defense_public']);
+const ACTIVE_ROOT_GAMES = Object.freeze(['card', 'shooter', 'survivor', 'defense', 'defense_public', 'defense_test_lab']);
+const ALL_GAMES = Object.freeze(['card', 'shooter', 'defense', 'survivor', 'defense_public', 'defense_test_lab']);
 
 function normalizePath(file) {
   return String(file || '').replace(/\\/g, '/').replace(/^\.\//, '');
@@ -464,6 +464,27 @@ function planDefensePublic(plan, files, currentFiles) {
   if (currentFiles.includes(browser)) addBrowserScript(plan, game, game + ':offline-browser', 'Run the public Star Garden browser scenario', browser);
 }
 
+function planDefenseTestLab(plan, files) {
+  const game = 'defense_test_lab';
+  const changed = files.filter(file => file.startsWith(game + '/'));
+  const product = changed.filter(file => !isDocumentation(file));
+  if (!product.length && !changed.some(file => file === game + '/docs/BALANCE_EVIDENCE.json')) return;
+  addNodeTest(plan, game, game + ':contracts', 'Verify full-roster conditions, comparison evidence and package boundaries', [
+    game + '/tests/boundary.test.mjs',
+    game + '/tests/model.test.mjs',
+    game + '/tests/report.test.mjs'
+  ]);
+  if (changed.some(file => /^(?:defense_test_lab\/(?:src\/(?:model|test-game-adapter)\.js|scripts\/generate-report\.mjs|docs\/BALANCE_(?:EVIDENCE\.json|REPORT_2026-11-30\.md)))$/.test(file))) {
+    addStep(plan, makeStep(game + ':report', game, 'Verify the committed full-roster balance evidence and report', 'node', [game + '/scripts/generate-report.mjs', '--check']));
+  }
+  if (product.some(file => /^(?:defense_test_lab\/(?:src\/|lab\.html$|package\.json$|scripts\/build\.mjs$|dist\/StarGardenFullRosterBalanceLab\.html$))/.test(file))) {
+    addStep(plan, makeStep(game + ':build', game, 'Verify the independent full-roster balance lab build', 'node', [game + '/scripts/build.mjs', '--check'], { needsInstall: true }));
+  }
+  if (product.some(file => /^(?:defense_test_lab\/(?:src\/(?:app\.js|style\.css)|lab\.html$|scripts\/build\.mjs$|dist\/StarGardenFullRosterBalanceLab\.html$|tests\/browser\.mjs$))/.test(file))) {
+    addBrowserScript(plan, game, game + ':browser', 'Check test-lab filters, evidence details and mobile overflow', game + '/tests/browser.mjs');
+  }
+}
+
 function createPlan(changes, options = {}) {
   const files = changePaths(changes);
   const currentFiles = currentChangePaths(changes);
@@ -512,6 +533,7 @@ function createPlan(changes, options = {}) {
   if (shouldPlan('shooter')) planShooter(plan, files, currentFiles);
   if (shouldPlan('defense')) planDefense(plan, files, currentFiles);
   if (shouldPlan('defense_public')) planDefensePublic(plan, files, currentFiles);
+  if (shouldPlan('defense_test_lab')) planDefenseTestLab(plan, files, currentFiles);
   if (shouldPlan('survivor')) planSurvivor(plan, files, currentFiles);
 
   for (const game of plan.detectedGames) {
@@ -530,6 +552,7 @@ function createPlan(changes, options = {}) {
     ...files.filter(file => ALL_GAMES.some(game => file.startsWith(game + '/'))),
     ...files.filter(file => /^card_(?:legacy|astra|lumen)\//.test(file)),
     ...files.filter(file => file.startsWith('card_pixel/game/')),
+    ...files.filter(file => file.startsWith('defense_test_lab/')),
     ...files.filter(file => file.startsWith('card_deepseek/') && !currentFiles.includes(file)),
     ...files.filter(file => file.startsWith('scripts/verify_card_')),
     ...files.filter(file => file === 'scripts/verify_gemini_api_models.js'),
@@ -589,7 +612,7 @@ function fullPlan(game) {
         { needsInstall: true, browsers: ['chromium'] }
       )
     );
-  } else if (game === 'survivor' || game === 'defense' || game === 'defense_public') {
+  } else if (game === 'survivor' || game === 'defense' || game === 'defense_public' || game === 'defense_test_lab') {
     throw new Error('Use the mapped standalone-game checks; a full-suite alias is not defined.');
   }
   plan.needsInstall = true;
