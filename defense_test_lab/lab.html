@@ -10,7 +10,7 @@
   <header>
     <p class="eyebrow">FULL ROSTER TEST · 58 COMPANIONS</p>
     <h1>시험판 밸런스 랩</h1>
-    <p>신규 16명의 발동 조건을 끈 상태·대표 상황·최대 상황으로 나누고, 같은 평타와 필살기 유형 안에서 특성까지 함께 비교합니다.</p>
+    <p>신규 16명의 발동 조건을 끈 상태·대표 상황·최대 상황으로 나눠 실제 전투 엔진으로 측정하고(합성·처치·보스 반격 포함), 같은 평타와 필살기 유형 안에서 완전 상위호환과 등급 역전을 판정합니다.</p>
     <div id="summary" class="summary"></div>
   </header>
   <main>
@@ -21,12 +21,13 @@
       <label>평타<select id="shape"><option value="">전체</option></select></label>
       <label>필살기<select id="skill"><option value="">전체</option></select></label>
       <label class="check"><input id="newOnly" type="checkbox" checked>신규 16명만</label>
+      <label class="check"><input id="risky" type="checkbox">검토 대상만</label>
     </section>
     <p id="status" class="status" role="status"></p>
     <section id="findings" class="findings"></section>
     <section id="cards" class="cards"></section>
   </main>
-  <footer>측정값은 시험판 전투 엔진 · 1성 · 치명타 제외 · 일반 적 5기 · 20초 기준입니다. 지원·제어·경제는 피해에 억지로 합산하지 않습니다.</footer>
+  <footer>측정값은 시험판 전투 엔진 · 1성 · 치명타 제외 · 일반 적 5기(단일 DPS는 1기) · 20초 기준입니다. 지원·제어·보호·경제는 피해에 합산하지 않고 별도 축으로 비교합니다.<details><summary>판정 기준과 한계</summary><div id="method"></div></details></footer>
   <script>/*__DATA__*/</script>
   <script>/*__SCRIPT__*/</script>
 </body>

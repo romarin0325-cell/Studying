@@ -479,6 +479,18 @@ test('full-roster balance lab owns focused contracts, report, build and mobile b
   assert.deepEqual(plan.warnings, []);
 });
 
+test('full-roster balance lab verdict rules re-check the report and the page', () => {
+  const plan = createPlan(changes('defense_test_lab/src/verdicts.js', 'defense_test_lab/docs/BALANCE_REPORT.md'));
+  assert.deepEqual(ids(plan), [
+    'defense_test_lab:browser',
+    'defense_test_lab:build',
+    'defense_test_lab:contracts',
+    'defense_test_lab:report'
+  ]);
+  const mechanics = createPlan(changes('defense_test_lab/src/mechanics.js'));
+  assert.ok(ids(mechanics).includes('defense_test_lab:report'));
+});
+
 function runGit(cwd, args) {
   const result = spawnSync('git', args, { cwd, encoding: 'utf8' });
   assert.equal(result.status, 0, String(result.stderr || result.stdout));
