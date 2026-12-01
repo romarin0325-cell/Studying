@@ -82,3 +82,20 @@ test('one stationary target is within the Ancient Dragon cross and takes normal 
 test('Maid ultimate is classified as global and hits widely separated enemies',()=>{
  const h=hero('avalanche_maid'),a=arena(h,{targets:2});assert.equal(skillType(h),'전체');a.s.enemies[0].progress=100;a.s.enemies[1].progress=1200;const before=a.s.enemies.map(e=>e.hp);assert.equal(castArena(a).ok,true);assert.ok(a.s.enemies.every((e,i)=>e.hp<before[i]));
 });
+
+// Expansion lab: each condition runs the real engine path it names.
+test('expansion conditions: auras, lock, isolation, same rarity, merge, boss kill and boss stun',()=>{
+ const luna=hero('luna'),base=measure(luna);
+ const command=measure(luna,{victoriaCommand:true});assert.ok(Math.abs(command.power/base.power-1.12)<1e-9);assert.ok(command.ok);
+ const lab=measure(luna,{madAura:true});assert.ok(Math.abs(lab.power/base.power-1.25)<1e-9);assert.equal(lab.ok,false);assert.match(lab.reason,/실험장/);
+ const skull=hero('skull_dragon');assert.ok(Math.abs(measure(skull).power/measure(skull,{adjacentAlly:true}).power-1.5)<1e-9);
+ const fox=hero('gumiho');assert.equal(measure(fox,{sameRarity:true}).power/measure(fox).power,2);
+ const tail=hero('blessing_tail'),merged=measure(tail,{mergeEvent:true}),plain=measure(tail);
+ assert.equal(merged.merge.merged,true);assert.ok(Math.abs(merged.skill/plain.skill-2)<1e-9);
+ assert.equal(measure(hero('mimic'),{bossKill:true}).gold,20);
+ const mimicSkill=measure(hero('mimic')).skillGold;assert.ok(mimicSkill>=10&&mimicSkill<=30);
+ const dancer=hero('crystal_dancer');assert.ok(measure(dancer,{boss:true,bossStun:true}).dps>measure(dancer,{boss:true}).dps);
+ assert.ok(measure(hero('luna'),{boss:true,bossStun:true}).dps<measure(hero('luna'),{boss:true}).dps);
+ const o=baselineOptions({victoriaCommand:true,madAura:true,mergeEvent:true,bossKill:true,bossStun:true});
+ for(const key of ['victoriaCommand','madAura','mergeEvent','bossKill','bossStun'])assert.equal(o[key],false,key);
+});

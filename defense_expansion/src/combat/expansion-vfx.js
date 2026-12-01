@@ -163,7 +163,8 @@ export function drawExpansionShot(fx,shot,s,{x,y,angle,t,target=shot.to}){
 const visibleSkillCentre=point=>({x:Math.max(150,Math.min(570,point.x)),y:Math.max(180,Math.min(620,point.y))});
 function skillCentre(skill){
   if(['victoria','archangel'].includes(skill.hero))return {x:360,y:405};
-  if(skill.hero==='mimic'&&skill.origin)return visibleSkillCentre(skill.origin);
+  // The chest opens above Mimic so the companion stays visible under it.
+  if(skill.hero==='mimic'&&skill.origin)return visibleSkillCentre({x:skill.origin.x,y:skill.origin.y-50});
   const targets=skill.targets||[];if(!targets.length)return {x:360,y:405};
   if(['gumiho','crystal_dancer'].includes(skill.hero))return visibleSkillCentre(targets[0]);
   return visibleSkillCentre({x:targets.reduce((n,p)=>n+p.x,0)/targets.length,y:targets.reduce((n,p)=>n+p.y,0)/targets.length});
@@ -232,7 +233,8 @@ export function drawExpansionSkill(fx,skill){
       ctx.save();ctx.globalAlpha*=out*.78;for(let i=0;i<(fx.reduced?5:12);i++){const a=i*Math.PI*2/12+age*1.2,r=size*(.15+.12*(i%2));disk(ctx,c.x+Math.cos(a)*r,c.y-25+Math.sin(a)*r*.5,6,i%2?spec.accent:'#fff0a4');stroke(ctx,[[c.x+Math.cos(a)*r-4,c.y-25+Math.sin(a)*r*.5],[c.x+Math.cos(a)*r+4,c.y-25+Math.sin(a)*r*.5]],'#6d4720',1);}
       if(Number.isInteger(skill.gold)){
         ctx.globalAlpha*=pop;ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#493126';ctx.fillStyle='#fff0a4';
-        const amount=`+${skill.gold}G`,y=c.y-64-pop*18;ctx.strokeText(amount,c.x,y);ctx.fillText(amount,c.x,y);
+        // The amount floats above the chest, or under Mimic when the top road (enemies, cut-in band) is right above.
+        const above=c.y-64-pop*18,amount=`+${skill.gold}G`,y=above<200&&skill.origin?skill.origin.y+62+pop*10:above;ctx.strokeText(amount,c.x,y);ctx.fillText(amount,c.x,y);
       }
       ctx.restore();break;
     }
@@ -244,13 +246,17 @@ export function drawExpansionSkill(fx,skill){
   return true;
 }
 
+const FOX_BAND_Y=262,FOX_BAND_HOLD=1;
 export function expansionSkillEvents(fx,e){
   if(e.type!=='skill'||!EXPANSION_VFX[e.hero])return false;
   // Sequenced ultimates (ur-vfx.js: Victoria, Sakura) draw their own receipts on their own timeline.
   if(urReady(fx,e.hero))return true;
   if(e.hero==='gumiho'){
-    for(const [i,p] of (e.foxShots||[]).entries()){
-      const delay=.15+i*.1,life=delay+.43;
+    // The SR cut-in band covers the top road (above y 262) for about 1.1 s. When a fox fire lands there, the whole
+    // sequence waits for the band so every shot is seen in order.
+    const shots=e.foxShots||[],start=shots.some(p=>p.y<FOX_BAND_Y)?FOX_BAND_HOLD:.15;
+    for(const [i,p] of shots.entries()){
+      const delay=start+i*.1,life=delay+.43;
       fx.add({...p,type:'foxShot',hero:e.hero,origin:e.origin,delay,life,total:life});
     }
     return true;

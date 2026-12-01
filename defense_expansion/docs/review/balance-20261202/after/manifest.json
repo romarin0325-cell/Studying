@@ -1,0 +1,152 @@
+[
+ {
+  "id": "ancient_soul",
+  "mode": "normal",
+  "t": 1.6,
+  "file": "ancient_soul-normal-1_6.jpg"
+ },
+ {
+  "id": "ancient_soul",
+  "mode": "skill",
+  "t": 1,
+  "file": "ancient_soul-skill-1.jpg"
+ },
+ {
+  "id": "ancient_soul",
+  "mode": "skill",
+  "t": 1.6,
+  "file": "ancient_soul-skill-1_6.jpg"
+ },
+ {
+  "id": "victoria",
+  "mode": "normal",
+  "t": 0.8,
+  "file": "victoria-normal-0_8.jpg"
+ },
+ {
+  "id": "mad_scientist",
+  "mode": "normal",
+  "t": 0.8,
+  "file": "mad_scientist-normal-0_8.jpg"
+ },
+ {
+  "id": "sakura",
+  "mode": "normal",
+  "t": 3.6,
+  "file": "sakura-normal-3_6.jpg"
+ },
+ {
+  "id": "sakura",
+  "mode": "skill",
+  "t": 1.2,
+  "file": "sakura-skill-1_2.jpg"
+ },
+ {
+  "id": "sakura",
+  "mode": "skill",
+  "t": 2.2,
+  "file": "sakura-skill-2_2.jpg"
+ },
+ {
+  "id": "gumiho",
+  "mode": "skill",
+  "t": 1.2,
+  "file": "gumiho-skill-1_2.jpg"
+ },
+ {
+  "id": "gumiho",
+  "mode": "skill",
+  "t": 1.6,
+  "file": "gumiho-skill-1_6.jpg"
+ },
+ {
+  "id": "gumiho",
+  "mode": "skill",
+  "t": 2.1,
+  "file": "gumiho-skill-2_1.jpg"
+ },
+ {
+  "id": "archangel",
+  "mode": "normal",
+  "t": 1.4,
+  "file": "archangel-normal-1_4.jpg"
+ },
+ {
+  "id": "archangel",
+  "mode": "skill",
+  "t": 1,
+  "file": "archangel-skill-1.jpg"
+ },
+ {
+  "id": "archangel",
+  "mode": "skill",
+  "t": 1.8,
+  "file": "archangel-skill-1_8.jpg"
+ },
+ {
+  "id": "succubus",
+  "mode": "normal",
+  "t": 3.9,
+  "file": "succubus-normal-3_9.jpg"
+ },
+ {
+  "id": "skull_dragon",
+  "mode": "skill",
+  "t": 1.2,
+  "file": "skull_dragon-skill-1_2.jpg"
+ },
+ {
+  "id": "skull_dragon",
+  "mode": "skill",
+  "t": 2.6,
+  "file": "skull_dragon-skill-2_6.jpg"
+ },
+ {
+  "id": "blessing_tail",
+  "mode": "normal",
+  "t": 1.4,
+  "file": "blessing_tail-normal-1_4.jpg"
+ },
+ {
+  "id": "blessing_tail",
+  "mode": "skill",
+  "t": 1,
+  "file": "blessing_tail-skill-1.jpg"
+ },
+ {
+  "id": "blessing_tail",
+  "mode": "skill",
+  "t": 1.6,
+  "file": "blessing_tail-skill-1_6.jpg"
+ },
+ {
+  "id": "marshmallow",
+  "mode": "normal",
+  "t": 1.4,
+  "file": "marshmallow-normal-1_4.jpg"
+ },
+ {
+  "id": "mimic",
+  "mode": "skill",
+  "t": 1,
+  "file": "mimic-skill-1.jpg"
+ },
+ {
+  "id": "mimic",
+  "mode": "skill",
+  "t": 1.6,
+  "file": "mimic-skill-1_6.jpg"
+ },
+ {
+  "id": "silent_librarian",
+  "mode": "skill",
+  "t": 1,
+  "file": "silent_librarian-skill-1.jpg"
+ },
+ {
+  "id": "silent_librarian",
+  "mode": "skill",
+  "t": 1.6,
+  "file": "silent_librarian-skill-1_6.jpg"
+ }
+]

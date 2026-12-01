@@ -59,6 +59,10 @@ export function arena(h,opt={},draft={}){
  if(o.powerAura)addHelper('ancient_dragon',adjacent.find(cell=>!s.board[cell]));
  if(o.speedAura)addHelper('siren',adjacent.find(cell=>!s.board[cell]));
  // Expansion placement: Victoria on the same row or column (never adjacent), a scientist or a plain ally on a free side.
+ // Victoria and the scientist join the deck as in a real run: the scientist's ultimate lock reads the deck.
+ const deckHelper=hero=>{if(!s.deck.includes(hero))s.deck=[...s.deck,hero];};
+ if(o.victoriaCommand&&id!=='victoria')deckHelper('victoria');
+ if(o.madAura&&id!=='mad_scientist')deckHelper('mad_scientist');
  if(o.victoriaCommand&&id!=='victoria')addHelper('victoria',Array.from({length:25},(_,cell)=>cell).find(cell=>cell!==index&&!s.board[cell]&&!adjacent.includes(cell)&&(Math.floor(cell/5)===Math.floor(index/5)||cell%5===index%5)));
  if(o.madAura&&id!=='mad_scientist')addHelper('mad_scientist',adjacent.find(cell=>!s.board[cell]));
  if(o.adjacentAlly)addHelper('snow_rabbit',adjacent.find(cell=>!s.board[cell]));

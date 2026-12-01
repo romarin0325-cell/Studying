@@ -160,8 +160,9 @@ test('Succubus fourth hit stuns and slows without moving the target',()=>{
     s.meta.succubus={special:1.5};
     land(s,launch(s,u));assert.equal(e.stun,0);assert.equal(e.slowTime,0);
     land(s,launch(s,u));
-    close(e.stun,kind==='boss'?1.2:2.4);close(e.slow,.42);close(e.slowTime,5);close(e.progress,progress);
-    assert.deepEqual(E.liveTraitTokens(s,u),[['2초','2.4초'],['35%','42%']]);
+    // The slow follows the shared enhancement rule like every other slow (0.35 x rank 3 control 1.2 x enhancement 1.5).
+    close(e.stun,kind==='boss'?1.2:2.4);close(e.slow,.63);close(e.slowTime,5);close(e.progress,progress);
+    assert.deepEqual(E.liveTraitTokens(s,u),[['2초','2.4초'],['35%','63%']]);
   }
 });
 
