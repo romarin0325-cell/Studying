@@ -1,0 +1,436 @@
+{
+  "date": "2026-12-03",
+  "experiment": "C:\\Users\\BOMHANA\\Downloads\\게임\\에셋실험\\디펜스\\timeline\\2026-12-03__체리프린스-접합부-재생성__r01",
+  "branch": "codex/defense-main-cherry-neck",
+  "priorCommit": "d731f6b38e556d0cb8b50fb01bdb4f600e60122f",
+  "status": "accepted-reference",
+  "runtimeInstalled": false,
+  "ownerCriteria": "Head size/proportions/height/four-direction consistency stay fixed. Some gloss/fine-line variation is allowed. Retain near candidates even when not final.",
+  "priorOwnerVerdict": {
+    "status": "rejected",
+    "reason": "Fine cut lines and discontinuities remain after alpha-only restoration."
+  },
+  "preferred": "C-clean",
+  "nearCandidates": [
+    "A-clean",
+    "C-protected"
+  ],
+  "allResults": [
+    {
+      "id": "original",
+      "file": "original.png",
+      "sha256": "a2e9832c9e209863ff43ba083a8529c94e0b2782b484514e6a718dce69bbd5bf",
+      "bytes": 629766,
+      "status": "기준 · 접합부 문제 있음",
+      "editedDirections": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "rejected-alpha",
+      "file": "rejected-alpha.png",
+      "sha256": "16ab29b6e1e6556de0e8b265f9e25356156f83cbc62ddd8dd46fd5818ed77869",
+      "bytes": 629711,
+      "status": "rejected · 소유자 실패 판정",
+      "editedDirections": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "A",
+      "file": "candidate-A.png",
+      "sha256": "4bd4888a2fee3d3ece02817ea7a0ab93b04c670d7a7ad1e4c7cf7b0eb06ec7c2",
+      "bytes": 761163,
+      "status": "근접 후보 · 보존",
+      "editedDirections": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "B",
+      "file": "candidate-B.png",
+      "sha256": "8babc2a0444c7a11398caf0caca44248d172931697bf6f0e4f262adad940a271",
+      "bytes": 643961,
+      "status": "근접 후보 · 정면만 시험",
+      "editedDirections": [
+        0
+      ]
+    },
+    {
+      "id": "B-protected",
+      "file": "candidate-B-protected.png",
+      "sha256": "b985d39f28765dfe25dd982ccab8949d777b712b2f709612d0de8e6146ee61f4",
+      "bytes": 631941,
+      "status": "비교 실험 · 정면만",
+      "editedDirections": [
+        0
+      ]
+    },
+    {
+      "id": "C",
+      "file": "candidate-C.png",
+      "sha256": "40be151915bdce30d55852ce7bf729531715caede4eaa3bd614632289cb292d6",
+      "bytes": 728041,
+      "status": "우선 후보 원출력 · 보존",
+      "editedDirections": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "C-protected",
+      "file": "candidate-C-protected.png",
+      "sha256": "a67187757ceff8d6c978dccc36783b9ccbfce3d971362aeeadeb5716ec9eb464",
+      "bytes": 641981,
+      "status": "근접 후보 · 미세주의",
+      "editedDirections": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "A-clean",
+      "file": "candidate-A-clean.png",
+      "sha256": "88764693ee3f56262258e93800556958f722bedc14631674723ce54316b88185",
+      "bytes": 652524,
+      "status": "accepted-reference · 근접 후보",
+      "editedDirections": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "C-clean",
+      "file": "candidate-C-clean.png",
+      "sha256": "09c6312834a7ae476828d9aa02cfb79aa4b80550288fb8504a44a04f75d0f225",
+      "bytes": 636326,
+      "status": "accepted-reference · 우선 후보 · 제품 미설치",
+      "editedDirections": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "generationCalls": [
+    {
+      "tool": "image_gen",
+      "toolOutput": "C:/Users/BOMHANA/.codex/generated_images/01a23727-7afb-71b2-9d09-fe98aa91eb70/exec-b0512b01-fbd9-4ff3-b391-5594f9e3f0fa.png",
+      "toolOutputPath": "C:\\Users\\BOMHANA\\Downloads\\게임\\에셋실험\\디펜스\\timeline\\2026-12-03__체리프린스-접합부-재생성__r01\\native-A.png",
+      "rawSha256": "58a0372019f82480d15ee211c5530b047b643217d41e2fb06f56efce023b0a94",
+      "jobSha256": "92c78c7d5e0acca538f68628b24588663c2f514e2ddbdf29537507a1c2f5a875",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "referenceHashes": [
+        "a2e9832c9e209863ff43ba083a8529c94e0b2782b484514e6a718dce69bbd5bf",
+        "4cffe2e0f1a4fa22cdc0420498fa68e1739e92453d35bc9e9a0ecb0c6b93c533"
+      ],
+      "method": "fresh-four-view",
+      "historical": false,
+      "outputRole": "complete four-direction native painting",
+      "selection": "candidate comparison; no owner approval implied",
+      "normalization": "native full square1254 canvas resampled once to1024 atlas (or512 front cell forB). No alpha or pixel normalization claimed as visual approval."
+    },
+    {
+      "tool": "image_gen",
+      "toolOutput": "C:/Users/BOMHANA/.codex/generated_images/01a23727-7afb-71b2-9d09-fe98aa91eb70/exec-cfca17b1-50f8-4ec2-a0cc-0a8a24d20aff.png",
+      "toolOutputPath": "C:\\Users\\BOMHANA\\Downloads\\게임\\에셋실험\\디펜스\\timeline\\2026-12-03__체리프린스-접합부-재생성__r01\\native-B.png",
+      "rawSha256": "b78906cdd2d385451ae61aeacba027f9a470032912da4d1dbbcd8cda3d7dc654",
+      "jobSha256": "6c5fedaa55192044c8ec987f8f0e42dd731b4d04e4d1fdb15c7272f41e040fd5",
+      "referenceHashes": [
+        "40d245fb898132ead6f44f510f1c4624a0c6fb2e8be705ee53e5a3dad33ccc70",
+        "105ce9fbb9ee30e821277ada30cbc560a3045fd2c2ade4cbb07d815def7dbfe5",
+        "a2e9832c9e209863ff43ba083a8529c94e0b2782b484514e6a718dce69bbd5bf"
+      ],
+      "method": "single-view-regeneration-pilot-outside-four-view-runner",
+      "historical": false,
+      "outputRole": "single front-view contextual pilot, not a finished four-view painting",
+      "selection": "candidate comparison; no owner approval implied",
+      "normalization": "native full square1254 canvas resampled once to1024 atlas (or512 front cell forB). No alpha or pixel normalization claimed as visual approval."
+    },
+    {
+      "tool": "image_gen",
+      "toolOutput": "C:/Users/BOMHANA/.codex/generated_images/01a23727-7afb-71b2-9d09-fe98aa91eb70/exec-b30e6fe1-2dd6-4eea-a04e-02996fa88313.png",
+      "toolOutputPath": "C:\\Users\\BOMHANA\\Downloads\\게임\\에셋실험\\디펜스\\timeline\\2026-12-03__체리프린스-접합부-재생성__r01\\native-C.png",
+      "rawSha256": "b345b20cf94146d5c63256d622e88d84bef823789e4d58203878d66843641c55",
+      "jobSha256": "9bf74901f4d88c63e032905ac331c9f1a3e26e53cacfe0764a5d457bf1386205",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "referenceHashes": [
+        "bc112f8a9e9588432cf5adb70877f0ea6d0bb4342ed556eb1fa5c00336e8d51a",
+        "a2e9832c9e209863ff43ba083a8529c94e0b2782b484514e6a718dce69bbd5bf",
+        "c4eebd66c6a94c000f3bc51ac8b19071d002ae6c7fc774f93282a6b96c4d4067",
+        "a2e9832c9e209863ff43ba083a8529c94e0b2782b484514e6a718dce69bbd5bf",
+        "b866551b37b974943211eefff99fb20cae4954f097cfda469af211f84740ceb1"
+      ],
+      "method": "whole-body-refinement",
+      "historical": false,
+      "outputRole": "complete four-direction native painting",
+      "selection": "candidate comparison; no owner approval implied",
+      "normalization": "native full square1254 canvas resampled once to1024 atlas (or512 front cell forB). No alpha or pixel normalization claimed as visual approval."
+    }
+  ],
+  "visualReview": {
+    "reviewer": "Independent Codex fresh-eye reviewer; not image generator/producer",
+    "inputsActuallyViewed": [
+      "original.png",
+      "rejected-alpha.png",
+      "candidate-A-light.png",
+      "candidate-A-dark.png",
+      "candidate-C-light.png",
+      "candidate-C-dark.png",
+      "candidate-C-protected-light.png",
+      "candidate-C-protected-dark.png",
+      "seams-A.png",
+      "seams-C.png",
+      "seams-C-protected.png"
+    ],
+    "actualSizeEvidence": "Fixed cell/feet64 and96px on both light/dark, enlarged connection crops",
+    "decisions": [
+      {
+        "id": "A",
+        "continuity": "pass",
+        "structure": "No clearly visible head/body/height change; near candidate. Stronger colored contour/metal contrast.",
+        "remaining": "Front underside shadow near235–280,275–282 is slightly heavy."
+      },
+      {
+        "id": "C",
+        "continuity": "pass",
+        "structure": "Closest original face impression and apparent head/body volume, equipment occlusion preserved.",
+        "remaining": "Front gold/brown paint behind collar near219–230,284–298 and292–304,284–297 could be tidier; not an identified cut/discontinuity."
+      },
+      {
+        "id": "C-protected",
+        "continuity": "pass-with-small-caution",
+        "structure": "Main original anatomy fixed; less seamless sharpening transition between new collar and original epaulettes than fullC."
+      }
+    ],
+    "recommendation": "C complete regenerated painting, with A and C-protected retained as near alternatives",
+    "confidence": "moderately high, hidden skull cannot be measured exactly from visible hair/skin",
+    "limitations": [
+      "Prior approx9px eye-height caution remains, not fixed by this repair.",
+      "Not a cumulative17-check pass or owner approval.",
+      "Skin-floodfill height deltas19/46px are explicitly failed probes, not anatomy."
+    ]
+  },
+  "cleanupReviews": "Independent fresh-eye supplemental review of all four clean light/dark pictures confirmed original continuity/structure verdicts, no new cut or hair-tip loss.",
+  "pageValidation": {
+    "checkedAt": "2026-12-02T15:33:03.214Z",
+    "checks": [
+      {
+        "width": 1280,
+        "height": 900,
+        "variants": 7,
+        "uniqueHashes": 7,
+        "crops": 84,
+        "diffPixels": 11478,
+        "sizes": {
+          "left": 512,
+          "right": 512,
+          "sameRow": true
+        },
+        "errors": [],
+        "consoleErrors": [],
+        "external": [],
+        "capture": "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-regen-review-1280.png"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "variants": 7,
+        "uniqueHashes": 7,
+        "crops": 84,
+        "diffPixels": 11478,
+        "sizes": {
+          "left": 180,
+          "right": 180,
+          "sameRow": true
+        },
+        "errors": [],
+        "consoleErrors": [],
+        "external": [],
+        "capture": "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-regen-review-390.png"
+      },
+      {
+        "width": 360,
+        "height": 740,
+        "variants": 7,
+        "uniqueHashes": 7,
+        "crops": 84,
+        "diffPixels": 11478,
+        "sizes": {
+          "left": 165,
+          "right": 165,
+          "sameRow": true
+        },
+        "errors": [],
+        "consoleErrors": [],
+        "external": [],
+        "capture": "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-regen-review-360.png"
+      }
+    ],
+    "scope": "기능 검증만 수행. 후보의 미적 품질과 최종 채택은 별도 판단.",
+    "additionalNineCandidateChecks": {
+      "checkedAt": "2026-12-02T15:38:08.723Z",
+      "scope": "추가 두 이미지와 9개 후보 선택·기본값·레이아웃 검사. 미적 판정은 별도.",
+      "checks": [
+        {
+          "width": 1280,
+          "height": 900,
+          "enabledCandidates": 9,
+          "defaultRight": "C-clean",
+          "addedHashes": [
+            {
+              "id": "A-clean",
+              "sha256": "88764693ee3f56262258e93800556958f722bedc14631674723ce54316b88185"
+            },
+            {
+              "id": "C-clean",
+              "sha256": "09c6312834a7ae476828d9aa02cfb79aa4b80550288fb8504a44a04f75d0f225"
+            }
+          ],
+          "crops": 24,
+          "sizes": {
+            "left": 512,
+            "right": 512,
+            "sameTop": true
+          },
+          "errors": [],
+          "consoleErrors": [],
+          "external": [],
+          "capture": "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-regen-review-1280.png"
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "enabledCandidates": 9,
+          "defaultRight": "C-clean",
+          "addedHashes": [
+            {
+              "id": "A-clean",
+              "sha256": "88764693ee3f56262258e93800556958f722bedc14631674723ce54316b88185"
+            },
+            {
+              "id": "C-clean",
+              "sha256": "09c6312834a7ae476828d9aa02cfb79aa4b80550288fb8504a44a04f75d0f225"
+            }
+          ],
+          "crops": 24,
+          "sizes": {
+            "left": 180,
+            "right": 180,
+            "sameTop": true
+          },
+          "errors": [],
+          "consoleErrors": [],
+          "external": [],
+          "capture": "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-regen-review-390.png"
+        },
+        {
+          "width": 360,
+          "height": 740,
+          "enabledCandidates": 9,
+          "defaultRight": "C-clean",
+          "addedHashes": [
+            {
+              "id": "A-clean",
+              "sha256": "88764693ee3f56262258e93800556958f722bedc14631674723ce54316b88185"
+            },
+            {
+              "id": "C-clean",
+              "sha256": "09c6312834a7ae476828d9aa02cfb79aa4b80550288fb8504a44a04f75d0f225"
+            }
+          ],
+          "crops": 24,
+          "sizes": {
+            "left": 165,
+            "right": 165,
+            "sameTop": true
+          },
+          "errors": [],
+          "consoleErrors": [],
+          "external": [],
+          "capture": "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-regen-review-360.png"
+        }
+      ]
+    },
+    "layoutSmoke": {
+      "checkedAt": "2026-12-02T15:41:58.159Z",
+      "scope": "배치 변경 스모크 검사; 기존 기능 검증 기록 유지.",
+      "checks": [
+        {
+          "width": 1280,
+          "height": 900,
+          "defaultRight": "C-clean",
+          "layout": {
+            "leftTop": 349,
+            "rightTop": 349,
+            "leftWidth": 512,
+            "rightWidth": 512,
+            "visibleHeight": 512
+          },
+          "selectAndDirection": true,
+          "errors": [],
+          "consoleErrors": [],
+          "external": [],
+          "capture": "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-regen-review-1280.png"
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "defaultRight": "C-clean",
+          "layout": {
+            "leftTop": 367,
+            "rightTop": 367,
+            "leftWidth": 180,
+            "rightWidth": 180,
+            "visibleHeight": 180
+          },
+          "selectAndDirection": true,
+          "errors": [],
+          "consoleErrors": [],
+          "external": [],
+          "capture": "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-regen-review-390.png"
+        },
+        {
+          "width": 360,
+          "height": 740,
+          "defaultRight": "C-clean",
+          "layout": {
+            "leftTop": 367,
+            "rightTop": 367,
+            "leftWidth": 165,
+            "rightWidth": 165,
+            "visibleHeight": 165
+          },
+          "selectAndDirection": true,
+          "errors": [],
+          "consoleErrors": [],
+          "external": [],
+          "capture": "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-regen-review-360.png"
+        }
+      ]
+    }
+  },
+  "anatomicalLimits": "Same-grid alpha bounds and iris-color centers are support only. Hidden skull volume is visually estimated. Skin floodfill height19/46px is explicitly invalid. Prior approx9px directional-eye warning remains; no new17-check complete pass is claimed.",
+  "pipelineStage": "A/B actual frozen input and native generation receipts for full-sheet A/C; B single-view pilot separately recorded. Normalized original-grid derivatives, independent checker and fresh-eye comparative review performed. No production G export or new runtime installation claimed.",
+  "productCandidates": {
+    "C": "defense/docs/art/cherry-regeneration-20261203-C.png",
+    "A": "defense/docs/art/cherry-regeneration-20261203-A.png"
+  },
+  "reviewPage": "defense/docs/review/cherry-regeneration-20261203.html"
+}
