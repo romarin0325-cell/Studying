@@ -1,0 +1,917 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "packages": {
+    "dghs-imgutils": "0.19.0",
+    "onnxruntime": "1.31.1",
+    "numpy": "1.26.4",
+    "scikit-image": "0.26.0",
+    "pillow": "13.0.0"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "linux",
+    "packages": [
+      [
+        "anyio",
+        "4.16.0"
+      ],
+      [
+        "bchlib",
+        "2.1.3"
+      ],
+      [
+        "bitmath",
+        "2.1.1"
+      ],
+      [
+        "bracex",
+        "3.2.2"
+      ],
+      [
+        "cachetools",
+        "8.0.0"
+      ],
+      [
+        "certifi",
+        "2026.10.23"
+      ],
+      [
+        "chardet",
+        "4.0.0"
+      ],
+      [
+        "charset-normalizer",
+        "3.5.2"
+      ],
+      [
+        "click",
+        "8.5.1"
+      ],
+      [
+        "cloudpickle",
+        "3.1.2"
+      ],
+      [
+        "colorama",
+        "0.4.6"
+      ],
+      [
+        "deprecation",
+        "2.1.0"
+      ],
+      [
+        "dghs-imgutils",
+        "0.19.0"
+      ],
+      [
+        "emoji",
+        "2.11.1"
+      ],
+      [
+        "filelock",
+        "4.2.9"
+      ],
+      [
+        "flatbuffers",
+        "25.12.19"
+      ],
+      [
+        "fsspec",
+        "2026.9.0"
+      ],
+      [
+        "h11",
+        "0.16.0"
+      ],
+      [
+        "hbutils",
+        "0.14.2"
+      ],
+      [
+        "hf-xet",
+        "1.8.0"
+      ],
+      [
+        "hfutils",
+        "0.15.0"
+      ],
+      [
+        "httpcore2",
+        "2.16.0"
+      ],
+      [
+        "httpx2",
+        "2.16.0"
+      ],
+      [
+        "huggingface_hub",
+        "2.4.0"
+      ],
+      [
+        "idna",
+        "3.20"
+      ],
+      [
+        "imageio",
+        "2.38.1"
+      ],
+      [
+        "joblib",
+        "1.6.0"
+      ],
+      [
+        "lazy-loader",
+        "0.6"
+      ],
+      [
+        "narwhals",
+        "2.28.0"
+      ],
+      [
+        "natsort",
+        "8.4.0"
+      ],
+      [
+        "networkx",
+        "3.7"
+      ],
+      [
+        "numpy",
+        "1.26.4"
+      ],
+      [
+        "onnxruntime",
+        "1.31.1"
+      ],
+      [
+        "opencv-contrib-python",
+        "4.11.0.86"
+      ],
+      [
+        "packaging",
+        "26.3"
+      ],
+      [
+        "pandas",
+        "3.0.6"
+      ],
+      [
+        "piexif",
+        "1.1.3"
+      ],
+      [
+        "pillow",
+        "13.0.0"
+      ],
+      [
+        "pilmoji",
+        "2.0.5"
+      ],
+      [
+        "pip",
+        "25.0.1"
+      ],
+      [
+        "protobuf",
+        "7.36.2"
+      ],
+      [
+        "pyclipper",
+        "1.4.0"
+      ],
+      [
+        "pyparsing",
+        "3.0.9"
+      ],
+      [
+        "pyrfc6266",
+        "1.0.2"
+      ],
+      [
+        "python-dateutil",
+        "4.0.0"
+      ],
+      [
+        "pytimeparse",
+        "1.1.10"
+      ],
+      [
+        "pyyaml",
+        "6.0.3"
+      ],
+      [
+        "random-user-agent",
+        "1.0.1"
+      ],
+      [
+        "requests",
+        "2.34.2"
+      ],
+      [
+        "scikit-image",
+        "0.26.0"
+      ],
+      [
+        "scikit-learn",
+        "1.9.1"
+      ],
+      [
+        "scipy",
+        "1.17.1"
+      ],
+      [
+        "setuptools",
+        "84.2.1"
+      ],
+      [
+        "shapely",
+        "2.2.0"
+      ],
+      [
+        "threadpoolctl",
+        "3.8.0"
+      ],
+      [
+        "tifffile",
+        "2026.3.3"
+      ],
+      [
+        "tokenizers",
+        "0.23.3"
+      ],
+      [
+        "tqdm",
+        "4.70.1"
+      ],
+      [
+        "truststore",
+        "0.10.5"
+      ],
+      [
+        "typing_extensions",
+        "4.16.0"
+      ],
+      [
+        "tzdata",
+        "2026.6"
+      ],
+      [
+        "tzlocal",
+        "5.4.5"
+      ],
+      [
+        "urllib3",
+        "2.8.0"
+      ],
+      [
+        "urlobject",
+        "3.0.0"
+      ],
+      [
+        "wcmatch",
+        "12.0.1"
+      ]
+    ]
+  },
+  "environmentFingerprint": "aaf3f285e8db7c0c377c26389ae59f003ddeef7b8c7c948459e25f697ff00454",
+  "checkerSource": "defense/scripts/art/sd-pipeline/checker.py",
+  "checkerSha256": "7e60e7125c088f8f23faa20d8ceaa09ef1c7ff340db81d2ca679e1969d845c72",
+  "referenceDistribution": {
+    "file": "defense/docs/art/sd-pipeline/reference-cast.json",
+    "generatedAt": "2026-11-07T22:50:20",
+    "sha256": "95a30f3698c00cccbea9f532ecc9b84095bb0dec174764979f730c4e1913ef49",
+    "count": 40
+  },
+  "distribution": {
+    "n_atlases": 40,
+    "front_face_height": {
+      "n": 40,
+      "min": 99.0,
+      "q1": 107.0,
+      "median": 111.5,
+      "q3": 119.0,
+      "iqr": 12.0,
+      "p80": 119.2,
+      "max": 144.0,
+      "mean": 113.525
+    },
+    "face_height_ratio_sideA_front": {
+      "n": 40,
+      "min": 0.882353,
+      "q1": 0.930418,
+      "median": 0.962421,
+      "q3": 0.9852,
+      "iqr": 0.054781,
+      "p80": 1.001835,
+      "max": 1.174312,
+      "mean": 0.968896
+    },
+    "face_height_ratio_sideB_front": {
+      "n": 40,
+      "min": 0.84466,
+      "q1": 0.929045,
+      "median": 0.965453,
+      "q3": 1.0,
+      "iqr": 0.070955,
+      "p80": 1.003478,
+      "max": 1.155963,
+      "mean": 0.965638
+    },
+    "face_height_diff_side_pct": {
+      "n": 40,
+      "min": 0.0,
+      "q1": 0.863943,
+      "median": 0.921659,
+      "q3": 1.886792,
+      "iqr": 1.022849,
+      "p80": 2.096385,
+      "max": 12.903226,
+      "mean": 1.938545
+    },
+    "face_top_diff_sideA": {
+      "n": 40,
+      "min": -25.0,
+      "q1": -7.0,
+      "median": 0.5,
+      "q3": 4.0,
+      "iqr": 11.0,
+      "p80": 4.4,
+      "max": 15.0,
+      "mean": -1.65
+    },
+    "face_top_diff_sideB": {
+      "n": 40,
+      "min": -23.0,
+      "q1": -7.0,
+      "median": 0.0,
+      "q3": 4.25,
+      "iqr": 11.25,
+      "p80": 6.2,
+      "max": 30.0,
+      "mean": -0.55
+    },
+    "foot_diff_back": {
+      "n": 40,
+      "min": -1.0,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "p80": 0.0,
+      "max": 3.0,
+      "mean": 0.1
+    },
+    "foot_diff_sideA": {
+      "n": 40,
+      "min": -24.0,
+      "q1": -1.0,
+      "median": 0.0,
+      "q3": 0.25,
+      "iqr": 1.25,
+      "p80": 1.0,
+      "max": 5.0,
+      "mean": -1.375
+    },
+    "foot_diff_sideB": {
+      "n": 40,
+      "min": -24.0,
+      "q1": -1.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "iqr": 2.0,
+      "p80": 1.0,
+      "max": 6.0,
+      "mean": -1.25
+    },
+    "chin_to_foot_diff_sideA": {
+      "n": 40,
+      "min": -19.0,
+      "q1": -2.25,
+      "median": 3.5,
+      "q3": 11.0,
+      "iqr": 13.25,
+      "p80": 13.0,
+      "max": 25.0,
+      "mean": 4.05
+    },
+    "chin_to_foot_diff_sideB": {
+      "n": 40,
+      "min": -20.0,
+      "q1": -2.25,
+      "median": 3.0,
+      "q3": 10.25,
+      "iqr": 12.5,
+      "p80": 12.0,
+      "max": 26.0,
+      "mean": 3.45
+    },
+    "mirror_lpips_face": {
+      "n": 40,
+      "min": 0.038564,
+      "q1": 0.124472,
+      "median": 0.159427,
+      "q3": 0.269671,
+      "iqr": 0.145198,
+      "p80": 0.31031,
+      "max": 0.467264,
+      "mean": 0.199893
+    },
+    "mirror_lpips_head": {
+      "n": 40,
+      "min": 0.04634,
+      "q1": 0.092857,
+      "median": 0.139498,
+      "q3": 0.181186,
+      "iqr": 0.088329,
+      "p80": 0.184592,
+      "max": 0.320495,
+      "mean": 0.143637
+    },
+    "mirror_ssim_face": {
+      "n": 40,
+      "min": 0.158334,
+      "q1": 0.361745,
+      "median": 0.475761,
+      "q3": 0.556302,
+      "iqr": 0.194557,
+      "p80": 0.599588,
+      "max": 0.82446,
+      "mean": 0.473348
+    },
+    "ccip_front_vs_side": {
+      "n": 80,
+      "min": 0.005832,
+      "q1": 0.017342,
+      "median": 0.023087,
+      "q3": 0.033411,
+      "iqr": 0.016069,
+      "p80": 0.035923,
+      "max": 0.076876,
+      "mean": 0.027049
+    },
+    "ccip_front_back": {
+      "n": 40,
+      "min": 0.034967,
+      "q1": 0.0682,
+      "median": 0.103427,
+      "q3": 0.131182,
+      "iqr": 0.062981,
+      "p80": 0.135701,
+      "max": 0.212258,
+      "mean": 0.103604
+    },
+    "ccip_sideA_sideB": {
+      "n": 40,
+      "min": 0.001475,
+      "q1": 0.003555,
+      "median": 0.006814,
+      "q3": 0.021369,
+      "iqr": 0.017814,
+      "p80": 0.025871,
+      "max": 0.081083,
+      "mean": 0.015245
+    },
+    "ccip_model_same_character_threshold": 0.178475,
+    "front_face_height_outside_median_pm_8pct": [],
+    "thresholds": {
+      "side_front_face_height_ratio": [
+        0.92,
+        1.08
+      ],
+      "sideA_vs_sideB_face_height_diff_pct": 6.0,
+      "side_face_height_diff_definition": "abs(sideA - sideB) / mean(sideA, sideB) * 100",
+      "face_band_top_diff_vs_front_px": 8.0,
+      "foot_line_diff_vs_front_px": 3.0,
+      "mirror_lpips_face_p80": 0.31031,
+      "mirror_lpips_head_p80": 0.184592,
+      "ccip_front_vs_side_p80": 0.035923,
+      "front_face_height_median_pm_frac": 0.08,
+      "percentile_method": "numpy linear, strictly greater than p80",
+      "score": "10 missing front face; 8 per missing side face; 6 per missing head; 4 * how far a side/front face-height ratio sits outside 0.92-1.08, in units of 0.08; 3 * (side face-height % diff - 6) / 6 when that diff exceeds 6; 2 * (|face-top diff| - 8) / 8 per side when |diff| > 8px; 2 * (|foot diff| - 3) / 3 per non-front direction when |diff| > 3px; 1.5 * (face LPIPS - p80) / p80 when face mirror LPIPS exceeds the cast p80; 1.0 * (head LPIPS - p80) / p80 when head mirror LPIPS exceeds its own cast p80; 1.5 * (CCIP - p80) / p80 per front-vs-side CCIP above the cast p80; 2 * (relative face-height distance beyond 8%) / 0.08 when front face height is outside the cast median ±8%. Higher means more review."
+    }
+  },
+  "files": [
+    {
+      "character": "cast-selected-20261108",
+      "group": "workflow-output",
+      "file": "luna.png",
+      "path": "defense/assets/cast-selected-20261108/luna.png",
+      "image_stub": "workflow-output_luna",
+      "original_size": [
+        1024,
+        1024
+      ],
+      "working_size": [
+        1024,
+        1024
+      ],
+      "size_note": null,
+      "directions": {
+        "front": {
+          "face": {
+            "chosen": {
+              "box": [
+                180,
+                189,
+                323,
+                290
+              ],
+              "score": 0.861515,
+              "width": 143,
+              "height": 101,
+              "count": 1
+            },
+            "all": [
+              {
+                "box": [
+                  180,
+                  189,
+                  323,
+                  290
+                ],
+                "score": 0.861515,
+                "width": 143,
+                "height": 101
+              }
+            ],
+            "kind": "face",
+            "expected": true
+          },
+          "head": {
+            "chosen": {
+              "box": [
+                128,
+                76,
+                369,
+                291
+              ],
+              "score": 0.930977,
+              "width": 241,
+              "height": 215,
+              "count": 1
+            },
+            "all": [
+              {
+                "box": [
+                  128,
+                  76,
+                  369,
+                  291
+                ],
+                "score": 0.930977,
+                "width": 241,
+                "height": 215
+              }
+            ],
+            "kind": "head"
+          },
+          "alpha_bbox": [
+            108,
+            77,
+            387,
+            484
+          ],
+          "alpha_width": 279,
+          "alpha_height": 407,
+          "foot_y": 481,
+          "foot_x": 256.95303,
+          "errors": []
+        },
+        "back": {
+          "face": {
+            "chosen": null,
+            "all": [],
+            "kind": "face",
+            "expected": false
+          },
+          "head": {
+            "chosen": null,
+            "all": [],
+            "kind": "head"
+          },
+          "alpha_bbox": [
+            123,
+            77,
+            404,
+            484
+          ],
+          "alpha_width": 281,
+          "alpha_height": 407,
+          "foot_y": 481,
+          "foot_x": 255.483163,
+          "errors": []
+        },
+        "sideA": {
+          "face": {
+            "chosen": {
+              "box": [
+                164,
+                176,
+                254,
+                276
+              ],
+              "score": 0.845137,
+              "width": 90,
+              "height": 100,
+              "count": 1
+            },
+            "all": [
+              {
+                "box": [
+                  164,
+                  176,
+                  254,
+                  276
+                ],
+                "score": 0.845137,
+                "width": 90,
+                "height": 100
+              }
+            ],
+            "kind": "face",
+            "expected": true
+          },
+          "head": {
+            "chosen": {
+              "box": [
+                138,
+                73,
+                387,
+                279
+              ],
+              "score": 0.892516,
+              "width": 249,
+              "height": 206,
+              "count": 1
+            },
+            "all": [
+              {
+                "box": [
+                  138,
+                  73,
+                  387,
+                  279
+                ],
+                "score": 0.892516,
+                "width": 249,
+                "height": 206
+              }
+            ],
+            "kind": "head"
+          },
+          "alpha_bbox": [
+            123,
+            73,
+            410,
+            484
+          ],
+          "alpha_width": 287,
+          "alpha_height": 411,
+          "foot_y": 481,
+          "foot_x": 250.695076,
+          "errors": []
+        },
+        "sideB": {
+          "face": {
+            "chosen": {
+              "box": [
+                261,
+                175,
+                350,
+                278
+              ],
+              "score": 0.859983,
+              "width": 89,
+              "height": 103,
+              "count": 1
+            },
+            "all": [
+              {
+                "box": [
+                  261,
+                  175,
+                  350,
+                  278
+                ],
+                "score": 0.859983,
+                "width": 89,
+                "height": 103
+              }
+            ],
+            "kind": "face",
+            "expected": true
+          },
+          "head": {
+            "chosen": {
+              "box": [
+                120,
+                72,
+                375,
+                280
+              ],
+              "score": 0.899839,
+              "width": 255,
+              "height": 208,
+              "count": 1
+            },
+            "all": [
+              {
+                "box": [
+                  120,
+                  72,
+                  375,
+                  280
+                ],
+                "score": 0.899839,
+                "width": 255,
+                "height": 208
+              }
+            ],
+            "kind": "head"
+          },
+          "alpha_bbox": [
+            103,
+            73,
+            399,
+            484
+          ],
+          "alpha_width": 296,
+          "alpha_height": 411,
+          "foot_y": 481,
+          "foot_x": 261.304924,
+          "errors": []
+        }
+      },
+      "derived": {
+        "face_width": {
+          "front": 143,
+          "sideA": 90,
+          "sideB": 89
+        },
+        "face_height": {
+          "front": 101,
+          "sideA": 100,
+          "sideB": 103
+        },
+        "face_height_ratio_sideA_front": 0.990099,
+        "face_height_ratio_sideB_front": 1.019802,
+        "face_height_diff_sideA_minus_sideB_px": -3,
+        "face_height_diff_side_pct": 2.955665,
+        "face_top": {
+          "front": 189,
+          "sideA": 176,
+          "sideB": 175
+        },
+        "face_bottom": {
+          "front": 290,
+          "sideA": 276,
+          "sideB": 278
+        },
+        "face_top_diff_vs_front": {
+          "sideA": -13,
+          "sideB": -14
+        },
+        "face_bottom_diff_vs_front": {
+          "sideA": -14,
+          "sideB": -12
+        },
+        "head_top": {
+          "front": 76,
+          "back": null,
+          "sideA": 73,
+          "sideB": 72
+        },
+        "head_top_diff_vs_front": {
+          "back": null,
+          "sideA": -3,
+          "sideB": -4
+        },
+        "chin_to_foot": {
+          "front": 191,
+          "sideA": 205,
+          "sideB": 203
+        },
+        "chin_to_foot_diff_vs_front": {
+          "sideA": 14,
+          "sideB": 12
+        },
+        "foot_y": {
+          "front": 481,
+          "back": 481,
+          "sideA": 481,
+          "sideB": 481
+        },
+        "foot_x": {
+          "front": 256.95303,
+          "back": 255.483163,
+          "sideA": 250.695076,
+          "sideB": 261.304924
+        },
+        "foot_diff_vs_front": {
+          "back": 0,
+          "sideA": 0,
+          "sideB": 0
+        },
+        "alpha_height": {
+          "front": 407,
+          "back": 407,
+          "sideA": 411,
+          "sideB": 411
+        },
+        "alpha_bbox": {
+          "front": [
+            108,
+            77,
+            387,
+            484
+          ],
+          "back": [
+            123,
+            77,
+            404,
+            484
+          ],
+          "sideA": [
+            123,
+            73,
+            410,
+            484
+          ],
+          "sideB": [
+            103,
+            73,
+            399,
+            484
+          ]
+        }
+      },
+      "sourceSha256": "9989d6ceaf278f454498b63b3529d50beb4ff2e262e5980f92a5176c4f7c35bd",
+      "mirror": {
+        "pad": 0.15,
+        "note": "side A crop is expanded by 15% of the box on each edge, flipped horizontally, and resized to the side B crop size before LPIPS and grayscale SSIM. The face strip shows the same padded crops at one shared scale and does not apply that resize.",
+        "face": {
+          "sideA_crop": [
+            150,
+            161,
+            268,
+            291
+          ],
+          "sideB_crop": [
+            247,
+            159,
+            364,
+            294
+          ],
+          "lpips": 0.107818,
+          "ssim": 0.523602,
+          "error": null
+        },
+        "head": {
+          "sideA_crop": [
+            100,
+            42,
+            425,
+            310
+          ],
+          "sideB_crop": [
+            81,
+            40,
+            414,
+            312
+          ],
+          "lpips": 0.071662,
+          "ssim": 0.627302,
+          "error": null
+        }
+      },
+      "ccip": {
+        "front_back": 0.159698,
+        "front_sideA": 0.022441,
+        "front_sideB": 0.026849,
+        "sideA_sideB": 0.006605
+      },
+      "cast_face_height": {
+        "front_face_height": 101,
+        "cast_median": 111.5,
+        "ratio_to_median": 0.90583,
+        "band_low": 102.58,
+        "band_high": 120.42,
+        "outside_median_pm_8pct": true
+      },
+      "flags": [
+        "front face height 101px is outside cast median 111.5px ±8%",
+        "missing back head",
+        "sideA face top is -13px vs front",
+        "sideB face top is -14px vs front"
+      ],
+      "review_score": 9.10426,
+      "review_reasons": [
+        "front face height 101px is outside cast median 111.5px ±8%",
+        "missing back head",
+        "sideA face top is -13px vs front",
+        "sideB face top is -14px vs front"
+      ]
+    }
+  ],
+  "meaning": "Detections and perceptual distances are warning signals, not anatomical skull ground truth."
+}

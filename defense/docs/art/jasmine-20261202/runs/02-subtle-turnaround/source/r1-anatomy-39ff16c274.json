@@ -1,0 +1,140 @@
+{
+  "coordinateSpace": "unwarped-512-cell",
+  "rawSha256": "b22607dc9c491afafaddb13d4a0c383b21105f3a22baf7ac2f7a79a944a9a868",
+  "measuredBy": "Codex, direct grid/face inspection, before normalization",
+  "uncertainty": {
+    "skullBoundary": 8,
+    "hiddenBackSkull": 14,
+    "visibleFeatures": 2,
+    "hiddenShouldersHips": 10,
+    "shoeSole": 3,
+    "meaning": "Manual boundary uncertainty in unwarped 512-cell pixels; not confidence intervals."
+  },
+  "exclusions": "hair-hats-ears-horns-ornaments-equipment",
+  "views": [
+    {
+      "skullEllipse": [
+        265,
+        185,
+        155,
+        150,
+        -4
+      ],
+      "chin": [
+        269,
+        260
+      ],
+      "eyeLeft": [
+        236,
+        219
+      ],
+      "eyeRight": [
+        294,
+        211
+      ],
+      "shoulders": [
+        270,
+        278
+      ],
+      "hips": [
+        271,
+        344
+      ],
+      "sole": [
+        268,
+        466
+      ],
+      "outerSleeve": [
+        180,
+        386
+      ],
+      "outerFoot": [
+        268,
+        465
+      ]
+    },
+    {
+      "skullEllipse": [
+        255,
+        188,
+        155,
+        150,
+        0
+      ],
+      "chin": [
+        255,
+        263
+      ],
+      "shoulders": [
+        256,
+        281
+      ],
+      "hips": [
+        256,
+        344
+      ],
+      "sole": [
+        255,
+        467
+      ]
+    },
+    {
+      "skullEllipse": [
+        254,
+        166,
+        144,
+        148,
+        0
+      ],
+      "chin": [
+        209,
+        240
+      ],
+      "eyeLeft": [
+        225,
+        194
+      ],
+      "shoulders": [
+        254,
+        263
+      ],
+      "hips": [
+        260,
+        327
+      ],
+      "sole": [
+        231,
+        453
+      ]
+    },
+    {
+      "skullEllipse": [
+        260,
+        166,
+        144,
+        148,
+        0
+      ],
+      "chin": [
+        292,
+        240
+      ],
+      "eyeRight": [
+        288,
+        192
+      ],
+      "shoulders": [
+        256,
+        263
+      ],
+      "hips": [
+        252,
+        326
+      ],
+      "sole": [
+        283,
+        454
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "scope": "production",
+  "character": "jasmine",
+  "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+  "references": [
+    {
+      "role": "ref:original",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+      "sha256": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f"
+    },
+    {
+      "role": "ref:style",
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp",
+      "sha256": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f"
+    },
+    {
+      "role": "ref:structure",
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png",
+      "sha256": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6"
+    },
+    {
+      "role": "ref:baseline",
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.webp",
+      "sha256": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41"
+    },
+    {
+      "role": "ref:peer:siren",
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/siren.webp",
+      "sha256": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80"
+    },
+    {
+      "role": "ref:peer:luna",
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/luna.webp",
+      "sha256": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2"
+    },
+    {
+      "role": "ref:peer:queen",
+      "file": "/workspace/Studying/defense/assets/cast-v2/queen.webp",
+      "sha256": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1"
+    },
+    {
+      "role": "ref:edit-base",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/source/r1.png",
+      "sha256": "b22607dc9c491afafaddb13d4a0c383b21105f3a22baf7ac2f7a79a944a9a868"
+    },
+    {
+      "role": "ref:edit-mask",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/03-edit-mask.png",
+      "sha256": "b9dbb6a8c586046e298ad0473b657c940dc6e02563fc37c09541791dddf81f3d"
+    },
+    {
+      "role": "ref:generation:0",
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.png",
+      "sha256": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0"
+    },
+    {
+      "role": "ref:generation:1",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/frozen-style-front.png",
+      "sha256": "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281"
+    },
+    {
+      "role": "ref:generation:2",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/structure-visible.png",
+      "sha256": "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b"
+    }
+  ],
+  "observations": {
+    "reviewer": "Codex / actual image inspection",
+    "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+    "inputHashes": {
+      "ref:original": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f",
+      "ref:style": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f",
+      "ref:structure": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6",
+      "ref:baseline": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41",
+      "ref:peer:siren": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80",
+      "ref:peer:luna": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2",
+      "ref:peer:queen": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1",
+      "ref:edit-base": "b22607dc9c491afafaddb13d4a0c383b21105f3a22baf7ac2f7a79a944a9a868",
+      "ref:edit-mask": "b9dbb6a8c586046e298ad0473b657c940dc6e02563fc37c09541791dddf81f3d",
+      "ref:generation:0": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0",
+      "ref:generation:1": "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281",
+      "ref:generation:2": "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b"
+    },
+    "observations": {
+      "ref:original": "Current Git memorial: long silver-lilac hair, gold circlet, blue eyes, white off-shoulder gown and sun staff. Initial card illustration absent; this source is explicitly identified.",
+      "ref:style": "Frozen Siren has selective cel shading, navy contour and small internal colored lines. Her profile proportions and costume are not copied.",
+      "ref:structure": "Feminine medium gray mannequin: 160x150 frontal skull, narrower profile, compact torso, small feet, common floor. Geometry observed, not a completed Jasmine rig.",
+      "ref:baseline": "Jasmine retains gentle blue eyes, white-gold gown, flowing lavender hair; profile chin sits higher and white edge fringe weakens dark contour. Left hand staff ownership is visible.",
+      "ref:peer:siren": "Current feminine medium Siren: compact limbs, definite jaw contour, open smile, broad cheeks; different mouth opening must not be mistaken for head size.",
+      "ref:peer:luna": "Current feminine medium Luna: lavender bob inside dark hood, broad cheek envelope, fine definite line; hood excluded from skull.",
+      "ref:peer:queen": "Current feminine medium Queen: long gown and hair, tall circlet excluded from skull, small closed expression, confident outer contour.",
+      "ref:edit-base": "Observed new Jasmine source and explicit black/white edit mask: upper heads/crowns are black and protected; below-neck regions are white. Raw body is too long after fixed skull-scale packing; no pixel warp authorized.",
+      "ref:edit-mask": "Observed new Jasmine source and explicit black/white edit mask: upper heads/crowns are black and protected; below-neck regions are white. Raw body is too long after fixed skull-scale packing; no pixel warp authorized.",
+      "ref:generation:0": "Viewed the exact referenced derivative: fixed-scale current Jasmine / cast face window, frozen frontal style crop, whole medium mannequin, or Git illustration. No anatomical scaling was applied to prepare the comparison.",
+      "ref:generation:1": "Viewed the exact referenced derivative: fixed-scale current Jasmine / cast face window, frozen frontal style crop, whole medium mannequin, or Git illustration. No anatomical scaling was applied to prepare the comparison.",
+      "ref:generation:2": "Viewed the exact referenced derivative: fixed-scale current Jasmine / cast face window, frozen frontal style crop, whole medium mannequin, or Git illustration. No anatomical scaling was applied to prepare the comparison."
+    }
+  }
+}

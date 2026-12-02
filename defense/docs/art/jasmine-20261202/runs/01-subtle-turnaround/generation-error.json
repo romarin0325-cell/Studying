@@ -1,0 +1,6 @@
+{
+  "tool": "image_gen",
+  "imageCreated": false,
+  "error": "referenced_image_paths must contain at most 5 paths",
+  "time": "2026-12-02T07:18:37.911Z"
+}

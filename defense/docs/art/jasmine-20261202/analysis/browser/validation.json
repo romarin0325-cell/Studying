@@ -1,0 +1,150 @@
+{
+  "browser": "Headless desktop Chromium, DPR1; not a physical device",
+  "cases": [
+    {
+      "kind": "offline-comparison",
+      "width": 390,
+      "height": 844,
+      "directions": 4,
+      "modes": 4,
+      "overflow": false,
+      "imagesDecoded": 5,
+      "rotationStartsPaused": true
+    },
+    {
+      "kind": "offline-comparison",
+      "width": 1280,
+      "height": 844,
+      "directions": 4,
+      "modes": 4,
+      "overflow": false,
+      "imagesDecoded": 5,
+      "rotationStartsPaused": true
+    },
+    {
+      "direction": "down",
+      "theme": "night",
+      "facing": "down",
+      "target": {
+        "x": 360,
+        "y": 684
+      },
+      "origin": {
+        "x": 360,
+        "y": 437
+      },
+      "atlasWidth": 1024,
+      "renderer": "production Renderer; controlled engine fixture; no game installation"
+    },
+    {
+      "direction": "up",
+      "theme": "night",
+      "facing": "up",
+      "target": {
+        "x": 360,
+        "y": 142
+      },
+      "origin": {
+        "x": 360,
+        "y": 437
+      },
+      "atlasWidth": 1024,
+      "renderer": "production Renderer; controlled engine fixture; no game installation"
+    },
+    {
+      "direction": "left",
+      "theme": "night",
+      "facing": "left",
+      "target": {
+        "x": 76,
+        "y": 390
+      },
+      "origin": {
+        "x": 360,
+        "y": 437
+      },
+      "atlasWidth": 1024,
+      "renderer": "production Renderer; controlled engine fixture; no game installation"
+    },
+    {
+      "direction": "right",
+      "theme": "night",
+      "facing": "right",
+      "target": {
+        "x": 644,
+        "y": 390
+      },
+      "origin": {
+        "x": 360,
+        "y": 437
+      },
+      "atlasWidth": 1024,
+      "renderer": "production Renderer; controlled engine fixture; no game installation"
+    },
+    {
+      "direction": "down",
+      "theme": "bright",
+      "facing": "down",
+      "target": {
+        "x": 360,
+        "y": 684
+      },
+      "origin": {
+        "x": 360,
+        "y": 437
+      },
+      "atlasWidth": 1024,
+      "renderer": "production Renderer; controlled engine fixture; no game installation"
+    },
+    {
+      "direction": "up",
+      "theme": "bright",
+      "facing": "up",
+      "target": {
+        "x": 360,
+        "y": 142
+      },
+      "origin": {
+        "x": 360,
+        "y": 437
+      },
+      "atlasWidth": 1024,
+      "renderer": "production Renderer; controlled engine fixture; no game installation"
+    },
+    {
+      "direction": "left",
+      "theme": "bright",
+      "facing": "left",
+      "target": {
+        "x": 76,
+        "y": 390
+      },
+      "origin": {
+        "x": 360,
+        "y": 437
+      },
+      "atlasWidth": 1024,
+      "renderer": "production Renderer; controlled engine fixture; no game installation"
+    },
+    {
+      "direction": "right",
+      "theme": "bright",
+      "facing": "right",
+      "target": {
+        "x": 644,
+        "y": 390
+      },
+      "origin": {
+        "x": 360,
+        "y": 437
+      },
+      "atlasWidth": 1024,
+      "renderer": "production Renderer; controlled engine fixture; no game installation"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "sourceAssetInventoryChanged": false,
+  "deliveryHtmlSha256": "1eb3a4172edb17f3210933b3bd9a15d8177de8f03f6a941872ff7262a9a4106f",
+  "finalLabelCheck": "9–11px uses installed WebP, confirmed both viewports; pixels/interaction code unchanged."
+}

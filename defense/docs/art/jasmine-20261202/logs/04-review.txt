@@ -1,0 +1,540 @@
+{
+  "command": "review",
+  "run": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround",
+  "next": "decision",
+  "result": {
+    "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+    "atlasSha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622",
+    "packingSha256": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542",
+    "html": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/review.html",
+      "sha256": "23340ab988bb509708b29e8575e80d1f228c84f750f0e0592d93b6e8b085c58a"
+    },
+    "imageSources": [
+      {
+        "id": "new",
+        "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/atlas.png",
+        "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622",
+        "originalDimensions": [
+          1024,
+          1024
+        ],
+        "preview": "whole square canvas resampled to1024; no accessory-bounds fitting"
+      },
+      {
+        "id": "baseline",
+        "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.webp",
+        "sha256": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41",
+        "originalDimensions": [
+          1024,
+          1024
+        ],
+        "preview": "whole square canvas resampled to1024; no accessory-bounds fitting"
+      },
+      {
+        "id": "style",
+        "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp",
+        "sha256": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f",
+        "originalDimensions": [
+          1024,
+          1024
+        ],
+        "preview": "whole square canvas resampled to1024; no accessory-bounds fitting"
+      },
+      {
+        "id": "structure",
+        "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png",
+        "sha256": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6",
+        "originalDimensions": [
+          1024,
+          1024
+        ],
+        "preview": "whole square canvas resampled to1024; no accessory-bounds fitting"
+      },
+      {
+        "id": "peer-siren",
+        "file": "/workspace/Studying/defense/assets/cast-selected-20261108/siren.webp",
+        "sha256": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80",
+        "originalDimensions": [
+          1024,
+          1024
+        ],
+        "preview": "whole square canvas resampled to1024; no accessory-bounds fitting"
+      },
+      {
+        "id": "peer-luna",
+        "file": "/workspace/Studying/defense/assets/cast-selected-20261108/luna.webp",
+        "sha256": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2",
+        "originalDimensions": [
+          1024,
+          1024
+        ],
+        "preview": "whole square canvas resampled to1024; no accessory-bounds fitting"
+      },
+      {
+        "id": "peer-queen",
+        "file": "/workspace/Studying/defense/assets/cast-v2/queen.webp",
+        "sha256": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1",
+        "originalDimensions": [
+          1024,
+          1024
+        ],
+        "preview": "whole square canvas resampled to1024; no accessory-bounds fitting"
+      }
+    ],
+    "probes": {
+      "style": [
+        {
+          "id": "probe-style-chin",
+          "label": "턱",
+          "rect": {
+            "left": 239,
+            "top": 286,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "id": "probe-style-outerSleeve",
+          "label": "소매·팔",
+          "rect": {
+            "left": 170,
+            "top": 358,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "id": "probe-style-outerFoot",
+          "label": "발·신발",
+          "rect": {
+            "left": 214,
+            "top": 458,
+            "width": 32,
+            "height": 32
+          }
+        }
+      ],
+      "new": [
+        {
+          "id": "probe-new-chin",
+          "label": "턱",
+          "rect": {
+            "left": 242,
+            "top": 265,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "id": "probe-new-outerSleeve",
+          "label": "소매·팔",
+          "rect": {
+            "left": 155,
+            "top": 398,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "id": "probe-new-outerFoot",
+          "label": "발·신발",
+          "rect": {
+            "left": 239,
+            "top": 462,
+            "width": 32,
+            "height": 32
+          }
+        }
+      ]
+    },
+    "geometry": {
+      "rows": [
+        {
+          "direction": "정면 ↓",
+          "headWidth": 157.81,
+          "headHeight": 151.89,
+          "eyeY": 234.345,
+          "chinY": 281.2,
+          "shouldersY": 298.95,
+          "hipsY": 367.01,
+          "headBody": 1.3088419250773589,
+          "torso": 0.4480874316939891,
+          "legs": 0.7438936072157484,
+          "diffs": {
+            "headHeight": 0,
+            "eye": 0,
+            "chin": 0,
+            "shoulders": 0,
+            "hips": 0,
+            "sole": 0.4399999999999977
+          },
+          "warnings": []
+        },
+        {
+          "direction": "후면 ↑",
+          "headWidth": 157.81,
+          "headHeight": 151.89,
+          "eyeY": null,
+          "chinY": 285.14,
+          "shouldersY": 302.9,
+          "hipsY": 368.98,
+          "headBody": 1.2829021002040952,
+          "torso": 0.4350516821383899,
+          "legs": 0.7309236947791165,
+          "diffs": {
+            "headHeight": 0,
+            "eye": null,
+            "chin": 3.9399999999999977,
+            "shoulders": 3.9499999999999886,
+            "hips": 1.9700000000000273,
+            "sole": 0.4399999999999977
+          },
+          "warnings": []
+        },
+        {
+          "direction": "왼쪽 ←",
+          "headWidth": 142.03,
+          "headHeight": 149.92,
+          "eyeY": 234.28,
+          "chinY": 278.66,
+          "shouldersY": 302.34,
+          "hipsY": 362.5,
+          "headBody": 1.3429829242262539,
+          "torso": 0.40128068303095005,
+          "legs": 0.783751334044824,
+          "diffs": {
+            "headHeight": -1.9699999999999989,
+            "eye": -0.06499999999999773,
+            "chin": -2.5399999999999636,
+            "shoulders": 3.3899999999999864,
+            "hips": -4.509999999999991,
+            "sole": -0.12000000000000455
+          },
+          "warnings": []
+        },
+        {
+          "direction": "오른쪽 →",
+          "headWidth": 142.03,
+          "headHeight": 149.92,
+          "eyeY": 231.33,
+          "chinY": 279.66,
+          "shouldersY": 303.34,
+          "hipsY": 363.5,
+          "headBody": 1.3363127001067234,
+          "torso": 0.40128068303095005,
+          "legs": 0.7770811099252936,
+          "diffs": {
+            "headHeight": -1.9699999999999989,
+            "eye": -3.0149999999999864,
+            "chin": -1.5399999999999636,
+            "shoulders": 4.389999999999986,
+            "hips": -3.509999999999991,
+            "sole": -0.11000000000001364
+          },
+          "warnings": []
+        }
+      ],
+      "normalizationIsIndependentProof": false,
+      "meaning": "Measured/inferred geometry can warn; numeric normalization and these estimates cannot automatically pass anatomical head or appearance."
+    },
+    "groups": {
+      "originals": {
+        "sections": [
+          "originals"
+        ],
+        "screenshots": [
+          {
+            "section": "originals",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-originals.png",
+            "sha256": "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af"
+          }
+        ],
+        "boundFiles": [
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/atlas.png",
+            "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/packing.json",
+            "sha256": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542"
+          }
+        ]
+      },
+      "style": {
+        "sections": [
+          "originals",
+          "lines"
+        ],
+        "screenshots": [
+          {
+            "section": "originals",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-originals.png",
+            "sha256": "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af"
+          },
+          {
+            "section": "lines",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-lines.png",
+            "sha256": "b6da378d367f7455749586971035edca43fdb9410746803750e9b8b89c121d6f"
+          }
+        ],
+        "boundFiles": [
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/atlas.png",
+            "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/packing.json",
+            "sha256": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542"
+          }
+        ]
+      },
+      "head": {
+        "sections": [
+          "head"
+        ],
+        "screenshots": [
+          {
+            "section": "head",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-head.png",
+            "sha256": "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14"
+          }
+        ],
+        "boundFiles": [
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/atlas.png",
+            "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/packing.json",
+            "sha256": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542"
+          }
+        ]
+      },
+      "measurements": {
+        "sections": [
+          "body",
+          "head"
+        ],
+        "screenshots": [
+          {
+            "section": "head",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-head.png",
+            "sha256": "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14"
+          },
+          {
+            "section": "body",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-body.png",
+            "sha256": "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe"
+          }
+        ],
+        "boundFiles": [
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/atlas.png",
+            "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/packing.json",
+            "sha256": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542"
+          }
+        ]
+      },
+      "cast": {
+        "sections": [
+          "sizes-64",
+          "sizes-96"
+        ],
+        "screenshots": [
+          {
+            "section": "sizes-64",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-sizes-64.png",
+            "sha256": "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71"
+          },
+          {
+            "section": "sizes-96",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-sizes-96.png",
+            "sha256": "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d"
+          }
+        ],
+        "boundFiles": [
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/atlas.png",
+            "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/packing.json",
+            "sha256": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542"
+          }
+        ]
+      },
+      "four-views": {
+        "sections": [
+          "body"
+        ],
+        "screenshots": [
+          {
+            "section": "body",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-body.png",
+            "sha256": "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe"
+          }
+        ],
+        "boundFiles": [
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/atlas.png",
+            "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/packing.json",
+            "sha256": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542"
+          }
+        ]
+      },
+      "sizes": {
+        "sections": [
+          "sizes-64",
+          "sizes-96"
+        ],
+        "screenshots": [
+          {
+            "section": "sizes-64",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-sizes-64.png",
+            "sha256": "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71"
+          },
+          {
+            "section": "sizes-96",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-sizes-96.png",
+            "sha256": "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d"
+          }
+        ],
+        "boundFiles": [
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/atlas.png",
+            "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/packing.json",
+            "sha256": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542"
+          }
+        ]
+      },
+      "line-samples": {
+        "sections": [
+          "lines"
+        ],
+        "screenshots": [
+          {
+            "section": "lines",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-lines.png",
+            "sha256": "b6da378d367f7455749586971035edca43fdb9410746803750e9b8b89c121d6f"
+          }
+        ],
+        "boundFiles": [
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/atlas.png",
+            "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/packing.json",
+            "sha256": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542"
+          }
+        ]
+      },
+      "portrait": {
+        "sections": [
+          "portrait"
+        ],
+        "screenshots": [
+          {
+            "section": "portrait",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-portrait.png",
+            "sha256": "25c05befd778fbb1607d15feae32a33f93984a04044297118aaf64a1b6d46076"
+          }
+        ],
+        "boundFiles": [
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/atlas.png",
+            "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/packing.json",
+            "sha256": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542"
+          }
+        ]
+      },
+      "independent-audit": {
+        "sections": [
+          "audit"
+        ],
+        "screenshots": [
+          {
+            "section": "audit",
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/capture-audit.png",
+            "sha256": "03bea7a876232a249086ee09554c4e4bbf66e8a7526239ee33d6543234424fd5"
+          }
+        ],
+        "boundFiles": [
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/atlas.png",
+            "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/packing.json",
+            "sha256": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542"
+          }
+        ]
+      },
+      "provenance": {
+        "sections": [],
+        "screenshots": [],
+        "boundFiles": [
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/inputs.json",
+            "sha256": "d0d6382bca6777943a85e7c1fae06c755073c9fc52d4072518f027858288d01d"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/job.json",
+            "sha256": "c6a2969e3a84c42c00dc8d0e60965f9bb5b7b425b57e9df9cbbac977fc0bd625"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/source/r1-generation.json",
+            "sha256": "48bff6270c9224314ae4a65f9abe808c24044d469bb775088d46a48fe9906804"
+          }
+        ]
+      },
+      "package": {
+        "sections": [],
+        "screenshots": [],
+        "boundFiles": [
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/packing.json",
+            "sha256": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542"
+          },
+          {
+            "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-ec969d7b-2aae0f10/webp.webp",
+            "sha256": "0f64c4fb5ccb42fc1e08568ad02ce878fe3b39703b37257b1aa724830c231060"
+          }
+        ]
+      }
+    },
+    "browser": {
+      "checks": [
+        {
+          "width": 390,
+          "offline": true,
+          "unshrunk64and96": true,
+          "allMandatoryChecksVisible": true
+        },
+        {
+          "width": 1280,
+          "offline": true,
+          "unshrunk64and96": true,
+          "allMandatoryChecksVisible": true
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "meaning": "Desktop Chromium CSS viewport checks, not a physical mobile device or automatic artistic approval"
+    }
+  }
+}
+

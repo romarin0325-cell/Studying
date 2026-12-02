@@ -1,0 +1,558 @@
+{
+  "run": "jasmine",
+  "name": "자스민",
+  "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+  "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+  "mode": "production",
+  "files": {
+    "brief": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/brief.json",
+      "sha256": "56501b52c3220c449c3bd7d252789bf6daf9979621b034edf6712b849910bba4",
+      "actual": "56501b52c3220c449c3bd7d252789bf6daf9979621b034edf6712b849910bba4",
+      "valid": true
+    },
+    "ref:original": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+      "sha256": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f",
+      "actual": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f",
+      "valid": true
+    },
+    "ref:style": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp",
+      "sha256": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f",
+      "actual": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f",
+      "valid": true
+    },
+    "ref:structure": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png",
+      "sha256": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6",
+      "actual": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6",
+      "valid": true
+    },
+    "ref:baseline": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.webp",
+      "sha256": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41",
+      "actual": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41",
+      "valid": true
+    },
+    "ref:peer:siren": {
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/siren.webp",
+      "sha256": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80",
+      "actual": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80",
+      "valid": true
+    },
+    "ref:peer:luna": {
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/luna.webp",
+      "sha256": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2",
+      "actual": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2",
+      "valid": true
+    },
+    "ref:peer:queen": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/queen.webp",
+      "sha256": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1",
+      "actual": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1",
+      "valid": true
+    },
+    "ref:generation:0": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.png",
+      "sha256": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0",
+      "actual": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0",
+      "valid": true
+    },
+    "ref:generation:1": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/03-protected-body/source/r1-native.png",
+      "sha256": "09ba989660a8aa0eeefbac64c165d6df542fdf0640c1572b75f01683a79fca0f",
+      "actual": "09ba989660a8aa0eeefbac64c165d6df542fdf0640c1572b75f01683a79fca0f",
+      "valid": true
+    },
+    "ref:generation:2": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/structure-visible.png",
+      "sha256": "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b",
+      "actual": "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b",
+      "valid": true
+    },
+    "ref:generation:3": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/frozen-style-front.png",
+      "sha256": "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281",
+      "actual": "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281",
+      "valid": true
+    },
+    "ref:generation:4": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+      "sha256": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f",
+      "actual": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f",
+      "valid": true
+    },
+    "inputs": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/inputs.json",
+      "sha256": "d0d6382bca6777943a85e7c1fae06c755073c9fc52d4072518f027858288d01d",
+      "actual": "d0d6382bca6777943a85e7c1fae06c755073c9fc52d4072518f027858288d01d",
+      "valid": true
+    },
+    "job": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/job.json",
+      "sha256": "c6a2969e3a84c42c00dc8d0e60965f9bb5b7b425b57e9df9cbbac977fc0bd625",
+      "actual": "c6a2969e3a84c42c00dc8d0e60965f9bb5b7b425b57e9df9cbbac977fc0bd625",
+      "valid": true
+    },
+    "raw": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/source/r1.png",
+      "sha256": "57990cdfac48944be241ffb9caac1e7ea3893703a17fa35813fac4307f82de7f",
+      "actual": "57990cdfac48944be241ffb9caac1e7ea3893703a17fa35813fac4307f82de7f",
+      "valid": true
+    },
+    "nativeOutput": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/source/r1-native.png",
+      "sha256": "57990cdfac48944be241ffb9caac1e7ea3893703a17fa35813fac4307f82de7f",
+      "actual": "57990cdfac48944be241ffb9caac1e7ea3893703a17fa35813fac4307f82de7f",
+      "valid": true
+    },
+    "generation": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/source/r1-generation.json",
+      "sha256": "48bff6270c9224314ae4a65f9abe808c24044d469bb775088d46a48fe9906804",
+      "actual": "48bff6270c9224314ae4a65f9abe808c24044d469bb775088d46a48fe9906804",
+      "valid": true
+    },
+    "anatomy": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/source/r1-anatomy-3fc23c7e1b.json",
+      "sha256": "3fc23c7e1bd1e5e3c331b8639837b30aaa2e397fcb0c9a80fccfa192e6f80a7d",
+      "actual": "3fc23c7e1bd1e5e3c331b8639837b30aaa2e397fcb0c9a80fccfa192e6f80a7d",
+      "valid": true
+    },
+    "atlas": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/atlas.png",
+      "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622",
+      "actual": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622",
+      "valid": true
+    },
+    "webp": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/webp.webp",
+      "sha256": "0f64c4fb5ccb42fc1e08568ad02ce878fe3b39703b37257b1aa724830c231060",
+      "actual": "0f64c4fb5ccb42fc1e08568ad02ce878fe3b39703b37257b1aa724830c231060",
+      "valid": true
+    },
+    "down": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/down.png",
+      "sha256": "62ab29cd6025f0a9b8bc4d9fa7b1c575c0b736d4155c373de4076d03c3d2af7f",
+      "actual": "62ab29cd6025f0a9b8bc4d9fa7b1c575c0b736d4155c373de4076d03c3d2af7f",
+      "valid": true
+    },
+    "up": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/up.png",
+      "sha256": "2f300ffbfa56fbffb4e500347a17b062e005314ed7e74a705521ae7fe94ba9b9",
+      "actual": "2f300ffbfa56fbffb4e500347a17b062e005314ed7e74a705521ae7fe94ba9b9",
+      "valid": true
+    },
+    "left": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/left.png",
+      "sha256": "0b34b5ed7ad69a65cc35b6623bab060b88f4813da8c6cb00558ea7bad8a8f9e3",
+      "actual": "0b34b5ed7ad69a65cc35b6623bab060b88f4813da8c6cb00558ea7bad8a8f9e3",
+      "valid": true
+    },
+    "right": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/right.png",
+      "sha256": "12b7db0ff08c799f10cdd6ec4d5e48e550e32a6de88f3bf3c5a8312eb9d21249",
+      "actual": "12b7db0ff08c799f10cdd6ec4d5e48e550e32a6de88f3bf3c5a8312eb9d21249",
+      "valid": true
+    },
+    "portrait": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/portrait.webp",
+      "sha256": "800c56a9eb54f8475c541116de201123269c911e8407a12664c37474bb6328f7",
+      "actual": "800c56a9eb54f8475c541116de201123269c911e8407a12664c37474bb6328f7",
+      "valid": true
+    },
+    "packing": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/packing.json",
+      "sha256": "03485049383c74aa2063c37b87ad2df7f63faf5fd8230f37e8d0e50b582abd4e",
+      "actual": "03485049383c74aa2063c37b87ad2df7f63faf5fd8230f37e8d0e50b582abd4e",
+      "valid": true
+    },
+    "auditReport": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/audit-report.json",
+      "sha256": "aebf39dabc501c704c077f839ac85c1efa37f71037b00eac21cb318e7a79c0c5",
+      "actual": "aebf39dabc501c704c077f839ac85c1efa37f71037b00eac21cb318e7a79c0c5",
+      "valid": true
+    },
+    "checkerSource": {
+      "file": "/workspace/Studying/defense/scripts/art/sd-pipeline/checker.py",
+      "sha256": "7e60e7125c088f8f23faa20d8ceaa09ef1c7ff340db81d2ca679e1969d845c72",
+      "actual": "7e60e7125c088f8f23faa20d8ceaa09ef1c7ff340db81d2ca679e1969d845c72",
+      "valid": true
+    },
+    "reviewHtml": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/review.html",
+      "sha256": "60a920fa9ea8c66b97a9ef28c74c7debf12f7f5b7b77e902e47dd62c652280dd",
+      "actual": "60a920fa9ea8c66b97a9ef28c74c7debf12f7f5b7b77e902e47dd62c652280dd",
+      "valid": true
+    },
+    "capture:originals": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-originals.png",
+      "sha256": "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af",
+      "actual": "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af",
+      "valid": true
+    },
+    "capture:head": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-head.png",
+      "sha256": "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14",
+      "actual": "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14",
+      "valid": true
+    },
+    "capture:body": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-body.png",
+      "sha256": "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe",
+      "actual": "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe",
+      "valid": true
+    },
+    "capture:sizes-64": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-sizes-64.png",
+      "sha256": "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+      "actual": "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+      "valid": true
+    },
+    "capture:sizes-96": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-sizes-96.png",
+      "sha256": "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d",
+      "actual": "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d",
+      "valid": true
+    },
+    "capture:lines": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-lines.png",
+      "sha256": "3178a60eff38cfef0fe4e16f5b5a235d08b319c0830d5f204ce039e73caf89f0",
+      "actual": "3178a60eff38cfef0fe4e16f5b5a235d08b319c0830d5f204ce039e73caf89f0",
+      "valid": true
+    },
+    "capture:portrait": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-portrait.png",
+      "sha256": "25c05befd778fbb1607d15feae32a33f93984a04044297118aaf64a1b6d46076",
+      "actual": "25c05befd778fbb1607d15feae32a33f93984a04044297118aaf64a1b6d46076",
+      "valid": true
+    },
+    "capture:audit": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-audit.png",
+      "sha256": "b03aea02a397b452c755f83fbf048b6f8f281b1e34beba35c1d35bfae59366b7",
+      "actual": "b03aea02a397b452c755f83fbf048b6f8f281b1e34beba35c1d35bfae59366b7",
+      "valid": true
+    },
+    "reviewEvidence": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/evidence.json",
+      "sha256": "0aaac7c1fea44e79a1f4c7b14e0411969ae9677089f62397635dfe82790727f6",
+      "actual": "0aaac7c1fea44e79a1f4c7b14e0411969ae9677089f62397635dfe82790727f6",
+      "valid": true
+    },
+    "decision": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/decision-5a436ab498.json",
+      "sha256": "5a436ab49862243443a829999a548d05f8dc70eca92caf529320114f2aa8c3d1",
+      "actual": "5a436ab49862243443a829999a548d05f8dc70eca92caf529320114f2aa8c3d1",
+      "valid": true
+    },
+    "releaseManifest": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/manifest.json",
+      "sha256": "32e27d9a81bf2cfebbce9dce83b8db3e45b3ea4bb642f9f0aeadfb3733af4237",
+      "actual": "32e27d9a81bf2cfebbce9dce83b8db3e45b3ea4bb642f9f0aeadfb3733af4237",
+      "valid": true
+    },
+    "export:atlas": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/atlas.png",
+      "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622",
+      "actual": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622",
+      "valid": true
+    },
+    "export:webp": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/webp.webp",
+      "sha256": "0f64c4fb5ccb42fc1e08568ad02ce878fe3b39703b37257b1aa724830c231060",
+      "actual": "0f64c4fb5ccb42fc1e08568ad02ce878fe3b39703b37257b1aa724830c231060",
+      "valid": true
+    },
+    "export:down": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/down.png",
+      "sha256": "62ab29cd6025f0a9b8bc4d9fa7b1c575c0b736d4155c373de4076d03c3d2af7f",
+      "actual": "62ab29cd6025f0a9b8bc4d9fa7b1c575c0b736d4155c373de4076d03c3d2af7f",
+      "valid": true
+    },
+    "export:up": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/up.png",
+      "sha256": "2f300ffbfa56fbffb4e500347a17b062e005314ed7e74a705521ae7fe94ba9b9",
+      "actual": "2f300ffbfa56fbffb4e500347a17b062e005314ed7e74a705521ae7fe94ba9b9",
+      "valid": true
+    },
+    "export:left": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/left.png",
+      "sha256": "0b34b5ed7ad69a65cc35b6623bab060b88f4813da8c6cb00558ea7bad8a8f9e3",
+      "actual": "0b34b5ed7ad69a65cc35b6623bab060b88f4813da8c6cb00558ea7bad8a8f9e3",
+      "valid": true
+    },
+    "export:right": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/right.png",
+      "sha256": "12b7db0ff08c799f10cdd6ec4d5e48e550e32a6de88f3bf3c5a8312eb9d21249",
+      "actual": "12b7db0ff08c799f10cdd6ec4d5e48e550e32a6de88f3bf3c5a8312eb9d21249",
+      "valid": true
+    },
+    "export:portrait": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/portrait.webp",
+      "sha256": "800c56a9eb54f8475c541116de201123269c911e8407a12664c37474bb6328f7",
+      "actual": "800c56a9eb54f8475c541116de201123269c911e8407a12664c37474bb6328f7",
+      "valid": true
+    }
+  },
+  "stages": [
+    {
+      "id": "inputs",
+      "title": "A · 원화·규격 확정",
+      "status": "pass",
+      "signature": "cbd0467e8b777b1accf138f9da6b876e3870fea84aa9b3a752d3bfb4c7a3bb5d",
+      "reasons": [],
+      "missing": [],
+      "changed": [],
+      "receipt": {
+        "signature": "cbd0467e8b777b1accf138f9da6b876e3870fea84aa9b3a752d3bfb4c7a3bb5d",
+        "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+        "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+        "outcome": "pass",
+        "reasons": [],
+        "detail": {
+          "kind": "operator-vision-review",
+          "reviewer": "Codex / actual image inspection"
+        },
+        "at": "2026-12-02T07:27:37.453Z"
+      }
+    },
+    {
+      "id": "generation",
+      "title": "B · 새 생성물 수집",
+      "status": "pass",
+      "signature": "3960fda4b52f760620d826051c85da2134bbc5ed999a56c3bee2873ccc8c4b27",
+      "reasons": [],
+      "missing": [],
+      "changed": [],
+      "receipt": {
+        "signature": "3960fda4b52f760620d826051c85da2134bbc5ed999a56c3bee2873ccc8c4b27",
+        "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+        "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+        "outcome": "pass",
+        "reasons": [],
+        "detail": {
+          "method": "whole-body-refinement",
+          "historical": false
+        },
+        "at": "2026-12-02T07:29:28.477Z"
+      }
+    },
+    {
+      "id": "anatomy",
+      "title": "C · 생성 원본 측정",
+      "status": "pass",
+      "signature": "ec33ef11181d76f6516d4d7474d8bae57c5c8cf7c61f59540a3d4026dc9c86b4",
+      "reasons": [],
+      "missing": [],
+      "changed": [],
+      "receipt": {
+        "signature": "ec33ef11181d76f6516d4d7474d8bae57c5c8cf7c61f59540a3d4026dc9c86b4",
+        "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+        "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+        "outcome": "pass",
+        "reasons": [],
+        "detail": {
+          "inferred": true,
+          "independentProof": false
+        },
+        "at": "2026-12-02T07:36:27.822Z"
+      }
+    },
+    {
+      "id": "pack",
+      "title": "D · 공통 배율·전처리",
+      "status": "pass",
+      "signature": "1cad4d7f6f997815b918e2a99b09f6bf3e9a0c399c4e4434cb4006c15e296adc",
+      "reasons": [],
+      "missing": [],
+      "changed": [],
+      "receipt": {
+        "signature": "1cad4d7f6f997815b918e2a99b09f6bf3e9a0c399c4e4434cb4006c15e296adc",
+        "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+        "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+        "outcome": "pass",
+        "reasons": [],
+        "detail": {
+          "alphaThreshold": 32,
+          "commonScale": 0.986328125,
+          "visibleWebpChanges": 0
+        },
+        "at": "2026-12-02T07:36:31.104Z"
+      }
+    },
+    {
+      "id": "review",
+      "title": "E · 독립 검사·고정 비교 자료",
+      "status": "pass",
+      "signature": "65beec8ee67ba09a3658759d11a1ec02288416dfdbfc36940c64ceea69526c7b",
+      "reasons": [],
+      "missing": [],
+      "changed": [],
+      "receipt": {
+        "signature": "65beec8ee67ba09a3658759d11a1ec02288416dfdbfc36940c64ceea69526c7b",
+        "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+        "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+        "outcome": "pass",
+        "reasons": [],
+        "detail": {
+          "screenshots": 8,
+          "externalRequests": 0,
+          "pageErrors": 0
+        },
+        "at": "2026-12-02T07:36:44.289Z"
+      }
+    },
+    {
+      "id": "decision",
+      "title": "F · 모든 필수 항목 판정",
+      "status": "pass",
+      "signature": "4560c1d87b672abd414107535fd5113961a136d8dd9d0639726860d47fc4323a",
+      "reasons": [],
+      "missing": [],
+      "changed": [],
+      "receipt": {
+        "signature": "4560c1d87b672abd414107535fd5113961a136d8dd9d0639726860d47fc4323a",
+        "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+        "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+        "outcome": "pass",
+        "reasons": [],
+        "detail": {
+          "checks": 17,
+          "reviewer": "Codex / direct visual review of all eight current captures; not owner approval",
+          "allMandatoryChecksPresent": true
+        },
+        "at": "2026-12-02T14:53:50.717Z"
+      }
+    },
+    {
+      "id": "release",
+      "title": "G · 검수본 패키지",
+      "status": "pass",
+      "signature": "d4e0e6de7d5a652f53193905da20b74b05deb15e098d524ba1306eb02d3a2211",
+      "reasons": [],
+      "missing": [],
+      "changed": [],
+      "receipt": {
+        "signature": "d4e0e6de7d5a652f53193905da20b74b05deb15e098d524ba1306eb02d3a2211",
+        "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+        "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+        "outcome": "pass",
+        "reasons": [],
+        "detail": {
+          "gameApplied": false,
+          "prUpdated": false,
+          "files": 7
+        },
+        "at": "2026-12-02T14:53:50.895Z"
+      }
+    }
+  ],
+  "badFiles": [],
+  "next": null,
+  "eligibleToExport": true,
+  "ready": true,
+  "checks": [
+    {
+      "id": "original-design",
+      "title": "원화의 의상·정체성",
+      "status": "pass",
+      "note": "현재 Git 메모리얼 일러스트와 기존 SD를 대조했다. 은빛 라벤더 곱슬머리, 청보라 눈, 흰금 꽃관·베일·어깨 드레스·태양 지팡이를 보존했다. 최초 카드 원화는 Git에 없어 그 원화를 검수했다고 주장하지 않는다."
+    },
+    {
+      "id": "frozen-style",
+      "title": "공통 화풍 참조",
+      "status": "pass",
+      "note": "동결 세이렌 화풍과 현재 여성형 보통 키 세이렌·루나·여왕 옆에서 확인했다. 흰 의상과 연보라 머리의 재질을 유지하며 국소적으로 채색 윤곽을 사용했다. 짙은 4px 스티커 테두리는 없다."
+    },
+    {
+      "id": "anatomical-head",
+      "title": "실제 머리 크기",
+      "status": "pass",
+      "note": "고정 얼굴창, 실제 눈·턱, 장식 제외 수동 두개골을 함께 보았다. 선택본 정면/후면 높이151.89, 측면149.92px; 추정 오차는 앞·옆±8, 뒤±14px. 현재 게임 WebP 대비 검출 얼굴폭132→136, 높이102→103이며 이 검출 상자를 두개골로 간주하지 않는다."
+    },
+    {
+      "id": "face-shape-expression",
+      "title": "얼굴 형태·표정",
+      "status": "pass",
+      "note": "앞머리와 볼 윤곽, 청보라 동공, 진한 윗속눈썹, 작은 닫힌 미소를 확대 관찰했다. 더 넓어진 볼과 눈 형태 변화는 작지만 원본 픽셀 보존은 아니다. 좌우에서 얼굴이 찌그러지거나 표정이 바뀌는 현저한 문제는 보이지 않았다."
+    },
+    {
+      "id": "directional-registration",
+      "title": "상하좌우 신체 정렬",
+      "status": "pass",
+      "note": "같은 전신 배율과 바닥에서 네 방향을 관찰했다. 수동 턱278.66–285.14px, 눈높이 정면 평균234.35/좌234.28/우231.33px. 뒤 턱은 가려진 추정이다. 자동 얼굴 하단 정면-측면차는3px로 줄었다. 머리카락 부피는 정렬 기준으로 사용하지 않았다."
+    },
+    {
+      "id": "body-proportions",
+      "title": "머리 대비 몸·몸통·다리",
+      "status": "pass",
+      "note": "장식 제외 약2.28–2.34등신, 몸통0.40–0.45머리, 골반~바닥0.73–0.78머리이다. 긴 드레스 속 관절은 ±10px 추정이므로 정확한 뼈 실측이 아니다. 02의 긴 몸보다 여성형 보통 구조에 가깝고 네 방향에서 급격한 비율 붕괴는 보이지 않는다."
+    },
+    {
+      "id": "equipment-handedness",
+      "title": "장비의 손·가림",
+      "status": "pass",
+      "note": "지팡이는 해부학적 왼손이다. 정면 화면 오른쪽, 후면 화면 왼쪽, 왼쪽을 볼 때 가까운 손, 오른쪽을 볼 때 먼 손으로 연결된다. 오른쪽 시점의 가까운 오른손은 빈 손이다. 단순 좌우복사로 소유손을 바꾸지 않았다."
+    },
+    {
+      "id": "silhouette-perceived-size",
+      "title": "체감 머리·덩치",
+      "status": "pass",
+      "note": "머리카락·왕관·베일을 포함한 체감 부피와 장식 제외 얼굴을 별도로 비교했다. 새 앞머리/관 높이와 곱슬머리 부피도 조금 변했으며 얼굴만 확대됐다고 주장하지 않는다. 64/96px에서 같은 체형 캐스트와 과도한 차이는 보이지 않는다."
+    },
+    {
+      "id": "outline-weight",
+      "title": "외곽선의 무게",
+      "status": "pass",
+      "note": "턱, 실제 바깥 소매, 옷단 및 64/96px 밝고 어두운 바닥을 확인했다. 가는 채색 외곽이 이어지고 줄무늬나 굵은 검정 테두리는 없다. 선을 모든 부위에서 굵게 만든 결과는 아니다. 독립 옷단 표본의 흑색환산폭은1.93→1.82px로, 전역 선 두께 증가는 달성 수치로 주장하지 않는다."
+    },
+    {
+      "id": "shading-material",
+      "title": "명암·재질·광택",
+      "status": "pass",
+      "note": "머리의 보라 음영, 흰 천의 부드러운 접힘, 금속 지팡이의 따뜻한 하이라이트를 확인했다. 재질 구분을 유지하며 얼굴 피부가 플라스틱처럼 과도하게 번들거리는 문제는 보이지 않는다."
+    },
+    {
+      "id": "cast-consistency",
+      "title": "다른 동료와 전체 인상",
+      "status": "pass",
+      "note": "현재 세이렌·루나·여왕을 같은 크기로 나란히 보았다. 기존 자스민은 여왕보다 얼굴이 컸으며 모든 동료보다 작았던 것은 아니다. 선택본은 얼굴폭만 소폭 늘려 세이렌·루나와의 차이를 줄였다."
+    },
+    {
+      "id": "game-size-readability",
+      "title": "64·96px의 네 방향",
+      "status": "pass",
+      "note": "현재 capture-sizes-64 및96에서 네 방향을 밝고 어두운 바닥으로 직접 봤다. 눈·얼굴 방향·지팡이가 읽히고 연한 드레스도 실루엣을 유지한다. 이 검토는 고정 실제 크기 렌더이며 모든 실제 게임 UI나 기기 성능의 승인이 아니다."
+    },
+    {
+      "id": "portrait-alignment",
+      "title": "초상화 크기·시각적 중앙",
+      "status": "pass",
+      "note": "250×250 고정 크롭, 중심256,203에서 얼굴과 눈이 안정적으로 보인다. 96px 초상화를 실제로 확인했다. 편성·상점·목록 UI의 설치 검증은 수행했다고 기록하지 않는다."
+    },
+    {
+      "id": "seams-contact",
+      "title": "연결부·형태 품질",
+      "status": "pass",
+      "note": "전신과 확대에서 머리~목~몸, 손~지팡이, 드레스~발 연결을 확인했다. 03 보호 합성에서 발견한 수평 단절이 선택04에는 없다. 03은 실패 상태 그대로 남겼다."
+    },
+    {
+      "id": "independent-detector",
+      "title": "독립 검사 실행·원시 경고",
+      "status": "pass",
+      "note": "현재 아틀라스와 검사 코드·패키지가 일치하는 실제 imgutils/ONNX 측정 및 원시 경고를 연결했습니다. 이 통과는 실행 검증이며 얼굴 크기 합격을 뜻하지 않습니다."
+    },
+    {
+      "id": "source-integrity",
+      "title": "원본·입력·수정 이력",
+      "status": "pass",
+      "note": "입력·job·실제 도구 출력의 해시 연결과 단계 순서를 확인했습니다."
+    },
+    {
+      "id": "package-integrity",
+      "title": "전처리·패키지 보존",
+      "status": "pass",
+      "note": "전신 공통 등방 배율·알파32 잘림0·방향 추출·보이는 WebP 픽셀 손실0을 코드로 확인했습니다."
+    }
+  ]
+}

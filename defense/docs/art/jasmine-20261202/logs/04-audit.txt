@@ -1,0 +1,22 @@
+{
+  "command": "audit",
+  "run": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround",
+  "next": "review",
+  "result": {
+    "reused": false,
+    "sourceSha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622",
+    "flags": [
+      "head mirror LPIPS 0.207 > cast p80 0.185",
+      "CCIP front-sideA 0.055 > cast p80 0.036",
+      "CCIP front-sideB 0.051 > cast p80 0.036"
+    ],
+    "packages": {
+      "dghs-imgutils": "0.19.0",
+      "onnxruntime": "1.31.1",
+      "numpy": "1.26.4",
+      "scikit-image": "0.26.0",
+      "pillow": "13.0.0"
+    }
+  }
+}
+

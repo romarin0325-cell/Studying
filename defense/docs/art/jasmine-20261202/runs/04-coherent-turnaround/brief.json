@@ -1,0 +1,85 @@
+{
+  "id": "jasmine",
+  "name": "자스민",
+  "heightClass": "medium",
+  "bodyFrame": "feminine-medium",
+  "original": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+  "style": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp",
+  "structure": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png",
+  "baseline": "/workspace/Studying/defense/assets/cast-v2/jasmine.webp",
+  "identityNotes": "Current Git identity, observed directly: gentle princess with large blue-violet irises, dark aubergine upper lashes, a small quiet closed smile, pale warm skin and soft blush. Long pale lavender/silvery hair, soft side-swept fringe partly covering the forehead, curling locks around the shoulders. White flowers and gold filigree circlet; translucent white veil with restrained gold details. White floor-length dress with off-shoulder flowing sleeves, fine gold accents at chest/waist, small pale shoe tip. Preserve calm dignity and the recognizable delicate smile; avoid replacing it with an exuberant generic expression. The current Git memorial illustration is the available full illustration, not the missing original card PNG. Current SD is the primary construction reference. Feminine medium frame: narrow stance, small hands/feet, short torso/legs under the gown. No exaggerated baby head, no extra skin, no new costume.\n",
+  "equipmentNotes": "Jasmine holds her physical gold sun/flower staff in her anatomical LEFT hand. Front: staff on viewer right. Back: staff on viewer left. Facing screen LEFT: left arm is near the viewer and grips the staff in front of the body. Facing screen RIGHT: left arm is far from the viewer, the shaft stays visible ahead of the body while the near right empty hand hangs relaxed. The empty right hand is gently open. Preserve the orb with gold petal ring, long pale-metal/gold shaft, pointed gold ferrule. Shaft must pass through one closed grip, not float or switch hands. Veil/circlet attachments wrap the same skull in all views; no mirrored redesign.\n",
+  "portraitSize": 250,
+  "styleSamples": {
+    "chin": [
+      255,
+      302
+    ],
+    "outerSleeve": [
+      186,
+      374
+    ],
+    "outerFoot": [
+      230,
+      474
+    ]
+  },
+  "peers": [
+    {
+      "id": "siren",
+      "name": "세이렌",
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/siren.webp"
+    },
+    {
+      "id": "luna",
+      "name": "루나",
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/luna.webp"
+    },
+    {
+      "id": "queen",
+      "name": "여왕",
+      "file": "/workspace/Studying/defense/assets/cast-v2/queen.webp"
+    }
+  ],
+  "generationReferences": [
+    {
+      "role": "current game Jasmine identity",
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.png"
+    },
+    {
+      "role": "new native compact body study, not frozen style",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/03-protected-body/source/r1-native.png"
+    },
+    {
+      "role": "complete actual compact body/head structure on a pale background",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/structure-visible.png"
+    },
+    {
+      "role": "frozen FRONT-only rendering style; not a profile-size template",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/frozen-style-front.png"
+    },
+    {
+      "role": "ORIGINAL design and costume, not adult proportions",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp"
+    }
+  ],
+  "sourceDerivatives": {
+    "structure": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png",
+      "sha256": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6",
+      "operation": "Whole guide flatten on pale background; geometry unchanged"
+    },
+    "style": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp",
+      "sha256": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f",
+      "operation": "Unscaled top-left512px crop then pale flatten"
+    },
+    "identity": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.webp",
+      "sha256": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41",
+      "operation": "Fixed128,112,256,256 face crop then pale flatten"
+    }
+  },
+  "extraPrompt": "Image1 controls style, Image2 structure, Image3 original design, Image4 previous face identity. These input derivatives are not independent anatomical proof. Preserve tiny individual expression and quiet idle; do not clone a blank mannequin face.",
+  "generationPrompt": "Produce a finished, exceptionally clean transparent square 2x2 four-view sprite atlas of Jasmine, a gentle silver-lavender-haired princess in white and gold. This is a FULL COHERENT REPAINT, not a masked composite. The result must be a single continuous natural painting in each quadrant with no joins or cut seams.\n\nExact references: Image1 is the ORIGINAL current-game Jasmine—her face, blue-violet eyes, gentle closed smile, quiet head tilt, hair/veil/circlet/staff/dress identity must survive. Image2 is a NEW proportion study with the better compact lower body; keep its chin-to-sole proportion but do not treat it as the frozen style master. Image3 is the actual feminine-medium structure: equal anatomical skull volume and stable body landmarks around the four directions. Image4 is the FROZEN front-only line/cel-shading style. Image5 is the current Git full illustration, identity and fabric details only, not adult proportions or background.\n\nMake the correction feel almost invisible next to Image1. The actual face/cheeks should read only a touch fuller (about3%, not a huge baby head); the confident colored edge is only a touch stronger. Preserve the distinctive quiet eyes and small smile. Do not increase crown/hair volume to fake face size. Avoid redesign, stronger makeup, oversized eyes or a different expression. Preserve delicate fine gold detailing and airy lavender curls; match frozen selective cel shading, tiny highlights and finely drawn colored internal lines. Outer navy/aubergine contour about1.8–2.2px per512 cell; no thick sticker edge and absolutely no white halo. White cloth stays white with restrained lavender-gray shadows.\n\nFour directions in exact2x2 order: front/down top-left, back/up top-right, actual left-facing profile bottom-left, actual right-facing profile bottom-right. One camera and ONE character scale. Think of one compact person rotated, with a natural quiet relaxed pose. Nominal512-cell anatomical skull160x150 front/back,144x150 profile, excluding all hair/crown/veil. Chin-to-sole188px (about1.25 skull heights), short torso, short legs hidden under a flowing gown, narrow stance, tiny hands and feet. Maintain this ratio in every view. A side figure may not gain neck or leg length. With all soles aligned at y480, chin approximatelyy292, visible eyes roughlyy244, shoulder jointsy310, hipy375. These are diagnostic guides; do not draw them. A slight front head tilt is allowed without changing skull volume. Back hair must wrap the same skull and torso, not inflate into a larger head. Do not use the adult illustration's long body.\n\nKeep gold-white flower filigree circlet, long curling lavender hair, light translucent veil with gold edge and hanging small diamonds, white off-shoulder floor-length gown and wide flowing sleeves, tiny gold chest/waist ornament, small pale shoe tip. Crown, veil attachment, neckline, dress waist and hem should remain the same physical garment through the turn. Avoid adding decorations. Hair and neck and shoulders join naturally. Hands touch what they hold; fingers remain clean at small size.\n\nThe real sun/flower staff is in anatomical LEFT hand in ALL views. Front viewer-right; back viewer-left. Left-facing profile: near left hand grips shaft in front, other arm behind. Right-facing profile: far left hand grips shaft, near right hand is empty and relaxed. Do not mirror the hand. Preserve gold orb and petal ring, straight continuous pale-metal shaft with gold sections and pointed ferrule at the foot plane. Keep exact equipment ownership and plausible occlusion. No staff through the body, no floating hand, no duplicate shaft.\n\nGenerous transparent gutters and complete figures, no crop, no text, no guide, no ground shadow, no scene. Use image2's compactness and image1's character. Render one harmonious painting, with stable eye/chin heights after ground registration. Inspect at imagined64 and96px on both light and dark: subtle face improvement, consistent quiet silhouette, readable slender contours, not a new character.\n"
+}

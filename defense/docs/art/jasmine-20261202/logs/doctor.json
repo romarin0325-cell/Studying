@@ -1,0 +1,47 @@
+
+> doctor:defense:sd-pipeline
+> node defense/scripts/art/sd-pipeline/doctor.mjs --audit
+
+{
+  "repository": "/workspace/Studying",
+  "frames": [
+    "feminine-short",
+    "feminine-medium",
+    "feminine-tall",
+    "neutral-short",
+    "neutral-medium",
+    "neutral-tall",
+    "masculine-short",
+    "masculine-medium",
+    "masculine-tall"
+  ],
+  "sharp": "0.35.4",
+  "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+  "mandatoryChecks": 17,
+  "stages": [
+    "inputs",
+    "generation",
+    "anatomy",
+    "pack",
+    "review",
+    "decision",
+    "release"
+  ],
+  "imageGenerationCalls": 0,
+  "artisticApproval": false,
+  "audit": {
+    "python": "/workspace/Studying/defense/test-results/sd-pipeline/runtime/.venv/bin/python",
+    "checker": "/workspace/Studying/defense/scripts/art/sd-pipeline/checker.py",
+    "reference": "/workspace/Studying/defense/docs/art/sd-pipeline/reference-cast.json",
+    "cache": "/workspace/Studying/defense/test-results/sd-pipeline/runtime/audit-cache.json",
+    "packages": {
+      "dghs-imgutils": "0.19.0",
+      "onnxruntime": "1.31.1",
+      "numpy": "1.26.4",
+      "scikit-image": "0.26.0",
+      "pillow": "13.0.0"
+    },
+    "referenceCount": 40
+  }
+}
+
