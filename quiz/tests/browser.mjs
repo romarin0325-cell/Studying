@@ -78,11 +78,63 @@ try {
   await loadPage();
   await page.evaluate(() => { localStorage.clear(); });
   await loadPage(true);
-  await page.locator('.hero').waitFor();
+  await page.locator('.practice-grid').waitFor();
   await noOverflow();
   assert.equal(await page.locator('.practice-card').count(), 5);
   await page.screenshot({ path: path.join(shots, 'home-desktop.png'), fullPage: true });
   assert.deepEqual(network, [], 'Offline home must not request remote code, fonts or assets');
+
+  const fullscreen = page.locator('#quiz-fullscreen');
+  assert.equal(await fullscreen.isVisible(), true);
+  if (phone) await fullscreen.tap(); else await fullscreen.click();
+  await page.waitForFunction(() => document.fullscreenElement === document.documentElement);
+  assert.equal(await fullscreen.getAttribute('aria-pressed'), 'true');
+  assert.equal(await fullscreen.getAttribute('aria-label'), '전체 화면 종료');
+  await noOverflow();
+  await page.screenshot({ path: path.join(shots, 'fullscreen-home.png') });
+  if (phone) await fullscreen.tap(); else await fullscreen.click();
+  await page.waitForFunction(() => !document.fullscreenElement);
+  assert.equal(await fullscreen.getAttribute('aria-pressed'), 'false');
+  if (phone) await fullscreen.tap(); else await fullscreen.click();
+  await page.waitForFunction(() => !!document.fullscreenElement);
+  await page.evaluate(() => document.exitFullscreen());
+  await page.waitForFunction(() => document.getElementById('quiz-fullscreen').getAttribute('aria-pressed') === 'false');
+  if (!phone) {
+    // Exercise the optional navigationUI fallback using the real browser API.
+    await page.evaluate(() => {
+      const native = document.documentElement.requestFullscreen;
+      document.documentElement.requestFullscreen = function (options) {
+        if (options) return Promise.reject(new TypeError('options unsupported'));
+        return native.call(this);
+      };
+    });
+    await fullscreen.click();
+    await page.waitForFunction(() => !!document.fullscreenElement);
+    await fullscreen.click();
+    await page.waitForFunction(() => !document.fullscreenElement);
+    await page.evaluate(() => { delete document.documentElement.requestFullscreen; });
+    const prefixed = await page.evaluate(() => typeof document.documentElement.webkitRequestFullscreen === 'function');
+    if (prefixed) {
+      await page.evaluate(() => { document.documentElement.requestFullscreen = undefined; });
+      await fullscreen.click();
+      await page.waitForFunction(() => !!document.fullscreenElement);
+      await fullscreen.click();
+      await page.waitForFunction(() => !document.fullscreenElement);
+      await page.evaluate(() => { delete document.documentElement.requestFullscreen; });
+    }
+    await page.evaluate(() => {
+      document.documentElement.requestFullscreen = undefined;
+      document.documentElement.webkitRequestFullscreen = undefined;
+      document.dispatchEvent(new Event('fullscreenchange'));
+    });
+    assert.equal(await fullscreen.isVisible(), false, 'Unsupported controls reserve no toolbar space');
+    await page.evaluate(() => {
+      delete document.documentElement.requestFullscreen;
+      delete document.documentElement.webkitRequestFullscreen;
+      document.dispatchEvent(new Event('fullscreenchange'));
+    });
+    assert.equal(await fullscreen.isVisible(), true);
+  }
 
   await route('grammar');
   await page.selectOption('#practice-filter', '1');
@@ -115,7 +167,7 @@ try {
   await action('next-question').click();
   await page.waitForFunction(() => App.route === 'result');
   await route('review');
-  assert.ok((await page.locator('#content').innerText()).includes('아직 남아 있는 오답이 없어요'));
+  assert.ok((await page.locator('#content').innerText()).includes('오답이 없습니다.'));
 
   for (const kind of ['vocab', 'collocation', 'grammar']) {
     await route(kind);
@@ -302,6 +354,11 @@ try {
   assert.equal(await page.locator('#api-key').inputValue(), '');
   if (phone) {
     page.on('dialog', dialog => dialog.accept());
+    await page.locator('#api-key').fill('portrait-test-key');
+    await page.locator('#settings-form [type="submit"]').click();
+    await page.route('https://generativelanguage.googleapis.com/**', intercepted => intercepted.fulfill({
+      status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: Array.from({ length: 40 }, (_, i) => `문장 ${i + 1}: 정답의 근거와 보기의 차이를 설명합니다.`).join('\n\n') }] } }] })
+    }));
     const fitDialog = async id => {
       await page.waitForFunction(() => Math.abs(parseFloat(document.documentElement.style.getPropertyValue('--quiz-viewport-height')) - window.visualViewport.height) < 1);
       const box = await page.locator(id).boundingBox();
@@ -339,7 +396,46 @@ try {
         }
       }
       await page.screenshot({ path: path.join(shots, `portrait-${width}-toeic.png`) });
+      const learningState = await page.evaluate(() => JSON.stringify({ id: App.state.session.id, index: App.state.session.index, answers: App.state.session.answers }));
+      await page.locator('#quiz-fullscreen').tap();
+      await page.waitForFunction(() => !!document.fullscreenElement);
       await action('ask-lumi').tap();
+      await page.locator('#chat-input').fill('정답 근거를 설명해 줘');
+      await page.locator('#chat-send').tap();
+      await page.waitForFunction(() => !document.getElementById('chat-send').disabled);
+      for (const height of [280, 320, 420]) {
+        const offsetTop = 120;
+        // A software keyboard can resize only VisualViewport while the layout
+        // viewport and media queries still report 844px. Keep that distinction.
+        await page.evaluate(({ height, offsetTop }) => {
+          const viewport = window.visualViewport;
+          for (const [name, value] of Object.entries({ height, offsetTop, scale: 1 })) Object.defineProperty(viewport, name, { configurable: true, value });
+          viewport.dispatchEvent(new Event('resize'));
+          viewport.dispatchEvent(new Event('scroll'));
+        }, { height, offsetTop });
+        await page.locator('#chat-input').fill('첫 번째 보기의 뜻은 무엇인가요?\n다른 예문도 알려주세요.');
+        const bounds = await page.evaluate(() => {
+          const rect = id => { const r = document.getElementById(id).getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; };
+          const log = document.getElementById('chat-messages');
+          return { layout: innerHeight, input: rect('chat-input'), send: rect('chat-send'), close: document.querySelector('#chat [data-action="close-chat"]').getBoundingClientRect().bottom, logBottom: log.getBoundingClientRect().bottom, scrolls: log.scrollHeight > log.clientHeight };
+        });
+        assert.equal(bounds.layout, 844, 'Keyboard test must leave the layout viewport unchanged');
+        assert.ok(bounds.input.top >= offsetTop && bounds.send.bottom <= offsetTop + height, `Composer stays inside the visible viewport at ${width}×${height}`);
+        assert.ok(bounds.logBottom <= bounds.input.top && bounds.close <= offsetTop + height, 'Messages, composer and close control do not overlap');
+        assert.equal(bounds.scrolls, true, 'Long answers scroll inside the message log');
+        if (height === 280) await page.screenshot({ path: path.join(shots, `portrait-${width}-keyboard-visual-only.png`) });
+      }
+      await page.evaluate(() => {
+        const viewport = window.visualViewport;
+        Object.defineProperty(viewport, 'scale', { configurable: true, value: 1.5 });
+        viewport.dispatchEvent(new Event('resize'));
+      });
+      assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue('--quiz-viewport-height')), '', 'Pinch zoom must not trigger keyboard layout resizing');
+      await page.evaluate(() => {
+        const viewport = window.visualViewport;
+        for (const name of ['height', 'offsetTop', 'scale']) delete viewport[name];
+        viewport.dispatchEvent(new Event('resize'));
+      });
       await page.setViewportSize({ width, height: 500 });
       await fitDialog('#chat');
       await page.locator('#chat-input').fill('보기의 차이를 알려줘');
@@ -349,9 +445,12 @@ try {
       await page.screenshot({ path: path.join(shots, `portrait-${width}-question-compact.png`) });
       await action('close-chat').tap();
       await page.setViewportSize({ width, height: 844 });
+      await page.locator('#quiz-fullscreen').tap();
+      await page.waitForFunction(() => !document.fullscreenElement);
+      assert.equal(await page.evaluate(() => JSON.stringify({ id: App.state.session.id, index: App.state.session.index, answers: App.state.session.answers })), learningState, 'Fullscreen and keyboard changes preserve the active question and answers');
       for (const name of ['grammar-lecture', 'listening-lecture', 'review', 'records', 'settings']) { await route(name); await noOverflow(); }
     }
   }
   assert.deepEqual(errors, []);
-  console.log(`QUIZ browser: ${inMemory ? 'in-memory HTML with a storage double (native file navigation/storage not verified)' : 'offline file'}, all 7 study menus, sequential continuation, reverse review, key settings, export, Gemini context/signatures, same-folder audio, ${phone ? 'portrait touch at 360/390/430px and 500px keyboard viewport' : 'desktop and mobile layout'} passed.`);
+  console.log(`QUIZ browser: ${inMemory ? 'in-memory HTML with a storage double (native file navigation/storage not verified)' : 'offline file'}, fullscreen enter/exit/external exit, all 7 study menus, sequential continuation, reverse review, key settings, export, Gemini context/signatures, same-folder audio, ${phone ? 'portrait touch at 360/390/430px, visual-only keyboard at 280/320/420px, 500px resized viewport' : 'desktop and mobile layout'} passed.`);
 } finally { await browser.close(); if (fixtureDir) await fs.rm(fixtureDir, { recursive: true, force: true }); }
