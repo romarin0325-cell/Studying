@@ -75,6 +75,85 @@ test('reverse vocabulary uses English choices and retains canonical source for e
   }
 });
 
+for (const kind of ['vocab', 'collocation', 'grammar']) test(`${kind} sequential batches continue across reloads and repeat full cycles`, () => {
+  const result = get(`(() => {
+    let state={records:{},daily:{},read:[],session:null,sequence:{}};
+    const expected=QuizCore.banks.${kind}.map(q=>q.id);
+    const batches=[];
+    for(let pass=0;pass<2;pass++) {
+      const ids=[];
+      while(ids.length<expected.length) {
+        const s=QuizCore.makeSequentialSession(state,'${kind}',{count:10});
+        state.session=s;
+        ids.push(...s.questions.map(q=>q.id));
+        for(let i=0;i<s.questions.length;i++){s.index=i;QuizCore.recordAnswer(state,s,s.questions[i].answer);}
+        state=QuizCore.importState(JSON.parse(JSON.stringify({format:'dreamweaver-quiz',version:1,data:state})));
+      }
+      batches.push(ids);
+    }
+    return {expected,batches};
+  })()`);
+  result.batches.forEach(ids => assert.deepEqual(ids, result.expected));
+});
+
+test('sequential checkpoints keep unfinished questions and separate scopes and vocabulary directions', () => {
+  const result = get(`(() => {
+    let state={records:{},daily:{},read:[],session:null};
+    const s=QuizCore.makeSequentialSession(state,'grammar',{filter:'1',count:5});
+    state.session=s;
+    s.index=2;QuizCore.recordAnswer(state,s,s.questions[2].answer);
+    const before=QuizCore.makeSequentialSession(state,'grammar',{filter:'1',count:5}).questions[0].id;
+    s.index=0;QuizCore.recordAnswer(state,s,s.questions[0].answer);
+    state=QuizCore.importState(JSON.parse(JSON.stringify({format:'dreamweaver-quiz',version:1,data:state})));
+    const after=QuizCore.makeSequentialSession(state,'grammar',{filter:'1',count:5}).questions[0].id;
+    const other=QuizCore.makeSequentialSession(state,'grammar',{filter:'2',count:5}).questions[0].id;
+    const forward=QuizCore.makeSequentialSession(state,'vocab',{count:5});
+    forward.questions.forEach((q,i)=>{forward.index=i;QuizCore.recordAnswer(state,forward,q.answer);});
+    const reverse=QuizCore.makeSequentialSession(state,'vocab',{count:5,reverse:true});
+    reverse.questions.forEach((q,i)=>{reverse.index=i;QuizCore.recordAnswer(state,reverse,q.answer);});
+    return {before,after,other,first:forward.questions[0].id,reverseFirst:reverse.questions[0].id,next:QuizCore.makeSequentialSession(state,'vocab',{count:5}).questions[0].id,expectedNext:QuizCore.banks.vocab[5].id,metadata:state.session.sequence};
+  })()`);
+  assert.equal(result.before, 'grammar:1:0');
+  assert.equal(result.after, 'grammar:1:1');
+  assert.equal(result.other, 'grammar:2:0');
+  assert.equal(result.first, result.reverseFirst);
+  assert.equal(result.next, result.expectedNext);
+  assert.equal(result.metadata.filter, '1');
+});
+
+test('reverse vocabulary wrong answers retain direction in result retry, notebook and backups', () => {
+  const result = get(`(() => {
+    const state={records:{},daily:{},read:[],session:null};
+    const s=QuizCore.makeSession('vocab',QuizCore.banks.vocab.slice(0,1),{reverse:true});
+    state.session=s;
+    QuizCore.recordAnswer(state,s,s.questions[0].options.find(x=>x!==s.questions[0].answer));
+    const retry=QuizCore.makeSession('review',s.questions);
+    const restored=QuizCore.importState(JSON.parse(JSON.stringify({format:'dreamweaver-quiz',version:1,data:state})));
+    const notebook=QuizCore.makeSession('review',[QuizCore.questionForReview(QuizCore.banks.vocab[0],restored.records[s.questions[0].id])]);
+    delete state.records[s.questions[0].id].reverse;
+    const legacy=QuizCore.importState(JSON.parse(JSON.stringify({format:'dreamweaver-quiz',version:1,data:state})));
+    return {original:s.questions[0],retry:retry.questions[0],notebook:notebook.questions[0],record:restored.records[s.questions[0].id],legacy:legacy.records[s.questions[0].id]};
+  })()`);
+  for (const q of [result.retry, result.notebook]) {
+    assert.equal(q.reverse, true);
+    assert.equal(q.question, result.original.question);
+    assert.equal(q.answer, result.original.answer);
+    assert.ok(q.options.every(option => /^[a-z -]+$/i.test(option)));
+  }
+  assert.equal(result.record.reverse, true);
+  assert.equal(result.legacy.reverse, true);
+});
+
+test('reverse vocabulary excludes every distractor with the target meaning', () => {
+  const result = get(`(() => {
+    const s=QuizCore.makeSession('vocab',QuizCore.banks.vocab,{reverse:true});
+    const meanings=Object.fromEntries(QuizCore.banks.vocab.map(q=>[q.question,q.answer]));
+    return {ambiguous:s.questions.flatMap(q=>q.options.filter(option=>option!==q.answer&&meanings[option]===q.question)),properly:s.questions.find(q=>q.answer==='properly')};
+  })()`);
+  assert.deepEqual(result.ambiguous, []);
+  assert.equal(result.properly.options.includes('appropriately'), false);
+});
+
 test('damaged imports fail without replacing existing state', () => {
   assert.throws(() => get('QuizCore.importState({format:"cardRpgSave",version:1,data:{}})'));
   assert.throws(() => get('QuizCore.importState({format:"dreamweaver-quiz",version:1,data:{records:{"grammar:1:0":{attempts:-1}},daily:{}}})'));
@@ -143,4 +222,16 @@ test('TOEIC chat contains original passage, all choices, explanation and actual 
     question.options.forEach(option => assert.ok(result.context.context.includes(option)));
   }
   assert.equal(result.context.system, get('QUIZ_DATA.toeicInstruction'));
+});
+
+test('TOEIC AI context numbers choices exactly as displayed, including partial review sessions', () => {
+  const result = get(`(() => {
+    const s=QuizCore.makeSession('toeic',QuizCore.banks.toeic.filter(q=>q.group==='1'),{random:false});
+    s.questions.forEach(q=>{const original=QUIZ_DATA.toeic[0].questions.find(x=>x.id===q.source.id);q.options=[...original.options].reverse();});
+    const full=QuizAI.contextFor(s.questions[0],s).context;
+    const partial={...s,questions:[s.questions[1]]};
+    return {full,partial:QuizAI.contextFor(s.questions[1],partial).context,questions:s.questions};
+  })()`);
+  result.questions.forEach(q => q.options.forEach((option, i) => assert.ok(result.full.includes(`${i + 1}. ${option}`))));
+  result.questions[1].options.forEach((option, i) => assert.ok(result.partial.includes(`${i + 1}. ${option}`)));
 });

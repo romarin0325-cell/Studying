@@ -12,11 +12,12 @@ const App = (() => {
   const descriptions = { vocab: '헷갈리는 단어의 뜻을 선명하게', collocation: '문장 속 자연스러운 단어의 조합', grammar: '문장의 뼈대부터 차근차근', listening: '듣고, 이해하고, 다시 확인하기', toeic: '지문과 함께 푸는 실전 연습' };
   let storageWarning = false;
   const stored = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
-  let state = { records: {}, daily: {}, read: [], session: null };
+  let state = { records: {}, daily: {}, read: [], session: null, sequence: {} };
   const saved = stored(DATA_KEY);
   if (saved) { try { state = QuizCore.importState({ format: 'dreamweaver-quiz', version: 1, data: saved }); } catch { storageWarning = true; } }
   const rawSettings = stored(SETTINGS_KEY) || {};
   let settings = { ...QuizCore.defaults, ...rawSettings };
+  delete settings.audioPath;
   if (!QuizAI.models.some(x => x.id === settings.model)) settings.model = QuizCore.defaults.model;
   if (!['LOW', 'MEDIUM', 'HIGH', 'XHIGH'].includes(settings.thinking)) settings.thinking = 'HIGH';
   let apiKey = settings.rememberKey ? stored(API_KEY) || '' : '';
@@ -29,11 +30,8 @@ const App = (() => {
   let reviewQuery = '';
   let readerInfo = null;
   let readerFocus = null;
-  const audioFiles = new Map();
   let audioEl = null;
   let audioName = '';
-  let audioSource = '';
-  const readyAudio = new Set();
   const assisted = new Set();
   let audioRate = 1;
   let toastTimer;
@@ -53,7 +51,7 @@ const App = (() => {
     catch { toast('브라우저에 기록을 저장할 수 없습니다. 설정에서 기록 파일을 내보내 주세요.'); return false; }
   }
   const save = () => write(DATA_KEY, state);
-  const wrongQuestions = () => QuizCore.all().filter(q => state.records[q.id]?.wrong);
+  const wrongQuestions = () => QuizCore.all().filter(q => state.records[q.id]?.wrong).map(q => QuizCore.questionForReview(q, state.records[q.id]));
   const today = () => state.daily[new Date().toLocaleDateString('en-CA')] || { total: 0, correct: 0 };
   const button = (action, text, cls = 'secondary', attrs = '') => `<button class="${cls}" data-action="${action}" ${attrs}>${text}</button>`;
   const heading = (title, note, eyebrow = 'LEARNING ARCHIVE', actions = '') => `<div class="page-heading"><div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1>${note ? `<p>${note}</p>` : ''}</div>${actions}</div>`;
@@ -100,6 +98,7 @@ const App = (() => {
       : kind === 'toeic' ? [['part5', 'Part 5 · 단문 공란'], ['part6', 'Part 6 · 장문 공란'], ['part7', 'Part 7 · 독해']]
         : kind === 'listening' ? [['2', 'Part 2 · 질의응답'], ['3', 'Part 3 · 대화'], ['4', 'Part 4 · 담화']] : [];
     const pool = QuizCore.pool(kind, setup.filter);
+    const remaining = !setMode && !setup.random ? QuizCore.sequentialPool(state, kind, setup.filter, setup.reverse).questions : pool;
     const filtered = setMode ? filteredSets(kind) : [];
     const records = Object.entries(state.records).filter(([id]) => id.startsWith(kind + ':'));
     return heading(QuizCore.labels[kind], descriptions[kind], 'CHOOSE YOUR PRACTICE', routeButton('home', '기록실', 'quiet'))
@@ -108,8 +107,8 @@ const App = (() => {
         : `<div class="field"><span class="field-label">한 번에 풀 문제</span><div class="segmented" role="group" aria-label="문항 수">${['5', '10', '20', '50', 'all'].map(count => button('set-count', count === 'all' ? '전체' : `${count}문제`, '', `data-value="${count}" aria-pressed="${setup.count === count}"`)).join('')}</div></div>`}
       <div class="field"><span class="field-label">출제 순서</span><div class="segmented" role="group" aria-label="출제 순서">${button('set-order', '랜덤', '', `data-value="random" aria-pressed="${setup.random}"`)}${button('set-order', '순서대로', '', `data-value="ordered" aria-pressed="${!setup.random}"`)}</div></div>
       ${kind === 'vocab' ? `<div class="field"><span class="field-label">문제 방향</span><div class="segmented" role="group" aria-label="문제 방향">${button('set-direction', '단어 → 뜻', '', `data-value="forward" aria-pressed="${!setup.reverse}"`)}${button('set-direction', '뜻 → 단어', '', `data-value="reverse" aria-pressed="${setup.reverse}"`)}</div></div>` : ''}
-      <p class="setup-note">${kind === 'listening' ? '기존 Card 음원을 HTML 옆에 두거나, 기기에서 음원을 선택해 주세요. Part 2는 원본 음원이 필요합니다.' : kind === 'toeic' ? 'Card의 문제·지문·해설을 그대로 담았습니다. 답을 고른 뒤 해설을 읽고 루미에게 질문할 수 있어요.' : '정답을 확인한 뒤 다음 문제로 넘어갑니다. 틀린 문제는 오답 노트에 자동으로 남아요.'}</p>
-      <div class="setup-total"><span>선택한 범위</span><strong>${setMode ? `${filtered.length}세트` : `${pool.length}문항`}</strong></div>${button('start-practice', setMode ? '선택한 세트 풀기' : `${setup.count === 'all' ? pool.length : Math.min(Number(setup.count), pool.length)}문제 시작하기`, 'primary full')}</section>
+      <p class="setup-note">${kind === 'listening' ? '기존 Card와 같이 HTML과 같은 폴더의 음원을 바로 재생합니다. 기존 MP3 파일명을 그대로 유지해 주세요.' : kind === 'toeic' ? 'Card의 문제·지문·해설을 그대로 담았습니다. 답을 고른 뒤 해설을 읽고 루미에게 질문할 수 있어요.' : !setup.random ? '순차 학습은 마지막으로 푼 위치 다음부터 이어집니다. 범위와 단어 문제 방향별로 위치를 기억하며, 끝까지 풀면 다음 회차를 처음부터 시작합니다.' : '정답을 확인한 뒤 다음 문제로 넘어갑니다. 틀린 문제는 오답 노트에 자동으로 남아요.'}</p>
+      <div class="setup-total"><span>선택한 범위${!setMode && !setup.random ? ` · 이번 회차 남은 ${remaining.length}문항` : ''}</span><strong>${setMode ? `${filtered.length}세트` : `${pool.length}문항`}</strong></div>${button('start-practice', setMode ? '선택한 세트 풀기' : `${setup.count === 'all' ? remaining.length : Math.min(Number(setup.count), remaining.length)}문제 시작하기`, 'primary full')}</section>
       <aside class="panel tip-panel"><span class="eyebrow">YOUR PACE, YOUR PRACTICE</span><h3>작게 시작해도 괜찮아요.</h3><p>${kind === 'vocab' ? '단어와 헷갈리는 짝꿍 단어를 비교해 보세요. 왜 다른지 알면 더 오래 기억할 수 있어요.' : kind === 'grammar' ? '헷갈리는 문장에는 이유가 있어요. 풀이 후 연결된 강의를 열어 개념을 다시 확인해 보세요.' : '정답의 근거를 찾고, 헷갈린 선택지를 비교해 보세요. 한 번의 복습이 다음 풀이를 바꿔 줄 거예요.'}</p><div class="mini-stat"><span>풀어 본 문제</span><b>${records.length}문항</b></div><div class="mini-stat"><span>남아 있는 오답</span><b>${records.filter(([, r]) => r.wrong).length}문항</b></div>${kind === 'grammar' ? routeButton('grammar-lecture', '문법 강의 살펴보기') : kind === 'listening' ? routeButton('listening-lecture', '듣기 강의 살펴보기') : ''}</aside></div>`;
   }
   function startPractice() {
@@ -125,11 +124,11 @@ const App = (() => {
       }
       questions = QuizCore.banks[kind].filter(q => q.group === set.value);
       launch(kind, questions, { random: false, title: set.title });
-    } else launch(kind, QuizCore.pool(kind, setup.filter), { count: setup.count, random: setup.random, reverse: kind === 'vocab' && setup.reverse });
+    } else launch(kind, QuizCore.pool(kind, setup.filter), { count: setup.count, random: setup.random, reverse: kind === 'vocab' && setup.reverse, sequential: !setup.random, filter: setup.filter });
   }
   function launch(kind, questions, options = {}) {
     if (state.session && !state.session.complete && Object.keys(state.session.answers).length && !confirm('풀던 연습 대신 새 연습을 시작할까요? 지금까지 채점한 학습·오답 기록은 유지됩니다.')) return;
-    state.session = QuizCore.makeSession(kind, questions, options);
+    state.session = options.sequential ? QuizCore.makeSequentialSession(state, kind, options) : QuizCore.makeSession(kind, questions, options);
     selected = null;
     save();
     go('session');
@@ -144,7 +143,7 @@ const App = (() => {
       + (items.length ? `<div class="lecture-grid">${items.map(x => `<button class="lecture-card" data-action="read-lecture" data-id="${x.id}" data-kind="${listening ? 'listening' : 'grammar'}"><span class="lecture-number">${String(x.id + (listening ? 1 : 0)).padStart(2, '0')}</span><span><strong>${esc(x.title)}</strong><small>${esc(x.subtitle)}</small></span>${state.read.includes(`${listening ? 'listening' : 'grammar'}:${x.id}`) ? '<span class="read-mark">읽음 ✓</span>' : ''}</button>`).join('')}</div>` : empty('검색 결과가 없어요.', '다른 단어나 강의 제목으로 찾아보세요.'));
   }
   function listeningExplanation(set) {
-    return (set.passage ? `<section class="reader-section"><h3>English Script</h3><div class="prose">${esc(set.passage)}</div></section><section class="reader-section"><h3>지문 해석</h3><div class="prose translation">${esc(set.passageKo)}</div></section>` : '<p class="settings-note">이 Part 2 세트는 Card에 음원 파일명과 정답만 등록되어 있습니다. 원본 음원을 들으며 확인해 주세요.</p>')
+    return (set.passage ? `<section class="reader-section"><h3>English Script</h3><div class="prose">${esc(set.passage)}</div></section><section class="reader-section"><h3>지문 해석</h3><div class="prose translation">${esc(set.passageKo)}</div></section>` : '')
       + set.questions.map((q, i) => `<div class="reader-q"><p>${i + 1}. ${esc(q.questionText || '질문을 듣고 가장 적절한 응답을 고르세요.')}</p>${q.questionTextKo ? `<p class="muted">${esc(q.questionTextKo)}</p>` : ''}${(q.options || []).map((opt, oi) => `<p class="${oi === q.answer ? 'answer-key' : 'muted'}">${String.fromCharCode(65 + oi)}. ${esc(opt)}${q.optionsKo?.[oi] ? `<br><small>${esc(q.optionsKo[oi])}</small>` : ''}${oi === q.answer ? ' ✓ 정답' : ''}</p>`).join('')}${!q.options ? `<p class="answer-key">정답: (${String.fromCharCode(65 + q.answer)})</p>` : ''}</div>`).join('');
   }
   function openReader(kind, id) {
@@ -171,42 +170,27 @@ const App = (() => {
   }
   function currentQuestion() { return state.session?.questions[state.session.index]; }
   function audioMarkup(q, inReader = false) {
-    return `<div class="audio-panel"><div class="audio-heading"><span>♬ 원본 음원</span><span>${esc(q.audioFile)}</span></div><div class="audio-mount"></div><p class="audio-status">${audioFiles.has(q.audioFile.normalize('NFC')) ? '선택한 음원을 연결했습니다.' : '음원을 재생하거나 기기에서 파일을 선택해 연결하세요.'}</p><div class="audio-links">${button('pick-audio', '음원 선택', 'quiet')}${button('pick-folder', '폴더 연결', 'quiet')}<label>배속<select class="audio-rate" aria-label="재생 속도">${[.75, 1, 1.25, 1.5].map(n => `<option value="${n}" ${audioRate === n ? 'selected' : ''}>${n}×</option>`).join('')}</select></label></div>${!inReader && QUIZ_DATA.listening[Number(q.group)]?.passage ? button('assist-listening', '스크립트로 연습하기', 'quiet small-btn') : ''}</div>`;
+    return `<div class="audio-panel"><div class="audio-heading"><span>♬ 원본 음원</span><span>${esc(q.audioFile)}</span></div><div class="audio-mount"></div><p class="audio-status">HTML과 같은 폴더의 음원을 재생합니다.</p><div class="audio-links"><label>배속<select class="audio-rate" aria-label="재생 속도">${[.75, 1, 1.25, 1.5].map(n => `<option value="${n}" ${audioRate === n ? 'selected' : ''}>${n}×</option>`).join('')}</select></label></div>${!inReader && QUIZ_DATA.listening[Number(q.group)]?.passage ? button('assist-listening', '스크립트로 연습하기', 'quiet small-btn') : ''}</div>`;
   }
   function mountAudio(filename, parent = $('content')) {
     const mount = parent.querySelector('.audio-mount');
     if (!mount) return;
-    const fileKey = filename.normalize('NFC');
-    const source = audioFiles.get(fileKey) || `${settings.audioPath ? settings.audioPath.replace(/\/$/, '') + '/' : ''}${encodeURIComponent(filename)}`;
-    if (!audioEl || audioName !== filename || source !== audioSource) {
+    if (!audioEl || audioName !== filename) {
       audioEl?.pause();
-      audioEl = new Audio();
+      audioEl = new Audio(filename);
       audioName = filename;
-      audioSource = source;
       audioEl.controls = true;
-      audioEl.preload = 'none';
+      audioEl.preload = 'metadata';
       audioEl.setAttribute('aria-label', filename + ' 재생');
-      audioEl.src = source;
       audioEl.playbackRate = audioRate;
       const element = audioEl;
-      audioEl.addEventListener('loadedmetadata', () => { if (audioEl !== element) return; readyAudio.add(filename); audioStatus('음원 준비 완료. 재생 후 문제를 풀어 보세요.'); enableListening(); });
-      audioEl.addEventListener('error', () => { if (audioEl !== element) return; readyAudio.delete(filename); audioStatus('음원을 열 수 없습니다. 파일명을 확인하거나 기기에서 원본 음원을 선택해 주세요.'); enableListening(); });
-      if (audioFiles.has(fileKey)) audioEl.load();
+      audioEl.addEventListener('loadedmetadata', () => { if (audioEl === element) audioStatus('음원 준비 완료. 원하는 만큼 다시 들을 수 있어요.'); });
+      audioEl.addEventListener('error', () => { if (audioEl === element) audioStatus('음원을 열 수 없습니다. HTML과 같은 폴더에 원본 MP3가 있는지, 파일명이 일치하는지 확인해 주세요.'); });
     }
     mount.appendChild(audioEl);
-    if (readyAudio.has(filename)) audioStatus('음원 준비 완료. 원하는 만큼 다시 들을 수 있어요.');
-    enableListening();
+    if (audioEl.readyState >= 1) audioStatus('음원 준비 완료. 원하는 만큼 다시 들을 수 있어요.');
   }
   function audioStatus(text) { document.querySelectorAll('.audio-status').forEach(el => { el.textContent = text; }); }
-  function canAnswer(q) { return q.kind !== 'listening' || readyAudio.has(q.audioFile) || assisted.has(q.id); }
-  function enableListening() {
-    const q = currentQuestion();
-    if (route !== 'session' || !q || q.kind !== 'listening' || state.session.answers[q.id]) return;
-    document.querySelectorAll('#content .option').forEach(btn => { btn.disabled = !canAnswer(q); });
-    const skip = $('content').querySelector('[data-action="skip-question"]');
-    if (skip) skip.disabled = !canAnswer(q);
-    if ($('check-answer')) $('check-answer').disabled = selected === null || !canAnswer(q);
-  }
   function sessionView() {
     const s = state.session;
     if (!s) return home();
@@ -218,13 +202,13 @@ const App = (() => {
     return `<div class="session-top"><div><span class="eyebrow">${s.complete ? 'REVIEW YOUR ANSWERS' : 'FOCUS ON THIS QUESTION'}</span><h1>${esc(QuizCore.labels[q.kind])}</h1></div><span class="session-count">${s.index + 1} / ${s.questions.length}</span>${routeButton('home', s.complete ? '기록실' : '저장하고 나가기', 'quiet')}</div><div class="progress" aria-label="채점 진행률 ${Math.round(summary.answered / summary.total * 100)}%"><span style="width:${summary.answered / summary.total * 100}%"></span></div>
       <div class="question-layout ${showPassage ? 'has-passage' : ''}">${showPassage ? `<details class="passage-panel" open><summary>${q.kind === 'toeic' ? '지문 · 문제와 함께 읽기' : '스크립트 연습'}</summary><div class="prose">${esc(q.passage)}</div></details>` : ''}<section class="question-panel panel">${q.kind === 'listening' ? audioMarkup(q) : ''}<div class="question-meta"><span class="badge">${q.kind === 'toeic' ? q.part.replace('part', 'PART ') : q.kind === 'listening' ? `PART ${q.part}` : 'PRACTICE'}</span><span>${esc(q.kind === 'vocab' ? '가장 알맞은 ' + (q.reverse ? '단어' : '뜻') + '을 고르세요.' : q.kind === 'collocation' ? '빈칸에 알맞은 표현을 고르세요.' : q.title)}</span></div>
       ${assisted.has(q.id) ? '<p class="settings-note">스크립트를 보며 연습 중입니다.</p>' : ''}<h2 class="question-text ${q.kind === 'vocab' && !q.reverse ? 'word' : ''}">${esc(q.question)}</h2>${q.kind === 'grammar' && q.desc ? `<p class="question-desc">${esc(q.desc)}</p>` : ''}
-      <div class="options" role="group" aria-label="정답 선택">${q.options.map((opt, i) => `<button class="option ${answer ? opt === q.answer ? 'correct' : opt === answer.selected ? 'incorrect' : '' : selected === opt ? 'selected' : ''}" data-action="select-answer" data-index="${i}" aria-pressed="${answer ? answer.selected === opt : selected === opt}" ${answer || !canAnswer(q) ? 'disabled' : ''}><span>${String.fromCharCode(65 + i)}</span><span>${esc(opt)}</span>${answer ? opt === q.answer ? '<em>정답 ✓</em>' : opt === answer.selected ? '<em>내 선택</em>' : '' : ''}</button>`).join('')}</div>${feedback}
-      <div class="session-actions">${answer ? button('previous-question', '이전 문제', 'quiet', s.index === 0 ? 'disabled' : '') : button('skip-question', '건너뛰기', 'quiet', !canAnswer(q) ? 'disabled' : '')}${answer ? button('next-question', summary.answered === summary.total && s.index === summary.total - 1 ? '결과 보기' : s.index === summary.total - 1 ? '남은 문제 풀기' : '다음 문제', 'primary') : button('check-answer', '정답 확인', 'primary', `id="check-answer" ${selected === null || !canAnswer(q) ? 'disabled' : ''}`)}</div><p class="keyboard-hint">숫자 1–4로 선택 · Enter로 정답 확인 / 다음 문제</p></section></div>
+      <div class="options" role="group" aria-label="정답 선택">${q.options.map((opt, i) => `<button class="option ${answer ? opt === q.answer ? 'correct' : opt === answer.selected ? 'incorrect' : '' : selected === opt ? 'selected' : ''}" data-action="select-answer" data-index="${i}" aria-pressed="${answer ? answer.selected === opt : selected === opt}" ${answer ? 'disabled' : ''}><span>${String.fromCharCode(65 + i)}</span><span>${esc(opt)}</span>${answer ? opt === q.answer ? '<em>정답 ✓</em>' : opt === answer.selected ? '<em>내 선택</em>' : '' : ''}</button>`).join('')}</div>${feedback}
+      <div class="session-actions">${answer ? button('previous-question', '이전 문제', 'quiet', s.index === 0 ? 'disabled' : '') : button('skip-question', '건너뛰기', 'quiet')}${answer ? button('next-question', summary.answered === summary.total && s.index === summary.total - 1 ? '결과 보기' : s.index === summary.total - 1 ? '남은 문제 풀기' : '다음 문제', 'primary') : button('check-answer', '정답 확인', 'primary', `id="check-answer" ${selected === null ? 'disabled' : ''}`)}</div><p class="keyboard-hint">숫자 1–4로 선택 · Enter로 정답 확인 / 다음 문제</p></section></div>
       <div class="question-map" aria-label="문제 이동">${s.questions.map((item, i) => `<button data-action="jump-question" data-index="${i}" aria-label="${i + 1}번 ${s.answers[item.id] ? s.answers[item.id].correct ? '정답' : '오답' : '미응답'}" class="${s.answers[item.id] ? s.answers[item.id].correct ? 'done' : 'wrong' : ''}" ${i === s.index ? 'aria-current="step"' : ''}>${i + 1}</button>`).join('')}</div>`;
   }
   function chooseAnswer(index) {
     const q = currentQuestion();
-    if (!q || state.session.answers[q.id] || !canAnswer(q) || !q.options[index]) return;
+    if (!q || state.session.answers[q.id] || !q.options[index]) return;
     selected = q.options[index];
     document.querySelectorAll('#content .option').forEach((btn, i) => {
       btn.classList.toggle('selected', i === index);
@@ -234,7 +218,7 @@ const App = (() => {
   }
   function grade(skip = false) {
     const q = currentQuestion();
-    if (!q || state.session.answers[q.id] || !canAnswer(q) || !skip && selected === null) return;
+    if (!q || state.session.answers[q.id] || !skip && selected === null) return;
     QuizCore.recordAnswer(state, state.session, skip ? null : selected);
     save();
     render(false);
@@ -293,10 +277,10 @@ const App = (() => {
   }
   function settingsView() {
     return heading('설정과 기록', '나의 학습 환경을 편안하게.', 'YOUR STUDY SPACE')
-      + `<div class="settings-layout"><div><section class="panel"><h2>루미 · Gemini API</h2><form id="settings-form"><div class="field"><label for="api-key">Gemini API 키</label><div class="key-row"><input id="api-key" type="password" value="${esc(apiKey)}" placeholder="API 키를 입력하세요" autocomplete="off" spellcheck="false"><button type="button" class="icon-btn" data-action="toggle-key" aria-label="API 키 표시" aria-pressed="false">보기</button></div><small>내장 문제·강의·원본 해설은 키 없이 사용할 수 있어요. AI 해설과 질문에만 API 키가 필요합니다.</small></div><label class="check-label"><input id="remember-key" type="checkbox" ${settings.rememberKey ? 'checked' : ''}>이 브라우저에 API 키 기억하기</label><div class="inline-fields"><div class="field"><label for="ai-model">모델</label><select id="ai-model">${QuizAI.models.map(m => `<option value="${m.id}" ${settings.model === m.id ? 'selected' : ''}>${m.label}${m.id === QuizCore.defaults.model ? ' · 기본' : ''}</option>`).join('')}</select></div><div class="field"><label for="ai-thinking">추론 강도</label><select id="ai-thinking">${[['LOW', 'Low'], ['MEDIUM', 'Medium'], ['HIGH', 'High · 기본'], ['XHIGH', 'Extra high · Hydrogen']].map(([value, label]) => `<option value="${value}" ${settings.thinking === value ? 'selected' : ''}>${label}</option>`).join('')}</select></div></div><p class="settings-state">${apiKey ? 'API 키가 입력되어 있어요.' : 'API 키를 입력하지 않아도 문제를 풀 수 있어요.'}</p><div class="button-row"><button type="submit" class="primary">설정 저장</button>${button('forget-key', 'API 키 지우기', 'quiet')}</div><p class="settings-note">기억하기를 끄면 API 키는 현재 앱을 닫을 때까지만 유지됩니다. API 키는 Google 요청에만 사용되며 기록 내보내기에 포함되지 않습니다.</p></form></section>
-      <section class="panel"><h2>듣기 음원</h2><p class="settings-note">원본 MP3는 Card 저장소에 포함되어 있지 않습니다. HTML과 같은 폴더에 두거나 기기에서 선택해 연결하세요. 선택한 파일은 현재 실행 중에만 유지됩니다.</p><div class="button-row" style="margin-top:18px">${button('pick-audio', '음원 파일 선택', 'secondary')}${button('pick-folder', '음원 폴더 연결', 'secondary')}</div><p id="audio-file-count" class="settings-state">${audioFiles.size}개 파일 연결됨</p><form id="audio-path-form"><div class="field"><label for="audio-path">HTML 기준 음원 폴더 경로</label><input id="audio-path" value="${esc(settings.audioPath)}" placeholder="예: audio/ 또는 ../CardRPG/"><small>비워 두면 HTML과 같은 폴더에서 찾습니다.</small></div><button type="submit" class="secondary small-btn">경로 적용</button></form></section>
+      + `<div class="settings-layout"><div><section class="panel"><h2>루미 · Gemini API</h2><form id="settings-form"><div class="field"><label for="api-key">Gemini API 키</label><div class="key-row"><input id="api-key" type="password" value="${esc(apiKey)}" placeholder="API 키를 입력하세요" autocomplete="off" spellcheck="false"><button type="button" class="icon-btn" data-action="toggle-key" aria-label="API 키 표시" aria-pressed="false">보기</button></div></div><label class="check-label"><input id="remember-key" type="checkbox" ${settings.rememberKey ? 'checked' : ''}>이 브라우저에 API 키 기억하기</label><div class="inline-fields"><div class="field"><label for="ai-model">모델</label><select id="ai-model">${QuizAI.models.map(m => `<option value="${m.id}" ${settings.model === m.id ? 'selected' : ''}>${m.label}${m.id === QuizCore.defaults.model ? ' · 기본' : ''}</option>`).join('')}</select></div><div class="field"><label for="ai-thinking">추론 강도</label><select id="ai-thinking">${[['LOW', 'Low'], ['MEDIUM', 'Medium'], ['HIGH', 'High · 기본'], ['XHIGH', 'Extra high · Hydrogen']].map(([value, label]) => `<option value="${value}" ${settings.thinking === value ? 'selected' : ''}>${label}</option>`).join('')}</select></div></div><p class="settings-state">${apiKey ? 'API 키가 입력되어 있어요.' : 'Gemini API 키를 입력해 주세요.'}</p><div class="button-row"><button type="submit" class="primary">설정 저장</button>${button('forget-key', 'API 키 지우기', 'quiet')}</div><p class="settings-note">기억하기를 끄면 API 키는 현재 앱을 닫을 때까지만 유지됩니다. API 키는 Google 요청에만 사용되며 기록 내보내기에 포함되지 않습니다.</p></form></section>
+      <section class="panel"><h2>듣기 음원</h2><p class="settings-note">기존 Card와 같이 HTML과 같은 폴더의 원본 MP3를 바로 사용합니다. 별도 연결 없이 기존 파일명을 그대로 유지해 주세요.</p></section>
       <section class="panel"><h2>기록 보관</h2><div class="button-row">${button('export-record', '기록 내보내기', 'secondary')}${button('import-record', '기록 가져오기', 'secondary')}</div><p class="settings-note">학습 기록·오답·읽은 강의·진행 중인 풀이를 JSON 파일로 보관합니다. 기존 Card 게임 기록과는 별도로 저장됩니다. 가져오기는 현재 QUIZ 기록을 교체합니다.</p></section></div>
-      <aside><section class="panel"><h2>읽기 편하게</h2><div class="field"><label for="font-size">본문 글자 크기</label><select id="font-size"><option value="normal" ${settings.fontSize === 'normal' ? 'selected' : ''}>기본</option><option value="large" ${settings.fontSize === 'large' ? 'selected' : ''}>크게</option></select></div><p>Card의 아스트라 색상과 차분한 기록실 분위기를 담았습니다.</p></section><section class="panel"><span class="eyebrow">DREAMWEAVER QUIZ</span><h3>문제에 집중하는 기록실</h3><p>문법 · 단어 · 숙어 · 리스닝 · TOEIC<br>원본 문제와 강의는 파일 안에 담겨 있어요.</p><p>AI 답변에는 인터넷 연결과 사용 가능한 Gemini API 키가 필요합니다.</p></section></aside></div>`;
+      <aside><section class="panel"><h2>읽기 편하게</h2><div class="field"><label for="font-size">본문 글자 크기</label><select id="font-size"><option value="normal" ${settings.fontSize === 'normal' ? 'selected' : ''}>기본</option><option value="large" ${settings.fontSize === 'large' ? 'selected' : ''}>크게</option></select></div><p>Card의 아스트라 색상과 차분한 기록실 분위기를 담았습니다.</p></section><section class="panel"><span class="eyebrow">DREAMWEAVER QUIZ</span><h3>문제에 집중하는 기록실</h3><p>문법 · 단어 · 숙어 · 리스닝 · TOEIC<br>나의 속도로 풀고, 필요한 개념을 돌아보세요.</p></section></aside></div>`;
   }
   function render(scroll = true) {
     const previousRoute = route;
@@ -349,7 +333,7 @@ const App = (() => {
     $('chat-input').focus();
   }
   function renderChat() {
-    $('chat-messages').innerHTML = activeChat.messages.length ? activeChat.messages.map(m => `<div class="chat-message ${m.role === 'user' ? 'user' : ''}"><small>${m.role === 'user' ? '나의 질문' : '대현자 루미'}</small><p>${rich(m.text)}</p></div>`).join('') : `<p class="chat-welcome">${apiKey ? '헷갈리는 보기가 있나요? 현재 문제와 해설을 바탕으로 루미가 함께 짚어 줄 거예요.' : '문제 풀기와 원본 해설은 API 키 없이 사용할 수 있어요.'}</p><div class="button-row">${apiKey ? button('explain-ai', '왜 정답인지 설명해 줘', 'secondary small-btn') : button('chat-settings', 'API 설정 열기', 'secondary small-btn')}</div>`;
+    $('chat-messages').innerHTML = activeChat.messages.length ? activeChat.messages.map(m => `<div class="chat-message ${m.role === 'user' ? 'user' : ''}"><small>${m.role === 'user' ? '나의 질문' : '대현자 루미'}</small><p>${rich(m.text)}</p></div>`).join('') : `<p class="chat-welcome">헷갈리는 보기가 있나요? 현재 문제와 해설을 바탕으로 루미가 함께 짚어 줄 거예요.</p><div class="button-row">${apiKey ? button('explain-ai', '왜 정답인지 설명해 줘', 'secondary small-btn') : button('chat-settings', 'API 설정 열기', 'secondary small-btn')}</div>`;
     if (requestController) $('chat-messages').innerHTML += '<p class="chat-welcome" role="status">루미가 설명을 준비하고 있어요…</p>';
     $('chat-send').disabled = !!requestController || !apiKey;
     $('chat-input').disabled = !!requestController;
@@ -414,13 +398,12 @@ const App = (() => {
     'close-reader': closeReader,
     'mark-read': () => { const id = `${readerInfo.kind}:${readerInfo.id}`; if (!state.read.includes(id)) state.read.push(id); save(); toast('읽은 강의로 기록했어요.'); closeReader(); render(false); },
     'practice-lecture': () => { const { kind, id } = readerInfo; closeReader(); launch(kind, QuizCore.banks[kind].filter(q => q.group === String(id)), { random: false, title: kind === 'grammar' ? QUIZ_DATA.grammar.find(x => String(x.id) === String(id)).title : QUIZ_DATA.listening[Number(id)].setTitle }); },
-    'retry-session-wrong': () => { const s = state.session; launch('review', s.questions.filter(q => s.answers[q.id] && !s.answers[q.id].correct).map(q => QuizCore.all().find(item => item.id === q.id)), { title: '이번 연습 오답 복습', random: false }); },
+    'retry-session-wrong': () => { const s = state.session; launch('review', s.questions.filter(q => s.answers[q.id] && !s.answers[q.id].correct), { title: '이번 연습 오답 복습', random: false }); },
     'new-practice': () => go(Object.hasOwn(QuizCore.labels, state.session.kind) ? state.session.kind : 'practice'),
     'review-answer': el => { state.session.index = Number(el.dataset.index); save(); go('session'); },
-    'practice-one-wrong': el => launch('review', [QuizCore.all().find(q => q.id === el.dataset.id)], { title: '오답 한 문제 복습' }),
+    'practice-one-wrong': el => launch('review', [wrongQuestions().find(q => q.id === el.dataset.id)], { title: '오답 한 문제 복습' }),
     'retry-all-wrong': () => launch('review', wrongQuestions().filter(q => (reviewFilter === 'all' || q.kind === reviewFilter) && (q.question + ' ' + q.title).toLowerCase().includes(reviewQuery.toLowerCase())), { title: '오답 노트 복습', random: false }),
     'assist-listening': () => { const q = currentQuestion(); assisted.add(q.id); render(false); },
-    'pick-audio': () => $('audio-files').click(), 'pick-folder': () => $('audio-folder').click(),
     'toggle-key': el => { const show = $('api-key').type === 'password'; $('api-key').type = show ? 'text' : 'password'; el.textContent = show ? '숨김' : '보기'; el.setAttribute('aria-pressed', String(show)); el.setAttribute('aria-label', show ? 'API 키 숨기기' : 'API 키 표시'); },
     'forget-key': () => { apiKey = ''; try { localStorage.removeItem(API_KEY); } catch {} settings.rememberKey = false; write(SETTINGS_KEY, settings); render(false); toast('API 키를 지웠습니다.'); },
     'export-record': exportRecord, 'import-record': () => $('import-record').click(),
@@ -443,7 +426,6 @@ const App = (() => {
     if (el.id === 'font-size') { settings.fontSize = el.value; write(SETTINGS_KEY, settings); document.body.classList.toggle('large-text', el.value === 'large'); document.documentElement.style.fontSize = el.value === 'large' ? '112.5%' : ''; }
     if (el.classList.contains('audio-rate')) { audioRate = Number(el.value); if (audioEl) audioEl.playbackRate = audioRate; }
     if (el.id === 'ai-model' && el.value !== 'gemini-4-hydrogen' && $('ai-thinking').value === 'XHIGH') $('ai-thinking').value = 'HIGH';
-    if (el.id === 'audio-files' || el.id === 'audio-folder') connectAudio(el.files);
     if (el.id === 'import-record') importRecord(el.files[0]);
   });
   document.addEventListener('input', event => {
@@ -458,7 +440,7 @@ const App = (() => {
     }
   });
   document.addEventListener('submit', event => {
-    if (!['settings-form', 'audio-path-form', 'chat-form'].includes(event.target.id)) return;
+    if (!['settings-form', 'chat-form'].includes(event.target.id)) return;
     event.preventDefault();
     if (event.target.id === 'settings-form') {
       apiKey = $('api-key').value.trim();
@@ -470,35 +452,8 @@ const App = (() => {
       if (settings.rememberKey && apiKey) write(API_KEY, apiKey); else { try { localStorage.removeItem(API_KEY); } catch {} }
       render(false); toast('API 설정을 저장했어요.');
     }
-    if (event.target.id === 'audio-path-form') {
-      const value = $('audio-path').value.trim().replace(/\\/g, '/');
-      if (/^[a-z]+:|^\/\//i.test(value)) { toast('HTML 기준의 로컬 폴더 경로를 입력해 주세요.'); return; }
-      settings.audioPath = value;
-      write(SETTINGS_KEY, settings);
-      audioSource = '';
-      readyAudio.clear();
-      toast('음원 폴더 경로를 적용했어요.');
-    }
     if (event.target.id === 'chat-form') sendChat($('chat-input').value);
   });
-  function connectAudio(files) {
-    let count = 0;
-    for (const file of files) {
-      if (!/\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(file.name)) continue;
-      const name = file.name.normalize('NFC');
-      const old = audioFiles.get(name);
-      if (old) URL.revokeObjectURL(old);
-      audioFiles.set(name, URL.createObjectURL(file));
-      readyAudio.delete(name);
-      count++;
-    }
-    if (!count) { toast('연결할 수 있는 음원 파일이 없습니다.'); return; }
-    toast(`${count}개 음원을 연결했어요.`);
-    if ($('reader').open && readerInfo?.kind === 'listening') mountAudio(QUIZ_DATA.listening[Number(readerInfo.id)].audioFile, $('reader-body'));
-    else if (route === 'session' && currentQuestion()?.kind === 'listening') mountAudio(currentQuestion().audioFile);
-    else if ($('audio-file-count')) $('audio-file-count').textContent = `${audioFiles.size}개 파일 연결됨`;
-    $('audio-files').value = ''; $('audio-folder').value = '';
-  }
   async function importRecord(file) {
     if (!file) return;
     try {
@@ -520,7 +475,16 @@ const App = (() => {
   $('chat').addEventListener('cancel', event => { event.preventDefault(); closeChat(); });
   $('reader').addEventListener('cancel', event => { event.preventDefault(); closeReader(); });
   window.addEventListener('hashchange', () => render());
+  function updateViewport() {
+    const viewport = window.visualViewport;
+    document.documentElement.style.setProperty('--quiz-viewport-height', `${viewport?.height || window.innerHeight}px`);
+    document.documentElement.style.setProperty('--quiz-viewport-top', `${viewport?.offsetTop || 0}px`);
+  }
+  window.addEventListener('resize', updateViewport);
+  window.visualViewport?.addEventListener('resize', updateViewport);
+  window.visualViewport?.addEventListener('scroll', updateViewport);
   window.addEventListener('pagehide', () => { save(); requestController?.abort(); audioEl?.pause(); });
+  updateViewport();
   render();
   if (storageWarning) toast('이전 기록을 읽지 못했습니다. 보관한 기록 파일을 설정에서 가져올 수 있어요.');
   return { get state() { return state; }, get settings() { return settings; }, get route() { return route; }, go, render, launch, currentQuestion, exportRecord };

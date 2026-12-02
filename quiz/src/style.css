@@ -16,6 +16,7 @@
 
 *{
   box-sizing:border-box}
+[hidden]{display:none!important}
 body{
   margin:0;
   background:var(--ink);
@@ -1562,3 +1563,32 @@ body.large-text .question-text.word{
 
 
 .session-actions button{scroll-margin-top:110px;scroll-margin-bottom:110px}
+
+/* Keep the composer visible when a phone's software keyboard reduces the
+   visual viewport. Only the message list scrolls inside the question dialog. */
+#chat[open]{
+  position:fixed;
+  inset:auto;
+  left:50%;
+  top:calc(var(--quiz-viewport-top,0px) + min(var(--quiz-viewport-height,100dvh),100dvh) / 2);
+  transform:translate(-50%,-50%);
+  margin:0;
+  height:min(720px,calc(min(var(--quiz-viewport-height,100dvh),100dvh) - 24px));
+  max-height:calc(min(var(--quiz-viewport-height,100dvh),100dvh) - 24px);
+  overflow:hidden}
+#chat .dialog-top,#chat-context,#chat-form,#chat-error{flex-shrink:0}
+#chat-context{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden}
+#chat #chat-messages{min-height:0;max-height:none;flex:1 1 auto}
+#chat-error{max-height:4.8em;overflow:auto}
+@media(max-height:600px){
+  #chat{padding:16px}
+  #chat .dialog-top{margin-bottom:8px}
+  #chat-context{font-size:12px;line-height:1.5;padding-bottom:8px;margin-bottom:8px}
+  #chat-error{margin:6px 0;font-size:13px}
+  #chat .chat-tools{gap:6px;margin-top:6px}
+  #chat .chat-tools small{display:none}
+  #chat-input{max-height:90px}}

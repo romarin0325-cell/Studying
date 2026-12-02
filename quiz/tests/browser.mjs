@@ -1,21 +1,34 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const shots = path.join(root, 'test-results');
+const phone = process.env.QUIZ_PHONE === '1';
+const shots = path.join(root, 'test-results', phone ? 'portrait' : 'desktop');
 await fs.mkdir(shots, { recursive: true });
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 let page;
 const inMemory = process.env.QUIZ_IN_MEMORY === '1';
 const errors = [];
 const network = [];
+const audioRequests = [];
+// Short original-file fixtures live beside the HTML in native file mode. The
+// memory harness serves the same filenames relative to an emulated HTML folder.
+const wav = Buffer.alloc(44 + 1600);
+wav.write('RIFF', 0); wav.writeUInt32LE(wav.length - 8, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(1600, 40);
+const audioNames = ['DAY05_02_1번.mp3', 'DAY10_02_1-2번.mp3'];
+const fixtureDir = inMemory ? null : await fs.mkdtemp(path.join(os.tmpdir(), 'dreamweaver-quiz-'));
+if (fixtureDir) {
+  await fs.copyFile(path.join(root, 'dist/QUIZ.html'), path.join(fixtureDir, 'QUIZ.html'));
+  await Promise.all(audioNames.map(name => fs.writeFile(path.join(fixtureDir, name), wav)));
+}
 async function loadPage(persist = false) {
   let values = {};
   let hash = '';
-  let viewport = { width: 1440, height: 1000 };
+  let viewport = phone ? { width: 390, height: 844 } : { width: 1440, height: 1000 };
   if (page && inMemory) {
     viewport = page.viewportSize();
     if (persist) {
@@ -25,9 +38,14 @@ async function loadPage(persist = false) {
     await page.close();
   }
   if (!page || inMemory) {
-    page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+    page = await browser.newPage({ viewport, reducedMotion: 'reduce', isMobile: phone, hasTouch: phone });
     page.on('pageerror', error => errors.push(error.message));
     page.on('request', request => { if (/^https?:/.test(request.url())) network.push(request.url()); });
+    if (inMemory) await page.route('https://quiz.test/study/*.mp3', async intercepted => {
+      audioRequests.push(intercepted.request().url());
+      const name = decodeURIComponent(new URL(intercepted.request().url()).pathname.split('/').at(-1));
+      await intercepted.fulfill({ status: audioNames.includes(name) ? 200 : 404, contentType: 'audio/wav', body: audioNames.includes(name) ? wav : '' });
+    });
   }
   if (inMemory) {
     // Managed Chrome denies file navigation. This alternate harness exercises the
@@ -43,9 +61,10 @@ async function loadPage(persist = false) {
       } });
       if (hash) location.hash = hash;
     }, { values, hash });
-    await page.setContent(await fs.readFile(path.join(root, 'dist/QUIZ.html'), 'utf8'));
+    const html = await fs.readFile(path.join(root, 'dist/QUIZ.html'), 'utf8');
+    await page.setContent(html.replace('<head>', '<head><base href="https://quiz.test/study/">'));
   } else if (persist) await page.reload();
-  else await page.goto(pathToFileURL(path.join(root, 'dist/QUIZ.html')).href);
+  else await page.goto(pathToFileURL(path.join(fixtureDir, 'QUIZ.html')).href);
 }
 const action = name => page.locator(`[data-action="${name}"]`);
 const route = async name => { await page.evaluate(name => App.go(name), name); await page.waitForFunction(name => App.route === name, name); };
@@ -98,7 +117,28 @@ try {
   await route('review');
   assert.ok((await page.locator('#content').innerText()).includes('아직 남아 있는 오답이 없어요'));
 
+  for (const kind of ['vocab', 'collocation', 'grammar']) {
+    await route(kind);
+    await action('set-count').filter({ hasText: '10문제' }).click();
+    await action('set-order').filter({ hasText: '순서대로' }).click();
+    await action('start-practice').click();
+    await page.waitForFunction(() => App.route === 'session');
+    const expected = await page.evaluate(kind => {
+      const first = QuizCore.banks[kind].findIndex(q => q.id === App.currentQuestion().id);
+      return QuizCore.banks[kind].slice(first + 10, first + 20).map(q => q.id);
+    }, kind);
+    for (let i = 0; i < 10; i++) { await answer(true); await action('next-question').click(); }
+    await page.waitForFunction(() => App.route === 'result');
+    await loadPage(true);
+    await route(kind);
+    await action('set-order').filter({ hasText: '순서대로' }).click();
+    await action('start-practice').click();
+    await page.waitForFunction(() => App.route === 'session');
+    assert.deepEqual(await page.evaluate(() => App.state.session.questions.map(q => q.id)), expected, `${kind} resumes the next ten questions after reload`);
+  }
+
   await route('vocab');
+  await action('set-count').filter({ hasText: '5문제' }).click();
   await action('set-direction').filter({ hasText: '뜻 → 단어' }).click();
   await action('start-practice').click();
   await page.waitForFunction(() => App.route === 'session');
@@ -106,7 +146,29 @@ try {
   await answer(false);
   await action('ask-lumi').click();
   assert.ok((await page.locator('#chat-error').innerText()).includes('API 키'));
+  assert.equal(await page.locator('#chat-cancel').isVisible(), false);
+  assert.equal((await page.locator('#chat').innerText()).includes('없이 사용할 수'), false);
   await action('close-chat').click();
+  for (let i = 1; i < 5; i++) { await action('next-question').click(); await answer(true); }
+  await action('next-question').click();
+  await page.waitForFunction(() => App.route === 'result');
+  await action('retry-session-wrong').click();
+  await page.waitForFunction(() => App.route === 'session');
+  assert.equal(await page.evaluate(() => App.currentQuestion().reverse), true, 'Result retry keeps 뜻→단어');
+  await answer(false);
+  await action('next-question').click();
+  await route('review');
+  await action('practice-one-wrong').click();
+  await page.waitForFunction(() => App.route === 'session');
+  await loadPage(true);
+  assert.equal(await page.evaluate(() => App.currentQuestion().reverse), true, 'Single notebook retry survives reload');
+  await answer(false);
+  await action('next-question').click();
+  await route('review');
+  await action('retry-all-wrong').click();
+  await page.waitForFunction(() => App.route === 'session');
+  assert.equal(await page.evaluate(() => App.currentQuestion().reverse), true, 'Whole notebook retry keeps 뜻→단어');
+  await answer(false);
 
   await route('settings');
   assert.equal(await page.locator('#ai-model').inputValue(), 'gemini-4-hydrogen');
@@ -121,7 +183,8 @@ try {
   await download.saveAs(exportedPath);
   const exported = await fs.readFile(exportedPath, 'utf8');
   assert.equal(exported.includes('test-only-key'), false);
-  assert.equal(JSON.parse(exported).data.session.questions.length, 10);
+  assert.equal(JSON.parse(exported).data.session.questions.length, 1);
+  assert.equal(JSON.parse(exported).data.session.questions[0].reverse, true);
 
   // Actual browser fetch is intercepted: no live key or paid API call is needed.
   const requests = [];
@@ -181,12 +244,11 @@ try {
   await page.selectOption('#practice-set', '0');
   await action('start-practice').click();
   await page.waitForFunction(() => App.route === 'session');
-  assert.equal(await action('select-answer').first().isDisabled(), true, 'Part 2 requires a playable original recording');
-  // A short real WAV verifies browser decoding and the media-ready gate.
-  const wav = Buffer.alloc(44 + 1600);
-  wav.write('RIFF', 0); wav.writeUInt32LE(wav.length - 8, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(1600, 40);
-  await page.locator('#audio-files').setInputFiles({ name: 'DAY05_02_1번.mp3', mimeType: 'audio/wav', buffer: wav });
-  await page.waitForFunction(() => !document.querySelector('.option').disabled);
+  assert.equal(await action('select-answer').first().isDisabled(), false, 'Like Card, answers do not require a media-ready gate');
+  assert.equal(await page.locator('.audio-mount audio').getAttribute('src'), 'DAY05_02_1번.mp3');
+  assert.equal(await page.locator('[data-action="pick-audio"],[data-action="pick-folder"]').count(), 0);
+  await page.waitForFunction(() => document.querySelector('.audio-mount audio').readyState >= 1);
+  if (inMemory) assert.ok(audioRequests.some(url => decodeURIComponent(url) === 'https://quiz.test/study/DAY05_02_1번.mp3'));
   await answer(true);
   await action('next-question').click();
   await page.waitForFunction(() => App.route === 'result');
@@ -238,6 +300,58 @@ try {
   assert.equal(await page.evaluate(() => localStorage.getItem('dreamweaver.quiz.api-key.v1')), null);
   await loadPage(true);
   assert.equal(await page.locator('#api-key').inputValue(), '');
+  if (phone) {
+    page.on('dialog', dialog => dialog.accept());
+    const fitDialog = async id => {
+      await page.waitForFunction(() => Math.abs(parseFloat(document.documentElement.style.getPropertyValue('--quiz-viewport-height')) - window.visualViewport.height) < 1);
+      const box = await page.locator(id).boundingBox();
+      assert.ok(box.y >= 0 && box.y + box.height <= page.viewportSize().height + 1, `${id} fits the portrait viewport: ${JSON.stringify(box)}`);
+    };
+    for (const width of [360, 390, 430]) {
+      await page.setViewportSize({ width, height: 844 });
+      await route('home');
+      await noOverflow();
+      await page.screenshot({ path: path.join(shots, `portrait-${width}-home.png`) });
+      for (const kind of ['vocab', 'collocation', 'grammar', 'listening', 'toeic']) {
+        await page.locator('.mobile-nav [data-route="practice"]').tap();
+        await page.waitForFunction(() => App.route === 'practice');
+        await page.locator(`.practice-card[data-route="${kind}"]`).tap();
+        await noOverflow();
+        if (kind === 'toeic') {
+          await page.selectOption('#practice-filter', 'part7');
+          await page.selectOption('#practice-set', '2');
+        }
+        await action('start-practice').tap();
+        await page.waitForFunction(() => App.route === 'session');
+        await answer(true);
+        await noOverflow();
+        const positions = await page.evaluate(() => ({ next: document.querySelector('.session-actions .primary').getBoundingClientRect().bottom, nav: document.querySelector('.mobile-nav').getBoundingClientRect().top }));
+        assert.ok(positions.next <= positions.nav, `${kind} next button stays above navigation at ${width}px`);
+        if (kind === 'grammar') {
+          await action('related-lecture').tap();
+          await fitDialog('#reader');
+          await action('close-reader').first().tap();
+        }
+        if (kind === 'listening') {
+          await action('listening-explanation').tap();
+          await fitDialog('#reader');
+          await action('close-reader').first().tap();
+        }
+      }
+      await page.screenshot({ path: path.join(shots, `portrait-${width}-toeic.png`) });
+      await action('ask-lumi').tap();
+      await page.setViewportSize({ width, height: 500 });
+      await fitDialog('#chat');
+      await page.locator('#chat-input').fill('보기의 차이를 알려줘');
+      const inputBox = await page.locator('#chat-input').boundingBox();
+      const sendBox = await page.locator('#chat-send').boundingBox();
+      assert.ok(inputBox.y >= 0 && sendBox.y + sendBox.height <= 500, 'Question form remains usable with a reduced keyboard viewport');
+      await page.screenshot({ path: path.join(shots, `portrait-${width}-question-compact.png`) });
+      await action('close-chat').tap();
+      await page.setViewportSize({ width, height: 844 });
+      for (const name of ['grammar-lecture', 'listening-lecture', 'review', 'records', 'settings']) { await route(name); await noOverflow(); }
+    }
+  }
   assert.deepEqual(errors, []);
-  console.log(`QUIZ browser: ${inMemory ? 'in-memory HTML with a storage double (native file navigation/storage not verified)' : 'offline file'}, all 7 study menus, grading, review, resume, key settings, export, Gemini context/signatures, audio decoding, mobile layout passed.`);
-} finally { await browser.close(); }
+  console.log(`QUIZ browser: ${inMemory ? 'in-memory HTML with a storage double (native file navigation/storage not verified)' : 'offline file'}, all 7 study menus, sequential continuation, reverse review, key settings, export, Gemini context/signatures, same-folder audio, ${phone ? 'portrait touch at 360/390/430px and 500px keyboard viewport' : 'desktop and mobile layout'} passed.`);
+} finally { await browser.close(); if (fixtureDir) await fs.rm(fixtureDir, { recursive: true, force: true }); }

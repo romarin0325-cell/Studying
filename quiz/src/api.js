@@ -20,6 +20,7 @@ const QuizAI = (() => {
       const source = {
         setId: set.id, title: set.title, partLabel: set.type, passage: set.passage || '',
         explanationText: QUIZ_DATA.explanations[set.id] || '', questions: set.questions,
+        shuffledOptions: set.questions.map((question, i) => session.questions.find(item => item.id === `toeic:${set.id}:${i}`)?.options || question.options),
         results: set.questions.flatMap((question, i) => {
           const result = session.answers[`toeic:${set.id}:${i}`];
           return result ? [{ id: question.id, userAnswer: result.selected || '건너뜀', isCorrect: result.correct }] : [];

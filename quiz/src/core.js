@@ -1,7 +1,7 @@
 'use strict';
 
 const QuizCore = (() => {
-  const defaults = Object.freeze({ model: 'gemini-4-hydrogen', thinking: 'HIGH', rememberKey: false, audioPath: '', fontSize: 'normal' });
+  const defaults = Object.freeze({ model: 'gemini-4-hydrogen', thinking: 'HIGH', rememberKey: false, fontSize: 'normal' });
   const labels = Object.freeze({ vocab: '단어 퀴즈', collocation: '숙어 퀴즈', grammar: '문법 퀴즈', listening: '리스닝', toeic: 'TOEIC 문제' });
   function shuffle(items, random = Math.random) {
     const out = [...items];
@@ -42,6 +42,26 @@ const QuizCore = (() => {
   function pool(kind, filter = 'all') {
     return (banks[kind] || []).filter(q => filter === 'all' || (kind === 'grammar' || kind === 'collocation' ? q.group === filter : q.part === filter));
   }
+  const sequenceKey = (kind, filter, reverse) => `${kind}|${filter}|${kind === 'vocab' && reverse ? 'reverse' : 'forward'}`;
+  function sequentialPool(state, kind, filter = 'all', reverse = false) {
+    const questions = pool(kind, filter);
+    const key = sequenceKey(kind, filter, reverse);
+    let index = questions.findIndex(q => q.id === state.sequence?.[key]);
+    // Old records have no cursor. Start with the first unattempted question in
+    // the requested direction, then use a durable cursor for subsequent cycles.
+    if (index < 0) index = questions.findIndex(q => !state.records[q.id] || kind === 'vocab' && !!state.records[q.id].reverse !== !!reverse);
+    if (index < 0) index = 0;
+    return { questions: questions.slice(index), key, filter, reverse: kind === 'vocab' && !!reverse };
+  }
+  function makeSequentialSession(state, kind, options = {}) {
+    const scope = sequentialPool(state, kind, options.filter || 'all', options.reverse);
+    const session = makeSession(kind, scope.questions, { ...options, random: false });
+    session.sequence = { key: scope.key, filter: scope.filter, reverse: scope.reverse };
+    return session;
+  }
+  function questionForReview(q, record) {
+    return q.kind === 'vocab' && record?.reverse ? { ...q, reverse: true, question: q.source.meaning, answer: q.source.word } : q;
+  }
   function makeSession(kind, questions, options = {}) {
     let selected = options.random === false ? [...questions] : shuffle(questions);
     if (options.count && options.count !== 'all') selected = selected.slice(0, Number(options.count));
@@ -50,10 +70,13 @@ const QuizCore = (() => {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, kind, title: options.title || labels[kind] || '오답 복습',
       startedAt: Date.now(), index: 0, complete: false,
       questions: selected.map(q => {
-        if (options.reverse && q.kind === 'vocab') {
-          const candidates = shuffle(banks.vocab.filter(x => x.question !== q.question && x.question !== q.source.trap_word)).slice(0, 2);
-          return { ...q, question: q.answer, answer: q.question, options: shuffle([...new Set([q.question, q.source.trap_word, ...candidates.map(x => x.question)])].slice(0, 4)), reverse: true };
+        if (q.kind === 'vocab' && (options.reverse ?? q.reverse)) {
+          const { word, meaning, trap_word, trap_meaning } = q.source;
+          const candidates = shuffle(banks.vocab.filter(x => x.question !== word && x.question !== trap_word && x.answer !== meaning));
+          const distractors = [...new Set([...(trap_meaning !== meaning ? [trap_word] : []), ...candidates.map(x => x.question)])].slice(0, 3);
+          return { ...q, question: meaning, answer: word, options: shuffle([word, ...distractors]), reverse: true };
         }
+        if (q.kind === 'vocab' && q.reverse) q = banks.vocab.find(item => item.id === q.id);
         // Listening option letters are part of the recording and must never move.
         return { ...q, options: q.kind === 'listening' ? [...q.options] : shuffle(q.options) };
       }), answers: {}
@@ -66,7 +89,14 @@ const QuizCore = (() => {
     const result = { selected, correct: selected === q.answer, at: now };
     session.answers[q.id] = result;
     const previous = state.records[q.id] || { attempts: 0, correctCount: 0 };
-    state.records[q.id] = { attempts: previous.attempts + 1, correctCount: previous.correctCount + Number(result.correct), lastAt: now, selected, wrong: !result.correct };
+    state.records[q.id] = { attempts: previous.attempts + 1, correctCount: previous.correctCount + Number(result.correct), lastAt: now, selected, wrong: !result.correct, reverse: q.kind === 'vocab' && q.reverse === true };
+    if (session.sequence) {
+      const scope = pool(session.kind, session.sequence.filter);
+      const remaining = session.questions.find(item => !Object.hasOwn(session.answers, item.id));
+      const lastIndex = scope.findIndex(item => item.id === session.questions.at(-1).id);
+      state.sequence ||= {};
+      state.sequence[session.sequence.key] = remaining ? remaining.id : scope[(lastIndex + 1) % scope.length].id;
+    }
     const day = new Date(now).toLocaleDateString('en-CA');
     const daily = state.daily[day] || { total: 0, correct: 0 };
     daily.total++;
@@ -111,7 +141,10 @@ const QuizCore = (() => {
     for (const [id, r] of Object.entries(source.records)) {
       if (!ids.has(id)) continue;
       if (!r || !Number.isSafeInteger(r.attempts) || r.attempts < 1 || !Number.isSafeInteger(r.correctCount) || r.correctCount < 0 || r.correctCount > r.attempts || typeof r.wrong !== 'boolean' || !Number.isFinite(r.lastAt)) throw new Error('문제 기록이 손상되었습니다.');
-      records[id] = { attempts: r.attempts, correctCount: r.correctCount, wrong: r.wrong, selected: typeof r.selected === 'string' ? r.selected : null, lastAt: r.lastAt };
+      const previousQuestion = source.session?.questions?.find(q => q.id === id);
+      const previousAnswer = source.session?.answers?.[id];
+      const reverse = typeof r.reverse === 'boolean' ? r.reverse : !!(previousQuestion?.reverse && previousAnswer?.at === r.lastAt);
+      records[id] = { attempts: r.attempts, correctCount: r.correctCount, wrong: r.wrong, selected: typeof r.selected === 'string' ? r.selected : null, lastAt: r.lastAt, reverse: id.startsWith('vocab:') && reverse };
     }
     const daily = {};
     for (const [day, d] of Object.entries(source.daily)) {
@@ -135,8 +168,25 @@ const QuizCore = (() => {
       }),
       answers: Object.fromEntries(Object.entries(source.session.answers).map(([id, a]) => [id, { selected: a.selected, correct: a.correct, at: Number.isFinite(a.at) ? a.at : Date.now() }]))
     } : null;
+    const sequence = {};
+    if (source.sequence && typeof source.sequence === 'object' && !Array.isArray(source.sequence)) {
+      for (const [key, id] of Object.entries(source.sequence)) {
+        const [kind, filter, direction] = key.split('|');
+        if (!['vocab', 'collocation', 'grammar'].includes(kind) || key !== sequenceKey(kind, filter, direction === 'reverse')) continue;
+        if (pool(kind, filter).some(q => q.id === id)) sequence[key] = id;
+      }
+    }
+    if (session && source.session.sequence) {
+      const { key, filter, reverse } = source.session.sequence;
+      const scope = pool(session.kind, filter);
+      const start = scope.findIndex(q => q.id === session.questions[0].id);
+      if (['vocab', 'collocation', 'grammar'].includes(session.kind) && typeof filter === 'string' && key === sequenceKey(session.kind, filter, reverse)
+        && start >= 0 && session.questions.every((q, i) => scope[start + i]?.id === q.id && !!q.reverse === !!reverse)) {
+        session.sequence = { key, filter, reverse: !!reverse };
+      }
+    }
     const readIds = new Set([...QUIZ_DATA.grammar.map(x => `grammar:${x.id}`), ...QUIZ_DATA.listening.map((_, i) => `listening:${i}`)]);
-    return { records, daily, read: Array.isArray(source.read) ? [...new Set(source.read.filter(x => readIds.has(x)))] : [], session };
+    return { records, daily, read: Array.isArray(source.read) ? [...new Set(source.read.filter(x => readIds.has(x)))] : [], session, sequence };
   }
-  return { defaults, labels, shuffle, banks, buildBanks, pool, makeSession, recordAnswer, summary, all, validSession, importState };
+  return { defaults, labels, shuffle, banks, buildBanks, pool, sequentialPool, makeSequentialSession, questionForReview, makeSession, recordAnswer, summary, all, validSession, importState };
 })();
