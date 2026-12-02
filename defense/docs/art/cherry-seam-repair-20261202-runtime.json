@@ -1,0 +1,168 @@
+{
+  "method": "Original accepted VP8 color chunk preserved verbatim; only ALPH replaced using alpha derived from the repaired source at the established crop/resize recipe. Not a recompression of the old pack.",
+  "specification": "https://developers.google.com/speed/webp/docs/riff_container",
+  "images": [
+    {
+      "game": "defense",
+      "id": "atlas:unit-cherry_prince",
+      "beforeSha256": "a10a8325e4c5a794f13431472eb9c8d15da8481ed86dad09383e7a44846d7e05",
+      "afterSha256": "127b8e38a7980b562aa3d25a5f1471a2696a68db447d04ef5d3b893fee2250e2",
+      "beforeBytes": 58410,
+      "afterBytes": 58306,
+      "rgbChangedPixels": 0,
+      "alphaChangedPixels": 423,
+      "visibleChangedPixels": 423,
+      "bounds": [
+        125,
+        174,
+        503,
+        494
+      ],
+      "colorChunkSha256": "c491937346a29d9ab7bc9728f0bd13aa3fac52143cd373fb788a455230e86b6f"
+    },
+    {
+      "game": "defense",
+      "id": "portrait:cherry_prince",
+      "beforeSha256": "ded1ce2e42c39e11891db0c9ffa46e0a341fd0f450b535a2664b1779c14cda10",
+      "afterSha256": "811c6d9c7c9bc0264e826cbfe49f7b9d95b9b350aefa26f1bdfbad28277e3951",
+      "beforeBytes": 19370,
+      "afterBytes": 19356,
+      "rgbChangedPixels": 0,
+      "alphaChangedPixels": 521,
+      "visibleChangedPixels": 521,
+      "bounds": [
+        68,
+        196,
+        162,
+        204
+      ],
+      "colorChunkSha256": "c5de91209db9c22c9450fa696a47f072459d3d916fbcd5f582fd30156cf4667a"
+    },
+    {
+      "game": "defense",
+      "id": "figure:cherry_prince",
+      "beforeSha256": "9fe99f5bffa625e224313f21faeca38dfd328a09a4122bed2d32fa5c61051915",
+      "afterSha256": "ef461a04425fc898ef80f4bb714a41a97d8792796213c24ff0bfccb54a3ee616",
+      "beforeBytes": 29510,
+      "afterBytes": 29474,
+      "rgbChangedPixels": 0,
+      "alphaChangedPixels": 264,
+      "visibleChangedPixels": 264,
+      "bounds": [
+        201,
+        279,
+        297,
+        282
+      ],
+      "colorChunkSha256": "4e57d328bf6f698afaab648651ad45f781bb8698af0f87518c4d860c173173e6"
+    },
+    {
+      "game": "defense_public",
+      "id": "atlas:unit-cherry_prince",
+      "beforeSha256": "a10a8325e4c5a794f13431472eb9c8d15da8481ed86dad09383e7a44846d7e05",
+      "afterSha256": "127b8e38a7980b562aa3d25a5f1471a2696a68db447d04ef5d3b893fee2250e2",
+      "beforeBytes": 58410,
+      "afterBytes": 58306,
+      "rgbChangedPixels": 0,
+      "alphaChangedPixels": 423,
+      "visibleChangedPixels": 423,
+      "bounds": [
+        125,
+        174,
+        503,
+        494
+      ],
+      "colorChunkSha256": "c491937346a29d9ab7bc9728f0bd13aa3fac52143cd373fb788a455230e86b6f"
+    },
+    {
+      "game": "defense_public",
+      "id": "portrait:cherry_prince",
+      "beforeSha256": "ded1ce2e42c39e11891db0c9ffa46e0a341fd0f450b535a2664b1779c14cda10",
+      "afterSha256": "811c6d9c7c9bc0264e826cbfe49f7b9d95b9b350aefa26f1bdfbad28277e3951",
+      "beforeBytes": 19370,
+      "afterBytes": 19356,
+      "rgbChangedPixels": 0,
+      "alphaChangedPixels": 521,
+      "visibleChangedPixels": 521,
+      "bounds": [
+        68,
+        196,
+        162,
+        204
+      ],
+      "colorChunkSha256": "c5de91209db9c22c9450fa696a47f072459d3d916fbcd5f582fd30156cf4667a"
+    },
+    {
+      "game": "defense_public",
+      "id": "figure:cherry_prince",
+      "beforeSha256": "9fe99f5bffa625e224313f21faeca38dfd328a09a4122bed2d32fa5c61051915",
+      "afterSha256": "ef461a04425fc898ef80f4bb714a41a97d8792796213c24ff0bfccb54a3ee616",
+      "beforeBytes": 29510,
+      "afterBytes": 29474,
+      "rgbChangedPixels": 0,
+      "alphaChangedPixels": 264,
+      "visibleChangedPixels": 264,
+      "bounds": [
+        201,
+        279,
+        297,
+        282
+      ],
+      "colorChunkSha256": "4e57d328bf6f698afaab648651ad45f781bb8698af0f87518c4d860c173173e6"
+    },
+    {
+      "game": "defense_expansion",
+      "id": "atlas:unit-cherry_prince",
+      "beforeSha256": "a10a8325e4c5a794f13431472eb9c8d15da8481ed86dad09383e7a44846d7e05",
+      "afterSha256": "127b8e38a7980b562aa3d25a5f1471a2696a68db447d04ef5d3b893fee2250e2",
+      "beforeBytes": 58410,
+      "afterBytes": 58306,
+      "rgbChangedPixels": 0,
+      "alphaChangedPixels": 423,
+      "visibleChangedPixels": 423,
+      "bounds": [
+        125,
+        174,
+        503,
+        494
+      ],
+      "colorChunkSha256": "c491937346a29d9ab7bc9728f0bd13aa3fac52143cd373fb788a455230e86b6f"
+    },
+    {
+      "game": "defense_expansion",
+      "id": "portrait:cherry_prince",
+      "beforeSha256": "ded1ce2e42c39e11891db0c9ffa46e0a341fd0f450b535a2664b1779c14cda10",
+      "afterSha256": "811c6d9c7c9bc0264e826cbfe49f7b9d95b9b350aefa26f1bdfbad28277e3951",
+      "beforeBytes": 19370,
+      "afterBytes": 19356,
+      "rgbChangedPixels": 0,
+      "alphaChangedPixels": 521,
+      "visibleChangedPixels": 521,
+      "bounds": [
+        68,
+        196,
+        162,
+        204
+      ],
+      "colorChunkSha256": "c5de91209db9c22c9450fa696a47f072459d3d916fbcd5f582fd30156cf4667a"
+    },
+    {
+      "game": "defense_expansion",
+      "id": "figure:cherry_prince",
+      "beforeSha256": "9fe99f5bffa625e224313f21faeca38dfd328a09a4122bed2d32fa5c61051915",
+      "afterSha256": "ef461a04425fc898ef80f4bb714a41a97d8792796213c24ff0bfccb54a3ee616",
+      "beforeBytes": 29510,
+      "afterBytes": 29474,
+      "rgbChangedPixels": 0,
+      "alphaChangedPixels": 264,
+      "visibleChangedPixels": 264,
+      "bounds": [
+        201,
+        279,
+        297,
+        282
+      ],
+      "colorChunkSha256": "4e57d328bf6f698afaab648651ad45f781bb8698af0f87518c4d860c173173e6"
+    }
+  ]
+}

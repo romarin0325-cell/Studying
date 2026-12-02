@@ -58,12 +58,12 @@
     }
   },
   "totals": {
-    "sourceBytes": 48800271,
-    "deployableSourceBytes": 45737829,
-    "outputBytes": 20784678,
+    "sourceBytes": 48797959,
+    "deployableSourceBytes": 45735517,
+    "outputBytes": 20784574,
     "optimizedFiles": 200,
     "derivedFiles": 194,
-    "derivedOutputBytes": 5263024
+    "derivedOutputBytes": 5262974
   },
   "images": [
     {
@@ -1967,7 +1967,7 @@
     },
     {
       "id": "atlas:unit-cherry_prince",
-      "source": "./assets/cast-selected-20261108/cherry_prince.webp",
+      "source": "./assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.webp",
       "profile": "unit",
       "uses": [
         "window.__ASTRA_ASSETS__.unit-cherry_prince; combat renderer / stage UI",
@@ -1976,8 +1976,8 @@
       ],
       "retention": "Preserve source bytes at this path; optimized output is separate.",
       "original": {
-        "bytes": 373876,
-        "sha256": "4c2f058e46b15f4a2812657ad2f898a470c96d2a4c331f73c09a85af5bcba867",
+        "bytes": 371564,
+        "sha256": "79ec8710c37b2bf585f59d4a0b4fecc1754c5a70c2f15b524d53e90ef173f21d",
         "metadata": {
           "width": 1024,
           "height": 1024,
@@ -1986,9 +1986,9 @@
         }
       },
       "output": {
-        "path": "./assets/optimized/cast-selected-20261108/cherry_prince.webp",
-        "bytes": 58410,
-        "sha256": "a10a8325e4c5a794f13431472eb9c8d15da8481ed86dad09383e7a44846d7e05",
+        "path": "./assets/optimized/cast-selected-20261108/cherry_prince-seam-repair-20261202.webp",
+        "bytes": 58306,
+        "sha256": "127b8e38a7980b562aa3d25a5f1471a2696a68db447d04ef5d3b893fee2250e2",
         "metadata": {
           "width": 640,
           "height": 640,
@@ -9140,7 +9140,7 @@
     },
     {
       "id": "portrait:cherry_prince",
-      "source": "./assets/cast-selected-20261108/cherry_prince.webp",
+      "source": "./assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.webp",
       "profile": "portrait",
       "crop": {
         "left": 130,
@@ -9152,11 +9152,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; collection / party / summon"
       ],
-      "sourceSha256": "4c2f058e46b15f4a2812657ad2f898a470c96d2a4c331f73c09a85af5bcba867",
+      "sourceSha256": "79ec8710c37b2bf585f59d4a0b4fecc1754c5a70c2f15b524d53e90ef173f21d",
       "output": {
         "path": "./assets/optimized/ui/portraits/cherry_prince.webp",
-        "bytes": 19370,
-        "sha256": "ded1ce2e42c39e11891db0c9ffa46e0a341fd0f450b535a2664b1779c14cda10",
+        "bytes": 19356,
+        "sha256": "811c6d9c7c9bc0264e826cbfe49f7b9d95b9b350aefa26f1bdfbad28277e3951",
         "metadata": {
           "width": 240,
           "height": 240,
@@ -9167,7 +9167,7 @@
     },
     {
       "id": "figure:cherry_prince",
-      "source": "./assets/cast-selected-20261108/cherry_prince.webp",
+      "source": "./assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.webp",
       "profile": "figure",
       "crop": {
         "left": 0,
@@ -9179,11 +9179,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; home / details / cut-in / results"
       ],
-      "sourceSha256": "4c2f058e46b15f4a2812657ad2f898a470c96d2a4c331f73c09a85af5bcba867",
+      "sourceSha256": "79ec8710c37b2bf585f59d4a0b4fecc1754c5a70c2f15b524d53e90ef173f21d",
       "output": {
         "path": "./assets/optimized/ui/figures/cherry_prince.webp",
-        "bytes": 29510,
-        "sha256": "9fe99f5bffa625e224313f21faeca38dfd328a09a4122bed2d32fa5c61051915",
+        "bytes": 29474,
+        "sha256": "ef461a04425fc898ef80f4bb714a41a97d8792796213c24ff0bfccb54a3ee616",
         "metadata": {
           "width": 512,
           "height": 512,
