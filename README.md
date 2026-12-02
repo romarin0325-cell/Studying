@@ -10,6 +10,7 @@
 | `defense_public/` | 별빛 정원 공개판 · 웹 공개 테스트용(몇 시간 주기, 학습 퀴즈 없음) | [README](defense_public/README.md) · [AGENTS](defense_public/AGENTS.md) · [템포](defense_public/docs/PUBLIC_TEMPO.md) | `defense_public/dist/StarGardenPublic.html` (Bright: `StarGardenPublicBright.html`) |
 | `defense_expansion/` | 별빛 정원 확장본 · 원본 + 카드 동료 16명(본편 편입은 추후 판단) | [README](defense_expansion/README.md) · [AGENTS](defense_expansion/AGENTS.md) | `defense_expansion/dist/StarGardenExpansion.html` (Bright: `StarGardenExpansionBright.html`, 랩: `StarGardenExpansionBalanceLab.html`) |
 | `card/` | DREAMWEAVER · Card | [card/README](card/README.md) · [doc](card/doc/README.md) | `card/dist/DREAMWEAVER.html` |
+| `quiz/` | DREAMWEAVER QUIZ · Card 문제 풀이 전용 | [README](quiz/README.md) | `quiz/dist/QUIZ.html` |
 | `card_legacy/` | DREAMWEAVER · Legacy (기존 어두운 화면, 최신 공통 기능) | [README](card_legacy/README.md) | `card_legacy/dist/DREAMWEAVER-Legacy.html` |
 | `shooter/` | 별의 잔향 · ASTRAL BLOOM | [README](shooter/README.md) · [doc](shooter/doc/README.md) | `shooter/dist/AstralBloom.html` |
 | `survivor/` | ASTRA: NOCTURNE | [README](survivor/README.md) · [doc](survivor/doc/README.md) | `survivor/dist/AstraNocturne.html` |
@@ -29,6 +30,8 @@ npm run test:defense       # Star Garden 단위·계약 테스트
 npm run build:defense-public  # 공개판 일반 + Bright
 npm run test:defense-public   # 공개판 테스트
 npm run build:card         # Card
+npm run build:quiz         # Card 학습 전용 단일 HTML
+npm run test:quiz          # 학습 데이터·채점·기록·Gemini 계약
 npm run build:card-legacy  # Legacy
 npm run test:card-uis      # Legacy 기록 이동·연속 도전·모바일 화면
 npm run build:survivor     # Nocturne

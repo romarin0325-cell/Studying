@@ -6,6 +6,7 @@ defense_expansion/test-results/
 defense_expansion/.media-review/
 defense/.media-review/
 card/test-results/
+quiz/test-results/
 test-results/card-uis/
 
 # card_pixel: screenshots from the play test; full-size generated strips stay local (the 1x archive in art/strips-1x is committed)

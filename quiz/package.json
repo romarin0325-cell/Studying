@@ -1,0 +1,9 @@
+{
+  "name": "dreamweaver-quiz",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  }
+}
