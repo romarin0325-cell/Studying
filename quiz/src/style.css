@@ -153,8 +153,12 @@ hr{
   padding:10px}
 .icon-btn:hover{
   background:#a5dfff20}
-.topbar>.icon-btn{
-  margin-left:auto}
+.header-tools{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-left:auto;
+  flex-shrink:0}
 .app-layout{
   display:grid;
   grid-template-columns:220px minmax(0,1fr);
@@ -1564,31 +1568,71 @@ body.large-text .question-text.word{
 
 .session-actions button{scroll-margin-top:110px;scroll-margin-bottom:110px}
 
-/* Keep the composer visible when a phone's software keyboard reduces the
-   visual viewport. Only the message list scrolls inside the question dialog. */
+/* Match Card's chat: a viewport-sized overlay contains a flex column.
+   Only the message log scrolls; the composer never moves with its contents. */
+.home-actions{margin-bottom:20px}
+.setup-note:empty{display:none}
+#reader>.dialog-top{justify-content:flex-end}
 #chat[open]{
   position:fixed;
   inset:auto;
-  left:50%;
-  top:calc(var(--quiz-viewport-top,0px) + min(var(--quiz-viewport-height,100dvh),100dvh) / 2);
-  transform:translate(-50%,-50%);
+  left:0;
+  top:var(--quiz-viewport-top,0px);
+  width:100%;
+  max-width:none;
+  height:var(--quiz-viewport-height,100dvh);
+  max-height:none;
+  transform:none;
   margin:0;
-  height:min(720px,calc(min(var(--quiz-viewport-height,100dvh),100dvh) - 24px));
-  max-height:calc(min(var(--quiz-viewport-height,100dvh),100dvh) - 24px);
+  padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none}
+.chat-panel{
+  display:flex;
+  flex-direction:column;
+  width:min(720px,100%);
+  height:min(720px,100%);
+  max-height:100%;
+  min-height:0;
+  padding:24px;
+  border:1px solid #a5dfff50;
+  border-radius:18px;
+  background:#102a3f;
+  box-shadow:0 25px 100px #020e1d80;
   overflow:hidden}
-#chat .dialog-top,#chat-context,#chat-form,#chat-error{flex-shrink:0}
+#chat .dialog-top{flex-shrink:0;gap:12px;margin:0 0 10px}
+.chat-header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#chat-cancel{font-size:13px;padding:8px 10px;min-height:44px}
 #chat-context{
-  display:-webkit-box;
-  -webkit-box-orient:vertical;
-  -webkit-line-clamp:2;
-  overflow:hidden}
-#chat #chat-messages{min-height:0;max-height:none;flex:1 1 auto}
-#chat-error{max-height:4.8em;overflow:auto}
-@media(max-height:600px){
-  #chat{padding:16px}
-  #chat .dialog-top{margin-bottom:8px}
-  #chat-context{font-size:12px;line-height:1.5;padding-bottom:8px;margin-bottom:8px}
-  #chat-error{margin:6px 0;font-size:13px}
-  #chat .chat-tools{gap:6px;margin-top:6px}
-  #chat .chat-tools small{display:none}
-  #chat-input{max-height:90px}}
+  flex-shrink:0;
+  display:block;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  overflow:hidden;
+  border:0;
+  padding:0;
+  margin:0 0 10px}
+#chat #chat-messages{min-height:0;max-height:none;flex:1 1 auto;overflow:auto;overscroll-behavior:contain}
+#chat-error{flex-shrink:0;max-height:3em;line-height:1.4;overflow:auto;margin:8px 0}
+#chat-form{display:flex;align-items:flex-end;gap:8px;flex-shrink:0;margin-top:8px}
+#chat-input{flex:1;min-width:0;min-height:56px;height:72px;max-height:120px;font-size:16px;resize:vertical}
+#chat-send{flex-shrink:0;min-width:64px;min-height:48px;padding:10px 14px}
+@media(max-width:760px){.chat-panel{height:100%;padding:12px}}
+.chat-compact #chat{padding:max(6px,env(safe-area-inset-top)) 6px max(6px,env(safe-area-inset-bottom))}
+.chat-compact .chat-panel{padding:10px}
+.chat-compact #chat .dialog-top{margin-bottom:4px}
+.chat-compact #chat-title{font-size:18px}
+.chat-compact #chat-context{display:none}
+.chat-compact #chat-error{font-size:12px;margin:4px 0}
+.chat-compact #chat-form{margin-top:4px;gap:6px}
+.chat-compact #chat-input{height:48px;min-height:48px;max-height:72px}
+body.large-text #chat-input{font-size:18px}
+
+.audio-status:empty{display:none}
