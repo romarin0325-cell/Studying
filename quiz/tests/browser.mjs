@@ -69,6 +69,18 @@ async function loadPage(persist = false) {
 const action = name => page.locator(`[data-action="${name}"]`);
 const route = async name => { await page.evaluate(name => App.go(name), name); await page.waitForFunction(name => App.route === name, name); };
 const noOverflow = async () => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+const picker = () => page.locator('#select-picker');
+const pick = async (id, value) => {
+  const select = page.locator(`#${id}`);
+  const index = await select.evaluate((node, value) => Array.from(node.options).findIndex(option => option.value === value), value);
+  assert.notEqual(index, -1, `${id} offers ${value}`);
+  const trigger = page.locator(`#${id}-picker`);
+  if (phone) await trigger.tap(); else await trigger.click();
+  const choice = picker().locator('.picker-choice').nth(index);
+  if (phone) await choice.tap(); else await choice.click();
+  await picker().waitFor({ state: 'hidden' });
+  assert.equal(await select.inputValue(), value);
+};
 const answer = async correct => {
   const index = await page.evaluate(correct => { const q = App.currentQuestion(); return q.options.findIndex(x => correct ? x === q.answer : x !== q.answer); }, correct);
   await action('select-answer').nth(index).click();
@@ -137,7 +149,7 @@ try {
   }
 
   await route('grammar');
-  await page.selectOption('#practice-filter', '1');
+  await pick('practice-filter', '1');
   await action('set-count').filter({ hasText: '5문제' }).click();
   await action('set-order').filter({ hasText: '순서대로' }).click();
   await action('start-practice').click();
@@ -275,8 +287,20 @@ try {
 
   page.on('dialog', dialog => dialog.accept());
   await route('toeic');
-  await page.selectOption('#practice-filter', 'part7');
-  await page.selectOption('#practice-set', '2');
+  await page.locator('#practice-set-picker').click();
+  assert.equal(await picker().locator('.picker-choice').count(), 79);
+  assert.equal(await picker().locator('.picker-choice').evaluateAll(choices => choices.every(el => el.scrollHeight <= el.clientHeight + 1)), true, 'Long set names wrap inside their own rows');
+  await page.keyboard.press('End');
+  assert.equal(await page.locator(':focus').textContent(), await picker().locator('.picker-choice').last().textContent());
+  assert.ok(await picker().locator('.picker-options').evaluate(el => el.scrollTop > 0));
+  await page.keyboard.press('Home');
+  assert.equal(await page.locator(':focus').getAttribute('aria-pressed'), 'true');
+  await page.keyboard.press('Escape');
+  await picker().waitFor({ state: 'hidden' });
+  assert.equal(await page.locator(':focus').getAttribute('id'), 'practice-set-picker');
+  assert.equal(await page.locator('#practice-set').inputValue(), 'all');
+  await pick('practice-filter', 'part7');
+  await pick('practice-set', '2');
   await action('start-practice').click();
   await page.waitForFunction(() => App.route === 'session');
   assert.ok((await page.locator('.passage-panel').innerText()).includes('RIVERSIDE TOWER'));
@@ -292,8 +316,8 @@ try {
   await action('close-chat').click();
 
   await route('listening');
-  await page.selectOption('#practice-filter', '2');
-  await page.selectOption('#practice-set', '0');
+  await pick('practice-filter', '2');
+  await pick('practice-set', '0');
   await action('start-practice').click();
   await page.waitForFunction(() => App.route === 'session');
   assert.equal(await action('select-answer').first().isDisabled(), false, 'Like Card, answers do not require a media-ready gate');
@@ -306,8 +330,8 @@ try {
   await page.waitForFunction(() => App.route === 'result');
 
   await route('listening');
-  await page.selectOption('#practice-filter', '3');
-  await page.selectOption('#practice-set', '28');
+  await pick('practice-filter', '3');
+  await pick('practice-set', '28');
   await action('start-practice').click();
   await page.waitForFunction(() => App.route === 'session');
   await action('assist-listening').click();
@@ -315,8 +339,12 @@ try {
   await answer(true);
   await action('listening-explanation').click();
   assert.ok((await page.locator('#reader-body').innerText()).includes('지문 해석'));
+  await pick('reader-audio-rate', '1.25');
+  assert.equal(await page.locator('#reader audio').evaluate(audio => audio.playbackRate), 1.25);
   await action('close-reader').first().click();
   assert.equal(await page.locator('#content .audio-mount audio').count(), 1, 'Audio player returns to the question after closing the explanation');
+  assert.equal(await page.locator('#audio-rate-picker').textContent(), '1.25×');
+  await pick('audio-rate', '1');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await noOverflow();
@@ -344,9 +372,17 @@ try {
   await page.screenshot({ path: path.join(shots, 'collocation-mobile.png'), fullPage: true });
   await route('settings');
   await noOverflow();
-  await page.selectOption('#font-size', 'large');
+  await pick('ai-thinking', 'XHIGH');
+  await pick('ai-model', 'gemini-3.8-flash');
+  assert.equal(await page.locator('#ai-thinking-picker').textContent(), 'High · 기본');
+  await pick('ai-model', 'gemini-4-hydrogen');
+  await route('review');
+  await pick('review-filter', 'grammar');
+  await pick('review-filter', 'all');
+  await route('settings');
+  await pick('font-size', 'large');
   await noOverflow();
-  await page.selectOption('#font-size', 'normal');
+  await pick('font-size', 'normal');
   await page.screenshot({ path: path.join(shots, 'settings-mobile.png'), fullPage: true });
   await action('forget-key').click();
   assert.equal(await page.evaluate(() => localStorage.getItem('dreamweaver.quiz.api-key.v1')), null);
@@ -375,8 +411,8 @@ try {
         await page.locator(`.practice-card[data-route="${kind}"]`).tap();
         await noOverflow();
         if (kind === 'toeic') {
-          await page.selectOption('#practice-filter', 'part7');
-          await page.selectOption('#practice-set', '2');
+          await pick('practice-filter', 'part7');
+          await pick('practice-set', '2');
         }
         await action('start-practice').tap();
         await page.waitForFunction(() => App.route === 'session');
