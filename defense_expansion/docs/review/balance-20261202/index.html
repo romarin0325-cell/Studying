@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>확장본 밸런스 패치 전후</title>
+<style>
+:root{--bg:#10131b;--panel:#181d29;--line:#2b3346;--text:#e8ecf5;--muted:#9aa5bd;--accent:#f0cf7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,"Malgun Gothic",sans-serif}
+header{padding:20px 16px 8px;max-width:1180px;margin:auto}
+h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar div{max-width:1180px;margin:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+button.on{border-color:var(--accent);color:var(--accent)}
+main{max-width:1180px;margin:auto;padding:12px 16px 40px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+section h2{margin:0 0 4px;font-size:17px}
+section p{margin:0 0 10px;color:var(--muted)}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pair span{font-size:12px;color:var(--muted)}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>확장본 밸런스 패치 전후 (2026-12-02)</h1>
+<p>밸런스 랩 모션 스튜디오(실제 렌더러·실제 엔진)에서 같은 시각에 찍은 화면입니다. 필살기는 0.6초에 발동합니다. 위쪽 띠는 필살기 컷인입니다.</p>
+</header>
+<div class="bar"><div>
+<span>보기</span>
+<button data-mode="both" class="on">나란히</button>
+<button data-mode="before">이전만</button>
+<button data-mode="after">이후만</button>
+</div></div>
+<main id="list"></main>
+<script>
+const notes={
+ 'ancient_soul-normal':'범위 → 관통, 주기 1.5초, 화상 4초',
+ 'ancient_soul-skill':'영혼수확 기본 4배',
+ 'victoria-normal':'선택 시 같은 행·열 동료에게 오라 연결선',
+ 'mad_scientist-normal':'선택 시 상하좌우 동료에게 오라 연결선',
+ 'sakura-normal':'4번째 평타: 강한 화상 + 노출 10%',
+ 'sakura-skill':'폭염부 8배, 화상 없음, 2초 기절',
+ 'gumiho-skill':'여우불 9발을 차례로',
+ 'archangel-normal':'평타 자체 성광 없음',
+ 'archangel-skill':'성역전개 + 기절·저주 해제',
+ 'succubus-normal':'4번째 평타: 2초 기절 + 5초 감속(밀치기 없음)',
+ 'skull_dragon-skill':'스컬브레스 뒤 웨이브 끝까지 기절',
+ 'blessing_tail-normal':'평타 성광 없음, 공격력 26',
+ 'blessing_tail-skill':'6배 / 성광 적 12배, 성광 부여 없음',
+ 'marshmallow-normal':'범위 → 관통',
+ 'mimic-skill':'피해 없이 10~30G',
+ 'silent_librarian-skill':'노출 20% + 2초 기절',
+};
+const names={ancient_soul:'에인션트소울',victoria:'빅토리아',mad_scientist:'매드사이언티스트',sakura:'사쿠라',gumiho:'구미호',archangel:'대천사',succubus:'서큐버스',skull_dragon:'스컬드래곤',blessing_tail:'블레싱테일',marshmallow:'마시멜로',mimic:'미믹',silent_librarian:'침묵의사서'};
+const frames=[{"id": "ancient_soul", "mode": "normal", "t": 1.6, "file": "ancient_soul-normal-1_6.jpg"}, {"id": "ancient_soul", "mode": "skill", "t": 1, "file": "ancient_soul-skill-1.jpg"}, {"id": "ancient_soul", "mode": "skill", "t": 1.6, "file": "ancient_soul-skill-1_6.jpg"}, {"id": "victoria", "mode": "normal", "t": 0.8, "file": "victoria-normal-0_8.jpg"}, {"id": "mad_scientist", "mode": "normal", "t": 0.8, "file": "mad_scientist-normal-0_8.jpg"}, {"id": "sakura", "mode": "normal", "t": 3.6, "file": "sakura-normal-3_6.jpg"}, {"id": "sakura", "mode": "skill", "t": 1.2, "file": "sakura-skill-1_2.jpg"}, {"id": "sakura", "mode": "skill", "t": 2.2, "file": "sakura-skill-2_2.jpg"}, {"id": "gumiho", "mode": "skill", "t": 1.2, "file": "gumiho-skill-1_2.jpg"}, {"id": "gumiho", "mode": "skill", "t": 1.6, "file": "gumiho-skill-1_6.jpg"}, {"id": "gumiho", "mode": "skill", "t": 2.1, "file": "gumiho-skill-2_1.jpg"}, {"id": "archangel", "mode": "normal", "t": 1.4, "file": "archangel-normal-1_4.jpg"}, {"id": "archangel", "mode": "skill", "t": 1, "file": "archangel-skill-1.jpg"}, {"id": "archangel", "mode": "skill", "t": 1.8, "file": "archangel-skill-1_8.jpg"}, {"id": "succubus", "mode": "normal", "t": 3.9, "file": "succubus-normal-3_9.jpg"}, {"id": "skull_dragon", "mode": "skill", "t": 1.2, "file": "skull_dragon-skill-1_2.jpg"}, {"id": "skull_dragon", "mode": "skill", "t": 2.6, "file": "skull_dragon-skill-2_6.jpg"}, {"id": "blessing_tail", "mode": "normal", "t": 1.4, "file": "blessing_tail-normal-1_4.jpg"}, {"id": "blessing_tail", "mode": "skill", "t": 1, "file": "blessing_tail-skill-1.jpg"}, {"id": "blessing_tail", "mode": "skill", "t": 1.6, "file": "blessing_tail-skill-1_6.jpg"}, {"id": "marshmallow", "mode": "normal", "t": 1.4, "file": "marshmallow-normal-1_4.jpg"}, {"id": "mimic", "mode": "skill", "t": 1, "file": "mimic-skill-1.jpg"}, {"id": "mimic", "mode": "skill", "t": 1.6, "file": "mimic-skill-1_6.jpg"}, {"id": "silent_librarian", "mode": "skill", "t": 1, "file": "silent_librarian-skill-1.jpg"}, {"id": "silent_librarian", "mode": "skill", "t": 1.6, "file": "silent_librarian-skill-1_6.jpg"}];
+const groups=new Map();for(const f of frames){const key=f.id+'-'+f.mode;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(f);}
+let mode='both';
+function render(){
+ document.getElementById('list').innerHTML=[...groups].map(([key,list])=>{const [id]=key.split('-');const kind=key.endsWith('skill')?'필살기':'일반 공격';
+  return `<section><h2>${names[id]||id} · ${kind}</h2><p>${notes[key]||''}</p><div class="frames">${list.map(f=>`<figure>${mode==='both'?`<div class="pair"><div><span>이전</span><img src="before/${f.file}" alt="이전 ${f.t}초"></div><div><span>이후</span><img src="after/${f.file}" alt="이후 ${f.t}초"></div></div>`:`<img src="${mode}/${f.file}" alt="${mode==='before'?'이전':'이후'} ${f.t}초">`}<figcaption>${f.t}초</figcaption></figure>`).join('')}</div></section>`;}).join('');
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));render();});
+render();
+</script>
+</body>
+</html>

@@ -21,6 +21,7 @@ Functional correctness of the browser app is more important than refactoring or 
 - `shooter/`: Astral Bloom shooter (`shooter/dist/AstralBloom.html`)
 - `defense/`: Star Garden defense (`defense/dist/StarGardenDefense.html`, Bright skin `defense/dist/StarGardenDefenseBright.html`). Build both with `npm run build:defense`; rules for this game are in `defense/AGENTS.md`.
 - `defense_public/`: Star Garden public web-test fork (2026-11-21): hours-long cycles instead of days/weeks, no study quiz or API input (`defense_public/dist/StarGardenPublic.html`, Bright `StarGardenPublicBright.html`). Build both with `npm run build:defense-public`; rules in `defense_public/AGENTS.md`, tempo and income in `defense_public/docs/PUBLIC_TEMPO.md`.
+- `defense_expansion/`: Star Garden expansion (2026-12-02): the original game plus the sixteen card companions from branch `codex/defense-full-roster`, kept as a separate version; whether they join the original is decided later. Not the original's unlocked test build. Output `defense_expansion/dist/StarGardenExpansion.html` (Bright, balance lab alongside). Build with `npm run build:defense-expansion`; rules in `defense_expansion/AGENTS.md`.
 - `survivor/`: Astra Nocturne survivor game (`survivor/dist/AstraNocturne.html`)
 - `rpg/`: Turn RPG: Legend Edition, one self-contained page (`rpg/new.html`: UI, rules, data, SVG fallbacks and WebAudio music; character/enemy art is the card game's 3:5 PNGs placed beside it); no build or tests.
 

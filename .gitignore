@@ -2,6 +2,8 @@ node_modules/
 survivor/test-results/
 defense/test-results/
 defense_public/test-results/
+defense_expansion/test-results/
+defense_expansion/.media-review/
 defense/.media-review/
 card/test-results/
 test-results/card-uis/

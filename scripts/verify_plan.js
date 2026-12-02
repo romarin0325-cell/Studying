@@ -2,8 +2,8 @@
 
 const path = require('path');
 
-const ACTIVE_ROOT_GAMES = Object.freeze(['card', 'shooter', 'survivor', 'defense', 'defense_public']);
-const ALL_GAMES = Object.freeze(['card', 'shooter', 'defense', 'survivor', 'defense_public']);
+const ACTIVE_ROOT_GAMES = Object.freeze(['card', 'shooter', 'survivor', 'defense', 'defense_public', 'defense_expansion']);
+const ALL_GAMES = Object.freeze(['card', 'shooter', 'defense', 'survivor', 'defense_public', 'defense_expansion']);
 
 function normalizePath(file) {
   return String(file || '').replace(/\\/g, '/').replace(/^\.\//, '');
@@ -39,7 +39,7 @@ function currentChangePaths(changes) {
 
 function isDocumentation(file) {
   if (/^defense(?:_public)?\/docs\/ASSET_OPTIMIZATION\.json$/.test(file)) return false;
-  if (/^(?:survivor|defense|defense_public)\/assets\/Jua-OFL\.txt$/.test(file)) return false;
+  if (/^(?:survivor|defense|defense_public|defense_expansion)\/assets\/Jua-OFL\.txt$/.test(file)) return false;
   const lower = file.toLowerCase();
   return (
     lower.endsWith('.md')
@@ -447,6 +447,21 @@ function planDefensePublic(plan, files, currentFiles) {
   if (currentFiles.includes(browser)) addBrowserScript(plan, game, game + ':offline-browser', 'Run the public Star Garden browser scenario', browser);
 }
 
+// The expansion (defense_expansion/) is the original game plus the sixteen card companions, kept as a separate
+// version until the owner decides whether they join the original. It runs its whole suite whenever it changes.
+function planDefenseExpansion(plan, files, currentFiles) {
+  const game = 'defense_expansion';
+  const product = files.filter(file => file.startsWith(game + '/') && !isDocumentation(file));
+  if (!product.length) return;
+  const inputs = /^defense_expansion\/(?:src\/|assets\/|index\.html$|lab\.html$|companion-guide\.html$|package\.json$|docs\/ASSET_OPTIMIZATION\.json$|scripts\/(?:build|build-lab|build-companion-guide|local-inputs|image-pack|image-policy|theme-bright)\.mjs$)/;
+  addStep(plan, makeStep(game + ':contracts-and-regressions', game, 'Run the expansion Star Garden tests once', 'node', ['--test', game + '/tests/*.test.mjs'], { needsInstall: true }));
+  if (product.some(file => inputs.test(file))) {
+    addStep(plan, makeStep(game + ':build', game, 'Build expansion Star Garden and its balance lab from their inputs once', 'node', [game + '/scripts/build.mjs'], { needsInstall: true }));
+  }
+  const browser = game + '/tests/browser.mjs';
+  if (currentFiles.includes(browser)) addBrowserScript(plan, game, game + ':offline-browser', 'Run the expansion Star Garden browser scenario', browser);
+}
+
 function createPlan(changes, options = {}) {
   const files = changePaths(changes);
   const currentFiles = currentChangePaths(changes);
@@ -495,6 +510,7 @@ function createPlan(changes, options = {}) {
   if (shouldPlan('shooter')) planShooter(plan, files, currentFiles);
   if (shouldPlan('defense')) planDefense(plan, files, currentFiles);
   if (shouldPlan('defense_public')) planDefensePublic(plan, files, currentFiles);
+  if (shouldPlan('defense_expansion')) planDefenseExpansion(plan, files, currentFiles);
   if (shouldPlan('survivor')) planSurvivor(plan, files, currentFiles);
 
   for (const game of plan.detectedGames) {
@@ -572,7 +588,7 @@ function fullPlan(game) {
         { needsInstall: true, browsers: ['chromium'] }
       )
     );
-  } else if (game === 'survivor' || game === 'defense' || game === 'defense_public') {
+  } else if (game === 'survivor' || game === 'defense' || game === 'defense_public' || game === 'defense_expansion') {
     throw new Error('Use the mapped standalone-game checks; a full-suite alias is not defined.');
   }
   plan.needsInstall = true;

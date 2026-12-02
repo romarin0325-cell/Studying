@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "status": "production target; generated drawings still require landmark and visual review",
+  "cell": 512,
+  "foot": [256, 480],
+  "directions": ["down", "up", "left", "right"],
+  "head": {"height": 150, "frontWidth": 160, "sideWidth": 144},
+  "headOverrides": {"cinderella": {"scale": 0.95, "reason": "Author requested a subtly smaller head after approving the overall SD cast. Only Cinderella is repacked; not a new target for the other 20 companions."}, "toffee_apple": {"scale": 1.08, "reason": "Author: the new companions looked slightly small next to older ones of the same height group. Measured against the group median (consistency-report.mjs) and lifted by this uniform scale."}, "antropy": {"scale": 1.08, "reason": "Author: the new companions looked slightly small next to older ones of the same height group. Measured against the group median (consistency-report.mjs) and lifted by this uniform scale."}, "ash": {"scale": 1.08, "reason": "Author: the new companions looked slightly small next to older ones of the same height group. Measured against the group median (consistency-report.mjs) and lifted by this uniform scale."}, "sunflower": {"scale": 1.04, "reason": "Author: the new companions looked slightly small next to older ones of the same height group. Measured against the group median (consistency-report.mjs) and lifted by this uniform scale."}, "underdog": {"scale": 1.02, "reason": "Author: the new companions looked slightly small next to older ones of the same height group. Measured against the group median (consistency-report.mjs) and lifted by this uniform scale."}},
+  "bodyBelowChin": {"short": 144, "medium": 160, "tall": 176},
+  "review": {
+    "headHeightTolerance": 0.05,
+    "headWidthTolerance": 0.06,
+    "directionTolerance": 0.06,
+    "note": "Project-specific review thresholds, not an industry standard. Occluded skull landmarks are estimates and cannot certify anatomy automatically."
+  },
+  "heightClasses": {
+    "zeke": "tall", "rumi": "medium", "luna": "medium", "cinderella": "medium",
+    "snow_rabbit": "short", "avalanche_maid": "medium", "night_rabbit": "short", "guardian": "short",
+    "storm_sage": "tall", "lightning_sage": "tall", "red_dragon": "tall", "flame_sage": "tall",
+    "mushroom_king": "medium", "great_detective": "medium", "siren": "medium", "phantom": "short",
+    "queen": "medium", "galaxy_whale": "medium", "silver_rabbit": "short", "ancient_dragon": "tall", "time_ruler": "medium",
+    "doom": "medium", "santa": "medium", "jasmine": "tall", "star_boy": "medium",
+    "time_magician": "tall", "trauma": "medium", "cherry_prince": "medium",
+    "frost_witch": "tall", "harmonious": "short", "aurora": "medium", "behemoth": "tall",
+    "underdog": "tall", "toffee_apple": "medium", "sunflower": "medium", "joker": "medium", "antropy": "short", "cure_master": "medium", "ash": "medium", "venom": "medium", "gold_dragon": "tall"
+  }
+}
