@@ -40,6 +40,103 @@ const App = (() => {
   let chatFocus = null;
   let fullscreenPending = false;
   const chats = new Map();
+  const picker = $('select-picker');
+  const pickerOptions = $('select-picker-options');
+  let pickerSelect = null;
+
+  function syncPicker(select) {
+    const trigger = $(`${select.id}-picker`);
+    if (!trigger) return;
+    const value = select.selectedOptions[0]?.label || '';
+    trigger.firstElementChild.textContent = value;
+    if (!trigger.hasAttribute('aria-labelledby')) trigger.setAttribute('aria-label', `${select.getAttribute('aria-label')} · ${value}`);
+  }
+  function installPickers(scope) {
+    for (const select of scope.querySelectorAll('select')) {
+      const label = select.labels[0];
+      const title = label?.textContent || select.getAttribute('aria-label');
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.id = `${select.id}-picker`;
+      trigger.className = 'picker-trigger';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-controls', picker.id);
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.append(document.createElement('span'));
+      if (label) {
+        label.id = `${select.id}-label`;
+        label.htmlFor = trigger.id;
+        trigger.firstElementChild.id = `${select.id}-value`;
+        trigger.setAttribute('aria-labelledby', `${label.id} ${trigger.firstElementChild.id}`);
+      }
+      select.insertAdjacentElement('afterend', trigger);
+      select.hidden = true;
+      syncPicker(select);
+      trigger.addEventListener('click', () => openPicker(select, trigger, title));
+    }
+  }
+  function openPicker(select, trigger, title) {
+    pickerSelect = select;
+    $('select-picker-title').textContent = title;
+    const choices = Array.from(select.options, option => {
+      const choice = document.createElement('button');
+      choice.type = 'button';
+      choice.className = 'picker-choice';
+      choice.textContent = option.label;
+      choice.disabled = option.disabled;
+      choice.setAttribute('aria-pressed', String(option.selected));
+      choice.addEventListener('click', () => closePicker(option.value));
+      return choice;
+    });
+    pickerOptions.replaceChildren(...choices);
+    const active = choices.find(choice => !choice.disabled && choice.getAttribute('aria-pressed') === 'true');
+    const first = active || choices.find(choice => !choice.disabled);
+    for (const choice of choices) choice.tabIndex = choice === first ? 0 : -1;
+    trigger.setAttribute('aria-expanded', 'true');
+    picker.showModal();
+    pickerOptions.scrollTop = 0;
+    if (first) focusPickerChoice(first);
+  }
+  function focusPickerChoice(choice) {
+    const previous = pickerOptions.querySelector('[tabindex="0"]');
+    if (previous) previous.tabIndex = -1;
+    choice.tabIndex = 0;
+    choice.focus({ preventScroll: true });
+    choice.scrollIntoView({ block: 'nearest' });
+  }
+  function closePicker(value) {
+    const select = pickerSelect;
+    if (!select) return;
+    pickerSelect = null;
+    $(`${select.id}-picker`)?.setAttribute('aria-expanded', 'false');
+    picker.close();
+    if (select.isConnected && value !== undefined && value !== select.value) {
+      select.value = value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    $(`${select.id}-picker`)?.focus({ preventScroll: true });
+  }
+
+  $('select-picker-close').addEventListener('click', () => closePicker());
+  picker.addEventListener('cancel', event => { event.preventDefault(); closePicker(); });
+  picker.addEventListener('click', event => {
+    if (event.target !== picker) return;
+    const bounds = picker.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closePicker();
+  });
+  pickerOptions.addEventListener('keydown', event => {
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    const choices = [...pickerOptions.querySelectorAll('button:not(:disabled)')];
+    const index = choices.indexOf(document.activeElement);
+    if (index < 0) return;
+    event.preventDefault();
+    let next = index;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = choices.length - 1;
+    if (event.key === 'ArrowDown') next = (index + 1) % choices.length;
+    if (event.key === 'ArrowUp') next = (index + choices.length - 1) % choices.length;
+    focusPickerChoice(choices[next]);
+  });
 
   function toast(message) {
     $('toast').textContent = message;
@@ -146,7 +243,7 @@ const App = (() => {
     const records = Object.entries(state.records).filter(([id]) => id.startsWith(kind + ':'));
     return heading(QuizCore.labels[kind], descriptions[kind], 'CHOOSE YOUR PRACTICE', routeButton('home', '기록실', 'quiet'))
       + `<div class="setup-layout"><section class="panel"><h2>연습 준비</h2>${filterOptions.length ? `<div class="field"><label for="practice-filter">학습 범위</label><select id="practice-filter"><option value="all">전체 ${kind === 'grammar' ? '문법 강의' : '파트'}</option>${filterOptions.map(([value, text]) => `<option value="${value}" ${setup.filter === value ? 'selected' : ''}>${esc(text)}</option>`).join('')}</select></div>` : ''}
-      ${setMode ? `<div class="field"><label for="practice-set">문제 세트</label><select id="practice-set"><option value="all">${setup.random ? '미학습 세트 우선 · 랜덤 선택' : '미학습 세트 우선 · 순서대로'}</option>${filtered.map(s => `<option value="${s.value}" ${setup.set === s.value ? 'selected' : ''}>${esc(s.title)} · ${s.questions.length}문항</option>`).join('')}</select></div>`
+      ${setMode ? `<div class="field"><label for="practice-set">문제 세트</label><select id="practice-set"><option value="all">${setup.random ? '미학습 세트 우선 · 랜덤 선택' : '미학습 세트 우선 · 순서대로'}</option>${filtered.map(s => `<option value="${s.value}" ${setup.set === s.value ? 'selected' : ''}>${esc(s.title)}${/\d+\s*문항/.test(s.title) ? '' : ` · ${s.questions.length}문항`}</option>`).join('')}</select></div>`
         : `<div class="field"><span class="field-label">한 번에 풀 문제</span><div class="segmented" role="group" aria-label="문항 수">${['5', '10', '20', '50', 'all'].map(count => button('set-count', count === 'all' ? '전체' : `${count}문제`, '', `data-value="${count}" aria-pressed="${setup.count === count}"`)).join('')}</div></div>`}
       <div class="field"><span class="field-label">출제 순서</span><div class="segmented" role="group" aria-label="출제 순서">${button('set-order', '랜덤', '', `data-value="random" aria-pressed="${setup.random}"`)}${button('set-order', '순서대로', '', `data-value="ordered" aria-pressed="${!setup.random}"`)}</div></div>
       ${kind === 'vocab' ? `<div class="field"><span class="field-label">문제 방향</span><div class="segmented" role="group" aria-label="문제 방향">${button('set-direction', '단어 → 뜻', '', `data-value="forward" aria-pressed="${!setup.reverse}"`)}${button('set-direction', '뜻 → 단어', '', `data-value="reverse" aria-pressed="${setup.reverse}"`)}</div></div>` : ''}
@@ -207,13 +304,15 @@ const App = (() => {
     }
     $('reader-actions').innerHTML = kind === 'toeic' ? button('close-reader', '닫기', 'secondary')
       : button('mark-read', '읽음 표시', 'secondary') + button('practice-lecture', '연결된 문제 풀기', 'primary');
+    installPickers($('reader-body'));
     $('reader').showModal();
     $('reader').scrollTop = 0;
     if (kind === 'listening') mountAudio(QUIZ_DATA.listening[Number(id)].audioFile, $('reader-body'));
   }
   function currentQuestion() { return state.session?.questions[state.session.index]; }
   function audioMarkup(q, inReader = false) {
-    return `<div class="audio-panel"><div class="audio-heading"><span>♬ 원본 음원</span><span>${esc(q.audioFile)}</span></div><div class="audio-mount"></div><p class="audio-status" role="status"></p><div class="audio-links"><label>배속<select class="audio-rate" aria-label="재생 속도">${[.75, 1, 1.25, 1.5].map(n => `<option value="${n}" ${audioRate === n ? 'selected' : ''}>${n}×</option>`).join('')}</select></label></div>${!inReader && QUIZ_DATA.listening[Number(q.group)]?.passage ? button('assist-listening', '스크립트로 연습하기', 'quiet small-btn') : ''}</div>`;
+    const rateId = inReader ? 'reader-audio-rate' : 'audio-rate';
+    return `<div class="audio-panel"><div class="audio-heading"><span>♬ 원본 음원</span><span>${esc(q.audioFile)}</span></div><div class="audio-mount"></div><p class="audio-status" role="status"></p><div class="audio-links"><label for="${rateId}">재생 속도</label><select id="${rateId}" class="audio-rate">${[.75, 1, 1.25, 1.5].map(n => `<option value="${n}" ${audioRate === n ? 'selected' : ''}>${n}×</option>`).join('')}</select></div>${!inReader && QUIZ_DATA.listening[Number(q.group)]?.passage ? button('assist-listening', '스크립트로 연습하기', 'quiet small-btn') : ''}</div>`;
   }
   function mountAudio(filename, parent = $('content')) {
     const mount = parent.querySelector('.audio-mount');
@@ -343,7 +442,9 @@ const App = (() => {
     document.body.classList.toggle('large-text', settings.fontSize === 'large');
     document.documentElement.style.fontSize = settings.fontSize === 'large' ? '112.5%' : '';
     const views = { home: () => home(), practice: () => home(true), 'grammar-lecture': lectureView, 'listening-lecture': lectureView, session: sessionView, result: resultView, review: reviewView, records: recordsView, settings: settingsView };
+    if ($('content').contains(pickerSelect)) closePicker();
     $('content').innerHTML = views[route] ? views[route]() : setupView(route);
+    installPickers($('content'));
     navigation();
     if (route === 'session' && currentQuestion()?.kind === 'listening') mountAudio(currentQuestion().audioFile);
     document.title = `${route === 'home' ? '배움의 기록실' : QuizCore.labels[route] || ({ session: '문제 풀기', result: '풀이 결과', review: '오답 노트', records: '학습 기록', settings: '설정', 'grammar-lecture': '문법 강의', 'listening-lecture': '듣기 강의', practice: '문제 풀기' })[route]} · DREAMWEAVER QUIZ`;
@@ -464,12 +565,23 @@ const App = (() => {
   });
   document.addEventListener('change', event => {
     const el = event.target;
+    if (el instanceof HTMLSelectElement) syncPicker(el);
     if (el.id === 'practice-filter') { setup.filter = el.value; setup.set = 'all'; render(false); }
     if (el.id === 'practice-set') { setup.set = el.value; }
     if (el.id === 'review-filter') { reviewFilter = el.value; render(false); }
     if (el.id === 'font-size') { settings.fontSize = el.value; write(SETTINGS_KEY, settings); document.body.classList.toggle('large-text', el.value === 'large'); document.documentElement.style.fontSize = el.value === 'large' ? '112.5%' : ''; }
-    if (el.classList.contains('audio-rate')) { audioRate = Number(el.value); if (audioEl) audioEl.playbackRate = audioRate; }
-    if (el.id === 'ai-model' && el.value !== 'gemini-4-hydrogen' && $('ai-thinking').value === 'XHIGH') $('ai-thinking').value = 'HIGH';
+    if (el.classList.contains('audio-rate')) {
+      audioRate = Number(el.value);
+      if (audioEl) audioEl.playbackRate = audioRate;
+      for (const select of document.querySelectorAll('select.audio-rate')) {
+        select.value = el.value;
+        syncPicker(select);
+      }
+    }
+    if (el.id === 'ai-model' && el.value !== 'gemini-4-hydrogen' && $('ai-thinking').value === 'XHIGH') {
+      $('ai-thinking').value = 'HIGH';
+      syncPicker($('ai-thinking'));
+    }
     if (el.id === 'import-record') importRecord(el.files[0]);
   });
   document.addEventListener('input', event => {

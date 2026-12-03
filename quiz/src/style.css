@@ -575,7 +575,7 @@ hr{
 .toolbar input{
   flex:1;
   min-width:170px}
-.toolbar select{
+.toolbar .picker-trigger{
   width:auto;
   max-width:100%}
 .toolbar small{
@@ -883,14 +883,10 @@ hr{
 .audio-panel label{
   font-size:12px;
   color:var(--muted);
-  display:flex;
-  align-items:center;
-  gap:8px;
   margin-left:auto}
-.audio-panel select{
-  padding:6px 30px 6px 9px;
+.audio-panel .picker-trigger{
   font-size:13px;
-  width:85px}
+  width:auto}
 .empty{
   text-align:center;
   padding:55px 20px;
@@ -1382,7 +1378,7 @@ dialog::backdrop{
   padding:9px 12px}
 .toolbar{
   gap:10px}
-.toolbar select{
+.toolbar .picker-trigger{
   flex:1;
   font-size:14px}
 .library-tabs{
@@ -1636,3 +1632,52 @@ body.large-text .question-text.word{
 body.large-text #chat-input{font-size:18px}
 
 .audio-status:empty{display:none}
+
+.picker-trigger,.picker-choice{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  min-height:44px;
+  min-width:0;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  text-align:left;
+  color:var(--paper);
+  background:var(--panel2)}
+.picker-trigger:hover,.picker-trigger[aria-expanded=true],.picker-choice:hover{
+  border-color:var(--sky);
+  background:var(--panel)}
+.picker-trigger>span,.picker-choice{overflow-wrap:anywhere}
+.picker-trigger::after{
+  content:'';
+  flex:0 0 7px;
+  height:7px;
+  margin:0 3px 4px 0;
+  border:solid var(--sky);
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg)}
+#select-picker[open]{
+  display:flex;
+  flex-direction:column;
+  width:min(520px,calc(100% - 24px));
+  max-height:min(600px,calc(100dvh - 32px));
+  padding:16px;
+  overflow:hidden}
+#select-picker .dialog-top{flex-shrink:0}
+.picker-options{
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:5px;
+  display:flex;
+  flex-direction:column;
+  gap:8px}
+.picker-choice{flex:none}
+.picker-choice[aria-pressed=true]{
+  border-color:var(--sky);
+  background:var(--sky);
+  color:var(--ink)}
+.picker-choice[aria-pressed=true]::after{content:'✓';flex-shrink:0}

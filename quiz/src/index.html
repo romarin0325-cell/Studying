@@ -29,6 +29,10 @@
     <button data-route="review">↺<span>오답</span></button>
     <button data-route="settings">☷<span>설정</span></button>
   </nav>
+  <dialog id="select-picker" aria-labelledby="select-picker-title">
+    <div class="dialog-top"><h2 id="select-picker-title"></h2><button id="select-picker-close" class="icon-btn" type="button" aria-label="선택 닫기">✕</button></div>
+    <div id="select-picker-options" class="picker-options"></div>
+  </dialog>
   <dialog id="reader" aria-labelledby="reader-title"><div class="dialog-top"><button class="icon-btn" data-action="close-reader" aria-label="강의 닫기">✕</button></div><h2 id="reader-title"></h2><div id="reader-body"></div><div id="reader-actions" class="dialog-actions"></div></dialog>
   <dialog id="chat" aria-labelledby="chat-title">
     <div class="chat-panel">
