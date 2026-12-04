@@ -102,12 +102,12 @@ test('Sakura fourth hit applies strong burn and exposure, and Blazing Seal only 
   assert.ok(E.restore(E.serialize(s)));
   const fresh=arena([{hero:'sakura',index:12,rank:3}]),[plain,boss]=enemiesFor(fresh,[{}, {kind:'boss',progress:1220}]);
   boss.boss='love_iris';fresh.meta.sakura={special:1.5};
-  assert.match(E.castPreview(fresh,'sakura').lines.join(' '),/8배.*3.6초 기절.*보스 기절 1.8초/);
+  assert.ok(E.castPreview(fresh,'sakura').lines.join(' ').includes('피해를 주고 3.6초간(보스'+String.fromCharCode(160)+'1.8초) 기절'));
   ready(fresh,'sakura');
   close(plain.maxHp-plain.hp,E.combatStats(fresh,fresh.board[12]).damage*8);
   close(plain.stun,3.6);close(boss.stun,1.8);
   assert.equal(plain.burnTime,0);assert.equal(boss.burnTime,0);
-  assert.match(E.castPreview(fresh,'sakura').lines.at(-1),/보스 기절 0.9초/);
+  assert.ok(E.castPreview(fresh,'sakura').lines.at(-1).includes('(보스'+String.fromCharCode(160)+'0.9초)'));
 });
 
 test('Gumiho rolls nine foxfires with replacement, using the run RNG and skipping defeated targets',()=>{
@@ -185,7 +185,7 @@ test('Skull Dragon gains only 50% in solitude, and saved recoil lasts through th
 
 test('Skull Breath recoil respects Cure Master and Sanctuary ward protection',()=>{
   const guarded=arena([{hero:'skull_dragon',index:12},{hero:'cure_master',index:13}]);enemiesFor(guarded,[{}]);
-  assert.match(E.castPreview(guarded,'skull_dragon').lines.at(-1),/보호 효과/);
+  assert.equal(E.castPreview(guarded,'skull_dragon').lines.at(-1),'시전한 스컬드래곤이 이번 웨이브가 끝날 때까지 기절합니다.','protection is stated by its source, as for Toffee Apple and Underdog');
   ready(guarded,'skull_dragon');assert.equal(E.unitStunned(guarded.board[12]),false);
   const warded=arena([{hero:'skull_dragon',index:12},{hero:'archangel',index:13}]);enemiesFor(warded,[{}]);
   ready(warded,'archangel');ready(warded,'skull_dragon');
@@ -328,7 +328,7 @@ test('exposure descriptions and previews agree with real cast values and the cap
   for(const [hero,base] of [['succubus',.15],['mad_scientist',.15],['silent_librarian',.20]])for(const [rank,special] of [[1,1],[3,1.5],[5,10]]){
     const s=arena([{hero,index:12,rank}]),[enemy]=enemiesFor(s,[{}]);s.meta[hero]={special};
     const expected=Math.min(E.DAMAGE_TAKEN_CAP,base*special*E.rankControl(rank));
-    assert.match(E.castPreview(s,hero).lines.join(' '),new RegExp('노출 '+Math.round(expected*100)+'%'));
+    assert.ok(E.castPreview(s,hero).lines.join(' ').includes('노출(받는 피해 +'+Math.round(expected*100)+'%)'));
     ready(s,hero);close(E.statusState(s,enemy).exposure,expected);
     assert.ok(E.scaledTokens(hero,special).skill.some(([source,result])=>source===base*100+'%'&&result===Number((Math.min(E.DAMAGE_TAKEN_CAP,base*special)*100).toFixed(1))+'%'));
   }

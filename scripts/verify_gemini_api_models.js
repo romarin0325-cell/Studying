@@ -3,10 +3,9 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const FLASH_MODEL_ID = 'gemini-3.8-flash';
+const FLASH_MODEL_ID = 'gemini-4-hydrogen';
 const FLASH_LITE_MODEL_ID = 'gemini-3.5-flash-lite';
-const ARGON_MODEL_ID = 'gemini-4-argon';
-const LEGACY_MODEL_IDS = ['gemini-3-flash-preview', 'gemini-3.1-flash-lite', 'gemini-3.6-flash', 'gemini-3.7-flash', 'gemini-2.5-pro'];
+const ARGON_MODEL_ID = 'gemini-4-neon';
 
 function countMatches(source, pattern) {
   return (source.match(pattern) || []).length;
@@ -14,9 +13,6 @@ function countMatches(source, pattern) {
 
 function assertOfficialRequestShape(filePath) {
   const source = fs.readFileSync(filePath, 'utf8');
-  LEGACY_MODEL_IDS.forEach(modelId => {
-    assert.strictEqual(source.includes(modelId), false, `${filePath} still references ${modelId}`);
-  });
   assert.strictEqual(source.includes('?key='), false, `${filePath} still sends the API key in the URL`);
 
   const fetchLines = source.split(/\r?\n/).filter(line => line.includes('fetch('));
@@ -54,22 +50,10 @@ async function run() {
   const root = process.cwd();
   const cardRoot = path.join(root, 'card', 'game');
   const cardApiPath = path.join(cardRoot, 'api.js');
-  const relatedFiles = [
-    cardApiPath,
-    path.join(cardRoot, 'index.html'),
-    path.join(cardRoot, 'fortune_cookie.js')
-  ];
-
-  relatedFiles.forEach(filePath => {
-    const source = fs.readFileSync(filePath, 'utf8');
-    LEGACY_MODEL_IDS.forEach(modelId => {
-      assert.strictEqual(source.includes(modelId), false, `${filePath} still references ${modelId}`);
-    });
-  });
   assertOfficialRequestShape(cardApiPath);
   const cardApiSource = fs.readFileSync(cardApiPath, 'utf8');
   assert(
-    cardApiSource.includes(`const GEMINI_FLASH_MODEL_ID = '${FLASH_MODEL_ID}';`),
+    cardApiSource.includes(`const GEMINI_HYDROGEN_MODEL_ID = '${FLASH_MODEL_ID}';`),
     'card/game/api.js must target the current Flash model'
   );
 
@@ -111,7 +95,10 @@ async function run() {
   ));
   assert.deepStrictEqual(modelOptions, [ARGON_MODEL_ID, FLASH_MODEL_ID, FLASH_LITE_MODEL_ID]);
 
-  for (const modelId of [FLASH_MODEL_ID, FLASH_LITE_MODEL_ID]) {
+  for (const [oldId, expected] of Object.entries({'gemini-3.8-flash': FLASH_MODEL_ID, 'gemini-3-flash-preview': FLASH_MODEL_ID, 'gemini-3.6-flash': FLASH_MODEL_ID, 'gemini-3.7-flash': FLASH_MODEL_ID, 'gemini-4-argon': ARGON_MODEL_ID, 'gemini-2.5-pro': ARGON_MODEL_ID, 'gemini-3.1-flash-lite': FLASH_LITE_MODEL_ID})) {
+    assert.strictEqual(evaluate(`LumiQuestionRuntime.setSelectedModel('${oldId}')`), expected);
+  }
+  for (const modelId of [ARGON_MODEL_ID, FLASH_MODEL_ID, FLASH_LITE_MODEL_ID]) {
     await evaluate(`GameAPI.getTutoringContent(
       'test-key',
       { word: 'sample', meaning: '표본' },
@@ -121,7 +108,7 @@ async function run() {
     await evaluate(`requestLumiQuestion(
       'test-key',
       [{ role: 'user', parts: [{ text: 'hello' }] }],
-      { model: '${modelId}', enableSearch: false, timeoutMs: 0 }
+      { model: '${modelId}', enableSearch: false, timeoutMs: 0, thinkingLevel: 'medium' }
     )`);
     await evaluate(`GameAPI.getDateContent(
       'test-key',
@@ -149,9 +136,9 @@ async function run() {
     )`);
   }
 
-  assert.strictEqual(requests.length, 8);
+  assert.strictEqual(requests.length, 12);
   requests.forEach((request, index) => {
-    const expectedModel = index < 4 ? FLASH_MODEL_ID : FLASH_LITE_MODEL_ID;
+    const expectedModel = index < 4 ? (index < 2 ? ARGON_MODEL_ID : FLASH_MODEL_ID) : index < 8 ? FLASH_MODEL_ID : FLASH_LITE_MODEL_ID;
     assert(
       request.url.endsWith(`/v1beta/models/${expectedModel}:generateContent`),
       `request ${index + 1} used the wrong model URL: ${request.url}`
@@ -159,6 +146,9 @@ async function run() {
     assert.strictEqual(request.url.includes('?'), false);
     assert.strictEqual(request.headers['Content-Type'], 'application/json');
     assert.strictEqual(request.headers['x-goog-api-key'], 'test-key');
+    assert.strictEqual(request.body.generationConfig.thinkingConfig.thinkingLevel, 'high');
+    assert.strictEqual(Object.hasOwn(request.body.generationConfig.thinkingConfig, 'thinkingBudget'), false);
+    if (index < 2) return;
     assert.strictEqual(
       Object.hasOwn(request.body.generationConfig || {}, 'temperature'),
       false,

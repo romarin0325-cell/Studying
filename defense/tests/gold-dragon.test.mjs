@@ -33,7 +33,7 @@ test('requested base stats, fixed Ancient cross geometry, cost and text exclusio
   const h=HERO.gold_dragon;assert.equal(h.damage,44);assert.equal(h.interval,1.7);assert.equal(h.skill.cost,80);
   for(const key of ['shape','range','radius'])assert.equal(h[key],HERO.ancient_dragon[key]);
   assert.doesNotMatch(h.skill.text,/최고|이동|합성|판매|면역|파괴|웨이브 종료/);
-  assert.match(h.skill.text,/5초.*가장 밀집한 곳.*반경 180.*발사 순간 공격력.*22배/);
+  assert.match(h.skill.text,/5초간 힘을 모은 뒤.*가장 밀집한 반경 180.*22배.*5초 안에 쓰면 44배.*기본 공격을 하지 않습니다/);
   const at=E.cellPoint(0),g=E.attackGeometry(h,at,{x:644,y:at.y});
   for(const p of [{x:76,y:at.y},{x:644,y:at.y},{x:at.x,y:142},{x:at.x,y:684}])assert.equal(E.geometryContains(g,p),true);
   assert.equal(E.geometryContains(g,{x:644,y:684}),false);
@@ -100,7 +100,7 @@ test('no hit before5s; release targets the densest living pack and fixes a true 
   const front=enemyAt(s,enemy,1800);front.boss='ares';
   const group=[1400,1420,1450].map(progress=>enemyAt(s,enemy,progress));
   assert.equal(E.goldBreathTargets(s).centre.progress,1450);assert.equal(E.goldBreathTargets(s).targets.length,3);
-  assert.match(E.castPreview(s,'gold_dragon').lines[0],/가장 밀집한 곳.*적 3명/);
+  assert.match(E.castPreview(s,'gold_dragon').lines[0],/가장 밀집한 반경 180의 적 3명/);
   advance(s,2.95);assert.equal(s.stats.damage,0);assert.equal(s.volleys.length,0);
   advance(s,.05);assert.equal(s.goldCharge,null);assert.equal(s.volleys.length,1);
   near(s.volleys[0].to.x,E.pathPoint(1450).x);near(s.volleys[0].to.y,E.pathPoint(1450).y);assert.equal(s.volleys[0].damage,1936);

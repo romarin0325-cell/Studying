@@ -55,9 +55,9 @@ test('selected model and header authentication are used; thought parts are hidde
   const calls=[],c=new LumiTutorClient({storage:null,fetcher:async(url,options)=>{calls.push({url,options});return ok('### 핵심\n좋은 설명');}});
   c.configure('test-key');c.selectModel(TUTOR_MODELS[0].id);const q=question();
   const result=await c.request(q);assert.equal(result.text,'### 핵심\n좋은 설명');assert.equal(calls.length,1);
-  assert.match(calls[0].url,/gemini-2.5-pro/);assert.ok(!calls[0].url.includes('test-key'));assert.equal(calls[0].options.headers['x-goog-api-key'],'test-key');
+  assert.match(calls[0].url,/gemini-4-neon/);assert.ok(!calls[0].url.includes('test-key'));assert.equal(calls[0].options.headers['x-goog-api-key'],'test-key');
   assert.equal((await c.request(q)).cached,true);assert.equal(calls.length,1);
-  assert.equal(JSON.parse(calls[0].options.body).generationConfig.thinkingConfig.thinkingBudget,1024);
+  assert.deepEqual(JSON.parse(calls[0].options.body).generationConfig.thinkingConfig,{thinkingLevel:'high'});
 });
 test('unavailable, overloaded and quota-limited models fall through a bounded chain',async()=>{
   const urls=[],fallbacks=[],c=new LumiTutorClient({storage:null,fetcher:async url=>{urls.push(url);return urls.length===1?failure(404):urls.length===2?failure(429):ok('fallback lesson');}});
@@ -89,4 +89,12 @@ test('timeouts terminate each request and empty responses also use bounded fallb
   await assert.rejects(c.request(question()),e=>e.code==='TIMEOUT');
   let calls=0;const empty=new LumiTutorClient({storage:null,fetcher:async()=>{calls++;return ok('');}});empty.configure('test-key');
   await assert.rejects(empty.request(question()),e=>e.code==='EMPTY');assert.equal(calls,2);
+});
+
+test('model order, saved legacy selections, and request thinking configuration',async()=>{
+  const ids=['gemini-4-neon','gemini-4-hydrogen','gemini-3.5-flash-lite'];
+  assert.deepEqual(TUTOR_MODELS.map(m=>m.id),ids);
+  const legacy={'gemini-4-argon':ids[0],'gemini-2.5-pro':ids[0],'gemini-3.8-flash':ids[1],'gemini-3-flash-preview':ids[1],'gemini-3.6-flash':ids[1],'gemini-3.7-flash':ids[1],'gemini-3.1-flash-lite':ids[2]};
+  for(const [oldId,id] of Object.entries(legacy)){const s=storage();s.setItem('astral-bloom-tutor-model',oldId);assert.equal(new LumiTutorClient({storage:s}).model,id);}
+  for(const id of ids){let body;const c=new LumiTutorClient({storage:null,fetcher:async(url,options)=>{body=JSON.parse(options.body);return ok('ok');}});c.configure('key');await c.generate(question(),id);assert.deepEqual(body.generationConfig.thinkingConfig,{thinkingLevel:'high'});}
 });

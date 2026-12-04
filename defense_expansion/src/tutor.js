@@ -5,8 +5,9 @@ import {lectureById,termById} from './quiz.js';
 
 const STORE='star-garden-tutor';
 const ROOT='https://generativelanguage.googleapis.com/v1beta/models';
-export const TUTOR_MODELS=Object.freeze([{id:'gemini-3.8-flash',label:'Gemini 3.8 Flash · 빠름'},{id:'gemini-4-argon',label:'Gemini 4 Argon · 깊이'},{id:'gemini-3.5-flash-lite',label:'Gemini 3.5 Flash Lite · 가벼움'}]);
-export function tutorSettings(){try{const s=JSON.parse(localStorage.getItem(STORE)||'{}');return {key:typeof s.key==='string'?s.key:'',model:TUTOR_MODELS.some(m=>m.id===s.model)?s.model:TUTOR_MODELS[0].id};}catch{return {key:'',model:TUTOR_MODELS[0].id};}}
+export const TUTOR_MODELS=Object.freeze([{id:'gemini-4-hydrogen',label:'Gemini 4 Hydrogen · 빠름'},{id:'gemini-4-neon',label:'Gemini 4 Neon · 깊이'},{id:'gemini-3.5-flash-lite',label:'Gemini 3.5 Flash Lite · 가벼움'}]);
+const legacyModels={'gemini-3.8-flash':'gemini-4-hydrogen','gemini-3-flash-preview':'gemini-4-hydrogen','gemini-3.6-flash':'gemini-4-hydrogen','gemini-3.7-flash':'gemini-4-hydrogen','gemini-4-argon':'gemini-4-neon','gemini-2.5-pro':'gemini-4-neon','gemini-3.1-flash-lite':'gemini-3.5-flash-lite'};
+export function tutorSettings(){try{const s=JSON.parse(localStorage.getItem(STORE)||'{}');s.model=legacyModels[s.model]||s.model;return {key:typeof s.key==='string'?s.key:'',model:TUTOR_MODELS.some(m=>m.id===s.model)?s.model:TUTOR_MODELS[0].id};}catch{return {key:'',model:TUTOR_MODELS[0].id};}}
 export function saveTutorSettings({key,model}){try{localStorage.setItem(STORE,JSON.stringify({key:String(key||'').trim(),model}));return true;}catch{return false;}}
 
 const PERSONA= `# Role: 별빛 정원의 대현자 루미 (Grand Sage Rumi)
@@ -71,7 +72,7 @@ export async function explainWithRumi(question,chosen,{signal}={}){
   let response;
   try{
     response=await fetch(`${ROOT}/${encodeURIComponent(model)}:generateContent`,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},
-      body:JSON.stringify({systemInstruction:{parts:[{text:PERSONA}]},contents:[{role:'user',parts:[{text:tutorPrompt(question,chosen)}]}],generationConfig:{temperature:.6,maxOutputTokens:4096}})});
+      body:JSON.stringify({systemInstruction:{parts:[{text:PERSONA}]},contents:[{role:'user',parts:[{text:tutorPrompt(question,chosen)}]}],generationConfig:{temperature:.6,maxOutputTokens:4096,thinkingConfig:{thinkingLevel:'high'}}})});
   }catch(error){if(error?.name==='AbortError')throw error;throw new Error('인터넷에 연결되어 있지 않거나 요청이 막혔어요.');}
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data?.error?.message?`API 오류: ${data.error.message}`:`API 오류 (${response.status})`);

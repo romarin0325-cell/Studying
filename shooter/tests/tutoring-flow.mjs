@@ -72,7 +72,7 @@ try {
     assert.equal(await page.locator('#tutor-api-key').count(),0);assert.equal(await shards(page),8);assert.equal(await page.locator('#tutor-lesson img').count(),0);assert.equal(await page.evaluate(()=>window.__injected),undefined);assert.ok(!(await page.locator('#tutor-lesson').innerText()).includes('PRIVATE THOUGHT'));
     await page.screenshot({path:fileURLToPath(new URL('ai-lesson-390.png',output))});
     await page.locator('#tutor-retry').click();await page.waitForFunction(()=>document.querySelector('#tutor-source')?.textContent.includes('저장된'));assert.equal(calls,1);
-    await page.locator('[data-tutor-model="gemini-2.5-pro"]').click();await page.waitForFunction(()=>document.querySelector('#tutor-source')?.textContent.includes('Pro'));assert.equal(calls,2);assert.equal(await shards(page),8);
+    await page.locator('[data-tutor-model="gemini-4-neon"]').click();await page.waitForFunction(()=>document.querySelector('#tutor-source')?.textContent.includes('Neon'));assert.equal(calls,2);assert.equal(await shards(page),8);
     await page.locator('#tutor-close').click();
     // Remove the init script by opening a fresh page in the same storage context.
     const next=await context.newPage();next.on('pageerror',e=>errors.push(e.message));
