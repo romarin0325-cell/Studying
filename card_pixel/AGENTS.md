@@ -2,7 +2,7 @@
 
 이 폴더에서 일하기 전에 이 파일, `README.md`(엔진·테스트 빌드·기획서 세 부분 지도), `plan/README.md`, `history/` 의 최신 기록을 읽는다.
 
-작업 공간 전체의 공통 규칙(역할, 지시문, 검증 단계, 화면 검수, 보고)은 저장소 밖 `게임\AGENT-RULES.md`, 폴더 지도는 `게임\WORKSPACE.md`에 있다. 검증은 `node card_pixel/game/tools/verify.mjs`(빠른 확인·전체 확인)로 한다. 최근 결정은 `plan/v1-decisions.md` §19 이후와 `plan/2026-11-23-day-report.md`.
+작업 공간 전체의 공통 규칙(역할, 지시문, 검증 단계, 화면 검수, 보고)은 저장소 밖 `게임\AGENT-RULES.md`, 폴더 지도는 `게임\WORKSPACE.yaml`(사람용 `게임\WORKSPACE.md`)에 있다. 검증은 `node card_pixel/game/tools/verify.mjs`(빠른 확인·전체 확인)로 한다. 최근 결정은 `plan/v1-decisions.md` §19 이후와 `plan/2026-11-23-day-report.md`.
 
 ## 목적
 - 카드 게임(`card/`, DREAMWEAVER)을 **도트 로그라이트 릴레이 RPG**로 다시 만든다.
@@ -59,23 +59,17 @@
 이 폴더 바로 아래의 `build.mjs`, `serve.mjs`, `src/`, `dist/`, `generated/`, `scripts/`, `tests/`는 2026-11-15 이전부터 있던 다른 시험판이다. 누가 만들었는지 기록이 없고 지금 빌드에 쓰지 않는다. git에 넣지 않았다. 지울지는 소유자에게 묻는다.
 
 ## 누가 무엇을
-| 일 | 담당 | 무엇으로 확인하나 |
-|---|---|---|
-| 방향·설계 결정, 합격 기준, 검수 | Claude (지휘) | 직접 플레이, 스크린샷, 테스트 결과 |
-| 화면·연출·문구처럼 보고 판단하는 일 | Claude 직접 | 전후 비교 화면 |
-| 명세가 있고 명령으로 합격이 판정되는 구현·스크립트·데이터 추출·테스트 | GPT (Terra / Sol) | 테스트와 수치 |
-| 그림 생성(스프라이트) | GPT 이미지 생성 | 대조표와 측정 |
-| 찾기·요약·정리 | 경량 모델 | 사람이 읽는 요약 |
-
-위임할 때마다 `history/model-log.md`에 한 줄: 날짜, 일, 모델, 걸린 시간, 쓸만한가, 문제.
+- 공통 역할 분담과 호출 규칙은 `게임\AGENT-RULES.md` (A1–A8)을 따른다.
+- 이 폴더 전용 역할: **스프라이트 생성**은 GPT 이미지 생성(대조표와 측정으로 확인), **찾기·요약·정리**는 경량 모델(사람이 읽는 요약)을 쓴다.
+- 이 폴더의 위임 기록: 위임할 때마다 `history/model-log.md`에 한 줄(날짜, 일, 모델, 걸린 시간, 쓸만한가, 문제)을 남긴다.
 
 ## 검증 (바뀐 것만)
-- 전투 규칙·로그라이트 규칙: `node --test card_pixel/game/tests/bridge.test.mjs card_pixel/game/tests/rules.test.mjs card_pixel/game/tests/run.test.mjs card_pixel/game/tests/music.test.mjs card_pixel/game/tests/skill-motions.test.mjs card_pixel/game/tests/text.test.mjs`
+- 기본 검증(자동 단계 선택): `node card_pixel/game/tools/verify.mjs` (`--quick` 빠른 확인 / `--full` 푸시 직전·공용 변경 전체 확인; 전체 Node 테스트·빌드·화면 상태 검사를 포함)
 - 숫자: `node card_pixel/game/tools/sim.mjs 300` (비교: `--plain`, `--no-heirloom`, `--no-laststand`)
 - 화면·실시간: `node card_pixel/game/tests/play.mjs` (설치된 Chrome으로 세 판을 끝까지 자동 플레이, 화면은 `game/tests/shots/`)
-- 빌드: `node card_pixel/game/build.mjs` → `game/dist/Relaymare.html`
+- 단독 빌드: `node card_pixel/game/build.mjs` → `game/dist/Relaymare.html`
 
 ## git
-- 브랜치 `claude/relaymare-v1`, 작업 폴더 `Studying-card-pixel`(별도 worktree). 주 작업 폴더의 다른 게임 작업과 섞지 않는다.
-- worktree의 `node_modules`는 주 폴더로 연결된 junction이다. worktree를 지우기 전에 junction부터 끊는다(안 그러면 주 폴더의 node_modules가 지워진다).
+- 기준 작업 폴더는 `프로젝트/card_pixel`(기준 `origin/main`), 새 작업 브랜치는 `codex/pixel-작업명` 형식을 쓴다. 순차 작업은 `프로젝트`에서 브랜치만 전환하고, 동시 작업이나 기준선이 다를 때만 `_worktrees/` 임시 worktree를 쓴다(작업 공간 규칙은 `게임\AGENTS.md`·`게임\AGENT-RULES.md` E3·E5 참조).
+- 임시 worktree의 `node_modules`는 주 폴더로 연결된 접합점(junction)이므로, worktree를 지우기 전에 반드시 접합점부터 끊는다(`cmd /c rmdir <폴더>\node_modules`, 안 그러면 주 폴더의 `node_modules`가 지워진다).
 - `game/dist/`는 빌드해서 함께 커밋한다. `game/tests/shots/`는 커밋하지 않는다.
