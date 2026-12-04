@@ -2225,6 +2225,15 @@ test('requested hero and relic numbers, rumi dream form, and detective boss-firs
   resolveNormal(expose,basic);assert.ok(marked[1].exposed>0);
 });
 
+test('Luna Genocide Step carries on after every kill, not only kills of enemies under the execute threshold',()=>{
+  const s=traitArena([{hero:'luna',index:12}]);
+  const field=enemiesFor(s,Array.from({length:14},(_,i)=>({hp:5,progress:1100+i*40})));
+  assert.ok(field.every(e=>e.hp/e.maxHp>E.executeThreshold(e,s)),'no target is under the execute threshold');
+  readyCast(s,'luna');
+  assert.equal(field.filter(e=>e.hp<=0).length,10,'five targets plus five chained kills');
+  assert.ok(E.castPreview(s,'luna').lines.some(l=>l.includes('적을 처치할 때마다 다음 적에게 이어집니다(최대 5회)')));
+});
+
 test('Zeke approach power multiplies both normal and crisis ultimate while leaving attack cadence unchanged',()=>{
   for(const health of [20,9]){
     const s=traitArena([{hero:'zeke',index:12}]);const [foe]=enemiesFor(s,[{hp:1e9,progress:E.PATH_LENGTH*.75}]);s.health=health;

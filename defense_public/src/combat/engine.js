@@ -1085,7 +1085,7 @@ export function cast(s,id){
     // Each execution kill carries the step to the next target (up to five more).
     const order=[...targets].sort((a,b)=>Number(!!b.boss)-Number(!!a.boss)||b.maxHp-a.maxHp);visualTargets=[];
     let strikes=5,extra=0;
-    for(const e of order){if(strikes<=0)break;strikes--;visualTargets.push(e);const execute=e.hp/e.maxHp<=executeThreshold(e,s);if(execute)marks.set(e.uid,{execute:true});damage(s,e,base*(execute?30:16),id);if(execute&&e.hp<=0&&extra<5){extra++;strikes++;}}
+    for(const e of order){if(strikes<=0)break;strikes--;visualTargets.push(e);const execute=e.hp/e.maxHp<=executeThreshold(e,s);if(execute)marks.set(e.uid,{execute:true});damage(s,e,base*(execute?30:16),id);if(e.hp<=0&&extra<5){extra++;strikes++;}}
   }else if(type==='flurry'){visualTargets=[...targets].sort((a,b)=>b.progress-a.progress).slice(0,nightRabbitTargetCount(s));for(const e of visualTargets)damage(s,e,base*9,id);}
   else if(type==='thunder'){strike(THUNDER_FACTOR);for(const e of targets)addControl(s,e,'stun',source,id,1.2*control*scale);}
   // The bonus (+1 per 40 gold kept after paying) rides along for the presentation's fan of daggers.
@@ -1167,7 +1167,7 @@ export function castPreview(s,id){
   if(id==='miracle_larva'){const count=pendingMiracles(s).length;return {name:HERO[id].skill.name,rank:u.rank,lines:count?[`라바·코쿤 ${count}기가 각각 50% 확률로 미라클윙 또는 어비스윙으로 우화합니다.`,'성급과 훈련은 유지됩니다.']:['우화할 라바·코쿤이 없습니다.'],boost:{on:count>0,label:count?`우화 ${count}기`:'우화 없음',hint:''}};}
   if(id==='demon_king'){
     const {targets}=deathhandTargets(s),base=combatStats(s,u).damage,hand=n=>DEATHHAND.base+DEATHHAND.perDebuff*n,counts=targets.map(e=>demonDebuffTypes(s,e).length),min=counts.length?Math.min(...counts):0,max=counts.length?Math.max(...counts):0,num=v=>Math.round(v).toLocaleString('ko-KR');
-    return {name:HERO[id].skill.name,rank:u.rank,lines:[`적이 가장 밀집한 반경 ${DEATHHAND.radius}의 ${targets.length?`적 ${targets.length}명`:'적'}에게 ${num(base*hand(min))}${min===max?'':`~${num(base*hand(max))}`} 피해를 줍니다.`],boost:{on:max>0,label:max?`강화 ${min===max?min:`${min}~${max}`}종`:'강화 대기',hint:max?'':`디버프가 걸린 적은 강화되어 1종마다 ${num(base*DEATHHAND.perDebuff)} 피해를 더 받습니다.`}};
+    return {name:HERO[id].skill.name,rank:u.rank,lines:[`적이 가장 밀집한 반경 ${DEATHHAND.radius}의 ${targets.length?`적 ${targets.length}명`:'적'}에게 ${num(base*hand(min))}${min===max?'':`~${num(base*hand(max))}`} 피해를 줍니다.`],boost:{on:max>0,label:max?`강화 ${min===max?min:`${min}~${max}`}종`:'강화 대기',hint:max?'':`디버프가 걸린 적에게는 효과가 강화되어 1종마다 ${num(base*DEATHHAND.perDebuff)} 피해를 더 줍니다.`}};
   }
   const hero=HERO[id],type=hero.skill.type,base=combatStats(s,u).damage,control=special(s,id),scale=rankControl(u.rank),dream=rumiDream(s,u);
   const targets=s.enemies.filter(e=>e.hp>0),lines=[];
@@ -1272,7 +1272,7 @@ export function castPreview(s,id){
     lines.push(`적 전체에게 ${hit(3)}를 주고 ${sec(freeze)}간${forBoss(targets,freeze,'freeze')} 빙결시키며, ${SNOW_RABBIT.seconds}초간 ${pct(slowOf(SNOW_RABBIT.skillSlow*scale))}% 감속시킵니다.`);
   }else if(type==='avalanche'){
     const on=targets.filter(e=>snapshot(e).controlTime>0).length,all=on>0&&on===targets.length,slow=`4초간 ${pct(slowOf(.5))}% 감속시킵니다`;
-    boost={on:on>0,label:perTarget(on,targets.length),hint:on?'':`기절·빙결 상태인 적은 강화되어 ${hit(12)}를 받습니다.`};
+    boost={on:on>0,label:perTarget(on,targets.length),hint:on?'':`기절·빙결 상태인 적에게는 효과가 강화되어 ${hit(12)}를 줍니다.`};
     lines.push(all?`적 전체에게 ${hit(12)}를 주고 ${slow}.`:on?`기절·빙결 상태인 ${on}명에게 ${hit(12)}, 나머지에게 ${hit(4)}를 주고 ${slow}.`:`적 전체에게 ${hit(4)}를 주고 ${slow}.`);
   }else if(type==='dragon'){
     const {targets:pack}=areaTargets(s,180);
@@ -1282,16 +1282,16 @@ export function castPreview(s,id){
     lines.push(`적 전체에게 ${hit(factor)}를 주고 ${burnText}을 부여합니다.`);
   }else if(type==='combust'){
     const burning=targets.filter(e=>snapshot(e).burnTime>0).length,all=burning>0&&burning===targets.length;
-    boost={on:burning>0,label:perTarget(burning,targets.length),hint:burning?'':`화상 상태인 적은 강화되어 ${hit(10)}를 받습니다.`};
+    boost={on:burning>0,label:perTarget(burning,targets.length),hint:burning?'':`화상 상태인 적에게는 효과가 강화되어 ${hit(10)}를 줍니다.`};
     lines.push(`${all?`적 전체에게 ${hit(10)}`:burning?`화상 상태인 ${burning}명에게 ${hit(10)}, 나머지에게 ${hit(4)}`:`적 전체에게 ${hit(4)}`}를 주고 ${burnText}을 부여합니다.`);
   }else if(type==='plague'){
     const ready=targets.filter(e=>poisonNow(e).reduce((n,a)=>n+a.stacks,0)>=20);
-    boost={on:ready.length>0,label:perTarget(ready.length,targets.length),hint:ready.length?'':'중독 20중첩 이상인 적은 강화되어 남은 중독 피해의 30%를 즉시 받습니다.'};
+    boost={on:ready.length>0,label:perTarget(ready.length,targets.length),hint:ready.length?'':'이미 중독 20중첩 이상인 적에게는 효과가 강화되어 기존 중독의 남은 피해 30%를 즉시 추가로 줍니다.'};
     lines.push(`적 전체에게 ${hit(3)}를 주고 ${poisonText(8)}을 부여합니다.`);
     if(ready.length){
       const burst=e=>.3*poisonNow(e).reduce((n,{effect,stacks:count})=>n+count*effect.power*POISON_POWER_RATIO*Math.max(0,effect.until-s.time),0)*poisonAmp(s);
       const amounts=ready.map(burst),same=amounts.every(v=>Math.round(v)===Math.round(amounts[0]));
-      lines.push(same?`중독 20중첩 이상인 ${ready.length}명은 남은 중독 피해의 30%인 ${num(amounts[0])} 피해를 즉시 받습니다.`:`중독 20중첩 이상인 ${ready.length}명은 각자 남은 중독 피해의 30%를 즉시 받습니다.`);
+      lines.push(same?`이미 중독 20중첩 이상인 ${ready.length}명에게 기존 중독의 남은 피해 30%인 ${num(amounts[0])} 피해를 즉시 추가로 줍니다.`:`이미 중독 20중첩 이상인 ${ready.length}명에게 각자 기존 중독의 남은 피해 30%를 즉시 추가로 줍니다.`);
     }
   }else if(type==='expose'){
     const expose=Math.min(DAMAGE_TAKEN_CAP,(.35+(s.upgrades.great_detective||0)*.02)*control*rankControl(u.rank));
@@ -1299,7 +1299,7 @@ export function castPreview(s,id){
   }else if(type==='quake'){
     const late=e=>e.progress>=PATH_LENGTH*2/3,near=targets.filter(late),rest=targets.filter(e=>!late(e)),all=near.length>0&&near.length===targets.length;
     const effect=(list,crisis)=>{const stun=(crisis?3:1.5)*control*scale;return `${pushed(list,(crisis?320:160)*control)} 밀쳐내며 ${sec(stun)}간${forBoss(list,stun)} 기절시킵니다`;};
-    boost={on:near.length>0,label:perTarget(near.length,targets.length),hint:near.length?'':`코어 근처(경로 마지막 1/3)의 적은 강화되어 ${num(320*control)}만큼 밀려나며 ${sec(3*control*scale)}간 기절합니다.`};
+    boost={on:near.length>0,label:perTarget(near.length,targets.length),hint:near.length?'':`코어 근처(경로 마지막 1/3)의 적에게는 효과가 강화되어 ${num(320*control)}만큼 밀쳐내며 ${sec(3*control*scale)}간 기절시킵니다.`};
     if(near.length&&!all){lines.push(`적 전체에게 ${hit(QUAKE_FACTOR)}를 줍니다.`);lines.push(`코어 근처 ${near.length}명을 ${effect(near,true)}.`);lines.push(`나머지를 ${effect(rest,false)}.`);}
     else lines.push(`적 전체에게 ${hit(QUAKE_FACTOR)}를 주고 ${effect(targets,all)}.`);
   }else if(type==='nightmare'){
@@ -1314,15 +1314,15 @@ export function castPreview(s,id){
     if(type==='vortex'){const stun=1.5*control*scale;lines.push(`적 전체를 앞쪽으로 끌어당겨 ${hit(5)}를 주고 ${sec(stun)}간${forBoss(targets,stun)} 기절시키며, ${slow}.`);}
     else{
       const marks=targets.map(e=>snapshot(e).divine),f=m=>WHALE.factor*(1+WHALE.perMark*m),lo=marks.length?Math.min(...marks):0,hi=marks.length?Math.max(...marks):0,marked=marks.filter(m=>m>0).length;
-      boost={on:marked>0,label:perTarget(marked,targets.length),hint:marked?'':`성광 상태인 적은 강화되어 성광을 모두 소모하고 1중첩당 ${hit(WHALE.factor*WHALE.perMark)}를 더 받습니다.`};
+      boost={on:marked>0,label:perTarget(marked,targets.length),hint:marked?'':`성광 상태인 적에게는 효과가 강화되어 성광을 모두 소모하고 1중첩당 ${hit(WHALE.factor*WHALE.perMark)}를 더 줍니다.`};
       lines.push(`적 전체를 앞쪽으로 끌어당겨 ${hi?'성광을 모두 소모하고 ':''}${lo===hi?hit(f(lo)):`${num(base*f(lo))}~${hit(f(hi))}`}를 주며, ${slow}.`);
     }
   }else if(type==='execute'){
     const order=[...targets].sort((a,b)=>Number(!!b.boss)-Number(!!a.boss)||b.maxHp-a.maxHp),first=order.slice(0,5);
     const low=first.filter(e=>e.hp/e.maxHp<=executeThreshold(e,s)).length,high=first.length-low,rate=pct(executeThreshold(null,s));
-    boost={on:low>0,label:perTarget(low,first.length),hint:low?'':`체력 ${rate}% 이하인 적은 강화되어 ${hit(30)}를 받습니다.`};
+    boost={on:low>0,label:perTarget(low,first.length),hint:low?'':`체력 ${rate}% 이하인 적에게는 효과가 강화되어 ${hit(30)}를 줍니다.`};
     lines.push(!first.length?`보스를 우선으로 최대 5명에게 ${hit(16)}를 줍니다.`:low&&high?`체력 ${rate}% 이하 ${low}명에게 ${hit(30)}, 나머지 ${high}명에게 ${hit(16)}를 줍니다.`:`보스를 우선으로 ${first.length}명에게 ${hit(low?30:16)}를 줍니다.`);
-    lines.push(`체력 ${rate}% 이하인 적을 처치하면 다음 적에게 이어집니다(최대 5회).`);
+    lines.push(`적을 처치할 때마다 다음 적에게 이어집니다(최대 5회).`);
   }else if(type==='flurry'){
     const count=nightRabbitTargetCount(s),aimed=Math.min(count,targets.length);
     lines.push(targets.length?`가장 앞선 적 ${aimed}명에게 ${hit(9)}를 줍니다(최대 ${count}명).`:`가장 앞선 적부터 최대 ${count}명에게 ${hit(9)}를 줍니다.`);
