@@ -1,0 +1,59 @@
+{
+  "tool": "image_gen",
+  "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+  "preparedAt": "2026-12-02T07:18:37.939Z",
+  "prompt": "Create one exceptionally polished, production-ready transparent square 2x2 four-direction SD sprite atlas of JASMINE, refining the FIRST reference. This is a surgical art-direction exercise: the existing Jasmine is already attractive; the desired difference is VERY SMALL and the character must remain immediately recognizable. Draw fresh coherent contours, not a photographic warp or a collage. Deliver only the four finished figures on genuine transparent alpha, no labels, grid, ground shadow, white sticker halo, or background.\n\nREFERENCE ROLES, in exact order:\n1. Current Jasmine four-direction atlas: primary identity, expression, garment construction, palette, staff, and composition. Keep these closely.\n2. Frozen Siren FRONT style crop: clean selective cel painting and confident fine colored contour only. Do not copy her costume, open mouth, hair, stars or headphones.\n3. Complete feminine-medium structural mannequin: compact skull/body proportions and a single camera, same eye/chin/shoulder/hip heights around the turn. Do not copy mannequin materials or its blank expression.\n4. Current Git Jasmine full illustration: identity and elegant white fabric/veil/gold floral details only, not adult body proportions or the scene.\n5. Fixed 1:1 face comparison of Jasmine, Siren, Luna, Queen: diagnostic scale reference ONLY. Protect Jasmine's distinctive soft blue-violet eyes, dark aubergine upper lash shapes, gentle blush, quiet closed smile and slight individual head tilt. Jasmine's anatomical face should read only about 3–4 percent fuller, with slightly more breathing room between fringe, cheek and chin; do NOT inflate the crown or long hair to fake that correction. Preserve her personality and delicate face.\n\nLAYOUT: square atlas, down/front at top left; up/back top right; true screen-left profile bottom left; true screen-right profile bottom right. Each quadrant is the same square cell. For a nominal 1024 atlas / 512 cells, soles centered at (256,480) per cell. All figures use ONE whole-character scale. Anatomical skull approximately 160 wide x150 high front/back, profile depth144 x150 high, excluding hair, ears, flowers, crown and veil. Crown and staff are NOT skull. Chin around y290–294 and eye center around y242–248 in every visible view; back skull sits at the same height. Medium compact body, chin-to-sole about188–190, small narrow shoulders, tiny hands, narrow relaxed stance, short torso and legs under the long dress. The old side-view heads sit visibly a little higher than the front: redraw the two profiles to sit naturally at the front's height without elongating the neck or changing whole-view scale. Natural rounded cheeks; no stretched forehead, flattened profile, balloon baby head or elongated mannequin body. Front can keep its tiny head tilt, with the same volume.\n\nPAINTING: preserve pale silver-lavender hair with softly curled long locks, white-gold floral circlet, translucent white veil with small gold pendants, off-shoulder white floor-length gown, bell sleeves, small gold chest/waist accents, pale shoe tip. Maintain the existing gentle courtly smile and blue irises. The contour should be subtly more definite than current Jasmine—roughly +0.2–0.4px in 512-cell terms—especially jaw, sleeve edge and hem, with a clean dark muted navy/aubergine outer line around 1.8–2.3px and finer colored internal detail. Retain soft white cloth and luminous hair, controlled cel shadows, no global black outline, no heavy saturation, no white fringe. Keep material shading elegant and selective. This is NOT a redesign and NOT a more detailed illustration at the expense of 64px readability.\n\nPHYSICAL CONTINUITY: left-hand gold sun/flower staff in ALL views. Front staff viewer-right, back viewer-left. Left-facing view: near LEFT hand grips staff ahead of body; right-facing view: far LEFT hand grips staff and the near RIGHT hand hangs empty and relaxed. Never mirror and swap the hand. One solid grip, continuous straight shaft, gold orb and petal ring, gold pointed ferrule. The relaxed empty hand and the quiet weight shift rotate naturally. Keep shoulders, neckline, small chest accent, veil attachment and circlet flowers physically consistent across all four views. Back is a real back, profiles are real opposite profiles. Hair/neck/shoulder joins are smooth, hands do not float, no duplicated fingers or detached flowers. White dress remains opaque except the intended veil/sheer sleeve areas.\n\nBefore finishing, visually imagine the four figures flickering on the same ground line: eye/chin/body mass must remain stable, not bob taller in the side views. Then imagine the heads without the crown and hair volume: actual cheek/face size must fit the cast. Keep the refinement restrained and beautifully natural.\n\nAll cumulative post-generation checks remain required: original-design, frozen-style, anatomical-head, face-shape-expression, directional-registration, body-proportions, equipment-handedness, silhouette-perceived-size, outline-weight, shading-material, cast-consistency, game-size-readability, portrait-alignment, seams-contact, independent-detector, source-integrity, package-integrity.",
+  "transparent_background": true,
+  "referencePaths": [
+    "/workspace/Studying/defense/assets/cast-v2/jasmine.png",
+    "/workspace/Studying/defense/docs/art/jasmine-20261202/references/frozen-style-front.png",
+    "/workspace/Studying/defense/docs/art/jasmine-20261202/references/structure-visible.png",
+    "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+    "/workspace/Studying/defense/docs/art/jasmine-20261202/analysis/baseline-faces.png"
+  ],
+  "inputs": [
+    {
+      "role": "current Jasmine identity and four-view construction",
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.png",
+      "sha256": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0"
+    },
+    {
+      "role": "frozen FRONT-only rendering style; not a profile-size template",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/frozen-style-front.png",
+      "sha256": "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281"
+    },
+    {
+      "role": "complete actual compact body/head structure on a pale background",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/structure-visible.png",
+      "sha256": "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b"
+    },
+    {
+      "role": "ORIGINAL design and costume, not adult proportions",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+      "sha256": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f"
+    },
+    {
+      "role": "fixed-scale current cast face comparison; scale diagnosis only",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/analysis/baseline-faces.png",
+      "sha256": "350b814f7d74396ea0a9cdb77847f2f98186bcc1f0c13f0345297d3d391c30fc"
+    }
+  ],
+  "qaPeers": [
+    {
+      "role": "ref:peer:siren",
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/siren.webp",
+      "sha256": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80"
+    },
+    {
+      "role": "ref:peer:luna",
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/luna.webp",
+      "sha256": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2"
+    },
+    {
+      "role": "ref:peer:queen",
+      "file": "/workspace/Studying/defense/assets/cast-v2/queen.webp",
+      "sha256": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1"
+    }
+  ],
+  "outputRole": "new-four-view-painting"
+}

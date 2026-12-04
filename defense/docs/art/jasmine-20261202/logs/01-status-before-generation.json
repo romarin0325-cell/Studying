@@ -1,0 +1,337 @@
+{
+  "run": "jasmine",
+  "name": "자스민",
+  "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+  "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+  "mode": "production",
+  "files": {
+    "brief": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/01-subtle-turnaround/brief.json",
+      "sha256": "6463de84043164be9cc9874db5ad65eecab4aad7508350e12d919740af8b953e",
+      "actual": "6463de84043164be9cc9874db5ad65eecab4aad7508350e12d919740af8b953e",
+      "valid": true
+    },
+    "ref:original": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+      "sha256": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f",
+      "actual": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f",
+      "valid": true
+    },
+    "ref:style": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp",
+      "sha256": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f",
+      "actual": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f",
+      "valid": true
+    },
+    "ref:structure": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png",
+      "sha256": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6",
+      "actual": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6",
+      "valid": true
+    },
+    "ref:baseline": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.webp",
+      "sha256": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41",
+      "actual": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41",
+      "valid": true
+    },
+    "ref:peer:siren": {
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/siren.webp",
+      "sha256": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80",
+      "actual": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80",
+      "valid": true
+    },
+    "ref:peer:luna": {
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/luna.webp",
+      "sha256": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2",
+      "actual": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2",
+      "valid": true
+    },
+    "ref:peer:queen": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/queen.webp",
+      "sha256": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1",
+      "actual": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1",
+      "valid": true
+    },
+    "ref:generation:0": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.png",
+      "sha256": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0",
+      "actual": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0",
+      "valid": true
+    },
+    "ref:generation:1": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/frozen-style-front.png",
+      "sha256": "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281",
+      "actual": "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281",
+      "valid": true
+    },
+    "ref:generation:2": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/structure-visible.png",
+      "sha256": "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b",
+      "actual": "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b",
+      "valid": true
+    },
+    "ref:generation:3": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+      "sha256": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f",
+      "actual": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f",
+      "valid": true
+    },
+    "ref:generation:4": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/previous-face.png",
+      "sha256": "51121b71c1011e246429a6928b76150faedd0422bf5e858a30b4d79d192c098b",
+      "actual": "51121b71c1011e246429a6928b76150faedd0422bf5e858a30b4d79d192c098b",
+      "valid": true
+    },
+    "ref:generation:5": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/analysis/baseline-faces.png",
+      "sha256": "350b814f7d74396ea0a9cdb77847f2f98186bcc1f0c13f0345297d3d391c30fc",
+      "actual": "350b814f7d74396ea0a9cdb77847f2f98186bcc1f0c13f0345297d3d391c30fc",
+      "valid": true
+    },
+    "inputs": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/01-subtle-turnaround/inputs.json",
+      "sha256": "f2570272b7c963bdce96a21164f7265d511dc75bc4620ffbf3d868ecd167e7a3",
+      "actual": "f2570272b7c963bdce96a21164f7265d511dc75bc4620ffbf3d868ecd167e7a3",
+      "valid": true
+    },
+    "job": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/01-subtle-turnaround/job.json",
+      "sha256": "83ba28e0ee999627e659ee0599daa2f62bb298b095babe9a5dca42481f374c5e",
+      "actual": "83ba28e0ee999627e659ee0599daa2f62bb298b095babe9a5dca42481f374c5e",
+      "valid": true
+    }
+  },
+  "stages": [
+    {
+      "id": "inputs",
+      "title": "A · 원화·규격 확정",
+      "status": "pass",
+      "signature": "959a0089463a73d2b363b766b1d8f59b74d4fb30f9bb3707ae6f7985ddd414f6",
+      "reasons": [],
+      "missing": [],
+      "changed": [],
+      "receipt": {
+        "signature": "959a0089463a73d2b363b766b1d8f59b74d4fb30f9bb3707ae6f7985ddd414f6",
+        "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+        "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+        "outcome": "pass",
+        "reasons": [],
+        "detail": {
+          "kind": "operator-vision-review",
+          "reviewer": "Codex / actual image inspection"
+        },
+        "at": "2026-12-02T07:17:58.957Z"
+      }
+    },
+    {
+      "id": "generation",
+      "title": "B · 새 생성물 수집",
+      "status": "pending",
+      "signature": "ab8c4605b58856e22c33fe941c2424c60d26d4e0a37992f12121706bb1f2c1ba",
+      "reasons": [
+        "missing: raw, generation, nativeOutput"
+      ],
+      "missing": [
+        "raw",
+        "generation",
+        "nativeOutput"
+      ],
+      "changed": [],
+      "receipt": null
+    },
+    {
+      "id": "anatomy",
+      "title": "C · 생성 원본 측정",
+      "status": "pending",
+      "signature": "299e09f611c70be2dbb093e3a006ed2500fb146ca6b33d1b4cefdba5de4e9e70",
+      "reasons": [
+        "missing: anatomy",
+        "previous stage is pending: generation"
+      ],
+      "missing": [
+        "anatomy"
+      ],
+      "changed": [],
+      "receipt": null
+    },
+    {
+      "id": "pack",
+      "title": "D · 공통 배율·전처리",
+      "status": "pending",
+      "signature": "586efaf77c7f939b0d68e750250edf0357248b06d3e419256b1554e7be70342c",
+      "reasons": [
+        "missing: packing, atlas, webp, portrait, down, up, left, right",
+        "previous stage is pending: anatomy"
+      ],
+      "missing": [
+        "packing",
+        "atlas",
+        "webp",
+        "portrait",
+        "down",
+        "up",
+        "left",
+        "right"
+      ],
+      "changed": [],
+      "receipt": null
+    },
+    {
+      "id": "review",
+      "title": "E · 독립 검사·고정 비교 자료",
+      "status": "pending",
+      "signature": "1988ef4e1afb6930a94459261f1a1f3ad2c0c9f4a0a5d686c3d29834ebdf4a24",
+      "reasons": [
+        "missing: auditReport, checkerSource, reviewHtml, reviewEvidence",
+        "previous stage is pending: pack"
+      ],
+      "missing": [
+        "auditReport",
+        "checkerSource",
+        "reviewHtml",
+        "reviewEvidence"
+      ],
+      "changed": [],
+      "receipt": null
+    },
+    {
+      "id": "decision",
+      "title": "F · 모든 필수 항목 판정",
+      "status": "pending",
+      "signature": "d37316d088cd9e1d95786754f50a30578a02a9a4036ffdeff452810bbf2dd6c7",
+      "reasons": [
+        "missing: decision",
+        "previous stage is pending: review"
+      ],
+      "missing": [
+        "decision"
+      ],
+      "changed": [],
+      "receipt": null
+    },
+    {
+      "id": "release",
+      "title": "G · 검수본 패키지",
+      "status": "pending",
+      "signature": "fc7b6cdfd41a3efccb43915f7d85b026f786767d4416fcc97aff701f439e9a9b",
+      "reasons": [
+        "missing: releaseManifest",
+        "previous stage is pending: decision"
+      ],
+      "missing": [
+        "releaseManifest"
+      ],
+      "changed": [],
+      "receipt": null
+    }
+  ],
+  "badFiles": [],
+  "next": "generation",
+  "eligibleToExport": false,
+  "ready": false,
+  "checks": [
+    {
+      "id": "original-design",
+      "title": "원화의 의상·정체성",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "frozen-style",
+      "title": "공통 화풍 참조",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "anatomical-head",
+      "title": "실제 머리 크기",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "face-shape-expression",
+      "title": "얼굴 형태·표정",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "directional-registration",
+      "title": "상하좌우 신체 정렬",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "body-proportions",
+      "title": "머리 대비 몸·몸통·다리",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "equipment-handedness",
+      "title": "장비의 손·가림",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "silhouette-perceived-size",
+      "title": "체감 머리·덩치",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "outline-weight",
+      "title": "외곽선의 무게",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "shading-material",
+      "title": "명암·재질·광택",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "cast-consistency",
+      "title": "다른 동료와 전체 인상",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "game-size-readability",
+      "title": "64·96px의 네 방향",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "portrait-alignment",
+      "title": "초상화 크기·시각적 중앙",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "seams-contact",
+      "title": "연결부·형태 품질",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "independent-detector",
+      "title": "독립 검사 실행·원시 경고",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "source-integrity",
+      "title": "원본·입력·수정 이력",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    },
+    {
+      "id": "package-integrity",
+      "title": "전처리·패키지 보존",
+      "status": "unreviewed",
+      "note": "아직 판정하지 않았습니다."
+    }
+  ]
+}

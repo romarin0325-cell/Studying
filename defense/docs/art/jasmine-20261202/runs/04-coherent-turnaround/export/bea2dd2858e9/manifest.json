@@ -1,0 +1,45 @@
+{
+  "kind": "reviewed-art-package-not-game-install",
+  "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+  "decision": {
+    "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/decision-5a436ab498.json",
+    "sha256": "5a436ab49862243443a829999a548d05f8dc70eca92caf529320114f2aa8c3d1"
+  },
+  "files": [
+    {
+      "role": "atlas",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/atlas.png",
+      "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+    },
+    {
+      "role": "webp",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/webp.webp",
+      "sha256": "0f64c4fb5ccb42fc1e08568ad02ce878fe3b39703b37257b1aa724830c231060"
+    },
+    {
+      "role": "down",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/down.png",
+      "sha256": "62ab29cd6025f0a9b8bc4d9fa7b1c575c0b736d4155c373de4076d03c3d2af7f"
+    },
+    {
+      "role": "up",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/up.png",
+      "sha256": "2f300ffbfa56fbffb4e500347a17b062e005314ed7e74a705521ae7fe94ba9b9"
+    },
+    {
+      "role": "left",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/left.png",
+      "sha256": "0b34b5ed7ad69a65cc35b6623bab060b88f4813da8c6cb00558ea7bad8a8f9e3"
+    },
+    {
+      "role": "right",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/right.png",
+      "sha256": "12b7db0ff08c799f10cdd6ec4d5e48e550e32a6de88f3bf3c5a8312eb9d21249"
+    },
+    {
+      "role": "portrait",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/portrait.webp",
+      "sha256": "800c56a9eb54f8475c541116de201123269c911e8407a12664c37474bb6328f7"
+    }
+  ]
+}

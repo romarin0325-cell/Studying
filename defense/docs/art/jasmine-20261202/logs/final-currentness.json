@@ -1,0 +1,104 @@
+{
+  "ready": true,
+  "checks": [
+    {
+      "id": "original-design",
+      "status": "pass"
+    },
+    {
+      "id": "frozen-style",
+      "status": "pass"
+    },
+    {
+      "id": "anatomical-head",
+      "status": "pass"
+    },
+    {
+      "id": "face-shape-expression",
+      "status": "pass"
+    },
+    {
+      "id": "directional-registration",
+      "status": "pass"
+    },
+    {
+      "id": "body-proportions",
+      "status": "pass"
+    },
+    {
+      "id": "equipment-handedness",
+      "status": "pass"
+    },
+    {
+      "id": "silhouette-perceived-size",
+      "status": "pass"
+    },
+    {
+      "id": "outline-weight",
+      "status": "pass"
+    },
+    {
+      "id": "shading-material",
+      "status": "pass"
+    },
+    {
+      "id": "cast-consistency",
+      "status": "pass"
+    },
+    {
+      "id": "game-size-readability",
+      "status": "pass"
+    },
+    {
+      "id": "portrait-alignment",
+      "status": "pass"
+    },
+    {
+      "id": "seams-contact",
+      "status": "pass"
+    },
+    {
+      "id": "independent-detector",
+      "status": "pass"
+    },
+    {
+      "id": "source-integrity",
+      "status": "pass"
+    },
+    {
+      "id": "package-integrity",
+      "status": "pass"
+    }
+  ],
+  "stages": [
+    {
+      "id": "inputs",
+      "status": "pass"
+    },
+    {
+      "id": "generation",
+      "status": "pass"
+    },
+    {
+      "id": "anatomy",
+      "status": "pass"
+    },
+    {
+      "id": "pack",
+      "status": "pass"
+    },
+    {
+      "id": "review",
+      "status": "pass"
+    },
+    {
+      "id": "decision",
+      "status": "pass"
+    },
+    {
+      "id": "release",
+      "status": "pass"
+    }
+  ],
+  "badFiles": []
+}
