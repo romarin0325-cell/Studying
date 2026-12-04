@@ -49,7 +49,7 @@ test('Victoria snapshots spotlight recipient at release before her buff affects 
   const first=unit('queen',0),second=unit('queen',24);unit('victoria',12);s.meta.queen={power:10,special:1};
   s.buffs.awaken=20;s.buffTotals.awaken=20;s.buffScale.awaken=1;s.buffSpotlight.awaken=second.uid;
   assert.ok(E.combatStats(s,second).damage>E.combatStats(s,first).damage);
-  assert.match(E.castPreview(s,'victoria').lines.join(' '),/차지 완료 시 다시 결정/);
+  assert.match(E.castPreview(s,'victoria').lines.join(' '),/5초 뒤 8초간 모든 동료의 공격력이/);
   assert.ok(E.cast(s,'victoria').ok);advance(s,5);assert.equal(s.buffSpotlight.victoriaMiracle,second.uid);
 });
 

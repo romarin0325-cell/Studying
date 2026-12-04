@@ -67,15 +67,14 @@ const LECTURE_FORMAT = `모든 답변은 다음의 구성을 따릅니다:
    - [Special Direction]이 없으면 이 항목을 생략하십시오.
 8. **강의 마무리 멘트**`;
 
-const GEMINI_FLASH_MODEL_ID = 'gemini-3.8-flash';
+const GEMINI_HYDROGEN_MODEL_ID = 'gemini-4-hydrogen';
 const GEMINI_FLASH_LITE_MODEL_ID = 'gemini-3.5-flash-lite';
-const GEMINI_ARGON_MODEL_ID = 'gemini-4-argon';
-const GEMINI_PRO_MODEL_ID = GEMINI_ARGON_MODEL_ID;
+const GEMINI_NEON_MODEL_ID = 'gemini-4-neon';
 const GEMINI_GENERATE_CONTENT_ROOT = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 const LUMI_MODEL_OPTIONS = Object.freeze([
-    { id: GEMINI_ARGON_MODEL_ID, label: 'Argon', flashLike: false, allowSearch: true, useThinkingBudget: true, allowSampling: true },
-    { id: GEMINI_FLASH_MODEL_ID, label: 'Flash', flashLike: true, allowSearch: true, allowSampling: false },
+    { id: GEMINI_NEON_MODEL_ID, label: 'Neon', flashLike: false, allowSearch: true, allowSampling: true },
+    { id: GEMINI_HYDROGEN_MODEL_ID, label: 'Hydrogen', flashLike: true, allowSearch: true, allowSampling: false },
     { id: GEMINI_FLASH_LITE_MODEL_ID, label: 'Lite', flashLike: true, allowSearch: false, allowSampling: false }
 ]);
 
@@ -91,7 +90,8 @@ function getGeminiRequestHeaders(apiKey) {
 }
 
 function getLumiModelConfig(modelId) {
-    return LUMI_MODEL_OPTIONS.find(option => option.id === modelId) || LUMI_MODEL_OPTIONS[0];
+    const legacyModels = {'gemini-3.8-flash':'gemini-4-hydrogen','gemini-3-flash-preview':'gemini-4-hydrogen','gemini-3.6-flash':'gemini-4-hydrogen','gemini-3.7-flash':'gemini-4-hydrogen','gemini-4-argon':'gemini-4-neon','gemini-2.5-pro':'gemini-4-neon','gemini-3.1-flash-lite':'gemini-3.5-flash-lite'};
+    return LUMI_MODEL_OPTIONS.find(option => option.id === (legacyModels[modelId] || modelId)) || LUMI_MODEL_OPTIONS[0];
 }
 
 function truncateContextText(text, maxLength) {
@@ -213,7 +213,7 @@ const GameAPI = {
             generationConfig.temperature = isMisunderstandingMode ? 0.65 : 0.4;
         }
 
-        // 4. API 호출 (flash 기반 high reasoning / BLOCK_NONE 사용)
+        // 4. API 호출 (high reasoning / BLOCK_NONE 사용)
         const response = await fetch(getGeminiGenerateContentUrl(modelConfig.id), {
             method: 'POST',
             headers: getGeminiRequestHeaders(apiKey),
@@ -336,22 +336,8 @@ function normalizeGroundingSources(candidate) {
     return sources;
 }
 
-const GEMINI_REASONING_LEVELS = new Set(['low', 'medium', 'high']);
-
-function normalizeThinkingLevel(thinkingLevel) {
-    return GEMINI_REASONING_LEVELS.has(thinkingLevel) ? thinkingLevel : 'high';
-}
-
-function buildThinkingConfig(modelConfig, thinkingLevel = 'high') {
-    if (modelConfig && modelConfig.useThinkingBudget) {
-        return {
-            thinkingBudget: 25000
-        };
-    }
-
-    return {
-        thinkingLevel: normalizeThinkingLevel(thinkingLevel)
-    };
+function buildThinkingConfig() {
+    return { thinkingLevel: 'high' };
 }
 
 function isAbortError(error) {
@@ -454,7 +440,7 @@ async function requestLumiQuestion(apiKey, history, options = {}) {
         systemInstruction = LUMI_ORB_SYSTEM_INSTRUCTION,
         enableSearch = true,
         thinkingLevel = 'high',
-        model = GEMINI_PRO_MODEL_ID,
+        model = GEMINI_NEON_MODEL_ID,
         signal,
         timeoutMs = 120000
     } = options;
@@ -741,7 +727,7 @@ const LumiQuestionRuntime = {
     SESSION_KEYS: LUMI_SESSION_KEYS,
     MODEL_OPTIONS: LUMI_MODEL_OPTIONS,
 
-    selectedModel: GEMINI_PRO_MODEL_ID,
+    selectedModel: GEMINI_NEON_MODEL_ID,
     searchEnabled: true,
 
     getModelConfig(modelId) {
@@ -967,7 +953,7 @@ const LumiQuestionRuntime = {
                     ? getLumiOrbSystemInstruction(this.searchEnabled)
                     : session.systemInstruction,
                 enableSearch: this.searchEnabled && session.enableSearch && !(session.mode === 'toeic-review' && modelConfig.flashLike),
-                thinkingLevel: session.mode === 'toeic-review' && modelConfig.id === GEMINI_FLASH_LITE_MODEL_ID ? 'medium' : session.thinkingLevel,
+                thinkingLevel: session.thinkingLevel,
                 model: modelConfig.id,
                 signal: controller.signal,
                 timeoutMs: 120000
@@ -1017,7 +1003,7 @@ window.LumiQuestionRuntime = LumiQuestionRuntime;
 
 // --- Date System ---
 
-const DATE_PRIMARY_MODEL_ID = GEMINI_FLASH_MODEL_ID;
+const DATE_PRIMARY_MODEL_ID = GEMINI_HYDROGEN_MODEL_ID;
 const DATE_FALLBACK_MODEL_ID = GEMINI_FLASH_LITE_MODEL_ID;
 
 const DATE_LUMI_PERSONA = `# Role: 대현자 루미 (Grand Sage Rumi)
@@ -1085,9 +1071,7 @@ GameAPI.getDateContent = async function (apiKey, dateParams, options = {}) {
     const modelId = options.model === DATE_FALLBACK_MODEL_ID
         ? DATE_FALLBACK_MODEL_ID
         : DATE_PRIMARY_MODEL_ID;
-    const thinkingConfig = modelId === DATE_FALLBACK_MODEL_ID
-        ? { thinkingLevel: 'medium' }
-        : { thinkingLevel: 'high' };
+    const thinkingConfig = { thinkingLevel: 'high' };
     let lonelinessPart = '';
     if (dateParams.daysSinceLastDate >= 7) {
         lonelinessPart = `\n\n[중요: 서운함 표현] 이전 데이트 날짜와 현재 데이트 날짜가 ${dateParams.daysSinceLastDate}일이나 차이납니다. 데이트 초반에 요즘 데이트하러 자주 안 오는 것 같아서 서운하다는 감정을 자연스럽게 표현하세요. 하지만 형아가 왔으니 기쁘다는 감정도 함께 표현하세요.`;
@@ -1170,7 +1154,7 @@ GameAPI.getDateContent = async function (apiKey, dateParams, options = {}) {
 
 // --- Fortune Cookie System ---
 
-const FORTUNE_PRIMARY_MODEL_ID = GEMINI_FLASH_MODEL_ID;
+const FORTUNE_PRIMARY_MODEL_ID = GEMINI_HYDROGEN_MODEL_ID;
 const FORTUNE_FALLBACK_MODEL_ID = GEMINI_FLASH_LITE_MODEL_ID;
 
 const FORTUNE_LUMI_PERSONA = `# Role: 포춘쿠키 요정 루미 (Fortune Cookie Fairy Rumi)
@@ -1218,9 +1202,7 @@ GameAPI.getFortuneContent = async function (apiKey, fortuneParams, options = {})
     const modelId = options.model === FORTUNE_FALLBACK_MODEL_ID
         ? FORTUNE_FALLBACK_MODEL_ID
         : FORTUNE_PRIMARY_MODEL_ID;
-    const thinkingConfig = modelId === FORTUNE_FALLBACK_MODEL_ID
-        ? { thinkingLevel: 'medium' }
-        : { thinkingLevel: 'high' };
+    const thinkingConfig = { thinkingLevel: 'high' };
 
     const timePart = fortuneParams.timeOfDay === 'morning'
         ? '[시간대]: 오전 — 오늘의 운세를 알려주는 밝고 활기찬 톤으로 해설하세요.'

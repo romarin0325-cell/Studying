@@ -35,6 +35,7 @@ docs/
 - [SEASON_CONTENT.md](SEASON_CONTENT.md): 유성 드래프트·별빛 서약·쌍성 원정·만월 토벌전·동료의 부탁(42명) 규칙과 측정. 2026-10-30 정식 편입. 2026-11-07부터 서약·쌍성은 격주 교대.
 - [STAGES.md](STAGES.md): 2026-11-16. 부·장 목록으로 정해지는 메인 스테이지(108), 입문 장, 레벨(기존 스테이지 번호)로 옮긴 해금·보상, 체력 곡선, 신규 플레이어 진행 측정, 세이브 변환.
 - [STATUS_RULES.md](STATUS_RULES.md): 중독·노출·화상·제어 규칙.
+- [SKILL_TEXT_RULES.md](SKILL_TEXT_RULES.md): 2026-12-05. 필살기·특성 문구 규칙(꾹 누르기 미리보기와 카드 문구의 같은 표기, 보스 값, 강화 칩)과 결정 기록.
 - [CHARACTER_TRAITS.md](CHARACTER_TRAITS.md): 공격력 계산 경로와 특성 판정 기준.
 - [골드드래곤 편입·별빛 수급](archive/2026-10-29-GOLD_DRAGON.md):45해금 UR,5초 차지·개전 강화·고정 십자. [아트·재현 도구](art/gold-dragon-20261029/README.md).
 - [BOSS_AND_BUFF_RENEWAL.md](BOSS_AND_BUFF_RENEWAL.md): 버프 종류별 중첩 규칙, 보스 패턴.

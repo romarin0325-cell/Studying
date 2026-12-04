@@ -767,14 +767,15 @@ function claimReviewReward(profile, question, date=new Date()) {
 return {LIBRARY,makeQuestion,recordAnswer,reviewableMistakes,pickReviewMistake,claimReviewReward};})();
 const {TUTOR_MODELS,LumiTutorClient,offlineTutorLesson,tutorErrorMessage} = (() => {
 
-// Keep the Card Pro / Flash / Lite choices, with Flash as the quick lesson default.
+// Same Neon / Hydrogen / Lite choices as the Card game, with Hydrogen as the quick lesson default.
 const TUTOR_MODELS=Object.freeze([
-  {id:'gemini-2.5-pro',label:'Pro',detail:'깊이 있는 설명'},
-  {id:'gemini-3.8-flash',label:'Flash',detail:'빠르고 균형 있는 설명'},
+  {id:'gemini-4-neon',label:'Neon',detail:'깊이 있는 설명'},
+  {id:'gemini-4-hydrogen',label:'Hydrogen',detail:'빠르고 균형 있는 설명'},
   {id:'gemini-3.5-flash-lite',label:'Lite',detail:'가볍게 복습하기'}
 ]);
 const TUTOR_KEY='astral-bloom-tutor-key',TUTOR_MODEL='astral-bloom-tutor-model';
-const modelFor=id=>TUTOR_MODELS.find(m=>m.id===id)||TUTOR_MODELS[1];
+const legacyModels={'gemini-3.8-flash':'gemini-4-hydrogen','gemini-3-flash-preview':'gemini-4-hydrogen','gemini-3.6-flash':'gemini-4-hydrogen','gemini-3.7-flash':'gemini-4-hydrogen','gemini-4-argon':'gemini-4-neon','gemini-2.5-pro':'gemini-4-neon','gemini-3.1-flash-lite':'gemini-3.5-flash-lite'};
+const modelFor=id=>TUTOR_MODELS.find(m=>m.id===(legacyModels[id]||id))||TUTOR_MODELS[1];
 function questionContext(q) {
   const lecture=LIBRARY.grammar.find(l=>l.id===q.lectureId);
   const vocab=q.kind==='vocab'?LIBRARY.vocab.find(v=>v.w===q.prompt):null;
@@ -853,7 +854,7 @@ class LumiTutorClient {
     const timer=setTimeout(()=>{timedOut=true;controller.abort();},this.timeoutMs);
     try {
       const generationConfig={maxOutputTokens:4096};
-      if(model==='gemini-2.5-pro')generationConfig.thinkingConfig={thinkingBudget:1024};
+      generationConfig.thinkingConfig={thinkingLevel:'high'};
       const response=await this.fetcher(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{
         method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':this.apiKey},signal:controller.signal,
         body:JSON.stringify({systemInstruction:{parts:[{text:"당신은 대현자 루미, 다정하고 똑똑한 남성 마법사 영어 선생님입니다. 사용자를 '형아'라고 부르고 친근한 반말로 설명합니다. 정확한 학습 근거를 우선하며 제공된 문제 자료만 사용합니다."}]},contents:[{role:'user',parts:[{text:buildTutorPrompt(q)}]}],generationConfig})
