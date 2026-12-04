@@ -38,7 +38,7 @@ test('installed cast v2 and expansion keep reviewed masters separate from optica
     ['phantom',[2,3]],['lightning_sage',[2,3]],['time_magician',[3]]
   ]);
   const newProfiles=new Map(turns.map(e=>[e.id,e]));
-  const conservation=JSON.parse(await fs.readFile(path.join(root,'defense/docs/art/cherry-seam-repair-20261202.json'),'utf8'));
+  const conservation=JSON.parse(await fs.readFile(path.join(root,'defense/docs/art/cherry-A-corrected-installed-20261204.json'),'utf8'));
   const art=new Map([...HEROES.map(h=>[h.id,h.art]),...Object.entries(TRANSFORM_ART)]);
   assert.equal(
     art.size,
@@ -53,8 +53,13 @@ test('installed cast v2 and expansion keep reviewed masters separate from optica
     const repair=entry.id===conservation.character?conservation.installation.find(i=>i.game==='defense_expansion'):null;
     assert.equal(ASSET_PATHS[installed.atlas],repair?repair.newMaster.replace(/^defense_expansion\//,''):replacement?.source||'./'+entry.sourceWebp.file.replace(/^defense(?:_expansion)?\//,''));
     if(repair){
-      assert.equal(conservation.beforeSha256,entry.sourcePng.sha256);
-      assert.equal(conservation.beforeWebpSha256,entry.sourceWebp.sha256);
+      const previousRepair=JSON.parse(await fs.readFile(path.join(root,'defense/docs/art/cherry-seam-repair-20261202.json'),'utf8'));
+      assert.equal(previousRepair.beforeSha256,entry.sourcePng.sha256);
+      assert.equal(previousRepair.beforeWebpSha256,entry.sourceWebp.sha256);
+      const prior=previousRepair.installation.find(i=>i.game==='defense_expansion');
+      for(const [file,expected] of [[prior.newPng,previousRepair.afterSha256],[prior.newMaster,previousRepair.afterWebpSha256]])assert.equal(createHash('sha256').update(await fs.readFile(path.join(root,file))).digest('hex'),expected);
+      assert.equal(conservation.sourceSha256,conservation.afterSha256);
+      assert.equal(createHash('sha256').update(await fs.readFile(path.join(root,conservation.source))).digest('hex'),conservation.sourceSha256);
       for(const [file,expected] of [[repair.newPng,conservation.afterSha256],[repair.newMaster,conservation.afterWebpSha256]])assert.equal(createHash('sha256').update(await fs.readFile(path.join(root,file))).digest('hex'),expected);
     }
     if(replacement){

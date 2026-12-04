@@ -1951,7 +1951,7 @@ export const ASSET_PATHS = {
   "unit-jasmine": "./assets/cast-v2/jasmine.webp",
   "unit-star_boy": "./assets/cast-v2/star_boy.webp",
   "unit-time_magician": "./assets/cast-turnaround-20261120/time_magician.webp",
-  "unit-cherry_prince": "./assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.webp",
+  "unit-cherry_prince": "./assets/cast-selected-20261108/cherry_prince-A-corrected-20261204.webp",
   "unit-frost_witch": "./assets/cast-v2/frost_witch.webp",
   "unit-harmonious": "./assets/cast-v2/harmonious.webp",
   "unit-aurora": "./assets/cast-v2/aurora.webp",
