@@ -277,8 +277,8 @@
     },
     {
       "id": "unit-cherry_prince",
-      "source": "defense/assets/cast-selected-20261108/cherry_prince.webp",
-      "sha256": "4c2f058e46b15f4a2812657ad2f898a470c96d2a4c331f73c09a85af5bcba867",
+      "source": "defense_public/assets/cast-selected-20261108/cherry_prince-A-corrected-20261204.webp",
+      "sha256": "3f63a3bea8d9e9ddc607fae844f263b36657f54a46b31ceb17786b4bd22c63b8",
       "width": 1024,
       "height": 1024
     },

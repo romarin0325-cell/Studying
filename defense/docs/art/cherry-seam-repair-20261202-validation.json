@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-02",
+  "baseCommit": "0fa5b935109a9388ad5115c7610889befaf6068c",
+  "performedBy": "GPT 6.1 Terra (high), headless Chromium; root and independent Codex visual review",
+  "assetContracts": [
+    {
+      "command": "node --test --test-isolation=none defense/tests/assets.test.mjs",
+      "passed": 9
+    },
+    {
+      "command": "node --test --test-isolation=none defense_public/tests/assets.test.mjs",
+      "passed": 7
+    },
+    {
+      "command": "node --test --test-isolation=none defense_expansion/tests/assets.test.mjs",
+      "passed": 9
+    }
+  ],
+  "buildCommands": [
+    "node defense/scripts/build.mjs",
+    "node defense_public/scripts/build.mjs",
+    "node defense_expansion/scripts/build.mjs"
+  ],
+  "buildCountPerProduct": 1,
+  "outputs": [
+    {
+      "file": "defense/dist/StarGardenDefense.html",
+      "bytes": 27506954,
+      "sha256": "fd5e38551a096bea5150dccf8bae89571da3dad2a14976f83c9268ad350d4025"
+    },
+    {
+      "file": "defense/dist/StarGardenDefenseBright.html",
+      "bytes": 27773839,
+      "sha256": "11c33438887571939d498b7d61e53dae3e77c214eace3daf486a2e0b17896ed4"
+    },
+    {
+      "file": "defense/dist/StarGardenBalanceLab.html",
+      "bytes": 19884463,
+      "sha256": "999ef94e4916e4099c470a186fe1073b838f94416145cf850d1caf4034f8c004"
+    },
+    {
+      "file": "defense_public/dist/StarGardenPublic.html",
+      "bytes": 27012105,
+      "sha256": "deecaf23416bc08401470e206e787e273594b398af8dc113942f235368f08f8c"
+    },
+    {
+      "file": "defense_public/dist/StarGardenPublicBright.html",
+      "bytes": 27278303,
+      "sha256": "2ec7c77ea72eebd8c5db1b9390ad55a915962f4c00aab0120dde149487277cf5"
+    },
+    {
+      "file": "defense_expansion/dist/StarGardenExpansion.html",
+      "bytes": 33443037,
+      "sha256": "9915b8db10809e6781f920a2d661c7a5c95d1272d43368d78ccd97021cf2bcde"
+    },
+    {
+      "file": "defense_expansion/dist/StarGardenExpansionBright.html",
+      "bytes": 33709912,
+      "sha256": "aedfe9dc5082135743ce3dda34e44c568733bb68aaa89861ced3db6de42b8b36"
+    },
+    {
+      "file": "defense_expansion/dist/StarGardenExpansionBalanceLab.html",
+      "bytes": 25168717,
+      "sha256": "30d1825d3144d2bad9c948a99d1b80d9750f073d5865e0c66ebcfb3a0846cc97"
+    }
+  ],
+  "reviewPageChecks": [
+    {
+      "width": 1280,
+      "height": 900,
+      "pixels": {
+        "rgb": 657,
+        "alpha": 759,
+        "rgba": 759,
+        "rgbWithoutAlpha": 0,
+        "outsideRgba": 0
+      },
+      "errors": [],
+      "external": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "pixels": {
+        "rgb": 657,
+        "alpha": 759,
+        "rgba": 759,
+        "rgbWithoutAlpha": 0,
+        "outsideRgba": 0
+      },
+      "errors": [],
+      "external": []
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "pixels": {
+        "rgb": 657,
+        "alpha": 759,
+        "rgba": 759,
+        "rgbWithoutAlpha": 0,
+        "outsideRgba": 0
+      },
+      "errors": [],
+      "external": []
+    }
+  ],
+  "gameChecks": {
+    "captures": [
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense-night-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense-night-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense-night-cherry-battle-left.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense-night-cherry-battle-right.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense-bright-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense-bright-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense-bright-cherry-battle-left.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense-bright-cherry-battle-right.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense_public-night-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense_public-night-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense_public-bright-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense_public-bright-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense_expansion-night-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense_expansion-night-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense_expansion-bright-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\defense_expansion-bright-cherry-detail.png"
+    ],
+    "verified": [
+      {
+        "product": "defense",
+        "theme": "night",
+        "assets": 3
+      },
+      {
+        "product": "defense",
+        "theme": "bright",
+        "assets": 3
+      },
+      {
+        "product": "defense_public",
+        "theme": "night",
+        "assets": 3
+      },
+      {
+        "product": "defense_public",
+        "theme": "bright",
+        "assets": 3
+      },
+      {
+        "product": "defense_expansion",
+        "theme": "night",
+        "assets": 3
+      },
+      {
+        "product": "defense_expansion",
+        "theme": "bright",
+        "assets": 3
+      }
+    ],
+    "errors": [],
+    "external": []
+  },
+  "embeddedImageHashComparisons": 18,
+  "rootViewed": "Full before/after atlases, four-direction source seam comparison, 640px deployed seam comparison on light/dark, review page desktop/mobile and six native-size representative home/detail/left/right combat captures; full gallery retained.",
+  "freshEyeVerdicts": [
+    "source alpha restoration: approve",
+    "all nine deployed images/VP8 color conservation: approve"
+  ],
+  "fixtureCorrection": "Initial QA fixture begin failed: 파견 중이 아닌 동료 5명이 필요합니다. Corrected using the existing selected-cast fixture roster and initialization; no product code change or rebuild.",
+  "browserColorInterpretation": "PNG decoded raw RGB remains identical. Canvas premultiplied-alpha/8-bit conversion changes RGB at657 of the759 alpha-change pixels only; zero RGB change where alpha is unchanged and zero RGBA outside the four allowed4px bands.",
+  "limits": "Desktop Chromium CSS viewports, isolated test saves. No physical-device FPS or long-session regression claim. Existing eye-height and raw detector warnings preserved; not a new 17-check art approval."
+}

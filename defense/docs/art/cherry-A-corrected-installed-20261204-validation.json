@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-04",
+  "worktree": "C:/Users/BOMHANA/Downloads/게임/_worktrees/2026-12-02__defense-main__cherry-neck",
+  "branch": "codex/defense-main-cherry-neck",
+  "sourceCommit": "6d9e165c2f347aacebb2a570a7bfbec0f244016d",
+  "tests": [
+    {
+      "product": "defense",
+      "command": "node --test --test-isolation=none defense/tests/assets.test.mjs",
+      "passed": 9
+    },
+    {
+      "product": "defense_public",
+      "command": "node --test --test-isolation=none defense_public/tests/assets.test.mjs",
+      "passed": 7
+    },
+    {
+      "product": "defense_expansion",
+      "command": "node --test --test-isolation=none defense_expansion/tests/assets.test.mjs",
+      "passed": 9
+    }
+  ],
+  "builds": [
+    {
+      "product": "defense",
+      "command": "node defense/scripts/build.mjs",
+      "runs": 1,
+      "status": "passed"
+    },
+    {
+      "product": "defense_public",
+      "command": "node defense_public/scripts/build.mjs",
+      "runs": 1,
+      "status": "passed"
+    },
+    {
+      "product": "defense_expansion",
+      "command": "node defense_expansion/scripts/build.mjs",
+      "runs": 1,
+      "status": "passed"
+    }
+  ],
+  "releaseTag": null,
+  "externalUpload": false,
+  "browser": {
+    "captures": [
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-night-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-night-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-night-cherry-battle-left.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-night-cherry-battle-right.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-bright-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-bright-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-bright-cherry-battle-left.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-bright-cherry-battle-right.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_public-night-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_public-night-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_public-bright-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_public-bright-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_expansion-night-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_expansion-night-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_expansion-bright-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_expansion-bright-cherry-detail.png"
+    ],
+    "verified": [
+      {
+        "product": "defense",
+        "theme": "night",
+        "assets": {
+          "atlas:unit-cherry_prince": "2115574c67c33a568e4b44a82aa954df631d6e76f2f311ce948d96d5e9fef006",
+          "portrait:cherry_prince": "0270bd7ef35da25714dc815458534e5251dc5ed5dce4fad7eaaed678b006fcc0",
+          "figure:cherry_prince": "94c2607d26e4784729996cbc56ae454a7b2e13d5a4825c822e9fba1f32c7118a"
+        }
+      },
+      {
+        "product": "defense",
+        "theme": "bright",
+        "assets": {
+          "atlas:unit-cherry_prince": "2115574c67c33a568e4b44a82aa954df631d6e76f2f311ce948d96d5e9fef006",
+          "portrait:cherry_prince": "0270bd7ef35da25714dc815458534e5251dc5ed5dce4fad7eaaed678b006fcc0",
+          "figure:cherry_prince": "94c2607d26e4784729996cbc56ae454a7b2e13d5a4825c822e9fba1f32c7118a"
+        }
+      },
+      {
+        "product": "defense_public",
+        "theme": "night",
+        "assets": {
+          "atlas:unit-cherry_prince": "2115574c67c33a568e4b44a82aa954df631d6e76f2f311ce948d96d5e9fef006",
+          "portrait:cherry_prince": "0270bd7ef35da25714dc815458534e5251dc5ed5dce4fad7eaaed678b006fcc0",
+          "figure:cherry_prince": "94c2607d26e4784729996cbc56ae454a7b2e13d5a4825c822e9fba1f32c7118a"
+        }
+      },
+      {
+        "product": "defense_public",
+        "theme": "bright",
+        "assets": {
+          "atlas:unit-cherry_prince": "2115574c67c33a568e4b44a82aa954df631d6e76f2f311ce948d96d5e9fef006",
+          "portrait:cherry_prince": "0270bd7ef35da25714dc815458534e5251dc5ed5dce4fad7eaaed678b006fcc0",
+          "figure:cherry_prince": "94c2607d26e4784729996cbc56ae454a7b2e13d5a4825c822e9fba1f32c7118a"
+        }
+      },
+      {
+        "product": "defense_expansion",
+        "theme": "night",
+        "assets": {
+          "atlas:unit-cherry_prince": "2115574c67c33a568e4b44a82aa954df631d6e76f2f311ce948d96d5e9fef006",
+          "portrait:cherry_prince": "0270bd7ef35da25714dc815458534e5251dc5ed5dce4fad7eaaed678b006fcc0",
+          "figure:cherry_prince": "94c2607d26e4784729996cbc56ae454a7b2e13d5a4825c822e9fba1f32c7118a"
+        }
+      },
+      {
+        "product": "defense_expansion",
+        "theme": "bright",
+        "assets": {
+          "atlas:unit-cherry_prince": "2115574c67c33a568e4b44a82aa954df631d6e76f2f311ce948d96d5e9fef006",
+          "portrait:cherry_prince": "0270bd7ef35da25714dc815458534e5251dc5ed5dce4fad7eaaed678b006fcc0",
+          "figure:cherry_prince": "94c2607d26e4784729996cbc56ae454a7b2e13d5a4825c822e9fba1f32c7118a"
+        }
+      }
+    ],
+    "errors": [],
+    "external": [],
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "checks": {
+      "pageErrors": 0,
+      "externalHttpRequests": 0,
+      "visibleBrokenImages": 0,
+      "horizontalOverflow": 0,
+      "embeddedHashChecks": 18
+    },
+    "facingScore": {
+      "left": -27.742278869834678,
+      "right": 38.61101203551587
+    },
+    "htmlSha256": {
+      "defense/dist/StarGardenDefense.html": "fd59327c9a5b71003ad0fa4fe5a4cc51adbd2fa15b166bd5c25e86465176b21f",
+      "defense/dist/StarGardenDefenseBright.html": "10b79faa841565b14d4cf40d8956dfec93f7a87bc0253a65bd64b4a4350f99d1",
+      "defense/dist/StarGardenBalanceLab.html": "25540e50b05702543888e285ec164e493f666ae8c11ca0369009bc5b4838e019",
+      "defense_public/dist/StarGardenPublic.html": "733d24aa08798ba18e21a8b2b3016a136c1a31bcf59c68f69dbaacb9e8239024",
+      "defense_public/dist/StarGardenPublicBright.html": "d8b22f1070a70a748231ff0a1c125fc64e56add5685d0a1af6dbfbf6f400a136",
+      "defense_expansion/dist/StarGardenExpansion.html": "500633c2601c6e40880497f5463615cf3c5be3ce9f7e284862338d781cd10a19",
+      "defense_expansion/dist/StarGardenExpansionBright.html": "9bbcae0abaccd303b454c0b7ec59e96863e38ecc5afd19c16796b7a35220e957",
+      "defense_expansion/dist/StarGardenExpansionBalanceLab.html": "5b310e26de81857b2c1e09e71ed03830366295507a9edb0969b8f3c317d2b524"
+    },
+    "script": "defense/test-results/selected-cast/cherry-A-installed-game-qa.mjs",
+    "operator": "GPT 6.1 Terra"
+  },
+  "visualReview": {
+    "reviewer": "Codex root",
+    "viewedCaptures": [
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-night-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-night-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-night-cherry-battle-left.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-night-cherry-battle-right.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-bright-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-bright-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-bright-cherry-battle-left.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense-bright-cherry-battle-right.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_public-night-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_public-night-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_public-bright-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_public-bright-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_expansion-night-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_expansion-night-cherry-detail.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_expansion-bright-cherry-home.png",
+      "C:\\Users\\BOMHANA\\Downloads\\게임\\_worktrees\\2026-12-02__defense-main__cherry-neck\\defense\\test-results\\selected-cast\\cherry-A-installed-defense_expansion-bright-cherry-detail.png"
+    ],
+    "observation": "Inspected all 16 captures directly. Selected A is visible at home and in details in all three products and both themes. Face/figure crops retain the existing frame; actual left/right enemies are accompanied by the corresponding side views. No new asset clipping or broken image was observed in these captures. This is installation verification, not a new 17-check art approval."
+  },
+  "limitations": [
+    "Main merge and external web hosting upload are separate.",
+    "No new 17-check art approval or physical-device/FPS claim."
+  ]
+}

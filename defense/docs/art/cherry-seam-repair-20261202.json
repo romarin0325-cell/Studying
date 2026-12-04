@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-02",
+  "baseCommit": "0fa5b935109a9388ad5115c7610889befaf6068c",
+  "branch": "codex/defense-main-cherry-neck",
+  "character": "cherry_prince",
+  "runtimeKey": "unit-cherry_prince",
+  "operation": "conservation of an existing approved drawing; alpha data restoration, not a new design or model painting",
+  "beforeSha256": "a2e9832c9e209863ff43ba083a8529c94e0b2782b484514e6a718dce69bbd5bf",
+  "afterSha256": "16ab29b6e1e6556de0e8b265f9e25356156f83cbc62ddd8dd46fd5818ed77869",
+  "beforeWebpSha256": "4c2f058e46b15f4a2812657ad2f898a470c96d2a4c331f73c09a85af5bcba867",
+  "afterWebpSha256": "79ec8710c37b2bf585f59d4a0b4fecc1754c5a70c2f15b524d53e90ef173f21d",
+  "width": 1024,
+  "height": 1024,
+  "method": "Lossless original RGB conservation; inverse of the observed 20/40/60/80 percent alpha ramp at the pasted seam. No redraw, rescale, translation, recolor or RGB interpolation.",
+  "outsideMaskChangedPixels": 0,
+  "insideMaskChangedPixels": 759,
+  "totalChangedPixels": 759,
+  "rgbChangedPixels": 0,
+  "alphaChangedPixels": 759,
+  "alphaDecreasedPixels": 0,
+  "bounds": [
+    201,
+    279,
+    805,
+    791
+  ],
+  "regions": [
+    {
+      "view": "front",
+      "x": 120,
+      "y": 279,
+      "w": 272,
+      "h": 4,
+      "changed": 264
+    },
+    {
+      "view": "back",
+      "x": 632,
+      "y": 279,
+      "w": 272,
+      "h": 4,
+      "changed": 223
+    },
+    {
+      "view": "left",
+      "x": 140,
+      "y": 788,
+      "w": 264,
+      "h": 4,
+      "changed": 144
+    },
+    {
+      "view": "right",
+      "x": 620,
+      "y": 788,
+      "w": 264,
+      "h": 4,
+      "changed": 128
+    }
+  ],
+  "visibleLosslessWebpChanges": 0,
+  "artStatus": "네 방향 연결부 검수 완료 · 원본 RGB 유지",
+  "preservedCaution": "기존 측면 눈높이 경고 9.4/8.5px는 이번 수정 범위 밖이며 그대로 보존. 새로운 17항목 전체 합격으로 표시하지 않는다.",
+  "attempts": [
+    {
+      "id": 1,
+      "method": "built-in image_gen + protected regional composition",
+      "status": "rejected",
+      "reason": "Hair endpoints shift relative to the original at the narrow blend boundaries; conservation check alone did not make joins natural.",
+      "nativeFile": "native-attempt-01.png",
+      "nativeSha256": "d746ff0002bce5c762b7eb77c2f80026fcdfc8a229d8a5424f580ab9a2335cb8",
+      "frozenJob": "run/job.json"
+    },
+    {
+      "id": 2,
+      "method": "deterministic restoration of existing alpha data, all RGB fixed",
+      "status": "accepted-installed",
+      "file": "after.png"
+    }
+  ],
+  "installation": [
+    {
+      "game": "defense",
+      "oldMasterPreserved": "defense/./assets/cast-selected-20261108/cherry_prince.webp",
+      "newMaster": "defense/./assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.webp",
+      "newPng": "defense/assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.png"
+    },
+    {
+      "game": "defense_public",
+      "oldMasterPreserved": "defense_public/./assets/cast-selected-20261108/cherry_prince.webp",
+      "newMaster": "defense_public/./assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.webp",
+      "newPng": "defense_public/assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.png"
+    },
+    {
+      "game": "defense_expansion",
+      "oldMasterPreserved": "defense_expansion/./assets/cast-selected-20261108/cherry_prince.webp",
+      "newMaster": "defense_expansion/./assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.webp",
+      "newPng": "defense_expansion/assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.png"
+    }
+  ],
+  "reviewPage": "defense/docs/review/cherry-seam-repair-20261202.html",
+  "experimentDirectory": "C:\\Users\\BOMHANA\\Downloads\\게임\\에셋실험\\디펜스\\timeline\\2026-12-02__체리프린스-목연결__r01",
+  "sourceRestorationScript": "// Deterministic conservation trial after the generated replacement shifted the hair.\n// Preserve every RGB byte. Undo only the observed 1/5,2/5,3/5,4/5 opacity ramp.\nconst fs=require('node:fs/promises'),path=require('node:path'),crypto=require('node:crypto');\nconst repo='C:/Users/BOMHANA/Downloads/게임/_worktrees/2026-12-02__defense-main__cherry-neck';\nconst sharp=require(path.join(repo,'node_modules/sharp'));\n(async()=>{\n const file=path.join(__dirname,'before.png'),{data,info}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true}),out=Buffer.from(data);\n const regions=[{view:'front',x:120,y:279,w:272,h:4},{view:'back',x:632,y:279,w:272,h:4},{view:'left',x:140,y:788,w:264,h:4},{view:'right',x:620,y:788,w:264,h:4}];\n const changes=[];\n for(const r of regions){let changed=0;for(let iy=0;iy<4;iy++)for(let x=r.x;x<r.x+r.w;x++){\n  const k=((r.y+iy)*1024+x)*4,a=out[k+3];if(a===0||a===255)continue;\n  const factor=(iy+1)/5;out[k+3]=Math.min(255,Math.round(a/factor));if(out[k+3]!==a)changed++;\n }changes.push({...r,changed});}\n const output=path.join(__dirname,'alpha-restored-attempt-02.png');await sharp(out,{raw:info}).png().toFile(output);\n await fs.writeFile(path.join(__dirname,'alpha-restoration-trial.json'),JSON.stringify({method:'Invert the observed alpha ramp without repainting RGB; experimental, visual seams must still be reviewed',regions:changes,beforeSha256:crypto.createHash('sha256').update(await fs.readFile(file)).digest('hex'),afterSha256:crypto.createHash('sha256').update(await fs.readFile(output)).digest('hex')},null,2));\n console.log(output);\n})();\n",
+  "pipelineDisposition": {
+    "generatedAttempt": "run/job.json -> actual native output -> protected composition; rejected for visible seam misalignment",
+    "finalRestoration": "mechanical alpha inversion of the existing accepted drawing; not misrepresented as image_gen output or a new 17-check painting",
+    "historicalCaution": "기존 측면 눈높이 경고 9.4/8.5px는 이번 수정 범위 밖이며 그대로 보존. 새로운 17항목 전체 합격으로 표시하지 않는다."
+  },
+  "independentVisualReview": {
+    "agent": "Codex read-only fresh-eye review",
+    "verdict": "approve",
+    "observed": "Both full atlases and four-view seam comparisons inspected; no newly displaced hair endpoints or outlines. Existing directional-eye caution retained."
+  },
+  "runtimeProtection": {
+    "method": "Original accepted VP8 color chunk preserved verbatim; only ALPH replaced using alpha derived from the repaired source at the established crop/resize recipe. Not a recompression of the old pack.",
+    "specification": "https://developers.google.com/speed/webp/docs/riff_container",
+    "images": [
+      {
+        "game": "defense",
+        "id": "atlas:unit-cherry_prince",
+        "beforeSha256": "a10a8325e4c5a794f13431472eb9c8d15da8481ed86dad09383e7a44846d7e05",
+        "afterSha256": "127b8e38a7980b562aa3d25a5f1471a2696a68db447d04ef5d3b893fee2250e2",
+        "beforeBytes": 58410,
+        "afterBytes": 58306,
+        "rgbChangedPixels": 0,
+        "alphaChangedPixels": 423,
+        "visibleChangedPixels": 423,
+        "bounds": [
+          125,
+          174,
+          503,
+          494
+        ],
+        "colorChunkSha256": "c491937346a29d9ab7bc9728f0bd13aa3fac52143cd373fb788a455230e86b6f"
+      },
+      {
+        "game": "defense",
+        "id": "portrait:cherry_prince",
+        "beforeSha256": "ded1ce2e42c39e11891db0c9ffa46e0a341fd0f450b535a2664b1779c14cda10",
+        "afterSha256": "811c6d9c7c9bc0264e826cbfe49f7b9d95b9b350aefa26f1bdfbad28277e3951",
+        "beforeBytes": 19370,
+        "afterBytes": 19356,
+        "rgbChangedPixels": 0,
+        "alphaChangedPixels": 521,
+        "visibleChangedPixels": 521,
+        "bounds": [
+          68,
+          196,
+          162,
+          204
+        ],
+        "colorChunkSha256": "c5de91209db9c22c9450fa696a47f072459d3d916fbcd5f582fd30156cf4667a"
+      },
+      {
+        "game": "defense",
+        "id": "figure:cherry_prince",
+        "beforeSha256": "9fe99f5bffa625e224313f21faeca38dfd328a09a4122bed2d32fa5c61051915",
+        "afterSha256": "ef461a04425fc898ef80f4bb714a41a97d8792796213c24ff0bfccb54a3ee616",
+        "beforeBytes": 29510,
+        "afterBytes": 29474,
+        "rgbChangedPixels": 0,
+        "alphaChangedPixels": 264,
+        "visibleChangedPixels": 264,
+        "bounds": [
+          201,
+          279,
+          297,
+          282
+        ],
+        "colorChunkSha256": "4e57d328bf6f698afaab648651ad45f781bb8698af0f87518c4d860c173173e6"
+      },
+      {
+        "game": "defense_public",
+        "id": "atlas:unit-cherry_prince",
+        "beforeSha256": "a10a8325e4c5a794f13431472eb9c8d15da8481ed86dad09383e7a44846d7e05",
+        "afterSha256": "127b8e38a7980b562aa3d25a5f1471a2696a68db447d04ef5d3b893fee2250e2",
+        "beforeBytes": 58410,
+        "afterBytes": 58306,
+        "rgbChangedPixels": 0,
+        "alphaChangedPixels": 423,
+        "visibleChangedPixels": 423,
+        "bounds": [
+          125,
+          174,
+          503,
+          494
+        ],
+        "colorChunkSha256": "c491937346a29d9ab7bc9728f0bd13aa3fac52143cd373fb788a455230e86b6f"
+      },
+      {
+        "game": "defense_public",
+        "id": "portrait:cherry_prince",
+        "beforeSha256": "ded1ce2e42c39e11891db0c9ffa46e0a341fd0f450b535a2664b1779c14cda10",
+        "afterSha256": "811c6d9c7c9bc0264e826cbfe49f7b9d95b9b350aefa26f1bdfbad28277e3951",
+        "beforeBytes": 19370,
+        "afterBytes": 19356,
+        "rgbChangedPixels": 0,
+        "alphaChangedPixels": 521,
+        "visibleChangedPixels": 521,
+        "bounds": [
+          68,
+          196,
+          162,
+          204
+        ],
+        "colorChunkSha256": "c5de91209db9c22c9450fa696a47f072459d3d916fbcd5f582fd30156cf4667a"
+      },
+      {
+        "game": "defense_public",
+        "id": "figure:cherry_prince",
+        "beforeSha256": "9fe99f5bffa625e224313f21faeca38dfd328a09a4122bed2d32fa5c61051915",
+        "afterSha256": "ef461a04425fc898ef80f4bb714a41a97d8792796213c24ff0bfccb54a3ee616",
+        "beforeBytes": 29510,
+        "afterBytes": 29474,
+        "rgbChangedPixels": 0,
+        "alphaChangedPixels": 264,
+        "visibleChangedPixels": 264,
+        "bounds": [
+          201,
+          279,
+          297,
+          282
+        ],
+        "colorChunkSha256": "4e57d328bf6f698afaab648651ad45f781bb8698af0f87518c4d860c173173e6"
+      },
+      {
+        "game": "defense_expansion",
+        "id": "atlas:unit-cherry_prince",
+        "beforeSha256": "a10a8325e4c5a794f13431472eb9c8d15da8481ed86dad09383e7a44846d7e05",
+        "afterSha256": "127b8e38a7980b562aa3d25a5f1471a2696a68db447d04ef5d3b893fee2250e2",
+        "beforeBytes": 58410,
+        "afterBytes": 58306,
+        "rgbChangedPixels": 0,
+        "alphaChangedPixels": 423,
+        "visibleChangedPixels": 423,
+        "bounds": [
+          125,
+          174,
+          503,
+          494
+        ],
+        "colorChunkSha256": "c491937346a29d9ab7bc9728f0bd13aa3fac52143cd373fb788a455230e86b6f"
+      },
+      {
+        "game": "defense_expansion",
+        "id": "portrait:cherry_prince",
+        "beforeSha256": "ded1ce2e42c39e11891db0c9ffa46e0a341fd0f450b535a2664b1779c14cda10",
+        "afterSha256": "811c6d9c7c9bc0264e826cbfe49f7b9d95b9b350aefa26f1bdfbad28277e3951",
+        "beforeBytes": 19370,
+        "afterBytes": 19356,
+        "rgbChangedPixels": 0,
+        "alphaChangedPixels": 521,
+        "visibleChangedPixels": 521,
+        "bounds": [
+          68,
+          196,
+          162,
+          204
+        ],
+        "colorChunkSha256": "c5de91209db9c22c9450fa696a47f072459d3d916fbcd5f582fd30156cf4667a"
+      },
+      {
+        "game": "defense_expansion",
+        "id": "figure:cherry_prince",
+        "beforeSha256": "9fe99f5bffa625e224313f21faeca38dfd328a09a4122bed2d32fa5c61051915",
+        "afterSha256": "ef461a04425fc898ef80f4bb714a41a97d8792796213c24ff0bfccb54a3ee616",
+        "beforeBytes": 29510,
+        "afterBytes": 29474,
+        "rgbChangedPixels": 0,
+        "alphaChangedPixels": 264,
+        "visibleChangedPixels": 264,
+        "bounds": [
+          201,
+          279,
+          297,
+          282
+        ],
+        "colorChunkSha256": "4e57d328bf6f698afaab648651ad45f781bb8698af0f87518c4d860c173173e6"
+      }
+    ]
+  },
+  "runtimeProtectionScript": "// WebP extended still images store VP8 color and ALPH independently.\n// Keep the accepted color bitstream byte-for-byte; take the alpha plane derived\n// from the repaired high-resolution master. This is reuse, never recompression\n// of an already compressed color image.\n// Format: https://developers.google.com/speed/webp/docs/riff_container\nconst fs=require('node:fs/promises'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto'),assert=require('node:assert/strict');\nconst {pathToFileURL}=require('node:url');\nconst repo='C:/Users/BOMHANA/Downloads/게임/_worktrees/2026-12-02__defense-main__cherry-neck';\nconst sharp=require(path.join(repo,'node_modules/sharp'));\nconst sha=b=>crypto.createHash('sha256').update(b).digest('hex');\nconst prior=file=>cp.execFileSync('git',['show','0fa5b935109a9388ad5115c7610889befaf6068c:'+file],{cwd:repo,maxBuffer:16*1024*1024,windowsHide:true});\nfunction chunks(b){assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');assert.equal(b.readUInt32LE(4)+8,b.length);const out=[];for(let p=12;p<b.length;){const n=b.readUInt32LE(p+4);out.push({id:b.toString('ascii',p,p+4),bytes:b.subarray(p,p+8+n+(n&1))});p+=8+n+(n&1);}return out;}\nfunction transplant(oldBytes,newBytes){\n const old=chunks(oldBytes),next=chunks(newBytes),alpha=next.find(c=>c.id==='ALPH');\n assert.ok(alpha&&old.some(c=>c.id==='ALPH'));assert.ok(old.some(c=>c.id==='VP8 ')&&!old.some(c=>c.id==='VP8L'));\n const hdr=Buffer.from(oldBytes.subarray(0,12)),body=Buffer.concat(old.map(c=>c.id==='ALPH'?alpha.bytes:c.bytes));hdr.writeUInt32LE(body.length+4,4);\n const output=Buffer.concat([hdr,body]);assert.deepEqual(chunks(output).find(c=>c.id==='VP8 ').bytes,old.find(c=>c.id==='VP8 ').bytes);return output;\n}\n(async()=>{\n const report={method:'Original accepted VP8 color chunk preserved verbatim; only ALPH replaced using alpha derived from the repaired source at the established crop/resize recipe. Not a recompression of the old pack.',specification:'https://developers.google.com/speed/webp/docs/riff_container',images:[]};\n for(const game of ['defense','defense_public','defense_expansion']){\n  const mf=path.join(repo,game,'docs/ASSET_OPTIMIZATION.json'),manifest=JSON.parse(await fs.readFile(mf,'utf8')),old=JSON.parse(prior(game+'/docs/ASSET_OPTIMIZATION.json'));\n  const {imageMetadata}=await import(pathToFileURL(path.join(repo,game,'scripts/image-pack.mjs')));\n  for(const id of ['atlas:unit-cherry_prince','portrait:cherry_prince','figure:cherry_prince']){\n   const section=id.startsWith('atlas:')?'images':'derived',entry=manifest[section].find(x=>x.id===id),base=old[section].find(x=>x.id===id);\n   const accepted=prior(game+'/'+base.output.path.replace('./','')),fresh=await fs.readFile(path.join(repo,game,entry.output.path));assert.equal(sha(accepted),base.output.sha256);\n   const bytes=transplant(accepted,fresh),a=await sharp(accepted).ensureAlpha().raw().toBuffer({resolveWithObject:true}),b=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});\n   assert.deepEqual(a.info,b.info);let rgb=0,alpha=0,visible=0;const bounds=[a.info.width,a.info.height,-1,-1];\n   for(let i=0;i<a.info.width*a.info.height;i++){\n    const k=i*4;if(a.data[k]!==b.data[k]||a.data[k+1]!==b.data[k+1]||a.data[k+2]!==b.data[k+2])rgb++;\n    if(a.data[k+3]!==b.data[k+3]){alpha++;const x=i%a.info.width,y=Math.floor(i/a.info.width);bounds[0]=Math.min(bounds[0],x);bounds[1]=Math.min(bounds[1],y);bounds[2]=Math.max(bounds[2],x);bounds[3]=Math.max(bounds[3],y);}\n    if((a.data[k+3]>0||b.data[k+3]>0)&&!a.data.subarray(k,k+4).equals(b.data.subarray(k,k+4)))visible++;\n   }\n   assert.equal(rgb,0,game+' '+id+' decoder color changed');assert.ok(alpha>0);\n   await fs.writeFile(path.join(repo,game,entry.output.path),bytes);\n   entry.output={...entry.output,bytes:bytes.length,sha256:sha(bytes),metadata:await imageMetadata(bytes)};\n   report.images.push({game,id,beforeSha256:sha(accepted),afterSha256:sha(bytes),beforeBytes:accepted.length,afterBytes:bytes.length,rgbChangedPixels:rgb,alphaChangedPixels:alpha,visibleChangedPixels:visible,bounds,colorChunkSha256:sha(chunks(bytes).find(c=>c.id==='VP8 ').bytes)});\n  }\n  await fs.writeFile(mf,JSON.stringify(manifest,null,2)+'\\n');\n }\n await fs.writeFile(path.join(__dirname,'runtime-protection.json'),JSON.stringify(report,null,2)+'\\n');\n await fs.copyFile(path.join(__dirname,'runtime-protection.json'),path.join(repo,'defense/docs/art/cherry-seam-repair-20261202-runtime.json'));\n console.log(JSON.stringify(report.images,null,2));\n})();\n",
+  "independentDetector": {
+    "report": "cherry-seam-repair-20261202-independent-audit.json",
+    "rawFlags": [
+      "CCIP front-sideA 0.037 > cast p80 0.036"
+    ],
+    "interpretation": "An embedding similarity warning, not a skull-size verdict. Pixels outside the four restored alpha bands are identical to the existing accepted artwork."
+  }
+}

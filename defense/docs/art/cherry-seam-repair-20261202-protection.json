@@ -1,0 +1,80 @@
+{
+  "beforeSha256": "a2e9832c9e209863ff43ba083a8529c94e0b2782b484514e6a718dce69bbd5bf",
+  "afterSha256": "16ab29b6e1e6556de0e8b265f9e25356156f83cbc62ddd8dd46fd5818ed77869",
+  "beforeWebpSha256": "4c2f058e46b15f4a2812657ad2f898a470c96d2a4c331f73c09a85af5bcba867",
+  "afterWebpSha256": "79ec8710c37b2bf585f59d4a0b4fecc1754c5a70c2f15b524d53e90ef173f21d",
+  "width": 1024,
+  "height": 1024,
+  "method": "Lossless original RGB conservation; inverse of the observed 20/40/60/80 percent alpha ramp at the pasted seam. No redraw, rescale, translation, recolor or RGB interpolation.",
+  "outsideMaskChangedPixels": 0,
+  "insideMaskChangedPixels": 759,
+  "totalChangedPixels": 759,
+  "rgbChangedPixels": 0,
+  "alphaChangedPixels": 759,
+  "alphaDecreasedPixels": 0,
+  "bounds": [
+    201,
+    279,
+    805,
+    791
+  ],
+  "regions": [
+    {
+      "view": "front",
+      "x": 120,
+      "y": 279,
+      "w": 272,
+      "h": 4,
+      "changed": 264
+    },
+    {
+      "view": "back",
+      "x": 632,
+      "y": 279,
+      "w": 272,
+      "h": 4,
+      "changed": 223
+    },
+    {
+      "view": "left",
+      "x": 140,
+      "y": 788,
+      "w": 264,
+      "h": 4,
+      "changed": 144
+    },
+    {
+      "view": "right",
+      "x": 620,
+      "y": 788,
+      "w": 264,
+      "h": 4,
+      "changed": 128
+    }
+  ],
+  "visibleLosslessWebpChanges": 0,
+  "artStatus": "네 방향 연결부 검수 완료 · 원본 RGB 유지",
+  "preservedCaution": "기존 측면 눈높이 경고 9.4/8.5px는 이번 수정 범위 밖이며 그대로 보존. 새로운 17항목 전체 합격으로 표시하지 않는다.",
+  "attempts": [
+    {
+      "id": 1,
+      "method": "built-in image_gen + protected regional composition",
+      "status": "rejected",
+      "reason": "Hair endpoints shift relative to the original at the narrow blend boundaries; conservation check alone did not make joins natural.",
+      "nativeFile": "native-attempt-01.png",
+      "nativeSha256": "d746ff0002bce5c762b7eb77c2f80026fcdfc8a229d8a5424f580ab9a2335cb8",
+      "frozenJob": "run/job.json"
+    },
+    {
+      "id": 2,
+      "method": "deterministic restoration of existing alpha data, all RGB fixed",
+      "status": "accepted-installed",
+      "file": "after.png"
+    }
+  ],
+  "independentVisualReview": {
+    "agent": "Codex read-only fresh-eye review",
+    "verdict": "approve",
+    "observed": "Both full atlases and four-view seam comparisons inspected; no newly displaced hair endpoints or outlines. Existing directional-eye caution retained."
+  }
+}

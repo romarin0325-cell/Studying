@@ -1,0 +1,133 @@
+{
+  "operation": "Reference-quantile skin-tone transfer, constrained to warm skin colors in explicit face/ear/neck/hand regions. A shape/shading locations stay fixed; no original-face pixel paste.",
+  "base": "A-base.png",
+  "baseSha256": "88764693ee3f56262258e93800556958f722bedc14631674723ce54316b88185",
+  "toneReference": "original-tone.png",
+  "referenceSha256": "a2e9832c9e209863ff43ba083a8529c94e0b2782b484514e6a718dce69bbd5bf",
+  "output": "A-corrected.png",
+  "outputSha256": "eeebc0856088727a2cfe8134e146f38a33f5e89cd20357927da41e3f6e4a86b9",
+  "changedPixels": 14890,
+  "outsideSkinMaskChangedPixels": 0,
+  "alphaChangedPixels": 0,
+  "scale": 1,
+  "translation": [
+    0,
+    0
+  ],
+  "regions": [
+    [
+      [
+        180,
+        155,
+        160,
+        122
+      ],
+      [
+        239,
+        309,
+        36,
+        20
+      ],
+      [
+        299,
+        383,
+        20,
+        21
+      ]
+    ],
+    [],
+    [
+      [
+        190,
+        147,
+        120,
+        128
+      ],
+      [
+        224,
+        299,
+        29,
+        22
+      ],
+      [
+        265,
+        377,
+        20,
+        20
+      ]
+    ],
+    [
+      [
+        212,
+        147,
+        132,
+        129
+      ],
+      [
+        255,
+        302,
+        28,
+        22
+      ]
+    ]
+  ],
+  "samples": [
+    {
+      "view": 0,
+      "sourceMedian": [
+        251,
+        215,
+        197
+      ],
+      "targetMedian": [
+        252,
+        223,
+        209
+      ],
+      "selectedPixels": 6587
+    },
+    {
+      "view": 1,
+      "sourceMedian": [
+        251,
+        215,
+        197
+      ],
+      "targetMedian": [
+        252,
+        223,
+        209
+      ],
+      "selectedPixels": 0
+    },
+    {
+      "view": 2,
+      "sourceMedian": [
+        251,
+        215,
+        197
+      ],
+      "targetMedian": [
+        252,
+        223,
+        209
+      ],
+      "selectedPixels": 4382
+    },
+    {
+      "view": 3,
+      "sourceMedian": [
+        251,
+        215,
+        197
+      ],
+      "targetMedian": [
+        252,
+        223,
+        209
+      ],
+      "selectedPixels": 4352
+    }
+  ],
+  "limits": "Skin-color distribution matches the reference; original skin geometry is not pasted onto A. Eyes/lips/hair/gold excluded by color and spatial predicates. Local skin-shading contrast is remapped monotonically."
+}
