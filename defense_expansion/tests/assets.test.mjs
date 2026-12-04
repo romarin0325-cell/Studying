@@ -38,6 +38,7 @@ test('installed cast v2 and expansion keep reviewed masters separate from optica
     ['phantom',[2,3]],['lightning_sage',[2,3]],['time_magician',[3]]
   ]);
   const newProfiles=new Map(turns.map(e=>[e.id,e]));
+  const conservation=JSON.parse(await fs.readFile(path.join(root,'defense/docs/art/cherry-A-corrected-installed-20261204.json'),'utf8'));
   const art=new Map([...HEROES.map(h=>[h.id,h.art]),...Object.entries(TRANSFORM_ART)]);
   assert.equal(
     art.size,
@@ -49,7 +50,18 @@ test('installed cast v2 and expansion keep reviewed masters separate from optica
     assert.equal(installed.foot,.9375);assert.equal(installed.scale,1);assert.equal(installed.columns,2);assert.equal(installed.directional,true);
     assert.equal(installed.portrait.x,Math.round(frame.ellipse[0]));assert.equal(installed.portrait.y,Math.round(frame.ellipse[1]));
     const replacement=newProfiles.get(entry.id);
-    assert.equal(ASSET_PATHS[installed.atlas],replacement?.source||'./'+entry.sourceWebp.file.replace(/^defense(?:_expansion)?\//,''));
+    const repair=entry.id===conservation.character?conservation.installation.find(i=>i.game==='defense_expansion'):null;
+    assert.equal(ASSET_PATHS[installed.atlas],repair?repair.newMaster.replace(/^defense_expansion\//,''):replacement?.source||'./'+entry.sourceWebp.file.replace(/^defense(?:_expansion)?\//,''));
+    if(repair){
+      const previousRepair=JSON.parse(await fs.readFile(path.join(root,'defense/docs/art/cherry-seam-repair-20261202.json'),'utf8'));
+      assert.equal(previousRepair.beforeSha256,entry.sourcePng.sha256);
+      assert.equal(previousRepair.beforeWebpSha256,entry.sourceWebp.sha256);
+      const prior=previousRepair.installation.find(i=>i.game==='defense_expansion');
+      for(const [file,expected] of [[prior.newPng,previousRepair.afterSha256],[prior.newMaster,previousRepair.afterWebpSha256]])assert.equal(createHash('sha256').update(await fs.readFile(path.join(root,file))).digest('hex'),expected);
+      assert.equal(conservation.sourceSha256,conservation.afterSha256);
+      assert.equal(createHash('sha256').update(await fs.readFile(path.join(root,conservation.source))).digest('hex'),conservation.sourceSha256);
+      for(const [file,expected] of [[repair.newPng,conservation.afterSha256],[repair.newMaster,conservation.afterWebpSha256]])assert.equal(createHash('sha256').update(await fs.readFile(path.join(root,file))).digest('hex'),expected);
+    }
     if(replacement){
       assert.equal(replacement.before.png,entry.sourcePng.sha256,'regional edit starts from the last installed master');
       assert.equal(replacement.before.source,entry.sourceWebp.sha256);

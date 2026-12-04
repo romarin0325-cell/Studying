@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-04",
+  "baseCommit": "6d9e165c2f347aacebb2a570a7bfbec0f244016d",
+  "branch": "codex/defense-main-cherry-neck",
+  "character": "cherry_prince",
+  "runtimeKey": "unit-cherry_prince",
+  "verdict": "accepted-installed",
+  "selection": "owner-selected; not a new 17-check complete approval",
+  "source": "defense/docs/art/cherry-regeneration-20261203-A-corrected.png",
+  "sourceSha256": "eeebc0856088727a2cfe8134e146f38a33f5e89cd20357927da41e3f6e4a86b9",
+  "afterSha256": "eeebc0856088727a2cfe8134e146f38a33f5e89cd20357927da41e3f6e4a86b9",
+  "afterWebpSha256": "3f63a3bea8d9e9ddc607fae844f263b36657f54a46b31ceb17786b4bd22c63b8",
+  "visibleLosslessWebpChanges": 0,
+  "alphaChanges": 0,
+  "origin": "A is a generated full-sheet candidate, normalized to the original grid and then skin-tone corrected; see regeneration and correction records.",
+  "generationRecord": "defense/docs/art/cherry-regeneration-20261203.json",
+  "correctionRecord": "defense/docs/art/cherry-regeneration-20261203-A-corrected.json",
+  "priorCaution": "Prior approximately 9px directional eye-height caution remains; no complete 17-check pass is claimed.",
+  "installation": [
+    {
+      "game": "defense",
+      "newMaster": "defense/./assets/cast-selected-20261108/cherry_prince-A-corrected-20261204.webp",
+      "newPng": "defense/assets/cast-selected-20261108/cherry_prince-A-corrected-20261204.png",
+      "previousMaster": "defense/./assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.webp"
+    },
+    {
+      "game": "defense_public",
+      "newMaster": "defense_public/./assets/cast-selected-20261108/cherry_prince-A-corrected-20261204.webp",
+      "newPng": "defense_public/assets/cast-selected-20261108/cherry_prince-A-corrected-20261204.png",
+      "previousMaster": "defense_public/./assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.webp"
+    },
+    {
+      "game": "defense_expansion",
+      "newMaster": "defense_expansion/./assets/cast-selected-20261108/cherry_prince-A-corrected-20261204.webp",
+      "newPng": "defense_expansion/assets/cast-selected-20261108/cherry_prince-A-corrected-20261204.png",
+      "previousMaster": "defense_expansion/./assets/cast-selected-20261108/cherry_prince-seam-repair-20261202.webp"
+    }
+  ]
+}
