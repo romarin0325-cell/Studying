@@ -1853,7 +1853,7 @@ test('conditional ultimates report their live boost: lit with the boosted number
   assert.ok(!g.lines[0].includes('배,')&&g.lines[0].includes(Math.round(E.power(s,s.board[12])*E.QUAKE_FACTOR).toLocaleString('ko-KR')+' 피해'),g.lines[0]);
   e.progress=E.PATH_LENGTH*.9;g=E.castPreview(s,'guardian');assert.equal(g.boost.on,true);assert.equal(g.boost.label,'강화');assert.equal(g.boost.hint,'');assert.match(g.lines[0],/320만큼 밀쳐내며 3초/);
   const mixed=traitArena([{hero:'guardian',index:12,rank:1}]);enemiesFor(mixed,[{hp:1e9,progress:300},{hp:1e9,progress:E.PATH_LENGTH*.9}]);quiet(mixed);
-  g=E.castPreview(mixed,'guardian');assert.equal(g.boost.label,'강화 1명');assert.match(g.lines[1],/코어 근처 1명은 320만큼/);
+  g=E.castPreview(mixed,'guardian');assert.equal(g.boost.label,'강화 1명');assert.match(g.lines[1],/코어 근처 1명을 320만큼/);
   const calm=E.castPreview(s,'zeke');assert.equal(calm.boost.on,false);s.health=9;const crisis=E.castPreview(s,'zeke');assert.equal(crisis.boost.on,true);
   const n=line=>Number(line.match(/([\d,]+) 피해/)[1].replace(/,/g,''));close(n(crisis.lines[0])/n(calm.lines[0]),2,'boosted Zeke shows the doubled hit');
 });

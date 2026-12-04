@@ -415,7 +415,7 @@ export function scaledTokens(id,k){
   const trait={snow_rabbit:[['35%',slow(SNOW_RABBIT.slow)]],siren:[['15%',pctK(sirenAura(0,1,1))]],great_detective:[['8%',pctK(.08)],['15%',pctK(.15)]],guardian:[['0.7초',sec(guardianStun(0,1,1))]],ancient_dragon:[['20%',pctK(dragonAura(0,1,1))]],phantom:[['25%',slow(.25)]],
     luna:[['40%',pctText(executeThresholdFor(k))]],time_magician:[['60%',pctK(magicianEcho(0,1,1))]],time_ruler:[['25%',slow(.25)]],galaxy_whale:[['40%',slow(.4)]],harmonious:[['+6%','+'+pctK(.06)],['+5%','+'+pctK(.05)]],frost_witch:[['40%',slow(.4)],['0.6초',sec(witchFreeze(0,1,1))]],storm_sage:[['1%',pctText(.01*k)]],joker:[['20%',slow(.2)]]}[id]||[];
   const skill={great_detective:[['35%',pctText(Math.min(DAMAGE_TAKEN_CAP,.35*k))]],aurora:[['50%',pctText(Math.min(1,.5*k))]],snow_rabbit:[['2초',sec(2)],['50%',slow(.5)]],frost_witch:[['6초',sec(6)],['50%',slow(.5)]],
-    storm_sage:[['1.5초',sec(1.5)],['60%',slow(.6)]],guardian:[['1.5초',sec(1.5)],['3초',sec(3)]],lightning_sage:[['1.2초',sec(1.2)]],time_ruler:[['6초 전',sec(6)+' 전'],['2초',sec(2)]],
+    storm_sage:[['1.5초',sec(1.5)],['60%',slow(.6)]],guardian:[['1.5초',sec(1.5)],['3초',sec(3)]],lightning_sage:[['1.2초',sec(1.2)]],time_ruler:[['6초 동안',sec(6)+' 동안'],['2초',sec(2)]],
     siren:[['10초',sec(ULT_BUFF.haste.seconds)]],ancient_dragon:[['10초',sec(ULT_BUFF.awaken.seconds)]],silver_rabbit:[[`${ULT_BUFF.march.seconds}초`,sec(ULT_BUFF.march.seconds)]],santa:[['6초',sec(ULT_BUFF.festive.seconds)]],jasmine:[[`${ULT_BUFF.radiance.seconds}초`,sec(ULT_BUFF.radiance.seconds)]],time_magician:[['10초',sec(10)]],harmonious:[['10초',sec(ULT_BUFF.harmony.seconds)]],rumi:[[`${ULT_BUFF.echo.seconds}초`,sec(ULT_BUFF.echo.seconds)]],cinderella:[['10초',sec(10)]],
     luna:[['40%',pctText(executeThresholdFor(k))]],phantom:[['25%',pctText(Math.min(DAMAGE_TAKEN_CAP,.25*k))]],cure_master:[['4초',sec(4)]],venom:[['10초',sec(10)]],avalanche_maid:[['50%',slow(.5)]],galaxy_whale:[['60%',slow(.6)]],victoria:[['8초',sec(8)]],deep_lord:[['1.2초',sec(1.2)]],sakura:[[secText(EXPANSION_RULES.sakura.stun),sec(EXPANSION_RULES.sakura.stun)]],dainichi_nyorai:[['10초',sec(10)]],archangel:[['8초',sec(8)]],sylphid:[['30%',slow(EXPANSION_RULES.sylphid.slow)],['12초',sec(12)]],succubus:[['40%',slow(EXPANSION_RULES.succubus.skillSlow)],['15%',taken(EXPANSION_RULES.succubus.exposure)],['1.2초',sec(1.2)]],mad_scientist:[['15%',taken(EXPANSION_RULES.madScientist.exposure)]],crystal_dancer:[['1초',sec(1)]],marshmallow:[['30%',slow(EXPANSION_RULES.marshmallow.slow)]],silent_librarian:[[secText(EXPANSION_RULES.silentLibrarian.stun),sec(EXPANSION_RULES.silentLibrarian.stun)],[pctText(EXPANSION_RULES.silentLibrarian.exposure),taken(EXPANSION_RULES.silentLibrarian.exposure)]]}[id]||[];
   const rule=placementAuraRule(id);
@@ -1444,7 +1444,7 @@ export function castPreview(s,id){
   // halved again inside its repeat window; the space inside "(보스 …)" is a no-break space so the note never wraps).
   // Conditional ultimates report 강화 per target like the quake.
   const aliveBoss=list=>list.find(e=>e.boss&&e.hp>0);
-  const forBoss=(list,seconds)=>{const b=aliveBoss(list);return b?`(보스 ${sec(bossControlDuration(s,b,seconds,true))})`:'';};
+  const forBoss=(list,seconds,type='stun')=>{const b=aliveBoss(list);if(b&&auraMods(s,b).control.has(type))return '(보스 면역)';return b?`(보스 ${sec(bossControlDuration(s,b,seconds,true))})`:'';};
   const pushed=(list,distance)=>{const b=aliveBoss(list);return `${num(distance)}만큼${b?`(보스 ${num(distance*BOSS_PUSH_SCALE)})`:''}`;};
   const crowd=(radius,n)=>`적이 가장 밀집한 반경 ${radius}의 ${n?`적 ${n}명`:'적'}`;
   const burnText=`${BURN.skillSeconds}초간 화상(초당 ${burnPerSecond} 피해)`;
@@ -1452,16 +1452,16 @@ export function castPreview(s,id){
   const perTarget=(n,total)=>n&&n===total?'강화':n?`강화 ${n}명`:'강화 대기';
   // Field buffs of one kind do not add up (combatStats keeps the largest ultimate buff), so a cast that would
   // overlap a running one says so with that buff's live number.
-  const fieldBuffs=()=>{
-    const out=[],add=(key,hero,power,speed)=>{if(s.buffs[key]>0)out.push({key,name:HERO[hero].skill.name,power:power*buffScale(s,key),speed:speed*buffScale(s,key)});};
+  const fieldBuffs=(delay=0)=>{
+    const out=[],add=(key,hero,power,speed)=>{if(s.buffs[key]>delay)out.push({key,name:HERO[hero].skill.name,power:power*buffScale(s,key),speed:speed*buffScale(s,key)});};
     add('awaken','ancient_dragon',ULT_BUFF.awaken.power,0);add('radiance','jasmine',ULT_BUFF.radiance.power,0);
     add('haste','siren',0,ULT_BUFF.haste.speed);add('march','silver_rabbit',0,ULT_BUFF.march.speed);add('festive','santa',0,ULT_BUFF.festive.speed);
     add('victoriaMiracle','victoria',ULT_BUFF.victoriaMiracle.power,ULT_BUFF.victoriaMiracle.speed);add('earthBlessing','dainichi_nyorai',ULT_BUFF.earthBlessing.power,ULT_BUFF.earthBlessing.speed);add('sanctuary','archangel',ULT_BUFF.sanctuary.power,0);
-    if(s.buffs.sunBless>0)out.push({key:'sunBless',name:'달콤한 햇살',power:0,speed:EXPANSION_RULES.marshmallow.mergeSpeed});
-    const h=harmonyField(s);if(h.damage||h.speed)out.push({key:'harmony',name:HERO.harmonious.skill.name,power:h.damage,speed:h.speed});
+    if(s.buffs.sunBless>delay)out.push({key:'sunBless',name:'달콤한 햇살',power:0,speed:EXPANSION_RULES.marshmallow.mergeSpeed});
+    const h=harmonyField(s);if((s.buffs.harmony||0)>delay&&(h.damage||h.speed))out.push({key:'harmony',name:HERO.harmonious.skill.name,power:h.damage,speed:h.speed});
     return out;
   };
-  const overlap=(own,stats)=>{const parts=fieldBuffs().filter(b=>b.key!==own).flatMap(b=>stats.filter(stat=>b[stat]>0).map(stat=>`${b.name}(${stat==='power'?'공격력':'공격 속도'} +${pct(b[stat])}%)`));if(parts.length)lines.push(`지금 걸린 ${parts.join(', ')}와 겹치면 더 큰 쪽만 적용됩니다.`);};
+  const overlap=(own,stats,delay=0)=>{const parts=fieldBuffs(delay).filter(b=>b.key!==own).flatMap(b=>stats.filter(stat=>b[stat]>0).map(stat=>`${b.name}(${stat==='power'?'공격력':'공격 속도'} +${pct(b[stat])}%)`));if(parts.length)lines.push(`지금 걸린 ${parts.join(', ')}와 겹치면 더 큰 쪽만 적용됩니다.`);};
   const freedCount=()=>{const n=s.board.filter(a=>a&&(unitStunned(a)||a.cursed)).length;if(n)lines.push(`지금 기절·저주 상태인 동료 ${n}명.`);};
 
   if(type==='soul_harvest'){
@@ -1471,7 +1471,7 @@ export function castPreview(s,id){
   }else if(type==='miracle_proof'){
     const remaining=s.victoriaCharge?.source===u.uid?Math.max(0,s.victoriaCharge.ends-s.time):VICTORIA_CHARGE;
     lines.push(`${sec(remaining)} 뒤 ${dur(ULT_BUFF.victoriaMiracle.seconds,'victoriaMiracle')}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.victoriaMiracle.power*scale)}, 공격 속도가 ${buffAmount(ULT_BUFF.victoriaMiracle.speed*scale)} 증가합니다.`);
-    lines.push('힘을 모으는 동안 기본 공격을 하지 않습니다.');overlap('victoriaMiracle',['power','speed']);
+    lines.push('힘을 모으는 동안 기본 공격을 하지 않습니다.');overlap('victoriaMiracle',['power','speed'],remaining);
   }else if(type==='abyss_embrace'){
     const rule=EXPANSION_RULES.deepLord,ready=targets.filter(e=>demonDebuffTypes(s,e).length>=rule.threshold),all=ready.length>0&&ready.length===targets.length,stun=rule.stun*control*scale;
     boost={on:ready.length>0,label:perTarget(ready.length,targets.length),hint:ready.length?'':`디버프가 ${rule.threshold}종 이상 걸린 적은 강화되어 ${hit(rule.empowered)}를 받고 ${num(rule.push*control)}만큼 밀려나며 ${sec(stun)}간 기절합니다.`};
@@ -1568,7 +1568,7 @@ export function castPreview(s,id){
     }
   }else if(type==='freeze'){
     const freeze=2*control*scale;
-    lines.push(`적 전체에게 ${hit(3)}를 주고 ${sec(freeze)}간${forBoss(targets,freeze)} 빙결시키며, ${SNOW_RABBIT.seconds}초간 ${pct(slowOf(SNOW_RABBIT.skillSlow*scale))}% 감속시킵니다.`);
+    lines.push(`적 전체에게 ${hit(3)}를 주고 ${sec(freeze)}간${forBoss(targets,freeze,'freeze')} 빙결시키며, ${SNOW_RABBIT.seconds}초간 ${pct(slowOf(SNOW_RABBIT.skillSlow*scale))}% 감속시킵니다.`);
   }else if(type==='avalanche'){
     const on=targets.filter(e=>snapshot(e).controlTime>0).length,all=on>0&&on===targets.length,slow=`4초간 ${pct(slowOf(.5))}% 감속시킵니다`;
     boost={on:on>0,label:perTarget(on,targets.length),hint:on?'':`기절·빙결 상태인 적은 강화되어 ${hit(12)}를 받습니다.`};
@@ -1577,7 +1577,7 @@ export function castPreview(s,id){
     const {targets:pack}=areaTargets(s,180);
     lines.push(`${crowd(180,pack.length)}에게 ${hit(14)}를 주고 ${burnText}을 부여합니다.`);
   }else if(type==='inferno'){
-    const crisis=coreCrisis(s),factor=7*(crisis?2:1);boost={on:crisis,label:crisis?'강화 · 코어 위기':'강화 대기',hint:crisis?'':`코어 생명력이 절반 미만이면 강화되어 ${hit(14)}가 됩니다.`};
+    const crisis=coreCrisis(s),factor=7*(crisis?2:1);boost={on:crisis,label:crisis?'강화':'강화 대기',hint:crisis?'':`코어 생명력이 절반 미만이면 강화되어 ${hit(14)}가 됩니다.`};
     lines.push(`적 전체에게 ${hit(factor)}를 주고 ${burnText}을 부여합니다.`);
   }else if(type==='combust'){
     const burning=targets.filter(e=>snapshot(e).burnTime>0).length,all=burning>0&&burning===targets.length;
@@ -1598,8 +1598,8 @@ export function castPreview(s,id){
   }else if(type==='quake'){
     const late=e=>e.progress>=PATH_LENGTH*2/3,near=targets.filter(late),rest=targets.filter(e=>!late(e)),all=near.length>0&&near.length===targets.length;
     const effect=(list,crisis)=>{const stun=(crisis?3:1.5)*control*scale;return `${pushed(list,(crisis?320:160)*control)} 밀쳐내며 ${sec(stun)}간${forBoss(list,stun)} 기절시킵니다`;};
-    boost={on:near.length>0,label:perTarget(near.length,targets.length),hint:near.length?'':`코어 근처(경로 마지막 1/3)의 적은 강화되어 ${num(320*control)}만큼 밀쳐내며 ${sec(3*control*scale)}간 기절시킵니다.`};
-    if(near.length&&!all){lines.push(`적 전체에게 ${hit(QUAKE_FACTOR)}를 줍니다.`);lines.push(`코어 근처 ${near.length}명은 ${effect(near,true)}.`);lines.push(`나머지는 ${effect(rest,false)}.`);}
+    boost={on:near.length>0,label:perTarget(near.length,targets.length),hint:near.length?'':`코어 근처(경로 마지막 1/3)의 적은 강화되어 ${num(320*control)}만큼 밀려나며 ${sec(3*control*scale)}간 기절합니다.`};
+    if(near.length&&!all){lines.push(`적 전체에게 ${hit(QUAKE_FACTOR)}를 줍니다.`);lines.push(`코어 근처 ${near.length}명을 ${effect(near,true)}.`);lines.push(`나머지를 ${effect(rest,false)}.`);}
     else lines.push(`적 전체에게 ${hit(QUAKE_FACTOR)}를 주고 ${effect(targets,all)}.`);
   }else if(type==='nightmare'){
     const expose=Math.min(DAMAGE_TAKEN_CAP,.25*control*scale);
@@ -1607,7 +1607,7 @@ export function castPreview(s,id){
     lines.push(`6초간 노출(받는 피해 +${pct(expose)}%)과 ${poisonText(4)}을 부여합니다.`);
   }else if(type==='rewind'){
     const stun=2*control*scale,back=6*control,b=aliveBoss(targets);
-    lines.push(`적 전체를 ${sec(back)} 전 위치로${b?`(보스 ${sec(back*BOSS_PUSH_SCALE)} 전)`:''} 되돌리고 ${hit(3)}를 주며, ${sec(stun)}간${forBoss(targets,stun)} 기절시킵니다.`);
+    lines.push(`적 전체를 ${sec(back)} 동안 이동하는 거리만큼${b?`(보스 ${sec(back*BOSS_PUSH_SCALE)})`:''} 되돌리고 ${hit(3)}를 주며, ${sec(stun)}간${forBoss(targets,stun)} 기절시킵니다.`);
   }else if(type==='vortex'||type==='singularity'){
     const slow=`4초간 ${pct(slowOf(.6))}% 감속시킵니다`;
     if(type==='vortex'){const stun=1.5*control*scale;lines.push(`적 전체를 앞쪽으로 끌어당겨 ${hit(5)}를 주고 ${sec(stun)}간${forBoss(targets,stun)} 기절시키며, ${slow}.`);}

@@ -52,7 +52,7 @@ export const EXPANSION_HEROES=Object.freeze([
   {
     id:'ancient_soul',name:'에인션트소울',title:'성염을 품은 오래된 혼',color:'#f2b15f',art:art('ancient_soul'),
     damage:ancientSoul.damage,interval:ancientSoul.interval,range:ancientSoul.range,radius:ancientSoul.radius,shape:ancientSoul.shape,attack:'fire',heightGroup:'medium',role:'관통 · 화상·성광',
-    trait:{type:'burn_divine',text:`기본 공격이 일직선으로 관통하며 적에게 ${ancientSoul.divineSeconds}초간 성광 1중첩(최대 3중첩)과 화상을 부여합니다.`},
+    trait:{type:'burn_divine',text:`기본 공격이 일직선으로 관통하며 적에게 화상과 ${ancientSoul.divineSeconds}초간 성광 1중첩(최대 3중첩)을 부여합니다.`},
     skill:{name:'영혼수확',cost:80,type:'soul_harvest',text:`적 전체에게 공격력 ${ancientSoul.base}배 피해를 줍니다. 대상에게 걸린 디버프(감속·노출·기절·빙결·성광·중독·화상) 1종당 피해가 +${ancientSoul.perDebuff}배씩 증가하며, 디버프는 유지됩니다.`},
   },
   {
@@ -65,7 +65,7 @@ export const EXPANSION_HEROES=Object.freeze([
     id:'deep_lord',name:'심해의주인',title:'월광 해류의 군주',color:'#55bfc2',art:art('deep_lord'),
     damage:44,interval:1.55,range:510,radius:96,shape:'splash',attack:'water',heightGroup:'medium',role:'디버프 사냥 · 심해 포옹',
     trait:{type:'debuff_hunter',text:'기본 공격 시 디버프가 3종 이상 걸린 적에게 주는 피해가 75% 증가합니다.'},
-    skill:{name:'심연의포옹',cost:75,type:'abyss_embrace',text:'적 전체에게 공격력 3배(디버프가 3종 이상 걸린 적은 9배) 피해를 줍니다. 디버프가 3종 이상 걸린 적은 밀쳐내며 1.2초간 기절시킵니다. 디버프(감속·노출·기절·빙결·성광·중독·화상)는 유지됩니다.'},
+    skill:{name:'심연의포옹',cost:75,type:'abyss_embrace',text:'적 전체에게 공격력 3배(디버프가 3종 이상 걸린 적은 9배) 피해를 줍니다. 디버프가 3종 이상 걸린 적은 밀려나며 1.2초간 기절합니다. 디버프(감속·노출·기절·빙결·성광·중독·화상)는 유지됩니다.'},
   },
   {
     id:'sakura',name:'사쿠라',title:'불꽃 부적의 무녀',color:'#ef8ea0',art:art('sakura'),
@@ -101,7 +101,7 @@ export const EXPANSION_HEROES=Object.freeze([
     id:'succubus',name:'서큐버스',title:'초승달빛 달콤한 꿈',color:'#e889bd',art:art('succubus'),
     damage:26,interval:.95,range:500,radius:0,shape:'single',attack:'shadow',heightGroup:'short',role:'유혹 · 기절·감속',
     trait:{type:'fatal_charm',text:`${succubus.every}번째 기본 공격마다 대상을 ${succubus.basicStun}초간 기절시키고 ${succubus.basicSlowSeconds}초간 ${percent(succubus.basicSlow)}% 감속시킵니다.`},
-    skill:{name:'다크판타지',cost:75,type:'dark_fantasy',text:'적이 가장 밀집한 반경 160 범위에 공격력 4배 피해를 주고 6초간 40% 감속과 노출(받는 피해 +15%)을 부여합니다. 이미 감속 상태인 적은 1.2초간 기절시킵니다.'},
+    skill:{name:'다크판타지',cost:75,type:'dark_fantasy',text:'적이 가장 밀집한 반경 160 범위에 공격력 4배 피해를 주고 6초간 40% 감속과 노출(받는 피해 +15%)을 부여합니다. 이미 감속 상태인 적은 1.2초간 기절합니다.'},
   },
   {
     id:'skull_dragon',name:'스컬드래곤',title:'보라 불씨의 독룡',color:'#8560b8',art:art('skull_dragon'),
@@ -112,7 +112,7 @@ export const EXPANSION_HEROES=Object.freeze([
   {
     id:'mad_scientist',name:'매드사이언티스트',title:'한계를 두 배로 시험하는 연구자',color:'#58bea9',art:art('mad_scientist'),
     damage:22,interval:1.3,range:470,radius:58,shape:'splash',attack:'syringe',heightGroup:'medium',role:'인접 촉매 · 고비용 실험',
-    trait:{type:'mad_aura',text:`상하좌우 동료의 공격력이 ${percent(madScientist.auraPower)}%, 공격 속도가 ${percent(madScientist.auraSpeed)}% 증가합니다. 이 효과를 받는 동료는 받는 동안과 벗어난 뒤 ${madScientist.lockSeconds}초간 필살기를 쓸 수 없습니다.`},
+    trait:{type:'mad_aura',text:`상하좌우 동료의 공격력이 ${percent(madScientist.auraPower)}%, 공격 속도가 ${percent(madScientist.auraSpeed)}% 증가합니다. 이 효과를 받는 동료의 필살기는 받는 동안과 벗어난 뒤 ${madScientist.lockSeconds}초간 잠깁니다.`},
     skill:{name:'익스페리먼트',cost:100,type:'experiment',text:`적이 가장 밀집한 반경 ${madScientist.radius} 범위에 공격력 ${madScientist.base}배(기절 또는 감속 상태인 적은 ${madScientist.controlled}배) 피해를 주고, ${madScientist.exposureSeconds}초간 노출(받는 피해 +${percent(madScientist.exposure)}%)과 ${madScientist.poisonSeconds}초간 중독 ${madScientist.poison}중첩을 부여합니다.`},
   },
   {
