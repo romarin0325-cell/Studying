@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 import {COURSE} from '../src/course.js';
 import {conceptQuestion,termQuestion,questionOf,pickQuestion,lectureById,lectureQuestions,termQuestions,allQuestions} from '../src/quiz.js';
 import {CONSTELLATIONS,LIBRARY_ART,LIBRARY_STARS,constellationAt} from '../src/library.js';
-import {tutorPrompt,tutorHtml,saveTutorSettings,explainWithRumi} from '../src/tutor.js';
+import {TUTOR_MODELS,tutorSettings,tutorPrompt,tutorHtml,saveTutorSettings,explainWithRumi} from '../src/tutor.js';
 import {assetFile} from '../scripts/local-inputs.mjs';
 
 test('wrong-answer API sends the requested Rumi persona as the system instruction',async t=>{
@@ -13,12 +13,23 @@ test('wrong-answer API sends the requested Rumi persona as the system instructio
   const oldStorage=Object.getOwnPropertyDescriptor(globalThis,'localStorage'),oldFetch=globalThis.fetch,items=new Map();let sent;
   t.after(()=>{if(oldStorage===undefined)delete globalThis.localStorage;else Object.defineProperty(globalThis,'localStorage',oldStorage);globalThis.fetch=oldFetch;});
   Object.defineProperty(globalThis,'localStorage',{configurable:true,writable:true,value:{getItem:key=>items.get(key)??null,setItem:(key,value)=>items.set(key,value)}});
-  saveTutorSettings({key:'unit-test-placeholder',model:'gemini-3.8-flash'});
+  saveTutorSettings({key:'unit-test-placeholder',model:'gemini-4-hydrogen'});
   globalThis.fetch=async(url,options)=>{sent=JSON.parse(options.body);return {ok:true,json:async()=>({candidates:[{content:{parts:[{text:'형아, 같이 확인해 보자! (헤헤)'}]}}]})};};
   const question={prompt:'검증용 문제',choices:['정답','오답'],answer:0,explain:'검증용 해설'};
   assert.equal(await explainWithRumi(question,1),'형아, 같이 확인해 보자! (헤헤)');
   const expected=request.personaTemplate.replaceAll('\\`','`').replace('${COURSE.subject}',COURSE.subject);
   assert.equal(sent.systemInstruction.parts[0].text,expected);assert.match(sent.contents[0].parts[0].text,/형아가 고른 답/);
+});
+
+test('tutor model order, legacy settings and high thinking requests',async t=>{
+  const oldStorage=Object.getOwnPropertyDescriptor(globalThis,'localStorage'),oldFetch=globalThis.fetch,items=new Map();let body;
+  t.after(()=>{if(oldStorage===undefined)delete globalThis.localStorage;else Object.defineProperty(globalThis,'localStorage',oldStorage);globalThis.fetch=oldFetch;});
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,writable:true,value:{getItem:key=>items.get(key)??null,setItem:(key,value)=>items.set(key,value)}});
+  const ids=['gemini-4-hydrogen','gemini-4-neon','gemini-3.5-flash-lite'];assert.deepEqual(TUTOR_MODELS.map(m=>m.id),ids);
+  const legacy={'gemini-3.8-flash':ids[0],'gemini-3-flash-preview':ids[0],'gemini-3.6-flash':ids[0],'gemini-3.7-flash':ids[0],'gemini-4-argon':ids[1],'gemini-2.5-pro':ids[1],'gemini-3.1-flash-lite':ids[2]};
+  for(const [oldId,id] of Object.entries(legacy)){saveTutorSettings({key:'key',model:oldId});assert.equal(tutorSettings().model,id);}
+  globalThis.fetch=async(url,options)=>{body=JSON.parse(options.body);return {ok:true,json:async()=>({candidates:[{content:{parts:[{text:'ok'}]}}]})};};
+  for(const id of ids){saveTutorSettings({key:'key',model:id});await explainWithRumi({prompt:'q',choices:['a','b'],answer:0,explain:'e'},1);assert.deepEqual(body.generationConfig.thinkingConfig,{thinkingLevel:'high'});}
 });
 
 const sharp=createRequire(import.meta.url)('sharp');

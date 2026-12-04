@@ -152,8 +152,8 @@ test('winter slow, exposure and winter share rank-scaled duration, while kill fr
   close(s.buffs.winter,seconds);close(s.buffTotals.winter,seconds);
   for(const e of s.enemies){close(e.slowTime,seconds);close(e.exposeTime,seconds);close(e.slow,.72);}
   const preview=E.castPreview(s,'frost_witch');
-  assert.ok(preview.lines.some(line=>line.startsWith('적은 8.6초')&&line.includes('72%')));
-  assert.ok(preview.lines.some(line=>line.startsWith('겨울은 8.6초')&&line.includes('0.8초')));
+  assert.ok(preview.lines.some(line=>line.includes('8.6초간 72% 감속')));
+  assert.ok(preview.lines.some(line=>line.startsWith('8.6초 동안 적이 쓰러지면')&&line.includes('0.8초간 빙결')));
   victim.hp=1;resolveNormal(s,launchNormal(s,s.board[13]));assert.ok(victim.hp<=0);close(near.freeze,.8,'rank no longer extends the kill follow-up');
   quiet(s);const restored=E.restore(E.serialize(s));assert.ok(restored);
   advanceTo(s,at+seconds);advanceTo(restored,at+seconds);
@@ -180,7 +180,7 @@ test('crush uses the reduced trained radius for hit boundaries, previews, effect
   for(const level of [0,1,5]){
     const s=traitArena([{hero:'behemoth',index:12}]);s.upgrades.behemoth=level;
     const radius=112.5*(1+level*.05),enemies=enemiesFor(s,[{progress:300},{progress:300+radius-.001},{progress:300+radius+.001}]);quiet(s);
-    close(E.crushRadius(s),radius);{const line=E.castPreview(s,'behemoth').lines[0];assert.equal(line.includes('반경'),false);assert.equal(line.includes(`범위 +${level*5}%`),level>0);}
+    close(E.crushRadius(s),radius);{const line=E.castPreview(s,'behemoth').lines[0];assert.equal(line.includes('반경'),false);assert.equal(line.includes('범위 +'),false,'the trained radius shows on the training screen');}
     const at=s.time,hp=enemies.map(e=>e.hp),hit=E.combatStats(s,s.board[12]).damage*6;readyCast(s,'behemoth');
     assert.ok(s.volleys.every(v=>v.radius===radius));
     const saved=E.restore(E.serialize(s));assert.ok(saved);assert.equal(E.serialize(saved),E.serialize(s));
@@ -1282,7 +1282,7 @@ test('winter exposure is a normal exposure and only the strongest one counts',()
   e.statusEffects=e.statusEffects.filter(effect=>effect.type!=='exposure');assert.ok(s.buffs.winter>0);
   const cleared=E.statusState(s,e);close(cleared.exposure,0);close(e.takenBonus,0);
   const plain=launchNormal(s,s.board[13]);const hp3=e.hp;resolveNormal(s,plain);close(hp3-e.hp,plain.damage);
-  assert.ok(E.castPreview(s,'frost_witch').lines.some(line=>line===`겨울 동안 적이 받는 피해가 ${Math.round(E.WINTER_EXPOSURE*100)}% 늘어납니다.`));
+  assert.ok(E.castPreview(s,'frost_witch').lines.some(line=>line.includes(`노출(받는 피해 +${Math.round(E.WINTER_EXPOSURE*100)}%)`)));
 });
 
 test('Frost Witch freezes only already-slowed enemies, relocks each for three seconds and a frozen death spreads slow',()=>{
@@ -1748,10 +1748,10 @@ test('broken clock doubles buff and trauma duration and grants no starlight',()=
   const haste=E.ULT_BUFF.haste.seconds;assert.ok(E.cast(s,'siren').ok);close(s.buffs.haste,haste*stretch);
   assert.ok(E.castPreview(s,'siren').lines.join(' ').includes(Number((haste*stretch).toFixed(1))+'초'));
   s.gauge=120;assert.ok(E.cast(s,'frost_witch').ok);close(s.buffs.winter,6);
-  assert.ok(E.castPreview(s,'frost_witch').lines.some(line=>line.startsWith('겨울은 6초')));
+  assert.ok(E.castPreview(s,'frost_witch').lines.some(line=>line.startsWith('6초 동안 적이 쓰러지면')));
   const glass=traitArena([{hero:'cinderella',index:12}],{artifacts:['broken_clock']});glass.relicLevels={broken_clock:5};
   enemiesFor(glass,[{hp:1e8}]);quiet(glass);glass.gauge=120;assert.ok(E.cast(glass,'cinderella').ok);close(glass.buffs.midnight,10);
-  assert.ok(E.castPreview(glass,'cinderella').lines.join(' ').includes('10초 동안 진짜'));
+  assert.ok(E.castPreview(glass,'cinderella').lines.join(' ').includes('10초간 진짜'));
   const trauma=traitArena([{hero:'time_magician',index:12}],{artifacts:['broken_clock']});trauma.relicLevels={broken_clock:5};
   enemiesFor(trauma,[{hp:1e8}]);quiet(trauma);trauma.gauge=120;assert.ok(E.cast(trauma,'time_magician').ok);
   close(trauma.buffs.trauma,10*stretch);
@@ -1825,7 +1825,7 @@ test('a 5★ Rumi casts the hidden dream form: sun, moon and star, then the drea
   const four=traitArena([{hero:'rumi',index:12,rank:4}]);enemiesFor(four,[{hp:1e9}]);quiet(four);
   assert.equal(E.castPreview(four,'rumi').name,undefined);readyCast(four,'rumi');assert.ok(four.buffs.echo>0);assert.equal(four.volleys.length,0);
   const s=traitArena([{hero:'rumi',index:12,rank:5}]);const [a,b]=enemiesFor(s,[{hp:1e9,progress:900},{hp:1e9,progress:1100}]);quiet(s);
-  const preview=E.castPreview(s,'rumi');assert.equal(preview.name,'꿈의 형태');assert.equal(preview.lines.length,2);
+  const preview=E.castPreview(s,'rumi');assert.equal(preview.name,'꿈의 형태');assert.equal(preview.lines.length,1);
   const start=a.hp,t0=s.time;readyCast(s,'rumi');assert.equal(s.buffs.echo||0,0);assert.equal(s.volleys.length,4);assert.equal(a.hp,start,'nothing lands at the cast');
   advanceTo(s,t0+.5);const first=start-a.hp;assert.ok(first>0);close(start-b.hp,first,'every enemy takes the sun');
   advanceTo(s,t0+1.2);const saved=E.restore(E.serialize(s));assert.ok(saved,'mid-sequence save restores');assert.equal(saved.volleys.length,2);
@@ -1849,11 +1849,11 @@ test('the dream form and pure buff ultimates cannot be recast while they run, so
 
 test('conditional ultimates report their live boost: lit with the boosted numbers, a hint while waiting',()=>{
   const s=traitArena([{hero:'guardian',index:12,rank:1},{hero:'zeke',index:13,rank:1}]);const [e]=enemiesFor(s,[{hp:1e9,progress:300}]);quiet(s);
-  let g=E.castPreview(s,'guardian');assert.equal(g.boost.on,false);assert.equal(g.boost.label,'강화 대기');assert.match(g.boost.hint,/320/);assert.match(g.lines[0],/160만큼 밀어내며/);
-  assert.ok(g.lines[0].includes(`공격력 ${E.QUAKE_FACTOR}배`)&&g.lines[0].includes(Math.round(E.power(s,s.board[12])*E.QUAKE_FACTOR).toLocaleString('ko-KR')+' 피해'),g.lines[0]);
-  e.progress=E.PATH_LENGTH*.9;g=E.castPreview(s,'guardian');assert.equal(g.boost.on,true);assert.equal(g.boost.label,'강화');assert.equal(g.boost.hint,'');assert.match(g.lines[0],/320만큼 밀어내며 3초/);
+  let g=E.castPreview(s,'guardian');assert.equal(g.boost.on,false);assert.equal(g.boost.label,'강화 대기');assert.match(g.boost.hint,/320/);assert.match(g.lines[0],/160만큼 밀쳐내며/);
+  assert.ok(!g.lines[0].includes('배,')&&g.lines[0].includes(Math.round(E.power(s,s.board[12])*E.QUAKE_FACTOR).toLocaleString('ko-KR')+' 피해'),g.lines[0]);
+  e.progress=E.PATH_LENGTH*.9;g=E.castPreview(s,'guardian');assert.equal(g.boost.on,true);assert.equal(g.boost.label,'강화');assert.equal(g.boost.hint,'');assert.match(g.lines[0],/320만큼 밀쳐내며 3초/);
   const mixed=traitArena([{hero:'guardian',index:12,rank:1}]);enemiesFor(mixed,[{hp:1e9,progress:300},{hp:1e9,progress:E.PATH_LENGTH*.9}]);quiet(mixed);
-  g=E.castPreview(mixed,'guardian');assert.equal(g.boost.label,'강화 1명');assert.match(g.lines[1],/강화된 1명/);
+  g=E.castPreview(mixed,'guardian');assert.equal(g.boost.label,'강화 1명');assert.match(g.lines[1],/코어 근처 1명을 320만큼/);
   const calm=E.castPreview(s,'zeke');assert.equal(calm.boost.on,false);s.health=9;const crisis=E.castPreview(s,'zeke');assert.equal(crisis.boost.on,true);
   const n=line=>Number(line.match(/([\d,]+) 피해/)[1].replace(/,/g,''));close(n(crisis.lines[0])/n(calm.lines[0]),2,'boosted Zeke shows the doubled hit');
 });
@@ -1907,8 +1907,8 @@ test('crush hits three times around a seeded enemy, echoes on the last hit, and 
   const [boss]=enemiesFor(bossRun,[{kind:'boss',hp:1e9,progress:1200}]);quiet(bossRun);
   const bossHp=boss.hp,b0=bossRun.time;readyCast(bossRun,'behemoth');
   const alone=E.castPreview(bossRun,'behemoth');
-  assert.doesNotMatch(alone.lines[0],/반경|범위 \+/);assert.match(alone.lines[0],/0\.5초 간격으로 3번/);
-  assert.ok(alone.lines.some(line=>line.includes('하나뿐')&&line.includes(Math.round(E.power(bossRun,bossRun.board[12])*E.CRUSH.factor*E.CRUSH.hits).toLocaleString('ko-KR'))));
+  assert.doesNotMatch(alone.lines[0],/반경|범위 \+/);assert.match(alone.lines[0],/0\.5초 간격으로 3회/);
+  assert.equal(alone.lines.length,1,'a lone target needs no extra line');
   advanceTo(bossRun,b0+1.3);close(bossHp-boss.hp,E.power(bossRun,bossRun.board[12])*E.CRUSH.factor*E.CRUSH.hits);
   const crowd=traitArena([{hero:'behemoth',index:12}]);enemiesFor(crowd,[{hp:1e9,progress:1200},{hp:1e9,progress:1800}]);quiet(crowd);
   assert.equal(E.castPreview(crowd,'behemoth').lines.some(line=>line.includes('하나뿐')),false);
@@ -1977,7 +1977,7 @@ test('underdog: +100% power only while the whole deck is plain normal-rarity her
   const s=traitArena([{index:12,hero:'underdog'},{index:13,hero:'snow_rabbit'}]);
   enemiesFor(s,[{hp:1e6},{hp:1e6}]);
   const before=s.enemies.map(e=>e.hp),base=E.combatStats(s,s.board[12]).damage;
-  const preview=E.castPreview(s,'underdog');assert.ok(preview.lines[0].includes(`공격력 ${E.UNDERDOG.factor}배`));
+  const preview=E.castPreview(s,'underdog');assert.ok(preview.lines[0].includes(Math.round(base*E.UNDERDOG.factor).toLocaleString('ko-KR')+' 피해'));
   readyCast(s,'underdog');
   for(const [i,e] of s.enemies.entries())close(before[i]-e.hp,base*E.UNDERDOG.factor);
   assert.ok(s.board.filter(Boolean).every(u=>u.disabled>=2),'the whole board is stunned');
@@ -1988,7 +1988,7 @@ test('toffee apple: random route positions, proximity trigger, five-apple cap an
   const s=traitArena([{index:12,hero:'toffee_apple'}]);const [lead]=enemiesFor(s,[{hp:1e9,progress:400}]);
   const base=E.combatStats(s,s.board[12]).damage;s.rng=1;readyCast(s,'toffee_apple');
   const preview=E.castPreview(s,'toffee_apple');
-  assert.ok(preview.lines.some(line=>line.includes(`반경 ${E.APPLEBOMB.radius}`)&&line.includes(`공격력 ${E.APPLEBOMB.factor}배`)));
+  assert.ok(preview.lines.some(line=>line.includes(`반경 ${E.APPLEBOMB.radius}`)&&line.includes(Math.round(base*E.APPLEBOMB.factor).toLocaleString('ko-KR')+' 피해')));
   assert.ok(s.bombs[0].progress<lead.progress,'a random apple can appear behind the leading enemy');
   assert.ok(s.bombs[0].progress>=0&&s.bombs[0].progress<E.PATH_LENGTH);close(s.bombs[0].damage,base*E.APPLEBOMB.factor);
   assert.ok(s.board[12].disabled>=3);const placed=s.bombs[0];placed.progress=1000;lead.speed=0;
@@ -2060,7 +2060,7 @@ test('toffee apple bloom stacks add 30%p after each blast and apply to later att
   const u=s.board[12],base=E.combatStats(s,u).damage,other=traitArena([{index:12,hero:'siren'}]);
   enemiesFor(other,[{hp:1e9}]);const sirenBefore=E.combatStats(other,other.board[12]).damage;
   assert.equal(E.personalTrait(s,u).damageMultiplier,1);assert.equal(s.toffeeBlooms,0);
-  assert.ok(E.castPreview(s,'toffee_apple').lines.at(-1).includes('사용 후 3초 기절'));
+  assert.ok(E.castPreview(s,'toffee_apple').lines.at(-1).includes('3초간 기절'));
   assert.equal(E.castPreview(s,'toffee_apple').lines.some(line=>line.includes('마지막 유효')),false);
   readyCast(s,'toffee_apple');assert.ok(u.disabled>=3);
   const first=foe.hp;detonateApples(s,1000);close(first-foe.hp,base*E.APPLEBOMB.factor,'first blast uses 0 stacks');
@@ -2257,7 +2257,7 @@ test('sunflower: one shared sunlight stack that fills only while a sunflower sta
   for(const n of [0,1,3]){
     const a=traitArena([{index:12,hero:'sunflower'}]);a.sunlight=n;
     const [foe]=enemiesFor(a,[{hp:1e9}]),base=E.combatStats(a,a.board[12]).damage,hp=foe.hp;
-    const preview=E.castPreview(a,'sunflower');assert.ok(preview.lines[0].includes(`햇빛 ${n}개`)&&preview.lines[0].includes(`공격력 ${2+4*n}배`));
+    const preview=E.castPreview(a,'sunflower');assert.ok(preview.lines[0].includes(`햇빛 ${n}중첩`)&&preview.lines[0].includes(Math.round(base*(2+4*n)).toLocaleString('ko-KR')+' 피해'));
     readyCast(a,'sunflower');close(hp-foe.hp,base*(2+4*n),'solar flare damage at stack '+n);assert.equal(a.sunlight,0);
   }
   const saved=E.restore(E.serialize(s));assert.ok(saved);assert.equal(saved.sunlight,s.sunlight);
@@ -2279,7 +2279,7 @@ test('joker: five colours unlock the Chaos Roulette, and casting it is what ente
     const hp=foe.hp,from=s.jokerColor,seen=s.jokerSeen;
     assert.equal(E.skillCost(s,'joker'),50);assert.equal(E.skillName(s,'joker'),'레인보우 룰렛');
     const preview=E.castPreview(s,'joker');
-    assert.ok(preview.lines[0].includes('무작위')&&preview.lines[0].includes('3배'));assert.equal(preview.name,undefined);
+    assert.ok(preview.lines[0].includes('무작위')&&preview.lines[0].includes(Math.round(base*E.JOKER.roulette).toLocaleString('ko-KR')+' 피해'));assert.equal(preview.name,undefined);
     readyCast(s,'joker');close(hp-foe.hp,base*E.JOKER.roulette);
     assert.notEqual(s.jokerColor,from);assert.notEqual(s.jokerColor,'chaos');assert.equal(s.jokerSeen&seen,seen);assert.equal(E.jokerChaos(s),false);
   }
@@ -2287,7 +2287,7 @@ test('joker: five colours unlock the Chaos Roulette, and casting it is what ente
   assert.equal(E.skillName(s,'joker'),'카오스 룰렛');assert.equal(E.skillCost(s,'joker'),E.JOKER.chaosCost);
   const readyPreview=E.castPreview(s,'joker');
   assert.equal(readyPreview.name,'카오스 룰렛');assert.equal(readyPreview.cost,E.JOKER.chaosCost);
-  assert.ok(readyPreview.lines[0].includes('6배')&&readyPreview.lines[0].includes('카오스가 됩니다.'));
+  assert.ok(readyPreview.lines[0].includes(Math.round(base*E.JOKER.chaosRoulette).toLocaleString('ko-KR')+' 피해')&&readyPreview.lines[0].includes('카오스가 되어'));
   assert.ok(!readyPreview.lines.some(line=>line.includes('일반 공격 시')));
   const readySaved=E.restore(E.serialize(s));
   assert.ok(readySaved);assert.equal(readySaved.jokerSeen,E.JOKER.all);assert.notEqual(readySaved.jokerColor,'chaos');assert.equal(E.jokerReady(readySaved),true);
@@ -2299,8 +2299,8 @@ test('joker: five colours unlock the Chaos Roulette, and casting it is what ente
   assert.equal(entered.from,from);assert.equal(entered.color,'chaos');
   assert.equal(foe.statusEffects.length,0,'Chaos ultimate itself does not apply the five statuses');
   const chaosPreview=E.castPreview(s,'joker');
-  assert.ok(chaosPreview.lines[0].includes('6배')&&chaosPreview.lines[0].includes('카오스를 유지합니다.'));
-  assert.ok(chaosPreview.lines.some(line=>line==='일반 공격 시 화상·중독·성광·노출·감속을 모두 겁니다.'));
+  assert.ok(chaosPreview.lines[0].includes(Math.round(base*E.JOKER.chaosRoulette).toLocaleString('ko-KR')+' 피해')&&chaosPreview.lines[0].includes('카오스 유지'));
+  assert.equal(chaosPreview.lines.length,1,'the running chaos trait shows on the unit card, not in the ultimate');
   assert.equal(chaosPreview.name,'카오스 룰렛');assert.equal(chaosPreview.cost,E.JOKER.chaosCost);
   const again=foe.hp;s.gauge=120;assert.equal(E.cast(s,'joker').ok,true);close(again-foe.hp,base*E.JOKER.chaosRoulette);
   assert.equal(s.jokerColor,'chaos');assert.equal(s.events.filter(event=>event.type==='jokerColor'&&event.color==='chaos').length,1);
@@ -2585,7 +2585,7 @@ test('goddess dispels stun and curse once, grants power, and no longer shields b
   const s=traitArena([{index:12,hero:'jasmine'},{index:0,hero:'star_boy'}]);
   enemiesFor(s,[{hp:1e9}]);s.board[0].disabled=4;s.board[0].cursed=true;
   const preview=E.castPreview(s,'jasmine');
-  assert.ok(preview.lines[1].includes('10초'));assert.equal(preview.lines[2],'기절과 저주를 한 번 풉니다.');
+  assert.ok(preview.lines[0].includes('기절과 저주를 해제'));assert.ok(preview.lines[1].includes('10초'));assert.equal(preview.lines[2],'지금 기절·저주 상태인 동료 1명.');
   readyCast(s,'jasmine');
   assert.equal(s.board[0].disabled,0);assert.equal(s.board[0].cursed,false);close(s.buffs.radiance,10);
   const [seal]=armBoss([{index:12,hero:'jasmine'},{index:0,hero:'star_boy'}],0);
@@ -2602,8 +2602,8 @@ test('lemonade clears disables and curses, grants invincible, and round-trips th
   const s=traitArena([{index:12,hero:'cure_master'},{index:13,hero:'star_boy'},{index:18,hero:'snow_rabbit'}]);
   enemiesFor(s,[{hp:1e9}]);s.board[13].disabled=4;s.board[13].cursed=true;s.board[18].disabled=2;
   const preview=E.castPreview(s,'cure_master');
-  assert.equal(preview.lines[0],'아군 전체의 기절과 저주를 풀고 4초 동안 무적으로 만듭니다.');
-  assert.equal(preview.lines[1],'지금 행동불능인 동료 2명.');
+  assert.equal(preview.lines[0],'모든 동료의 기절과 저주를 해제하고 4초간 무적 상태로 만듭니다.');
+  assert.equal(preview.lines[1],'지금 기절·저주 상태인 동료 2명.');
   const before=E.serialize(s),events=s.events.length;E.castPreview(s,'cure_master');assert.equal(E.serialize(s),before);assert.equal(s.events.length,events);
   const damage=s.stats.damage;readyCast(s,'cure_master');assert.equal(s.stats.damage,damage);
   for(const u of s.board)if(u){assert.equal(u.disabled,0);assert.equal(u.cursed,false);assert.equal(u.invincible,4);}
@@ -2631,8 +2631,8 @@ test('requiem wipes debuffs before the 9x hit, so exposure does not amplify it',
   foe.ccImmune=s.time+9;foe.frostLock=s.time+4;foe.shield=0;foe.rage=0;
   const base=E.combatStats(s,s.board[12]).damage,factor=E.REQUIEM.factor,hit=`${Math.round(base*factor).toLocaleString('ko-KR')} 피해`;
   const preview=E.castPreview(s,'antropy');
-  assert.equal(preview.lines[0],`적의 모든 디버프를 지우고 적 전체에게 공격력 ${factor}배, ${hit}를 줍니다.`);
-  assert.equal(preview.lines[1],'지금 지워지는 디버프가 걸린 적 1기.');
+  assert.equal(preview.lines[0],`적 전체의 모든 디버프를 해제하고 ${hit}를 줍니다.`);
+  assert.equal(preview.lines[1],'지금 디버프가 걸린 적 1명.');
   const saved=E.serialize(s);E.castPreview(s,'antropy');assert.equal(E.serialize(s),saved);
   const hp=foe.hp,hp2=clean.hp,lock=foe.ccImmune,frost=foe.frostLock;readyCast(s,'antropy');
   close(hp-foe.hp,base*factor,'debuffed enemy');close(hp2-clean.hp,base*factor,'clean enemy takes the same hit');
@@ -2645,7 +2645,7 @@ test('requiem wipes debuffs before the 9x hit, so exposure does not amplify it',
   assert.ok(s.events.some(e=>e.type==='skill'&&e.kind==='requiem'));
   const bare=traitArena([{index:12,hero:'antropy'}]);enemiesFor(bare,[{hp:1e9}]);
   const bareBase=E.combatStats(bare,bare.board[12]).damage;
-  assert.deepEqual(E.castPreview(bare,'antropy').lines,[`적의 모든 디버프를 지우고 적 전체에게 공격력 ${E.REQUIEM.factor}배, ${Math.round(bareBase*E.REQUIEM.factor).toLocaleString('ko-KR')} 피해를 줍니다.`]);
+  assert.deepEqual(E.castPreview(bare,'antropy').lines,[`적 전체의 모든 디버프를 해제하고 ${Math.round(bareBase*E.REQUIEM.factor).toLocaleString('ko-KR')} 피해를 줍니다.`]);
 });
 
 test('cure master basic attack leaves a zone that damages a nearby enemy',()=>{
@@ -2676,12 +2676,12 @@ test('smart auto holds lemonade until someone needs it and spends requiem on liv
 test('ash: armageddon burns the lowest other ally, spares an invincible one (not Antropy), and still blasts when she is alone',()=>{
   assert.deepEqual(E.ARMAGEDDON,{factor:22,radius:180});assert.equal(HERO.ash.damage,28);
   const dist=(a,b)=>Math.hypot(E.pathPoint(a.progress).x-E.pathPoint(b.progress).x,E.pathPoint(a.progress).y-E.pathPoint(b.progress).y);
-  const hitLine=base=>`가장 밀집한 반경 ${E.ARMAGEDDON.radius}의 적에게 공격력 ${E.ARMAGEDDON.factor}배, ${Math.round(base*E.ARMAGEDDON.factor).toLocaleString('ko-KR')} 피해를 줍니다.`;
+  const hitLine=(base,n)=>`적이 가장 밀집한 반경 ${E.ARMAGEDDON.radius}의 적 ${n}명에게 ${Math.round(base*E.ARMAGEDDON.factor).toLocaleString('ko-KR')} 피해를 줍니다.`;
   const s=traitArena([{index:12,hero:'ash',rank:1},{index:0,hero:'star_boy',rank:1},{index:24,hero:'snow_rabbit',rank:3}]);
   const enemies=enemiesFor(s,[100,130,160,1200].map(progress=>({hp:1e9,progress})));
   assert.deepEqual(enemies.map(e=>e.progress),[100,130,160,1200]);
   const base=E.combatStats(s,s.board[12]).damage,preview=E.castPreview(s,'ash');
-  assert.deepEqual(preview.lines,[`지금 소멸하는 동료: ${HERO.star_boy.name} 1성.`,hitLine(base)]);
+  assert.deepEqual(preview.lines,[`지금 소멸하는 동료: ${HERO.star_boy.name} 1성.`,hitLine(base,3)]);
   const savedPreview=E.serialize(s);E.castPreview(s,'ash');assert.equal(E.serialize(s),savedPreview);
   const before=enemies.map(e=>e.hp),gold=s.gold,income=JSON.stringify(s.stats.income),mark=s.events.length;
   readyCast(s,'ash');
@@ -2718,7 +2718,7 @@ test('ash: armageddon burns the lowest other ally, spares an invincible one (not
   const alone=traitArena([{index:12,hero:'ash'}]);
   const [foe]=enemiesFor(alone,[{hp:1e9,progress:1200}]);
   const aloneBase=E.combatStats(alone,alone.board[12]).damage,aloneGold=alone.gold,aloneHp=foe.hp;
-  assert.deepEqual(E.castPreview(alone,'ash').lines,['소멸할 동료가 없습니다.',hitLine(aloneBase)]);
+  assert.deepEqual(E.castPreview(alone,'ash').lines,['소멸할 동료가 없습니다.',hitLine(aloneBase,1)]);
   readyCast(alone,'ash');
   close(aloneHp-foe.hp,aloneBase*E.ARMAGEDDON.factor);assert.equal(alone.board[12].hero,'ash');assert.equal(alone.stats.sacrificed||0,0);assert.equal(alone.gold,aloneGold);
   assert.equal(alone.events.some(e=>e.type==='reduce'),false);assert.equal(alone.events.find(e=>e.type==='armageddonBlast').radius,E.ARMAGEDDON.radius);
@@ -2742,8 +2742,8 @@ test('venom: a normal hit applies poison and burn, and the plague doubles those 
   const pack=enemiesFor(field,[100,900].map(progress=>({hp:1e9,progress})));
   const base=E.combatStats(field,field.board[12]).damage,preview=E.castPreview(field,'venom');
   assert.deepEqual(preview.lines,[
-    `적 전체에게 공격력 ${E.VENOM_PLAGUE.factor}배, ${Math.round(base*E.VENOM_PLAGUE.factor).toLocaleString('ko-KR')} 피해를 주고 중독을 ${E.VENOM_PLAGUE.stacks}중첩 쌓습니다.`,
-    '10초 동안 적이 받는 화상·중독 피해가 2배가 됩니다.',
+    `적 전체에게 ${Math.round(base*E.VENOM_PLAGUE.factor).toLocaleString('ko-KR')} 피해를 주고 12초간 중독 ${E.VENOM_PLAGUE.stacks}중첩(중첩당 초당 ${Math.round(base*E.POISON_POWER_RATIO).toLocaleString('ko-KR')} 피해)을 부여합니다.`,
+    '10초간 적이 받는 화상·중독 피해가 2배가 됩니다.',
   ]);
   const before=E.serialize(field);E.castPreview(field,'venom');assert.equal(E.serialize(field),before);
   const hp=pack.map(foe=>foe.hp),gold=field.gold,mark=field.events.length;readyCast(field,'venom');
@@ -2770,7 +2770,7 @@ test('venom: a normal hit applies poison and burn, and the plague doubles those 
   // 0.05 steps leave a residue at exactly 10s; the buff is gone on the next step.
   const start=field.time;advanceTo(field,start+9.9);assert.ok(field.buffs.venom>.05);advanceTo(field,start+10);assert.ok(!(field.buffs.venom>1e-4));advanceTo(field,start+10.05);assert.equal(E.activeSkill(field,'venom'),null);
   const boosted=traitArena([{index:12,hero:'venom'}]);boosted.meta.venom={special:2};enemiesFor(boosted,[{hp:1e9}]);
-  assert.equal(E.castPreview(boosted,'venom').lines[1],'20초 동안 적이 받는 화상·중독 피해가 2배가 됩니다.');
+  assert.equal(E.castPreview(boosted,'venom').lines[1],'20초간 적이 받는 화상·중독 피해가 2배가 됩니다.');
   readyCast(boosted,'venom');close(boosted.buffs.venom,20);
 });
 
