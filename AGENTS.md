@@ -1,23 +1,26 @@
 # AGENTS.md
 
-> 이 저장소 밖 작업 공간(`게임` 폴더) 전체의 공통 규칙은 `..\AGENT-RULES.md`(역할, 지시문, 검증 단계, 화면 검수, 보고), 폴더 지도는 `..\WORKSPACE.md`에 있다. 이 파일과 각 프로젝트 `AGENTS.md`가 그 위에서 프로젝트별 규칙을 더한다.
+> 이 저장소 밖 작업 공간(`게임` 폴더) 전체의 공통 규칙은 `..\AGENT-RULES.md`(역할, 지시문, 검증 단계, 화면 검수, 보고), 폴더 지도는 `..\WORKSPACE.yaml`(사람용 `..\WORKSPACE.md`)에 있다. 이 파일과 각 프로젝트 `AGENTS.md`가 그 위에서 프로젝트별 규칙을 더한다.
+> 상위 폴더가 없는 환경(GitHub·다른 PC)에서는 원본 에셋 보호, 비밀(API 키·토큰·`.env`) 커밋 금지, 옛 저장 호환, 임시 worktree 삭제 전 `node_modules` 접합점 먼저 해제, 아래 검증 원칙을 이 저장소 기준으로 적용한다.
 
 ## Priority
 Functional correctness of the browser app is more important than refactoring or style polish.
 
 ## Verification policy
-검증은 이번 작업에서 바뀐 동작과 직접 관계있는 범위만 수행한다.
+기본 검증(일반 커밋)은 이번 작업에서 바뀐 동작과 직접 관계있는 범위만 수행하고, 푸시 직전·동시 작업 묶음 마감·공용 부분 변경 때는 해당 제품의 전체 확인을 실행한다(상세 기준: `..\AGENT-RULES.md` C1–C4).
+- 변경 범위 기반 **기본 검사** 자동 선택: `npm run verify:plan` (픽셀게임은 `node card_pixel/game/tools/verify.mjs`가 공용 파일 여부에 따라 `--quick`/`--full`을 자동 선택한다).
+- **전체 확인**은 `verify:plan`이 자동 선택하지 않으므로 대상 제품 명령을 직접 실행한다: `card`/`shooter`는 `npm run verify:full -- --game <게임>`, `card_pixel`은 `node card_pixel/game/tools/verify.mjs --full`, `defense` 계열(`defense`·`defense_public`·`defense_expansion`)은 각 제품 빌드 + `npm run test:defense*` + `npm run test:defense*:browser`(공개판 웹 배포 시 `check:defense-public:web`·`test:defense-public:web` 포함).
 - 일반 문서는 제품 검증이 필요 없다.
 - 배포 입력을 수정하면 해당 게임을 한 번 빌드한다.
 - 동작 확인이 필요하면 가장 가까운 기존 테스트나 짧은 재현을 사용한다.
-- 변경하지 않은 게임, 전체 회귀, 여러 브라우저, 장시간 시뮬레이션, 보고서 재생성은 기본 실행하지 않는다.
+- 변경하지 않은 게임, 전체 회귀, 여러 브라우저, 장시간 시뮬레이션, 보고서 재생성은 기본 실행하지 않는다(전체 확인 조건에 해당할 때만 대상 제품에 적용).
 - 같은 입력에 대한 검증을 반복하지 않는다.
 - 실행한 검사와 확인하지 못한 핵심 사항만 간단히 알린다.
 
 ## Targets
 - `card/`: Card game (`card/dist/DREAMWEAVER.html`)
 - `card_legacy/`: Original dark UI using the current `card/game` source and loader manifest (`card_legacy/dist/DREAMWEAVER-Legacy.html`). Build with `npm run build:card-legacy`; focused Legacy check: `npm run test:card-uis`.
-- `card_pixel/`: Pixel relay roguelite renewal of the card game: plan (`card_pixel/plan/`), work history (`card_pixel/history/`), sprite sources (`card_pixel/art/`) and the RELAYMARE game (`card_pixel/game/dist/Relaymare.html`), whose battle rules live in `card_pixel/game/core/` (copied from `card/game` on 2026-11-21, now independent). Rules for this folder are in `card_pixel/AGENTS.md`. Build `node card_pixel/game/build.mjs`; tests `node --test card_pixel/game/tests/bridge.test.mjs card_pixel/game/tests/rules.test.mjs card_pixel/game/tests/run.test.mjs card_pixel/game/tests/music.test.mjs card_pixel/game/tests/daily.test.mjs card_pixel/game/tests/assets.test.mjs card_pixel/game/tests/rulebook.test.mjs card_pixel/game/tests/effect-plan.test.mjs`; screen gallery `node card_pixel/game/tests/screens.mjs`.
+- `card_pixel/`: Pixel relay roguelite renewal of the card game: plan (`card_pixel/plan/`), work history (`card_pixel/history/`), sprite sources (`card_pixel/art/`) and the RELAYMARE game (`card_pixel/game/dist/Relaymare.html`), whose battle rules live in `card_pixel/game/core/` (copied from `card/game` on 2026-11-21, now independent). Rules for this folder are in `card_pixel/AGENTS.md`. Verify with `node card_pixel/game/tools/verify.mjs` (`--quick` / `--full`); build `node card_pixel/game/build.mjs`; screen gallery `node card_pixel/game/tests/screens.mjs`.
 - `shooter/`: Astral Bloom shooter (`shooter/dist/AstralBloom.html`)
 - `defense/`: Star Garden defense (`defense/dist/StarGardenDefense.html`, Bright skin `defense/dist/StarGardenDefenseBright.html`). Build both with `npm run build:defense`; rules for this game are in `defense/AGENTS.md`.
 - `defense_public/`: Star Garden public web-test fork (2026-11-21): hours-long cycles instead of days/weeks, no study quiz or API input (`defense_public/dist/StarGardenPublic.html`, Bright `StarGardenPublicBright.html`). Build both with `npm run build:defense-public`; rules in `defense_public/AGENTS.md`, tempo and income in `defense_public/docs/PUBLIC_TEMPO.md`.
