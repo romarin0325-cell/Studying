@@ -386,8 +386,10 @@ function planDefense(plan, files, currentFiles) {
     [/^defense\/src\/(?:data|content)\.js$/, ['text', 'economy', 'combat', 'assets', 'independence', 'lines', 'bond', 'generated-reports']],
     [/^defense\/src\/economy\.js$/, ['economy', 'generated-reports']],
     [/^defense\/src\/combat\/engine\.js$/, ['combat', 'text', 'generated-reports']],
+    [/^defense\/src\/combat\/ultimate-(?:rules|effects)\.js$/, ['combat', 'ultimate-effects', 'text', 'generated-reports']],
     [/^defense\/src\/(?:battle|smart-auto)\.js$/, ['combat']],
     [/^defense\/src\/profile\.js$/, ['profile', 'generated-reports']],
+    [/^defense\/src\/save\//, ['profile', 'save-migration', 'preview', 'study', 'bond', 'monthly']],
     [/^defense\/src\/monthly\.js$/, ['monthly']],
     [/^defense\/src\/runtime\.js$/, ['runtime']],
     [/^defense\/src\/bond\.js$/, ['bond']],
@@ -513,6 +515,14 @@ function createPlan(changes, options = {}) {
   if (shouldPlan('defense_expansion')) planDefenseExpansion(plan, files, currentFiles);
   if (shouldPlan('survivor')) planSurvivor(plan, files, currentFiles);
 
+  // The offline migrator bundles all three editions. It lives outside any one game's
+  // independent runtime tree, but must be rebuilt and tested when its inputs change.
+  const migratorInput = file => /^(?:defense(?:_public|_expansion)?\/src\/|defense\/tools\/|defense\/dist\/StarGardenSaveMigrator\.html$|scripts\/(?:build|test)-defense-migrator\.mjs$)/.test(file);
+  if ((!onlyGame || /^defense(?:_public|_expansion)?$/.test(onlyGame)) && files.some(migratorInput)) {
+    addStep(plan, makeStep('defense:migrator:1-build', 'defense', 'Build the offline save migrator for every save variant', 'node', ['scripts/build-defense-migrator.mjs'], { needsInstall: true }));
+    addBrowserScript(plan, 'defense', 'defense:migrator:2-browser', 'Check migration and downloaded game backups offline', 'scripts/test-defense-migrator.mjs');
+  }
+
   for (const game of plan.detectedGames) {
     if (onlyGame && game !== onlyGame) {
       plan.skipped.push(game + ' is outside the requested dedicated game scope.');
@@ -532,6 +542,7 @@ function createPlan(changes, options = {}) {
     ...files.filter(file => /^card_(?:deepseek|astra|lumen|claude|meridian)\//.test(file) && !currentFiles.includes(file)),
     ...files.filter(file => file.startsWith('scripts/verify_card_')),
     ...files.filter(file => file === 'scripts/verify_gemini_api_models.js'),
+    ...files.filter(file => /^scripts\/(?:build|test)-defense-migrator\.mjs$/.test(file)),
     ...ordinaryDocs,
     ...files.filter(file => file.startsWith('rpg/')),
     '.gitignore',

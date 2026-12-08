@@ -25,7 +25,7 @@
     "test:defense:sd-pipeline": "node --test defense/tests/sd-pipeline.test.mjs",
     "review:defense:sd-pipeline": "node defense/scripts/art/sd-pipeline/build-guide.mjs",
     "test:defense": "node --test defense/tests/*.test.mjs",
-    "test:defense:browser": "node defense/tests/browser.mjs",
+    "test:defense:browser": "node defense/tests/browser.mjs && npm run test:defense:migrator",
     "reports:defense": "node defense/scripts/generated-reports.mjs",
     "serve:defense": "node defense/scripts/serve.mjs",
     "build:defense:lab": "node defense/scripts/build-lab.mjs",
@@ -43,7 +43,9 @@
     "test:defense-expansion:browser": "node defense_expansion/tests/browser.mjs",
     "serve:defense-expansion": "node defense_expansion/scripts/serve.mjs",
     "build:card-legacy": "node card_legacy/build.mjs",
-    "test:card-uis": "node scripts/verify_card_uis.mjs"
+    "test:card-uis": "node scripts/verify_card_uis.mjs",
+    "build:defense:migrator": "node scripts/build-defense-migrator.mjs",
+    "test:defense:migrator": "node scripts/test-defense-migrator.mjs"
   },
   "dependencies": {
     "playwright": "^1.59.1"

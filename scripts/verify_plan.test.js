@@ -21,6 +21,16 @@ function games(plan) {
   return new Set(plan.steps.map(step => step.game));
 }
 
+test('save migrator inputs rebuild once before the browser contract test across editions', () => {
+  for (const file of ['scripts/build-defense-migrator.mjs', 'scripts/test-defense-migrator.mjs', 'defense/tools/save-migrator.js', 'defense/src/save/legacy.js', 'defense_public/src/profile.js', 'defense_expansion/src/combat/ultimate-effects.js']) {
+    const plan=createPlan(changes(file));
+    const build=plan.steps.findIndex(s=>s.id==='defense:migrator:1-build'),browser=plan.steps.findIndex(s=>s.id==='defense:migrator:2-browser');
+    assert.ok(build>=0&&browser>build,file);
+    assert.equal(plan.steps.filter(s=>s.id==='defense:migrator:1-build').length,1,file);
+    assert.equal(plan.warnings.some(w=>w.includes('No automated test mapped')),false,file);
+  }
+});
+
 test('retired Card folders select no checks and raise no unmapped-file warning when deleted', () => {
   for (const folder of ['card_deepseek', 'card_astra', 'card_lumen', 'card_claude', 'card_meridian']) {
     const removed = createPlan([
@@ -240,7 +250,7 @@ test('public Star Garden deployment inputs select one build with dependencies an
     ...['build', 'local-inputs', 'image-pack', 'image-policy', 'theme-bright'].map(name => 'scripts/' + name + '.mjs')];
   for (const files of [...inputs.map(input => [input]), inputs]) {
     const plan = createPlan(changes(...files.map(file => 'defense_public/' + file)));
-    assert.deepEqual(ids(plan), ['defense_public:build', 'defense_public:build-web', 'defense_public:check-web', 'defense_public:collector:install', 'defense_public:collector:runtime', 'defense_public:contracts-and-regressions', 'defense_public:web-browser']);
+    assert.deepEqual(ids(plan).filter(id=>!id.startsWith('defense:migrator:')), ['defense_public:build', 'defense_public:build-web', 'defense_public:check-web', 'defense_public:collector:install', 'defense_public:collector:runtime', 'defense_public:contracts-and-regressions', 'defense_public:web-browser']);
     assert.deepEqual(plan.steps[0].args, ['defense_public/scripts/build.mjs']);
     assert.equal(plan.steps[0].needsInstall, true);
   }
