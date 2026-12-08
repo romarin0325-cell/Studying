@@ -29,7 +29,7 @@ const template=await fs.readFile(path.join(root,'defense/tools/save-migrator.htm
 const js=('window.GARDEN_MIGRATORS={};\n'+bundles.join('\n')+'\n'+ui).replace(/<\/script/gi,'<\\/script');
 const html=template.replace('/*__MIGRATOR__*/',()=>js);
 const output=path.join(root,'defense/dist/StarGardenSaveMigrator.html');
-if(process.argv.includes('--check')){
+if(process.argv.includes('--check')||process.env.CI==='true'){
   if(await fs.readFile(output,'utf8')!==html)throw new Error('마이그레이션 HTML을 다시 빌드하세요.');
 }else await fs.writeFile(output,html);
 console.log(`Save migrator: ${Buffer.byteLength(html).toLocaleString()} bytes (12 save variants, offline)`);
