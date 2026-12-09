@@ -1,7 +1,7 @@
 import {DEATHHAND,FINISHER_DELAY,ULT_BUFF,STARFALL_FACTOR,QUAKE_FACTOR,WINTER_EXPOSURE,BURN,TRAUMA,SNOW_RABBIT,WINTER_COURT,CRUSH,GOLD_DRAGON,WHALE,RUMI_DREAM,QUEEN_TAX,fortuneFactor,executeThresholdFor,CINDERELLA,UNDERDOG,APPLEBOMB,SUNFLOWER,JOKER,REQUIEM,LEMONADE,ARMAGEDDON,VENOM_PLAGUE,THUNDER_FACTOR} from './ultimate-rules.js';
 export {DEATHHAND,FINISHER_DELAY,ULT_BUFF,STARFALL_FACTOR,QUAKE_FACTOR,WINTER_EXPOSURE,BURN,TRAUMA,SNOW_RABBIT,WINTER_COURT,CRUSH,GOLD_DRAGON,WHALE,RUMI_DREAM,QUEEN_TAX,fortuneFactor,executeThresholdFor,CINDERELLA,UNDERDOG,APPLEBOMB,SUNFLOWER,JOKER,REQUIEM,LEMONADE,ARMAGEDDON,VENOM_PLAGUE,THUNDER_FACTOR} from './ultimate-rules.js';
 import {ultimateEffect,ultimateStatus,royalEmpowered,ultimatePayment} from './ultimate-effects.js';
-import { HERO, ARTIFACT, BLESSINGS, BLESSING, validArtifacts, BOSSES, BOSS_ORDER, CHAPTERS, DEFAULT_DECK, VERSION, GRID, MAX_RANK, TIERS, CHALLENGE_WAVES, PREVIOUS_MAIN_STAGES, previousStageHp, stageHp, battleChapter } from '../content.js';
+import { HERO, ARTIFACT, BLESSINGS, BLESSING, validArtifacts, BOSSES, BOSS_ORDER, CHAPTERS, DEFAULT_DECK, VERSION, GRID, MAX_RANK, TIERS, CHALLENGE_WAVES, PREVIOUS_MAIN_STAGES, previousStageHp, routeHp, battleChapter } from '../content.js';
 import { TEAM_SIZE } from '../team-config.js';
 import {oathMods,oathConflict,OATH_WAVES} from '../preview/oath.js';
 import {TWIN_WAVES} from '../preview/twin.js';
@@ -537,7 +537,8 @@ const CHALLENGE_BEND=.33;
 // One enemy-health multiplier per mode, measured at the public easy and hard unlock gates.
 const CHALLENGE_HP=Object.freeze({weekly:.44,monthly:.20,oath:.31,twin:.30});
 const chapterLimit=mode=>mode==='main'?CHAPTERS.length:PREVIOUS_MAIN_STAGES;
-const bandHp=(tier,progress)=>stageHp(tier.from+(tier.to-tier.from)*Math.pow(progress,CHALLENGE_BEND));
+// Tier bands are old-curve positions (content.js TIERS), so abyss can run past the last public stage.
+const bandHp=(tier,progress)=>routeHp(tier.from+(tier.to-tier.from)*Math.pow(progress,CHALLENGE_BEND));
 export function challengeBase(wave,tier='easy',mode='weekly'){
   const t=TIERS[tier]||TIERS.easy,waves=mode==='oath'?OATH_WAVES:CHALLENGE_WAVES;
   const progress=(Math.min(wave,waves)-1)/(waves-1),over=Math.max(0,wave-waves);

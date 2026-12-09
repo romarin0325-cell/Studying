@@ -1,10 +1,12 @@
 // Local unlocked-build profile: every companion and every relic owned, every main stage cleared (both parts open).
 // Most companions start at ten hearts (memorials open); three start lower so gifts can be tried.
 // Deck, partner and equipped relics stay as created.
-import {ARTIFACT,ARTIFACTS,HEROES,MAIN_STAGES,levelStage} from './content.js';
+import {ARTIFACT,ARTIFACTS,HEROES,MAIN_STAGES,TUNING} from './content.js';
 import {PREVIEW} from './team-config.js';
 import {calendar,HOUR} from './economy.js';
 export const UNLOCKED_STAGE=MAIN_STAGES;
+// The middle of the second part, where the last greenhouse bed (stardust) opens.
+const MID_STAGE=TUNING.beds.stardust.unlock;
 export function unlockProfile(p){
   for(const [id,entry] of Object.entries(p.heroes)){entry.owned=true;entry.bond={star_boy:6,siren:3,snow_rabbit:8}[id]??10;entry.bondXp=0;}
   // Relics at a mid-game spread (C Lv.7, R Lv.5, SR Lv.4, UR Lv.2) with spare duplicates to try levelling.
@@ -13,7 +15,7 @@ export function unlockProfile(p){
   // The new-player trial is where the unlocked build plays the tutorial and sprout board.
   p.ftue={legacy:true,done:[],seen:[],skipped:false,tours:[]};p.beginner=null;p.firstTen=true;
   // Content preview: a late-game account (greenhouse beds at their soft caps, every companion +15) so the challenge tiers
-  // read as they would for a player near stage 90, and the three request companions below max hearts.
+  // read as they would for a player near the last stage, and the three request companions below max hearts.
   if(PREVIEW){Object.assign(p.beds,{rose:45,spring:30,seed:20,crit:30,critDamage:25,stardust:49});for(const e of Object.values(p.heroes))e.enhance=15;Object.assign(p.heroes.night_rabbit,{bond:9,bondXp:0});Object.assign(p.heroes.underdog,{bond:9,bondXp:0});}
   return topUpUnlocked(p);
 }
@@ -28,7 +30,7 @@ export const TEST_TOOLS=Object.freeze([
   {kind:'wallet',label:'꿈의결정·별가루 +10,000'},
   {kind:'dreams',label:'꿈의결정 +100,000'},
   {kind:'dust',label:'별가루 +1,000,000'},
-  {kind:'stage60',label:`스테이지 ${levelStage(60)}까지 클리어`},
+  {kind:'stage60',label:`스테이지 ${MID_STAGE}까지 클리어`},
   {kind:'stage90',label:`스테이지 ${MAIN_STAGES}까지 클리어`},
   {kind:'dawn-max',label:'제2정원 소프트캡까지'},
   {kind:'dawn-reset',label:'제2정원 처음으로'},
@@ -53,9 +55,9 @@ export function testGrant(p,kind='wallet',now=Date.now()){
     case 'wallet':add('dreams',TEST_GRANT);add('dust',TEST_GRANT);return '테스트 지급: 꿈의결정·별가루 +10,000';
     case 'dreams':add('dreams',100000);return '테스트 지급: 꿈의결정 +100,000';
     case 'dust':add('dust',1000000);return '테스트 지급: 별가루 +1,000,000';
-    case 'stage60':p.cleared=Math.max(p.cleared,levelStage(60));return `스테이지 ${levelStage(60)}까지 클리어한 상태로 바꿨어요`;
+    case 'stage60':p.cleared=Math.max(p.cleared,MID_STAGE);return `스테이지 ${MID_STAGE}까지 클리어한 상태로 바꿨어요`;
     case 'stage90':p.cleared=Math.max(p.cleared,MAIN_STAGES);return `스테이지 ${MAIN_STAGES}까지 클리어한 상태로 바꿨어요`;
-    case 'dawn-max':Object.assign(p.beds,{crit:30,critDamage:25,stardust:49});p.cleared=Math.max(p.cleared,levelStage(60));return '제2정원을 소프트캡까지 키웠어요';
+    case 'dawn-max':Object.assign(p.beds,{crit:30,critDamage:25,stardust:49});p.cleared=Math.max(p.cleared,MID_STAGE);return '제2정원을 소프트캡까지 키웠어요';
     case 'dawn-reset':Object.assign(p.beds,{crit:0,critDamage:0,stardust:0});return '제2정원을 처음 상태로 되돌렸어요';
     case 'weekly-reset':if(p.active?.mode==='weekly')p.active=null;p.weekly=null;p.weeklyRuns=0;p.weeklyBest=null;return '유성 드래프트를 다시 입장할 수 있게 했어요';
     case 'monthly-reset':if(p.active?.mode==='monthly')p.active=null;p.monthly=null;p.monthlyBest=null;p.monthlyClaim=null;return '만월 토벌전 기록과 보상을 초기화했어요';

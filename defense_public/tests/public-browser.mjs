@@ -88,7 +88,7 @@ try{
       const deadline=Date.now()+25000;
       while(!mergeShown().length&&Date.now()<deadline)await flush(p);
       assert.equal(mergeShown().length,1,JSON.stringify(events));
-      await p.locator('.coach-skip').click();await p.locator('[data-action="leave"]').click();await p.locator('[data-action="save-leave"]').click();
+      await p.locator('.coach-skip').click();await p.locator('#sheet [data-action="tutorial-skip"]').click();await p.locator('#overlay').waitFor({state:'hidden'});await p.locator('[data-action="leave"]').click();await p.locator('[data-action="save-leave"]').click();
       assert.ok((await stored(p)).active.run);await flush(p);await fresh.context.close();
 
       for(const [width,height,bright] of [[320,740,false],[390,844,false],[430,932,true],[844,390,true]]){

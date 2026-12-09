@@ -1,7 +1,7 @@
 import {CHALLENGE_WAVES,TIERS,TIER_IDS,HERO,HEROES,HIDDEN,ARTIFACT,ARTIFACTS,RARITY,RARITIES,compareRarity,DEFAULT_DECK,CHAPTERS,PARTS,PART_STAGES,LATE_UNLOCK_STAGE,MAIN_STAGES,CHAPTER_STAGES,partOf,levelOf,stageForUnlocks,battleChapter,LATE_COMPANIONS,BOSSES,BOSS_ORDER,BLESSING,ROSTER,TUNING as T} from './content.js';
 import {talkLines,greetLine,joinLine} from './lines.js';
 import {relicLevel,relicCost,relicPhase,relicScale,relicPoints,collectionPoints,collectionBonus,COLLECTION_WEIGHT,COLLECTION_OWN_BONUS,COLLECTION_POINTS_PER_PERCENT} from './economy.js';
-import {calendar,heroPool,lateOpen,duplicateCost,enhanceMultiplier,specialMultiplier,heroMultiplier,combatPower,draftHeroEntry,bedCost,bedOpen,GARDENS,critChance,critDamage,stardustRate,stardustBonus,dispatchDust,roseAttack,springGauge,seedGold,dispatchSlots,DISPATCH_UNLOCK_STAGES,dispatchReward,relicTier,relicThreshold,relicTierRates,relicRatesAt,idleReward,stageReward,HOUR,PERFECT_REWARD} from './economy.js';
+import {calendar,heroPool,lateOpen,duplicateCost,enhanceMultiplier,specialMultiplier,heroMultiplier,combatPower,draftHeroEntry,bedCost,bedOpen,GARDENS,critChance,critDamage,stardustRate,stardustBonus,dispatchDust,roseAttack,springGauge,seedGold,openDispatchSlots,DISPATCH_UNLOCK_STAGES,dispatchReward,relicTier,relicThreshold,relicTierRates,relicRatesAt,idleReward,stageReward,HOUR,PERFECT_REWARD} from './economy.js';
 import {TEMPO,periodOf,guardianSlots} from './tempo.js';
 import {ProfileStore,createProfile,lateNoticeIds,available,away,teamPower,DAILY_MISSIONS,missionDone,weeklyStage,weeklyState,metBosses,basketState,PRESET_SLOTS} from './profile.js';
 import {featureOpen,UNLOCKS} from './beginner.js';
@@ -404,8 +404,8 @@ function renderDraft(){
 // The first draft ever: one line on the two cards and the ⓘ that opens a candidate's trait and ultimate.
 let draftTipDone=false;
 function draftCoach(){
-  if(draftTipDone||screen!=='draft'||modal||p().results.some(r=>r.mode==='weekly'))return false;
-  guide('draft-pick',()=>qs('.draft-options'),'둘 중 한 명을 골라 줘! 카드 귀퉁이의 i를 누르면 특성이랑 필살기를 자세히 볼 수 있어.',{hand:false,skippable:false,next:{label:'알겠어',onNext:()=>{draftTipDone=true;coach.hide();}}});return true;
+  if(draftTipDone||p().ftue?.skipped||screen!=='draft'||modal||p().results.some(r=>r.mode==='weekly'))return false;
+  guide('draft-pick',()=>qs('.draft-options'),'둘 중 한 명을 골라 줘! 카드 귀퉁이의 i를 누르면 특성이랑 필살기를 자세히 볼 수 있어.',{hand:false,next:{label:'알겠어',onNext:()=>{draftTipDone=true;coach.hide();}}});return true;
 }
 function resume(){close();const a=p().active;if(!a)return;if(a.mode==='weekly'&&a.draft.length<TEAM_SIZE){screen='draft';render();}else startBattle(true);}
 function startBattle(resume=false){clearTimeout(toastTimer);$('toast').hidden=true;const saved=resume?resumeBattle(p()):null;if(resume&&p().active.run&&!saved){toast('원정 저장을 복원할 수 없습니다. 백업을 확인하세요.');return;}run=saved||createBattle(p());if(!run)return;requestTrack=requestTracker();screen='battle';paused=false;saveBlocked=false;selected=-1;pointer=null;accumulator=0;autoIn=0;uiIn=0;lastFrame=0;renderClock.reset();saves.reset();previousPhase='';close();render();saves.mark();saves.flush();sound.unlock();tutorialStart();sortieWipe();telemetry?.battleStart(run.mode,run.chapter+1,run.mode==='main'?null:run.tier,resume,p().settings.auto);}
@@ -602,10 +602,16 @@ function resultProgress(r){
     ${faces?`<div class="result-bond"><div class="result-bond-faces">${faces}</div>${opened?`<button class="primary result-detail" data-result-memory="${opened.id}">인연 이야기 열림 · 보기</button>`:''}</div>`:''}
     ${c?`<div class="result-star"><span>${icon('star')}별의 서재 · ${c.name} <b>${s.stars}/${s.of}</b></span>${s.completed?`<button class="primary result-detail" data-result-art="${s.completed}">루미의 그림 보기</button>`:''}</div>`:''}`;
 }
+// A lost main stage names the next move of its phase (docs/PUBLIC_TEMPO.md): growth and formation in the first part,
+// hand play in the second, where the in-game auto (which never moves anyone) stops being enough.
+function mainDefeatLine(stage){
+  if(stage<=PART_STAGES)return '강화·유물·온실로 동료를 키우거나 편성을 바꿔 다시 도전하세요.';
+  return p().settings.auto?'2부부터는 손이 필요해요. 빨간 칸에서 동료를 옮기고, 보스에 맞는 편성과 필살기 순서를 찾아보세요.':'보스 패턴에 맞춰 배치와 편성을 바꾸거나, 동료를 더 키워 다시 도전하세요.';
+}
 function showResult(r,animate=true){
   const mvp=Object.entries(r.byHero).sort((a,b)=>b[1]-a[1])[0],label=r.mode==='main'?`스테이지 ${stageLabel(r.stage)}`:`${modeTitle(r.mode,r.side)} · ${(TIERS[r.tier]||TIERS.easy).name}`;
   const crowned=r.mode==='main'&&r.won&&r.perfect,retry=r.mode==='main'&&r.won&&!r.perfect&&!(p().perfect||[]).includes(r.stage)?'코어 피해 없이 다시 클리어하면 퍼펙트 보상 +100':'';
-  const wonLine=r.won?[`파견 보상 +${levelOf(p().cleared)*5}%`,r.clearReward&&featureOpen(p(),'dispatch')&&dispatchSlots(stageForUnlocks(p()))>dispatchSlots(stageForUnlocks({...p(),cleared:p().cleared-1}))?'파견 슬롯이 해금되었습니다.':'',retry].filter(Boolean).join(' · '):r.mode==='main'?'동료를 육성하거나 편성·배치를 바꿔 다시 도전하세요.':'동료와 유물을 키워 더 높은 웨이브에 도전하세요.';
+  const wonLine=r.won?[`파견 보상 +${levelOf(p().cleared)*5}%`,r.clearReward&&featureOpen(p(),'dispatch')&&openDispatchSlots(p())>openDispatchSlots({...p(),cleared:p().cleared-1})?'파견 슬롯이 해금되었습니다.':'',retry].filter(Boolean).join(' · '):r.mode==='main'?mainDefeatLine(r.stage):'동료와 유물을 키워 더 높은 웨이브에 도전하세요.';
   const w=r.weekly,split=crowned&&r.firstPerfect?`<small class="reward-split">${r.clearReward>0?`첫 클리어 +${r.clearReward} · 퍼펙트 +100`:'퍼펙트 +100'}</small>`:'';
   // The draft and the hunt read the same way: the period's best record, what this run added, and what the period has paid.
   const per=r.mode==='weekly'?w:r.mode==='monthly'?r.monthly:null,span=r.mode==='weekly'?'이번 회차':'이번 만월',best=r.mode==='monthly'?currentRecord(p(),r.at):null;
@@ -648,7 +654,7 @@ function leave(){
 function retireSheet(){
   show('도전을 종료할까요?','확인',`<p class="subtext">완료한 ${clearedRounds(run)}라운드까지 ${run.mode==='monthly'?'기록합니다. 이번 만월 최고를 갱신하면 오른 만큼 바로 받아요.':run.mode==='weekly'?'정산합니다. 사용한 입장은 돌아오지 않습니다.':'정산합니다. 첫 클리어 보상은 받을 수 없습니다.'}</p>`,`<div class="dialog-buttons"><button class="secondary" data-action="return-battle">계속 전투</button><button class="primary" data-action="confirm-retire">종료하고 ${run.mode==='monthly'?'기록':'정산'}</button></div>`,'retire');
 }
-const testToolsPanel=()=>`<div class="settings-row tools"><div><strong>테스트 도구</strong><small>로컬 테스트 빌드에서만 보입니다. 위쪽 꿈의결정·별가루 칩을 눌러도 10,000씩 들어옵니다.</small></div></div><div class="tool-grid">${p().trial?'<button class="secondary" data-action="trial-end">체험 끝내기</button>':'<button class="secondary" data-action="trial-start">신규 플레이 체험</button>'}${TEST_TOOLS.filter(t=>p().trial||!['trial-day','ftue-reset'].includes(t.kind)).map(t=>`<button class="secondary" data-test-tool="${t.kind}">${t.label}</button>`).join('')}<button class="secondary" data-test-tool="arrival">45 클리어 연출 보기</button><button class="secondary" data-test-tool="late-notice">신규 동료 안내 보기</button></div>`;
+const testToolsPanel=()=>`<div class="settings-row tools"><div><strong>테스트 도구</strong><small>로컬 테스트 빌드에서만 보입니다. 위쪽 꿈의결정·별가루 칩을 눌러도 10,000씩 들어옵니다.</small></div></div><div class="tool-grid">${p().trial?'<button class="secondary" data-action="trial-end">체험 끝내기</button>':'<button class="secondary" data-action="trial-start">신규 플레이 체험</button>'}${TEST_TOOLS.filter(t=>p().trial||!['trial-day','ftue-reset'].includes(t.kind)).map(t=>`<button class="secondary" data-test-tool="${t.kind}">${t.label}</button>`).join('')}<button class="secondary" data-test-tool="arrival">${PART_STAGES} 클리어 연출 보기</button><button class="secondary" data-test-tool="late-notice">신규 동료 안내 보기</button></div>`;
 // Starting over: a fresh profile replaces this one after one confirmation that names what is lost. The painting badges
 // kept beside the profile go with it. The page reloads so every screen starts from the new profile.
 function resetAsk(){
@@ -664,6 +670,7 @@ function showSettings(){
   telemetry?.view('settings');
   show('설정','',`${[['sound','사운드','음악과 효과음'],['auto','자동 전투','소환·합성·훈련·필살기를 맡습니다. 자리 옮기기는 직접 합니다.'],['reduced','연출 줄이기','화면 흔들림과 배경 움직임을 줄입니다. 위험 예고는 유지됩니다.'],['cutin','필살기 컷인','필살기 이름 띠를 전장 위에 띄웁니다.']].map(([id,title,text])=>`<div class="settings-row"><div><strong>${title}</strong><small>${text}</small></div><button class="switch" data-setting="${id}" aria-pressed="${p().settings[id]}" aria-label="${title}"></button></div>`).join('')}
     <div class="settings-row"><div><strong>전장 화질</strong><small>기본은 선명도와 전력 사용의 균형을 맞춥니다.</small></div><select id="quality-select" aria-label="전장 화질">${[['standard','기본'],['high','고화질'],['low','절전']].map(([id,text])=>`<option value="${id}" ${p().settings.quality===id?'selected':''}>${text}</option>`).join('')}</select></div>
+    ${tutorialLeft()?'<div class="settings-row"><div><strong>튜토리얼 건너뛰기</strong><small>루미의 전투 연습과 기능 둘러보기를 모두 끕니다. 새 기능이 열렸다는 소식은 계속 받아요.</small></div><button class="secondary" data-action="tutorial-skip-ask">건너뛰기</button></div>':''}
     ${!__GARDEN_PUBLIC_WEB__&&UNLOCKED?testToolsPanel():''}
     <div class="settings-actions"><button class="secondary" data-action="export">백업 저장</button><button class="secondary" data-action="import">백업 불러오기</button></div>
     <div class="settings-row reset"><div><strong>진행 초기화</strong><small>처음부터 다시 시작해요.</small></div><button class="secondary danger" data-action="reset-ask">초기화</button></div>
@@ -1076,9 +1083,15 @@ function showArrival({part=false,unlocked=[]}={}){
   document.querySelectorAll('#sheet .reveal-card').forEach((node,i)=>revealTimers.push(setTimeout(()=>{if(modal!=='arrival'||!node.isConnected||node.closest('.skip'))return;const c=centerOf(node);burst(c.x,c.y,{count:18,spread:110,size:14,duration:900,color:'#ffe08a'});},(ids.length===1?1250:1150+i*120)+180)));
 }
 // Part two opens when part one is cleared: the dawn sky rises over the dawn greenhouse and each newly opened thing is dealt in as a row.
+// The hard tier opens with part two. Name only the challenge modes already open; '부터' says the rest follow when they open.
+const HARD_MODES=[['draft','유성 드래프트'],['monthly','만월 토벌전'],['event','이벤트']];
+function hardModesLine(){
+  const open=HARD_MODES.filter(([id])=>UNLOCKS[id]<=PART_STAGES).map(([,name])=>name);
+  return `${open.join('·')}${open.length<HARD_MODES.length?'부터 고르는':'의'} 새 난이도`;
+}
 function showPartOpen(){
   const late=lateNew().length,sparks=Array.from({length:14},(_,i)=>`<i class="po-spark" style="--i:${i};--x:${(i*37+11)%100}%;--y:${(i*53+7)%62}%"></i>`).join('');
-  const rows=[['adventure','새벽의 별길',`스테이지 ${PARTS[1].first}–${PARTS[1].last}`],['garden','새벽 온실','치명타 확률 · 치명타 피해 화단'],...(late&&LATE_UNLOCK_STAGE>=PART_STAGES?[['summon',`신규 동료 ${late}명`,'별빛 소환에 합류']]:[])];
+  const rows=[['adventure','새벽의 별길',`스테이지 ${PARTS[1].first}–${PARTS[1].last}`],['garden','새벽 온실','치명타 확률 · 치명타 피해 화단'],...(TIERS.hard.unlock===PART_STAGES?[['crown',`도전 ${TIERS.hard.name}`,hardModesLine()]]:[]),...(late&&LATE_UNLOCK_STAGE>=PART_STAGES?[['summon',`신규 동료 ${late}명`,'별빛 소환에 합류']]:[])];
   show('새벽의 별길이 열렸어요',`스테이지 ${PART_STAGES} 클리어`,`<div class="part-open"><div class="po-sky" aria-hidden="true"><i class="po-rays"></i><i class="po-sun"></i>${sparks}</div><div class="po-head"><p class="po-kicker">PART 2</p><p class="po-title">새벽의 별길</p><p class="po-sub">STAGE ${PARTS[1].first} – ${PARTS[1].last}</p></div><ul class="po-list">${rows.map(([ic,b,s],i)=>`<li style="--i:${i}"><span class="po-ic">${icon(ic)}</span><span><b>${b}</b><small>${s}</small></span></li>`).join('')}</ul></div>`,
     '<div class="dialog-buttons"><button class="secondary" data-action="close">확인</button><button class="primary" data-action="go-dawn">새벽 온실 보기</button></div>','arrival');
   sound.reveal?.('UR');
@@ -1432,7 +1445,7 @@ function growBed(id){
   return true;
 }
 function dispatchMarkup(){
-  const profile=p(),count=dispatchSlots(stageForUnlocks(profile)),ready=profile.dispatches.filter(x=>x.end<=now()).length;
+  const profile=p(),count=openDispatchSlots(profile),ready=profile.dispatches.filter(x=>x.end<=now()).length;
   const tiles=Array.from({length:4},(_,slot)=>{const x=profile.dispatches.find(y=>y.slot===slot);
     if(slot>=count)return `<button class="slot locked" disabled>${icon('lock')}<small>스테이지 ${DISPATCH_UNLOCK_STAGES[slot]}</small></button>`;
     if(!x)return `<button class="slot empty" data-dispatch-slot="${slot}">${icon('plus')}<small>보내기</small></button>`;
@@ -1601,23 +1614,39 @@ function galleryReturn(){
 
 // ───────── Tutorial coach, sprout steps, unlocks and event popup ─────────
 // Rumi guides the player over the real controls, even before he joins the roster.
-const GUIDE='rumi',coach=createCoach({onSkip:()=>skipTutorial()});
+const GUIDE='rumi',coach=createCoach({onSkip:()=>skipAsk()});
 let coachHold=false,tutorialRun=false,tutorialMark=null,castAt=0,dodgeDone=false,dodgeFrom=-1,dodgeTo=-1,movedOnce=false,holdTipDone=false,rewardTipDone=false,tipStep=null;
 const qs=s=>document.querySelector(s);
 const guideFace=()=>`<span class="coach-art">${image(GUIDE)}</span>`;
 function guide(id,target,line,opts={}){
   if(coach.id===id&&!opts.force)return;
   coach.show({id,target,line,name:'대현자 '+HERO[GUIDE].name,face:guideFace(),skippable:opts.skippable??true,...opts});
+  // The pill says what it skips: a step with its own onSkip (a feature tour, the way-back tip) ends only itself.
+  const skip=qs('.coach .coach-skip');if(skip)skip.textContent=opts.onSkip?'건너뛰기':'튜토리얼 건너뛰기';
   if(telemetry){
     const step=tutorialStepForGuide(id);
     if(step)telemetry.tutorial(step,'shown');
   }
 }
 function ftueDone(step){if(!p().ftue.done.includes(step)&&act('ftue',{done:step},false).ok)telemetry?.tutorial(step,'completed');}
+// Skipping is one decision for the whole tutorial: the first-session steps, the tips and every feature tour (opened or
+// not). Unlock news still arrives, so a skipping player still learns what has opened. One confirmation guards a stray tap.
+const tutorialLeft=()=>{const f=p().ftue;return !!f&&!f.legacy&&!f.skipped&&(!!FW.ftueNext(p())||FW.TOUR_IDS.some(id=>!f.tours.includes(id)));};
+function skipAsk(){
+  coach.hide();coachHold=false;if(!tutorialLeft()){tipStep=null;return;}
+  show('튜토리얼을 건너뛸까요?','루미의 안내',`<div class="news"><span class="news-face">${image(GUIDE)}</span><p class="news-line">전투 연습이랑 기능 둘러보기를 모두 끌게. 새 기능이 열리면 소식은 계속 알려 줄게, 형아!</p></div><ul class="notes"><li>첫 만남 10회 소환은 소환 화면에 그대로 남아요.</li><li>자동 전투를 켜고, 새 동료를 만났다면 자동 편성으로 맞춰요.</li></ul>`,
+    `<div class="dialog-buttons"><button class="secondary" data-action="close">계속 배우기</button><button class="primary" data-action="tutorial-skip">건너뛰기</button></div>`,'skip');
+}
 function skipTutorial(){
-  if(!act('ftue',{skip:true},false).ok)return;telemetry?.tutorial('all','skipped');coach.hide();coachHold=false;
-  if(tutorialRun){tutorialRun=false;if(!p().settings.auto)act('setting',{id:'auto',value:true},false);const b=qs('.toggle-auto');if(b){b.querySelector('b').textContent='ON';b.setAttribute('aria-pressed','true');}}
-  toast('튜토리얼을 건너뛰었어요. 첫 만남 10회 소환은 그대로 남아 있어요.');
+  const step=FW.ftueNext(p());
+  if(!act('ftue',{skip:true},false).ok)return;telemetry?.tutorial('all','skipped');tipStep=null;returnTip=false;tour=null;coach.hide();coachHold=false;
+  if(!p().settings.auto)act('setting',{id:'auto',value:true},false);
+  if(tutorialRun){tutorialRun=false;const b=qs('.toggle-auto');if(b){b.querySelector('b').textContent='ON';b.setAttribute('aria-pressed','true');}}
+  // The first ten already brought new companions: put them in the team, as the skipped formation step would have.
+  if(step==='formation'&&!p().active)act('deck',{ids:AT.autoDeck(p())},false);
+  if(modal==='skip')close();
+  toast(p().firstTen?'튜토리얼을 건너뛰었어요.':'튜토리얼을 건너뛰었어요. 첫 만남 10회 소환은 그대로 남아 있어요.');
+  if(!run)render();
 }
 // The cells of a mergeable pair, nearest first, so the drag hint is short.
 function mergePair(){
@@ -1699,16 +1728,16 @@ function tutorialTips(){
   if(screen!=='home'||modal){tipStep=null;coach.hide();return;}
   if(tipStep==='stars'){
     if(idleReward(p(),now())<1){tipStep='full';return tutorialTips();}
-    guide('tip-stars',()=>qs('#idle-claim'),'저기 별똥별 항아리 보여? 형아가 쉬는 동안에도 별가루가 모여. 지금 가득 찼으니까 눌러서 받아 봐!',{skippable:false});return;
+    guide('tip-stars',()=>qs('#idle-claim'),'저기 별똥별 항아리 보여? 형아가 쉬는 동안에도 별가루가 모여. 지금 가득 찼으니까 눌러서 받아 봐!');return;
   }
   if(tipStep==='full'){
     const b=$('fullscreen-button');
     if(!b||b.hidden||document.fullscreenElement){tipStep='sprout';return tutorialTips();}
-    guide('tip-full',()=>b,'화면을 크게 쓰고 싶을 땐 여기! 전체화면으로 바꿀 수 있어.',{hand:false,skippable:false,next:{label:'좋아',onNext:()=>{tipStep='sprout';tutorialTips();}}});return;
+    guide('tip-full',()=>b,'화면을 크게 쓰고 싶을 땐 여기! 전체화면으로 바꿀 수 있어.',{hand:false,next:{label:'좋아',onNext:()=>{tipStep='sprout';tutorialTips();}}});return;
   }
   if(tipStep==='sprout'){
     if(!qs('.lb-sprout')){tipStep=null;coach.hide();return;}
-    guide('next',()=>qs('.lb-sprout'),SPROUT_TIP,{skippable:false});
+    guide('next',()=>qs('.lb-sprout'),SPROUT_TIP);
   }
 }
 document.addEventListener('fullscreenchange',()=>{if(tipStep==='full'){tipStep='sprout';setTimeout(tutorialTips,300);}});
@@ -1717,6 +1746,7 @@ function coachTick(){
   // A save that cannot be written (broken, or changed in another window) cannot record a step; showing one would loop.
   if(store.broken||store.conflict){coachHold=false;if(coach.active)coach.hide();return;}
   const step=FW.ftueNext(p());
+  if(modal==='skip'){coachHold=false;if(coach.active)coach.hide();return;}
   if(dodgeCoach())return;
   if(tutorialRun&&screen==='battle'&&modal==='reward'&&!rewardTipDone){coachHold=false;guide('reward',()=>qs('#sheet .reward-options'),'웨이브를 넘길 때마다 축복 셋 중 하나를 고를 수 있어. 지금 판에 제일 도움이 될 걸로 골라 봐!');return;}
   if(coach.id==='reward'){rewardTipDone=true;coach.hide();}
@@ -1742,15 +1772,15 @@ function coachTick(){
   }
   if(step==='firstTen'){
     if(modal==='result')return guide('ten-go',()=>qs('#sheet [data-action="ftue-summon"]'),'첫 승리 축하해, 형아! 이제 새 동료를 만나러 가자!',{skippable:false});
-    if(screen==='summon'&&!modal)return guide('ten',()=>qs('.sm-first'),'첫 만남 열 번은 루미가 쏠게! 한꺼번에 불러 봐. (헤헤)',{skippable:false});
-    if(screen==='home'&&!modal)return guide('ten-nav',()=>qs('[data-nav="summon"]'),'새 동료들이 기다리고 있어! 소환으로 가자.',{skippable:false});
+    if(screen==='summon'&&!modal)return guide('ten',()=>qs('.sm-first'),'첫 만남 열 번은 루미가 쏠게! 한꺼번에 불러 봐. (헤헤)');
+    if(screen==='home'&&!modal)return guide('ten-nav',()=>qs('[data-nav="summon"]'),'새 동료들이 기다리고 있어! 소환으로 가자.');
     coach.hide();return;
   }
   if(step==='formation'){
     if(modal==='team'){
       const auto=qs('#sheet [data-action="auto-team-pick"]'),pending=[...editingDeck].sort().join()!==AT.autoDeck(p()).sort().join();
-      return pending&&auto?guide('team-auto',()=>auto,'새 동료가 왔으니 편성을 바꿔 보자. 자동 편성을 누르면 한 번에 끝나!',{skippable:false})
-        :guide('team-save',()=>qs('#sheet [data-action="save-team"]'),'좋아, 이대로 확정!',{skippable:false});
+      return pending&&auto?guide('team-auto',()=>auto,'새 동료가 왔으니 편성을 바꿔 보자. 자동 편성을 누르면 한 번에 끝나!')
+        :guide('team-save',()=>qs('#sheet [data-action="save-team"]'),'좋아, 이대로 확정!');
     }
     if(!modal&&screen!=='battle'){team();return;}
     coach.hide();
@@ -1976,7 +2006,7 @@ document.addEventListener('click',e=>{
   // The tutorial ends on the formation save (the main handler saves first; this runs after it).
   if(d.action==='save-team'&&FW.ftueNext(p())==='formation'&&editingDeck.length===TEAM_SIZE){ftueDone('formation');setTimeout(()=>{if(modal)return;if(screen!=='home'){screen='home';render();}tipStep='stars';tutorialTips();},80);}
   const a={sprout:sproutSheet,'sprout-all':claimSproutAll,'ur-confirm':confirmUr,'first-ten':firstTen,
-    'ftue-summon':()=>{close();screen='summon';banner='normal';render();},
+    'ftue-summon':()=>{close();screen='summon';banner='normal';render();},'tutorial-skip-ask':skipAsk,'tutorial-skip':skipTutorial,
     'unlock-go':()=>{const go=unlockGo;unlockGo=null;unlockLater=null;close();returnTip=!!go;go?.();},
     'event-go':()=>{if(!eventOpen(d.kind,now(),eventFlip())){close();toast('지금 열린 이벤트가 아니에요.');return;}close();screen='adventure';mode=d.kind;render();},
   }[d.action];if(a)a();

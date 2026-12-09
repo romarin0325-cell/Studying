@@ -19,7 +19,7 @@ function storeFor(p){
 }
 
 test('features open in order and migrated notices and tours keep their progress',()=>{
-  const expected={garden:2,library:4,relic:6,draft:8,dispatch:9,season:11,monthly:13,request:15,event:17};
+  const expected={garden:2,relic:4,library:6,draft:8,dispatch:10,season:12,request:16,monthly:20,event:23};
   assert.deepEqual(UNLOCKS,expected);
   assert.deepEqual(TOUR_IDS,Object.keys(expected).filter(id=>id!=='request'));
   assert.equal(TIERS.easy.unlock,3);
@@ -29,7 +29,7 @@ test('features open in order and migrated notices and tours keep their progress'
     p.cleared=stage;assert.equal(featureOpen(p,id),true);
     assert.equal(newlyOpened(p).at(-1),id);
   }
-  p.cleared=5;
+  p.cleared=6;
   p.ftue.seen=['garden','season','relic','challenge','draft'];
   p.ftue.tours=['garden','challenge','draft'];
   const loaded=parseProfile(p);assert.ok(loaded);
@@ -46,7 +46,7 @@ test('features open in order and migrated notices and tours keep their progress'
 });
 
 test('growth and dispatch commit synchronously and keep the active expedition byte-identical',()=>{
-  const p=createProfile(NOW);p.cleared=PART_STAGES;p.dust=100000;
+  const p=createProfile(NOW);p.cleared=Math.max(PART_STAGES,TUNING.beds.seed.unlock);p.dust=100000;
   for(const id of ['queen','ash'])p.heroes[id].owned=true;
   p.heroes.star_boy.copies=10;
   p.relics.hourglass={owned:true,enhance:2,copies:10};
@@ -112,7 +112,7 @@ test('an older draft checkpoint keeps its boss count through the intro-stage sav
   const old=engine.serialize(createBattle(p));
   p.active.run=old;delete p.active.snapshot;delete p.stageRev;
   const loaded=parseProfile(p);assert.ok(loaded);
-  assert.equal(loaded.cleared,11);
+  assert.equal(loaded.cleared,8,'old position 14 (5 + nine intro steps) is stage 8 of the route');
   assert.equal(engine.serialize(resumeBattle(loaded)),old);
 });
 

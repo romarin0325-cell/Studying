@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CHAPTERS,PARTS,PART_STAGES,MAIN_STAGES,CHAPTER_STAGES,CLEAR_UNLOCKS,TUNING,HERO,levelStage,levelOf,stageHp,stageMilestone,partOf,LATE_UNLOCK_STAGE} from '../src/content.js';
-import {BEGINNER_DAYS,UNLOCKS} from '../src/beginner.js';
-import {TWIN_STAGE} from '../src/preview/twin.js';
+import {CHAPTERS,PARTS,PART_STAGES,MAIN_STAGES,CHAPTER_STAGES,CLEAR_UNLOCKS,TUNING,HERO,ROUTE,ROUTE_END,routeAt,levelOf,stageHp,stageMilestone,partOf,LATE_UNLOCK_STAGE,TIERS} from '../src/content.js';
+import {BEGINNER_DAYS,UNLOCKS,FINAL_BEGINNER_STAGE} from '../src/beginner.js';
 import {BED_IDS,GARDENS,bedCost,bedOpen,critChance,critDamage,critStats,stardustRate,stardustBonus,idleReward,dispatchDust,dispatchReward,DISPATCH_UNLOCK_STAGES,combatPower,HOUR} from '../src/economy.js';
 import {createProfile,validateProfile,parseProfile,command,grantClearUnlocks} from '../src/profile.js';
 import {createBattle,resumeBattle,autoPlay} from '../src/battle.js';
@@ -11,31 +10,29 @@ import * as E from '../src/combat/engine.js';
 const NOW=Date.parse('2026-10-04T03:00:00Z');
 const ok=(p,a,args={},now=NOW)=>{const r=command(p,a,args,now);assert.ok(r.ok,r.message);return r;};
 
-test('public main stages have ten named chapters of nine stages across two equal parts',()=>{
-  assert.equal(MAIN_STAGES,90);assert.equal(PART_STAGES,45);assert.equal(CHAPTERS.length,90);
+test('public main stages have four named chapters of nine stages across two equal parts',()=>{
+  assert.equal(MAIN_STAGES,36);assert.equal(PART_STAGES,18);assert.equal(CHAPTERS.length,36);
   assert.equal(CHAPTER_STAGES,9);
-  assert.deepEqual(PARTS.map(x=>x.chapters),[
-    ['별빛 산책','달빛 정원','별무리 숲','은하 사원','창조의 끝'],
-    ['새벽 정원','이슬 숲','노을 사원','창조의 시작','첫 햇살의 언덕'],
-  ]);
-  assert.deepEqual(PARTS.map(x=>[x.first,x.last,x.chapterAt]),[[1,45,0],[46,90,5]]);
+  assert.deepEqual(PARTS.map(x=>x.chapters),[['별빛 산책','달빛 정원'],['새벽 정원','첫 햇살의 언덕']]);
+  assert.deepEqual(PARTS.map(x=>[x.first,x.last,x.chapterAt]),[[1,18,0],[19,36,2]]);
   assert.equal(MAIN_STAGES,PARTS.reduce((n,x)=>n+x.chapters.length*CHAPTER_STAGES,0),'every stage belongs to a chapter of a part');
   for(const c of CHAPTERS){assert.equal(c.part,c.stage<=PART_STAGES?1:2);assert.equal(partOf(c.stage).id,c.part);assert.equal(c.bosses[0],CHAPTERS[(c.stage-1)%9].bosses[0],'stage n meets boss (n-1)%9');}
   assert.equal(CHAPTERS[PART_STAGES].bosses[0],CHAPTERS[0].bosses[0],'the first dawn stage repeats the first boss');
   assert.notEqual(CHAPTERS[PART_STAGES].name,CHAPTERS[0].name,'dawn names differ from the night ones');
 });
 
-test('each new stage interpolates old HP and floors its old income level',()=>{
+test('each stage reads the old curve at its route position and floors its old income level',()=>{
   const intro=[.30,.36,.42,.49,.56,.63,.71,.8,.9];
   function oldHp(stage){
     if(stage<=9)return intro[stage-1];
     const level=stage-9;
     return level>=18?1+2.5*(level-1)/8:1+(2.5*17/8)*((level-1)/17)**1.7;
   }
-  assert.equal(stageHp(1),.30);
-  assert.equal(stageHp(90),oldHp(108));
+  // Three paces: the tutorial stretch, the climb to the first-part auto wall, the second part's slow climb.
+  assert.deepEqual(ROUTE.map(x=>[...x]),[[0,0],[1,1],[4,6],[7,11],[8,14],[9,20],[12,22],[15,24.5],[18,28],[24,38],[30,49],[36,62]]);
+  assert.equal(ROUTE_END,62);assert.equal(stageHp(1),.30);assert.equal(stageHp(MAIN_STAGES),oldHp(62));
   for(const {stage,hp,level} of CHAPTERS){
-    const position=1+(stage-1)*107/89,left=Math.floor(position),right=Math.ceil(position);
+    const position=routeAt(stage),left=Math.floor(position+1e-9),right=Math.ceil(position-1e-9);
     const expected=oldHp(left)+(position-left)*(oldHp(right)-oldHp(left));
     assert.ok(Math.abs(hp-expected)<1e-12,`stage ${stage}`);
     assert.equal(level,Math.max(0,left-9));
@@ -43,21 +40,20 @@ test('each new stage interpolates old HP and floors its old income level',()=>{
   }
 });
 
-test('difficulty milestones move to the nearest stage while tutorial gates keep their pace',()=>{
-  const milestones=[[9,8],[15,13],[18,15],[24,20],[27,23],[36,30],[39,33],[51,43],[54,45],[69,58],[79,66],[99,83],[108,90]];
-  for(const [previous,current] of milestones)assert.equal(stageMilestone(previous),current,`former stage ${previous}`);
-  assert.equal(LATE_UNLOCK_STAGE,23);
-  assert.deepEqual(Object.values(TUNING.beds).map(b=>b.unlock),[0,20,33,45,45,58]);
-  assert.deepEqual(DISPATCH_UNLOCK_STAGES,[8,15,23,30]);
-  assert.deepEqual(TWIN_STAGE,{easy:43,hard:66,abyss:83});
-  assert.deepEqual(UNLOCKS,{garden:2,library:4,relic:6,draft:8,dispatch:9,season:11,monthly:13,request:15,event:17});
-  assert.deepEqual(BEGINNER_DAYS[6].task,{id:'clear13',text:'스테이지 13 클리어',reward:{dreams:200}});
+test('old-curve milestones round to the nearest stage and the public gates follow the phases',()=>{
+  for(const [previous,current] of [[0,0],[1,1],[6,4],[11,7],[14,8],[20,9],[28,18],[38,24],[62,36],[108,36]])assert.equal(stageMilestone(previous),current,`old position ${previous}`);
+  assert.equal(LATE_UNLOCK_STAGE,14);
+  assert.deepEqual(Object.values(TUNING.beds).map(b=>b.unlock),[0,11,22,18,18,27]);
+  assert.deepEqual(DISPATCH_UNLOCK_STAGES,[10,14,20,28]);assert.equal(DISPATCH_UNLOCK_STAGES[0],UNLOCKS.dispatch,'the first slot comes with the dispatch feature');
+  assert.deepEqual(UNLOCKS,{garden:2,relic:4,library:6,draft:8,dispatch:10,season:12,request:16,monthly:20,event:23});
+  assert.equal(FINAL_BEGINNER_STAGE,8);assert.deepEqual(BEGINNER_DAYS[6].task,{id:'clear8',text:'스테이지 8 클리어',reward:{dreams:200}});
+  assert.deepEqual(Object.values(TIERS).map(t=>[t.unlock,t.from,t.to]),[[3,1,24],[PART_STAGES,24,ROUTE_END],[MAIN_STAGES,ROUTE_END,108]]);
 });
 
 test('dawn garden: beds, caps and unlock stages',()=>{
   assert.deepEqual(GARDENS.map(g=>g.beds),[['rose','spring','seed'],['crit','critDamage','stardust']]);
   assert.deepEqual([...BED_IDS],['rose','spring','seed','crit','critDamage','stardust']);
-  assert.equal(TUNING.beds.crit.unlock,PART_STAGES);assert.equal(TUNING.beds.critDamage.unlock,PART_STAGES);assert.equal(TUNING.beds.stardust.unlock,levelStage(60));
+  assert.equal(TUNING.beds.crit.unlock,PART_STAGES);assert.equal(TUNING.beds.critDamage.unlock,PART_STAGES);assert.ok(TUNING.beds.stardust.unlock>PART_STAGES&&TUNING.beds.stardust.unlock<MAIN_STAGES);
   assert.equal(bedCost('crit',0),517);assert.equal(bedCost('critDamage',0),500);assert.equal(bedCost('stardust',0),1200);
   // start values and soft-cap values from the design; effects keep growing linearly past the cap
   assert.ok(Math.abs(critChance(0)-.05)<1e-12);assert.ok(Math.abs(critChance(30)-.2)<1e-12);assert.ok(critChance(31)>critChance(30));
@@ -75,13 +71,13 @@ test('dawn garden: beds, caps and unlock stages',()=>{
 });
 
 test('base critical hits exist from the start; garden levels apply after unlocking',()=>{
-  const dust=levelStage(60);
+  const dust=TUNING.beds.stardust.unlock;
   assert.deepEqual(critStats({crit:9,critDamage:9},PART_STAGES-1),{chance:.05,damage:1.5});
   assert.deepEqual(critStats({crit:0,critDamage:0},PART_STAGES),{chance:.05,damage:1.5});
   assert.equal(stardustBonus({stardust:10},dust-1),0);assert.ok(Math.abs(stardustBonus({stardust:10},dust)-.11)<1e-12);
   const p=createProfile(NOW);p.cleared=PART_STAGES-1;p.beds.stardust=34;p.idleAt=NOW-20*HOUR;
   assert.equal(idleReward(p,NOW),4*(168+levelOf(PART_STAGES-1)*24),'no bonus before the bed opens');
-  p.cleared=dust;const perHour=(168+60*24)*1.35;
+  p.cleared=dust;const perHour=(168+levelOf(dust)*24)*1.35;
   assert.equal(idleReward(p,NOW),Math.floor(4*perHour));
   p.idleAt=NOW-4*HOUR;assert.equal(idleReward(p,NOW),Math.floor(4*perHour));
   p.idleAt=NOW-2.5*HOUR;assert.equal(idleReward(p,NOW),Math.floor(2.5*perHour));
@@ -91,20 +87,20 @@ test('growing a dawn bed: stage lock and cost',()=>{
   const p=createProfile(NOW);p.dust=1e9;
   p.cleared=PART_STAGES-1;assert.equal(command(p,'bed',{id:'crit'},NOW).ok,false,'closed before the second part');
   p.cleared=PART_STAGES;const cost=bedCost('crit',0);ok(p,'bed',{id:'crit'});assert.equal(p.beds.crit,1);assert.equal(p.dust,1e9-cost);
-  assert.equal(command(p,'bed',{id:'stardust'},NOW).ok,false,'stardust opens at level 60');
-  p.cleared=levelStage(60);ok(p,'bed',{id:'stardust'});
+  assert.equal(command(p,'bed',{id:'stardust'},NOW).ok,false,'stardust opens halfway through the second part');
+  p.cleared=TUNING.beds.stardust.unlock;ok(p,'bed',{id:'stardust'});
   p.beds.crit=38;const past=bedCost('crit',38);const dust=p.dust;ok(p,'bed',{id:'crit'});assert.equal(p.beds.crit,39);assert.equal(p.dust,dust-past,'levels past the soft cap still grow');
   assert.equal(validateProfile(p),true);p.beds.crit=100;assert.equal(validateProfile(p),true);
 });
 
 test('save migration: revision 3 saves gain the dawn beds without a new Behemoth grant',()=>{
-  const old=createProfile(NOW);old.bedRev=3;old.beds={rose:7,spring:3,seed:1};old.cleared=50;
+  const old=createProfile(NOW);old.bedRev=3;old.beds={rose:7,spring:3,seed:1};old.cleared=PART_STAGES+5;
   assert.equal(old.heroes.behemoth.owned,false);
   const moved=parseProfile(JSON.stringify(old));assert.ok(moved);assert.equal(moved.bedRev,4);
   assert.deepEqual(moved.beds,{rose:7,spring:3,seed:1,crit:0,critDamage:0,stardust:0});
   assert.equal(moved.heroes.behemoth.owned,false,'stage45 now opens the regular pool without a free grant');
   old.heroes.behemoth.owned=true;old.heroes.behemoth.copies=3;const owned=parseProfile(JSON.stringify(old));assert.equal(owned.heroes.behemoth.owned,true);assert.equal(owned.heroes.behemoth.copies,3);
-  const young=createProfile(NOW);young.bedRev=3;young.beds={rose:0,spring:0,seed:0};young.cleared=44;
+  const young=createProfile(NOW);young.bedRev=3;young.beds={rose:0,spring:0,seed:0};young.cleared=PART_STAGES-1;
   assert.equal(parseProfile(JSON.stringify(young)).heroes.behemoth.owned,false);
 });
 
@@ -122,11 +118,11 @@ test('clearing the last stage of part one for the first time opens part two with
 });
 
 test('the stardust bed is paid out when a dispatch is collected',()=>{
-  const p=createProfile(NOW);p.cleared=levelStage(60);p.beds.stardust=10;p.heroes.queen.owned=true;
+  const p=createProfile(NOW);p.cleared=TUNING.beds.stardust.unlock;p.beds.stardust=10;p.heroes.queen.owned=true;
   ok(p,'dispatch',{slot:0,id:'queen'},NOW);const stored=p.dispatches[0].dust,collected=NOW+TUNING.dispatchHours*HOUR;
   const r=ok(p,'claimDispatch',{slot:0},collected);
   assert.equal(r.dust,dispatchDust(stored,p.beds,p.cleared));assert.ok(r.dust>stored);
-  const q=createProfile(NOW);q.cleared=levelStage(60);q.beds.stardust=0;q.heroes.queen.owned=true;ok(q,'dispatch',{slot:0,id:'queen'},NOW);
+  const q=createProfile(NOW);q.cleared=TUNING.beds.stardust.unlock;q.beds.stardust=0;q.heroes.queen.owned=true;ok(q,'dispatch',{slot:0,id:'queen'},NOW);
   const base=q.dispatches[0].dust;assert.equal(ok(q,'claimDispatch',{slot:0},collected).dust,Math.floor(base*1.01));
 });
 
@@ -177,7 +173,7 @@ test('test tools of the unlocked build',()=>{
   const p=createProfile(NOW);p.dreams=0;p.dust=0;
   assert.ok(testGrant(p,'wallet'));assert.equal(p.dreams,10000);assert.equal(p.dust,10000);
   testGrant(p,'dreams');testGrant(p,'dust');assert.equal(p.dreams,110000);assert.equal(p.dust,1010000);
-  testGrant(p,'stage60');assert.equal(p.cleared,levelStage(60));testGrant(p,'dawn-max');assert.deepEqual([p.beds.crit,p.beds.critDamage,p.beds.stardust],[30,25,49]);assert.equal(validateProfile(p),true);
+  testGrant(p,'stage60');assert.equal(p.cleared,TUNING.beds.stardust.unlock);testGrant(p,'dawn-max');assert.deepEqual([p.beds.crit,p.beds.critDamage,p.beds.stardust],[30,25,49]);assert.equal(validateProfile(p),true);
   testGrant(p,'dawn-reset');assert.deepEqual([p.beds.crit,p.beds.critDamage,p.beds.stardust],[0,0,0]);
   assert.equal(testGrant(p,'nope'),'');assert.ok(TEST_TOOLS.every(t=>t.label&&t.kind));
   const q=createProfile(NOW);assert.equal(command(q,'testGrant',{kind:'dust'},NOW).ok,false,'the normal build refuses test tools');

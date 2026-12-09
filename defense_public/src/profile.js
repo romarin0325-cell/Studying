@@ -3,7 +3,7 @@ import {STAGE_REV,migratedStage} from './save/stages.js';
 import {migrateLegacyProfile} from './save/legacy.js';
 export {freshStudy,freshDaily} from './save/defaults.js';
 import {HERO,HEROES,ARTIFACT,ARTIFACTS,DEFAULT_DECK,TUNING,TIERS,TIER_IDS,CHALLENGE_WAVES,MAIN_STAGES,PART_STAGES,PREVIOUS_MAIN_STAGES,stageForUnlocks,CLEAR_UNLOCKS,LATE_COMPANIONS,LATE_UNLOCK_STAGE,HIDDEN,MAX_RANK} from './content.js';
-import {lateOpen,heroPool,calendar,duplicateCost,relicCost,collectionBonus,bedCost,bedOpen,BED_IDS,dispatchSlots,dispatchReward,dispatchDust,combatPower,stageReward,stageDust,PERFECT_REWARD,idleReward,drawCharacter,drawRelic,HOUR} from './economy.js';
+import {lateOpen,heroPool,calendar,duplicateCost,relicCost,collectionBonus,bedCost,bedOpen,BED_IDS,openDispatchSlots,dispatchReward,dispatchDust,combatPower,stageReward,stageDust,PERFECT_REWARD,idleReward,drawCharacter,drawRelic,HOUR} from './economy.js';
 import {resumeBattle,battleMeta,captureBattle} from './battle.js';
 import {validRecord,betterRecord,betterMonth,currentRecord,monthlyReward,weeklyReward,WEEKLY_ENTRIES,monthlyPaid,monthlyDue} from './monthly.js';
 import {TEAM_SIZE,SAVE_KEY,UNLOCKED,SOLO} from './team-config.js';
@@ -82,7 +82,7 @@ export function validateProfile(p){
   if(!p.memories||typeof p.memories!=='object'||Array.isArray(p.memories)||Object.entries(p.memories).some(([id,m])=>!MEMORIAL_STORIES[id]||!p.heroes[id]?.owned||p.heroes[id].bond<10||!m||!integer(m.page,MEMORIAL_STORIES[id].paragraphs.length-1)||m.of!==MEMORIAL_STORIES[id].paragraphs.length||typeof m.read!=='boolean'))return false;
   if(!Array.isArray(p.deck)||p.deck.length!==TEAM_SIZE||new Set(p.deck).size!==TEAM_SIZE||p.deck.some(id=>!p.heroes[id]?.owned)||!p.heroes[p.partner]?.owned)return false;
   if(!Array.isArray(p.equipped)||p.equipped.length>3||new Set(p.equipped).size!==p.equipped.length||p.equipped.some(id=>!p.relics[id]?.owned))return false;
-  const slots=dispatchSlots(stageForUnlocks(p));
+  const slots=openDispatchSlots(p);
   if(!Array.isArray(p.dispatches)||p.dispatches.length>slots||new Set(p.dispatches.map(d=>d.hero)).size!==p.dispatches.length||new Set(p.dispatches.map(d=>d.slot)).size!==p.dispatches.length)return false;
   if(p.dispatches.some(d=>!p.heroes[d.hero]?.owned||!integer(d.slot,3)||d.slot>=slots||!integer(d.start)||!integer(d.end)||d.end-d.start!==TUNING.dispatchHours*HOUR||!integer(d.reward)||d.dust!==undefined&&!integer(d.dust)))return false;
 
@@ -340,7 +340,7 @@ export function command(p,action,args={},now=Date.now()){
     if(args.done!==undefined&&!FTUE_STEPS.includes(args.done)||args.seen!==undefined&&!Object.hasOwn(UNLOCKS,args.seen)||args.tour!==undefined&&!TOUR_IDS.includes(args.tour)||args.reset&&!UNLOCKED)return no('튜토리얼 정보를 확인하세요.');
     if(args.reset){p.ftue.done=[];p.ftue.seen=[];p.ftue.tours=[];p.ftue.skipped=false;p.firstTen=false;}
     if(args.tour!==undefined&&!p.ftue.tours.includes(args.tour))p.ftue.tours.push(args.tour);
-    if(args.done!==undefined&&!p.ftue.done.includes(args.done))p.ftue.done.push(args.done);if(args.seen!==undefined&&!p.ftue.seen.includes(args.seen))p.ftue.seen.push(args.seen);if(args.skip===true){p.ftue.skipped=true;p.ftue.done=[...FTUE_STEPS];}return {ok:true};
+    if(args.done!==undefined&&!p.ftue.done.includes(args.done))p.ftue.done.push(args.done);if(args.seen!==undefined&&!p.ftue.seen.includes(args.seen))p.ftue.seen.push(args.seen);if(args.skip===true){p.ftue.skipped=true;p.ftue.done=[...FTUE_STEPS];p.ftue.tours=[...TOUR_IDS];}return {ok:true};
   }
   if(action==='beginnerClaim'){
     const {day,choice}=args,b=p.beginner,d=beginnerState(p).days[day-1];
@@ -419,7 +419,7 @@ export function command(p,action,args={},now=Date.now()){
   }
   if(action==='dispatch'){
     if(!featureOpen(p,'dispatch'))return no(`스테이지 ${UNLOCKS.dispatch} 클리어 시 해금됩니다.`);
-    if(!integer(args.slot,3)||args.slot>=dispatchSlots(stageForUnlocks(p))||p.dispatches.some(d=>d.slot===args.slot))return no('사용 가능한 파견 슬롯을 선택하세요.');
+    if(!integer(args.slot,3)||args.slot>=openDispatchSlots(p)||p.dispatches.some(d=>d.slot===args.slot))return no('사용 가능한 파견 슬롯을 선택하세요.');
     if(!p.heroes[args.id]?.owned||away(p,args.id))return no('이미 파견 중인 동료이거나 보유하지 않은 동료입니다.');
     const {dust,dreams}=dispatchReward(combatPower(args.id,p.heroes[args.id],p.beds,collectionBonus(p.relics)),p.cleared);p.dispatches.push({slot:args.slot,hero:args.id,start:now,end:now+TUNING.dispatchHours*HOUR,reward:dreams,dust});
     return {ok:true,message:`파견 출발 · ${TUNING.dispatchHours}시간 후 귀환`};

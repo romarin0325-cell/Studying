@@ -41,9 +41,11 @@ const worlds=[0,1,0,3,4,2,5,3,6];
 // worlds turn to dawn and it opens when the part before it is cleared). Every count, tab and unlock that follows a part
 // end is derived from this list. See docs/PUBLIC_TEMPO.md.
 export const CHAPTER_STAGES=9;
+// The public route is two parts of two chapters (36 stages, docs/PUBLIC_TEMPO.md). A web tester sees both parts and the
+// dawn garden in a day; the original's longer road lives on as the abyss challenge tier.
 export const PARTS=Object.freeze([
-  {id:1,name:'달빛의 별길',chapters:['별빛 산책','달빛 정원','별무리 숲','은하 사원','창조의 끝']},
-  {id:2,name:'새벽의 별길',chapters:['새벽 정원','이슬 숲','노을 사원','창조의 시작','첫 햇살의 언덕']},
+  {id:1,name:'달빛의 별길',chapters:['별빛 산책','달빛 정원']},
+  {id:2,name:'새벽의 별길',chapters:['새벽 정원','첫 햇살의 언덕']},
 ].map((part,i,all)=>{
   const start=all.slice(0,i).reduce((n,x)=>n+x.chapters.length*CHAPTER_STAGES,0);
   return Object.freeze({...part,chapters:Object.freeze([...part.chapters]),first:start+1,last:start+part.chapters.length*CHAPTER_STAGES,chapterAt:start/CHAPTER_STAGES});
@@ -52,23 +54,41 @@ export const MAIN_STAGES=PARTS.at(-1).last;
 // The stage whose first clear opens the second part and the dawn garden.
 export const PART_STAGES=PARTS[0].last;
 export const partOf=stage=>PARTS.find(x=>stage<=x.last)||PARTS.at(-1);
-// Revision 1 has nine intro steps followed by the old level curve. The public route samples all 108 steps.
+// Revision 1 has nine intro steps followed by the old level curve (108 steps). Every public stage reads a position on it.
 export const INTRO_STAGES=9,PREVIOUS_MAIN_STAGES=108,PREVIOUS_PART_STAGES=54;
 const INTRO_HP=Object.freeze([.3,.36,.42,.49,.56,.63,.71,.8,.9]),EASE_JOIN=18,EASE=1.7;
 const lineHp=level=>1+2.5*(level-1)/8;
 export const levelHp=level=>level>=EASE_JOIN?lineHp(level):1+(lineHp(EASE_JOIN)-1)*Math.pow((level-1)/(EASE_JOIN-1),EASE);
 export const previousStageHp=stage=>stage<=INTRO_STAGES?INTRO_HP[stage-1]:levelHp(stage-INTRO_STAGES);
-const previousStageAt=stage=>1+(stage-1)*(PREVIOUS_MAIN_STAGES-1)/(MAIN_STAGES-1);
-export const compressedStageAt=stage=>stage===0?0:1+(stage-1)*(MAIN_STAGES-1)/(PREVIOUS_MAIN_STAGES-1);
+// Health at any position of the old curve (fractions interpolate between its two steps).
+export function routeHp(position){
+  const at=Math.min(PREVIOUS_MAIN_STAGES,Math.max(1,position)),lower=Math.floor(at),hp=previousStageHp(lower);
+  return hp+(previousStageHp(Math.ceil(at))-hp)*(at-lower);
+}
+// The 36-stage route (2026-12-09). [stage, old-curve position] anchors, linear between them. Three paces, one per phase
+// of the web test: stages 1–8 never stop a new player (the in-game auto clears them on the first try while the tutorial
+// opens one system at a time); chapter two climbs to the auto wall, where enhancing, relics, the garden and a new
+// formation are what move the player on; the second part climbs slowly to the old position 62 and asks for hand play
+// (placement, ultimate timing, the team that answers each boss). The rest of the old curve is the abyss tier.
+export const ROUTE=Object.freeze([[0,0],[1,1],[4,6],[7,11],[8,14],[9,20],[12,22],[15,24.5],[18,28],[24,38],[30,49],[36,62]].map(Object.freeze));
+const interpolate=(table,x,from,to)=>{
+  if(x<=table[0][from])return table[0][to];
+  for(let i=1;i<table.length;i++){const a=table[i-1],b=table[i];if(x<=b[from])return a[to]+(b[to]-a[to])*(x-a[from])/(b[from]-a[from]);}
+  const a=table.at(-2),b=table.at(-1);return b[to]+(b[to]-a[to])*(x-b[from])/(b[from]-a[from]);
+};
+// Old-curve position of a public stage, and the (fractional) public stage at an old-curve position.
+export const routeAt=stage=>interpolate(ROUTE,stage,0,1);
+export const compressedStageAt=previousStage=>previousStage<=0?0:Math.min(MAIN_STAGES,interpolate(ROUTE,previousStage,1,0));
+export const ROUTE_END=routeAt(MAIN_STAGES);
 export const stageMilestone=previousStage=>Math.round(compressedStageAt(previousStage));
 // A migrated account keeps difficulty gates it already reached while its clear count rounds down.
 export const stageForUnlocks=p=>Math.max(p.cleared,stageMilestone(p.stageLegacyCleared??0));
-export const levelOf=stage=>Math.max(0,Math.floor(previousStageAt(stage))-INTRO_STAGES);
-export const levelStage=level=>stageMilestone(level+INTRO_STAGES);
-export function stageHp(stage){
-  const position=previousStageAt(stage),lower=Math.floor(position),hp=previousStageHp(lower);
-  return hp+(previousStageHp(Math.ceil(position))-hp)*(position-lower);
-}
+export const levelOf=stage=>Math.max(0,Math.floor(routeAt(stage)+1e-9)-INTRO_STAGES);
+// How many old steps one first clear stands for. First-clear rewards pay for every step it skips, so a tester holds
+// about the same resources at the same difficulty as on the long route (within 1%: skipped steps pay at the level reached),
+// with fewer battles in between.
+export const stageSpan=stage=>stage<1?0:routeAt(stage)-routeAt(stage-1);
+export const stageHp=stage=>routeHp(routeAt(stage));
 const DAWN_NAMES=['새벽 정원','깨어난 숲의 노래','맑은 심연','여명의 왕좌','벼락 새벽의 첨탑','잿불의 성채','재창세의 성원'];
 export const CHAPTERS=Array.from({length:MAIN_STAGES},(_,id)=>{
   const stage=id+1,cycle=Math.floor(id/CHAPTER_STAGES)+1,part=partOf(stage).id,boss=BOSS_ORDER[id%9],themeAt=worlds[id%9],base=source.STAGE_THEMES[themeAt],level=levelOf(stage);
@@ -86,19 +106,20 @@ export const CLEAR_UNLOCKS=Object.freeze({});
 // Companions added after the first part open to the normal summon and the collection only once its last stage
 // has been cleared (before that the summon pool and the collection are exactly what they were). Every new
 // companion goes on this list.
-// The public build keeps the former stage 27 difficulty as the point where these companions join.
-export const LATE_UNLOCK_STAGE=levelStage(18);
+// The public build lets them join at the auto wall of the first part, so the wall arrives with new answers to it.
+export const LATE_UNLOCK_STAGE=14;
 export const LATE_COMPANIONS=Object.freeze(['behemoth','underdog','toffee_apple','joker','sunflower','antropy','cure_master','ash','venom','demon_king','miracle_larva','gold_dragon']);
-// All challenge modes sample these public main-stage bands from their first wave to their last.
-// Hard and abyss open when the preceding tier's end stage is cleared.
+// All challenge modes sample these bands of the old curve (`from`/`to` are old-curve positions, see routeHp) from their
+// first wave to their last. One tier per phase: easy is the first part, hard opens with the second part and ends at the
+// last stage's difficulty, and abyss opens when the last stage is cleared and carries the rest of the old curve.
 export const CHALLENGE_WAVES=18;
 export const TIERS=Object.freeze({
   // lateAt parks the late add-on on the last waves. weeklyLate (see wavePlan) raises every
   // weekly enemy the same way, so a full clear stays a stretch after the board has snowballed.
   // It is small enough that hard stays above easy without a weeklyLate of its own.
-  easy:{name:'쉬움',unlock:3,from:1,to:20,late:1,lateAt:6,boss:1.05,weeklyLate:.4,monthly:.363,reward:1.3},
-  hard:{name:'어려움',unlock:20,from:20,to:55,late:.9,boss:1.15,monthly:.363,reward:2.3},
-  abyss:{name:'심연',unlock:55,from:55,to:MAIN_STAGES,late:1,boss:1.25,monthly:.4235,reward:3.4},
+  easy:{name:'쉬움',unlock:3,from:1,to:24,late:1,lateAt:6,boss:1.05,weeklyLate:.4,monthly:.363,reward:1.3},
+  hard:{name:'어려움',unlock:PART_STAGES,from:24,to:ROUTE_END,late:.9,boss:1.15,monthly:.363,reward:2.3},
+  abyss:{name:'심연',unlock:MAIN_STAGES,from:ROUTE_END,to:PREVIOUS_MAIN_STAGES,late:1,boss:1.25,monthly:.4235,reward:3.4},
 });
 export const TIER_IDS=Object.keys(TIERS);
 export const VERSION=source.VERSION,GRID=source.GRID,MAX_RANK=source.MAX_RANK;
@@ -118,14 +139,15 @@ export const TUNING=Object.freeze({
   // Dream greenhouse beds (docs/GARDEN_BALANCE.md): a steady slope to the knee, a firmer one to knee2, then a soft cap.
   // Each bed's knee meets the next bed's opening (rose 25 ≈ level 15, spring 18 ≈ level 30). Later beds start at the
   // price of that stage's income and meet the earlier beds' prices in the soft cap. knee is the bloom (만개) stage.
-  // Spring, seed and stardust use milestones from the old levels 15, 30 and 60. The dawn beds open with part two.
-  beds:{rose:{unlock:0,base:120,growth:1.05,knee:25,steep:1.09,knee2:42,steep2:1.2},spring:{unlock:levelStage(15),base:300,growth:1.06,knee:18,steep:1.09,knee2:28,steep2:1.2},seed:{unlock:levelStage(30),base:700,growth:1.06,knee:12,steep:1.09,knee2:20,steep2:1.2},
+  // Spring opens on the climb to the auto wall (more ultimates are the first answer to it) and seed in the second part.
+  // The dawn crit beds open with part two and the stardust bed halfway through it.
+  beds:{rose:{unlock:0,base:120,growth:1.05,knee:25,steep:1.09,knee2:42,steep2:1.2},spring:{unlock:11,base:300,growth:1.06,knee:18,steep:1.09,knee2:28,steep2:1.2},seed:{unlock:22,base:700,growth:1.06,knee:12,steep:1.09,knee2:20,steep2:1.2},
     // Second garden (opens with part two): price grows by `growth` to `rise` (70% of the soft-cap level), by `steep`
     // from there to `knee2` (the soft-cap level), by `steep2` after; effects are linear and unbounded, so the soft cap
     // comes from price. See docs/archive/DAWN_GARDEN.md for the pacing model.
     crit:{unlock:PART_STAGES,base:400,growth:1.09,rise:21,knee:21,steep:1.15,knee2:30,steep2:1.2,resampleFrom:38,afterSoftCapPrice:.5,priceTransition:12},
     critDamage:{unlock:PART_STAGES,base:500,growth:1.13,rise:18,knee:18,steep:1.19,knee2:25,steep2:1.2},
-    stardust:{unlock:levelStage(60),base:1200,growth:1.05,rise:34,knee:34,steep:1.11,knee2:49,steep2:1.2}},
+    stardust:{unlock:27,base:1200,growth:1.05,rise:34,knee:34,steep:1.11,knee2:49,steep2:1.2}},
   // Relic tiers (pass 17): steps at 10, 25, 48, 82, 132, 208, 322, 493 ... draws. The first step is one 10-pull, and the
   // early tiers raise the odds faster than before; from about 500 draws the UR rate stays within 0.1%p of the old curve.
   relicThresholdBase:10,relicThresholdGrowth:1.5,relicProbabilityHalf:5,

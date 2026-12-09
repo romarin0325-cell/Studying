@@ -1,4 +1,4 @@
-import {HERO,ARTIFACT,ARTIFACTS,ROSTER,HIDDEN,LATE_UNLOCK_STAGE,LATE_COMPANIONS,levelOf,stageMilestone,stageForUnlocks,TUNING as T} from './content.js';
+import {HERO,ARTIFACT,ARTIFACTS,ROSTER,HIDDEN,LATE_UNLOCK_STAGE,LATE_COMPANIONS,levelOf,stageSpan,stageForUnlocks,TUNING as T} from './content.js';
 import {POWER_FACTOR} from './power-factor.js';
 import {periodOf} from './tempo.js';
 
@@ -80,15 +80,22 @@ export function combatPower(id,entry,beds,relicBonus=0){
   const h=HERO[id];if(!h||!entry?.owned)return 0;
   return Math.round(POWER_BASE*POWER_RARITY[h.rarity]*(POWER_FACTOR[id]??1)*heroMultiplier(entry,beds)*(1+relicBonus)*(1+POWER_SPECIAL_SHARE*(specialMultiplier(entry.enhance)-1)));
 }
-export const DISPATCH_UNLOCK_STAGES=Object.freeze([9,18,27,36].map(stageMilestone));
+// The first slot comes with the dispatch feature, then one more at 14, 20 and 28.
+export const DISPATCH_UNLOCK_STAGES=Object.freeze([10,14,20,28]);
 export const dispatchSlots=cleared=>DISPATCH_UNLOCK_STAGES.filter(stage=>cleared>=stage).length;
+// The 108- and 90-stage routes opened the slots at old steps 9, 18, 27 and 36, earlier than the 36-stage route does. A save
+// from them keeps every slot it had, so a dispatch already under way stays valid. One step of slack: revision 2 opened the
+// slots on rounded stages and its migration stores the reached step rounded down.
+const LEGACY_DISPATCH_STEPS=Object.freeze([8,17,26,35]);
+export const openDispatchSlots=p=>Math.max(dispatchSlots(stageForUnlocks(p)),LEGACY_DISPATCH_STEPS.filter(step=>(p.stageLegacyCleared??0)>=step).length);
 // Stage-scaled income uses the level at the equivalent point on the previous difficulty curve.
 const dispatchBase=(power,cleared)=>(32+20*Math.log2(1+power/500))*(1+levelOf(cleared)*T.dispatchStageStep);
 export const dispatchReward=(power,cleared)=>{const base=dispatchBase(power,cleared);return {dust:Math.floor(base*T.dispatchDust),dreams:Math.max(1,Math.floor(base*T.dispatchDreams))};};
 // The stardust bed is applied when a dispatch is collected, so growing it helps dispatches already under way.
 export const dispatchDust=(dust,beds,cleared)=>Math.floor(dust*(1+stardustBonus(beds,cleared)));
-export const stageReward=stage=>{const L=levelOf(stage);return Math.round((T.firstClearBase+T.firstClearStep*L)*Math.min(3,1+L/15));};
-export const stageDust=(stage,won,first,round=0)=>{const dust=60+16*levelOf(stage);return won?dust*(first?3:1):Math.round(dust*Math.min(5,round)/6*.5);};
+// A first clear pays for every old step its stage stands for (stageSpan); repeat wins pay one battle.
+export const stageReward=stage=>{const L=levelOf(stage);return Math.round((T.firstClearBase+T.firstClearStep*L)*Math.min(3,1+L/15)*stageSpan(stage));};
+export const stageDust=(stage,won,first,round=0)=>{const dust=60+16*levelOf(stage);return won?first?Math.round(dust*3*stageSpan(stage)):dust:Math.round(dust*Math.min(5,round)/6*.5);};
 export const PERFECT_REWARD=100;
 export function relicTier(draws){return Math.max(0,Math.floor(Math.log(1+draws*(T.relicThresholdGrowth-1)/T.relicThresholdBase)/Math.log(T.relicThresholdGrowth)+1e-12));}
 export const relicThreshold=tier=>Math.ceil(T.relicThresholdBase*(T.relicThresholdGrowth**tier-1)/(T.relicThresholdGrowth-1));
