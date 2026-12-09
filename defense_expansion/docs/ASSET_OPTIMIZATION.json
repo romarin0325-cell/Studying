@@ -58,12 +58,12 @@
     }
   },
   "totals": {
-    "sourceBytes": 48811959,
-    "deployableSourceBytes": 45749517,
-    "outputBytes": 20786944,
+    "sourceBytes": 47196349,
+    "deployableSourceBytes": 44133907,
+    "outputBytes": 20457898,
     "optimizedFiles": 200,
     "derivedFiles": 194,
-    "derivedOutputBytes": 5265090
+    "derivedOutputBytes": 5048300
   },
   "images": [
     {
@@ -324,7 +324,7 @@
     },
     {
       "id": "atlas:unit-victoria",
-      "source": "./assets/cast-v2/victoria.webp",
+      "source": "./assets/cast-expansion-20261209/victoria.webp",
       "profile": "unit",
       "uses": [
         "window.__ASTRA_ASSETS__.unit-victoria; combat renderer / stage UI",
@@ -333,8 +333,8 @@
       ],
       "retention": "Preserve source bytes at this path; optimized output is separate.",
       "original": {
-        "bytes": 915428,
-        "sha256": "9d91163cd13dd3ec73f0219555d79637f2319f5c5c5c65b6f6f7e47aafeb48ed",
+        "bytes": 644230,
+        "sha256": "8b55320bfafdcbaa1619d514c4eaaa8e9a6cf2a6abf1547b1effb18a4ea8571b",
         "metadata": {
           "width": 1024,
           "height": 1024,
@@ -343,9 +343,9 @@
         }
       },
       "output": {
-        "path": "./assets/optimized/cast-v2/victoria.webp",
-        "bytes": 175742,
-        "sha256": "a5cb644ca380b1e4938fbd153e944a815bd693622c7d5ae9d31ba2a456e50bb0",
+        "path": "./assets/optimized/cast-expansion-20261209/victoria.webp",
+        "bytes": 112320,
+        "sha256": "8745957d3573a5f44a07dd93989800f7d924dc8bedee7cc226ff1d75c5586284",
         "metadata": {
           "width": 640,
           "height": 640,
@@ -390,7 +390,7 @@
     },
     {
       "id": "atlas:unit-sakura",
-      "source": "./assets/cast-v2/sakura.webp",
+      "source": "./assets/cast-expansion-20261209/sakura.webp",
       "profile": "unit",
       "uses": [
         "window.__ASTRA_ASSETS__.unit-sakura; combat renderer / stage UI",
@@ -399,8 +399,8 @@
       ],
       "retention": "Preserve source bytes at this path; optimized output is separate.",
       "original": {
-        "bytes": 643554,
-        "sha256": "1f80472041f4917555ce2fe9569d2b01e8dbb525d506e1e5f273c21baaada03a",
+        "bytes": 551764,
+        "sha256": "60708ff0d2921d298d114bd099da65f9f03ed0ae2d437c0367de577da0390d3e",
         "metadata": {
           "width": 1024,
           "height": 1024,
@@ -409,9 +409,9 @@
         }
       },
       "output": {
-        "path": "./assets/optimized/cast-v2/sakura.webp",
-        "bytes": 114858,
-        "sha256": "d314588145bbc828e07623e8ba7c4435ac2df61a4bd5d0f586c7de448fbf75f0",
+        "path": "./assets/optimized/cast-expansion-20261209/sakura.webp",
+        "bytes": 90620,
+        "sha256": "14e66fc1f3c0ddc8b38e5d1b2ce2d766a83c9442231c0da9d714a590704d9bf2",
         "metadata": {
           "width": 640,
           "height": 640,
@@ -456,7 +456,7 @@
     },
     {
       "id": "atlas:unit-gumiho",
-      "source": "./assets/cast-v2/gumiho.webp",
+      "source": "./assets/cast-expansion-20261209/gumiho.webp",
       "profile": "unit",
       "uses": [
         "window.__ASTRA_ASSETS__.unit-gumiho; combat renderer / stage UI",
@@ -465,8 +465,8 @@
       ],
       "retention": "Preserve source bytes at this path; optimized output is separate.",
       "original": {
-        "bytes": 752656,
-        "sha256": "9135379c8a96c684ec0cfc05811adee182e00c160b25b0067d1b2c757a7d1539",
+        "bytes": 547776,
+        "sha256": "4f8da9c4200ef9ad5a5e7dba7fd887cf1b1e53e978d8b10f49f8a5ff4a65c0bd",
         "metadata": {
           "width": 1024,
           "height": 1024,
@@ -475,9 +475,9 @@
         }
       },
       "output": {
-        "path": "./assets/optimized/cast-v2/gumiho.webp",
-        "bytes": 119314,
-        "sha256": "a6beedbb3c5dac766e7243275cfe65da431d431b9fa74316ed4036d5f77dfdcf",
+        "path": "./assets/optimized/cast-expansion-20261209/gumiho.webp",
+        "bytes": 82612,
+        "sha256": "cd83720b31ec587168ef90a5ab89c7d1e4e9f9580b89809c46e02379a2b88057",
         "metadata": {
           "width": 640,
           "height": 640,
@@ -489,7 +489,7 @@
     },
     {
       "id": "atlas:unit-archangel",
-      "source": "./assets/cast-v2/archangel.webp",
+      "source": "./assets/cast-expansion-20261209/archangel.webp",
       "profile": "unit",
       "uses": [
         "window.__ASTRA_ASSETS__.unit-archangel; combat renderer / stage UI",
@@ -498,8 +498,8 @@
       ],
       "retention": "Preserve source bytes at this path; optimized output is separate.",
       "original": {
-        "bytes": 490226,
-        "sha256": "abded146b0a08151119fcabaee09939c36c811a9daff45951737e6f8609f57e1",
+        "bytes": 464554,
+        "sha256": "eaa63461765f11bce7f681975297485c02dc8a237959ddc2e0488835dca03c1c",
         "metadata": {
           "width": 1024,
           "height": 1024,
@@ -508,9 +508,9 @@
         }
       },
       "output": {
-        "path": "./assets/optimized/cast-v2/archangel.webp",
-        "bytes": 85304,
-        "sha256": "b7f3a5e803f9c125f49257b74461f88fde5c3de62133e3963c6f0851e27e7278",
+        "path": "./assets/optimized/cast-expansion-20261209/archangel.webp",
+        "bytes": 84052,
+        "sha256": "ebdb9c5f1fe152477bdaca4f7ca4f98766837da505b88d0836f1315f4e9a0366",
         "metadata": {
           "width": 640,
           "height": 640,
@@ -621,7 +621,7 @@
     },
     {
       "id": "atlas:unit-mad_scientist",
-      "source": "./assets/cast-v2/mad_scientist.webp",
+      "source": "./assets/cast-expansion-20261209/mad_scientist.webp",
       "profile": "unit",
       "uses": [
         "window.__ASTRA_ASSETS__.unit-mad_scientist; combat renderer / stage UI",
@@ -630,8 +630,8 @@
       ],
       "retention": "Preserve source bytes at this path; optimized output is separate.",
       "original": {
-        "bytes": 571558,
-        "sha256": "a7bc225c86bf6e8b4ce9d2c1e7ff0ff8bb3b690db94e99b5554069a8314fd187",
+        "bytes": 352672,
+        "sha256": "e08ff5bb24e75a61604da2bbdba9669c139c53210127536a1df9f37e983ba3a6",
         "metadata": {
           "width": 1024,
           "height": 1024,
@@ -640,9 +640,9 @@
         }
       },
       "output": {
-        "path": "./assets/optimized/cast-v2/mad_scientist.webp",
-        "bytes": 99976,
-        "sha256": "9144e14ad1282bea2b8a0a4d1e5f668516c00b0abcf73652703086827dabbba3",
+        "path": "./assets/optimized/cast-expansion-20261209/mad_scientist.webp",
+        "bytes": 62012,
+        "sha256": "96870d9d67ba94261373c1e16ead6a134d760c0c437d3211e94fbc16b428777b",
         "metadata": {
           "width": 640,
           "height": 640,
@@ -654,7 +654,7 @@
     },
     {
       "id": "atlas:unit-crystal_dancer",
-      "source": "./assets/cast-v2/crystal_dancer.webp",
+      "source": "./assets/cast-expansion-20261209/crystal_dancer.webp",
       "profile": "unit",
       "uses": [
         "window.__ASTRA_ASSETS__.unit-crystal_dancer; combat renderer / stage UI",
@@ -663,8 +663,8 @@
       ],
       "retention": "Preserve source bytes at this path; optimized output is separate.",
       "original": {
-        "bytes": 802018,
-        "sha256": "263b8bb8e85ddd7eed4a3087ff029a736366ee9b4643511ef4d44d4d7e33dc6b",
+        "bytes": 470172,
+        "sha256": "0c9ea6d4e725b2a48080de5b7e26d237f3555330cf94fb50d50b6a663ee50492",
         "metadata": {
           "width": 1024,
           "height": 1024,
@@ -673,9 +673,9 @@
         }
       },
       "output": {
-        "path": "./assets/optimized/cast-v2/crystal_dancer.webp",
-        "bytes": 154232,
-        "sha256": "cdee03c94b31ad60ccb4d91fed5a7a382a785e298b72cb88e4feff495ee1fca4",
+        "path": "./assets/optimized/cast-expansion-20261209/crystal_dancer.webp",
+        "bytes": 83164,
+        "sha256": "6fe4f79571e50e1af1bf0b6a5d3434eb8f4f47dfd6b7ac083cd60cb5ae034eff",
         "metadata": {
           "width": 640,
           "height": 640,
@@ -720,7 +720,7 @@
     },
     {
       "id": "atlas:unit-marshmallow",
-      "source": "./assets/cast-v2/marshmallow.webp",
+      "source": "./assets/cast-expansion-20261209/marshmallow.webp",
       "profile": "unit",
       "uses": [
         "window.__ASTRA_ASSETS__.unit-marshmallow; combat renderer / stage UI",
@@ -729,8 +729,8 @@
       ],
       "retention": "Preserve source bytes at this path; optimized output is separate.",
       "original": {
-        "bytes": 871906,
-        "sha256": "cbbcff86a4b432698727b003c4aa26eeb56bf2317d41b0bb6642f87571e979a9",
+        "bytes": 580782,
+        "sha256": "4a0e54739eb010dc10717771c7f5525001db60145dda33149160638d437b20c8",
         "metadata": {
           "width": 1024,
           "height": 1024,
@@ -739,9 +739,9 @@
         }
       },
       "output": {
-        "path": "./assets/optimized/cast-v2/marshmallow.webp",
-        "bytes": 163800,
-        "sha256": "414eb06f4b29632307f2274643f725e405bce97f5f84ea2bb9b6ae3b7770638a",
+        "path": "./assets/optimized/cast-expansion-20261209/marshmallow.webp",
+        "bytes": 99306,
+        "sha256": "93b44018a053105bd5e6d1cd8f224737e13b42dee758cd849f57dc1370893f22",
         "metadata": {
           "width": 640,
           "height": 640,
@@ -786,7 +786,7 @@
     },
     {
       "id": "atlas:unit-silent_librarian",
-      "source": "./assets/cast-v2/silent_librarian.webp",
+      "source": "./assets/cast-expansion-20261209/silent_librarian.webp",
       "profile": "unit",
       "uses": [
         "window.__ASTRA_ASSETS__.unit-silent_librarian; combat renderer / stage UI",
@@ -795,8 +795,8 @@
       ],
       "retention": "Preserve source bytes at this path; optimized output is separate.",
       "original": {
-        "bytes": 527534,
-        "sha256": "a07a10f13a2a4dcaeeb11fd2e359f174958790cc2bac1c64a016d73967a23e66",
+        "bytes": 347320,
+        "sha256": "771d046431eda1fd3b5c407c1dc44a8ee29ec0d1a7deeba3fe0985475ea16f1c",
         "metadata": {
           "width": 1024,
           "height": 1024,
@@ -805,9 +805,9 @@
         }
       },
       "output": {
-        "path": "./assets/optimized/cast-v2/silent_librarian.webp",
-        "bytes": 89670,
-        "sha256": "d9d8b9a1577726e46fc9f409ef9ea4a28b2c9e77d8fa98385c386fce475963fa",
+        "path": "./assets/optimized/cast-expansion-20261209/silent_librarian.webp",
+        "bytes": 59764,
+        "sha256": "5381ab85b39f3d2243360ffe0cb35a8363e907fa7dd544aba73d398273c1cbaf",
         "metadata": {
           "width": 640,
           "height": 640,
@@ -7304,11 +7304,11 @@
     },
     {
       "id": "portrait:marshmallow",
-      "source": "./assets/cast-v2/marshmallow.webp",
+      "source": "./assets/cast-expansion-20261209/marshmallow.webp",
       "profile": "portrait",
       "crop": {
-        "left": 152,
-        "top": 33,
+        "left": 131,
+        "top": 90,
         "width": 250,
         "height": 250
       },
@@ -7316,11 +7316,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; collection / party / summon"
       ],
-      "sourceSha256": "cbbcff86a4b432698727b003c4aa26eeb56bf2317d41b0bb6642f87571e979a9",
+      "sourceSha256": "4a0e54739eb010dc10717771c7f5525001db60145dda33149160638d437b20c8",
       "output": {
         "path": "./assets/optimized/ui/portraits/marshmallow.webp",
-        "bytes": 26024,
-        "sha256": "b0809ae59b6c54f2eba3e1c59902eca1e29094bb524af568766dc1037922aa75",
+        "bytes": 23844,
+        "sha256": "1975eb2f7aeb8040aab50ee8747e490a4e2fa3d10f538cdfcae4f7f44bd6aec7",
         "metadata": {
           "width": 240,
           "height": 240,
@@ -7331,7 +7331,7 @@
     },
     {
       "id": "figure:marshmallow",
-      "source": "./assets/cast-v2/marshmallow.webp",
+      "source": "./assets/cast-expansion-20261209/marshmallow.webp",
       "profile": "figure",
       "crop": {
         "left": 0,
@@ -7343,11 +7343,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; home / details / cut-in / results"
       ],
-      "sourceSha256": "cbbcff86a4b432698727b003c4aa26eeb56bf2317d41b0bb6642f87571e979a9",
+      "sourceSha256": "4a0e54739eb010dc10717771c7f5525001db60145dda33149160638d437b20c8",
       "output": {
         "path": "./assets/optimized/ui/figures/marshmallow.webp",
-        "bytes": 96874,
-        "sha256": "fae5dd022464a837d45e8105b0fc3c53411c36883e91adb52640835d337c896a",
+        "bytes": 59050,
+        "sha256": "0776f18bd6c2b08fbe13b8dd0a19118c658415fbcd2ec757c55fb1d3af33284d",
         "metadata": {
           "width": 512,
           "height": 512,
@@ -7412,11 +7412,11 @@
     },
     {
       "id": "portrait:silent_librarian",
-      "source": "./assets/cast-v2/silent_librarian.webp",
+      "source": "./assets/cast-expansion-20261209/silent_librarian.webp",
       "profile": "portrait",
       "crop": {
-        "left": 128,
-        "top": 70,
+        "left": 131,
+        "top": 99,
         "width": 250,
         "height": 250
       },
@@ -7424,11 +7424,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; collection / party / summon"
       ],
-      "sourceSha256": "a07a10f13a2a4dcaeeb11fd2e359f174958790cc2bac1c64a016d73967a23e66",
+      "sourceSha256": "771d046431eda1fd3b5c407c1dc44a8ee29ec0d1a7deeba3fe0985475ea16f1c",
       "output": {
         "path": "./assets/optimized/ui/portraits/silent_librarian.webp",
-        "bytes": 22282,
-        "sha256": "45f542c8512efbb0cd96a8968bb1707f0e9a22cc71a9e2c3a76e1651db80c8e3",
+        "bytes": 20712,
+        "sha256": "0026285344f141c4f33fdb1a909e26e7ba73b26ef6c7e21c12f38b02ec4ed29b",
         "metadata": {
           "width": 240,
           "height": 240,
@@ -7439,7 +7439,7 @@
     },
     {
       "id": "figure:silent_librarian",
-      "source": "./assets/cast-v2/silent_librarian.webp",
+      "source": "./assets/cast-expansion-20261209/silent_librarian.webp",
       "profile": "figure",
       "crop": {
         "left": 0,
@@ -7451,11 +7451,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; home / details / cut-in / results"
       ],
-      "sourceSha256": "a07a10f13a2a4dcaeeb11fd2e359f174958790cc2bac1c64a016d73967a23e66",
+      "sourceSha256": "771d046431eda1fd3b5c407c1dc44a8ee29ec0d1a7deeba3fe0985475ea16f1c",
       "output": {
         "path": "./assets/optimized/ui/figures/silent_librarian.webp",
-        "bytes": 51012,
-        "sha256": "6e1db71277f9b40462630138a7a854cd061c5e4e347b76d7365341e99496cdd0",
+        "bytes": 33624,
+        "sha256": "1aa28b528c85b486fb87e006165daeb570f31b2e336a05d7ea18361cfcfbb2c9",
         "metadata": {
           "width": 512,
           "height": 512,
@@ -8060,11 +8060,11 @@
     },
     {
       "id": "portrait:mad_scientist",
-      "source": "./assets/cast-v2/mad_scientist.webp",
+      "source": "./assets/cast-expansion-20261209/mad_scientist.webp",
       "profile": "portrait",
       "crop": {
-        "left": 128,
-        "top": 38,
+        "left": 129,
+        "top": 99,
         "width": 250,
         "height": 250
       },
@@ -8072,11 +8072,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; collection / party / summon"
       ],
-      "sourceSha256": "a7bc225c86bf6e8b4ce9d2c1e7ff0ff8bb3b690db94e99b5554069a8314fd187",
+      "sourceSha256": "e08ff5bb24e75a61604da2bbdba9669c139c53210127536a1df9f37e983ba3a6",
       "output": {
         "path": "./assets/optimized/ui/portraits/mad_scientist.webp",
-        "bytes": 26902,
-        "sha256": "c8d0b15a48bd69808c704b440b6a0d2fd75eff82e0e5decfa7a41aeaf3b202ab",
+        "bytes": 23622,
+        "sha256": "0c8f65a422ad10090554c05cbf041b6a8b277677220fa6e4945a4f061a4fe37c",
         "metadata": {
           "width": 240,
           "height": 240,
@@ -8087,7 +8087,7 @@
     },
     {
       "id": "figure:mad_scientist",
-      "source": "./assets/cast-v2/mad_scientist.webp",
+      "source": "./assets/cast-expansion-20261209/mad_scientist.webp",
       "profile": "figure",
       "crop": {
         "left": 0,
@@ -8099,11 +8099,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; home / details / cut-in / results"
       ],
-      "sourceSha256": "a7bc225c86bf6e8b4ce9d2c1e7ff0ff8bb3b690db94e99b5554069a8314fd187",
+      "sourceSha256": "e08ff5bb24e75a61604da2bbdba9669c139c53210127536a1df9f37e983ba3a6",
       "output": {
         "path": "./assets/optimized/ui/figures/mad_scientist.webp",
-        "bytes": 52892,
-        "sha256": "790fb81e6a40b0168f3a71c7fce9d30d137d9b9f60e1409b982fbb083819d598",
+        "bytes": 33604,
+        "sha256": "196f8887e76fb5a7644d56f1a7d7fa04a7fe2301f98511b50ce8018d70d0dcf3",
         "metadata": {
           "width": 512,
           "height": 512,
@@ -8114,11 +8114,11 @@
     },
     {
       "id": "portrait:crystal_dancer",
-      "source": "./assets/cast-v2/crystal_dancer.webp",
+      "source": "./assets/cast-expansion-20261209/crystal_dancer.webp",
       "profile": "portrait",
       "crop": {
-        "left": 131,
-        "top": 66,
+        "left": 124,
+        "top": 97,
         "width": 250,
         "height": 250
       },
@@ -8126,11 +8126,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; collection / party / summon"
       ],
-      "sourceSha256": "263b8bb8e85ddd7eed4a3087ff029a736366ee9b4643511ef4d44d4d7e33dc6b",
+      "sourceSha256": "0c9ea6d4e725b2a48080de5b7e26d237f3555330cf94fb50d50b6a663ee50492",
       "output": {
         "path": "./assets/optimized/ui/portraits/crystal_dancer.webp",
-        "bytes": 32340,
-        "sha256": "14395619e61c74c0d1f7a6e12be5177209cb2ba7b46fa9f8aefddf6bb01c778b",
+        "bytes": 22888,
+        "sha256": "4bb7a3d147f824711aa37f18d991d81b28445ef05eeb98c8b1b43388ddc59844",
         "metadata": {
           "width": 240,
           "height": 240,
@@ -8141,7 +8141,7 @@
     },
     {
       "id": "figure:crystal_dancer",
-      "source": "./assets/cast-v2/crystal_dancer.webp",
+      "source": "./assets/cast-expansion-20261209/crystal_dancer.webp",
       "profile": "figure",
       "crop": {
         "left": 0,
@@ -8153,11 +8153,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; home / details / cut-in / results"
       ],
-      "sourceSha256": "263b8bb8e85ddd7eed4a3087ff029a736366ee9b4643511ef4d44d4d7e33dc6b",
+      "sourceSha256": "0c9ea6d4e725b2a48080de5b7e26d237f3555330cf94fb50d50b6a663ee50492",
       "output": {
         "path": "./assets/optimized/ui/figures/crystal_dancer.webp",
-        "bytes": 92108,
-        "sha256": "76a8c18b1325abc71de225c2ef9faa05ff6e050748645b57b8854b9b82314401",
+        "bytes": 48426,
+        "sha256": "04c58c721d75ae79100bbca787ca20546e0d153e4af29d053810accc05755423",
         "metadata": {
           "width": 512,
           "height": 512,
@@ -8708,11 +8708,11 @@
     },
     {
       "id": "portrait:gumiho",
-      "source": "./assets/cast-v2/gumiho.webp",
+      "source": "./assets/cast-expansion-20261209/gumiho.webp",
       "profile": "portrait",
       "crop": {
-        "left": 124,
-        "top": 61,
+        "left": 131,
+        "top": 87,
         "width": 250,
         "height": 250
       },
@@ -8720,11 +8720,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; collection / party / summon"
       ],
-      "sourceSha256": "9135379c8a96c684ec0cfc05811adee182e00c160b25b0067d1b2c757a7d1539",
+      "sourceSha256": "4f8da9c4200ef9ad5a5e7dba7fd887cf1b1e53e978d8b10f49f8a5ff4a65c0bd",
       "output": {
         "path": "./assets/optimized/ui/portraits/gumiho.webp",
-        "bytes": 20342,
-        "sha256": "46dcb1d559a8be4c0f5483ed25403970b69453d0cb71d061b16d480a48bcd68c",
+        "bytes": 17672,
+        "sha256": "693a3ce68ad91be6b972e2c315231374850ede39c374d8dc09227b5eba1d6239",
         "metadata": {
           "width": 240,
           "height": 240,
@@ -8735,7 +8735,7 @@
     },
     {
       "id": "figure:gumiho",
-      "source": "./assets/cast-v2/gumiho.webp",
+      "source": "./assets/cast-expansion-20261209/gumiho.webp",
       "profile": "figure",
       "crop": {
         "left": 0,
@@ -8747,11 +8747,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; home / details / cut-in / results"
       ],
-      "sourceSha256": "9135379c8a96c684ec0cfc05811adee182e00c160b25b0067d1b2c757a7d1539",
+      "sourceSha256": "4f8da9c4200ef9ad5a5e7dba7fd887cf1b1e53e978d8b10f49f8a5ff4a65c0bd",
       "output": {
         "path": "./assets/optimized/ui/figures/gumiho.webp",
-        "bytes": 67102,
-        "sha256": "bfb3bcd04eec7712e9fb1d092cd1197503922205a548ac9ffb86eec85b4ce1ed",
+        "bytes": 45620,
+        "sha256": "918ce2b2f5ca44431edc07b41be769f33ddac7680d0471780d303af14d698755",
         "metadata": {
           "width": 512,
           "height": 512,
@@ -8762,11 +8762,11 @@
     },
     {
       "id": "portrait:archangel",
-      "source": "./assets/cast-v2/archangel.webp",
+      "source": "./assets/cast-expansion-20261209/archangel.webp",
       "profile": "portrait",
       "crop": {
-        "left": 141,
-        "top": 69,
+        "left": 131,
+        "top": 97,
         "width": 250,
         "height": 250
       },
@@ -8774,11 +8774,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; collection / party / summon"
       ],
-      "sourceSha256": "abded146b0a08151119fcabaee09939c36c811a9daff45951737e6f8609f57e1",
+      "sourceSha256": "eaa63461765f11bce7f681975297485c02dc8a237959ddc2e0488835dca03c1c",
       "output": {
         "path": "./assets/optimized/ui/portraits/archangel.webp",
-        "bytes": 23226,
-        "sha256": "a91215e6e0280abf44c0f69ec542f7d0f5b376b91c60d23c7e1f5a9b8c352734",
+        "bytes": 26782,
+        "sha256": "3235f10bc92936ecb6568974883020f86360edfac9b50374fbbe8126af07fbad",
         "metadata": {
           "width": 240,
           "height": 240,
@@ -8789,7 +8789,7 @@
     },
     {
       "id": "figure:archangel",
-      "source": "./assets/cast-v2/archangel.webp",
+      "source": "./assets/cast-expansion-20261209/archangel.webp",
       "profile": "figure",
       "crop": {
         "left": 0,
@@ -8801,11 +8801,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; home / details / cut-in / results"
       ],
-      "sourceSha256": "abded146b0a08151119fcabaee09939c36c811a9daff45951737e6f8609f57e1",
+      "sourceSha256": "eaa63461765f11bce7f681975297485c02dc8a237959ddc2e0488835dca03c1c",
       "output": {
         "path": "./assets/optimized/ui/figures/archangel.webp",
-        "bytes": 43742,
-        "sha256": "48fe90bcab6410d960da1574d01a514ce1503868387e0b1c7674d12005aa0fcc",
+        "bytes": 45132,
+        "sha256": "b7dc4d9ef5a69a791c7c91032075c2c85f0b34e9cda8ff5441e2a7fbe3d7a06c",
         "metadata": {
           "width": 512,
           "height": 512,
@@ -9410,11 +9410,11 @@
     },
     {
       "id": "portrait:victoria",
-      "source": "./assets/cast-v2/victoria.webp",
+      "source": "./assets/cast-expansion-20261209/victoria.webp",
       "profile": "portrait",
       "crop": {
-        "left": 125,
-        "top": 58,
+        "left": 131,
+        "top": 90,
         "width": 250,
         "height": 250
       },
@@ -9422,11 +9422,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; collection / party / summon"
       ],
-      "sourceSha256": "9d91163cd13dd3ec73f0219555d79637f2319f5c5c5c65b6f6f7e47aafeb48ed",
+      "sourceSha256": "8b55320bfafdcbaa1619d514c4eaaa8e9a6cf2a6abf1547b1effb18a4ea8571b",
       "output": {
         "path": "./assets/optimized/ui/portraits/victoria.webp",
-        "bytes": 40888,
-        "sha256": "aa115c4bf04c99a3ae1e695316b4ef39f8d69a6f96ed856f7475e96e9ab7107e",
+        "bytes": 32468,
+        "sha256": "b18bf7e90aac9ba846ce2d3dc102dc933065f550bbcd2ba28720644fb0605a49",
         "metadata": {
           "width": 240,
           "height": 240,
@@ -9437,7 +9437,7 @@
     },
     {
       "id": "figure:victoria",
-      "source": "./assets/cast-v2/victoria.webp",
+      "source": "./assets/cast-expansion-20261209/victoria.webp",
       "profile": "figure",
       "crop": {
         "left": 0,
@@ -9449,11 +9449,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; home / details / cut-in / results"
       ],
-      "sourceSha256": "9d91163cd13dd3ec73f0219555d79637f2319f5c5c5c65b6f6f7e47aafeb48ed",
+      "sourceSha256": "8b55320bfafdcbaa1619d514c4eaaa8e9a6cf2a6abf1547b1effb18a4ea8571b",
       "output": {
         "path": "./assets/optimized/ui/figures/victoria.webp",
-        "bytes": 100044,
-        "sha256": "500889a643c71ee32861fb1c66667275e1686969f1bf7368f3660de3c762f3c8",
+        "bytes": 65566,
+        "sha256": "01915bfa075e865e7e8d06de4a36fce442101d20ddb990d23e7257c31785d493",
         "metadata": {
           "width": 512,
           "height": 512,
@@ -9518,11 +9518,11 @@
     },
     {
       "id": "portrait:sakura",
-      "source": "./assets/cast-v2/sakura.webp",
+      "source": "./assets/cast-expansion-20261209/sakura.webp",
       "profile": "portrait",
       "crop": {
-        "left": 124,
-        "top": 82,
+        "left": 131,
+        "top": 89,
         "width": 250,
         "height": 250
       },
@@ -9530,11 +9530,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; collection / party / summon"
       ],
-      "sourceSha256": "1f80472041f4917555ce2fe9569d2b01e8dbb525d506e1e5f273c21baaada03a",
+      "sourceSha256": "60708ff0d2921d298d114bd099da65f9f03ed0ae2d437c0367de577da0390d3e",
       "output": {
         "path": "./assets/optimized/ui/portraits/sakura.webp",
-        "bytes": 28152,
-        "sha256": "e09d4d3e6d2fd481d60c1be410ca67f3aa1ba943c80123f484489a20de6d82ee",
+        "bytes": 24208,
+        "sha256": "cd59fea05e25db2d517295c66ff41f172558d0b6d32e7984a9db97e679f8f500",
         "metadata": {
           "width": 240,
           "height": 240,
@@ -9545,7 +9545,7 @@
     },
     {
       "id": "figure:sakura",
-      "source": "./assets/cast-v2/sakura.webp",
+      "source": "./assets/cast-expansion-20261209/sakura.webp",
       "profile": "figure",
       "crop": {
         "left": 0,
@@ -9557,11 +9557,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; home / details / cut-in / results"
       ],
-      "sourceSha256": "1f80472041f4917555ce2fe9569d2b01e8dbb525d506e1e5f273c21baaada03a",
+      "sourceSha256": "60708ff0d2921d298d114bd099da65f9f03ed0ae2d437c0367de577da0390d3e",
       "output": {
         "path": "./assets/optimized/ui/figures/sakura.webp",
-        "bytes": 66444,
-        "sha256": "99e0d5b4afd7cc70bc94fb1e8bc6d1b141a1f3baa2739cf17be9e7d84a73c7f6",
+        "bytes": 50366,
+        "sha256": "92f210b9535f8e99e51d2d5a48c387cb1019330568680c6431ffe4039737e280",
         "metadata": {
           "width": 512,
           "height": 512,

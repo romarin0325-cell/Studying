@@ -19,7 +19,7 @@ const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..')
 const UNIT_FILES=new Map(Object.entries(ASSET_PATHS).filter(([id])=>id.startsWith('unit-')).map(([id,source])=>[id.slice(5),path.resolve(repo,'defense_expansion',source)]));
 // These silhouettes put warm props, halos or hair on the skin-colour centroid's front side.
 // Their two profile cells were reviewed visually and still pass the independent mirror-shape check.
-export const CHECKED_BY_EYE=Object.freeze(['ancient_soul','behemoth','blessing_tail','dainichi_nyorai','queen','toffee_apple','venom','victoria']);
+export const CHECKED_BY_EYE=Object.freeze(['ancient_soul','archangel','behemoth','blessing_tail','dainichi_nyorai','queen','toffee_apple','venom','victoria']);
 // Gold horns/wings satisfy the skin colour threshold. Measure inside the reviewed anatomical
 // head ellipses, and sample cheeks below the horn line, not the top-half alpha silhouette.
 // Coordinates are frozen in docs/art/gold-dragon-20261029/sd/packing.json; no image is resized.
