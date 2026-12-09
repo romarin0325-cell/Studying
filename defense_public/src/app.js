@@ -1083,9 +1083,15 @@ function showArrival({part=false,unlocked=[]}={}){
   document.querySelectorAll('#sheet .reveal-card').forEach((node,i)=>revealTimers.push(setTimeout(()=>{if(modal!=='arrival'||!node.isConnected||node.closest('.skip'))return;const c=centerOf(node);burst(c.x,c.y,{count:18,spread:110,size:14,duration:900,color:'#ffe08a'});},(ids.length===1?1250:1150+i*120)+180)));
 }
 // Part two opens when part one is cleared: the dawn sky rises over the dawn greenhouse and each newly opened thing is dealt in as a row.
+// The hard tier opens with part two. Name only the challenge modes already open; '부터' says the rest follow when they open.
+const HARD_MODES=[['draft','유성 드래프트'],['monthly','만월 토벌전'],['event','이벤트']];
+function hardModesLine(){
+  const open=HARD_MODES.filter(([id])=>UNLOCKS[id]<=PART_STAGES).map(([,name])=>name);
+  return `${open.join('·')}${open.length<HARD_MODES.length?'부터 고르는':'의'} 새 난이도`;
+}
 function showPartOpen(){
   const late=lateNew().length,sparks=Array.from({length:14},(_,i)=>`<i class="po-spark" style="--i:${i};--x:${(i*37+11)%100}%;--y:${(i*53+7)%62}%"></i>`).join('');
-  const rows=[['adventure','새벽의 별길',`스테이지 ${PARTS[1].first}–${PARTS[1].last}`],['garden','새벽 온실','치명타 확률 · 치명타 피해 화단'],...(TIERS.hard.unlock===PART_STAGES?[['crown',`도전 ${TIERS.hard.name}`,'드래프트·토벌·이벤트의 새 난이도']]:[]),...(late&&LATE_UNLOCK_STAGE>=PART_STAGES?[['summon',`신규 동료 ${late}명`,'별빛 소환에 합류']]:[])];
+  const rows=[['adventure','새벽의 별길',`스테이지 ${PARTS[1].first}–${PARTS[1].last}`],['garden','새벽 온실','치명타 확률 · 치명타 피해 화단'],...(TIERS.hard.unlock===PART_STAGES?[['crown',`도전 ${TIERS.hard.name}`,hardModesLine()]]:[]),...(late&&LATE_UNLOCK_STAGE>=PART_STAGES?[['summon',`신규 동료 ${late}명`,'별빛 소환에 합류']]:[])];
   show('새벽의 별길이 열렸어요',`스테이지 ${PART_STAGES} 클리어`,`<div class="part-open"><div class="po-sky" aria-hidden="true"><i class="po-rays"></i><i class="po-sun"></i>${sparks}</div><div class="po-head"><p class="po-kicker">PART 2</p><p class="po-title">새벽의 별길</p><p class="po-sub">STAGE ${PARTS[1].first} – ${PARTS[1].last}</p></div><ul class="po-list">${rows.map(([ic,b,s],i)=>`<li style="--i:${i}"><span class="po-ic">${icon(ic)}</span><span><b>${b}</b><small>${s}</small></span></li>`).join('')}</ul></div>`,
     '<div class="dialog-buttons"><button class="secondary" data-action="close">확인</button><button class="primary" data-action="go-dawn">새벽 온실 보기</button></div>','arrival');
   sound.reveal?.('UR');

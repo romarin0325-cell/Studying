@@ -607,7 +607,7 @@ try{
   const gauge=createProfile(NOW);gauge.pity.normal=TUNING.pity.normal;const pity=await boot(390,844,gauge);await nav(pity.page,'소환');
   await pity.page.locator('.pity-chip.full').click();await pity.page.locator('[data-pity-pick="queen"]').click();await pity.page.locator('[data-action="pity-claim"]').click();
   assert.equal((await profile(pity.page)).heroes.queen.owned,true);assert.equal((await profile(pity.page)).pity.normal,0);assert.equal(await pity.page.locator('.reveal-grid .hero-card').count(),1);await shot(pity.page,'pity-exchange',390,844);await pity.context.close();
-  const sent=NOW-HOUR,returned=createProfile(sent);returned.cleared=9;returned.heroes.queen.owned=true;
+  const sent=NOW-HOUR,returned=createProfile(sent);returned.cleared=10;returned.heroes.queen.owned=true;
   const leaving=command(returned,'dispatch',{slot:0,id:'queen'},sent);assert.ok(leaving.ok,leaving.message);returned.clockAt=NOW;
   const claim=await boot(390,844,returned);await nav(claim.page,'정원');
   await claim.page.locator('.slot.ready[data-dispatch-slot="0"]').click();assert.equal((await profile(claim.page)).dispatches.length,0);
