@@ -17,7 +17,7 @@
 // The engine still resolves damage at its own moment (instantly at the cast, or at the finisher's impact). These sequences say
 // when each target is struck on screen (plan); Renderer holds the cast's numbers, deaths and HP bars until then.
 import {HERO,TRANSFORM_ART} from '../content.js';
-import {cellPoint,cellAt,pathPoint,PATH_LENGTH,unitForm,attackDirection} from './engine.js';
+import {cellPoint,cellAt,pathPoint,PATH,PATH_LENGTH,unitForm,attackDirection} from './engine.js';
 
 export const KIT=Object.freeze({blade:0,crescent:1,ring:2,mist:3,shard:4,flare:5,petal:6,spikes:7,spike:8,moon:9,rime:10,shatter:11});
 export const SWEET=Object.freeze({shortcake:0,macarons:1,pudding:2,parfait:3,donut:4,cupcake:5,stand:6,strawberry:7,bow:8,cotton:9,macaron:10,stardust:11});
@@ -1454,12 +1454,162 @@ const sakura={
   },
 };
 
+// Soul Harvest: siphon the marks already on each enemy into the crown, then
+// release one light column per enemy at the same instant.
+const SOUL_STRIKE=.96;
+const ancientSoul={
+  life:()=>1.8,
+  plan(fx,skill){
+    skill.ur={seed:(skill.uid||1)*8.03};
+    return new Map((skill.targets||[]).map(p=>[p.uid,SOUL_STRIKE]));
+  },
+  body(fx,skill,age){
+    if(fx.reduced)return null;
+    const lift=easeOut(span(age,.13,.65))*(1-span(age,SOUL_STRIKE,1.37));
+    return {dy:-12*lift,angle:-.073*lift,squash:1+.047*lift};
+  },
+  field(fx,skill,age){
+    const night=span(age,.08,.37)*(1-span(age,1.32,1.8));
+    vignette(fx,360,420,87,582,'#160927',night*(fx.reduced?.28:.52));
+    wash(fx,'#251240',night*.26,'source-over');
+    const gather=easeOut(span(age,.24,.84)),release=span(age,.82,.98),out=1-span(age,1.08,1.59);
+    const x=360,y=405,size=448;
+    fx.glow('rays','#c39cff',x,y,size*1.12*gather,night*.46*out,age*.4);
+    if(gather>0)fx.ultimate('ancient_soul',x,y,size*(.62+.38*gather),undefined,0,gather*out*.73);
+    kit2(fx,KIT2.crown,'gold',x,y+25,177+66*gather,93+46*gather,-.03,out*gather*.71,'source-over');
+    kit(fx,KIT.ring,'moon',x,y+64,157+105*release,52,0,gather*out*.75);
+    for(const side of [-1,0,1]){
+      const h=(side?89:126)+release*39;
+      kit3(fx,KIT3.flame,side?'moon':'gold',x+side*58*gather,y-14-h*.32,78,h,side*.25,night*gather*out*.9);
+    }
+    const hit=span(age,SOUL_STRIKE,SOUL_STRIKE+.12),a=(1-span(age,1.06,1.48))*hit;
+    if(a<=0)return;
+    for(const q of skill.targets||[]){
+      const p=fx.point(q.uid,q),h=(70+Math.min(q.count||0,4)*20)*easeOut(hit);
+      kitStanding(fx,KIT2.pillar,'moon',p.x,p.y+4,76,h/76,1,0,a*.89,'lighter','ur-kit2');
+      kitStanding(fx,KIT3.flame,'holy',p.x,p.y+2,57,h*.87/57,1,0,a*.84,'lighter','ur-kit3');
+      kit(fx,KIT.ring,'gold',p.x,p.y+4,71,24,0,a*.64);
+    }
+  },
+  over(fx,skill,age){
+    const {seed}=skill.ur,o=skill.origin;
+    const charge=span(age,.1,.3)*(1-span(age,.66,1.01));
+    for(const side of [-1,1])kit3(fx,KIT3.flame,'moon',o.x+side*29,o.y-72-13*charge,31,54,side*.28,charge*.85);
+    for(const [i,q] of (skill.targets||[]).entries()){
+      const p=fx.point(q.uid,q);
+      const early=span(age,.08,.15)*(1-span(age,.17,.26));
+      kit(fx,KIT.flare,'pale',p.x,p.y-14,34,undefined,0,early*.7);
+      const n=Math.min(q.count||0,fx.reduced?2:4);
+      for(let j=0;j<n;j++){
+        const k=span(age,.18+j*.057+i%4*.012,.8+j*.03);if(k<=0||k>=1)continue;
+        const bend=Math.sin(k*Math.PI),drift=(hash(seed,i*4+j)-.5)*124;
+        const x=lerp(p.x,336+16*j,k)+bend*drift,y=lerp(p.y-10,360,k)-bend*(47+j*14);
+        kit3(fx,KIT3.flame,j%2?'gold':'moon',x,y,18+j*3,35+j*4,-drift*.008,bell(k)*.93);
+        if(!fx.reduced)kit(fx,KIT.flare,'pale',x,y+13,13,undefined,0,bell(k)*.7);
+      }
+      const z=age-SOUL_STRIKE;
+      if(z>=0&&z<.36){
+        const a=1-span(z,.05,.35);
+        kit(fx,KIT.flare,'holy',p.x,p.y-17,61,undefined,0,a*.92);
+        if(!fx.reduced)for(const side of [-1,1])kit(fx,KIT.shard,'moon',p.x+side*(16+z*91),p.y-23-z*106,19,24,side+z*6,a*.84);
+      }
+    }
+  },
+};
+
+const TIDE_START=.76,TIDE_CROSS=.32;
+const tideHit=x=>TIDE_START+clamp01(x/720)*TIDE_CROSS;
+function roadDistance(point){
+  // pathPoint's angle distinguishes the entry and exit at the shared corner.
+  let travelled=0;
+  for(let i=1;i<PATH.length;i++){
+    const [ax,ay]=PATH[i-1],[bx,by]=PATH[i],dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy);
+    if(Math.atan2(dy,dx)===point.angle)return travelled+((point.x-ax)*dx+(point.y-ay)*dy)/len;
+    travelled+=len;
+  }
+  return undefined;
+}
+
+const deepLord={
+  life:()=>1.9,
+  plan(fx,skill){
+    const targets=skill.targets||[],moves=[];
+    for(const p of targets){
+      if(!p.empowered||!p.from)continue;
+      const from=roadDistance(p.from);
+      if(from!==undefined)moves.push({uid:p.uid,from,delay:tideHit(p.x),dur:.27,ease:easeOut});
+    }
+    skill.ur={moves,seed:(skill.uid||1)*3.19};
+    return new Map(targets.map(p=>[p.uid,tideHit(p.x)]));
+  },
+  field(fx,skill,age){
+    const ctx=fx.ctx,{seed}=skill.ur,x=360,y=405;
+    const level=easeOut(span(age,.12,.61))*(1-span(age,1.3,1.9));
+    const waterline=780-571*level;
+    if(level>0){
+      const g=ctx.createLinearGradient(0,waterline,0,780);
+      g.addColorStop(0,'#58cfc20b');g.addColorStop(.22,'#17617671');g.addColorStop(1,'#0b1c50ab');
+      ctx.save();ctx.globalAlpha*=fx.reduced?.57:.82;ctx.fillStyle=g;ctx.fillRect(0,waterline,720,780-waterline);ctx.restore();
+      for(let i=0;i<(fx.reduced?2:7);i++){
+        const px=hash(seed,i)*720,py=waterline+71+hash(seed,i+4)*270;
+        kit(fx,KIT.shatter,'dream',px+Math.sin(age*3+i)*39,py,126+i*13,74,i*.63,.32*level);
+      }
+      for(let i=0;i<(fx.reduced?5:16);i++){
+        const rise=(hash(seed,i+10)+age*.69)%1,px=hash(seed,i+19)*698+11;
+        kit(fx,KIT.ring,'dream',px+Math.sin(rise*7+i)*14,780-rise*(780-waterline),9+hash(seed,i+22)*19,undefined,0,bell(rise)*.78*level);
+      }
+    }
+    const open=easeOut(span(age,.29,.71)),sigil=span(age,.18,.38)*(1-span(age,1.08,1.61));
+    fx.glow('rays','#73e6df',x,y,492*open,sigil*.38,age*.39);
+    kit2(fx,KIT2.circle,'dream',x,y,291,223,age*.5,sigil*.76);
+    kit2(fx,KIT2.hourglass,'comet',x,y,133,161,span(age,.24,.64)*Math.PI,sigil*(1-open*.68),'source-over');
+    kit3(fx,KIT3.star,'holy',x+43,y-53,19,undefined,age*3,sigil*(1-open)*.74);
+    if(open>0){
+      ctx.save();ctx.beginPath();ctx.ellipse(x,y,224,47+103*open,0,0,Math.PI*2);ctx.clip();
+      fx.ultimate('deep_lord',x,y,448,undefined,0,sigil*open*.88);ctx.restore();
+      for(const side of [-1,1])kit(fx,KIT.crescent,'dream',x,y+side*(13+39*open),294,128,side<0?0:Math.PI,sigil*open*.55);
+    }
+    const travel=span(age,TIDE_START-.08,TIDE_START+TIDE_CROSS+.13);
+    if(travel>0&&travel<1){
+      const crest=720*(age-TIDE_START)/TIDE_CROSS,a=bell(travel);
+      kit(fx,KIT.mist,'dreamMoon',crest-42,462,274,650,0,a*.67,'source-over');
+      kit3(fx,KIT3.breath,'dream',crest-39,463,560,230,Math.PI/2,a*.82);
+      kit(fx,KIT.crescent,'frost',crest,450,590,155,Math.PI/2,a*.9);
+      kit(fx,KIT.crescent,'comet',crest-68,504,571,185,Math.PI/2,a*.61);
+    }
+  },
+  over(fx,skill,age){
+    const {seed}=skill.ur;
+    for(const q of skill.targets||[]){
+      const p=fx.point(q.uid,q),early=span(age,.08,.14)*(1-span(age,.17,.26));
+      kit(fx,KIT.ring,'dream',p.x,p.y+4,47,26,0,early*.67);
+      const z=age-tideHit(q.x);if(z<0||z>=.76)continue;
+      const a=1-span(z,.17,.69),hit=1-span(z,.05,.32);
+      kit(fx,KIT.flare,'dream',p.x,p.y-14,q.empowered?70:45,undefined,z*2,hit*.83);
+      kit(fx,KIT.crescent,'comet',p.x,p.y-6,q.empowered?104:70,34,-.22,hit*.89);
+      if(q.empowered){
+        for(const side of [-1,1])kit(fx,KIT.crescent,'dream',p.x,p.y+4,97,53,(side<0?Math.PI:0)+z*10,a*.78);
+        for(let i=0;i<(fx.reduced?2:3);i++){
+          const turn=z*9+i*Math.PI*2/3;
+          kit3(fx,KIT3.star,'holy',p.x+Math.cos(turn)*20,p.y-48+Math.sin(turn)*5,16,undefined,z*4,a*.87);
+        }
+      }
+    }
+    const drip=span(age,1.18,1.4)*(1-span(age,1.58,1.9));
+    if(drip>0)for(let i=0;i<(fx.reduced?3:10);i++){
+      const fall=(hash(seed,i+37)+age*1.2)%1;
+      kit(fx,KIT.flare,'dream',106+hash(seed,i+41)*510,301+hash(seed,i+45)*184+fall*102,8,21,0,drip*bell(fall)*.85);
+    }
+  },
+};
+
+
 export const UR_SPECS=Object.freeze({cherry_prince:cherry,luna,frost_witch:frost,harmonious:harmony,jasmine,queen,time_magician:trauma,galaxy_whale:whale,time_ruler:chrono,
-  cinderella,venom,doom,rumi,red_dragon:redDragon,aurora,star_boy:starBoy,behemoth,victoria,sakura});
+  cinderella,venom,doom,rumi,red_dragon:redDragon,aurora,star_boy:starBoy,behemoth,victoria,sakura,ancient_soul:ancientSoul,deep_lord:deepLord});
 const KIT_BOTH=['ur-kit','ur-kit2'],KIT_ALL=['ur-kit','ur-kit2','ur-kit3'],KIT_ONE_THREE=['ur-kit','ur-kit3'];
 const NEEDS=Object.freeze({harmonious:['ur-kit','ur-sweets'],jasmine:KIT_BOTH,queen:KIT_BOTH,time_magician:KIT_BOTH,galaxy_whale:KIT_BOTH,time_ruler:KIT_BOTH,
   cinderella:KIT_ALL,venom:KIT_ONE_THREE,doom:KIT_ALL,rumi:KIT_ALL,red_dragon:KIT_ONE_THREE,aurora:KIT_ALL,star_boy:KIT_ONE_THREE,behemoth:['ur-kit','effects-behemoth'],
-  victoria:['ur-kit','ur-kit2','ur-kit4'],sakura:['ur-kit','ur-kit3','ur-kit4']});
+  victoria:['ur-kit','ur-kit2','ur-kit4'],sakura:['ur-kit','ur-kit3','ur-kit4'], ancient_soul:KIT_ALL,deep_lord:KIT_ALL});
 // A sequence runs only with its art loaded; otherwise the previous visuals stay (same fallback rule as Ragnarok).
 export function urReady(fx,hero){const spec=UR_SPECS[hero];return !!spec&&(NEEDS[hero]||['ur-kit']).every(id=>fx.art?.images?.[id]);}
 export function urSpec(fx,skill){return skill&&skill.kind!=='dream'&&urReady(fx,skill.hero)?UR_SPECS[skill.hero]:null;}

@@ -7,6 +7,7 @@ import {Art,Renderer} from '../src/combat/render.js';
 import {UR_SPECS,DREAM} from '../src/combat/ur-vfx.js';
 import {warmHero,warmUltimates} from '../src/combat/ur-warm.js';
 import {ENTRIES,reviewScene} from '../docs/review/ur-vfx-20261106/scene.js';
+import {arena,castArena,roster} from '../src/lab/model.js';
 
 const noop=()=>{},gradient={addColorStop:noop};
 function canvas(){
@@ -23,8 +24,15 @@ function snapshot(fx,enemies){for(const e of enemies)fx.enemies.set(e.uid,{enemy
 function checked(ctx,fn,label){const before=ctx.depth;assert.doesNotThrow(fn,label);assert.equal(ctx.depth,before,label+' save/restore');}
 
 for(const [hero,spec] of Object.entries(UR_SPECS))test(`${hero}: real cast plans and draws its complete ultimate`,()=>{
-  const entry=ENTRIES.find(e=>e.hero===hero&&e.mode==='skill');assert.ok(entry,'missing review fixture');
-  const scene=reviewScene(entry,{kills:true,twin:true}),fx=new CombatFX(canvas().getContext('2d'),art()),r=view();fx.s=scene.state;snapshot(fx,scene.state.enemies);
+  const entry=ENTRIES.find(e=>e.hero===hero&&e.mode==='skill');
+  let scene;
+  if(entry)scene=reviewScene(entry,{kills:true,twin:true});
+  else{
+    assert.ok(['ancient_soul','deep_lord'].includes(hero),'missing review fixture');
+    const a=arena(roster.find(h=>h.id===hero),{targets:6,rank:3,burn:true,poison:true,slow:true});
+    scene={state:a.s,cast:()=>{assert.ok(castArena(a).ok);return a.s.events;}};
+  }
+  const fx=new CombatFX(canvas().getContext('2d'),art()),r=view();fx.s=scene.state;snapshot(fx,scene.state.enemies);
   warmHero(r,hero,scene.state.deck);fx.urCache=r.fx.urCache;const warmed=new Set(fx.urCache.keys());
   const e=scene.cast().find(e=>e.type==='skill'&&e.hero===hero);assert.ok(e,'missing engine skill event');
   const skill={...e,uid:1};let impacts;checked(fx.ctx,()=>{impacts=spec.plan(fx,skill);},'plan');
@@ -32,6 +40,20 @@ for(const [hero,spec] of Object.entries(UR_SPECS))test(`${hero}: real cast plans
   // Delayed strikes land on a later engine event (Cherry Prince, Aurora, Shooting Star Boy); support casts (Harmonious, Rumi) deal no damage.
   if(impacts==null)assert.ok(['cherry_prince','harmonious','rumi','aurora','star_boy','behemoth','victoria'].includes(hero),'unexpected missing impact map');
   else{assert.ok(impacts instanceof Map);for(const [uid,at] of impacts){assert.ok(Number.isFinite(uid));assert.ok(Number.isFinite(at)&&at>=0&&at<=life,`${uid}: ${at} / ${life}`);}}
+  if(hero==='ancient_soul'){
+    assert.deepEqual([...impacts.keys()],skill.targets.map(p=>p.uid));
+    assert.equal(new Set(impacts.values()).size,1,'columns land together');
+    assert.ok(skill.targets.every(p=>p.count>=3),'real engine debuff counts');
+  }
+  if(hero==='deep_lord'){
+    assert.deepEqual([...impacts.keys()],skill.targets.map(p=>p.uid));
+    assert.equal(skill.ur.moves.length,6);
+    for(const move of skill.ur.moves){
+      const target=skill.targets.find(p=>p.uid===move.uid);
+      assert.equal(move.delay,impacts.get(move.uid));
+      assert.deepEqual(pathPoint(move.from),target.from);
+    }
+  }
   for(let frame=0;frame<=Math.ceil(life*60);frame++){
     const age=Math.min(life,frame/60);fx.clock=age;skill.life=life-age;
     if(frame===36&&spec.finisher)checked(fx.ctx,()=>spec.finisher(fx,skill,{type:'finisherImpact',kind:'royal',x:300,y:300}),`${hero} finisher`);

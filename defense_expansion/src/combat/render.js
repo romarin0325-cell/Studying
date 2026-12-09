@@ -1,5 +1,5 @@
 import {HERO,ASSET_PATHS,BOSSES,CHAPTERS,TRANSFORM_ART} from '../content.js';
-import {BOARD,cellPoint,pathPoint,PATH,canMerge,charging,formationCells,neighbors,unitForm,unitHero,unitStunned,topCinderella} from './engine.js';
+import {BOARD,cellPoint,pathPoint,PATH,canMerge,charging,formationCells,neighbors,silenceState,unitForm,unitHero,unitStunned,topCinderella} from './engine.js';
 import {CombatFX,drawAttackRange,isUR} from './effects.js';
 import {COMPANION_VISUALS} from './companion-vfx.js';
 import {RAGNAROK_LIFE} from './blade-vfx.js';
@@ -29,6 +29,24 @@ function rounded(ctx,x,y,w,h,r=6){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+
 function line(ctx,points,color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();}
 function star(ctx,x,y,r,color,rotation=0){ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,rad=i%2?r*.3:r;i?ctx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad):ctx.moveTo(Math.cos(a)*rad,Math.sin(a)*rad);}ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.restore();}
 function shadow(ctx,x,y,r,alpha=.28){ctx.fillStyle=`rgba(9,21,24,${alpha})`;ctx.beginPath();ctx.ellipse(x,y,r,r*.28,0,0,Math.PI*2);ctx.fill();}
+function silenceSeal(ctx,x,y,state){
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle='#474153';ctx.strokeStyle='#c6b9d4';ctx.lineWidth=1.3;ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(-5,6);ctx.lineTo(-9,9);ctx.lineTo(-9,4);
+  ctx.quadraticCurveTo(-13,-1,-8,-6);ctx.quadraticCurveTo(0,-11,8,-6);
+  ctx.quadraticCurveTo(14,-1,8,5);ctx.quadraticCurveTo(4,8,-5,6);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  line(ctx,[[-3,-4],[3,2]],'#dfd1ec',1.6);line(ctx,[[-3,2],[3,-4]],'#dfd1ec',1.6);
+  if(state.kind==='experiment'){
+    ctx.save();ctx.translate(9,6);ctx.rotate(.43);
+    ctx.fillStyle='#92cb8b';rounded(ctx,-2.5,-4,5,9,2);ctx.fill();
+    line(ctx,[[-3,-4],[3,-4]],'#c7eac0',1.2);ctx.restore();
+  }else if(state.kind==='timed'){
+    ctx.strokeStyle='#debcef';ctx.lineWidth=1.2;ctx.beginPath();
+    ctx.arc(0,0,12,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,state.remaining/state.total));ctx.stroke();
+  }
+  ctx.restore();
+}
 
 export class Renderer {
   constructor(canvas,art){this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});this.art=art;this.fx=new CombatFX(this.ctx,art);this.effects=[];this.particles=[];this.floats=[];this.skills=[];this.entities=[];this.mergeable=[];this.boardSignature='';this.clock=0;this.shake=0;this.skill=null;this.skillSeq=0;this.selected=-1;this.hover=-1;this.drag=null;this.press=-1;this.reduced=false;this.background=null;this.bgReady=false;
@@ -245,6 +263,8 @@ export class Renderer {
     for(let i=0;i<u.rank;i++)star(ctx,start+i*12,p.y+36,4.8,u.rank>=4?'#fff3c7':'#efd295');
     if(u.cursed&&!charging(s,u)){ctx.save();ctx.globalAlpha=.85;ctx.strokeStyle='#b77bff';ctx.lineWidth=3;for(const k of [-1,1]){ctx.beginPath();ctx.moveTo(p.x-30,p.y-50+k*8);ctx.quadraticCurveTo(p.x,p.y-30+k*16,p.x+30,p.y-10+k*8);ctx.stroke();}ctx.fillStyle='rgba(60,20,90,.35)';rounded(ctx,p.x-40,p.y-40,80,80,8);ctx.fill();star(ctx,p.x,p.y-56,8,'#d8a8ff',this.clock);ctx.restore();}
     if(unitStunned(u)&&!charging(s,u)){ctx.strokeStyle='#c9a5ef';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y-16,20,-Math.PI/2,-Math.PI/2+Math.PI*2*(u.waveStun?1:u.disabled/3.2));ctx.stroke();star(ctx,p.x,p.y-16,9,'#e2cbff');}
+    const silence=silenceState(s,u,index);
+    if(silence)silenceSeal(ctx,p.x+20+dx,p.y-87+dy,silence);
   }
   drawClock(s,u,p){
     const ctx=this.ctx,hour=u.clock||0,midnight=s.buffs.midnight>0,ready=hour>=(midnight?9:11),pulse=ready?.6+Math.sin(this.clock*10)*.4:1,cx=p.x,cy=p.y+28,rx=42,ry=16;
