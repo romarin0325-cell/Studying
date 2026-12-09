@@ -11,9 +11,12 @@ const {HERO,MAIN_STAGES,CHAPTERS}=content,levelOf=content.levelOf??(stage=>stage
 import {createProfile,command,teamPower} from '../src/profile.js';
 import {createBattle,clearedRounds,autoPlay as basicAuto} from '../src/battle.js';
 import {smartAutoPlay} from '../src/smart-auto.js';
-import {autoDeck,autoRelics} from '../src/auto-team.js';
-import {BEGINNER_DAYS,beginnerState,featureOpen} from '../src/beginner.js';
-import {BED_IDS,bedCost,bedOpen,HOUR} from '../src/economy.js';
+import {autoDeck,autoRelics,isMelee} from '../src/auto-team.js';
+// The sprout UR a player who reads the cards picks: the strongest one auto formation will field (it never fields melee).
+const pickUr=p=>urChoices(p).filter(x=>!isMelee(x.id)).sort((a,b)=>(a.owned-b.owned)||combatPower(b.id,{owned:true,enhance:0},p.beds)-combatPower(a.id,{owned:true,enhance:0},p.beds))[0].id;
+
+import {BEGINNER_DAYS,beginnerState,featureOpen,urChoices} from '../src/beginner.js';
+import {BED_IDS,bedCost,bedOpen,HOUR,combatPower} from '../src/economy.js';
 import * as engine from '../src/combat/engine.js';
 
 const args=process.argv.slice(2),opt=(name,fallback)=>{const i=args.indexOf('--'+name);return i<0?fallback:args[i+1];};
@@ -36,11 +39,11 @@ function battle(p,seedOffset){
 // Everything a player taps between battles, in the order a reward-chasing player would.
 function chores(p,now){
   const ok=(action,a={})=>command(p,action,a,now).ok;
-  for(const {day} of BEGINNER_DAYS)for(const kind of ['login','task']){
+  for(const {day} of BEGINNER_DAYS){
     const d=beginnerState(p).days[day-1];
-    if(!d[kind].claimable)continue;
-    if(kind==='login'&&d.day===7){const pick=['rumi','zeke','luna','jasmine','queen'].find(id=>!p.heroes[id].owned)||'rumi';ok('beginnerClaim',{day:7,kind,choice:pick});}
-    else ok('beginnerClaim',{day:d.day,kind});
+    if(!d.claimable)continue;
+    const choice=d.reward.choice?pickUr(p):undefined;
+    ok('beginnerClaim',{day,choice});
   }
   ok('pet');if(featureOpen(p,'garden'))ok('basket');ok('idle');
   if(!p.firstTen&&p.cleared>=1)ok('draw',{banner:'normal',count:10,first:true});

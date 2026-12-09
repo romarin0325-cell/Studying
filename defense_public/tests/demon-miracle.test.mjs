@@ -97,7 +97,7 @@ test('forms and pending shots round-trip; malformed forms/crit snapshots are rej
 });
 test('new runs have base5% crits and a separate random stream; explicit legacy null stays null',()=>{
   const a=E.newRun({deck,seed:55}),b=E.newRun({deck,seed:55,crit:null});assert.deepEqual(a.crit,{chance:.05,damage:1.5});assert.equal(b.crit,null);assert.equal(a.rng,b.rng);assert.deepEqual(a.board.map(u=>u?.hero),b.board.map(u=>u?.hero));
-  assert.deepEqual(critStats({crit:30,critDamage:20},44),{chance:.05,damage:1.5});assert.ok(Math.abs(critChance(30)-.2)<1e-12);
+  assert.deepEqual(critStats({crit:30,critDamage:20},TUNING.beds.crit.unlock-1),{chance:.05,damage:1.5});assert.ok(Math.abs(critChance(30)-.2)<1e-12);
 });
 test('crit budget to20% matches the old budget, then joins the half-price tail without resetting investments',()=>{
   const old=Array.from({length:38},(_,i)=>legacyCritCost(i)).reduce((a,b)=>a+b),now=Array.from({length:30},(_,i)=>bedCost('crit',i)).reduce((a,b)=>a+b);

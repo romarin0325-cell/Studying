@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as E from '../src/combat/engine.js';
 import {createBattle,resumeBattle,autoPlay,clearedRounds} from '../src/battle.js';
-import {HEROES,HERO,BOSSES,DEFAULT_DECK,CHAPTERS,BOSS_ORDER,MAIN_STAGES,PART_STAGES,levelStage} from '../src/content.js';
+import {HEROES,HERO,BOSSES,DEFAULT_DECK,CHAPTERS,BOSS_ORDER,MAIN_STAGES,PART_STAGES} from '../src/content.js';
 import {createProfile,command,validateProfile} from '../src/profile.js';
 import {heroMultiplier,collectionBonus,relicScale} from '../src/economy.js';
 import {smartAutoPlay} from '../src/smart-auto.js';
@@ -209,7 +209,7 @@ test('the exact rarity roster has independent valid stats and every main stage r
 });
 
 test('six main waves contain exactly two copies of one boss and use the stage health multiplier',()=>{
-  for(const chapter of [0,8,9,17,35,53,MAIN_STAGES-1]){
+  for(const chapter of [0,8,9,17,PART_STAGES,MAIN_STAGES-1]){
     let bosses=0;
     for(let wave=1;wave<=6;wave++){
       const plan=E.wavePlan(wave,chapter);
@@ -218,7 +218,7 @@ test('six main waves contain exactly two copies of one boss and use the stage he
     }assert.equal(bosses,2);
   }
   assert.equal(E.WAVE_BASE_HEALTH,100);
-  for(const chapter of [8,17,levelStage(18)-1]){
+  for(const chapter of [8,17,MAIN_STAGES-1]){
     const expected=Math.round(Math.round(100*1.34**11*CHAPTERS[chapter].hp*32)*E.BOSS_HEALTH_SCALE);
     assert.equal(E.wavePlan(6,chapter).sequence.find(e=>e.kind==='boss').hp,expected);
   }

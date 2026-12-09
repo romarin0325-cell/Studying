@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const {createProfile,command,validateProfile,parseProfile,ProfileStore,SAVE_KEY}=await import('../src/profile.js');
 const E=await import('../src/combat/engine.js');
 const {createBattle,resumeBattle}=await import('../src/battle.js');
-const {HERO,HEROES,CHAPTERS,TIERS,TIER_IDS,BOSS_ORDER,CHALLENGE_WAVES,ARTIFACTS,DEFAULT_DECK,MAIN_STAGES,stageHp}=await import('../src/content.js');
+const {HERO,HEROES,CHAPTERS,TIERS,TIER_IDS,BOSS_ORDER,CHALLENGE_WAVES,ARTIFACTS,DEFAULT_DECK,MAIN_STAGES,PART_STAGES,ROUTE_END,routeHp}=await import('../src/content.js');
 const {HOUR,stageDust}=await import('../src/economy.js');
 const {weeklyReward,monthlyReward}=await import('../src/monthly.js');
 const {season,eventWindow}=await import('../src/preview/season.js');
@@ -65,12 +65,12 @@ test('a season covers two consecutive event windows, including before the KST ep
 
 test('all challenge modes use the full tier band and keep their original wave composition and bonuses',()=>{
   assert.deepEqual(TIER_IDS.map(id=>[TIERS[id].name,TIERS[id].unlock,TIERS[id].from,TIERS[id].to]),[
-    ['쉬움',3,1,20],['어려움',20,20,55],['심연',55,55,90],
+    ['쉬움',3,1,24],['어려움',PART_STAGES,24,ROUTE_END],['심연',MAIN_STAGES,ROUTE_END,108],
   ]);
-  for(const chapter of [0,8,44,89])for(let wave=1;wave<=6;wave++)assert.deepEqual(E.wavePlan(wave,chapter),legacyWave(wave,chapter));
+  for(const chapter of [0,8,17,MAIN_STAGES-1])for(let wave=1;wave<=6;wave++)assert.deepEqual(E.wavePlan(wave,chapter),legacyWave(wave,chapter));
   for(const mode of ['weekly','monthly'])for(const tier of TIER_IDS)for(let wave=1;wave<=18;wave++)assert.deepEqual(E.wavePlan(wave,0,mode,tier),legacyWave(wave,0,mode,tier));
   for(const tier of TIER_IDS){
-    const t=TIERS[tier],hpAt=progress=>stageHp(t.from+(t.to-t.from)*progress**.33);
+    const t=TIERS[tier],hpAt=progress=>routeHp(t.from+(t.to-t.from)*progress**.33);
     for(let wave=1;wave<=CHALLENGE_WAVES;wave++){
       const k=(wave-1)/(CHALLENGE_WAVES-1),oldWave=2+10*k**.33;
       close(E.challengeBase(wave,tier).base,E.WAVE_BASE_HEALTH*1.34**(oldWave-1)*hpAt(k)*(1+t.late*k**(t.lateAt??.33)));
@@ -99,7 +99,7 @@ test('all challenge modes use the full tier band and keep their original wave co
 });
 
 test('hard and abyss entries use the same clear boundaries in all four modes',()=>{
-  for(const mode of ['weekly','monthly','oath','twin'])for(const [tier,stage] of [['hard',20],['abyss',55]]){
+  for(const mode of ['weekly','monthly','oath','twin'])for(const [tier,stage] of [['hard',PART_STAGES],['abyss',MAIN_STAGES]]){
     const now=mode==='twin'?TWIN_NOW:NOW,p=profile();
     if(mode==='twin')ok(p,'twinParty',partyOf(),now);
     const args={mode,tier,oaths:[],side:'left'};
@@ -207,7 +207,7 @@ test('starlight oath pays each band once, ignores a failed run and keeps an olde
   const p=profile();assert.equal(p.oath,undefined);
   const rng=p.rng;assert.equal(command(p,'begin',{mode:'oath',tier:'hard'},NOW).ok,false);assert.equal(p.rng,rng);
   p.cleared=2;assert.match(command(p,'begin',{mode:'oath',oaths:[]},NOW).message,/스테이지 3/);p.cleared=10;
-  assert.match(command(p,'begin',{mode:'oath',tier:'hard',oaths:[]},NOW).message,/어려움/);p.cleared=90;
+  assert.match(command(p,'begin',{mode:'oath',tier:'hard',oaths:[]},NOW).message,/어려움/);p.cleared=MAIN_STAGES;
   assert.match(command(p,'begin',{mode:'oath',oaths:['tough1','tough2']},NOW).message,/함께 걸 수 없습니다/);
   assert.match(command(p,'begin',{mode:'oath',oaths:['nobeam','rabbits']},NOW).message,/함께 걸 수 없습니다/);
   assert.match(command(p,'begin',{mode:'oath',oaths:['lowstar'],deck:['zeke',...LEFT.slice(0,4)]},NOW).message,/C·R/);
@@ -436,7 +436,7 @@ test('unowned companions never arrive with or progress requests, even through we
   const ownedIds=['star_boy','snow_rabbit','night_rabbit','siren','underdog'];
   for(const id of ownedIds)p.heroes[id].owned=true;
   p.deck=[...ownedIds];
-  p.cleared=90;
+  p.cleared=MAIN_STAGES;
 
   // Unowned companions never arrive via requestArrive when owned heroes have exhausted their requests.
   p.requests={next:0,active:[],claimed:ownedIds.flatMap(id=>[1,2,3].map(n=>`${id}-${n}`)),after:[...ownedIds],read:[]};

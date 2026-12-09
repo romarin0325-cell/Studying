@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {HEROES,HERO,DEFAULT_DECK,ARTIFACT,TUNING,HIDDEN,MAIN_STAGES,PART_STAGES,LATE_UNLOCK_STAGE,levelStage,battleChapter} from '../src/content.js';
+import {HEROES,HERO,DEFAULT_DECK,ARTIFACT,TUNING,HIDDEN,MAIN_STAGES,PART_STAGES,LATE_UNLOCK_STAGE,battleChapter} from '../src/content.js';
 import {unlockProfile,topUpUnlocked,testGrant,TEST_TOOLS} from '../src/test-unlock.js';
 import {lateNoticeIds} from '../src/profile.js';
 import {LATE_COMPANIONS} from '../src/content.js';
 import {ProfileStore,SAVE_KEY,createProfile,validateProfile,parseProfile,available,draftEligible,draftPool,away,command,weeklyState,random} from '../src/profile.js';
 import {monthlyReward,weeklyReward,WEEKLY_ENTRIES} from '../src/monthly.js';
-import {duplicateCost,relicCost,collectionBonus,HOUR,calendar,levelCost,heroMultiplier,combatPower,draftHeroEntry,bedCost,springGauge,seedGold,relicLevel,heroPool,drawCharacter,enhanceMultiplier,specialMultiplier,roseAttack,lateOpen,stageReward} from '../src/economy.js';
+import {duplicateCost,relicCost,collectionBonus,HOUR,calendar,levelCost,heroMultiplier,combatPower,draftHeroEntry,bedCost,springGauge,seedGold,relicLevel,heroPool,drawCharacter,enhanceMultiplier,specialMultiplier,roseAttack,lateOpen,stageReward,stageDust} from '../src/economy.js';
 import {createBattle,resumeBattle} from '../src/battle.js';
 import * as E from '../src/combat/engine.js';
 import {CONSTELLATIONS} from '../src/library.js';
@@ -22,14 +22,14 @@ test('cut-in setting defaults on, migrates old saves and accepts only booleans',
   assert.equal(command(migrated,'setting',{id:'cutin',value:0},NOW).ok,false);migrated.settings.cutin=0;assert.equal(validateProfile(migrated),false);
 });
 
-test('greenhouse beds are shared, unlock at levels 15 and 30, and soft-cap by cost',()=>{
+test('greenhouse beds are shared, unlock at their stage gates, and soft-cap by cost',()=>{
   const p=createProfile(NOW);assert.deepEqual(p.beds,{rose:0,spring:0,seed:0,crit:0,critDamage:0,stardust:0});assert.equal(p.bedRev,4);p.dust=100000;const s=storeFor(p);
   call(s,'bed',{id:'rose'});assert.equal(s.value.beds.rose,1);assert.equal(s.value.dust,100000-bedCost('rose',0));assert.equal(bedCost('rose',0),120);
   for(const id of ['star_boy','queen'])assert.ok(Math.abs(heroMultiplier(s.value.heroes[id],s.value.beds)-1.01)<1e-12);
   assert.ok(combatPower('star_boy',s.value.heroes.star_boy,{rose:2})>combatPower('star_boy',s.value.heroes.star_boy,{rose:1}));
-  s.value.cleared=levelStage(15)-1;assert.equal(s.transact('bed',{id:'spring'},NOW).ok,false,'spring is closed before level 15');
-  s.value.cleared=levelStage(15);call(s,'bed',{id:'spring'});assert.equal(s.transact('bed',{id:'seed'},NOW).ok,false,'seed is closed before level 30');
-  s.value.cleared=levelStage(30);call(s,'bed',{id:'seed'});assert.deepEqual(s.value.beds,{rose:1,spring:1,seed:1,crit:0,critDamage:0,stardust:0});
+  s.value.cleared=TUNING.beds.spring.unlock-1;assert.equal(s.transact('bed',{id:'spring'},NOW).ok,false,'spring is closed before level 15');
+  s.value.cleared=TUNING.beds.spring.unlock;call(s,'bed',{id:'spring'});assert.equal(s.transact('bed',{id:'seed'},NOW).ok,false,'seed is closed before level 30');
+  s.value.cleared=TUNING.beds.seed.unlock;call(s,'bed',{id:'seed'});assert.deepEqual(s.value.beds,{rose:1,spring:1,seed:1,crit:0,critDamage:0,stardust:0});
   assert.equal(s.transact('bed',{id:'moon'},NOW).ok,false);
   // Soft caps: the cost step jumps after rise and knee2, and no level is refused for being high.
   for(const [id,at] of [['rose',25],['rose',42],['spring',18],['spring',28],['seed',12],['seed',20]]){
@@ -190,7 +190,7 @@ test('dispatch keeps the active hero in the five-person lineup and has a fixed o
 });
 
 test('a dispatch sent before dust rewards still validates and pays its promised crystals',()=>{
-  const p=createProfile(NOW);p.cleared=9;p.heroes.queen.owned=true;
+  const p=createProfile(NOW);p.cleared=10;p.heroes.queen.owned=true;
   p.dispatches=[{slot:0,hero:'star_boy',start:NOW,end:NOW+TUNING.dispatchHours*HOUR,reward:77}];p.deck=p.deck.filter(id=>id!=='star_boy');p.deck.push('queen');
   assert.ok(validateProfile(p));const s=storeFor(p),dreams=s.value.dreams,dust=s.value.dust;
   call(s,'claimDispatch',{slot:0},NOW+TUNING.dispatchHours*HOUR);assert.equal(s.value.dreams,dreams+77);assert.equal(s.value.dust,dust);
@@ -198,8 +198,8 @@ test('a dispatch sent before dust rewards still validates and pays its promised 
 });
 
 test('weekly draft survives reload and can pick a dispatched hero',()=>{
-  const p=createProfile(NOW);p.cleared=9;for(const h of HEROES)p.heroes[h.id].owned=true;
-  const s=storeFor(p);call(s,'dispatch',{slot:0,id:'queen'});call(s,'begin',{mode:'weekly',stage:10});
+  const p=createProfile(NOW);p.cleared=10;for(const h of HEROES)p.heroes[h.id].owned=true;
+  const s=storeFor(p);call(s,'dispatch',{slot:0,id:'queen'});call(s,'begin',{mode:'weekly',stage:11});
   assert.ok(s.value.active.draftPool.includes('queen'));assert.equal(s.value.weekly,calendar(NOW).week);
   s.value.active.offers=[{id:'queen',boon:'focus'},{id:'star_boy',boon:'spark'}];
   call(s,'draft',{index:0});const reload=new ProfileStore(s.storage,NOW);assert.deepEqual(reload.value.active,s.value.active);
@@ -212,7 +212,7 @@ test('weekly draft survives reload and can pick a dispatched hero',()=>{
 });
 
 test('the draft allows three entries per four-hour period and pays its best record',()=>{
-  const p=createProfile(NOW);p.cleared=TUNING.beds.crit.unlock-5;for(const h of HEROES)p.heroes[h.id].owned=true;const s=storeFor(p);
+  const p=createProfile(NOW);p.cleared=PART_STAGES;for(const h of HEROES)p.heroes[h.id].owned=true;const s=storeFor(p);
   const run=(tier,round,won)=>{call(s,'begin',{mode:'weekly',tier});for(let i=0;i<5;i++)call(s,'draft',{index:0});const before=s.value.dreams,r=call(s,'settle',{token:s.value.active.token,round,won});assert.equal(s.value.dreams-before,r.reward);return r;};
   const first=run('easy',6,false);assert.equal(first.reward,3*Math.round(250*1.3));assert.equal(first.newBest,true);assert.equal(first.left,2);
   const worse=run('easy',4,false);assert.equal(worse.reward,0,'a lower record pays nothing');assert.equal(worse.newBest,false);assert.equal(worse.left,1);
@@ -232,15 +232,15 @@ test('the draft allows three entries per four-hour period and pays its best reco
 });
 
 test('the single-entry save shape keeps the draft period and recovers its best record',()=>{
-  const p=createProfile(NOW);p.cleared=40;p.weekly=calendar(NOW).week;delete p.weeklyRuns;delete p.weeklyBest;
+  const p=createProfile(NOW);p.cleared=PART_STAGES+4;p.weekly=calendar(NOW).week;delete p.weeklyRuns;delete p.weeklyBest;
   p.results=[{at:NOW,mode:'weekly',stage:4,round:9,reward:weeklyReward('hard',9,false),won:false,tier:'hard'}];
   const m=parseProfile(p);assert.ok(m);assert.equal(m.weeklyRuns,1);assert.deepEqual(m.weeklyBest,{round:9,won:false,tier:'hard',reward:weeklyReward('hard',9,false)});
   const fresh=createProfile(NOW);delete fresh.weeklyRuns;delete fresh.weeklyBest;const n=parseProfile(fresh);assert.equal(n.weeklyRuns,0);assert.equal(n.weeklyBest,null);
   // A settled entry missing its receipt keeps the period closed to prevent duplicate payment.
-  const lost=createProfile(NOW);lost.cleared=40;lost.weekly=calendar(NOW).week;delete lost.weeklyRuns;delete lost.weeklyBest;lost.results=[];
+  const lost=createProfile(NOW);lost.cleared=PART_STAGES+4;lost.weekly=calendar(NOW).week;delete lost.weeklyRuns;delete lost.weeklyBest;lost.results=[];
   const l=parseProfile(lost);assert.equal(l.weeklyRuns,WEEKLY_ENTRIES);assert.equal(l.weeklyBest,null);assert.equal(command(l,'begin',{mode:'weekly',tier:'easy'},NOW).ok,false);
   // A draft still running from the old rule has paid nothing: it settles in full and leaves two entries.
-  const running=createProfile(NOW);running.cleared=40;for(const h of HEROES)running.heroes[h.id].owned=true;
+  const running=createProfile(NOW);running.cleared=PART_STAGES+4;for(const h of HEROES)running.heroes[h.id].owned=true;
   assert.ok(command(running,'begin',{mode:'weekly',tier:'easy'},NOW).ok);delete running.weeklyRuns;delete running.weeklyBest;
   const r=parseProfile(running);assert.ok(r);assert.equal(r.weeklyRuns,1);assert.equal(r.weeklyBest,null);
   for(let i=0;i<5;i++)assert.ok(command(r,'draft',{index:0},NOW).ok);const paid=command(r,'settle',{token:r.active.token,round:5,won:false},NOW);
@@ -390,39 +390,62 @@ test('an unmarked save migrates through the intro revision before compression',(
   old.results=[{at:NOW,mode:'main',stage:20,round:6,reward:0,won:true},{at:NOW,mode:'weekly',stage:4,round:3,reward:10,won:false}];
   old.active={mode:'main',stage:21,deck:[...old.deck],started:NOW,seed:77,token:'t-1',boon:0,run:null,relicAttack:0,relicLevels:{}};
   old.active.run=E.serialize(createBattle({...old,active:{...old.active}}));
-  const moved=parseProfile(JSON.stringify(old));assert.ok(moved);assert.equal(moved.stageRev,2);
-  assert.equal(moved.cleared,24);assert.deepEqual(moved.perfect,[10,13,24]);
-  assert.equal(moved.results[0].stage,24);assert.equal(moved.results[1].stage,4,'other modes keep their stage');
-  assert.equal(moved.active.stage,25);assert.equal(moved.active.legacyMainStage,30);assert.equal(resumeBattle(moved).chapter,24);
+  const moved=parseProfile(JSON.stringify(old));assert.ok(moved);assert.equal(moved.stageRev,3);
+  // Old stage 20 is step 29 after the intro: on the 36-stage route it rounds down to stage 18 (step 28).
+  assert.equal(moved.cleared,18);assert.equal(moved.stageLegacyCleared,29);assert.deepEqual(moved.perfect,[7,8,18]);
+  assert.equal(moved.results[0].stage,18);assert.equal(moved.results[1].stage,4,'other modes keep their stage');
+  assert.equal(moved.active.stage,19);assert.equal(moved.active.legacyMainStage,30);assert.equal(resumeBattle(moved).chapter,18);
   assert.deepEqual(parseProfile(JSON.stringify(moved)),moved,'a migrated save is not moved twice');
-  const young=createProfile(NOW);delete young.stageRev;const y=parseProfile(JSON.stringify(young));assert.equal(y.cleared,0);assert.equal(y.stageRev,2);
-  const bad=createProfile(NOW);bad.stageRev=3;assert.equal(parseProfile(JSON.stringify(bad)),null);
+  const young=createProfile(NOW);delete young.stageRev;const y=parseProfile(JSON.stringify(young));assert.equal(y.cleared,0);assert.equal(y.stageRev,3);
+  const bad=createProfile(NOW);bad.stageRev=4;assert.equal(parseProfile(JSON.stringify(bad)),null);
+});
+
+test('a 90-stage save moves to the 36-stage route: clears round down, gates and running work stay',()=>{
+  const old=createProfile(NOW);old.cleared=45;old.heroes.queen.owned=true;
+  assert.ok(command(old,'dispatch',{slot:2,id:'queen'},NOW).ok);
+  old.stageRev=2;old.perfect=[3,44,45];
+  old.results=[{at:NOW,mode:'main',stage:45,round:6,reward:900,won:true},{at:NOW,mode:'weekly',stage:4,round:3,reward:10,won:false}];
+  old.active={mode:'main',stage:46,deck:[...old.deck],started:NOW,seed:77,token:'t-2',boon:0,run:null,relicAttack:0,relicLevels:{}};
+  const run=JSON.parse(E.serialize(createBattle({...old,cleared:MAIN_STAGES-1,active:{...old.active,stage:MAIN_STAGES}})));run.chapter=45;old.active.run=JSON.stringify(run);
+  const s=storeFor(old),moved=s.value;assert.equal(s.broken,false);assert.equal(s.restarted,false);
+  // Revision 2 stage 45 stood for old step 53.4; on the new route that is stage 32.4, so 32 is cleared.
+  assert.equal(moved.stageRev,3);assert.equal(moved.cleared,32);assert.equal(moved.stageLegacyCleared,53);
+  assert.deepEqual(moved.perfect,[2,31,32]);assert.deepEqual(moved.results.map(r=>r.stage),[32,4]);
+  assert.equal(moved.active.stage,33,'a first-clear fight moves to the first uncleared stage');assert.equal(moved.active.legacyMainStage,undefined);
+  assert.equal(resumeBattle(moved).chapter,32);
+  assert.deepEqual(moved.dispatches,old.dispatches,'a dispatch under way keeps its slot');assert.ok(validateProfile(moved));
+  assert.deepEqual(parseProfile(JSON.stringify(moved)),moved,'a migrated save is not moved twice');
+  const veteran=createProfile(NOW);veteran.stageRev=2;veteran.cleared=90;veteran.perfect=[90];
+  const v=parseProfile(JSON.stringify(veteran));assert.equal(v.cleared,MAIN_STAGES);assert.equal(v.stageLegacyCleared,108);assert.deepEqual(v.perfect,[MAIN_STAGES]);
+  const replay=createProfile(NOW);replay.stageRev=2;replay.cleared=20;
+  replay.active={mode:'main',stage:10,deck:[...replay.deck],started:NOW,seed:5,token:'t-3',boon:0,run:null,relicAttack:0,relicLevels:{}};
+  const r=parseProfile(JSON.stringify(replay));assert.equal(r.cleared,14);assert.equal(r.active.stage,7,'a replay moves with its stage');
 });
 
 test('compression keeps a saved first-clear fight including future waves and settles it on the new next stage',()=>{
-  const old=createProfile(NOW);old.stageRev=1;old.cleared=54;old.perfect=[1,2,53,54];old.beds.crit=3;
-  old.results=[{at:NOW,mode:'main',stage:54,round:6,reward:1150,won:true},{at:NOW,mode:'monthly',stage:54,round:4,reward:500,won:false}];
-  assert.ok(command(old,'begin',{mode:'main',stage:55},NOW).ok);
-  const started=E.newRun({deck:old.deck,chapter:45,legacyMainStage:55,seed:old.active.seed,meta:old.active.snapshot.meta,crit:old.active.snapshot.crit});
+  const old=createProfile(NOW);old.stageRev=1;old.cleared=35;old.perfect=[1,2,34,35];old.beds.crit=3;
+  old.results=[{at:NOW,mode:'main',stage:35,round:6,reward:1150,won:true},{at:NOW,mode:'monthly',stage:35,round:4,reward:500,won:false}];
+  assert.ok(command(old,'begin',{mode:'main',stage:36},NOW).ok);
+  const started=E.newRun({deck:old.deck,chapter:22,legacyMainStage:36,seed:old.active.seed,meta:old.active.snapshot.meta,crit:old.active.snapshot.crit});
   E.step(started,.1);started.spawnIn=0;E.step(started,.05);
-  const checkpoint=JSON.parse(E.serialize(started));checkpoint.chapter=54;delete checkpoint.legacyMainStage;
+  const checkpoint=JSON.parse(E.serialize(started));checkpoint.chapter=35;delete checkpoint.legacyMainStage;
   old.active.run=JSON.stringify(checkpoint);
   const s=storeFor(old),moved=s.value;
   assert.equal(s.broken,false);assert.equal(s.restarted,false);
-  assert.equal(moved.cleared,45);assert.deepEqual(moved.perfect,[1,44,45]);assert.equal(moved.beds.crit,3);
-  assert.deepEqual(moved.results.map(r=>r.stage),[45,54]);
-  assert.equal(moved.active.stage,46,'the old first clear maps to the first uncleared new stage');
-  const resumed=resumeBattle(moved);assert.equal(resumed.chapter,45);assert.equal(resumed.legacyMainStage,55);
+  assert.equal(moved.cleared,22);assert.deepEqual(moved.perfect,[1,21,22]);assert.equal(moved.beds.crit,3);
+  assert.deepEqual(moved.results.map(r=>r.stage),[22,35]);
+  assert.equal(moved.active.stage,23,'the old first clear maps to the first uncleared new stage');
+  const resumed=resumeBattle(moved);assert.equal(resumed.chapter,22);assert.equal(resumed.legacyMainStage,36);
   assert.deepEqual(resumed.enemies,started.enemies);assert.deepEqual(resumed.queue,started.queue);assert.deepEqual(resumed.board,started.board);
-  assert.equal(battleChapter(resumed).bosses[0],'artificial_demon');assert.equal(battleChapter(resumed).part,2);
+  assert.equal(battleChapter(resumed).bosses[0],'astea','the old fight keeps the boss of old stage 36');assert.equal(battleChapter(resumed).part,1);
   resumed.phase='intermission';resumed.breakTime=0;resumed.enemies=[];resumed.queue=[];E.step(resumed,.05);
-  assert.deepEqual(resumed.queue,E.wavePlan(2,45,'main','easy',55).sequence);
-  assert.notDeepEqual(resumed.queue,E.wavePlan(2,45).sequence);
+  assert.deepEqual(resumed.queue,E.wavePlan(2,22,'main','easy',36).sequence);
+  assert.notDeepEqual(resumed.queue,E.wavePlan(2,22).sequence);
   assert.ok(s.saveRun(E.serialize(resumed)));assert.deepEqual(parseProfile(s.raw),s.value);
   const token=s.value.active.token,r=call(s,'settle',{token,round:6,won:true,perfect:true});
-  assert.equal(r.clearReward,stageReward(46));assert.equal(r.partOpened,false);assert.equal(s.value.cleared,46);assert.equal(s.value.results[0].stage,46);
+  assert.equal(r.clearReward,stageReward(23));assert.equal(r.partOpened,false);assert.equal(s.value.cleared,23);assert.equal(s.value.results[0].stage,23);
   assert.equal(s.transact('settle',{token,round:6,won:true},NOW).ok,false);
-  call(s,'begin',{mode:'main',stage:45});
+  call(s,'begin',{mode:'main',stage:22});
   const replay=call(s,'settle',{token:s.value.active.token,round:6,won:true,perfect:true});
   assert.equal(replay.reward,0);assert.equal(replay.firstPerfect,false);assert.equal(replay.partOpened,false);
 });
@@ -432,17 +455,17 @@ test('compression keeps in-flight dispatches, eligible draft pools and historica
   assert.ok(command(old,'dispatch',{slot:2,id:old.deck[0]},NOW).ok);
   assert.ok(command(old,'begin',{mode:'weekly',tier:'easy'},NOW).ok);
   assert.ok(old.active.draftPool.includes('behemoth'));
-  const s=storeFor(old);assert.equal(s.broken,false);assert.equal(s.value.cleared,22);
+  const s=storeFor(old);assert.equal(s.broken,false);assert.equal(s.value.cleared,17);
   assert.deepEqual(s.value.active.draftPool,old.active.draftPool);assert.deepEqual(s.value.dispatches,old.dispatches);
   const paid=call(s,'claimDispatch',{slot:2},NOW+HOUR);assert.equal(paid.reward,old.dispatches[0].reward);
   assert.equal(s.transact('claimDispatch',{slot:2},NOW+HOUR).ok,false);
 
   const veteran=createProfile(NOW);veteran.stageRev=1;veteran.cleared=108;
   veteran.results=[{at:NOW,mode:'monthly',stage:103,round:9,reward:100,won:false}];
-  assert.ok(command(veteran,'begin',{mode:'monthly',stage:90},NOW).ok);
+  assert.ok(command(veteran,'begin',{mode:'monthly',stage:MAIN_STAGES},NOW).ok);
   veteran.active.stage=108;
   veteran.active.run=E.serialize(createBattle(veteran));
-  const moved=parseProfile(veteran);assert.ok(moved);assert.equal(moved.cleared,90);
+  const moved=parseProfile(veteran);assert.ok(moved);assert.equal(moved.cleared,MAIN_STAGES);
   assert.equal(moved.results[0].stage,103);assert.equal(moved.active.stage,108);assert.equal(resumeBattle(moved).chapter,107);
 });
 
@@ -459,11 +482,11 @@ test('perfect clears pay 100 dreams once on main stages',()=>{
   assert.equal(s.value.dreams,start+260);assert.deepEqual(s.value.perfect,[1]);
   call(s,'begin',{mode:'main',stage:2});
   const plain=call(s,'settle',{token:s.value.active.token,round:6,won:true,perfect:false});
-  assert.equal(plain.reward,160);assert.equal(plain.clearReward,160);assert.equal(plain.perfect,false);
+  assert.equal(plain.reward,stageReward(2));assert.equal(plain.clearReward,stageReward(2));assert.equal(stageReward(2),267,'stage 2 covers 5/3 old steps');assert.equal(plain.perfect,false);
   assert.deepEqual(s.value.perfect,[1]);assert.equal(s.value.results[0].perfect,undefined);
   call(s,'begin',{mode:'main',stage:3});
   const both=call(s,'settle',{token:s.value.active.token,round:6,won:true,perfect:true});
-  assert.equal(both.clearReward,160);assert.equal(both.reward,260);assert.equal(both.firstPerfect,true);
+  assert.equal(both.clearReward,stageReward(3));assert.equal(both.reward,stageReward(3)+100);assert.equal(both.firstPerfect,true);
   assert.deepEqual(s.value.perfect,[1,3]);
   const bad=structuredClone(s.value);
   for(const perfect of [[3,1],[1,1],[0],[4],[1.5]]){bad.perfect=perfect;assert.equal(validateProfile(bad),false,JSON.stringify(perfect));}
@@ -482,7 +505,7 @@ test('unlockProfile owns every companion (three below ten hearts to try gifts), 
 });
 
 test('the legacy dispatch migration retains the receipt and applies the one-hour duration',()=>{
-  const raw=createProfile(NOW);raw.cleared=9;raw.heroes.queen.owned=true;
+  const raw=createProfile(NOW);raw.cleared=10;raw.heroes.queen.owned=true;
   raw.dispatches=[{slot:0,hero:'star_boy',start:NOW,end:NOW+20*HOUR,reward:77,dust:3}];
   raw.deck=raw.deck.filter(id=>id!=='star_boy');raw.deck.push('queen');
   assert.equal(validateProfile(raw),false);
@@ -490,7 +513,7 @@ test('the legacy dispatch migration retains the receipt and applies the one-hour
   assert.equal(migrated.dispatches[0].end,NOW+20*HOUR);
   assert.equal(migrated.dispatches[0].start,migrated.dispatches[0].end-TUNING.dispatchHours*HOUR);
   assert.equal(migrated.dispatches[0].reward,77);assert.equal(migrated.dispatches[0].dust,3);
-  const kept=createProfile(NOW);kept.cleared=9;kept.heroes.queen.owned=true;
+  const kept=createProfile(NOW);kept.cleared=10;kept.heroes.queen.owned=true;
   kept.dispatches=[{slot:0,hero:'star_boy',start:NOW+HOUR,end:NOW+HOUR+TUNING.dispatchHours*HOUR,reward:5,dust:1}];
   kept.deck=kept.deck.filter(id=>id!=='star_boy');kept.deck.push('queen');
   assert.equal(parseProfile(JSON.stringify(kept)).dispatches[0].start,NOW+HOUR);
@@ -523,7 +546,7 @@ test('the trial-day tool resets dailies and greeting while leaving the sprout bo
 });
 
 test('a three-wave main loss pays scaled dust and three points of battle bond',()=>{
-  const p=createProfile(NOW),level=7,stage=14;p.cleared=stage-1;const s=storeFor(p);
+  const p=createProfile(NOW),level=5,stage=8;p.cleared=stage-1;const s=storeFor(p);
   call(s,'begin',{mode:'main',stage});const lost=call(s,'settle',{token:s.value.active.token,round:3,won:false});
   assert.equal(lost.dust,Math.round((60+16*level)*3/12));assert.equal(s.value.dust,p.dust+lost.dust);
   assert.deepEqual(lost.bond,p.deck.map(id=>({id,points:3,hearts:0,opened:false})));assert.ok(p.deck.every(id=>s.value.heroes[id].bondXp===3));
@@ -531,7 +554,7 @@ test('a three-wave main loss pays scaled dust and three points of battle bond',(
 });
 
 test('one hundred round-zero main forfeits leave dust and bond unchanged',()=>{
-  const p=createProfile(NOW),stage=levelStage(8);p.cleared=stage-1;const s=storeFor(p);
+  const p=createProfile(NOW),stage=9;p.cleared=stage-1;const s=storeFor(p);
   for(let i=0;i<100;i++){
     const now=NOW+i*5000;call(s,'begin',{mode:'main',stage},now);
     const lost=call(s,'settle',{token:s.value.active.token,round:0,won:false},now);
@@ -544,18 +567,18 @@ test('main wins light stars from the library unlock and release paintings at eac
   const s=storeFor(createProfile(NOW));
   const settle=(won,stage)=>{call(s,'begin',{mode:'main',stage});return call(s,'settle',{token:s.value.active.token,round:6,won});};
   const loss=settle(false);assert.equal(loss.star,null);assert.equal(loss.dust,25);
-  for(let stage=1;stage<=3;stage++)assert.equal(settle(true,stage).star,null);
+  for(let stage=1;stage<=5;stage++)assert.equal(settle(true,stage).star,null);
   assert.equal(s.value.study.library.stars,0);
   let first=true;
   for(const c of CONSTELLATIONS)for(let stars=1;stars<=c.stars.length;stars++){
-    const completed=stars===c.stars.length?c.id:null,r=settle(true,4);
+    const completed=stars===c.stars.length?c.id:null,r=settle(true,6);
     assert.deepEqual(r.star,{constellation:c.id,stars,of:c.stars.length,completed});
-    assert.equal(r.dust,first?180:60);assert.equal(r.clearReward,first?160:0);first=false;
+    assert.equal(r.dust,first?stageDust(6,true,true):60);assert.equal(r.clearReward,first?stageReward(6):0);first=false;
     assert.equal(s.value.study.library.stars,completed?0:stars);
     if(completed)assert.equal(s.value.study.library.unlocked.at(-1),c.id);
   }
   const library={index:7,stars:0,unlocked:CONSTELLATIONS.map(c=>c.id),day:''};
-  assert.equal(settle(true,4).star,null);assert.deepEqual(parseProfile(s.raw).study,{wrong:[],solved:[],library});
+  assert.equal(settle(true,6).star,null);assert.deepEqual(parseProfile(s.raw).study,{wrong:[],solved:[],library});
   for(const [field,value] of [['wrong',[{kind:'concept'}]],['solved',['concept:x']],['wrong',{}],['solved',null]]){
     const bad=structuredClone(s.value);bad.study[field]=value;assert.equal(parseProfile(bad),null);
   }
@@ -678,7 +701,7 @@ test('the part one announcement covers the late companions once: not before its 
   assert.equal(command(fresh,'noticeLate',{},NOW).ok,true);assert.equal(fresh.noticeLate.length,announced.length,'marking twice adds nothing');
   assert.equal(validateProfile(fresh),true);
   // a save from before the announcement has no field: it migrates to an empty list and is told once
-  const old=JSON.parse(JSON.stringify(createProfile(NOW)));delete old.noticeLate;old.cleared=60;
+  const old=JSON.parse(JSON.stringify(createProfile(NOW)));delete old.noticeLate;old.cleared=PART_STAGES+6;
   const loaded=parseProfile(JSON.stringify(old));assert.ok(loaded);assert.deepEqual(loaded.noticeLate,[]);assert.deepEqual(lateNoticeIds(loaded),announced);
   // bad data is rejected
   const bad=createProfile(NOW);bad.noticeLate=['no_such_hero'];assert.equal(validateProfile(bad),false);

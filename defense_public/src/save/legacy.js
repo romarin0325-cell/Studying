@@ -1,5 +1,5 @@
-import {PREVIOUS_MAIN_STAGES} from '../content.js';
-import {STAGE_REV,migratedStage} from './stages.js';
+import {PREVIOUS_MAIN_STAGES,MAIN_STAGES} from '../content.js';
+import {STAGE_REV,REVISION2_STAGES,migratedStage,migratedRevision2Stage,revision2Position} from './stages.js';
 import {HEROES,ARTIFACTS,TUNING,TIERS,CHALLENGE_WAVES,INTRO_STAGES} from '../content.js';
 import {calendar,relicLevel,collectionBonus,levelCost,HOUR} from '../economy.js';
 import {battleMeta,captureBattle} from '../battle.js';
@@ -80,6 +80,7 @@ function migrateMemories(p){
 // Preserve stage difficulty and clear receipts across the authored route revision.
 function migrateStages(p){
   if(p.stageRev===undefined){insertIntroStages(p);p.stageRev=1;}
+  if(p.stageRev===2)return migrateRevision2Stages(p);
   if(p.stageRev!==1||!integer(p.cleared,PREVIOUS_MAIN_STAGES))return;
   const oldCleared=p.cleared;
   p.stageRev=STAGE_REV;p.stageLegacyCleared=oldCleared;p.cleared=migratedStage(oldCleared);
@@ -94,6 +95,28 @@ function migrateStages(p){
     try{
       const run=JSON.parse(a.run);
       if(run?.chapter===a.legacyMainStage-1){run.chapter=a.stage-1;run.legacyMainStage=a.legacyMainStage;a.run=JSON.stringify(run);}
+    }catch{}
+  }
+}
+
+// The 90-stage route (revision 2) to the 36-stage route. Clears round down on the old curve; the difficulty reached is kept
+// in stageLegacyCleared (old steps), so gates the account already passed stay open. A sortie under way keeps its bosses
+// and difficulty through legacyMainStage when it already had one, and otherwise continues as the matching new stage.
+function migrateRevision2Stages(p){
+  if(!integer(p.cleared,REVISION2_STAGES))return;
+  const oldCleared=p.cleared,reached=Math.floor(revision2Position(oldCleared)+1e-9);
+  p.stageRev=STAGE_REV;p.cleared=migratedRevision2Stage(oldCleared);
+  if(oldCleared>0)p.stageLegacyCleared=Math.max(integer(p.stageLegacyCleared,PREVIOUS_MAIN_STAGES)?p.stageLegacyCleared:0,reached);
+  if(Array.isArray(p.perfect))p.perfect=[...new Set(p.perfect.map(migratedRevision2Stage))];
+  if(Array.isArray(p.results))for(const r of p.results)if(r?.mode==='main')r.stage=migratedRevision2Stage(r.stage);
+  const a=p.active;
+  if(a?.mode!=='main'||!integer(a.stage,REVISION2_STAGES)||a.stage<1)return;
+  const before=a.stage;
+  a.stage=Math.min(MAIN_STAGES,before===oldCleared+1?p.cleared+1:migratedRevision2Stage(before));
+  if(typeof a.run==='string'){
+    try{
+      const run=JSON.parse(a.run);
+      if(run?.chapter===before-1){run.chapter=a.stage-1;a.run=JSON.stringify(run);}
     }catch{}
   }
 }
