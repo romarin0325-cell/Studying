@@ -1,6 +1,6 @@
 // Captures deterministic attack/ultimate frames from the VFX harness and writes, per hero and mode,
 // an animated WebP (real speed) and a contact strip (every Nth frame) for side-by-side review.
-// usage: node capture-vfx.mjs <harness.html> <outdir> <ids|all|expansion> [attack,skill] [--band] [--full] [--spread] [--at=<path distance>] [--seconds=<n>]
+// usage: node capture-vfx.mjs <harness.html> <outdir> <ids|all|expansion> [attack,skill] [--band] [--full] [--spread] [--at=<path distance>] [--seconds=<n>] [--scenario=merge|gale]
 import {chromium} from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +10,7 @@ import sharp from 'sharp';
 const [,,harness,outdir,idArg='expansion',modeArg='attack,skill',...flags]=process.argv;
 const band=flags.includes('--band'),full=flags.includes('--full'),spread=flags.includes('--spread');
 const flag=name=>{const f=flags.find(x=>x.startsWith(name+'='));return f?Number(f.slice(name.length+1)):null;};
-const at=flag('--at'),seconds=flag('--seconds');
+const at=flag('--at'),seconds=flag('--seconds'),scenario=(flags.find(f=>f.startsWith('--scenario='))||'').split('=')[1]||null;
 const EXPANSION=['ancient_soul','victoria','deep_lord','sakura','dainichi_nyorai','gumiho','archangel','sylphid','succubus','skull_dragon','mad_scientist','crystal_dancer','blessing_tail','marshmallow','mimic','silent_librarian'];
 fs.mkdirSync(outdir,{recursive:true});
 const browser=await chromium.launch({headless:true,channel:'chrome'});
@@ -22,7 +22,7 @@ const all=await page.evaluate(()=>window.__vfx.ids);
 const ids=idArg==='expansion'?EXPANSION:idArg==='all'?all:idArg.split(',');
 const index=[];
 for(const id of ids)for(const mode of modeArg.split(',')){
-  const result=await page.evaluate(([id,mode,full,at,spread,seconds])=>window.__vfx.run(id,mode,{full,at,spread,...(seconds?{seconds}:{})}),[id,mode,full,at,spread,seconds]);
+  const result=await page.evaluate(([id,mode,full,at,spread,seconds,scenario])=>window.__vfx.run(id,mode,{full,at,spread,scenario,...(seconds?{seconds}:{})}),[id,mode,full,at,spread,seconds,scenario]);
   const bufs=result.frames.map(u=>Buffer.from(u.split(',')[1],'base64'));
   const {w,h}=result.crop;
   // Optional cut-in band simulation: the DOM band covers the top of the arena while it is up.
