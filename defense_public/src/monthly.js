@@ -25,13 +25,3 @@ export function validRecord(r){
     Number.isFinite(r.seconds)&&r.seconds>=0&&r.seconds<1e100&&Number.isSafeInteger(r.at)&&r.at>=0&&
     calendar(r.at).month===r.period&&(r.tier===undefined||!!TIERS[r.tier])&&Array.isArray(r.deck)&&r.deck.length===TEAM_SIZE&&new Set(r.deck).size===TEAM_SIZE&&r.deck.every(id=>HERO[id]);
 }
-export function migrateMonthly(p){
-  if(Object.hasOwn(p,'monthlyBest'))return;
-  // The oldest marker meant entry consumed, and finished attempts paid instantly.
-  // Preserve a paid period's receipt. A still-active old attempt has not paid yet.
-  const records=(p.results||[]).filter(r=>r.mode==='monthly').map(r=>({period:calendar(r.at).month,token:`legacy-${r.at}`,round:r.round,damage:0,seconds:0,at:r.at,deck:[...p.deck]}));
-  p.monthlyBest=records.find(r=>r.period===p.monthly)||null;
-  p.monthlyLifetime=records.reduce((best,r)=>betterRecord(r,best)?r:best,null);
-  p.monthlyClaim=p.monthlyBest;
-  if(p.active?.mode==='monthly'&&!p.monthlyBest)p.monthly=null;
-}

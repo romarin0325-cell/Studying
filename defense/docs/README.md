@@ -28,6 +28,9 @@ docs/
 
 ## 2. 규칙·절차 (코드와 같이 고친다)
 
+- [SAVE_MIGRATION.md](SAVE_MIGRATION.md): 단일 HTML 변환 도구, 백업 저장·불러오기 절차, 12개 저장 칸 조합과 지원 범위.
+- [MAINTENANCE_REVIEW.md](MAINTENANCE_REVIEW.md): 저장 호환·필살기 구조 검토, 이번 책임 분리와 유지보수 원칙·후속 개선 순서.
+
 - [SD_CAST_GUIDE.md](SD_CAST_GUIDE.md): Sol Cast V2 현행 제작 기준, 이전 일괄 교체의 기록, 실제 구조 마스터·화풍 참조, 머리/얼굴 검수와 보존 경로.
 
 - [2026-10-27 확정 밸런스 패치](archive/2026-10-27-BALANCE_FINAL.md): 수치·카오스·사과·보호·문구·측정 도구 반영.

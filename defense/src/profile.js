@@ -1,7 +1,10 @@
-import {HERO,HEROES,ARTIFACT,ARTIFACTS,DEFAULT_DECK,TUNING,TIERS,TIER_IDS,CHALLENGE_WAVES,ROSTER,MAIN_STAGES,PART_STAGES,INTRO_STAGES,CLEAR_UNLOCKS,LATE_COMPANIONS,LATE_UNLOCK_STAGE,HIDDEN,MAX_RANK} from './content.js';
-import {lateOpen,heroPool,calendar,duplicateCost,relicCost,relicLevel,collectionBonus,levelCost,bedCost,bedOpen,BED_IDS,dispatchSlots,dispatchReward,dispatchDust,combatPower,stageReward,stageDust,PERFECT_REWARD,idleReward,drawCharacter,drawRelic,HOUR} from './economy.js';
+import {entry,freshFtue,freshBeginner,freshStudy,freshDaily,PROFILE_REVISION,WRONG_MAX,QUIZ_REV} from './save/defaults.js';
+import {migrateLegacyProfile} from './save/legacy.js';
+export {freshStudy,freshDaily,WRONG_MAX,QUIZ_REV} from './save/defaults.js';
+import {HERO,HEROES,ARTIFACT,ARTIFACTS,DEFAULT_DECK,TUNING,TIERS,TIER_IDS,CHALLENGE_WAVES,MAIN_STAGES,PART_STAGES,CLEAR_UNLOCKS,LATE_COMPANIONS,LATE_UNLOCK_STAGE,HIDDEN,MAX_RANK} from './content.js';
+import {lateOpen,heroPool,calendar,duplicateCost,relicCost,collectionBonus,bedCost,bedOpen,BED_IDS,dispatchSlots,dispatchReward,dispatchDust,combatPower,stageReward,stageDust,PERFECT_REWARD,idleReward,drawCharacter,drawRelic,HOUR} from './economy.js';
 import {resumeBattle,battleMeta,captureBattle} from './battle.js';
-import {migrateMonthly,validRecord,betterRecord,betterMonth,currentRecord,monthlyReward,weeklyReward,WEEKLY_ENTRIES,monthlyPaid,monthlyDue} from './monthly.js';
+import {validRecord,betterRecord,betterMonth,currentRecord,monthlyReward,weeklyReward,WEEKLY_ENTRIES,monthlyPaid,monthlyDue} from './monthly.js';
 import {TEAM_SIZE,SAVE_KEY,UNLOCKED,SOLO} from './team-config.js';
 import {unlockProfile,topUpUnlocked,testGrant} from './test-unlock.js';
 import {MEMORIAL_STORIES} from './memorial.js';
@@ -9,19 +12,16 @@ import {BOND_MAX,GIFT_IDS,GREETING_POINTS,FAVORITE,FAVORITE_LINES,GIFT_LINES,GIF
 import {questionOf} from './quiz.js';
 import {CONSTELLATIONS} from './library.js';
 import {season,eventOpen} from './preview/season.js';
-import {UNLOCKS,FTUE_STEPS,TOUR_IDS,migrateChallengeFtue,BEGINNER_DAYS,beginnerState,urChoices} from './beginner.js';
+import {UNLOCKS,FTUE_STEPS,TOUR_IDS,beginnerState,urChoices} from './beginner.js';
 import {oathConflict,oathDeckProblem,oathScore,oathBandsReached,oathState,oathChapter,validOathRules,OATH_BANDS,OATH_RULES} from './preview/oath.js';
 import {twinParty,twinPartyProblem,twinState,twinBandReward,twinCredit,twinBandsReached,TWIN_BANDS,TWIN_WAVES,TWIN_SIDES} from './preview/twin.js';
 import {REQUEST_MAX,REQUEST_GAP_MIN,REQUEST_GAP_SPAN,REQUEST_FLAGS,REQUEST,requestState,requestGoal} from './preview/requests.js';
 import {REQUEST_HEROES,REQUEST_REWARD} from './preview/requests-data.js';
 
 export {SAVE_KEY};
-const entry=owned=>({owned,level:1,enhance:0,copies:0,bond:0,bondXp:0});
-const freshFtue=legacy=>({legacy,done:[],seen:[],skipped:false,tours:[]});
-const freshBeginner=now=>({count:1,last:calendar(now).day,claimed:[],tasks:[],did:[],choice:null,closed:false});
 export function createProfile(now=Date.now(),{trial=false}={}){
   trial=UNLOCKED&&trial===true;
-  return (UNLOCKED&&!trial?unlockProfile:p=>p)({version:1,revision:0,dreams:600,dust:180,cleared:0,ftue:freshFtue(SOLO),beginner:SOLO?null:freshBeginner(now),firstTen:SOLO,eventSeen:'',eventFlip:false,trial,beds:{rose:0,spring:0,seed:0,crit:0,critDamage:0,stardust:0},bedRev:4,relicRev:2,stageRev:1,deck:DEFAULT_DECK.slice(0,TEAM_SIZE),partner:'great_detective',
+  return (UNLOCKED&&!trial?unlockProfile:p=>p)({version:1,schemaRevision:PROFILE_REVISION,revision:0,dreams:600,dust:180,cleared:0,ftue:freshFtue(SOLO),beginner:SOLO?null:freshBeginner(now),firstTen:SOLO,eventSeen:'',eventFlip:false,trial,beds:{rose:0,spring:0,seed:0,crit:0,critDamage:0,stardust:0},bedRev:4,relicRev:2,stageRev:1,deck:DEFAULT_DECK.slice(0,TEAM_SIZE),partner:'great_detective',
     heroes:Object.fromEntries(HEROES.map(h=>[h.id,entry(DEFAULT_DECK.includes(h.id))])),
     relics:Object.fromEntries(ARTIFACTS.map(a=>[a.id,{owned:false,enhance:0,copies:0}])),equipped:[],dispatches:[],
     draws:0,relicDraws:0,pity:{normal:0,season:0},rng:0x13579bdf,history:[],idleAt:now-TUNING.idleHours*HOUR,clockAt:now,petDay:'',memories:{},weekly:null,weeklyRuns:0,weeklyBest:null,monthly:null,gifts:{candy:0,letter:0,bouquet:0},basket:{at:now,next:0},lobby:null,noticeLate:[],perfect:[],
@@ -46,49 +46,26 @@ function validBattleSnapshot(p,a){
 // single summon replaces the old "spend gems to earn gems" mission.
 export const DAILY_MISSIONS=Object.freeze([{id:'combat',name:'원정 1회 완료',reward:60},{id:'merge',name:'전투에서 합성 5회',reward:30,goal:5},{id:'idle',name:'별똥별 수집',reward:30}]);
 // free / relicFree: today's free single summon on the companion and the relic banner.
-export function freshDaily(now){return {day:calendar(now).day,combat:false,merges:0,idle:false,free:false,relicFree:false,bouquet:false,accel:false,claimed:[]};}
+
 // Study (루미의 별의 서재): wrong answers wait in a notebook (latest pick kept); one a day becomes a star.
 // Finishing a constellation unlocks its illustration and opens the next one.
-export const WRONG_MAX=60;
-// Question-set revision. 2 = the Japanese exam-style rewrite (2026-11-28): choices and their order changed, so a pick
-// recorded under an older set no longer points at the choice the player saw.
-export const QUIZ_REV=2;
-export const freshStudy=()=>({wrong:[],solved:[],library:{index:0,stars:0,unlocked:[],day:''},quizRev:QUIZ_REV});
 function validStudy(s){
   if(!s||typeof s!=='object'||!Array.isArray(s.wrong)||s.wrong.length>WRONG_MAX||!s.library||typeof s.library!=='object'||s.quizRev!==QUIZ_REV)return false;
   const keys=new Set();
-  for(const w of s.wrong){if(!w||!['concept','term'].includes(w.kind)||typeof w.id!=='string'||w.id.length>40||!(w.choice===-1||integer(w.choice,9))||!integer(w.at))return false;const key=w.kind+':'+w.id;if(keys.has(key))return false;keys.add(key);}
-  if(!Array.isArray(s.solved)||s.solved.length>2000||new Set(s.solved).size!==s.solved.length||s.solved.some(k=>typeof k!=='string'||k.length>60))return false;
+  for(const w of s.wrong){if(!w||!['concept','term'].includes(w.kind)||typeof w.id!=='string'||w.id.length>40||!questionOf(w.kind,w.id)||!(w.choice===-1||integer(w.choice,9))||!integer(w.at))return false;const key=w.kind+':'+w.id;if(keys.has(key))return false;keys.add(key);}
+  if(!Array.isArray(s.solved)||s.solved.length>2000||new Set(s.solved).size!==s.solved.length||s.solved.some(k=>typeof k!=='string'||k.length>60||!questionOf(...k.split(':'))))return false;
   const l=s.library;if(!integer(l.index,CONSTELLATIONS.length)||!integer(l.stars)||typeof l.day!=='string'||!Array.isArray(l.unlocked))return false;
   if(l.index<CONSTELLATIONS.length?l.stars>=CONSTELLATIONS[l.index].stars.length:l.stars!==0)return false;
   return l.unlocked.length===l.index&&l.unlocked.every((id,i)=>CONSTELLATIONS[i].id===id);
 }
-// Saves from before the library get an empty one; entries whose question left the course (a new subject) are dropped.
-// Notes kept from an older question set stay in the notebook (same id, same concept) but forget the old pick.
-export function migrateStudy(p){
-  if(p.study===undefined)p.study=freshStudy();
-  if(Array.isArray(p.study?.wrong))p.study.wrong=p.study.wrong.filter(w=>w&&questionOf(w.kind,w.id));
-  if(p.study&&typeof p.study==='object'&&p.study.quizRev!==QUIZ_REV){if(Array.isArray(p.study.wrong))for(const w of p.study.wrong)if(w&&typeof w==='object')w.choice=-1;p.study.quizRev=QUIZ_REV;}
-  if(p.study&&typeof p.study==='object'){if(p.study.solved===undefined)p.study.solved=[];if(Array.isArray(p.study.solved))p.study.solved=p.study.solved.filter(k=>typeof k==='string'&&questionOf(...k.split(':')));}
-}
-// Gift basket: the clock starts when an old save first opens (nothing is owed for the time before).
-// Late companions (see LATE_COMPANIONS) the player has already been told about by the part one announcement.
+
 // This week's draft: entries used and the best record (whose reward is what the week has paid).
 export function weeklyState(p,now){const own=p.weekly===calendar(now).week,runs=own?p.weeklyRuns:0;return {runs,left:WEEKLY_ENTRIES-runs,best:own?p.weeklyBest:null};}
 const validWeeklyBest=b=>b===null||!!b&&typeof b==='object'&&integer(b.round,CHALLENGE_WAVES)&&typeof b.won==='boolean'&&!!TIERS[b.tier]&&integer(b.reward)&&b.reward>0;
-// Saves from the one-entry week: the entry counts as one run and its result becomes the week's best. A draft still in
-// progress has paid nothing yet. A settled entry whose receipt has left the 30-result history paid an unknown amount,
-// so that week stays closed as the old rule had it (no second full payment).
-export function migrateWeekly(p){
-  if(p.weeklyRuns!==undefined)return;p.weeklyRuns=typeof p.weekly==='string'?1:0;p.weeklyBest=null;if(!p.weeklyRuns||p.active?.mode==='weekly')return;
-  const r=Array.isArray(p.results)?p.results.find(r=>r?.mode==='weekly'&&integer(r.at)&&calendar(r.at).week===p.weekly):null;
-  if(r&&integer(r.round)&&integer(r.reward)&&r.reward>0)p.weeklyBest={round:Math.min(CHALLENGE_WAVES,r.round),won:!!r.won,tier:TIERS[r.tier]?r.tier:'easy',reward:r.reward};
-  else p.weeklyRuns=WEEKLY_ENTRIES;
-}
-export function migrateNotices(p){if(!Array.isArray(p.noticeLate))p.noticeLate=[];}
+
 // The newly joined companions the announcement has not shown yet. Behemoth is a guardian and arrives through its own reveal.
 export const lateNoticeIds=p=>lateOpen(p.cleared)?LATE_COMPANIONS.filter(id=>!HIDDEN.includes(id)&&!(p.noticeLate||[]).includes(id)):[];
-export function migrateBasket(p){if(p.basket===undefined)p.basket={at:integer(p.clockAt)?p.clockAt:0,next:0};}
+
 const BASKET_MS=TUNING.basketHours*HOUR;
 export function basketState(p,now){const elapsed=Math.max(0,now-p.basket.at),ready=Math.min(TUNING.basketMax,Math.floor(elapsed/BASKET_MS));return {ready,full:ready>=TUNING.basketMax,nextIn:ready>=TUNING.basketMax?0:BASKET_MS-elapsed%BASKET_MS,next:p.basket.next};}
 export const missionDone=(daily,id)=>id==='merge'?daily.merges>=5:!!daily[id];
@@ -97,14 +74,14 @@ export function validateProfile(p){
   if(!f||typeof f!=='object'||Array.isArray(f)||typeof f.legacy!=='boolean'||typeof f.skipped!=='boolean'||!unique(f.done,id=>FTUE_STEPS.includes(id))||!unique(f.seen,id=>Object.hasOwn(UNLOCKS,id))||!unique(f.tours,id=>TOUR_IDS.includes(id)))return false;
   if(b!==null&&(!b||typeof b!=='object'||Array.isArray(b)||!Number.isInteger(b.count)||b.count<1||b.count>7||typeof b.last!=='string'||b.last.length>10||!unique(b.claimed,n=>Number.isInteger(n)&&n>=1&&n<=7)||!unique(b.tasks,n=>Number.isInteger(n)&&n>=1&&n<=7)||!unique(b.did,id=>['greet','water','gift','relic'].includes(id))||!(b.choice===null||HERO[b.choice]?.rarity==='UR')||typeof b.closed!=='boolean'))return false;
   if(typeof p.firstTen!=='boolean'||typeof p.eventSeen!=='string'||p.eventSeen.length>12||typeof p.eventFlip!=='boolean'||typeof p.trial!=='boolean'||!UNLOCKED&&(p.eventFlip||p.trial))return false;
-  if(!p||p.version!==1||!integer(p.revision)||!integer(p.dreams)||!integer(p.dust)||!p.beds||typeof p.beds!=='object'||Object.keys(p.beds).sort().join()!==[...BED_IDS].sort().join()||!BED_IDS.every(id=>integer(p.beds[id]))||p.bedRev!==4||p.relicRev!==2||p.stageRev!==1||!integer(p.cleared,MAIN_STAGES)||!integer(p.rng,0xffffffff)||!p.rng||!integer(p.draws)||!integer(p.relicDraws))return false;
+  if(!p||p.version!==1||p.schemaRevision!==PROFILE_REVISION||!integer(p.revision)||!integer(p.dreams)||!integer(p.dust)||!p.beds||typeof p.beds!=='object'||Object.keys(p.beds).sort().join()!==[...BED_IDS].sort().join()||!BED_IDS.every(id=>integer(p.beds[id]))||p.bedRev!==4||p.relicRev!==2||p.stageRev!==1||!integer(p.cleared,MAIN_STAGES)||!integer(p.rng,0xffffffff)||!p.rng||!integer(p.draws)||!integer(p.relicDraws))return false;
   if(!p.pity||!integer(p.pity.normal)||!integer(p.pity.season))return false;
   if(!p.heroes||!p.relics||HEROES.some(h=>{const e=p.heroes[h.id];return !e||typeof e.owned!=='boolean'||!integer(e.level)||e.level<1||!integer(e.enhance)||!integer(e.copies)||!integer(e.bond,BOND_MAX)||!integer(e.bondXp)||e.bondXp>=Math.max(1,bondNeed(e.bond));}))return false;
   if(!p.gifts||typeof p.gifts!=='object'||Object.keys(p.gifts).sort().join()!=='bouquet,candy,letter'||!GIFT_IDS.every(id=>integer(p.gifts[id],999)))return false;
   if(!Array.isArray(p.noticeLate)||p.noticeLate.length>60||p.noticeLate.some(id=>!HERO[id]))return false;
-  if(p.lobby!==null&&!(MEMORIAL_STORIES[p.lobby]&&p.heroes[p.lobby]?.owned&&p.heroes[p.lobby].bond>=BOND_MAX))return false;
+  if(p.lobby!==null&&(p.lobby!==p.partner||!(MEMORIAL_STORIES[p.lobby]&&p.heroes[p.lobby]?.owned&&p.heroes[p.lobby].bond>=BOND_MAX)))return false;
   if(ARTIFACTS.some(a=>{const e=p.relics[a.id];return !e||typeof e.owned!=='boolean'||!integer(e.enhance)||!integer(e.copies);}))return false;
-  if(!p.memories||typeof p.memories!=='object'||Array.isArray(p.memories)||Object.entries(p.memories).some(([id,m])=>!MEMORIAL_STORIES[id]||!p.heroes[id]?.owned||p.heroes[id].bond<10||!m||!integer(m.page,MEMORIAL_STORIES[id].paragraphs.length-1)||m.of!==undefined&&m.of!==MEMORIAL_STORIES[id].paragraphs.length||typeof m.read!=='boolean'))return false;
+  if(!p.memories||typeof p.memories!=='object'||Array.isArray(p.memories)||Object.entries(p.memories).some(([id,m])=>!MEMORIAL_STORIES[id]||!p.heroes[id]?.owned||p.heroes[id].bond<10||!m||!integer(m.page,MEMORIAL_STORIES[id].paragraphs.length-1)||m.of!==MEMORIAL_STORIES[id].paragraphs.length||typeof m.read!=='boolean'))return false;
   if(!Array.isArray(p.deck)||p.deck.length!==TEAM_SIZE||new Set(p.deck).size!==TEAM_SIZE||p.deck.some(id=>!p.heroes[id]?.owned)||!p.heroes[p.partner]?.owned)return false;
   if(!Array.isArray(p.equipped)||p.equipped.length>3||new Set(p.equipped).size!==p.equipped.length||p.equipped.some(id=>!p.relics[id]?.owned))return false;
   if(!Array.isArray(p.dispatches)||p.dispatches.length>dispatchSlots(p.cleared)||new Set(p.dispatches.map(d=>d.hero)).size!==p.dispatches.length||new Set(p.dispatches.map(d=>d.slot)).size!==p.dispatches.length)return false;
@@ -144,80 +121,25 @@ export function validateProfile(p){
   if(!validOath(p)||!validTwin(p)||!validRequests(p))return false;
   return true;
 }
-// Stat renewal: per-companion levels become one shared garden level. Dust
-// already spent on companion levels is re-spent on garden levels (old cost
-// 18×1.14^(L-1)); the remainder is refunded. An in-progress run keeps going
-// with the renewed permanent multipliers.
-const legacyLevelCost=level=>Math.ceil(18*1.14**(level-1));
-export function migrateGarden(p){
-  if(p.garden!==undefined||p.beds!==undefined||!p.heroes||typeof p.heroes!=='object')return;
-  let spent=0;
-  for(const e of Object.values(p.heroes))if(e&&Number.isSafeInteger(e.level))for(let l=1;l<e.level;l++)spent+=legacyLevelCost(l);
-  p.garden=1;while(spent>=levelCost(p.garden)){spent-=levelCost(p.garden);p.garden++;}
-  if(Number.isSafeInteger(p.dust))p.dust+=spent;
-  for(const e of Object.values(p.heroes))if(e&&Number.isSafeInteger(e.level))e.level=1;
-  migrateBeds(p);const a=p.active;
-  if(a?.run&&typeof a.run==='string'&&Array.isArray(a.deck)&&a.deck.every(id=>p.heroes[id])){try{const run=JSON.parse(a.run);run.meta=battleMeta(p,a.deck);a.run=JSON.stringify(run);}catch{}}
+
+export function parseProfile(raw,notes){
+  try{
+    const p=typeof raw==='string'?JSON.parse(raw):structuredClone(raw);
+    if(!p||p.version!==1||p.schemaRevision!==undefined&&p.schemaRevision!==PROFILE_REVISION)return null;
+    // Current saves take the validation path; historical repair never runs during commands.
+    if(p.schemaRevision===PROFILE_REVISION&&validateProfile(p))return p;
+    migrateLegacyProfile(p,{grantClearUnlocks});
+    if(notes)notes.migrated=true;
+    if(validateProfile(p))return p;
+    // Keep the sortie when only its combat checkpoint is incompatible.
+    if(p.active&&typeof p.active==='object'&&typeof p.active.run==='string'){
+      p.active.run=null;
+      if(validateProfile(p)){if(notes)notes.runDropped=true;return p;}
+    }
+    return null;
+  }catch{return null;}
 }
-export function migrateRelics(p){
-  if(p.relicRev!==undefined)return;
-  p.relicRev=2;const a=p.active;
-  if(a?.run&&typeof a.run==='string'){try{const run=JSON.parse(a.run);run.relicAttack=collectionBonus(p.relics);run.relicLevels=Object.fromEntries((Array.isArray(p.equipped)?p.equipped:[]).map(id=>[id,relicLevel(p.relics?.[id])]));a.run=JSON.stringify(run);}catch{}}
-}
-export function migrateDispatch(p){
-  if(!Array.isArray(p.dispatches))return;
-  for(const d of p.dispatches)if(d&&integer(d.start)&&integer(d.end)&&d.end-d.start===20*HOUR)d.start=d.end-TUNING.dispatchHours*HOUR;
-}
-export function migratePity(p){
-  if(p.pity===undefined)p.pity={normal:0,season:0};
-  else if(p.pity&&typeof p.pity==='object'&&!Array.isArray(p.pity)){if(p.pity.normal===undefined)p.pity.normal=0;if(p.pity.season===undefined)p.pity.season=0;}
-}
-export function migrateRelicSnapshot(p){
-  const a=p.active;if(!a||typeof a!=='object'||a.relicAttack!==undefined&&a.relicLevels!==undefined)return;
-  let run=null;if(typeof a.run==='string'){try{run=JSON.parse(a.run);}catch{}}
-  const equipped=a.mode==='twin'?(Array.isArray(a.relics)?a.relics:[]):(Array.isArray(p.equipped)?p.equipped:[]);
-  if(a.relicAttack===undefined)a.relicAttack=Number.isFinite(run?.relicAttack)?run.relicAttack:collectionBonus(p.relics);
-  if(a.relicLevels===undefined){const from=run?.relicLevels&&typeof run.relicLevels==='object'&&!Array.isArray(run.relicLevels)?run.relicLevels:null;a.relicLevels=Object.fromEntries(equipped.map(id=>[id,from&&Number.isInteger(from[id])?from[id]:relicLevel(p.relics?.[id])]));}
-}
-// Memorial reading progress is a scroll position quantised to the story's paragraph count, saved with that count ("of").
-// Pass 18 re-broke 18 stories into reading paragraphs (same words); saves from before it map the position by the old count.
-const MEMORIAL_LAYOUT_BEFORE_PASS18=Object.freeze({miracle_larva:6,silver_rabbit:1,night_rabbit:9,guardian:13,santa:9,aurora:1,galaxy_whale:1,cinderella:7,frost_witch:1,behemoth:13,toffee_apple:11,underdog:12,joker:13,sunflower:12,antropy:12,cure_master:12,ash:12,venom:12});
-export function migrateMemories(p){
-  if(!p.memories||typeof p.memories!=='object'||Array.isArray(p.memories))return;
-  for(const [id,m] of Object.entries(p.memories)){
-    const story=MEMORIAL_STORIES[id];if(!story||!m||typeof m!=='object'||!Number.isSafeInteger(m.page))continue;
-    const now=story.paragraphs.length,was=Number.isSafeInteger(m.of)&&m.of>0?m.of:MEMORIAL_LAYOUT_BEFORE_PASS18[id]??now;
-    if(was!==now)m.page=was>1?Math.min(now-1,Math.max(0,Math.round(m.page/(was-1)*(now-1)))):0;
-    m.of=now;
-  }
-}
-// Stage revision 1 put the nine-stage intro chapter in front. A save from before it has played past the intro: every
-// main stage it names moves nine places (old stage n is stage n+9 now, at the same difficulty) and the intro counts as
-// cleared. A save that had not cleared a stage yet starts in the intro; its run in progress stays where it is.
-export function migrateStages(p){
-  if(p.stageRev!==undefined)return;p.stageRev=1;
-  if(!(Number.isSafeInteger(p.cleared)&&p.cleared>0))return;
-  const shift=n=>Number.isSafeInteger(n)&&n>=1?n+INTRO_STAGES:n;
-  p.cleared+=INTRO_STAGES;
-  if(Array.isArray(p.perfect))p.perfect=p.perfect.map(shift);
-  if(Array.isArray(p.results))for(const r of p.results)if(r?.mode==='main')r.stage=shift(r.stage);
-  const a=p.active;if(!a||typeof a!=='object'||a.mode!=='main')return;
-  a.stage=shift(a.stage);
-  if(typeof a.run==='string'){try{const run=JSON.parse(a.run);if(Number.isSafeInteger(run?.chapter))run.chapter+=INTRO_STAGES;a.run=JSON.stringify(run);}catch{}}
-}
-// Twin-star used to keep one shared "set" for the current party. Records are per side now; the old field cannot be read.
-export function migrateTwin(p){
-  if(p?.twin&&typeof p.twin==='object'&&!Array.isArray(p.twin)&&Object.hasOwn(p.twin,'set'))delete p.twin.set;
-}
-// A battle checkpoint that no longer restores (an update changed combat or growth numbers) must not lock the whole
-// save: the sortie is kept and restarts from wave 1. notes.runDropped tells the caller that this happened.
-export function parseProfile(raw,notes){try{const p=typeof raw==='string'?JSON.parse(raw):structuredClone(raw);if(p?.version===1){migrateBeginner(p);migrateNotices(p);migrateMonthly(p);migrateGarden(p);migrateBeds(p);migrateDaily(p);migrateBond(p);migrateRelics(p);migrateStudy(p);migrateBasket(p);migrateDispatch(p);migratePity(p);migrateRelicSnapshot(p);migrateMemories(p);migrateTwin(p);migrateWeekly(p);migrateStages(p);if(Number.isSafeInteger(p.cleared)&&p.heroes&&typeof p.heroes==='object'&&!Array.isArray(p.heroes))grantClearUnlocks(p);if(p.relics&&typeof p.relics==='object')for(const a of ARTIFACTS)if(!p.relics[a.id])p.relics[a.id]={owned:false,enhance:0,copies:0};if(p.heroes&&typeof p.heroes==='object'&&!Array.isArray(p.heroes))for(const h of HEROES)if(!p.heroes[h.id])p.heroes[h.id]=entry(false);if(p.perfect===undefined)p.perfect=[];if(p.memories===undefined)p.memories={};if(p.settings&&p.settings.quality===undefined)p.settings.quality='standard';if(p.settings&&p.settings.cutin===undefined)p.settings.cutin=true;migrateBattleSnapshot(p);}if(validateProfile(p))return p;if(p?.active&&typeof p.active==='object'&&typeof p.active.run==='string'){p.active.run=null;if(validateProfile(p)){if(notes)notes.runDropped=true;return p;}}return null;}catch{return null;}}
-function migrateBattleSnapshot(p){
-  const a=p.active;if(!a||typeof a!=='object')return;
-  if(a.mode==='oath'&&a.oathRules===undefined)a.oathRules=3;
-  if(a.snapshot===undefined)captureBattle(p);
-}
-export function migrateBeginner(p){const legacy=!(p.cleared<=2&&p.draws===0);if(p.ftue===undefined)p.ftue=freshFtue(legacy);if(p.ftue&&typeof p.ftue==='object'&&p.ftue.tours===undefined)p.ftue.tours=[];migrateChallengeFtue(p.ftue);if(p.beginner===undefined)p.beginner=legacy?null:freshBeginner(Date.now());if(p.firstTen===undefined)p.firstTen=legacy;if(p.eventSeen===undefined)p.eventSeen='';if(p.eventFlip===undefined)p.eventFlip=false;if(p.trial===undefined)p.trial=false;}
+
 const fmtN=n=>Math.floor(n).toLocaleString('ko-KR');
 export function random(p){let x=p.rng|0;x^=x<<13;x^=x>>>17;x^=x<<5;p.rng=x>>>0||1;return p.rng/4294967296;}
 export const away=(p,id)=>p.dispatches.some(d=>d.hero===id);
@@ -225,16 +147,7 @@ export const available=p=>HEROES.filter(h=>p.heroes[h.id].owned&&!away(p,h.id)).
 const draftRosterEligible=(p,id)=>!!HERO[id]&&(!!p.heroes?.[id]?.owned||!LATE_COMPANIONS.includes(id)||lateOpen(p.cleared));
 export const draftEligible=(p,id)=>draftRosterEligible(p,id)&&!away(p,id);
 export const draftPool=p=>HEROES.filter(h=>draftEligible(p,h.id)).map(h=>h.id);
-// Greenhouse saves keep their exact power. Rose is +1% per level (bed revision 2): one old
-// garden level (+4%) is four rose levels, one revision-1 rose level (+2%) is two.
-// Revision 3 keeps spring/seed effect: spring 3*min(L,10)+max(0,L-10), seed 2*min(L,10)+max(0,L-10).
-export function migrateBeds(p){
-  if(p.beds===undefined&&integer(p.garden)&&p.garden>=1){p.beds={rose:4*(p.garden-1),spring:0,seed:0};delete p.garden;p.bedRev=2;}
-  if(p.beds&&typeof p.beds==='object'&&p.bedRev===undefined&&integer(p.beds.rose)){p.beds.rose*=2;p.bedRev=2;}
-  if(p.beds&&typeof p.beds==='object'&&p.bedRev===2&&integer(p.beds.spring)&&integer(p.beds.seed)){p.beds.spring=3*Math.min(p.beds.spring,10)+Math.max(0,p.beds.spring-10);p.beds.seed=2*Math.min(p.beds.seed,10)+Math.max(0,p.beds.seed-10);p.bedRev=3;}
-  // Revision 4: the dawn garden's three beds (crit chance, crit damage, stardust) start empty.
-  if(p.beds&&typeof p.beds==='object'&&p.bedRev===3){for(const id of ['crit','critDamage','stardust'])if(p.beds[id]===undefined)p.beds[id]=0;p.bedRev=4;}
-}
+
 // Companions that join when a stage has been cleared. Returns the ones that were new to this profile.
 export function grantClearUnlocks(p){
   const fresh=[];
@@ -250,20 +163,7 @@ function draftOffers(p){
 }
 export function safeNow(p,now){return Math.max(p.clockAt,Math.floor(now));}
 function rollDay(p,now){const day=calendar(now).day;if(p.daily.day!==day)p.daily=freshDaily(now);const b=p.beginner;if(b&&!b.closed&&b.last!==day&&b.count<7){b.count++;b.last=day;}}
-// Old saves kept draw/dispatch missions; keep today's finished expedition only.
-export function migrateDaily(p){
-  const d=p.daily;if(!d||typeof d!=='object')return;
-  if(d.merges===undefined){p.daily={day:typeof d.day==='string'?d.day:'',combat:d.combat===true,merges:0,idle:false,free:false,relicFree:false,bouquet:false,accel:false,claimed:Array.isArray(d.claimed)?d.claimed.filter(id=>id==='combat'):[]};return;}
-  if(d.accel===undefined)d.accel=false;
-  if(d.relicFree===undefined)d.relicFree=false;
-}
-// Bond v2: hearts are filled by points. Old saves keep their hearts (old greetings had no cap).
-export function migrateBond(p){
-  if(p.heroes&&typeof p.heroes==='object')for(const e of Object.values(p.heroes))if(e&&typeof e==='object'){if(e.bondXp===undefined)e.bondXp=0;if(Number.isSafeInteger(e.bond)&&e.bond>BOND_MAX)e.bond=BOND_MAX;if(e.bond===BOND_MAX)e.bondXp=0;}
-  if(p.gifts===undefined)p.gifts={candy:0,letter:0,bouquet:0};if(p.lobby===undefined)p.lobby=null;
-  if(p.lobby!==null&&p.lobby!==p.partner)p.lobby=null;
-  if(p.daily&&typeof p.daily==='object'&&p.daily.bouquet===undefined)p.daily.bouquet=false;
-}
+
 // Bosses a player has met: the weekly and monthly lineups only use these (stage k has boss k).
 export const metBosses=p=>Math.min(9,p.cleared);
 function validOathRecord(r){
@@ -292,7 +192,7 @@ function twinRecordsDisjoint(a,b){
 }
 function validTwin(p){
   if(p.twin===undefined)return true;
-  const t=p.twin;if(!t||typeof t!=='object'||Array.isArray(t))return false;
+  const t=p.twin;if(!t||typeof t!=='object'||Array.isArray(t)||Object.hasOwn(t,'set'))return false;
   if(t.period!==undefined&&(typeof t.period!=='string'||!/^S-?\d+$/.test(t.period)))return false;
   if(t.party!==undefined){
     if(!t.party||typeof t.party!=='object')return false;

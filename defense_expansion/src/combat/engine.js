@@ -1,3 +1,6 @@
+import {DEATHHAND,FINISHER_DELAY,ULT_BUFF,STARFALL_FACTOR,QUAKE_FACTOR,WINTER_EXPOSURE,TRAUMA,SNOW_RABBIT,WINTER_COURT,CRUSH,GOLD_DRAGON,WHALE,RUMI_DREAM,QUEEN_TAX,fortuneFactor,executeThresholdFor,CINDERELLA,UNDERDOG,APPLEBOMB,SUNFLOWER,JOKER,REQUIEM,LEMONADE,ARMAGEDDON,VENOM_PLAGUE,THUNDER_FACTOR} from './ultimate-rules.js';
+export {DEATHHAND,FINISHER_DELAY,ULT_BUFF,STARFALL_FACTOR,QUAKE_FACTOR,WINTER_EXPOSURE,TRAUMA,SNOW_RABBIT,WINTER_COURT,CRUSH,GOLD_DRAGON,WHALE,RUMI_DREAM,QUEEN_TAX,fortuneFactor,executeThresholdFor,CINDERELLA,UNDERDOG,APPLEBOMB,SUNFLOWER,JOKER,REQUIEM,LEMONADE,ARMAGEDDON,VENOM_PLAGUE,THUNDER_FACTOR} from './ultimate-rules.js';
+import {ultimateEffect,ultimateStatus,royalEmpowered,ultimatePayment} from './ultimate-effects.js';
 import { HERO, ARTIFACT, BLESSINGS, BLESSING, validArtifacts, BOSSES, BOSS_ORDER, CHAPTERS, DEFAULT_DECK, VERSION, GRID, MAX_RANK ,TIERS,CHALLENGE_WAVES} from '../content.js';
 import { TEAM_SIZE } from '../team-config.js';
 import {oathMods,oathConflict,OATH_WAVES} from '../preview/oath.js';
@@ -11,7 +14,6 @@ export const miracleForm=u=>u?.hero==='miracle_larva'?(u.form||'miracle_larva'):
 export const unitHero=(s,u)=>u.hero==='miracle_larva'?{...HERO[u.hero],...MIRACLE_FORMS[miracleForm(u)]}:HERO[u.hero];
 const shotHero=shot=>shot.hero==='miracle_larva'?{...HERO[shot.hero],...MIRACLE_FORMS[shot.form||'miracle_larva']}:HERO[shot.hero];
 export const pendingMiracles=s=>s.board.filter(u=>u?.hero==='miracle_larva'&&!u.cursed&&['miracle_larva','miracle_cocoon'].includes(miracleForm(u)));
-export const DEATHHAND=Object.freeze({base:4,perDebuff:4,radius:180,critDamage:.5});
 const castCrits=new WeakMap();
 export function unitCrit(s,u,index=s.board.indexOf(u)){
   if(!s.crit)return null;
@@ -35,7 +37,6 @@ export const BOSS_HEALTH_SCALE = .65;
 export const WAVE_BASE_HEALTH = 100;
 export const ATTACK_WINDUP = .13;
 export const GAUGE_MAX = 120;
-export const FINISHER_DELAY = .3;
 export const STATUS_REVISION=1;
 export const POISON_CAP=40;
 export const DIVINE_CAP=3;
@@ -47,9 +48,6 @@ export const rankSupport=rank=>1+.2*(rank-1);
 export const rankControl=rank=>1+.1*(rank-1);
 export const TRAINING_STEP=.25;
 const LEGACY_MIMIC_GOLD_CAP=10;
-// Field-wide ultimate buffs. They multiply with placement auras, so they stay modest.
-export const ULT_BUFF=Object.freeze({haste:{speed:.35,seconds:10},awaken:{power:.4,seconds:10},march:{speed:.2,seconds:10},festive:{speed:.2,seconds:6},radiance:{power:.5,seconds:10},harmony:{power:.25,speed:.25,seconds:10},echo:{ratio:.65,seconds:10},victoriaMiracle:{power:.7,speed:.4,seconds:8},earthBlessing:{power:.25,speed:.15,seconds:10},sanctuary:{power:.2,seconds:8}});
-export const STARFALL_FACTOR=.5,THUNDER_FACTOR=8;
 // Divine marks feed starlight when the marked enemy falls (per remaining stack).
 export const DIVINE_GAUGE=.5,DIVINE_BOSS_GAUGE=3;
 // Bosses take half stun/freeze duration and half knockback/pull, then 2 s of control immunity.
@@ -62,24 +60,9 @@ export const POISON_POWER_RATIO=1.5/11;
 // correction limits the increase from replacing refreshes with overlapping hits.
 export const ZONE_CADENCE=1.15;
 export const zoneCadence=id=>HERO[id]?.shape==='zone'&&id!=='flame_sage'?ZONE_CADENCE:1;
-// Rumi's hidden dream form: a 5★ Rumi casts it instead of the echo (same starlight). Sun, moon and star
-// strike the whole field in turn, then imagination becomes real. Not in the hero sheet; the battle peek shows it.
-export const QUAKE_FACTOR=2.4;
-export const WINTER_EXPOSURE=.15;
-// Time Magician trauma form: fixed power and speed while the buff lasts.
-export const TRAUMA=Object.freeze({power:1.5,speed:.35});
-export const SNOW_RABBIT=Object.freeze({slow:.35,trainingSlow:.02,freeze:2,skillSlow:.5,seconds:6});
-export const WINTER_COURT=Object.freeze({slow:.5,seconds:6,killFreeze:.8});
 // Both additions are percentage points: +0.1% per rank after 1★ and per enhancement milestone.
 export const stormExecuteChance=(s,rank=1)=>Math.min(1,.01+.001*(rank-1)+.01*(special(s,'storm_sage')-1));
 export const winterDuration=(s,u)=>skillDuration(s,WINTER_COURT.seconds*special(s,'frost_witch')*rankControl(u.rank));
-// Behemoth: three 6x shocks, half a second apart, around one random enemy.
-// queue: how many casts' worth of pending shocks a save may hold (each cast queues three). Casting is not locked,
-// so plenty of starlight (high spring bed, test builds, smart auto) can stack several casts inside 1.25 s.
-export const CRUSH=Object.freeze({factor:6,radius:112.5,trainingRadius:.05,hits:3,first:.25,gap:.5,queue:24});
-// Opening artillery: charge on the actual body, then read live power/targets at release.
-// Flight is presentation travel, not another five-second damage snapshot.
-export const GOLD_DRAGON=Object.freeze({opening:10,bonus:1,charge:5,factor:22,radius:180,flight:.62});
 export const goldOpening=s=>s.phase==='combat'&&s.waveTime<GOLD_DRAGON.opening-1e-9;
 export const VICTORIA_CHARGE=5;
 export const charging=(s,u)=>!!u&&s.phase==='combat'&&[s.goldCharge,s.victoriaCharge].some(c=>c?.wave===s.wave&&c.source===u.uid);
@@ -101,9 +84,6 @@ export function areaTargets(s,radius){
 export const goldBreathTargets=s=>areaTargets(s,GOLD_DRAGON.radius);
 export const goldBreathTarget=s=>goldBreathTargets(s).centre;
 export const crushRadius=s=>CRUSH.radius*(1+(s.upgrades.behemoth||0)*CRUSH.trainingRadius);
-// Galaxy whale harvests divine marks into the blast (8x, +100% per mark, 3 marks = 32x) and does not stun.
-export const WHALE=Object.freeze({factor:8,perMark:1});
-export const RUMI_DREAM=Object.freeze({rank:5,name:'꿈의 형태',phases:Object.freeze([{at:.45,factor:12},{at:1,factor:12},{at:1.55,factor:12},{at:2.3,factor:14}])});
 export const rumiDream=(s,u=bestUnit(s,'rumi'))=>!!u&&u.hero==='rumi'&&u.rank>=RUMI_DREAM.rank;
 export const ACTIVE_SKILLS=Object.freeze({rumi:'echo',siren:'haste',ancient_dragon:'awaken',silver_rabbit:'march',santa:'festive',jasmine:'radiance',time_magician:'trauma',harmonious:'harmony',cinderella:'midnight',frost_witch:'winter',venom:'venom',victoria:'victoriaMiracle',dainichi_nyorai:'earthBlessing',archangel:'sanctuary',sylphid:'gale'});
 const buffScale=(s,key)=>s.buffScale?.[key]||1;
@@ -190,11 +170,6 @@ export const LIGHTNING_LINK=Object.freeze({2:.2,3:.4,4:.6,5:.8});
 export function highestHp(s){return s.enemies.filter(e=>e.hp>0).reduce((a,b)=>!a||b.hp>a.hp||b.hp===a.hp&&b.uid<a.uid?b:a,null);}
 export const queenIncome=(rank,wave,level=0)=>6+rank*6+Math.floor((wave-1)/3)+level*3;
 export const QUEEN_CAP=90;
-// Immediate gold from the Queen's ultimate. +50% of this wave's base income is edictWave, once per wave.
-export const QUEEN_TAX=20;
-// Doom's black market: 7x base (+1x per training level), +1x for every 40 gold left after paying, up to +5x.
-export const fortuneFactor=(goldAfter,level=0)=>7+level+Math.min(5,Math.floor(Math.max(0,goldAfter)/40));
-export const executeThresholdFor=k=>Math.min(.5,.4+(k-1)*.2);
 export const executeThreshold=(e,s=null)=>executeThresholdFor(s?special(s,'luna'):1);
 export function dividend(s){return Math.min(QUEEN_CAP,s.board.reduce((n,u)=>n+(u?.hero==='queen'?queenIncome(u.rank,s.wave,s.upgrades.queen):0),0));}
 export function upgradeCost(s,id){return Math.ceil((28+(s.upgrades[id]||0)*24)*(1-s.trainingDiscount));}
@@ -255,10 +230,6 @@ function dispelBoard(s){
 export const targetingLocked=id=>id==='avalanche_maid'||id==='flame_sage';
 export const GROUND_BOUNDS=Object.freeze({left:24,right:696,top:72,bottom:734});
 export const skillGoldCost=id=>HERO[id]?.skill.goldCost||0;
-// The highest-rank Cinderella carries the solo bonus; ties keep the oldest.
-// The true Cinderella (highest rank, then oldest) carries the clock. Every attack moves it one hour
-// (three during the ultimate); the twelfth strikes the midnight bell on the boss, or on the target.
-export const CINDERELLA=Object.freeze({top:1.5,bell:10,splash:3,radius:150,ult:3,haste:.5});
 export function topCinderella(s){return s.board.filter(u=>u?.hero==='cinderella'&&!u.cursed).reduce((a,b)=>!a||b.rank>a.rank||b.rank===a.rank&&b.uid<a.uid?b:a,null);}
 function syncTimeRuler(s){
   const rulers=s.board.filter(u=>u?.hero==='time_ruler');
@@ -267,17 +238,9 @@ function syncTimeRuler(s){
   const unit=top.find(u=>u.uid===s.timeRulerUid)||top.reduce((a,b)=>a.uid<b.uid?a:b);
   s.timeRulerUid=unit.uid;return unit;
 }
-// Underdog (노멀 덱 다크호스) and Toffee Apple (저축 폭탄): numbers from docs/plans/UPCOMING_BALANCE.md.
-export const UNDERDOG=Object.freeze({bonus:1,factor:10,stun:2});
-export const APPLEBOMB=Object.freeze({factor:18,max:5,trigger:80,stun:3,radius:200,bloom:.3});
 export const toffeeBlooms=s=>Math.max(0,s.toffeeBlooms|0);
 export const toffeeBloomMult=s=>1+APPLEBOMB.bloom*toffeeBlooms(s);
-// Sunflower: one shared stack (0..3) of sunlight, +1 when a wave ends while a sunflower stands on the board. Its basic
-// attack bursts around the target with the radius of the current stack; Solar Flare spends the whole stack.
-export const SUNFLOWER=Object.freeze({max:3,radius:Object.freeze([0,30,60,90]),base:2,per:4});
 export const sunRadius=s=>SUNFLOWER.radius[Math.min(SUNFLOWER.max,s.sunlight||0)];
-// Five colours, including the initial red, unlock the Chaos Roulette. Casting it is what enters Chaos.
-export const JOKER=Object.freeze({colors:Object.freeze(['red','blue','green','white','black']),all:31,chaosCost:100,roulette:3,chaosRoulette:6,burn:.3,slow:.2,exposure:.06});
 export const JOKER_NAMES=Object.freeze({red:'빨강 · 화상',blue:'파랑 · 감속',green:'초록 · 중독',white:'하양 · 성광',black:'검정 · 노출',chaos:'카오스 룰렛'});
 export const jokerChaos=s=>s.jokerColor==='chaos';
 export const jokerReady=s=>!jokerChaos(s)&&s.jokerSeen===JOKER.all;
@@ -286,12 +249,6 @@ export const skillName=(s,id)=>id==='joker'&&(jokerChaos(s)||jokerReady(s))?JOKE
 const jokerBit=color=>1<<JOKER.colors.indexOf(color);
 // The roulette picks a new colour at random among the four it is not showing, so every cast changes the colour.
 export const pickJokerColor=(s,color)=>{const others=JOKER.colors.filter(c=>c!==color);return others[Math.min(others.length-1,Math.floor(random(s)*others.length))];};
-export const REQUIEM=Object.freeze({factor:9});
-export const LEMONADE=Object.freeze({seconds:4});
-// Ash burns the lowest other ally (an immune pick is guarded, not skipped), then hits the densest pack inside the radius.
-export const ARMAGEDDON=Object.freeze({factor:22,radius:180});
-// Venom Plague strikes for 3x, stacks poison, then burn and poison ticks deal double (1+amp) for the buff.
-export const VENOM_PLAGUE=Object.freeze({factor:3,stacks:3,seconds:10,amp:1});
 export const TEAM_STAT_BUFFS=Object.freeze(['echo','haste','awaken','march','festive','radiance','harmony','victoriaMiracle','earthBlessing','sanctuary','sunBless']);
 export const teamStatBuffs=s=>TEAM_STAT_BUFFS.filter(key=>(s.buffs?.[key]||0)>0);
 export function personalTrait(s,u,index=s.board.indexOf(u)){
@@ -1147,6 +1104,16 @@ function spotlightBuffFactor(s,key,u){
   if(!has(s,'spotlight')||target===undefined)return 1;
   return u.uid===target?1+RV.spotlight.top*relicScaleIn(s,'spotlight'):RV.spotlight.rest;
 }
+function skillPayment(s,id){
+  return ultimatePayment(s,{spent:HERO[id].skill.type==='starfall'?s.gauge:skillCost(s,id),goldCost:skillGoldCost(id),
+    refund:has(s,'lantern')?RV.lantern.refund*relicScaleIn(s,'lantern'):0,gaugeMax:gaugeCap(s)});
+}
+// Resolve numerical effects once through the same definition in both consumers.
+function resolvedUltimate(s,u,{gauge=s.gauge,gold=s.gold}={}){
+  return ultimateEffect(HERO[u.hero].skill.type,{control:special(s,u.hero),scale:rankControl(u.rank),
+    training:s.upgrades[u.hero]||0,gold,gauge,buffCount:teamStatBuffs(s).length,sunlight:s.sunlight||0,crisis:coreCrisis(s),chaos:jokerChaos(s)||jokerReady(s),
+    duration:(seconds,key)=>skillDuration(s,seconds*special(s,u.hero),key)});
+}
 export function cast(s,id){
   if(s.phase!=='combat'||!s.enemies.some(e=>e.hp>0))return {ok:false,reason:'적이 나타나면 사용할 수 있습니다.'};
   const u=bestUnit(s,id),hero=HERO[id];if(!u||!s.deck.includes(id))return {ok:false,reason:'전장에 이 영웅이 있어야 합니다.'};
@@ -1159,12 +1126,13 @@ export function cast(s,id){
   const buffTarget=!rumiDream(s,u)&&Object.hasOwn(ULT_BUFF,ACTIVE_SKILLS[id])&&has(s,'spotlight')?spotlightTarget(s)?.uid:null;
   refreshAppleBombs(s);
   // Wish upon a Star spends the whole gauge; every other skill pays its cost.
-  const spent=hero.skill.type==='starfall'?s.gauge:cost;
-  s.gold-=goldCost;s.gauge-=spent;if(has(s,'lantern'))addGauge(s,spent*RV.lantern.refund*relicScaleIn(s,'lantern'));if(s.sandStore>0){addGauge(s,s.sandStore);s.sandStore=0;}s.stats.skills++;s.tutorial=Math.max(s.tutorial,3);
+  const {spent,gold,gauge,sandStore}=skillPayment(s,id);
+  Object.assign(s,{gold,gauge,sandStore});s.stats.skills++;s.tutorial=Math.max(s.tutorial,3);
   const echoes=has(s,'twin')?new Map():null;if(echoes)echoMaps.set(s,echoes);beginEmberFrame(s);
   // An ultimate hits for the power shown on the unit right now: placement auras, running ultimate buffs and
   // relic power bonuses all count (taken before this cast changes any of them).
   const type=hero.skill.type,base=combatStats(s,u).damage,targets=s.enemies.filter(e=>e.hp>0),control=special(s,id),scale=rankControl(u.rank),dream=rumiDream(s,u);
+  const fx=resolvedUltimate(s,u,{gauge:spent});
   castCrits.set(s,unitCrit(s,u));const castStart=s.nextId;
   const source=sourceKey('skill',id,s.nextId++);
   for(const e of targets){syncStatuses(s,e);syncSlows(s,e);}
@@ -1174,7 +1142,7 @@ export function cast(s,id){
   const strike=factor=>targets.forEach(e=>damage(s,e,base*factor,id));
   if(type==='ultimate_breath'){
     u.windup=0;u.target=null;u.pose=0;
-    s.goldCharge={source:u.uid,wave:s.wave,started:s.time,ends:s.time+GOLD_DRAGON.charge};
+    s.goldCharge={source:u.uid,wave:s.wave,started:s.time,ends:s.time+fx.charge};
     visualTargets=[];
   }
   else if(type==='miracle_eclose'){
@@ -1182,12 +1150,12 @@ export function cast(s,id){
     visualTargets=[];event(s,'eclose',{points});
   }
   else if(type==='deathhand'){
-    const cluster=deathhandTargets(s),receipts=cluster.targets.map(e=>({uid:e.uid,count:demonDebuffTypes(s,e).length,factor:deathhandFactor(s,e)}));
+    const cluster=deathhandTargets(s),receipts=cluster.targets.map(e=>({uid:e.uid,count:demonDebuffTypes(s,e).length,factor:fx.factorFor({debuffs:demonDebuffTypes(s,e).length})}));
     visualTargets=cluster.targets;for(const [i,e] of cluster.targets.entries())damage(s,e,base*receipts[i].factor,id);
     if(cluster.centre)event(s,'deathhandBlast',{...pathPoint(cluster.centre.progress),radius:DEATHHAND.radius,targets:receipts});
   }
   else if(type==='soul_harvest'){
-    for(const e of targets){const count=demonDebuffTypes(s,e).length,factor=EXPANSION_RULES.ancientSoul.base+EXPANSION_RULES.ancientSoul.perDebuff*count;marks.set(e.uid,{count,factor});damage(s,e,base*factor,id);}
+    for(const e of targets){const count=demonDebuffTypes(s,e).length,factor=fx.factorFor({debuffs:count});marks.set(e.uid,{count,factor});damage(s,e,base*factor,id);}
   }
   else if(type==='miracle_proof'){
     u.windup=0;u.target=null;u.pose=0;
@@ -1195,22 +1163,22 @@ export function cast(s,id){
     visualTargets=[];
   }
   else if(type==='abyss_embrace'){
-    for(const e of targets){const count=demonDebuffTypes(s,e).length,empowered=count>=EXPANSION_RULES.deepLord.threshold,factor=empowered?EXPANSION_RULES.deepLord.empowered:EXPANSION_RULES.deepLord.base;marks.set(e.uid,{count,empowered,factor});damage(s,e,base*factor,id);if(empowered&&e.hp>0){pushBack(e,EXPANSION_RULES.deepLord.push*control);addControl(s,e,'stun',source,id,EXPANSION_RULES.deepLord.stun*control*scale);}}
+    for(const e of targets){const count=demonDebuffTypes(s,e).length,empowered=count>=fx.threshold,factor=fx.factorFor({debuffs:count});marks.set(e.uid,{count,empowered,factor});damage(s,e,base*factor,id);if(empowered&&e.hp>0){pushBack(e,fx.push);addControl(s,e,'stun',source,id,fx.stun);}}
   }
   else if(type==='blazing_seal'){
-    const rule=EXPANSION_RULES.sakura,cluster=densestTargets(targets,rule.skillRadius);visualTargets=cluster.targets;
+    const rule=EXPANSION_RULES.sakura,cluster=densestTargets(targets,fx.radius);visualTargets=cluster.targets;
     for(const e of visualTargets){
-      damage(s,e,base*rule.factor,id);
-      if(e.hp>0)addControl(s,e,'stun',source,id,rule.stun*control*scale);
+      damage(s,e,base*fx.factor,id);
+      if(e.hp>0)addControl(s,e,'stun',source,id,fx.stun);
       marks.set(e.uid,{stunned:e.statusEffects.some(effect=>effect.type==='stun'&&effect.source===source)});
     }
-    if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:rule.skillRadius};
+    if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:fx.radius};
   }
   else if(type==='vajra_wheel'){
-    const consumed=consumeTeamStatBuffs(s),factor=EXPANSION_RULES.dainichi.base+EXPANSION_RULES.dainichi.perBuffSkill*consumed.length;strike(factor);s.buffs.earthBlessing=skillDuration(s,ULT_BUFF.earthBlessing.seconds*control,'earthBlessing');look={consumed};
+    const consumed=consumeTeamStatBuffs(s),factor=fx.factor;strike(factor);s.buffs.earthBlessing=fx.seconds;look={consumed};
   }
   else if(type==='fox_judgment'){
-    const {shots,factor}=EXPANSION_RULES.gumiho,foxShots=[],hit=new Set();
+    const {shots,factor}=fx,foxShots=[],hit=new Set();
     for(let i=0;i<shots;i++){
       const alive=targets.filter(e=>e.hp>0);if(!alive.length)break;
       const e=alive[Math.floor(random(s)*alive.length)];
@@ -1221,123 +1189,123 @@ export function cast(s,id){
   }
   else if(type==='sanctuary'){
     const rule=EXPANSION_RULES.archangel;
-    strike(rule.factor);
-    for(const e of targets)if(e.hp>0)addStatus(s,e,'divine',source,id,1,rule.statusSeconds);
+    strike(fx.factor);
+    for(const e of targets)if(e.hp>0)addStatus(s,e,'divine',source,id,1,fx.statusSeconds);
     const freed=dispelBoard(s);
     for(const ally of s.board)if(ally){ally.stunWard=1;ally.stunWardSource='archangel';}
-    s.buffs.sanctuary=skillDuration(s,ULT_BUFF.sanctuary.seconds*control,'sanctuary');
+    s.buffs.sanctuary=fx.seconds;
     look={freed,allies:s.board.flatMap((ally,i)=>ally?[{...cellPoint(i),uid:ally.uid}]:[])};
   }
   else if(type==='tempest_claw'){
-    strike(EXPANSION_RULES.sylphid.factor);for(const e of targets)if(e.hp>0)addSlow(s,e,source,EXPANSION_RULES.sylphid.slow*scale,EXPANSION_RULES.sylphid.slowSeconds);s.buffs.gale=skillDuration(s,EXPANSION_RULES.sylphid.galeSeconds*control,'gale');
+    strike(fx.factor);for(const e of targets)if(e.hp>0)addSlow(s,e,source,fx.slow,fx.slowSeconds);s.buffs.gale=fx.seconds;
   }
   else if(type==='dark_fantasy'){
-    const cluster=densestTargets(targets,EXPANSION_RULES.succubus.radius);visualTargets=cluster.targets;for(const e of visualTargets){const slowed=e.slowTime>0;damage(s,e,base*EXPANSION_RULES.succubus.factor,id);if(e.hp>0){addStatus(s,e,'exposure',source,id,Math.min(DAMAGE_TAKEN_CAP,EXPANSION_RULES.succubus.exposure*control*scale),EXPANSION_RULES.succubus.seconds);addSlow(s,e,source,EXPANSION_RULES.succubus.skillSlow*scale,EXPANSION_RULES.succubus.seconds);if(slowed)addControl(s,e,'stun',source,id,EXPANSION_RULES.succubus.stun*control*scale);}marks.set(e.uid,{slowed});}if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:EXPANSION_RULES.succubus.radius};
+    const cluster=densestTargets(targets,fx.radius);visualTargets=cluster.targets;for(const e of visualTargets){const slowed=e.slowTime>0;damage(s,e,base*fx.factor,id);if(e.hp>0){addStatus(s,e,'exposure',source,id,fx.exposure,fx.seconds);addSlow(s,e,source,fx.slow,fx.seconds);if(slowed)addControl(s,e,'stun',source,id,fx.stun);}marks.set(e.uid,{slowed});}if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:fx.radius};
   }
   else if(type==='skull_breath'){
-    const cluster=densestTargets(targets,EXPANSION_RULES.skullDragon.radius);visualTargets=cluster.targets;for(const e of visualTargets)damage(s,e,base*EXPANSION_RULES.skullDragon.factor,id);if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:EXPANSION_RULES.skullDragon.radius};stunUnit(s,s.board.indexOf(u),0,{untilWaveEnd:true});
+    const cluster=densestTargets(targets,fx.radius);visualTargets=cluster.targets;for(const e of visualTargets)damage(s,e,base*fx.factor,id);if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:fx.radius};stunUnit(s,s.board.indexOf(u),0,{untilWaveEnd:true});
   }
   else if(type==='experiment'){
-    const cluster=densestTargets(targets,EXPANSION_RULES.madScientist.radius);visualTargets=cluster.targets;for(const e of visualTargets){const controlled=e.stun>0||e.slowTime>0,factor=controlled?EXPANSION_RULES.madScientist.controlled:EXPANSION_RULES.madScientist.base;damage(s,e,base*factor,id);if(e.hp>0){addPoison(s,e,source,id,EXPANSION_RULES.madScientist.poison,EXPANSION_RULES.madScientist.poisonSeconds,base);addStatus(s,e,'exposure',source,id,Math.min(DAMAGE_TAKEN_CAP,EXPANSION_RULES.madScientist.exposure*control*scale),EXPANSION_RULES.madScientist.exposureSeconds);}marks.set(e.uid,{controlled,factor});}if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:EXPANSION_RULES.madScientist.radius};
+    const cluster=densestTargets(targets,fx.radius);visualTargets=cluster.targets;for(const e of visualTargets){const controlled=e.stun>0||e.slowTime>0,factor=fx.factorFor(e);damage(s,e,base*factor,id);if(e.hp>0){addPoison(s,e,source,id,fx.poison,fx.poisonSeconds,base);addStatus(s,e,'exposure',source,id,fx.exposure,fx.seconds);}marks.set(e.uid,{controlled,factor});}if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:fx.radius};
   }
   else if(type==='heartbreaker'){
-    visualTargets=[...targets].sort((a,b)=>b.progress-a.progress||a.uid-b.uid).slice(0,EXPANSION_RULES.crystalDancer.targets);for(const e of visualTargets){const controlled=e.stun>0,factor=controlled?EXPANSION_RULES.crystalDancer.controlled:EXPANSION_RULES.crystalDancer.base;damage(s,e,base*factor,id);if(controlled&&e.hp>0)extendStun(s,e,EXPANSION_RULES.crystalDancer.extendStun*control*scale);marks.set(e.uid,{controlled,factor});}
+    visualTargets=[...targets].sort((a,b)=>b.progress-a.progress||a.uid-b.uid).slice(0,fx.targets);for(const e of visualTargets){const controlled=e.stun>0,factor=fx.factorFor(e);damage(s,e,base*factor,id);if(controlled&&e.hp>0)extendStun(s,e,fx.extendStun);marks.set(e.uid,{controlled,factor});}
   }
   else if(type==='blessing_beam'){
-    for(const e of targets){const marked=e.divineTime>0;damage(s,e,base*(marked?EXPANSION_RULES.blessingTail.marked:EXPANSION_RULES.blessingTail.factor),id);marks.set(e.uid,{marked});}
+    for(const e of targets){const marked=e.divineTime>0;damage(s,e,base*fx.factorFor(e),id);marks.set(e.uid,{marked});}
   }
   else if(type==='marshmallow_bomb'){
-    const cluster=densestTargets(targets,EXPANSION_RULES.marshmallow.radius);visualTargets=cluster.targets;for(const e of visualTargets){damage(s,e,base*EXPANSION_RULES.marshmallow.factor,id);if(e.hp>0){addStatus(s,e,'burn',source,id,base*BURN.skill,EXPANSION_RULES.marshmallow.burnSeconds);addSlow(s,e,source,EXPANSION_RULES.marshmallow.slow*scale,EXPANSION_RULES.marshmallow.slowSeconds);}}if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:EXPANSION_RULES.marshmallow.radius};
+    const cluster=densestTargets(targets,fx.radius);visualTargets=cluster.targets;for(const e of visualTargets){damage(s,e,base*fx.factor,id);if(e.hp>0){addStatus(s,e,'burn',source,id,base*fx.burn,fx.burnSeconds);addSlow(s,e,source,fx.slow,fx.slowSeconds);}}if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:fx.radius};
   }
   else if(type==='treasure_bite'){
-    const {minGold,maxGold}=EXPANSION_RULES.mimic,gold=minGold+Math.floor(random(s)*(maxGold-minGold+1));
+    const {minGold,maxGold}=fx,gold=minGold+Math.floor(random(s)*(maxGold-minGold+1));
     giveGold(s,gold,'미믹 보물상자');visualTargets=[];look={gold};
   }
   else if(type==='silent_archive'){
-    const rule=EXPANSION_RULES.silentLibrarian,exposure=Math.min(DAMAGE_TAKEN_CAP,rule.exposure*control*scale);
+    const rule=EXPANSION_RULES.silentLibrarian,exposure=fx.exposure;
     for(const e of targets){
-      damage(s,e,base*rule.factor,id);
+      damage(s,e,base*fx.factor,id);
       if(e.hp>0){
-        addStatus(s,e,'exposure',source,id,exposure,rule.skillSeconds);
-        addControl(s,e,'stun',source,id,rule.stun*control*scale);
+        addStatus(s,e,'exposure',source,id,exposure,fx.seconds);
+        addControl(s,e,'stun',source,id,fx.stun);
       }
     }
   }
   else if(dream)s.volleys.push(...RUMI_DREAM.phases.map((p,phase)=>({uid:s.nextId++,source:u.uid,hero:id,kind:'dream',phase,rank:u.rank,damage:base*p.factor,life:p.at,total:p.at,...(phase===RUMI_DREAM.phases.length-1?{echo:{}}:{})})));
-  else if(type==='echo')s.buffs.echo=skillDuration(s,ULT_BUFF.echo.seconds*control,'echo');
-  else if(type==='haste')s.buffs.haste=skillDuration(s,ULT_BUFF.haste.seconds*control,'haste');
-  else if(type==='awaken')s.buffs.awaken=skillDuration(s,ULT_BUFF.awaken.seconds*control,'awaken');
-  else if(type==='march')s.buffs.march=skillDuration(s,ULT_BUFF.march.seconds*control,'march');
-  else if(type==='glassfall'){strike(CINDERELLA.ult);s.buffs.midnight=skillDuration(s,10*control);u.clock=0;}
-  else if(type==='gift'){const hero=drawHero(s);gift=place(s,hero,1);if(gift<0)s.reserves.push({hero,rank:1});s.buffs.festive=skillDuration(s,ULT_BUFF.festive.seconds*control,'festive');}
+  else if(type==='echo')s.buffs.echo=fx.seconds;
+  else if(type==='haste')s.buffs.haste=fx.seconds;
+  else if(type==='awaken')s.buffs.awaken=fx.seconds;
+  else if(type==='march')s.buffs.march=fx.seconds;
+  else if(type==='glassfall'){strike(fx.factor);s.buffs.midnight=fx.seconds;u.clock=0;}
+  else if(type==='gift'){const hero=drawHero(s);gift=place(s,hero,1);if(gift<0)s.reserves.push({hero,rank:1});s.buffs.festive=fx.seconds;}
   else if(type==='goddess'){
-    strike(5);s.buffs.radiance=skillDuration(s,ULT_BUFF.radiance.seconds*control,'radiance');const freed=dispelBoard(s);
+    strike(fx.factor);s.buffs.radiance=fx.seconds;const freed=dispelBoard(s);
     look={freed,allies:s.board.flatMap((ally,i)=>ally?[{...cellPoint(i),uid:ally.uid}]:[])};
   }
   // The event lists the transforming magicians (support points); the enemies struck at the cast ride along for the presentation.
-  else if(type==='trauma'){strike(4);s.buffs.trauma=skillDuration(s,10*control,'trauma');look={struck:targets.map(e=>({...pathPoint(e.progress),uid:e.uid}))};}
-  else if(type==='ice_court'){const winter=winterDuration(s,u);strike(9);for(const e of targets)if(e.hp>0){addSlow(s,e,source,WINTER_COURT.slow*scale,winter);addStatus(s,e,'exposure',source,id,WINTER_EXPOSURE,winter);}s.buffs.winter=winter;}
-  else if(type==='harmony')s.buffs.harmony=skillDuration(s,ULT_BUFF.harmony.seconds*control,'harmony');
+  else if(type==='trauma'){strike(fx.factor);s.buffs.trauma=fx.seconds;look={struck:targets.map(e=>({...pathPoint(e.progress),uid:e.uid}))};}
+  else if(type==='ice_court'){const winter=fx.seconds;strike(fx.factor);for(const e of targets)if(e.hp>0){addSlow(s,e,source,fx.slow,winter);addStatus(s,e,'exposure',source,id,fx.exposure,winter);}s.buffs.winter=winter;}
+  else if(type==='harmony')s.buffs.harmony=fx.seconds;
   else if(type==='royal'||type==='starfall'||type==='mirror'){
-    const target=highestHp(s),origin=cellPoint(s.board.indexOf(u)),total=type==='mirror'?5:FINISHER_DELAY;
+    const target=highestHp(s),origin=cellPoint(s.board.indexOf(u)),total=fx.delay;
     visualTargets=[target];
-    s.finishers.push({uid:s.nextId++,source:u.uid,hero:id,kind:type,target:target.uid,origin,to:pathPoint(target.progress),damage:base*(type==='royal'?24:type==='mirror'?12:STARFALL_FACTOR*spent),rank:u.rank,life:total,total,...(type==='mirror'?{stored:0,ratio:mirrorRatio(s,u)}:{})});
+    s.finishers.push({uid:s.nextId++,source:u.uid,hero:id,kind:type,target:target.uid,origin,to:pathPoint(target.progress),damage:base*fx.factor,rank:u.rank,life:total,total,...(type==='mirror'?{stored:0,ratio:mirrorRatio(s,u)}:{})});
     event(s,'targetLock',{hero:id,uid:target.uid,...pathPoint(target.progress)});
     if(type==='starfall')look={spent};
   }
-  else if(type==='freeze'){strike(3);for(const e of targets){addControl(s,e,'freeze',source,id,SNOW_RABBIT.freeze*control*scale);addSlow(s,e,source,SNOW_RABBIT.skillSlow*scale,SNOW_RABBIT.seconds);}}
-  else if(type==='avalanche'){for(const e of targets){damage(s,e,base*(e.controlTime>0?12:4),id);addSlow(s,e,source,.5,4);}}
+  else if(type==='freeze'){strike(fx.factor);for(const e of targets){addControl(s,e,'freeze',source,id,fx.stun);addSlow(s,e,source,fx.slow,fx.slowSeconds);}}
+  else if(type==='avalanche'){for(const e of targets){damage(s,e,base*fx.factorFor(ultimateStatus(e,s.time)),id);addSlow(s,e,source,fx.slow,fx.slowSeconds);}}
   else if(type==='dragon'){
     // Dragon Breath lands on the densest pack (radius 180) instead of the whole field.
-    const {centre,targets:pack}=areaTargets(s,180);
-    visualTargets=pack;for(const e of visualTargets){damage(s,e,base*14,id);addStatus(s,e,'burn',source,id,base*BURN.skill,BURN.skillSeconds);}
+    const {centre,targets:pack}=areaTargets(s,fx.radius);
+    visualTargets=pack;for(const e of visualTargets){damage(s,e,base*fx.factor,id);addStatus(s,e,'burn',source,id,base*fx.burn,fx.burnSeconds);}
     // Where the breath lands (presentation only: the sequence draws the real radius around it).
-    if(centre)look={blast:pathPoint(centre.progress),radius:180};
+    if(centre)look={blast:pathPoint(centre.progress),radius:fx.radius};
   }
-  else if(type==='inferno'){strike(7*(coreCrisis(s)?2:1));for(const e of targets)addStatus(s,e,'burn',source,id,base*BURN.skill,BURN.skillSeconds);}
-  else if(type==='combust'){for(const e of targets){damage(s,e,base*(e.burnTime>0?10:4),id);addStatus(s,e,'burn',source,id,base*BURN.skill,BURN.skillSeconds);}}
+  else if(type==='inferno'){strike(fx.factor);for(const e of targets)addStatus(s,e,'burn',source,id,base*fx.burn,fx.burnSeconds);}
+  else if(type==='combust'){for(const e of targets){damage(s,e,base*fx.factorFor(ultimateStatus(e,s.time)),id);addStatus(s,e,'burn',source,id,base*fx.burn,fx.burnSeconds);}}
   else if(type==='plague'){
     // Enemies already carrying 20+ poison take 30% of the remaining poison at once.
-    for(const e of targets){const active=activePoison(e);if(active.reduce((n,a)=>n+a.stacks,0)>=20)damage(s,e,.3*active.reduce((n,{effect,stacks})=>n+stacks*effect.power*POISON_POWER_RATIO*Math.max(0,effect.until-s.time),0)*poisonAmp(s),id);}
-    for(const e of targets)addPoison(s,e,source,id,8,12,base);strike(3);
+    for(const e of targets){const active=activePoison(e);if(active.reduce((n,a)=>n+a.stacks,0)>=fx.threshold)damage(s,e,fx.burst*active.reduce((n,{effect,stacks})=>n+stacks*effect.power*POISON_POWER_RATIO*Math.max(0,effect.until-s.time),0)*poisonAmp(s),id);}
+    for(const e of targets)addPoison(s,e,source,id,fx.poison,fx.poisonSeconds,base);strike(fx.factor);
   }
-  else if(type==='expose'){strike(3);for(const e of targets)addStatus(s,e,'exposure',source,id,detectiveExposure(s,u),10);}
-  else if(type==='quake'){strike(QUAKE_FACTOR);for(const e of targets){const crisis=e.progress>=PATH_LENGTH*2/3;pushBack(e,(crisis?320:160)*control);addControl(s,e,'stun',source,id,(crisis?3:1.5)*control*scale);}}
-  else if(type==='nightmare'){strike(4);for(const e of targets){pushBack(e,220*control);addStatus(s,e,'exposure',source,id,Math.min(DAMAGE_TAKEN_CAP,.25*control*scale),6);addPoison(s,e,source,id,4,12,base);}}
+  else if(type==='expose'){strike(fx.factor);for(const e of targets)addStatus(s,e,'exposure',source,id,fx.exposure,fx.seconds);}
+  else if(type==='quake'){strike(fx.factor);for(const e of targets){const crisis=e.progress>=PATH_LENGTH*fx.near;pushBack(e,crisis?fx.boostPush:fx.push);addControl(s,e,'stun',source,id,crisis?fx.boostStun:fx.stun);}}
+  else if(type==='nightmare'){strike(fx.factor);for(const e of targets){pushBack(e,fx.push);addStatus(s,e,'exposure',source,id,fx.exposure,fx.seconds);addPoison(s,e,source,id,fx.poison,fx.poisonSeconds,base);}}
   // p0 (the road position before the move) and the harvested marks only feed the presentation's slide and harvest.
-  else if(type==='rewind'){for(const e of targets){marks.set(e.uid,{p0:e.progress});pushBack(e,e.speed*6*control);addControl(s,e,'stun',source,id,2*control*scale);}strike(3);}
+  else if(type==='rewind'){for(const e of targets){marks.set(e.uid,{p0:e.progress});pushBack(e,e.speed*fx.back);addControl(s,e,'stun',source,id,fx.stun);}strike(fx.factor);}
   else if(type==='vortex'||type==='singularity'){
     const front=targets.reduce((max,e)=>Math.max(max,e.progress),0),point=Math.max(120,front-80);look={well:point};
-    for(const e of targets){marks.set(e.uid,{p0:e.progress});const pull=Math.min(.9,.65*control)*(e.boss?BOSS_PUSH_SCALE:1);e.progress=e.progress*(1-pull)+point*pull;if(type==='vortex')addControl(s,e,'stun',source,id,1.5*control*scale);addSlow(s,e,source,.6,4);}
-    if(type==='vortex')strike(5);
+    for(const e of targets){marks.set(e.uid,{p0:e.progress});const pull=fx.pull*(e.boss?BOSS_PUSH_SCALE:1);e.progress=e.progress*(1-pull)+point*pull;if(type==='vortex')addControl(s,e,'stun',source,id,fx.stun);addSlow(s,e,source,fx.slow,fx.slowSeconds);}
+    if(type==='vortex')strike(fx.factor);
     // Harvest spends every divine mark on that enemy before the blast. Singularity does not stun.
-    else for(const e of targets){const held=e.divine;e.statusEffects=e.statusEffects.filter(effect=>effect.type!=='divine');syncStatuses(s,e);if(held)marks.get(e.uid).harvest=held;damage(s,e,base*WHALE.factor*(1+WHALE.perMark*held),id);}
+    else for(const e of targets){const held=e.divine;e.statusEffects=e.statusEffects.filter(effect=>effect.type!=='divine');syncStatuses(s,e);if(held)marks.get(e.uid).harvest=held;damage(s,e,base*fx.factorFor({divine:held}),id);}
   }else if(type==='execute'){
     // Each execution kill carries the step to the next target (up to five more).
     const order=[...targets].sort((a,b)=>Number(!!b.boss)-Number(!!a.boss)||b.maxHp-a.maxHp);visualTargets=[];
-    let strikes=5,extra=0;
-    for(const e of order){if(strikes<=0)break;strikes--;visualTargets.push(e);const execute=e.hp/e.maxHp<=executeThreshold(e,s);if(execute)marks.set(e.uid,{execute:true});damage(s,e,base*(execute?30:16),id);if(e.hp<=0&&extra<5){extra++;strikes++;}}
-  }else if(type==='flurry'){visualTargets=[...targets].sort((a,b)=>b.progress-a.progress).slice(0,nightRabbitTargetCount(s));for(const e of visualTargets)damage(s,e,base*9,id);}
-  else if(type==='thunder'){strike(THUNDER_FACTOR);for(const e of targets)addControl(s,e,'stun',source,id,1.2*control*scale);}
+    let strikes=fx.targets,extra=0;
+    for(const e of order){if(strikes<=0)break;strikes--;visualTargets.push(e);const execute=e.hp/e.maxHp<=fx.threshold;if(execute)marks.set(e.uid,{execute:true});damage(s,e,base*fx.factorFor(e),id);if(e.hp<=0&&extra<fx.extra){extra++;strikes++;}}
+  }else if(type==='flurry'){visualTargets=[...targets].sort((a,b)=>b.progress-a.progress).slice(0,nightRabbitTargetCount(s));for(const e of visualTargets)damage(s,e,base*fx.factor,id);}
+  else if(type==='thunder'){strike(fx.factor);for(const e of targets)addControl(s,e,'stun',source,id,fx.stun);}
   // The bonus (+1 per 40 gold kept after paying) rides along for the presentation's fan of daggers.
-  else if(type==='fortune'){strike(fortuneFactor(s.gold,s.upgrades[id]||0));look={bonus:Math.min(5,Math.floor(Math.max(0,s.gold)/40))};}
-  else if(type==='dividend'){const edict=s.edictWave!==s.wave?Math.round(waveIncome(s.wave)*.5):0;strike(4);giveGold(s,QUEEN_TAX,'필살기');s.edictWave=s.wave;look={tax:QUEEN_TAX,edict};}
+  else if(type==='fortune'){strike(fx.factor);look={bonus:Math.min(5,Math.floor(Math.max(0,s.gold)/40))};}
+  else if(type==='dividend'){const edict=s.edictWave!==s.wave?Math.round(waveIncome(s.wave)*.5):0;strike(fx.factor);giveGold(s,fx.gold,'필살기');s.edictWave=s.wave;look={tax:fx.gold,edict};}
   // Immunity is sampled first: stunning the protector must not strip the aura from allies in the same cast.
-  else if(type==='bigshow'){strike(UNDERDOG.factor);const victims=s.board.map((ally,i)=>!!ally&&!immune(s,i));victims.forEach((on,i)=>{if(on)stunUnit(s,i,UNDERDOG.stun);});}
+  else if(type==='bigshow'){strike(fx.factor);const victims=s.board.map((ally,i)=>!!ally&&!immune(s,i));victims.forEach((on,i)=>{if(on)stunUnit(s,i,fx.allyStun);});}
   else if(type==='solarflare'){
-    // Spends the whole shared stack: 2x with none, +3x per sunlight (11x at three).
-    const n=Math.min(SUNFLOWER.max,s.sunlight||0);strike(SUNFLOWER.base+SUNFLOWER.per*n);s.sunlight=0;look={sunlight:n};
+    // Spends the shared sunlight stack using the common effect definition.
+    const n=fx.sunlight;strike(fx.factor);s.sunlight=0;look={sunlight:n};
     event(s,'sunSpend',{sunlight:n,points:s.board.flatMap((a,i)=>a?.hero==='sunflower'?[cellPoint(i)]:[])});
   }
   else if(type==='roulette'){
     const points=()=>s.board.flatMap((a,i)=>a?.hero==='joker'?[cellPoint(i)]:[]);
-    if(jokerChaos(s)){look={chaos:true};strike(JOKER.chaosRoulette);}
+    if(jokerChaos(s)){look={chaos:true};strike(fx.factor);}
     else if(jokerReady(s)){
-      look={chaos:true};strike(JOKER.chaosRoulette);
+      look={chaos:true};strike(fx.factor);
       const from=s.jokerColor||'red';s.jokerColor='chaos';
       event(s,'jokerColor',{from,color:'chaos',points:points()});
     }else{
-      strike(JOKER.roulette);
+      strike(fx.factor);
       const from=s.jokerColor||'red',color=pickJokerColor(s,from);
       s.jokerSeen=(s.jokerSeen||1)|jokerBit(from)|jokerBit(color);
       s.jokerColor=color;
@@ -1345,18 +1313,18 @@ export function cast(s,id){
     }
   }
   else if(type==='applebomb'){
-    const bomb={uid:s.nextId++,progress:random(s)*PATH_LENGTH,damage:base*APPLEBOMB.factor,source:u.uid,rank:u.rank};
+    const bomb={uid:s.nextId++,progress:random(s)*PATH_LENGTH,damage:base*fx.factor,source:u.uid,rank:u.rank};
     s.bombs.push(bomb);event(s,'bombSet',{uid:bomb.uid,progress:bomb.progress,damage:bomb.damage,...pathPoint(bomb.progress)});
-    stunUnit(s,s.board.indexOf(u),APPLEBOMB.stun);
+    stunUnit(s,s.board.indexOf(u),fx.allyStun);
   }
-  else if(type==='crush'){visualTargets=[];const radius=crushRadius(s);for(let i=0;i<CRUSH.hits;i++){const life=CRUSH.first+i*CRUSH.gap;s.volleys.push({uid:s.nextId++,source:u.uid,hero:id,kind:'crush',phase:i,rank:u.rank,radius,damage:base*CRUSH.factor,life,total:life,...(i===CRUSH.hits-1?{echo:{}}:{})});}}
+  else if(type==='crush'){visualTargets=[];const radius=crushRadius(s);for(let i=0;i<fx.hits;i++){const life=fx.first+i*fx.gap;s.volleys.push({uid:s.nextId++,source:u.uid,hero:id,kind:'crush',phase:i,rank:u.rank,radius,damage:base*fx.factor,life,total:life,...(i===fx.hits-1?{echo:{}}:{})});}}
   else if(type==='requiem'){
     const points=targets.filter(e=>e.hp>0).map(e=>({...pathPoint(e.progress),uid:e.uid,cleared:clearEnemyDebuffs(s,e)}));
-    strike(REQUIEM.factor);
+    strike(fx.factor);
     event(s,'requiem',{points});
   }
   else if(type==='lemonade'){
-    const seconds=skillDuration(s,LEMONADE.seconds*control);
+    const seconds=fx.seconds;
     dispelBoard(s);
     for(const ally of s.board)if(ally)ally.invincible=seconds;
   }
@@ -1366,14 +1334,14 @@ export function cast(s,id){
       if(invincible(s,pick.i))event(s,'ward',{...cellPoint(pick.i),hero:wardHero(s,pick.i)});
       else{rememberExperiments(s);s.board[pick.i]=null;syncTimeRuler(s);s.stats.sacrificed=(s.stats.sacrificed||0)+1;event(s,'reduce',{hero:pick.ally.hero,by:'ash',index:pick.i,...cellPoint(pick.i)});}
     }
-    const {centre,targets:pack}=areaTargets(s,ARMAGEDDON.radius);
-    visualTargets=pack;for(const e of visualTargets)damage(s,e,base*ARMAGEDDON.factor,id);
-    if(centre)event(s,'armageddonBlast',{...pathPoint(centre.progress),radius:ARMAGEDDON.radius});
+    const {centre,targets:pack}=areaTargets(s,fx.radius);
+    visualTargets=pack;for(const e of visualTargets)damage(s,e,base*fx.factor,id);
+    if(centre)event(s,'armageddonBlast',{...pathPoint(centre.progress),radius:fx.radius});
   }
   else if(type==='venomplague'){
-    strike(VENOM_PLAGUE.factor);
-    for(const e of targets)if(e.hp>0)addPoison(s,e,source,id,VENOM_PLAGUE.stacks,12,base);
-    s.buffs.venom=skillDuration(s,VENOM_PLAGUE.seconds*control);
+    strike(fx.factor);
+    for(const e of targets)if(e.hp>0)addPoison(s,e,source,id,fx.poison,fx.poisonSeconds,base);
+    s.buffs.venom=fx.seconds;
   }
   if(echoes){
     const ratio=RV.twin.echo*relicScaleIn(s,'twin');
@@ -1396,12 +1364,14 @@ export const detectiveExposure=(s,u)=>Math.min(DAMAGE_TAKEN_CAP,(.35+(s.upgrades
 export const mirrorRatio=(s,u)=>Math.min(1,.5*rankSupport(u.rank)*special(s,'aurora'));
 export function castPreview(s,id){
   const u=bestUnit(s,id);if(!u)return null;
+  const payment=skillPayment(s,id),powerState={...s,gold:payment.gold,gauge:payment.gauge,sandStore:payment.sandStore};
+  const fx=resolvedUltimate(s,u,{gold:payment.gold});
   if(id==='miracle_larva'){const count=pendingMiracles(s).length;return {name:HERO[id].skill.name,rank:u.rank,lines:count?[`라바·코쿤 ${count}기가 각각 50% 확률로 미라클윙 또는 어비스윙으로 우화합니다.`,'성급과 훈련은 유지됩니다.']:['우화할 라바·코쿤이 없습니다.'],boost:{on:count>0,label:count?`우화 ${count}기`:'우화 없음',hint:''}};}
   if(id==='demon_king'){
-    const {targets}=deathhandTargets(s),base=combatStats(s,u).damage,hand=n=>DEATHHAND.base+DEATHHAND.perDebuff*n,counts=targets.map(e=>demonDebuffTypes(s,e).length),min=counts.length?Math.min(...counts):0,max=counts.length?Math.max(...counts):0,num=v=>Math.round(v).toLocaleString('ko-KR');
+    const {targets}=deathhandTargets(s),base=combatStats(powerState,u).damage,hand=n=>fx.factorFor({debuffs:n}),counts=targets.map(e=>demonDebuffTypes(s,e).length),min=counts.length?Math.min(...counts):0,max=counts.length?Math.max(...counts):0,num=v=>Math.round(v).toLocaleString('ko-KR');
     return {name:HERO[id].skill.name,rank:u.rank,lines:[`적이 가장 밀집한 반경 ${DEATHHAND.radius}의 ${targets.length?`적 ${targets.length}명`:'적'}에게 ${num(base*hand(min))}${min===max?'':`~${num(base*hand(max))}`} 피해를 줍니다.`],boost:{on:max>0,label:max?`강화 ${min===max?min:`${min}~${max}`}종`:'강화 대기',hint:max?'':`디버프가 걸린 적에게는 효과가 강화되어 1종마다 ${num(base*DEATHHAND.perDebuff)} 피해를 더 줍니다.`}};
   }
-  const hero=HERO[id],type=hero.skill.type,base=combatStats(s,u).damage,control=special(s,id),scale=rankControl(u.rank),dream=rumiDream(s,u);
+  const hero=HERO[id],type=hero.skill.type,base=combatStats(powerState,u).damage,control=special(s,id),scale=rankControl(u.rank),dream=rumiDream(s,u);
   const targets=s.enemies.filter(e=>e.hp>0),lines=[];
   // Boost: an ultimate that grows under a condition reports whether it is boosted right now, and its
   // lines carry the boosted numbers; the hint names the condition only while it is not met.
@@ -1409,25 +1379,12 @@ export function castPreview(s,id){
   const num=v=>Math.round(v).toLocaleString('ko-KR');
   const sec=v=>Number(v.toFixed(1))+'초';
   const pct=v=>Math.round(v*100).toLocaleString('ko-KR');
-  const dur=(seconds,key)=>sec(skillDuration(s,seconds*control,key));
   const hit=factor=>`${num(base*factor)} 피해`;
-  const allHit=hit;
   const buffTarget=!dream&&Object.hasOwn(ULT_BUFF,ACTIVE_SKILLS[id])&&has(s,'spotlight')?spotlightTarget(s):null;
   const buffAmount=value=>buffTarget?`${pct(value*(1+RV.spotlight.top*relicScaleIn(s,'spotlight')))}%(최고 공격력 ${HERO[buffTarget.hero].name} 1기), ${pct(value*RV.spotlight.rest)}%(나머지)`:`${pct(value)}%`;
   const slowOf=amount=>Math.min(.8,amount*control);
   // Same fields cast() sees after syncStatuses, read from a copy of the effects.
-  const snapshot=e=>{
-    if(!Array.isArray(e.statusEffects))return {burnTime:e.burnTime||0,controlTime:Math.max(e.controlTime||0,e.stun||0,e.freeze||0),divine:e.divine||0,divineTime:e.divineTime||0};
-    let burnTime=0,burn=0,stun=0,freeze=0,divine=0,divineTime=0;
-    for(const effect of e.statusEffects){
-      const remaining=effect.until-s.time;if(remaining<=1e-9)continue;
-      if(effect.type==='burn'){if(effect.amount>burn||effect.amount===burn&&remaining>burnTime){burn=effect.amount;burnTime=remaining;}}
-      else if(effect.type==='stun')stun=Math.max(stun,remaining);
-      else if(effect.type==='freeze')freeze=Math.max(freeze,remaining);
-      else if(effect.type==='divine'){divine+=effect.amount;divineTime=Math.max(divineTime,remaining);}
-    }
-    return {burnTime,controlTime:Math.max(stun,freeze),divine,divineTime};
-  };
+  const snapshot=e=>ultimateStatus(e,s.time);
   // activePoison after expired effects are dropped. Legacy saves keep the mushroom snapshot.
   const poisonNow=e=>{
     if(!Array.isArray(e.statusEffects)){
@@ -1437,7 +1394,7 @@ export function castPreview(s,id){
     }
     return selectPoison(e.statusEffects.filter(effect=>effect.until-s.time>1e-9));
   };
-  const burnPerSecond=num(base*BURN.skill*(has(s,'ember')?1+RV.ember.burn*relicScaleIn(s,'ember'):1));
+  const burnPerSecond=num(base*fx.burn*(has(s,'ember')?1+RV.ember.burn*relicScaleIn(s,'ember'):1));
   const repeat=e=>!!e.boss&&(e.ultControl||0)-s.time>1e-9;
   // One wording per effect, the same words as the companion texts: damage is the live number (no multiplier),
   // statuses read "N초간 …", and a boss on the field shows its own control right after the value (halved, and
@@ -1447,7 +1404,7 @@ export function castPreview(s,id){
   const forBoss=(list,seconds,type='stun')=>{const b=aliveBoss(list);if(b&&auraMods(s,b).control.has(type))return '(보스 면역)';return b?`(보스 ${sec(bossControlDuration(s,b,seconds,true))})`:'';};
   const pushed=(list,distance)=>{const b=aliveBoss(list);return `${num(distance)}만큼${b?`(보스 ${num(distance*BOSS_PUSH_SCALE)})`:''}`;};
   const crowd=(radius,n)=>`적이 가장 밀집한 반경 ${radius}의 ${n?`적 ${n}명`:'적'}`;
-  const burnText=`${BURN.skillSeconds}초간 화상(초당 ${burnPerSecond} 피해)`;
+  const burnText=`${fx.burnSeconds}초간 화상(초당 ${burnPerSecond} 피해)`;
   const poisonText=(stacks,seconds=12)=>`${seconds}초간 중독 ${stacks}중첩(중첩당 초당 ${num(base*POISON_POWER_RATIO*poisonAmp(s))} 피해)`;
   const perTarget=(n,total)=>n&&n===total?'강화':n?`강화 ${n}명`:'강화 대기';
   // Field buffs of one kind do not add up (combatStats keeps the largest ultimate buff), so a cast that would
@@ -1465,209 +1422,209 @@ export function castPreview(s,id){
   const freedCount=()=>{const n=s.board.filter(a=>a&&(unitStunned(a)||a.cursed)).length;if(n)lines.push(`지금 기절·저주 상태인 동료 ${n}명.`);};
 
   if(type==='soul_harvest'){
-    const rule=EXPANSION_RULES.ancientSoul,counts=targets.map(e=>demonDebuffTypes(s,e).length),min=counts.length?Math.min(...counts):0,max=counts.length?Math.max(...counts):0,f=n=>rule.base+rule.perDebuff*n;
-    boost={on:max>0,label:max?`강화 ${min===max?min:`${min}~${max}`}종`:'강화 대기',hint:max?'':`디버프가 걸린 적에게는 효과가 강화되어 1종마다 ${hit(rule.perDebuff)}를 더 줍니다.`};
+    const rule=EXPANSION_RULES.ancientSoul,counts=targets.map(e=>demonDebuffTypes(s,e).length),min=counts.length?Math.min(...counts):0,max=counts.length?Math.max(...counts):0,f=n=>fx.factorFor({debuffs:n});
+    boost={on:max>0,label:max?`강화 ${min===max?min:`${min}~${max}`}종`:'강화 대기',hint:max?'':`디버프가 걸린 적에게는 효과가 강화되어 1종마다 ${hit(fx.perDebuff)}를 더 줍니다.`};
     lines.push(`적 전체에게 ${min===max?hit(f(min)):`${num(base*f(min))}~${hit(f(max))}`}를 줍니다.`);
   }else if(type==='miracle_proof'){
     const remaining=s.victoriaCharge?.source===u.uid?Math.max(0,s.victoriaCharge.ends-s.time):VICTORIA_CHARGE;
-    lines.push(`${sec(remaining)} 뒤 ${dur(ULT_BUFF.victoriaMiracle.seconds,'victoriaMiracle')}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.victoriaMiracle.power*scale)}, 공격 속도가 ${buffAmount(ULT_BUFF.victoriaMiracle.speed*scale)} 증가합니다.`);
+    lines.push(`${sec(remaining)} 뒤 ${sec(fx.seconds)}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.victoriaMiracle.power*scale)}, 공격 속도가 ${buffAmount(ULT_BUFF.victoriaMiracle.speed*scale)} 증가합니다.`);
     lines.push('힘을 모으는 동안 기본 공격을 하지 않습니다.');overlap('victoriaMiracle',['power','speed'],remaining);
   }else if(type==='abyss_embrace'){
-    const rule=EXPANSION_RULES.deepLord,ready=targets.filter(e=>demonDebuffTypes(s,e).length>=rule.threshold),all=ready.length>0&&ready.length===targets.length,stun=rule.stun*control*scale;
-    boost={on:ready.length>0,label:perTarget(ready.length,targets.length),hint:ready.length?'':`디버프가 ${rule.threshold}종 이상 걸린 적에게는 효과가 강화되어 ${hit(rule.empowered)}를 주고 ${num(rule.push*control)}만큼 밀쳐내며 ${sec(stun)}간 기절시킵니다.`};
-    lines.push(all?`적 전체에게 ${hit(rule.empowered)}를 줍니다.`:ready.length?`디버프가 ${rule.threshold}종 이상 걸린 ${ready.length}명에게 ${hit(rule.empowered)}, 나머지에게 ${hit(rule.base)}를 줍니다.`:`적 전체에게 ${hit(rule.base)}를 줍니다.`);
-    if(ready.length)lines.push(`${all?'적 전체를':`디버프가 ${rule.threshold}종 이상 걸린 ${ready.length}명을`} ${pushed(ready,rule.push*control)} 밀쳐내며 ${sec(stun)}간${forBoss(ready,stun)} 기절시킵니다.`);
+    const rule=EXPANSION_RULES.deepLord,ready=targets.filter(e=>demonDebuffTypes(s,e).length>=fx.threshold),all=ready.length>0&&ready.length===targets.length,stun=fx.stun;
+    boost={on:ready.length>0,label:perTarget(ready.length,targets.length),hint:ready.length?'':`디버프가 ${fx.threshold}종 이상 걸린 적에게는 효과가 강화되어 ${hit(fx.boostFactor)}를 주고 ${num(fx.push)}만큼 밀쳐내며 ${sec(stun)}간 기절시킵니다.`};
+    lines.push(all?`적 전체에게 ${hit(fx.boostFactor)}를 줍니다.`:ready.length?`디버프가 ${fx.threshold}종 이상 걸린 ${ready.length}명에게 ${hit(fx.boostFactor)}, 나머지에게 ${hit(fx.factor)}를 줍니다.`:`적 전체에게 ${hit(fx.factor)}를 줍니다.`);
+    if(ready.length)lines.push(`${all?'적 전체를':`디버프가 ${fx.threshold}종 이상 걸린 ${ready.length}명을`} ${pushed(ready,fx.push)} 밀쳐내며 ${sec(stun)}간${forBoss(ready,stun)} 기절시킵니다.`);
   }else if(type==='blazing_seal'){
-    const rule=EXPANSION_RULES.sakura,cluster=densestTargets(targets,rule.skillRadius),stun=rule.stun*control*scale;
-    lines.push(`${crowd(rule.skillRadius,cluster.targets.length)}에게 ${hit(rule.factor)}를 주고 ${sec(stun)}간${forBoss(cluster.targets,stun)} 기절시킵니다.`);
+    const rule=EXPANSION_RULES.sakura,cluster=densestTargets(targets,fx.radius),stun=fx.stun;
+    lines.push(`${crowd(fx.radius,cluster.targets.length)}에게 ${hit(fx.factor)}를 주고 ${sec(stun)}간${forBoss(cluster.targets,stun)} 기절시킵니다.`);
   }else if(type==='vajra_wheel'){
-    const rule=EXPANSION_RULES.dainichi,buffs=teamStatBuffs(s),factor=rule.base+rule.perBuffSkill*buffs.length;
+    const rule=EXPANSION_RULES.dainichi,buffs=teamStatBuffs(s),factor=fx.factor;
     const heroOf=Object.fromEntries(Object.entries(ACTIVE_SKILLS).map(([hero,key])=>[key,hero])),names=buffs.map(key=>key==='sunBless'?'달콤한 햇살':HERO[heroOf[key]]?.skill.name||key);
     lines.push(`${names.length?`모든 동료의 강화 효과(${names.join(', ')})를 해제하고 `:''}적 전체에게 ${hit(factor)}를 줍니다.`);
-    lines.push(`${dur(ULT_BUFF.earthBlessing.seconds,'earthBlessing')}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.earthBlessing.power*scale)}, 공격 속도가 ${buffAmount(ULT_BUFF.earthBlessing.speed*scale)} 증가합니다.`);
+    lines.push(`${sec(fx.seconds)}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.earthBlessing.power*scale)}, 공격 속도가 ${buffAmount(ULT_BUFF.earthBlessing.speed*scale)} 증가합니다.`);
   }else if(type==='fox_judgment'){
-    const {shots,factor}=EXPANSION_RULES.gumiho;
+    const {shots,factor}=fx;
     lines.push(`무작위 적에게 여우불 ${shots}발을 날려 각 ${hit(factor)}를 줍니다.`);
   }else if(type==='sanctuary'){
     const rule=EXPANSION_RULES.archangel;
-    lines.push(`적 전체에게 ${hit(rule.factor)}를 주고 ${rule.statusSeconds}초간 성광 1중첩을 부여합니다.`);
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${fx.statusSeconds}초간 성광 1중첩을 부여합니다.`);
     lines.push('모든 동료의 기절과 저주를 해제하고 각자 다음 기절 1회를 막습니다.');
-    lines.push(`${dur(ULT_BUFF.sanctuary.seconds,'sanctuary')}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.sanctuary.power*scale)} 증가합니다.`);
+    lines.push(`${sec(fx.seconds)}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.sanctuary.power*scale)} 증가합니다.`);
     freedCount();overlap('sanctuary',['power']);
   }else if(type==='tempest_claw'){
     const rule=EXPANSION_RULES.sylphid;
-    lines.push(`적 전체에게 ${hit(rule.factor)}를 주고 ${rule.slowSeconds}초간 ${pct(slowOf(rule.slow*scale))}% 감속시킵니다.`);
-    lines.push(`${dur(rule.galeSeconds,'gale')}간 전장의 실피드의 공격력이 ${pct(rule.galePower*scale)}%, 공격 속도가 ${pct(rule.galeSpeed*scale)}% 증가합니다.`);
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${fx.slowSeconds}초간 ${pct(slowOf(fx.slow))}% 감속시킵니다.`);
+    lines.push(`${sec(fx.seconds)}간 전장의 실피드의 공격력이 ${pct(rule.galePower*scale)}%, 공격 속도가 ${pct(rule.galeSpeed*scale)}% 증가합니다.`);
   }else if(type==='dark_fantasy'){
-    const rule=EXPANSION_RULES.succubus,cluster=densestTargets(targets,rule.radius),slowed=cluster.targets.filter(e=>e.slowTime>0),stun=rule.stun*control*scale;
+    const rule=EXPANSION_RULES.succubus,cluster=densestTargets(targets,fx.radius),slowed=cluster.targets.filter(e=>e.slowTime>0),stun=fx.stun;
     boost={on:slowed.length>0,label:perTarget(slowed.length,cluster.targets.length),hint:slowed.length?'':`이미 감속 상태인 적에게는 효과가 강화되어 ${sec(stun)}간 기절시킵니다.`};
-    lines.push(`${crowd(rule.radius,cluster.targets.length)}에게 ${hit(rule.factor)}를 주고 ${rule.seconds}초간 ${pct(slowOf(rule.skillSlow*scale))}% 감속과 노출(받는 피해 +${pct(Math.min(DAMAGE_TAKEN_CAP,rule.exposure*control*scale))}%)을 부여합니다.`);
+    lines.push(`${crowd(fx.radius,cluster.targets.length)}에게 ${hit(fx.factor)}를 주고 ${fx.seconds}초간 ${pct(slowOf(fx.slow))}% 감속과 노출(받는 피해 +${pct(fx.exposure)}%)을 부여합니다.`);
     if(slowed.length)lines.push(`이미 감속 상태인 ${slowed.length}명은 ${sec(stun)}간${forBoss(slowed,stun)} 기절합니다.`);
   }else if(type==='skull_breath'){
-    const rule=EXPANSION_RULES.skullDragon,cluster=densestTargets(targets,rule.radius);
-    lines.push(`${crowd(rule.radius,cluster.targets.length)}에게 ${hit(rule.factor)}를 줍니다.`);
+    const rule=EXPANSION_RULES.skullDragon,cluster=densestTargets(targets,fx.radius);
+    lines.push(`${crowd(fx.radius,cluster.targets.length)}에게 ${hit(fx.factor)}를 줍니다.`);
     lines.push('시전한 스컬드래곤이 이번 웨이브가 끝날 때까지 기절합니다.');
   }else if(type==='experiment'){
-    const rule=EXPANSION_RULES.madScientist,cluster=densestTargets(targets,rule.radius),n=cluster.targets.length,on=cluster.targets.filter(e=>e.stun>0||e.slowTime>0).length,all=on>0&&on===n;
-    boost={on:on>0,label:perTarget(on,n),hint:on?'':`기절 또는 감속 상태인 적에게는 효과가 강화되어 ${hit(rule.controlled)}를 줍니다.`};
-    lines.push(`${crowd(rule.radius,n)}${all?`에게 ${hit(rule.controlled)}`:on?` 중 기절 또는 감속 상태인 ${on}명에게 ${hit(rule.controlled)}, 나머지에게 ${hit(rule.base)}`:`에게 ${hit(rule.base)}`}를 줍니다.`);
-    lines.push(`${rule.exposureSeconds}초간 노출(받는 피해 +${pct(Math.min(DAMAGE_TAKEN_CAP,rule.exposure*control*scale))}%)과 ${poisonText(rule.poison,rule.poisonSeconds)}을 부여합니다.`);
+    const rule=EXPANSION_RULES.madScientist,cluster=densestTargets(targets,fx.radius),n=cluster.targets.length,on=cluster.targets.filter(e=>e.stun>0||e.slowTime>0).length,all=on>0&&on===n;
+    boost={on:on>0,label:perTarget(on,n),hint:on?'':`기절 또는 감속 상태인 적에게는 효과가 강화되어 ${hit(fx.boostFactor)}를 줍니다.`};
+    lines.push(`${crowd(fx.radius,n)}${all?`에게 ${hit(fx.boostFactor)}`:on?` 중 기절 또는 감속 상태인 ${on}명에게 ${hit(fx.boostFactor)}, 나머지에게 ${hit(fx.factor)}`:`에게 ${hit(fx.factor)}`}를 줍니다.`);
+    lines.push(`${fx.seconds}초간 노출(받는 피해 +${pct(fx.exposure)}%)과 ${poisonText(fx.poison,fx.poisonSeconds)}을 부여합니다.`);
   }else if(type==='heartbreaker'){
-    const rule=EXPANSION_RULES.crystalDancer,aimed=[...targets].sort((a,b)=>b.progress-a.progress||a.uid-b.uid).slice(0,rule.targets),stunned=aimed.filter(e=>e.stun>0),c=stunned.length,ext=rule.extendStun*control*scale;
-    boost={on:c>0,label:perTarget(c,aimed.length),hint:c?'':`기절 상태인 적에게는 효과가 강화되어 ${hit(rule.controlled)}를 주고 기절을 ${sec(ext)} 연장합니다.`};
-    lines.push(!aimed.length?`가장 앞선 적부터 최대 ${rule.targets}명에게 ${hit(rule.base)}를 줍니다.`:c&&c===aimed.length?`가장 앞선 적 ${aimed.length}명에게 ${hit(rule.controlled)}를 줍니다.`:c?`가장 앞선 적 ${aimed.length}명 중 기절 상태인 ${c}명에게 ${hit(rule.controlled)}, 나머지에게 ${hit(rule.base)}를 줍니다.`:`가장 앞선 적 ${aimed.length}명에게 ${hit(rule.base)}를 줍니다.`);
+    const rule=EXPANSION_RULES.crystalDancer,aimed=[...targets].sort((a,b)=>b.progress-a.progress||a.uid-b.uid).slice(0,fx.targets),stunned=aimed.filter(e=>e.stun>0),c=stunned.length,ext=fx.extendStun;
+    boost={on:c>0,label:perTarget(c,aimed.length),hint:c?'':`기절 상태인 적에게는 효과가 강화되어 ${hit(fx.boostFactor)}를 주고 기절을 ${sec(ext)} 연장합니다.`};
+    lines.push(!aimed.length?`가장 앞선 적부터 최대 ${fx.targets}명에게 ${hit(fx.factor)}를 줍니다.`:c&&c===aimed.length?`가장 앞선 적 ${aimed.length}명에게 ${hit(fx.boostFactor)}를 줍니다.`:c?`가장 앞선 적 ${aimed.length}명 중 기절 상태인 ${c}명에게 ${hit(fx.boostFactor)}, 나머지에게 ${hit(fx.factor)}를 줍니다.`:`가장 앞선 적 ${aimed.length}명에게 ${hit(fx.factor)}를 줍니다.`);
     if(c)lines.push(`기절 상태인 ${c}명의 기절이 ${sec(ext)}${forBoss(stunned,ext)} 연장됩니다.`);
   }else if(type==='blessing_beam'){
     const rule=EXPANSION_RULES.blessingTail,marked=targets.filter(e=>snapshot(e).divineTime>0).length,all=marked>0&&marked===targets.length;
-    boost={on:marked>0,label:perTarget(marked,targets.length),hint:marked?'':`성광 상태인 적에게는 효과가 강화되어 ${hit(rule.marked)}를 줍니다.`};
-    lines.push(all?`적 전체에게 ${hit(rule.marked)}를 줍니다.`:marked?`성광 상태인 ${marked}명에게 ${hit(rule.marked)}, 나머지에게 ${hit(rule.factor)}를 줍니다.`:`적 전체에게 ${hit(rule.factor)}를 줍니다.`);
+    boost={on:marked>0,label:perTarget(marked,targets.length),hint:marked?'':`성광 상태인 적에게는 효과가 강화되어 ${hit(fx.boostFactor)}를 줍니다.`};
+    lines.push(all?`적 전체에게 ${hit(fx.boostFactor)}를 줍니다.`:marked?`성광 상태인 ${marked}명에게 ${hit(fx.boostFactor)}, 나머지에게 ${hit(fx.factor)}를 줍니다.`:`적 전체에게 ${hit(fx.factor)}를 줍니다.`);
   }else if(type==='marshmallow_bomb'){
-    const rule=EXPANSION_RULES.marshmallow,cluster=densestTargets(targets,rule.radius);
-    lines.push(`${crowd(rule.radius,cluster.targets.length)}에게 ${hit(rule.factor)}를 주고 ${burnText}을 부여하며, ${rule.slowSeconds}초간 ${pct(slowOf(rule.slow*scale))}% 감속시킵니다.`);
+    const rule=EXPANSION_RULES.marshmallow,cluster=densestTargets(targets,fx.radius);
+    lines.push(`${crowd(fx.radius,cluster.targets.length)}에게 ${hit(fx.factor)}를 주고 ${burnText}을 부여하며, ${fx.slowSeconds}초간 ${pct(slowOf(fx.slow))}% 감속시킵니다.`);
   }else if(type==='treasure_bite'){
-    const {minGold,maxGold}=EXPANSION_RULES.mimic;
+    const {minGold,maxGold}=fx;
     lines.push(`무작위로 ${minGold}~${maxGold}G를 획득합니다.`);
   }else if(type==='silent_archive'){
-    const rule=EXPANSION_RULES.silentLibrarian,stun=rule.stun*control*scale;
-    lines.push(`적 전체에게 ${hit(rule.factor)}를 주고 ${sec(stun)}간${forBoss(targets,stun)} 기절시키며, ${rule.skillSeconds}초간 노출(받는 피해 +${pct(Math.min(DAMAGE_TAKEN_CAP,rule.exposure*control*scale))}%)을 부여합니다.`);
+    const rule=EXPANSION_RULES.silentLibrarian,stun=fx.stun;
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${sec(stun)}간${forBoss(targets,stun)} 기절시키며, ${fx.seconds}초간 노출(받는 피해 +${pct(fx.exposure)}%)을 부여합니다.`);
   }else if(dream){const phases=RUMI_DREAM.phases,last=phases.at(-1).factor,total=phases.reduce((n,p)=>n+p.factor,0);lines.push(`적 전체에게 ${hit(phases[0].factor)}를 ${phases.length-1}번 준 뒤 마지막에 ${hit(last)}를 줍니다(합계 ${hit(total)}).`);}
-  else if(type==='echo')lines.push(`${dur(ULT_BUFF.echo.seconds,'echo')}간 모든 동료가 기본 공격 시 공격력 ${buffAmount(ULT_BUFF.echo.ratio*scale)}의 추가 공격을 1회 더 가합니다.`);
-  else if(type==='haste'){lines.push(`${dur(ULT_BUFF.haste.seconds,'haste')}간 모든 동료의 공격 속도가 ${buffAmount(ULT_BUFF.haste.speed*scale)} 증가합니다.`);overlap('haste',['speed']);}
-  else if(type==='awaken'){lines.push(`${dur(ULT_BUFF.awaken.seconds,'awaken')}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.awaken.power*scale)} 증가합니다.`);overlap('awaken',['power']);}
-  else if(type==='march'){lines.push(`${dur(ULT_BUFF.march.seconds,'march')}간 모든 동료의 공격 속도가 ${buffAmount(ULT_BUFF.march.speed*scale)} 증가하며, 기본 공격 시 6초간 성광 1중첩을 부여합니다.`);overlap('march',['speed']);}
+  else if(type==='echo')lines.push(`${sec(fx.seconds)}간 모든 동료가 기본 공격 시 공격력 ${buffAmount(ULT_BUFF.echo.ratio*scale)}의 추가 공격을 1회 더 가합니다.`);
+  else if(type==='haste'){lines.push(`${sec(fx.seconds)}간 모든 동료의 공격 속도가 ${buffAmount(ULT_BUFF.haste.speed*scale)} 증가합니다.`);overlap('haste',['speed']);}
+  else if(type==='awaken'){lines.push(`${sec(fx.seconds)}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.awaken.power*scale)} 증가합니다.`);overlap('awaken',['power']);}
+  else if(type==='march'){lines.push(`${sec(fx.seconds)}간 모든 동료의 공격 속도가 ${buffAmount(ULT_BUFF.march.speed*scale)} 증가하며, 기본 공격 시 6초간 성광 1중첩을 부여합니다.`);overlap('march',['speed']);}
   else if(type==='glassfall'){
-    lines.push(`적 전체에게 ${hit(CINDERELLA.ult)}를 줍니다.`);
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 줍니다.`);
     // The haste and the three-hour step are fixed. cast() stores buffScale but never reads it back.
-    lines.push(`${dur(10)}간 진짜 신데렐라의 공격 속도가 ${pct(CINDERELLA.haste)}% 증가하고, 4번째 기본 공격마다 자정의 종을 울립니다.`);
+    lines.push(`${sec(fx.seconds)}간 진짜 신데렐라의 공격 속도가 ${pct(CINDERELLA.haste)}% 증가하고, 4번째 기본 공격마다 자정의 종을 울립니다.`);
   }else if(type==='gift'){
     lines.push(freeCell(s)<0?'전장이 가득 차 편성된 동료 중 무작위 1명이 1성으로 대기열에 들어갑니다.':'편성된 동료 중 무작위 1명을 전장에 1성으로 소환합니다.');
-    lines.push(`${dur(ULT_BUFF.festive.seconds,'festive')}간 모든 동료의 공격 속도가 ${buffAmount(ULT_BUFF.festive.speed*scale)} 증가합니다.`);overlap('festive',['speed']);
+    lines.push(`${sec(fx.seconds)}간 모든 동료의 공격 속도가 ${buffAmount(ULT_BUFF.festive.speed*scale)} 증가합니다.`);overlap('festive',['speed']);
   }else if(type==='goddess'){
-    lines.push(`적 전체에게 ${hit(5)}를 주고 모든 동료의 기절과 저주를 해제합니다.`);
-    lines.push(`${dur(ULT_BUFF.radiance.seconds,'radiance')}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.radiance.power*scale)} 증가합니다.`);
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 모든 동료의 기절과 저주를 해제합니다.`);
+    lines.push(`${sec(fx.seconds)}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.radiance.power*scale)} 증가합니다.`);
     freedCount();overlap('radiance',['power']);
   }else if(type==='trauma'){
-    lines.push(`적 전체에게 ${hit(4)}를 줍니다.`);
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 줍니다.`);
     // TRAUMA power and speed are fixed. buffScale is stored and not applied.
-    lines.push(`${dur(10,'trauma')}간 전장의 시간의마술사가 트라우마로 변신해 공격력이 ${pct(TRAUMA.power)}%, 공격 속도가 ${pct(TRAUMA.speed)}% 증가합니다.`);
+    lines.push(`${sec(fx.seconds)}간 전장의 시간의마술사가 트라우마로 변신해 공격력이 ${pct(TRAUMA.power)}%, 공격 속도가 ${pct(TRAUMA.speed)}% 증가합니다.`);
   }else if(type==='ice_court'){
-    const winter=sec(winterDuration(s,u));
-    lines.push(`적 전체에게 ${hit(9)}를 주고 ${winter}간 ${pct(slowOf(WINTER_COURT.slow*scale))}% 감속과 노출(받는 피해 +${pct(WINTER_EXPOSURE)}%)을 부여합니다.`);
+    const winter=sec(fx.seconds);
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${winter}간 ${pct(slowOf(fx.slow))}% 감속과 노출(받는 피해 +${pct(fx.exposure)}%)을 부여합니다.`);
     lines.push(`${winter} 동안 적이 쓰러지면 주변 일반 적을 ${sec(WINTER_COURT.killFreeze)}간 빙결시킵니다.`);
   }else if(type==='harmony'){
     const level=s.upgrades.harmonious||0,field=control*scale;
-    lines.push(`${dur(ULT_BUFF.harmony.seconds,'harmony')}간 모든 동료의 공격력이 ${buffAmount((ULT_BUFF.harmony.power+level*.02)*field)}, 공격 속도가 ${buffAmount((ULT_BUFF.harmony.speed+level*.02)*field)} 증가합니다.`);
+    lines.push(`${sec(fx.seconds)}간 모든 동료의 공격력이 ${buffAmount((ULT_BUFF.harmony.power+level*.02)*field)}, 공격 속도가 ${buffAmount((ULT_BUFF.harmony.speed+level*.02)*field)} 증가합니다.`);
     overlap('harmony',['power','speed']);
   }else if(type==='royal'||type==='starfall'||type==='mirror'){
-    if(type==='starfall')lines.push(`별빛 ${Math.floor(s.gauge)}을 모두 소모해 체력이 가장 높은 적에게 ${hit(STARFALL_FACTOR*s.gauge)}를 줍니다.`);
-    else if(type==='mirror')lines.push(`체력이 가장 높은 적에게 5초간 거울을 걸고, 끝날 때 ${hit(12)}와 그동안 대상이 받은 피해의 ${pct(mirrorRatio(s,u))}%를 추가로 줍니다.`);
+    if(type==='starfall')lines.push(`별빛 ${Math.floor(s.gauge)}을 모두 소모해 체력이 가장 높은 적에게 ${hit(fx.factor)}를 줍니다.`);
+    else if(type==='mirror')lines.push(`체력이 가장 높은 적에게 ${fx.delay}초간 거울을 걸고, 끝날 때 ${hit(fx.factor)}와 그동안 대상이 받은 피해의 ${pct(mirrorRatio(s,u))}%를 추가로 줍니다.`);
     else{
-      const target=highestHp(s),view=target?snapshot(target):null,hot=!!view&&(view.burnTime>0||view.divine>=3&&view.divineTime>0);
-      const factor=hot?48:24;boost={on:hot,label:hot?'강화':'강화 대기',hint:hot?'':`대상이 화상 또는 성광 3중첩 상태이면 강화되어 ${hit(48)}가 됩니다.`};
+      const target=highestHp(s),view=target?snapshot(target):null,hot=royalEmpowered(view);
+      const factor=fx.factorFor(view||{});boost={on:hot,label:hot?'강화':'강화 대기',hint:hot?'':`대상이 화상 또는 성광 3중첩 상태이면 강화되어 ${hit(fx.boostFactor)}가 됩니다.`};
       lines.push(`체력이 가장 높은 적에게 ${hit(factor)}를 줍니다.`);
     }
   }else if(type==='freeze'){
-    const freeze=2*control*scale;
-    lines.push(`적 전체에게 ${hit(3)}를 주고 ${sec(freeze)}간${forBoss(targets,freeze,'freeze')} 빙결시키며, ${SNOW_RABBIT.seconds}초간 ${pct(slowOf(SNOW_RABBIT.skillSlow*scale))}% 감속시킵니다.`);
+    const freeze=fx.stun;
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${sec(freeze)}간${forBoss(targets,freeze,'freeze')} 빙결시키며, ${fx.slowSeconds}초간 ${pct(slowOf(fx.slow))}% 감속시킵니다.`);
   }else if(type==='avalanche'){
-    const on=targets.filter(e=>snapshot(e).controlTime>0).length,all=on>0&&on===targets.length,slow=`4초간 ${pct(slowOf(.5))}% 감속시킵니다`;
-    boost={on:on>0,label:perTarget(on,targets.length),hint:on?'':`기절·빙결 상태인 적에게는 효과가 강화되어 ${hit(12)}를 줍니다.`};
-    lines.push(all?`적 전체에게 ${hit(12)}를 주고 ${slow}.`:on?`기절·빙결 상태인 ${on}명에게 ${hit(12)}, 나머지에게 ${hit(4)}를 주고 ${slow}.`:`적 전체에게 ${hit(4)}를 주고 ${slow}.`);
+    const on=targets.filter(e=>snapshot(e).controlTime>0).length,all=on>0&&on===targets.length,slow=`${fx.slowSeconds}초간 ${pct(slowOf(fx.slow))}% 감속시킵니다`;
+    boost={on:on>0,label:perTarget(on,targets.length),hint:on?'':`기절·빙결 상태인 적에게는 효과가 강화되어 ${hit(fx.boostFactor)}를 줍니다.`};
+    lines.push(all?`적 전체에게 ${hit(fx.boostFactor)}를 주고 ${slow}.`:on?`기절·빙결 상태인 ${on}명에게 ${hit(fx.boostFactor)}, 나머지에게 ${hit(fx.factor)}를 주고 ${slow}.`:`적 전체에게 ${hit(fx.factor)}를 주고 ${slow}.`);
   }else if(type==='dragon'){
-    const {targets:pack}=areaTargets(s,180);
-    lines.push(`${crowd(180,pack.length)}에게 ${hit(14)}를 주고 ${burnText}을 부여합니다.`);
+    const {targets:pack}=areaTargets(s,fx.radius);
+    lines.push(`${crowd(fx.radius,pack.length)}에게 ${hit(fx.factor)}를 주고 ${burnText}을 부여합니다.`);
   }else if(type==='inferno'){
-    const crisis=coreCrisis(s),factor=7*(crisis?2:1);boost={on:crisis,label:crisis?'강화':'강화 대기',hint:crisis?'':`코어 생명력이 절반 미만이면 강화되어 ${hit(14)}가 됩니다.`};
+    const crisis=coreCrisis(s),factor=fx.factor;boost={on:crisis,label:crisis?'강화':'강화 대기',hint:crisis?'':`코어 생명력이 절반 미만이면 강화되어 ${hit(fx.boostFactor)}가 됩니다.`};
     lines.push(`적 전체에게 ${hit(factor)}를 주고 ${burnText}을 부여합니다.`);
   }else if(type==='combust'){
     const burning=targets.filter(e=>snapshot(e).burnTime>0).length,all=burning>0&&burning===targets.length;
-    boost={on:burning>0,label:perTarget(burning,targets.length),hint:burning?'':`화상 상태인 적에게는 효과가 강화되어 ${hit(10)}를 줍니다.`};
-    lines.push(`${all?`적 전체에게 ${hit(10)}`:burning?`화상 상태인 ${burning}명에게 ${hit(10)}, 나머지에게 ${hit(4)}`:`적 전체에게 ${hit(4)}`}를 주고 ${burnText}을 부여합니다.`);
+    boost={on:burning>0,label:perTarget(burning,targets.length),hint:burning?'':`화상 상태인 적에게는 효과가 강화되어 ${hit(fx.boostFactor)}를 줍니다.`};
+    lines.push(`${all?`적 전체에게 ${hit(fx.boostFactor)}`:burning?`화상 상태인 ${burning}명에게 ${hit(fx.boostFactor)}, 나머지에게 ${hit(fx.factor)}`:`적 전체에게 ${hit(fx.factor)}`}를 주고 ${burnText}을 부여합니다.`);
   }else if(type==='plague'){
-    const ready=targets.filter(e=>poisonNow(e).reduce((n,a)=>n+a.stacks,0)>=20);
+    const ready=targets.filter(e=>poisonNow(e).reduce((n,a)=>n+a.stacks,0)>=fx.threshold);
     boost={on:ready.length>0,label:perTarget(ready.length,targets.length),hint:ready.length?'':'이미 중독 20중첩 이상인 적에게는 효과가 강화되어 기존 중독의 남은 피해 30%를 즉시 추가로 줍니다.'};
-    lines.push(`적 전체에게 ${hit(3)}를 주고 ${poisonText(8)}을 부여합니다.`);
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${poisonText(fx.poison,fx.poisonSeconds)}을 부여합니다.`);
     if(ready.length){
-      const burst=e=>.3*poisonNow(e).reduce((n,{effect,stacks:count})=>n+count*effect.power*POISON_POWER_RATIO*Math.max(0,effect.until-s.time),0)*poisonAmp(s);
+      const burst=e=>fx.burst*poisonNow(e).reduce((n,{effect,stacks:count})=>n+count*effect.power*POISON_POWER_RATIO*Math.max(0,effect.until-s.time),0)*poisonAmp(s);
       const amounts=ready.map(burst),same=amounts.every(v=>Math.round(v)===Math.round(amounts[0]));
       lines.push(same?`이미 중독 20중첩 이상인 ${ready.length}명에게 기존 중독의 남은 피해 30%인 ${num(amounts[0])} 피해를 즉시 추가로 줍니다.`:`이미 중독 20중첩 이상인 ${ready.length}명에게 각자 기존 중독의 남은 피해 30%를 즉시 추가로 줍니다.`);
     }
   }else if(type==='expose'){
-    const expose=Math.min(DAMAGE_TAKEN_CAP,(.35+(s.upgrades.great_detective||0)*.02)*control*rankControl(u.rank));
-    lines.push(`적 전체에게 ${hit(3)}를 주고 10초간 노출(받는 피해 +${pct(expose)}%)을 부여합니다.`);
+    const expose=fx.exposure;
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${fx.seconds}초간 노출(받는 피해 +${pct(expose)}%)을 부여합니다.`);
   }else if(type==='quake'){
-    const late=e=>e.progress>=PATH_LENGTH*2/3,near=targets.filter(late),rest=targets.filter(e=>!late(e)),all=near.length>0&&near.length===targets.length;
-    const effect=(list,crisis)=>{const stun=(crisis?3:1.5)*control*scale;return `${pushed(list,(crisis?320:160)*control)} 밀쳐내며 ${sec(stun)}간${forBoss(list,stun)} 기절시킵니다`;};
-    boost={on:near.length>0,label:perTarget(near.length,targets.length),hint:near.length?'':`코어 근처(경로 마지막 1/3)의 적에게는 효과가 강화되어 ${num(320*control)}만큼 밀쳐내며 ${sec(3*control*scale)}간 기절시킵니다.`};
-    if(near.length&&!all){lines.push(`적 전체에게 ${hit(QUAKE_FACTOR)}를 줍니다.`);lines.push(`코어 근처 ${near.length}명을 ${effect(near,true)}.`);lines.push(`나머지를 ${effect(rest,false)}.`);}
-    else lines.push(`적 전체에게 ${hit(QUAKE_FACTOR)}를 주고 ${effect(targets,all)}.`);
+    const late=e=>e.progress>=PATH_LENGTH*fx.near,near=targets.filter(late),rest=targets.filter(e=>!late(e)),all=near.length>0&&near.length===targets.length;
+    const effect=(list,crisis)=>{const stun=crisis?fx.boostStun:fx.stun;return `${pushed(list,crisis?fx.boostPush:fx.push)} 밀쳐내며 ${sec(stun)}간${forBoss(list,stun)} 기절시킵니다`;};
+    boost={on:near.length>0,label:perTarget(near.length,targets.length),hint:near.length?'':`코어 근처(경로 마지막 1/3)의 적에게는 효과가 강화되어 ${num(fx.boostPush)}만큼 밀쳐내며 ${sec(fx.boostStun)}간 기절시킵니다.`};
+    if(near.length&&!all){lines.push(`적 전체에게 ${hit(fx.factor)}를 줍니다.`);lines.push(`코어 근처 ${near.length}명을 ${effect(near,true)}.`);lines.push(`나머지를 ${effect(rest,false)}.`);}
+    else lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${effect(targets,all)}.`);
   }else if(type==='nightmare'){
-    const expose=Math.min(DAMAGE_TAKEN_CAP,.25*control*scale);
-    lines.push(`적 전체에게 ${hit(4)}를 주고 ${pushed(targets,220*control)} 밀쳐냅니다.`);
-    lines.push(`6초간 노출(받는 피해 +${pct(expose)}%)과 ${poisonText(4)}을 부여합니다.`);
+    const expose=fx.exposure;
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${pushed(targets,fx.push)} 밀쳐냅니다.`);
+    lines.push(`${fx.seconds}초간 노출(받는 피해 +${pct(expose)}%)과 ${poisonText(fx.poison,fx.poisonSeconds)}을 부여합니다.`);
   }else if(type==='rewind'){
-    const stun=2*control*scale,back=6*control,b=aliveBoss(targets);
-    lines.push(`적 전체를 ${sec(back)} 동안 이동하는 거리만큼${b?`(보스 ${sec(back*BOSS_PUSH_SCALE)})`:''} 되돌리고 ${hit(3)}를 주며, ${sec(stun)}간${forBoss(targets,stun)} 기절시킵니다.`);
+    const stun=fx.stun,back=fx.back,b=aliveBoss(targets);
+    lines.push(`적 전체를 ${sec(back)} 동안 이동하는 거리만큼${b?`(보스 ${sec(back*BOSS_PUSH_SCALE)})`:''} 되돌리고 ${hit(fx.factor)}를 주며, ${sec(stun)}간${forBoss(targets,stun)} 기절시킵니다.`);
   }else if(type==='vortex'||type==='singularity'){
-    const slow=`4초간 ${pct(slowOf(.6))}% 감속시킵니다`;
-    if(type==='vortex'){const stun=1.5*control*scale;lines.push(`적 전체를 앞쪽으로 끌어당겨 ${hit(5)}를 주고 ${sec(stun)}간${forBoss(targets,stun)} 기절시키며, ${slow}.`);}
+    const slow=`${fx.slowSeconds}초간 ${pct(slowOf(fx.slow))}% 감속시킵니다`;
+    if(type==='vortex'){const stun=fx.stun;lines.push(`적 전체를 앞쪽으로 끌어당겨 ${hit(fx.factor)}를 주고 ${sec(stun)}간${forBoss(targets,stun)} 기절시키며, ${slow}.`);}
     else{
-      const marks=targets.map(e=>snapshot(e).divine),f=m=>WHALE.factor*(1+WHALE.perMark*m),lo=marks.length?Math.min(...marks):0,hi=marks.length?Math.max(...marks):0,marked=marks.filter(m=>m>0).length;
-      boost={on:marked>0,label:perTarget(marked,targets.length),hint:marked?'':`성광 상태인 적에게는 효과가 강화되어 성광을 모두 소모하고 1중첩당 ${hit(WHALE.factor*WHALE.perMark)}를 더 줍니다.`};
+      const marks=targets.map(e=>snapshot(e).divine),f=m=>fx.factorFor({divine:m}),lo=marks.length?Math.min(...marks):0,hi=marks.length?Math.max(...marks):0,marked=marks.filter(m=>m>0).length;
+      boost={on:marked>0,label:perTarget(marked,targets.length),hint:marked?'':`성광 상태인 적에게는 효과가 강화되어 성광을 모두 소모하고 1중첩당 ${hit(fx.factor*fx.perMark)}를 더 줍니다.`};
       lines.push(`적 전체를 앞쪽으로 끌어당겨 ${hi?'성광을 모두 소모하고 ':''}${lo===hi?hit(f(lo)):`${num(base*f(lo))}~${hit(f(hi))}`}를 주며, ${slow}.`);
     }
   }else if(type==='execute'){
-    const order=[...targets].sort((a,b)=>Number(!!b.boss)-Number(!!a.boss)||b.maxHp-a.maxHp),first=order.slice(0,5);
-    const low=first.filter(e=>e.hp/e.maxHp<=executeThreshold(e,s)).length,high=first.length-low,rate=pct(executeThreshold(null,s));
-    boost={on:low>0,label:perTarget(low,first.length),hint:low?'':`체력 ${rate}% 이하인 적에게는 효과가 강화되어 ${hit(30)}를 줍니다.`};
-    lines.push(!first.length?`보스를 우선으로 최대 5명에게 ${hit(16)}를 줍니다.`:low&&high?`체력 ${rate}% 이하 ${low}명에게 ${hit(30)}, 나머지 ${high}명에게 ${hit(16)}를 줍니다.`:`보스를 우선으로 ${first.length}명에게 ${hit(low?30:16)}를 줍니다.`);
+    const order=[...targets].sort((a,b)=>Number(!!b.boss)-Number(!!a.boss)||b.maxHp-a.maxHp),first=order.slice(0,fx.targets);
+    const low=first.filter(e=>e.hp/e.maxHp<=fx.threshold).length,high=first.length-low,rate=pct(fx.threshold);
+    boost={on:low>0,label:perTarget(low,first.length),hint:low?'':`체력 ${rate}% 이하인 적에게는 효과가 강화되어 ${hit(fx.boostFactor)}를 줍니다.`};
+    lines.push(!first.length?`보스를 우선으로 최대 5명에게 ${hit(fx.factor)}를 줍니다.`:low&&high?`체력 ${rate}% 이하 ${low}명에게 ${hit(fx.boostFactor)}, 나머지 ${high}명에게 ${hit(fx.factor)}를 줍니다.`:`보스를 우선으로 ${first.length}명에게 ${hit(low?fx.boostFactor:fx.factor)}를 줍니다.`);
     lines.push(`적을 처치할 때마다 다음 적에게 이어집니다(최대 5회).`);
   }else if(type==='flurry'){
     const count=nightRabbitTargetCount(s),aimed=Math.min(count,targets.length);
-    lines.push(targets.length?`가장 앞선 적 ${aimed}명에게 ${hit(9)}를 줍니다(최대 ${count}명).`:`가장 앞선 적부터 최대 ${count}명에게 ${hit(9)}를 줍니다.`);
+    lines.push(targets.length?`가장 앞선 적 ${aimed}명에게 ${hit(fx.factor)}를 줍니다(최대 ${count}명).`:`가장 앞선 적부터 최대 ${count}명에게 ${hit(fx.factor)}를 줍니다.`);
   }else if(type==='thunder'){
-    const stun=1.2*control*scale;
-    lines.push(`적 전체에게 ${hit(THUNDER_FACTOR)}를 주고 ${sec(stun)}간${forBoss(targets,stun)} 기절시킵니다.`);
-  }else if(type==='fortune')lines.push(`적 전체에게 ${hit(fortuneFactor(s.gold-skillGoldCost(id),s.upgrades[id]||0))}를 줍니다.`);
+    const stun=fx.stun;
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${sec(stun)}간${forBoss(targets,stun)} 기절시킵니다.`);
+  }else if(type==='fortune')lines.push(`적 전체에게 ${hit(fx.factor)}를 줍니다.`);
   else if(type==='dividend'){
-    lines.push(`적 전체에게 ${hit(4)}를 주고 즉시 ${QUEEN_TAX}G를 획득합니다.`);
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 즉시 ${fx.gold}G를 획득합니다.`);
     // The edict pays half of this wave's base income once; a second cast in the same wave only adds the tax.
     const edict=Math.round(waveIncome(s.wave)*.5);lines.push(s.edictWave===s.wave?`이번 웨이브 종료 시 추가 골드 ${edict}G는 이미 적용 중입니다.`:`이번 웨이브 종료 시 ${edict}G를 추가로 획득합니다.`);
-  }else if(type==='crush')lines.push(`무작위 적과 그 주변에 ${CRUSH.gap}초 간격으로 ${CRUSH.hits}회, 각 ${hit(CRUSH.factor)}를 줍니다.`);
-  else if(type==='bigshow')lines.push(`적 전체에게 ${hit(UNDERDOG.factor)}를 주고 모든 동료를 ${UNDERDOG.stun}초간 기절시킵니다.`);
+  }else if(type==='crush')lines.push(`무작위 적과 그 주변에 ${fx.gap}초 간격으로 ${fx.hits}회, 각 ${hit(fx.factor)}를 줍니다.`);
+  else if(type==='bigshow')lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 모든 동료를 ${fx.allyStun}초간 기절시킵니다.`);
   else if(type==='solarflare'){
-    const n=Math.min(SUNFLOWER.max,s.sunlight||0);
-    lines.push(`햇빛 ${n}중첩을 모두 소모해 적 전체에게 ${hit(SUNFLOWER.base+SUNFLOWER.per*n)}를 줍니다.`);
+    const n=fx.sunlight;
+    lines.push(`햇빛 ${n}중첩을 모두 소모해 적 전체에게 ${hit(fx.factor)}를 줍니다.`);
   }else if(type==='roulette'){
     const color=s.jokerColor||'red';
-    if(jokerChaos(s))lines.push(`적 전체에게 ${hit(JOKER.chaosRoulette)}를 줍니다(카오스 유지).`);
-    else if(jokerReady(s))lines.push(`적 전체에게 ${hit(JOKER.chaosRoulette)}를 주고 카오스가 되어, 이후 기본 공격 시 5가지 디버프를 모두 부여합니다.`);
-    else lines.push(`적 전체에게 ${hit(JOKER.roulette)}를 주고 ${JOKER_NAMES[color].split(' · ')[0]}을 뺀 네 색 중 하나로 무작위로 바꿉니다.`);
+    if(jokerChaos(s))lines.push(`적 전체에게 ${hit(fx.factor)}를 줍니다(카오스 유지).`);
+    else if(jokerReady(s))lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 카오스가 되어, 이후 기본 공격 시 5가지 디버프를 모두 부여합니다.`);
+    else lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${JOKER_NAMES[color].split(' · ')[0]}을 뺀 네 색 중 하나로 무작위로 바꿉니다.`);
   }else if(type==='applebomb'){
     lines.push(`경로 위 무작위 위치에 사과 폭탄을 설치합니다(지금 ${(s.bombs||[]).length}/${APPLEBOMB.max}개).`);
-    lines.push(`적이 다가오면 폭발해 반경 ${APPLEBOMB.radius} 범위에 ${hit(APPLEBOMB.factor)}를 줍니다.`);
-    lines.push(`시전한 토피애플이 ${APPLEBOMB.stun}초간 기절합니다.`);
+    lines.push(`적이 다가오면 폭발해 반경 ${fx.radius} 범위에 ${hit(fx.factor)}를 줍니다.`);
+    lines.push(`시전한 토피애플이 ${fx.allyStun}초간 기절합니다.`);
   }else if(type==='requiem'){
-    lines.push(`적 전체의 모든 디버프를 해제하고 ${hit(REQUIEM.factor)}를 줍니다.`);
+    lines.push(`적 전체의 모든 디버프를 해제하고 ${hit(fx.factor)}를 줍니다.`);
     const n=targets.filter(e=>debuffCount(s,e)>0).length;
     if(n)lines.push(`지금 디버프가 걸린 적 ${n}명.`);
   }else if(type==='lemonade'){
-    lines.push(`모든 동료의 기절과 저주를 해제하고 ${dur(LEMONADE.seconds)}간 무적 상태로 만듭니다.`);
+    lines.push(`모든 동료의 기절과 저주를 해제하고 ${sec(fx.seconds)}간 무적 상태로 만듭니다.`);
     freedCount();
   }else if(type==='armageddon'){
-    const pick=reductionTarget(s,u),{targets:pack}=areaTargets(s,ARMAGEDDON.radius);
+    const pick=reductionTarget(s,u),{targets:pack}=areaTargets(s,fx.radius);
     lines.push(!pick?'소멸할 동료가 없습니다.':invincible(s,pick.i)?`${HERO[pick.ally.hero].name} ${pick.ally.rank}성은 무적이라 소멸하지 않습니다.`:`지금 소멸하는 동료: ${HERO[pick.ally.hero].name} ${pick.ally.rank}성.`);
-    lines.push(`${crowd(ARMAGEDDON.radius,pack.length)}에게 ${hit(ARMAGEDDON.factor)}를 줍니다.`);
+    lines.push(`${crowd(fx.radius,pack.length)}에게 ${hit(fx.factor)}를 줍니다.`);
   }else if(type==='ultimate_breath'){
     // Damage reads the live attack at release: the opening trait (+100%) counts when the breath lands inside the first ten seconds.
-    const remaining=charging(s,u)?Math.max(0,s.goldCharge.ends-s.time):GOLD_DRAGON.charge;
+    const remaining=charging(s,u)?Math.max(0,s.goldCharge.ends-s.time):fx.charge;
     const opening=s.waveTime+remaining<GOLD_DRAGON.opening-1e-9,projected=goldBreathPower(s,u,remaining),pack=goldBreathTargets(s).targets;
-    boost={on:opening,label:opening?'강화':'강화 대기',hint:opening?'':`웨이브 시작 후 ${GOLD_DRAGON.opening-GOLD_DRAGON.charge}초 안에 쓰면 강화되어 ${num(projected*(1+GOLD_DRAGON.bonus)*GOLD_DRAGON.factor)} 피해가 됩니다.`};
-    lines.push(`${sec(remaining)} 뒤 ${crowd(GOLD_DRAGON.radius,pack.length)}에게 ${num(projected*GOLD_DRAGON.factor)} 피해를 줍니다.`);
+    boost={on:opening,label:opening?'강화':'강화 대기',hint:opening?'':`웨이브 시작 후 ${GOLD_DRAGON.opening-fx.charge}초 안에 쓰면 강화되어 ${num(projected*(1+GOLD_DRAGON.bonus)*fx.factor)} 피해가 됩니다.`};
+    lines.push(`${sec(remaining)} 뒤 ${crowd(fx.radius,pack.length)}에게 ${num(projected*fx.factor)} 피해를 줍니다.`);
     lines.push('힘을 모으는 동안 기본 공격을 하지 않습니다.');
   }else if(type==='venomplague'){
-    lines.push(`적 전체에게 ${hit(VENOM_PLAGUE.factor)}를 주고 ${poisonText(VENOM_PLAGUE.stacks)}을 부여합니다.`);
-    lines.push(`${dur(VENOM_PLAGUE.seconds)}간 적이 받는 화상·중독 피해가 ${1+VENOM_PLAGUE.amp}배가 됩니다.`);
+    lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${poisonText(fx.poison,fx.poisonSeconds)}을 부여합니다.`);
+    lines.push(`${sec(fx.seconds)}간 적이 받는 화상·중독 피해가 ${1+VENOM_PLAGUE.amp}배가 됩니다.`);
   }else lines.push(hero.skill.text);
 
   // The gold price is on the button and in the card header, so the lines do not repeat it.
@@ -1901,7 +1858,7 @@ export function step(s,dt){
     if(f.life<=1e-9){
       f.life=0;
       syncStatuses(s,target);syncSlows(s,target);
-      const factor=f.kind==='royal'&&(target.burnTime>0||target.divine>=3&&target.divineTime>0)?2:1;
+      const factor=f.kind==='royal'&&royalEmpowered(ultimateStatus(target,s.time))?2:1;
       // Thousand Mirrors has no ceiling; only checkpoints from before the change keep one.
       const echoDamage=f.kind==='mirror'?(f.cap!==undefined?Math.min(f.cap,f.stored*(f.ratio??.45)):f.stored*(f.ratio??.45)):0,before=s.stats.damage;
       const dealt=f.kind==='echo'?damage(s,target,f.damage,f.hero,{flat:true}):damage(s,target,f.damage*factor+echoDamage,f.hero,{recordMirror:f.kind!=='mirror',crit:f.crit});
