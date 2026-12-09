@@ -242,7 +242,7 @@ em{font-style:normal}
 .more p,.more .rate-row{font-size:12px;color:var(--text2)}
 .more p{margin-top:4px}
 .note{font-size:12px;color:var(--gold);margin-top:10px}
-.notes{padding-left:16px;font-size:12px;color:var(--text2);display:grid;gap:3px}
+.notes{padding-left:16px;font-size:12px;color:var(--text2);display:grid;gap:3px;word-break:keep-all}
 
 /* ───────── Adventure ───────── */
 
@@ -507,7 +507,7 @@ em{font-style:normal}
 .settings-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
 .settings-row>div{flex:1;min-width:0}
 .settings-row strong{font-size:14px;display:block}
-.settings-row small{display:block;color:var(--text3);margin-top:3px;font-size:12px;line-height:1.5}
+.settings-row small{display:block;color:var(--text3);margin-top:3px;font-size:12px;line-height:1.5;word-break:keep-all}
 
 .switch{width:50px;min-height:30px;height:30px;border-radius:15px;background:#ffffff1f;position:relative;padding:0;flex-shrink:0;transition:background .2s}
 .switch:after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
@@ -650,7 +650,7 @@ button.result-bond-face .twin-face{border-color:var(--gold)}
 .sheet-body{overflow-y:auto;min-height:0;overscroll-behavior:contain;padding:16px 20px 18px}
 .sheet-footer{padding:12px 20px 16px;border-top:1px solid var(--line);background:rgba(6,9,26,.65);flex-shrink:0}
 .sheet-footer:empty{display:none}
-.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);width:max-content;max-width:min(88vw,420px);color:var(--text);border-radius:22px;padding:10px 18px;font-size:13px;font-weight:600;line-height:1.5;z-index:60;text-align:center;pointer-events:none;animation:toast .3s cubic-bezier(.2,.9,.3,1.2);
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);width:max-content;max-width:min(88vw,420px);color:var(--text);border-radius:22px;padding:10px 18px;font-size:13px;font-weight:600;line-height:1.5;z-index:60;text-align:center;word-break:keep-all;pointer-events:none;animation:toast .3s cubic-bezier(.2,.9,.3,1.2);
   background:linear-gradient(180deg,rgba(34,44,94,.96),rgba(16,22,54,.96)) padding-box,linear-gradient(90deg,var(--hair),var(--hair2),var(--hair)) border-box;border:1px solid transparent;box-shadow:0 10px 30px rgba(0,0,0,.55)}
 .app[data-screen=battle]~.toast{top:86px;bottom:auto}
 .app[data-screen=battle] .topbar{display:none}
