@@ -18,7 +18,7 @@ export const royalEmpowered=view=>!!view&&(view.burnTime>0||view.divine>=3&&view
 
 // One numeric definition feeds both cast() and castPreview(). The engine owns target selection,
 // damage application, RNG and presentation; this module never changes a run or consumes randomness.
-export function ultimateEffect(type,{control=1,scale=1,training=0,gold=0,gauge=0,sunlight=0,crisis=false,chaos=false,duration=(n)=>n,buffCount=0}={}){
+export function ultimateEffect(type,{control=1,scale=1,training=0,gold=0,gauge=0,sunlight=0,crisis=false,chaos=false,duration=(n)=>n,buffCount=0,gale=false,mimicTreasure=0}={}){
   const cc=n=>n*control*scale;
   const effect={type,burn:BURN.skill,burnSeconds:BURN.skillSeconds};
   const defs={
@@ -51,7 +51,7 @@ export function ultimateEffect(type,{control=1,scale=1,training=0,gold=0,gauge=0
   for(const [skill,key] of Object.entries({echo:'echo',haste:'haste',awaken:'awaken',march:'march',gift:'festive',goddess:'radiance',harmony:'harmony'})){
     const buff=ULT_BUFF[key];defs[skill]={...defs[skill],buff:key,seconds:duration(buff.seconds,key)};
   }
-  Object.assign(defs,expansionUltimateEffects({control,scale,duration,buffCount}));
+  Object.assign(defs,expansionUltimateEffects({control,scale,training,duration,buffCount,gale,mimicTreasure}));
   Object.assign(effect,defs[type]);
   effect.factorFor=(view={})=>{
     if(type==='royal')return royalEmpowered(view)?effect.boostFactor:effect.factor;

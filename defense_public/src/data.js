@@ -626,7 +626,7 @@ export const HEROES = [
     "attack": "rose",
     "trait": {
       "type": "dividend",
-      "text": "웨이브 종료 시 1성 기준 12G를 획득합니다(성급당 +6G, 4·7·10웨이브부터 +1G, 여왕 합산 웨이브당 최대 90G)."
+      "text": "웨이브 종료 시 성급당 9G를 획득합니다(크림슨 퀸 합산 웨이브당 최대 90G)."
     },
     "skill": {
       "name": "붉은 조공",

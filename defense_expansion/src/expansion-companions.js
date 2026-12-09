@@ -31,19 +31,19 @@ export const EXPANSION_RULES=Object.freeze({
   deepLord:Object.freeze({threshold:3,basicBonus:.75,base:3,empowered:9,push:180,stun:1.2}),
   sakura:Object.freeze({radius:90,every:4,exposure:.1,factor:8,skillRadius:150,stun:2}),
   dainichi:Object.freeze({perBuff:.08,traitCap:.4,divineBonus:.25,base:3,perBuffSkill:1.5}),
-  gumiho:Object.freeze({factor:2,shots:9}),
+  gumiho:Object.freeze({factor:2,shots:9,radius:30}),
   archangel:Object.freeze({factor:2.5,marked:1.5,statusSeconds:6}),
-  sylphid:Object.freeze({opening:10,maxExtension:4,killExtension:.5,openingPower:.7,openingSpeed:.3,factor:3,slow:.3,slowSeconds:5,galePower:.35,galeSpeed:.4,galeSeconds:12}),
+  sylphid:Object.freeze({critDamage:.5,factor:3,galeFactor:2,galeChance:.2,galeSeconds:6}),
   succubus:Object.freeze({factor:4,radius:160,every:4,basicStun:2,basicSlow:.35,basicSlowSeconds:5,skillSlow:.4,seconds:6,exposure:.15,stun:1.2}),
-  skullDragon:Object.freeze({isolatedPower:.5,factor:14,radius:190}),
-  madScientist:Object.freeze({auraPower:.25,trainingPower:.03,auraSpeed:.15,trainingSpeed:.02,lockSeconds:3,base:7,controlled:12,radius:150,poison:3,poisonSeconds:10,exposure:.15,exposureSeconds:7}),
+  skullDragon:Object.freeze({isolatedPower:.5,factor:17,radius:190}),
+  madScientist:Object.freeze({auraPower:.25,trainingPower:.03,auraSpeed:.15,trainingSpeed:.02,lockSeconds:3,base:7,cost:70,radius:150,poison:3,poisonSeconds:10,exposure:.15,exposureSeconds:10}),
   crystalDancer:Object.freeze({cooldown:10,reflectFactor:4,reflectStun:1,base:6,controlled:12,targets:5,extendStun:1}),
   blessingTail:Object.freeze({damage:26,factor:6,marked:12,mergeSeconds:8}),
-  marshmallow:Object.freeze({shape:'beam',beamWidth:22,mergeChance:.5,mergeSpeed:.2,mergeSeconds:8,factor:5,radius:150,slow:.3,slowSeconds:4,burnSeconds:7}),
-  mimic:Object.freeze({bossGold:20,rankGold:5,minGold:10,maxGold:30,cost:65}),
+  marshmallow:Object.freeze({shape:'beam',beamWidth:22,mergeCritDamage:1,mergeSeconds:8,factor:5,radius:150,slow:.6,trainingSlow:.02,slowSeconds:10}),
+  mimic:Object.freeze({powerPerStack:.1,factor:5,cost:65}),
   silentLibrarian:Object.freeze({exposure:.2,mergeSeconds:7,skillSeconds:6,factor:2,stun:2}),
 });
-const {ancientSoul,victoria,sakura,gumiho,archangel,succubus,skullDragon,madScientist,blessingTail,marshmallow,mimic,silentLibrarian}=EXPANSION_RULES;
+const {ancientSoul,victoria,sakura,gumiho,archangel,sylphid,succubus,skullDragon,madScientist,blessingTail,marshmallow,mimic,silentLibrarian}=EXPANSION_RULES;
 const percent=value=>Math.round(value*100);
 // The memorial viewer uses this list to show its explicit "준비 중" state.
 export const PENDING_MEMORIAL_IDS=Object.freeze([...EXPANSION_IDS]);
@@ -83,19 +83,19 @@ export const EXPANSION_HEROES=Object.freeze([
     id:'gumiho',name:'구미호',title:'물결을 놀리는 아홉 꼬리',color:'#8fd0e7',art:art('gumiho'),
     damage:38,interval:1.15,range:500,radius:145,shape:'bounce',attack:'fire',heightGroup:'medium',role:'동급 편성 · 여우불',
     trait:{type:'same_rarity',text:'기본 공격이 적을 맞힌 뒤 근처 적 1명에게 65% 피해로 튑니다. 같은 등급의 동료로만 편성하면 공격력이 100% 증가합니다.'},
-    skill:{name:'요화천벌',cost:75,type:'fox_judgment',text:`무작위 적에게 여우불 ${gumiho.shots}발을 차례로 날려 각 공격력 ${gumiho.factor}배 피해를 줍니다. 같은 적이 여러 번 맞을 수 있습니다.`},
+    skill:{name:'요화천벌',cost:75,type:'fox_judgment',text:`살아 있는 적을 무작위로 골라 여우불 ${gumiho.shots}발을 차례로 날립니다. 한 발마다 대상 주변(반경 ${gumiho.radius})의 모든 적에게 공격력 ${gumiho.factor}배 피해를 줍니다. 같은 적이 여러 번 맞을 수 있습니다.`},
   },
   {
     id:'archangel',name:'대천사',title:'별빛 성역의 지휘자',color:'#f4dd83',art:art('archangel'),
     damage:25,interval:1.1,range:540,radius:24,shape:'beam',attack:'light',heightGroup:'medium',role:'성광 연계 · 성역 해제',
     trait:{type:'holy_balance',text:`기본 공격이 일직선으로 관통하며, 성광 상태인 적에게 주는 피해가 ${percent(archangel.marked-1)}% 증가합니다.`},
-    skill:{name:'성역전개',cost:70,type:'sanctuary',text:`적 전체에게 공격력 ${archangel.factor}배 피해를 주고 ${archangel.statusSeconds}초간 성광 1중첩을 부여합니다. 모든 동료의 기절과 저주를 해제하고 각자 다음 기절 1회를 막으며, 8초간 모든 동료의 공격력이 20% 증가합니다.`},
+    skill:{name:'성역전개',cost:70,type:'sanctuary',text:`적 전체에게 공격력 ${archangel.factor}배 피해를 주고 ${archangel.statusSeconds}초간 성광 1중첩을 부여합니다. 모든 동료의 기절·저주·침묵을 해제하고 각자 다음 기절 1회를 막으며, 8초간 모든 동료의 공격력이 20% 증가합니다.`},
   },
   {
     id:'sylphid',name:'실피드',title:'질풍을 가르는 러너',color:'#9bdf62',art:art('sylphid'),
-    damage:34,interval:.72,range:600,radius:0,shape:'single',attack:'wind',heightGroup:'medium',role:'개전 속공 · 질풍',
-    trait:{type:'opening_gale',text:'매 웨이브 시작 후 10초간 공격력이 70%, 공격 속도가 30% 증가합니다. 이 동안 실피드가 적을 처치할 때마다 0.5초씩 연장됩니다(최대 4초).'},
-    skill:{name:'템페스트크로',cost:75,type:'tempest_claw',text:'적 전체에게 공격력 3배 피해를 주고 5초간 30% 감속시킵니다. 12초간 전장의 실피드의 공격력이 35%, 공격 속도가 40% 증가합니다.'},
+    damage:34,interval:.72,range:600,radius:0,shape:'single',attack:'wind',heightGroup:'medium',role:'치명타 · 질풍',
+    trait:{type:'opening_gale',text:`자신의 치명타 피해가 ${percent(sylphid.critDamage)}%p 증가합니다. 웨이브 시작 시 질풍이 불어 ${sylphid.galeSeconds}초간 모든 동료의 치명타 확률이 ${percent(sylphid.galeChance)}%p 증가합니다.`},
+    skill:{name:'템페스트크로',cost:75,type:'tempest_claw',text:`적 전체에게 공격력 ${sylphid.factor}배 피해를 줍니다(질풍이 불고 있으면 ${sylphid.factor*sylphid.galeFactor}배). 이후 ${sylphid.galeSeconds}초간 질풍이 불어 모든 동료의 치명타 확률이 ${percent(sylphid.galeChance)}%p 증가합니다.`},
   },
   {
     id:'succubus',name:'서큐버스',title:'초승달빛 달콤한 꿈',color:'#e889bd',art:art('succubus'),
@@ -107,13 +107,13 @@ export const EXPANSION_HEROES=Object.freeze([
     id:'skull_dragon',name:'스컬드래곤',title:'보라 불씨의 독룡',color:'#8560b8',art:art('skull_dragon'),
     damage:45,interval:1.75,range:480,radius:92,shape:'splash',attack:'shadow',heightGroup:'tall',role:'독거 · 위험한 브레스',
     trait:{type:'solitary_dragon',text:`상하좌우에 동료가 없으면 공격력이 ${percent(skullDragon.isolatedPower)}% 증가합니다.`},
-    skill:{name:'스컬브레스',cost:85,type:'skull_breath',text:`적이 가장 밀집한 반경 ${skullDragon.radius} 범위에 공격력 ${skullDragon.factor}배 피해를 줍니다. 시전한 스컬드래곤은 이번 웨이브가 끝날 때까지 기절합니다.`},
+    skill:{name:'스컬브레스',cost:85,type:'skull_breath',text:`적이 가장 밀집한 반경 ${skullDragon.radius} 범위에 공격력 ${skullDragon.factor}배 피해를 줍니다. 시전자와 모든 동료는 이번 웨이브가 끝날 때까지 침묵합니다.`},
   },
   {
     id:'mad_scientist',name:'매드사이언티스트',title:'한계를 두 배로 시험하는 연구자',color:'#58bea9',art:art('mad_scientist'),
-    damage:22,interval:1.3,range:470,radius:58,shape:'splash',attack:'syringe',heightGroup:'medium',role:'인접 촉매 · 고비용 실험',
-    trait:{type:'mad_aura',text:`상하좌우 동료의 공격력이 ${percent(madScientist.auraPower)}%, 공격 속도가 ${percent(madScientist.auraSpeed)}% 증가합니다. 이 효과를 받는 동료의 필살기는 받는 동안과 벗어난 뒤 ${madScientist.lockSeconds}초간 잠깁니다.`},
-    skill:{name:'익스페리먼트',cost:100,type:'experiment',text:`적이 가장 밀집한 반경 ${madScientist.radius} 범위에 공격력 ${madScientist.base}배(기절 또는 감속 상태인 적은 ${madScientist.controlled}배) 피해를 주고, ${madScientist.exposureSeconds}초간 노출(받는 피해 +${percent(madScientist.exposure)}%)과 ${madScientist.poisonSeconds}초간 중독 ${madScientist.poison}중첩을 부여합니다.`},
+    damage:22,interval:1.3,range:470,radius:58,shape:'splash',attack:'syringe',heightGroup:'medium',role:'인접 촉매 · 침묵',
+    trait:{type:'mad_aura',text:`상하좌우 동료의 공격력이 ${percent(madScientist.auraPower)}%, 공격 속도가 ${percent(madScientist.auraSpeed)}% 증가합니다. 이 효과를 받는 동료는 받는 동안과 벗어난 뒤 ${madScientist.lockSeconds}초간 침묵합니다.`},
+    skill:{name:'익스페리먼트',cost:madScientist.cost,type:'experiment',text:`적이 가장 밀집한 반경 ${madScientist.radius} 범위에 공격력 ${madScientist.base}배 피해를 주고, ${madScientist.exposureSeconds}초간 노출(받는 피해 +${percent(madScientist.exposure)}%)과 ${madScientist.poisonSeconds}초간 중독 ${madScientist.poison}중첩을 부여합니다.`},
   },
   {
     id:'crystal_dancer',name:'수정의무희',title:'물빛 단검의 무인',color:'#76cde0',art:art('crystal_dancer'),
@@ -129,15 +129,15 @@ export const EXPANSION_HEROES=Object.freeze([
   },
   {
     id:'marshmallow',name:'마시멜로',title:'녹아도 달콤한 구름',color:'#f39bc1',art:art('marshmallow'),
-    damage:20,interval:.9,range:430,radius:marshmallow.beamWidth,shape:marshmallow.shape,attack:'sugar',heightGroup:'medium',role:'관통 화상 · 태양의 축복',
-    trait:{type:'melting_blessing',text:`기본 공격이 일직선으로 관통하며 화상을 부여합니다. 마시멜로를 합성하면 ${percent(marshmallow.mergeChance)}% 확률로 ${marshmallow.mergeSeconds}초간 모든 동료의 공격 속도가 ${percent(marshmallow.mergeSpeed)}% 증가합니다.`},
-    skill:{name:'멜팅허그',cost:60,type:'marshmallow_bomb',text:`적이 가장 밀집한 반경 ${marshmallow.radius} 범위에 공격력 ${marshmallow.factor}배 피해를 주고 ${marshmallow.burnSeconds}초간 화상을 부여하며, ${marshmallow.slowSeconds}초간 ${percent(marshmallow.slow)}% 감속시킵니다.`},
+    damage:20,interval:.9,range:430,radius:marshmallow.beamWidth,shape:marshmallow.shape,attack:'sugar',heightGroup:'medium',role:'관통 화상 · 달콤한 햇살',
+    trait:{type:'melting_blessing',text:`기본 공격이 일직선으로 관통하며 화상을 부여합니다. 마시멜로를 합성하면 달콤한 햇살이 비쳐 ${marshmallow.mergeSeconds}초간 모든 동료의 치명타 피해가 ${percent(marshmallow.mergeCritDamage)}%p 증가합니다.`},
+    skill:{name:'멜팅허그',cost:60,type:'marshmallow_bomb',text:`적이 가장 밀집한 반경 ${marshmallow.radius} 범위에 공격력 ${marshmallow.factor}배 피해를 주고 ${marshmallow.slowSeconds}초간 ${percent(marshmallow.slow)}% 감속시킵니다.`},
   },
   {
     id:'mimic',name:'미믹',title:'웃는 자물쇠의 미끼',color:'#9b68be',art:art('mimic'),
-    damage:28,interval:1.5,range:440,radius:76,shape:'splash',attack:'cards',heightGroup:'medium',role:'보스 전리품 · 보물상자',
-    trait:{type:'mimic_loot',text:`보스를 처치하면 1성 기준 ${mimic.bossGold}G를 획득합니다(전장에서 가장 높은 미믹 기준, 성급당 +${mimic.rankGold}G).`},
-    skill:{name:'서프라이즈체스트',cost:mimic.cost,type:'treasure_bite',text:`무작위로 ${mimic.minGold}~${mimic.maxGold}G를 획득합니다.`},
+    damage:30,interval:1.5,range:440,radius:76,shape:'splash',attack:'cards',heightGroup:'medium',role:'보물 축적 · 보물상자',
+    trait:{type:'mimic_loot',text:`미믹이 전장에 있으면 웨이브를 클리어할 때마다 보물 1스택을 쌓습니다. 보물 1스택당 미믹의 공격력이 ${percent(mimic.powerPerStack)}% 증가합니다.`},
+    skill:{name:'서프라이즈체스트',cost:mimic.cost,type:'treasure_bite',text:`적 전체에게 공격력 ${mimic.factor}배 피해를 주고 보물을 모두 써서 골드를 획득합니다. 보물이 많이 쌓일수록 스택당 골드가 늘어납니다.`},
   },
   {
     id:'silent_librarian',name:'침묵의사서',title:'한 줄의 소음도 놓치지 않는 사서',color:'#799eb0',art:art('silent_librarian'),

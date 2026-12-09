@@ -863,8 +863,16 @@ test('Ares reshuffles the board at most three times; love Iris drains only a ful
   }
 });
 
-test('Queen pays 12G (+6G per rank, cap 90); Doom refunds without training and training raises the fortune',()=>{
-  assert.equal(E.queenIncome(1,1),12);assert.equal(E.queenIncome(2,1),18);assert.equal(E.QUEEN_CAP,90);assert.equal(E.QUEEN_TAX,20);
+test('Queen pays 9G per rank plus training, capped at 90G; Doom refunds without training and training raises the fortune',()=>{
+  assert.equal(E.queenIncome(1,1),9);assert.equal(E.queenIncome(2,1),18);
+  assert.equal(E.queenIncome(3,1,5),42);assert.equal(E.queenIncome(3,12,5),42);
+  assert.equal(E.QUEEN_CAP,90);assert.equal(E.QUEEN_TAX,20);
+  const queens=traitArena([{hero:'queen',index:0,rank:3},{hero:'queen',index:1,rank:2}],{wave:5});
+  queens.upgrades.queen=3;assert.equal(E.dividend(queens),60);
+  assert.equal(E.trainingBonus('queen',3),'성급당 배당 12G');
+  assert.deepEqual(E.liveTraitTokens(queens,queens.board[0]),[['9G','12G']]);
+  queens.board[2]={...queens.board[0]};assert.equal(E.dividend(queens),90);
+  queens.queue=[];E.step(queens,.05);assert.equal(queens.settlement.dividend,90);
   assert.equal(E.fortuneFactor(0),7);assert.equal(E.fortuneFactor(39),7);assert.equal(E.fortuneFactor(40),8);assert.equal(E.fortuneFactor(500),12);assert.equal(E.fortuneFactor(500,3),15);
   assert.equal(E.doomRefund(1),40);assert.equal(E.doomRefund(3),120);assert.equal(E.skillGoldCost('doom'),40);
   const s=traitArena([{hero:'doom',index:12}]),[e]=enemiesFor(s,[{progress:600}]);s.gauge=120;s.gold=40+120;const hp=e.hp,base=E.power(s,s.board[12]);
@@ -2585,7 +2593,7 @@ test('goddess dispels stun and curse once, grants power, and no longer shields b
   const s=traitArena([{index:12,hero:'jasmine'},{index:0,hero:'star_boy'}]);
   enemiesFor(s,[{hp:1e9}]);s.board[0].disabled=4;s.board[0].cursed=true;
   const preview=E.castPreview(s,'jasmine');
-  assert.ok(preview.lines[0].includes('기절과 저주를 해제'));assert.ok(preview.lines[1].includes('10초'));assert.equal(preview.lines[2],'지금 기절·저주 상태인 동료 1명.');
+  assert.ok(preview.lines[0].includes('기절·저주·침묵을 해제'));assert.ok(preview.lines[1].includes('10초'));assert.equal(preview.lines[2],'지금 기절·저주·침묵 상태인 동료 1명.');
   readyCast(s,'jasmine');
   assert.equal(s.board[0].disabled,0);assert.equal(s.board[0].cursed,false);close(s.buffs.radiance,10);
   const [seal]=armBoss([{index:12,hero:'jasmine'},{index:0,hero:'star_boy'}],0);
@@ -2602,8 +2610,8 @@ test('lemonade clears disables and curses, grants invincible, and round-trips th
   const s=traitArena([{index:12,hero:'cure_master'},{index:13,hero:'star_boy'},{index:18,hero:'snow_rabbit'}]);
   enemiesFor(s,[{hp:1e9}]);s.board[13].disabled=4;s.board[13].cursed=true;s.board[18].disabled=2;
   const preview=E.castPreview(s,'cure_master');
-  assert.equal(preview.lines[0],'모든 동료의 기절과 저주를 해제하고 4초간 무적 상태로 만듭니다.');
-  assert.equal(preview.lines[1],'지금 기절·저주 상태인 동료 2명.');
+  assert.equal(preview.lines[0],'모든 동료의 기절·저주·침묵을 해제하고 4초간 무적 상태로 만듭니다.');
+  assert.equal(preview.lines[1],'지금 기절·저주·침묵 상태인 동료 2명.');
   const before=E.serialize(s),events=s.events.length;E.castPreview(s,'cure_master');assert.equal(E.serialize(s),before);assert.equal(s.events.length,events);
   const damage=s.stats.damage;readyCast(s,'cure_master');assert.equal(s.stats.damage,damage);
   for(const u of s.board)if(u){assert.equal(u.disabled,0);assert.equal(u.cursed,false);assert.equal(u.invincible,4);}

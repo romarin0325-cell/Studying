@@ -5,32 +5,33 @@ import {battleMeta} from '../battle.js';
 import {critStats,combatPower} from '../economy.js';
 import {EXPANSION_IDS} from '../expansion-companions.js';
 // Expansion lab (defense_expansion/): the original lab's screen and measurement, plus the conditions the sixteen
-// card companions need. Every condition below runs the real engine path it names (merge, kill, aura, boss stun).
+// card companions need. Every condition below runs the real engine rule it measures (merge, aura, stored treasure, boss stun).
 export const expansionIds=new Set(EXPANSION_IDS);
 export const shapes={single:'단일',splash:'범위',pulse:'주변 범위',beam:'관통',cross:'십자 관통',chain:'연쇄',bounce:'도탄',zone:'장판'};
 export const roster=[...HEROES,...Object.entries(MIRACLE_FORMS).filter(([id])=>id!=='miracle_larva').map(([id,f])=>({...HERO.miracle_larva,...f,id,owner:'miracle_larva'}))];
-export const effects=['감속','노출','기절','빙결','성광','중독','화상'];
+export const effects=['감속','노출','기절','빙결','성광','중독','화상','침묵'];
 export function tags(h){const text=h.trait.text+' '+h.skill.text;return effects.filter(t=>text.includes(t)||t==='중독'&&/독 \d|독이|독 피해/.test(text)||t==='화상'&&/불태|불타|불타는/.test(text)||t==='빙결'&&/얼리|얼어|얼립/.test(text)||t==='성광'&&h.trait.type==='battery');}
-export function skillType(h){const t=h.skill.type;if(['echo','haste','awaken','march','harmony','gift','lemonade','miracle_eclose','miracle_proof','treasure_bite'].includes(t))return '보조';if(['fox_judgment','heartbreaker'].includes(t))return '다중';if(['execute','royal','starfall','mirror'].includes(t))return '단일';if(['dragon','deathhand','armageddon','crush','singularity','applebomb','ultimate_breath','blazing_seal','dark_fantasy','skull_breath','experiment','marshmallow_bomb'].includes(t))return '범위';return '전체';}
-export const conditionDefaults={coreNear:false,coreCrisis:false,auroraEven:false,normalDeck:false,lightningTeam:false,rabbitTeam:false,powerAura:false,speedAura:false,harmonyTeam:false,falseCinderella:false,supportTeam:false,goldOpening:false,appleApproach:false,prism:false,heroMax:false,victoriaCommand:false,madAura:false,adjacentAlly:false,sameRarity:false,teamBuffs:false,mergeEvent:false,sunBless:false,bossKill:false,bossStun:false,age:1,joker:0,gold:200,gauge:120};
+export function skillType(h){const t=h.skill.type;if(['echo','haste','awaken','march','harmony','gift','lemonade','miracle_eclose','miracle_proof'].includes(t))return '보조';if(['fox_judgment','heartbreaker'].includes(t))return '다중';if(['execute','royal','starfall','mirror'].includes(t))return '단일';if(['dragon','deathhand','armageddon','crush','singularity','applebomb','ultimate_breath','blazing_seal','dark_fantasy','skull_breath','experiment','marshmallow_bomb'].includes(t))return '범위';return '전체';}
+export const conditionDefaults={coreNear:false,coreCrisis:false,auroraEven:false,normalDeck:false,lightningTeam:false,rabbitTeam:false,powerAura:false,speedAura:false,harmonyTeam:false,falseCinderella:false,supportTeam:false,goldOpening:false,appleApproach:false,prism:false,heroMax:false,victoriaCommand:false,madAura:false,adjacentAlly:false,sameRarity:false,teamBuffs:false,mergeEvent:false,sunBless:false,gale:false,mimicTreasure:false,bossStun:false,age:1,joker:0,gold:200,gauge:120};
 const nativeConditions={
  gold_dragon:{goldOpening:true},zeke:{coreNear:true,coreCrisis:true},aurora:{auroraEven:true},underdog:{normalDeck:true},lightning_sage:{lightningTeam:true},night_rabbit:{rabbitTeam:true},sunflower:{sun:3},star_boy:{age:0},time_ruler:{age:2},behemoth:{powerAura:true,speedAura:true},harmonious:{harmonyTeam:true},time_magician:{supportTeam:true},doom:{gold:240},cinderella:{falseCinderella:false},joker:{joker:5},toffee_apple:{appleApproach:true},
- sylphid:{goldOpening:true},gumiho:{sameRarity:true},dainichi_nyorai:{teamBuffs:true},blessing_tail:{mergeEvent:true},silent_librarian:{mergeEvent:true},marshmallow:{mergeEvent:true,sunBless:true},mimic:{bossKill:true},crystal_dancer:{boss:true,bossStun:true},
+ sylphid:{gale:true},gumiho:{sameRarity:true},dainichi_nyorai:{teamBuffs:true},blessing_tail:{mergeEvent:true},silent_librarian:{mergeEvent:true},marshmallow:{mergeEvent:true},mimic:{mimicTreasure:true},crystal_dancer:{boss:true,bossStun:true},
 };
 // What a fixed-target damage run cannot value. Shown in each row's details, never added to DPS.
 export const unmeasured={
- mimic:'골드는 피해에 넣지 않고 골드 값으로 따로 적습니다. 필살기 골드는 10~30G 무작위입니다.',
- mad_scientist:'인접 오라와 그 대가(필살기 잠금)는 받는 동료 쪽에서 "매드사이언티스트 인접" 조건으로 봅니다.',
+ mimic:'웨이브 클리어로 얻은 보물 1스택의 공격력과 필살기 골드를 봅니다. 골드는 따로 표시합니다.',
+ mad_scientist:'"매드사이언티스트 인접" 조건은 받는 동료의 공격력과 공격 속도를 높이고 그 유닛을 침묵시킵니다.',
  victoria:'대열 지휘 오라는 받는 동료 쪽에서 "빅토리아 행·열 지휘" 조건으로 봅니다.',
- skull_dragon:'측정 칸에 혼자 있으면 고립 강화가 켜집니다. "인접 동료 1명"으로 해제 상태를 봅니다. 필살기 뒤에는 웨이브 끝까지 기절합니다.',
+ skull_dragon:'측정 칸에 혼자 있으면 고립 강화가 켜집니다. "인접 동료 1명"으로 해제 상태를 봅니다. 필살기 뒤에는 시전자와 모든 동료가 웨이브 끝까지 침묵합니다.',
  crystal_dancer:'보스 기절 반격은 "보스 기절 공격" 조건(보스 표적)에서 실제 기절 판정으로 실행합니다.',
- archangel:'성광이 있는 적에게만 1.5배이므로 "성광" 적 상태로 봅니다. 성역의 기절·저주 해제는 피해에 넣지 않습니다.',
+ archangel:'성광이 있는 적에게만 1.5배이므로 "성광" 적 상태로 봅니다. 성역의 기절·저주·침묵 해제는 별도 효과입니다.',
  sakura:'폭염부의 기절은 피해에 넣지 않습니다.',
  succubus:'4번째 공격의 기절·감속은 피해에 넣지 않습니다.',
  silent_librarian:'노출로 늘어나는 다른 동료의 피해는 넣지 않습니다. 합성 노출은 "합성 1회" 조건으로 봅니다.',
  blessing_tail:'합성 성광은 "합성 1회" 조건으로 봅니다.',
- marshmallow:'합성 시 태양의 축복은 50% 확률이라 "태양의 축복" 조건으로 따로 켭니다.',
- gumiho:'여우불 9발은 시드에 따라 표적이 달라집니다. 동일 등급 편성은 "동일 등급 편성" 조건입니다.',
+ marshmallow:'"합성 1회"로 달콤한 햇살을 발동합니다. 치명타 피해 증가는 "치명타"를 켜면 측정됩니다.',
+ sylphid:'"질풍" 조건에서 템페스트크로의 배율이 두 배가 됩니다. 팀 치명타 확률 증가는 "치명타"를 켜면 측정됩니다.',
+ gumiho:'여우불 9발은 시드에 따라 표적이 달라지며 한 발마다 반경 30의 적 모두에게 적중합니다. 동일 등급 편성은 "동일 등급 편성" 조건입니다.',
 };
 export function baselineOptions(o){return {...o,...conditionDefaults,low:false,slow:false,burn:false,divine:false,poison:false,exposure:false,stun:false,freeze:false,sun:0};}
 export function sortRows(rows,key){return [...rows].sort((a,b)=>key==='name'?a.h.name.localeCompare(b.h.name,'ko'):key==='normal'?b.normal.dps-a.normal.dps:key==='normalSkill'?b.normal.skillDamage-a.normal.skillDamage:(b.r[key]??0)-(a.r[key]??0));}
@@ -46,7 +47,7 @@ export function arena(h,opt={},draft={}){
  const s=E.newRun({deck,chapter:2,seed:20261026,crit:o.critical?critStats(beds,Infinity):null,artifacts:o.prism?['prism']:[],meta});
  const index=o.coreNear?10:o.harmonyTeam||o.supportTeam?7:2;
  const u={...s.board.find(Boolean),uid:1000,hero:id,rank:o.rank,form:h.owner?h.id:undefined,cooldown:0,windup:0,target:null,attacks:0,born:-10,birthWave:2-o.age,disabled:0,invincible:0};
- s.board.fill(null);s.board[index]=u;s.wave=2;if(id==='gold_dragon'||id==='sylphid')s.waveTime=o.goldOpening?0:11;s.health=o.coreCrisis?9:20;s.gold=o.gold;s.jokerColor=o.joker===5?'chaos':E.JOKER.colors[o.joker]||'red';s.jokerSeen=o.joker===5?E.JOKER.all:1|(1<<Math.max(0,E.JOKER.colors.indexOf(s.jokerColor)));s.upgrades[id]=o.training;s.sunlight=o.sun;
+ s.board.fill(null);s.board[index]=u;s.wave=2;if(id==='gold_dragon')s.waveTime=o.goldOpening?0:11;s.health=o.coreCrisis?9:20;s.gold=o.gold;s.jokerColor=o.joker===5?'chaos':E.JOKER.colors[o.joker]||'red';s.jokerSeen=o.joker===5?E.JOKER.all:1|(1<<Math.max(0,E.JOKER.colors.indexOf(s.jokerColor)));s.upgrades[id]=o.training;s.sunlight=o.sun;
  const helpers=[];
  const addHelper=(hero,cell,extra={})=>{if(cell===undefined||s.board[cell])return;const ally={...u,hero,form:undefined,uid:(s.nextId++)+2000,cooldown:1e8,windup:0,target:null,attacks:0,...extra};s.board[cell]=ally;helpers.push(ally);s.upgrades[hero]??=0;s.meta[hero]??={power:1,special:1};};
  if(o.auroraEven&&id==='aurora')addHelper(id,24);
@@ -59,7 +60,7 @@ export function arena(h,opt={},draft={}){
  if(o.powerAura)addHelper('ancient_dragon',adjacent.find(cell=>!s.board[cell]));
  if(o.speedAura)addHelper('siren',adjacent.find(cell=>!s.board[cell]));
  // Expansion placement: Victoria on the same row or column (never adjacent), a scientist or a plain ally on a free side.
- // Victoria and the scientist join the deck as in a real run: the scientist's ultimate lock reads the deck.
+ // Victoria and the scientist join the deck as in a real run.
  const deckHelper=hero=>{if(!s.deck.includes(hero))s.deck=[...s.deck,hero];};
  if(o.victoriaCommand&&id!=='victoria')deckHelper('victoria');
  if(o.madAura&&id!=='mad_scientist')deckHelper('mad_scientist');
@@ -68,13 +69,14 @@ export function arena(h,opt={},draft={}){
  if(o.adjacentAlly)addHelper('snow_rabbit',adjacent.find(cell=>!s.board[cell]));
  // Dainichi counts buff kinds; the buffs are kept with a vanishing effect so only the count changes the result.
  if(o.teamBuffs)for(const buff of E.TEAM_STAT_BUFFS.slice(0,3)){s.buffs[buff]=99;s.buffTotals[buff]=99;s.buffScale[buff]=1e-9;}
- if(o.sunBless)s.buffs.sunBless=8;
- s.queue=[...Array.from({length:o.targets},()=>({kind:(o.boss||h.id==='storm_sage')?'boss':'grunt',hp:1e12})),...(o.bossKill?[{kind:'boss',hp:1e12}]:[])];
+ if(o.sunBless)s.buffs.sunBless=E.EXPANSION_RULES.marshmallow.mergeSeconds;
+ delete s.buffs.gale;delete s.buffTotals.gale;
+ if(o.gale)s.buffs.gale=E.skillDuration(s,E.EXPANSION_RULES.sylphid.galeSeconds*E.special(s,'sylphid'),'gale');
+ if(o.mimicTreasure&&id==='mimic')s.mimicTreasure=1;
+ s.queue=Array.from({length:o.targets},()=>({kind:(o.boss||h.id==='storm_sage')?'boss':'grunt',hp:1e12}));
  for(let i=0,n=s.queue.length;i<n;i++){s.spawnIn=0;E.step(s,.001);}
  s.queue=[{kind:'grunt',hp:1e12}];s.spawnIn=1e8;s.events=[];s.shots=[];s.stats.damage=0;s.stats.byHero={};
- // Boss kill fixture: one extra boss with 1 HP stands at the front of the pack and falls to the first hit.
- const doomed=o.bossKill?s.enemies.at(-1):null;
- s.enemies.forEach((e,i)=>{if(e===doomed){Object.assign(e,{progress:(o.coreNear?1925:284)+((o.targets-1)/2+1)*24,speed:0,skillIn:1e8,hp:1,maxHp:1});return;}Object.assign(e,{progress:(o.coreNear?1925:284)+(i-(o.targets-1)/2)*24,speed:0,skillIn:1e8,hp:1e12,maxHp:o.low?4e12:1e12});
+ s.enemies.forEach((e,i)=>{Object.assign(e,{progress:(o.coreNear?1925:284)+(i-(o.targets-1)/2)*24,speed:0,skillIn:1e8,hp:1e12,maxHp:o.low?4e12:1e12});
  const add=(type,amount,power=0)=>e.statusEffects.push({type,amount,power,until:1e6,source:'lab:'+type,owner:'lab'});
  if(o.burn)add('burn',.001);if(o.divine)add('divine',3);if(o.poison){add('poison',20,E.power(s,u));e.statusEffects.at(-1).until=s.time+12;}if(o.exposure)add('exposure',.35);if(o.stun)add('stun',1);if(o.freeze)add('freeze',1);if(o.slow)e.slowEffects.push({source:'lab',owner:'lab',amount:.35,until:1e6});
  E.statusState(s,e);});

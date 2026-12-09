@@ -862,8 +862,16 @@ test('Ares reshuffles the board at most three times; love Iris drains only a ful
   }
 });
 
-test('Queen pays 12G (+6G per rank, cap 90); Doom refunds without training and training raises the fortune',()=>{
-  assert.equal(E.queenIncome(1,1),12);assert.equal(E.queenIncome(2,1),18);assert.equal(E.QUEEN_CAP,90);assert.equal(E.QUEEN_TAX,20);
+test('Queen pays 9G per rank plus training, capped at 90G; Doom refunds without training and training raises the fortune',()=>{
+  assert.equal(E.queenIncome(1,1),9);assert.equal(E.queenIncome(2,1),18);
+  assert.equal(E.queenIncome(3,1,5),42);assert.equal(E.queenIncome(3,12,5),42);
+  assert.equal(E.QUEEN_CAP,90);assert.equal(E.QUEEN_TAX,20);
+  const queens=traitArena([{hero:'queen',index:0,rank:3},{hero:'queen',index:1,rank:2}],{wave:5});
+  queens.upgrades.queen=3;assert.equal(E.dividend(queens),60);
+  assert.equal(E.trainingBonus('queen',3),'성급당 배당 12G');
+  assert.deepEqual(E.liveTraitTokens(queens,queens.board[0]),[['9G','12G']]);
+  queens.board[2]={...queens.board[0]};assert.equal(E.dividend(queens),90);
+  queens.queue=[];E.step(queens,.05);assert.equal(queens.settlement.dividend,90);
   assert.equal(E.fortuneFactor(0),7);assert.equal(E.fortuneFactor(39),7);assert.equal(E.fortuneFactor(40),8);assert.equal(E.fortuneFactor(500),12);assert.equal(E.fortuneFactor(500,3),15);
   assert.equal(E.doomRefund(1),40);assert.equal(E.doomRefund(3),120);assert.equal(E.skillGoldCost('doom'),40);
   const s=traitArena([{hero:'doom',index:12}]),[e]=enemiesFor(s,[{progress:600}]);s.gauge=120;s.gold=40+120;const hp=e.hp,base=E.power(s,s.board[12]);

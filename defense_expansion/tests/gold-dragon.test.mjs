@@ -61,12 +61,14 @@ test('charge cancels a pending basic swing and Time Magician cannot trigger anot
   assert.ok(!s.shots.some(x=>x.hero==='gold_dragon'));
   advance(s,.1);assert.equal(s.goldCharge,null);advance(s,.2);assert.ok(u.attacks>0,'basics resume after release');
 });
-test('even a previously cursed highest rank is the caster; its curse is suppressed only during charge',()=>{
-  const {s,unit}=setup();unit('gold_dragon',7,1);const top=unit('gold_dragon',12,3);top.cursed=true;
-  assert.equal(E.cast(s,'gold_dragon').ok,true);assert.equal(s.goldCharge.source,top.uid);
-  near(E.power(s,top),88*2.35**2);advance(s,5);
-  near(s.volleys[0].damage,1936*2.35**2);assert.equal(top.cursed,true);
-  near(E.power(s,top),44*2.35**2,'unchanged curse resumes outside charge');
+test('Gold Dragon charges from the highest uncursed and unsilenced rank',()=>{
+  const {s,unit}=setup();const caster=unit('gold_dragon',7,1);
+  const cursed=unit('gold_dragon',12,3);cursed.cursed=true;
+  const silenced=unit('gold_dragon',18,2);assert.ok(E.silenceUnit(s,18,6));
+  assert.equal(E.cast(s,'gold_dragon').ok,true);assert.equal(s.goldCharge.source,caster.uid);
+  advance(s,5);
+  near(s.volleys[0].damage,1936);assert.equal(cursed.cursed,true);
+  assert.equal(E.silenceState(s,silenced).kind,'timed');
 });
 test('an ongoing charge keeps its body and live UI caster when another higher rank is formed',()=>{
   const {s,unit}=setup();const caster=unit('gold_dragon',12,2);E.cast(s,'gold_dragon');
