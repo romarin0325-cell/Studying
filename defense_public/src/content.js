@@ -84,8 +84,9 @@ export const stageMilestone=previousStage=>Math.round(compressedStageAt(previous
 // A migrated account keeps difficulty gates it already reached while its clear count rounds down.
 export const stageForUnlocks=p=>Math.max(p.cleared,stageMilestone(p.stageLegacyCleared??0));
 export const levelOf=stage=>Math.max(0,Math.floor(routeAt(stage)+1e-9)-INTRO_STAGES);
-// How many old steps one first clear stands for. First-clear rewards pay for every step it skips, so a tester holds the
-// same resources at the same difficulty as on the long route, with fewer battles in between.
+// How many old steps one first clear stands for. First-clear rewards pay for every step it skips, so a tester holds
+// about the same resources at the same difficulty as on the long route (within 1%: skipped steps pay at the level reached),
+// with fewer battles in between.
 export const stageSpan=stage=>stage<1?0:routeAt(stage)-routeAt(stage-1);
 export const stageHp=stage=>routeHp(routeAt(stage));
 const DAWN_NAMES=['새벽 정원','깨어난 숲의 노래','맑은 심연','여명의 왕좌','벼락 새벽의 첨탑','잿불의 성채','재창세의 성원'];

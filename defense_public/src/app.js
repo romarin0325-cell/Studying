@@ -404,7 +404,7 @@ function renderDraft(){
 // The first draft ever: one line on the two cards and the ⓘ that opens a candidate's trait and ultimate.
 let draftTipDone=false;
 function draftCoach(){
-  if(draftTipDone||screen!=='draft'||modal||p().results.some(r=>r.mode==='weekly'))return false;
+  if(draftTipDone||p().ftue?.skipped||screen!=='draft'||modal||p().results.some(r=>r.mode==='weekly'))return false;
   guide('draft-pick',()=>qs('.draft-options'),'둘 중 한 명을 골라 줘! 카드 귀퉁이의 i를 누르면 특성이랑 필살기를 자세히 볼 수 있어.',{hand:false,next:{label:'알겠어',onNext:()=>{draftTipDone=true;coach.hide();}}});return true;
 }
 function resume(){close();const a=p().active;if(!a)return;if(a.mode==='weekly'&&a.draft.length<TEAM_SIZE){screen='draft';render();}else startBattle(true);}

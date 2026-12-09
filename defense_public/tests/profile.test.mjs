@@ -422,6 +422,25 @@ test('a 90-stage save moves to the 36-stage route: clears round down, gates and 
   const r=parseProfile(JSON.stringify(replay));assert.equal(r.cleared,14);assert.equal(r.active.stage,7,'a replay moves with its stage');
 });
 
+test('every old clear count loads on the 36-stage route, with a first-clear or replay fight under way',()=>{
+  const fight=(p,stage,legacy)=>{p.active={mode:'main',stage,deck:[...p.deck],started:NOW,seed:9,token:'t-'+stage,boon:0,run:null,relicAttack:0,relicLevels:{},...(legacy?{legacyMainStage:legacy}:{})};return p;};
+  const check=(p,label)=>{const m=parseProfile(JSON.stringify(p));assert.ok(m,label);assert.equal(m.stageRev,3,label);assert.ok(m.cleared<=MAIN_STAGES&&m.active.stage<=Math.min(MAIN_STAGES,m.cleared+1),label);return m;};
+  // Revision 1: the 108-step route.
+  for(let cleared=0;cleared<=108;cleared++)for(const stage of [cleared+1,Math.max(1,cleared)])if(stage<=108){
+    const p=createProfile(NOW);p.stageRev=1;p.cleared=cleared;check(fight(p,stage),`rev1 ${cleared} @${stage}`);
+  }
+  // Revision 2 made directly (90 stages), and revision 2 made from revision 1 (it kept the old steps and the old stage of a fight).
+  const rev2From1=step=>step===0?0:Math.floor(1+(step-1)*89/107);
+  for(let cleared=0;cleared<=90;cleared++)for(const stage of [cleared+1,Math.max(1,cleared)])if(stage<=90){
+    const p=createProfile(NOW);p.stageRev=2;p.cleared=cleared;check(fight(p,stage),`rev2 ${cleared} @${stage}`);
+  }
+  for(let step=1;step<=108;step++){
+    const p=createProfile(NOW);p.stageRev=2;p.cleared=rev2From1(step);p.stageLegacyCleared=step;
+    const m=check(fight(p,Math.min(90,p.cleared+1),step<108?step+1:undefined),`rev1→2 step ${step}`);
+    assert.ok(m.stageLegacyCleared>=step,'the old steps reached stay recorded');
+  }
+});
+
 test('compression keeps a saved first-clear fight including future waves and settles it on the new next stage',()=>{
   const old=createProfile(NOW);old.stageRev=1;old.cleared=35;old.perfect=[1,2,34,35];old.beds.crit=3;
   old.results=[{at:NOW,mode:'main',stage:35,round:6,reward:1150,won:true},{at:NOW,mode:'monthly',stage:35,round:4,reward:500,won:false}];

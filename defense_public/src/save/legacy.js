@@ -90,7 +90,7 @@ function migrateStages(p){
   if(a?.mode!=='main'||!integer(a.stage,PREVIOUS_MAIN_STAGES)||a.stage<1)return;
   a.legacyMainStage=a.stage;
   // A first-clear attempt stays on the next uncleared stage even when two old stages map to the same stage.
-  a.stage=a.stage===oldCleared+1?p.cleared+1:migratedStage(a.stage);
+  a.stage=Math.min(MAIN_STAGES,a.stage===oldCleared+1?p.cleared+1:migratedStage(a.stage));
   if(typeof a.run==='string'){
     try{
       const run=JSON.parse(a.run);
@@ -105,8 +105,10 @@ function migrateStages(p){
 function migrateRevision2Stages(p){
   if(!integer(p.cleared,REVISION2_STAGES))return;
   const oldCleared=p.cleared,reached=Math.floor(revision2Position(oldCleared)+1e-9);
-  p.stageRev=STAGE_REV;p.cleared=migratedRevision2Stage(oldCleared);
-  if(oldCleared>0)p.stageLegacyCleared=Math.max(integer(p.stageLegacyCleared,PREVIOUS_MAIN_STAGES)?p.stageLegacyCleared:0,reached);
+  // A save that came through revision 1 already stores its old steps; the new clear count honours whichever is further.
+  const steps=integer(p.stageLegacyCleared,PREVIOUS_MAIN_STAGES)?p.stageLegacyCleared:0;
+  p.stageRev=STAGE_REV;p.cleared=Math.max(migratedRevision2Stage(oldCleared),migratedStage(steps));
+  if(oldCleared>0||steps>0)p.stageLegacyCleared=Math.max(steps,reached);
   if(Array.isArray(p.perfect))p.perfect=[...new Set(p.perfect.map(migratedRevision2Stage))];
   if(Array.isArray(p.results))for(const r of p.results)if(r?.mode==='main')r.stage=migratedRevision2Stage(r.stage);
   const a=p.active;
