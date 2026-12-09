@@ -26,7 +26,7 @@ export const OATHS=Object.freeze([
   {id:'purse',group:'tempo',points:3,name:'빈 주머니',text:'원정을 시작할 때 골드가 절반입니다.'},
   {id:'once',group:'tempo',points:2,name:'단 한 번의 응답',text:'동료마다 필살기를 웨이브당 한 번만 쓸 수 있습니다.'},
   {id:'ceiling',group:'tempo',points:3,name:'낮은 천장',text:'동료는 3성까지만 오릅니다.'},
-  {id:'scatter',group:'board',points:2,name:'흩어진 별자리',text:'배치 오라(에인션트 드래곤·세이렌·하모니어스)의 효과가 절반입니다.'},
+  {id:'scatter',group:'board',points:2,name:'흩어진 별자리',text:'배치 오라(에인션트드래곤·세이렌·하모니어스)의 효과가 절반입니다.'},
   {id:'hollow',group:'board',points:3,name:'닫힌 십자로',text:'전장 한가운데를 가로지르는 가로·세로 줄 9칸을 쓸 수 없습니다.'},
   {id:'stiff',group:'board',points:2,name:'굳은 발걸음',text:'전투 중 자리를 옮기면 8초 동안 다시 옮길 수 없습니다. 합성은 할 수 있습니다.'},
   {id:'tough1',group:'pressure',points:2,name:'단단한 밤',text:'적 체력 +25%',exclusive:'tough'},

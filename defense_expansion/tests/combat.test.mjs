@@ -881,7 +881,7 @@ test('Queen edict strikes for 4x, pays 20G, and raises wave income 50% once per 
   const gold=s.gold,wave=s.wave,base=E.power(s,s.board[12]),hp=e.hp;
   assert.ok(E.cast(s,'queen').ok);close(hp-e.hp,base*4);assert.equal(s.gold,gold+E.QUEEN_TAX);assert.equal(s.edictWave,wave);assert.equal(s.buffs.tax,undefined);
   const gold2=s.gold;assert.ok(E.cast(s,'queen').ok);assert.equal(s.gold,gold2+E.QUEEN_TAX);assert.equal(s.edictWave,wave);
-  e.hp=0;E.step(s,.05);assert.equal(s.phase,'reward');assert.equal(s.settlement.edict,Math.round(E.waveIncome(wave)*.5));assert.equal(s.stats.income['여왕의 칙령'],s.settlement.edict);
+  e.hp=0;E.step(s,.05);assert.equal(s.phase,'reward');assert.equal(s.settlement.edict,Math.round(E.waveIncome(wave)*.5));assert.equal(s.stats.income['붉은 조공'],s.settlement.edict);
   const raw=JSON.parse(E.serialize(s));raw.buffs.tax=4;raw.buffTotals={...raw.buffTotals,tax:8};raw.buffScale={...raw.buffScale,tax:1.1};
   const restored=E.restore(raw);assert.ok(restored);assert.equal(restored.buffs.tax,undefined);assert.equal(restored.buffTotals.tax,undefined);assert.equal(restored.edictWave,wave);
 });
@@ -2328,7 +2328,7 @@ test('spotlight scales each global attack buff for one strongest recipient and h
     s.relicLevels={spotlight:3};const [foe]=enemiesFor(s,[{hp:1e9}]);quiet(s);
     const before=s.board.map(u=>u&&E.combatStats(s,u)),key=E.ACTIVE_SKILLS[hero],scale=E.rankControl(2),top=1+E.RELIC_VALUES.spotlight.top*relicScale(3);
     assert.ok(before[0].damage>before[12].damage&&before[0].damage>before[24].damage,hero+' strongest is a recipient, not the caster');
-    const preview=E.castPreview(s,hero).lines.join(' ');assert.ok(preview.includes('여왕 1기')&&preview.includes('(나머지)'),hero+' preview recipients');
+    const preview=E.castPreview(s,hero).lines.join(' ');assert.ok(preview.includes('크림슨 퀸 1기')&&preview.includes('(나머지)'),hero+' preview recipients');
     const hp=foe.hp;readyCast(s,hero);assert.equal(s.buffSpotlight[key],s.board[0].uid);
     if(hero==='jasmine')close(hp-foe.hp,before[12].damage*5,'hybrid damage is not scaled by spotlight');
     for(const index of [0,12,24]){
@@ -2386,7 +2386,7 @@ test('spotlight keeps separate recipients for overlapping global buffs before ap
 test('spotlight scales Rumi echo damage per attacker, with ranks and matching live preview',()=>{
   const s=traitArena([{hero:'queen',index:0,rank:3},{hero:'queen',index:24},{hero:'rumi',index:12,rank:2}],{artifacts:['spotlight']});
   enemiesFor(s,[{hp:1e9,progress:1200}]);quiet(s);
-  const preview=E.castPreview(s,'rumi').lines.join(' ');assert.ok(preview.includes('143%(최고 공격력 여왕 1기)')&&preview.includes('36%(나머지)'));
+  const preview=E.castPreview(s,'rumi').lines.join(' ');assert.ok(preview.includes('143%(최고 공격력 크림슨 퀸 1기)')&&preview.includes('36%(나머지)'));
   readyCast(s,'rumi');assert.equal(s.buffSpotlight.echo,s.board[0].uid);
   // Put each queen in range without changing its identity or the captured target.
   for(const index of [0,24]){

@@ -125,7 +125,7 @@ export const EXPANSION_HEROES=Object.freeze([
     id:'blessing_tail',name:'블레싱테일',title:'별 축복을 담은 흰 꼬리',color:'#f1d478',art:art('blessing_tail'),
     damage:blessingTail.damage,interval:1.05,range:520,radius:22,shape:'beam',attack:'light',heightGroup:'medium',role:'관통 · 합성 성광',
     trait:{type:'blessing_tail',text:`기본 공격이 일직선으로 관통합니다. 블레싱테일을 합성하면 적 전체에게 ${blessingTail.mergeSeconds}초간 성광 1중첩을 부여합니다.`},
-    skill:{name:'스타폭스테일',cost:60,type:'blessing_beam',text:`적 전체에게 공격력 ${blessingTail.factor}배(성광 상태인 적은 ${blessingTail.marked}배) 피해를 줍니다.`},
+    skill:{name:'홀리블레싱',cost:60,type:'blessing_beam',text:`적 전체에게 공격력 ${blessingTail.factor}배(성광 상태인 적은 ${blessingTail.marked}배) 피해를 줍니다.`},
   },
   {
     id:'marshmallow',name:'마시멜로',title:'녹아도 달콤한 구름',color:'#f39bc1',art:art('marshmallow'),
