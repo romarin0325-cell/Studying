@@ -341,7 +341,7 @@ try{
     await checkCountdown(page.locator('#sheet-body'),NOW,periodOf('guardian',NOW).end);await close(page);
     await page.locator('[data-banner="relic"]').click();await shot(page,'relic-summon',width,height);
     assert.match(await page.locator('[data-draw="1"]').innerText(),/무료 소환/);
-    await nav(page,'모험');assert.equal(await page.locator('.stage-list .stage').count(),9);assert.equal(await page.locator('[data-cycle="2"]').isDisabled(),true,'chapters open as they are reached');
+    await nav(page,'모험');assert.equal(await page.locator('.stage-list .stage').count(),9);assert.equal(await page.locator('[data-cycle="1"]').isDisabled(),true,'chapters open as they are reached');
     assert.equal(await page.locator('.part-tabs .part').count(),2);assert.equal(await page.locator('.part[data-part="2"]').getAttribute('data-locked'),'true','part two is locked until stage 18');
     await page.locator('.part[data-part="2"]').click();assert.ok((await page.locator('.part-teaser').innerText()).includes('새벽의 별길'));await close(page);
     await page.locator('[data-prepare-stage="1"]').click();await page.locator('#sheet-footer [data-action="team"]').click();
