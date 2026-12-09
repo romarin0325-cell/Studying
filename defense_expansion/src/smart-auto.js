@@ -82,18 +82,22 @@ const litCells=s=>new Set(telegraphCells(s).filter(c=>!(s.board[c]&&safeFrom(s,c
 function goldValue(s,m){const cost=Math.max(8,E.summonCost(s)||10);return summonValue(s)*m.scale*timeLeft(s)/cost;}
 function bestCell(s,unit,exclude=new Set()){let best=-1,bv=-Infinity;for(const c of CELLS){if(s.board[c]||exclude.has(c)||E.closedCell(s,c))continue;const v=placeDelta(s,unit,c);if(v>bv){bv=v;best=c;}}return {cell:best,value:bv};}
 function summonValue(s){
-  const m=mem(s),key=s.board.map(u=>u?u.uid+':'+u.rank+':'+(u.form||''):'').join(',')+'|'+s.deck.map(id=>s.upgrades[id]).join()+'|'+s.wave+'|'+Object.keys(s.buffs).filter(k=>s.buffs[k]>0).join();
+  const m=mem(s),key=s.board.map(u=>u?u.uid+':'+u.rank+':'+(u.form||''):'').join(',')+'|'+s.deck.map(id=>s.upgrades[id]).join()+'|'+s.wave+'|'+Object.keys(s.buffs).filter(k=>s.buffs[k]>0).join()+'|'+(s.mimicTreasure||0);
   if(m.svKey===key)return m.sv;
   const free=CELLS.filter(c=>!s.board[c]&&!E.closedCell(s,c));m.svKey=key;
   const units=s.board.filter(Boolean).length;
   const per=id=>{const v=Math.max(0,bestCell(s,tempUnit(s,id,1)).value),partner=s.board.some(u=>u&&!u.cursed&&u.rank===1&&(u.hero===id||u.hero==='rumi'||id==='rumi'));return v*(partner?1.6:1);};
   return m.sv=free.length?s.deck.reduce((n,id)=>n+per(id),0)/s.deck.length*(units<10?1.3:1):0;
 }
-function trainValue(s,id){
+function dividendValue(s,m,delta,goldDamageValue){
+  const waves=Math.max(0,E.lastWave(s)-s.wave)+(s.phase==='combat'?1:0);
+  return delta*waves*goldDamageValue/Math.max(1e-9,m.scale)/Math.max(1,timeLeft(s));
+}
+function trainValue(s,m,id){
   if(s.upgrades[id]>=E.trainCap(s))return 0;const cells=CELLS.filter(c=>s.board[c]?.hero===id);if(!cells.length)return 0;
-  const all=affected(s,cells),v0=valueAt(s,all);s.upgrades[id]++;const v1=valueAt(s,all);s.upgrades[id]--;
-  let extra=0;if(id==='queen')extra=cells.length*3*Math.max(0,6-s.wave)*0; // queen training gold is small next to her power
-  return v1-v0+extra;
+  const all=affected(s,cells),v0=valueAt(s,all),before=id==='queen'?E.dividend(s):0;
+  s.upgrades[id]++;const v1=valueAt(s,all),after=id==='queen'?E.dividend(s):0;s.upgrades[id]--;
+  return v1-v0+(after>before?dividendValue(s,m,after-before,goldValue(s,m)):0);
 }
 
 // ── Ultimate values, in damage units (team damage per second times seconds, or direct damage).
@@ -142,8 +146,8 @@ function ultValue(s,m,id,gv){
     case 'gift':return (summonValue(s)*m.scale*timeLeft(s))+buff(fam('festive','speed',E.ULT_BUFF.festive.speed*scale),E.ULT_BUFF.festive.seconds);
     case 'dividend':return strike(4)+(E.QUEEN_TAX+(s.edictWave!==s.wave?E.waveIncome(s.wave)*.5:0))*gv;
     case 'treasure_bite':{
-      const {minGold,maxGold}=E.EXPANSION_RULES.mimic;
-      return (minGold+maxGold)*.5*gv;
+      const {factor,gold}=E.resolvedUltimate(s,u);
+      return strike(factor)+gold*gv;
     }
     case 'fortune':return strike(E.fortuneFactor(s.gold-E.skillGoldCost(id),s.upgrades[id]||0))-E.skillGoldCost(id)*gv;
     case 'expose':{const ex=E.detectiveExposure(s,u),lasting=list.reduce((n,e)=>n+e.hp,0)>dps*4;return strike(3)+(lasting?dps*ex*Math.min(10,rem):0)+follow()*ex;}
@@ -260,9 +264,14 @@ function bestMerge(s,m,gv){
   for(let x=0;x<cells.length;x++)for(let y=0;y<cells.length;y++){
     const a=cells[x],b=cells[y];if(a===b||!E.canMerge(s.board[a],s.board[b],s))continue;
     const A=s.board[a],B=s.board[b],hero=B.hero==='rumi'?A.hero:B.hero,rank=B.rank+1;
-    const d=delta(s,[a,b],()=>{s.board[b]={...tempUnit(s,hero,rank),...(hero==='miracle_larva'?{form:'miracle_cocoon'}:{}),priority:B.priority};s.board[a]=null;},()=>{s.board[a]=A;s.board[b]=B;});
+    const queenMerge=hero==='queen',before=queenMerge?E.dividend(s):0;
+    let after=0;
+    const d=delta(s,[a,b],()=>{
+      s.board[b]={...tempUnit(s,hero,rank),...(hero==='miracle_larva'?{form:'miracle_cocoon'}:{}),priority:B.priority};s.board[a]=null;
+      if(queenMerge)after=E.dividend(s);
+    },()=>{s.board[a]=A;s.board[b]=B;});
     let v=d+12*Math.max(1,m.dps)*.06/Math.max(1e-9,m.scale);
-    if(hero==='queen')v+=(E.queenIncome(rank,s.wave)-2*E.queenIncome(B.rank,s.wave))*Math.max(0,6-s.wave)*gv/Math.max(1e-9,m.scale)/Math.max(1,timeLeft(s));
+    if(queenMerge)v+=dividendValue(s,m,after-before,gv);
     if(HERO[hero].trait.type==='sacrifice')v+=E.doomRefund(A.rank)*gv/Math.max(1e-9,m.scale)/Math.max(1,timeLeft(s));
     if(A.cursed||B.cursed)v+=Math.abs(d)+1;
     if(!best||v>best.v)best={from:a,to:b,v};
@@ -274,7 +283,7 @@ function spendGold(s,m,place=true){
   const reserve=s.deck.includes('doom')&&E.bestUnit(s,'doom')&&(s.enemies.some(e=>e.boss)||s.queue.some(q=>q.kind==='boss'))&&s.gauge>=HERO.doom.skill.cost-20?85:0;
   const budget=s.gold-reserve,free=CELLS.filter(c=>!s.board[c]&&!E.closedCell(s,c)).length,options=[];
   const sc=E.summonCost(s);if(free>0)options.push({kind:'summon',cost:sc,value:summonValue(s)*(free<=2?.6:1)});
-  for(const id of s.deck){const c=E.upgradeCost(s,id),v=trainValue(s,id);if(v>0)options.push({kind:'train',id,cost:c,value:v});}
+  for(const id of s.deck){const c=E.upgradeCost(s,id),v=trainValue(s,m,id);if(v>0)options.push({kind:'train',id,cost:c,value:v});}
   if(!options.length)return false;
   options.sort((a,b)=>b.value/Math.max(1,b.cost)-a.value/Math.max(1,a.cost));
   const best=options[0];

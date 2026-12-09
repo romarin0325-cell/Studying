@@ -1,14 +1,14 @@
 import {HERO} from '../content.js';
 import {cellPoint,pathPoint,attackGeometry,activeSkill,ACTIVE_SKILLS,neighbors,personalTrait,PATH,topCinderella,JOKER} from './engine.js';
 import {COMPANION_VISUALS,drawCompanionShot,drawCompanionSkill,drawCompanionImpact,drawCompanionBomb,companionSkillEvents} from './companion-vfx.js';
-import {EXPANSION_VFX,EXPANSION_FX_PROFILES,drawExpansionEmblem,drawExpansionShot,drawExpansionSkill,drawExpansionImpact,drawVictoriaCharge,expansionSkillEvents,expansionEvent} from './expansion-vfx.js';
+import {EXPANSION_VFX,EXPANSION_FX_PROFILES,drawExpansionCast,drawExpansionEmblem,drawExpansionShot,drawExpansionSkill,drawExpansionSkillOver,drawExpansionImpact,drawVictoriaCharge,expansionSkillEvents,expansionEvent,syncExpansionVfx} from './expansion-vfx.js';
 import {drawLightningShot,drawLightningImpact,LIGHTNING_IMPACT_LIFE} from './lightning-vfx.js';
 import {drawNewShot,drawNewImpact,drawNewAttackShape,drawNewGround} from './new-companion-vfx.js';
 import {drawGoldAttack,drawGoldPersistent,goldEvent,drawGoldGround,drawGoldImpact} from './gold-dragon-vfx.js';
 import {drawRagnarok,drawMoonShot,drawMoonCut,MOON_CUT_LIFE} from './blade-vfx.js';
 import {UR_SPECS,urSpec,urReady,contactEffect,drawContact,drawTimeStop,DREAM,dreamReady,drawMidnightBell} from './ur-vfx.js';
 // Effects drawn under the units (attack circles and ultimate ground marks); draw() only ages them.
-const GROUND_TYPES=new Set(['attackShape','deathhandGround','ecloseGround','goldBreathGround']);
+const GROUND_TYPES=new Set(['attackShape','deathhandGround','ecloseGround','goldBreathGround','foxShot','expansionGale','expansionSunBless']);
 export const ULTIMATE_FRAMES=Object.freeze({cinderella:0,galaxy_whale:1,time_ruler:2,doom:3,santa:4,jasmine:5,frost_witch:6,harmonious:7,zeke:8,rumi:9,luna:10,cherry_prince:11,siren:12,silver_rabbit:13,ancient_dragon:14,time_magician:15});
 // Emblems added in pass 15 for companions whose ultimate only had the shared cast flash, and for the Queen, who borrowed
 // Cherry Prince's finisher ring (GPT image, docs/art/companion-fx-20261024): [atlas, frame, columns, rows].
@@ -169,7 +169,7 @@ export class CombatFX{
     else if(finish&&!(e.kind==='royal'&&urReady(this,e.hero)))this.add({...e,life:e.type==='finisherImpact'?.55:.25,total:e.type==='finisherImpact'?.55:.25});
     if(e.type==='bossCast')for(const p of e.cells?.map(cellPoint)||[e])this.add({...e,...p,type:'bossMagic',life:.65,total:.65});
     if(e.type==='supportPulse')for(const p of e.targets||[])this.add({...p,hero:e.hero,type:'support',pulse:true,life:.45,total:.45});
-    if(e.type==='impact'){const life=e.hero==='lightning_sage'?LIGHTNING_IMPACT_LIFE:['red_dragon','santa','snow_rabbit'].includes(e.hero)?.38:['demon_king','miracle_larva'].includes(e.hero)?.45:e.hero==='luna'?MOON_CUT_LIFE:.3;this.add({...e,life,total:life});const contact=contactEffect(e);if(contact)this.add(contact);}
+    if(e.type==='impact'){const life=EXPANSION_VFX[e.hero]?.22:e.hero==='lightning_sage'?LIGHTNING_IMPACT_LIFE:['red_dragon','santa','snow_rabbit'].includes(e.hero)?.38:['demon_king','miracle_larva'].includes(e.hero)?.45:e.hero==='luna'?MOON_CUT_LIFE:.3;this.add({...e,life,total:life});const contact=contactEffect(e);if(contact)this.add(contact);}
     if(e.type==='chain'){const lightning=e.hero==='lightning_sage',life=lightning?LIGHTNING_IMPACT_LIFE:.24;this.add({type:'impact',hero:e.hero,x:e.to.x,y:e.to.y,angle:Math.atan2(e.to.y-e.from.y,e.to.x-e.from.x),life,total:life,rank:1,...(lightning?{hop:true}:{})});}
     if(e.type==='skill'&&e.kind==='dream'&&dreamReady(this))DREAM.start(this);
     if(e.type==='dreamPhase'){if(dreamReady(this))DREAM.strike(this,e);else for(const p of (e.targets||[]).slice(0,18))this.add({type:'dreamHit',phase:e.phase,x:p.x,y:p.y,life:.5,total:.5});}
@@ -295,7 +295,14 @@ export class CombatFX{
   drawSkillField(skill){
     if(!skill||skill.life<=0||skill.kind==='ultimate_breath')return;
     // Sequenced UR ultimates (pass 21) draw their ground layer here and the rest above the units (drawSkillOver).
-    const seq=urSpec(this,skill);if(seq){if(skill.ur)seq.field?.(this,skill,skill.total-skill.life);return;}
+    const seq=urSpec(this,skill);
+    if(seq){
+      if(skill.ur){
+        seq.field?.(this,skill,skill.total-skill.life);
+        if(skill.hero==='ancient_soul'||skill.hero==='deep_lord')drawExpansionCast(this,skill);
+      }
+      return;
+    }
     // Their signatures are drawn from their own events (hand over the pack, each cocoon hatching); the cast beat stays.
     if(skill.kind==='deathhand'||skill.kind==='miracle_eclose'){this.drawCast(skill);return;}
     if(drawExpansionSkill(this,skill))return;
@@ -525,6 +532,7 @@ export class CombatFX{
     }
   }
   drawPersistent(s){
+    syncExpansionVfx(this,s);
     // Toffee Apple bombs wait on the path as glossy red apples with a lit fuse.
     for(const b of s.bombs||[]){
       if(drawCompanionBomb(this,b))continue;
@@ -824,7 +832,12 @@ export class CombatFX{
   }
   // Layer above the units for the sequenced ultimates, plus the Frost Witch's winter snowfall once her cast has faded.
   drawSkillOver(skills,s){
-    for(const skill of skills){if(skill.life<=0)continue;if(skill.kind==='dream'){if(dreamReady(this))DREAM.over(this,skill,skill.total-skill.life);continue;}if(!skill.ur)continue;const ur=urSpec(this,skill);if(ur?.over)ur.over(this,skill,skill.total-skill.life);}
+    for(const skill of skills){
+      if(skill.life<=0)continue;
+      if(skill.kind==='dream'){if(dreamReady(this))DREAM.over(this,skill,skill.total-skill.life);continue;}
+      if(!skill.ur){if(EXPANSION_VFX[skill.hero])drawExpansionSkillOver(this,skill);continue;}
+      const ur=urSpec(this,skill);if(ur?.over)ur.over(this,skill,skill.total-skill.life);
+    }
     for(const [id,spec] of Object.entries(UR_SPECS))if(spec.persistentOver&&urReady(this,id))spec.persistentOver(this,s,skills);
   }
   drawFinisherLocks(s){
@@ -863,7 +876,7 @@ export class CombatFX{
     for(const e of this.impacts){
       if(!GROUND_TYPES.has(e.type)||e.life<=0)continue;
       const t=Math.max(0,1-e.life/e.total);
-      if(e.type!=='attackShape'){if(!drawGoldGround(this,e,t))drawNewGround(this,e,t);continue;}
+      if(e.type!=='attackShape'){if(!drawExpansionImpact(this,e,t)&&!drawGoldGround(this,e,t))drawNewGround(this,e,t);continue;}
         const h=HERO[e.hero],fade=Math.sin(Math.PI*t);
         if(drawGoldAttack(this,e,t,fireClarity))continue;
         if(drawNewAttackShape(this,e,t,e.hero==='zeke'?fireClarity:1))continue;

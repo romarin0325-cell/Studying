@@ -684,3 +684,18 @@ test('the part one announcement covers the late companions once: not before its 
   const bad=createProfile(NOW);bad.noticeLate=['no_such_hero'];assert.equal(validateProfile(bad),false);
   const bad2=createProfile(NOW);bad2.noticeLate='all';assert.equal(validateProfile(bad2),false);
 });
+
+test('formation presets: old saves have none, three slots store owned teams and relics, invalid entries are refused',()=>{
+  const p=createProfile(NOW);assert.equal(p.presets,undefined);assert.ok(validateProfile(p));
+  const deck=[...p.deck],other=[...deck].reverse();
+  assert.ok(command(p,'preset',{slot:1,deck,relics:[]},NOW).ok);
+  assert.equal(p.presets.length,3);assert.equal(p.presets[0],null);assert.deepEqual(p.presets[1],{deck,relics:[]});assert.ok(validateProfile(p));
+  assert.ok(command(p,'preset',{slot:1,deck:other,relics:[]},NOW).ok);assert.deepEqual(p.presets[1].deck,other);
+  const unowned=HEROES.find(h=>!p.heroes[h.id].owned).id;
+  for(const args of [{slot:3,deck,relics:[]},{slot:-1,deck,relics:[]},{slot:0,deck:deck.slice(1),relics:[]},{slot:0,deck:[deck[0],...deck.slice(0,deck.length-1)],relics:[]},{slot:0,deck:[...deck.slice(1),unowned],relics:[]},{slot:0,deck,relics:['missing']}]){
+    const before=JSON.stringify(p.presets);assert.equal(command(p,'preset',args,NOW).ok,false);assert.equal(JSON.stringify(p.presets),before);
+  }
+  const broken=structuredClone(p);broken.presets[2]={deck:deck.slice(1),relics:[]};assert.equal(validateProfile(broken),false);
+  const extra=structuredClone(p);extra.presets.push(null);assert.equal(validateProfile(extra),false);
+  const roundTrip=parseProfile(JSON.stringify(p));assert.deepEqual(roundTrip.presets,p.presets);
+});

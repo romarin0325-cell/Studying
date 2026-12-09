@@ -1146,7 +1146,7 @@ export const MEMORIAL_MEDIA_MANIFEST = {
     "titleLine": 716,
     "bodyStartLine": 717,
     "bodyEndLine": 725,
-    "bodySha256": "ec049bd03f97838f51b714af61f66a41502d72317c9220dc54e475e1953fa6bd",
+    "bodySha256": "31b812dfdb9f16fbaf46dfdf21e0a71ab4bbba14c1aaa4248d37c72e4872adc0",
     "avifPath": "./assets/memorial/time_ruler.avif",
     "webp": {
       "path": "./assets/memorial-webp/time_ruler.webp",

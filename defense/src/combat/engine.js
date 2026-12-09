@@ -154,7 +154,7 @@ export const unitForm=(s,u)=>miracleForm(u)||(u.hero==='time_magician'&&s.buffs.
 // Lightning Sage link bonus by the size of the connected group (itself included): 2/3/4/5+ → +20/40/60/80%.
 export const LIGHTNING_LINK=Object.freeze({2:.2,3:.4,4:.6,5:.8});
 export function highestHp(s){return s.enemies.filter(e=>e.hp>0).reduce((a,b)=>!a||b.hp>a.hp||b.hp===a.hp&&b.uid<a.uid?b:a,null);}
-export const queenIncome=(rank,wave,level=0)=>6+rank*6+Math.floor((wave-1)/3)+level*3;
+export const queenIncome=(rank,_wave,level=0)=>(9+level)*rank;
 export const QUEEN_CAP=90;
 export const executeThreshold=(e,s=null)=>executeThresholdFor(s?special(s,'luna'):1);
 export function dividend(s){return Math.min(QUEEN_CAP,s.board.reduce((n,u)=>n+(u?.hero==='queen'?queenIncome(u.rank,s.wave,s.upgrades.queen):0),0));}
@@ -272,7 +272,7 @@ export function trainingBonus(id,level){
   if(id==='frost_witch')return `감속 대상 빙결 ${witchFreeze(level,1,1).toFixed(2)}초 · 보스 절반`;
   if(id==='harmonious')return `조화 1종당 공격력 +${6+level*.5}% · 공격 속도 +${Number((5+level*.2).toFixed(1))}% · 앙상블 +${Math.round(ULT_BUFF.harmony.power*100)+level*2}%`;
   if(id==='aurora')return `환영탄 공격력 ${Math.round(auroraEcho(level)*100)}%`;
-  const extra={doom:`필살기 기본 ${7+level}배`,queen:`1성 배당 ${queenIncome(1,1,level)}G`,siren:`인접 공격 속도 +${Math.round(sirenAura(level,1,1)*100)}%`,ancient_dragon:`인접 공격 +${Math.round(dragonAura(level,1,1)*100)}%`,snow_rabbit:`감속 ${Math.round((SNOW_RABBIT.slow+level*SNOW_RABBIT.trainingSlow)*100)}%`,guardian:`세 번째 공격 기절 ${guardianStun(level,1,1).toFixed(2)}초`,great_detective:`일반 노출 +${8+level*2}% · 보스 +${15+level*2}%`,time_ruler:`장판 감속 ${25+level*3}%`,santa:`선물 폭탄 공격력 ${Math.round(santaGift(level)*100)}%`,time_magician:`인접 추가 공격 공격력 ${Math.round(magicianEcho(level,1,1)*100)}%`,behemoth:`오라 2배 · 필살기 범위 +${Math.round(level*CRUSH.trainingRadius*100)}%`};
+  const extra={doom:`필살기 기본 ${7+level}배`,queen:`성급당 배당 ${queenIncome(1,1,level)}G`,siren:`인접 공격 속도 +${Math.round(sirenAura(level,1,1)*100)}%`,ancient_dragon:`인접 공격 +${Math.round(dragonAura(level,1,1)*100)}%`,snow_rabbit:`감속 ${Math.round((SNOW_RABBIT.slow+level*SNOW_RABBIT.trainingSlow)*100)}%`,guardian:`세 번째 공격 기절 ${guardianStun(level,1,1).toFixed(2)}초`,great_detective:`일반 노출 +${8+level*2}% · 보스 +${15+level*2}%`,time_ruler:`장판 감속 ${25+level*3}%`,santa:`선물 폭탄 공격력 ${Math.round(santaGift(level)*100)}%`,time_magician:`인접 추가 공격 공격력 ${Math.round(magicianEcho(level,1,1)*100)}%`,behemoth:`오라 2배 · 필살기 범위 +${Math.round(level*CRUSH.trainingRadius*100)}%`};
   return extra[id]||'';
 }
 // Base-power comparison excludes rank, relics and temporary buffs; it never
@@ -294,6 +294,7 @@ export function scaledTokens(id,k){
 // The trait text's growing numbers as this unit has them now (rank, training, enhancement), for the battle ⓘ sheet.
 // Same formulas as the attack code; the text keeps every condition and only the numbers change.
 export function liveTraitTokens(s,u){
+  if(u.hero==='queen')return [['9G',`${queenIncome(1,s.wave,s.upgrades.queen)}G`]];
   const level=s.upgrades[u.hero]||0,k=special(s,u.hero),sup=rankSupport(u.rank),ctl=rankControl(u.rank);
   if(miracleForm(u)==='miracle_wing')return [['20%p',pctText(.2*k*sup)+'p']];
   if(miracleForm(u)==='abyss_wing')return [['25%',pctText(Math.min(.8,.25*k*ctl))]];
@@ -337,7 +338,7 @@ export function givenEffects(s,u,index){
 export function unitEconomy(s,u){
   const level=s.upgrades[u.hero]||0;
   if(u.hero==='doom')return `합성 시 ${doomRefund(u.rank)}G 즉시 환급`;
-  if(u.hero==='queen')return `이번 웨이브 종료 시 ${queenIncome(u.rank,s.wave,level)}G 배당 · 모든 여왕 합계 최대 ${QUEEN_CAP}G`;
+  if(u.hero==='queen')return `이번 웨이브 종료 시 ${queenIncome(u.rank,s.wave,level)}G 배당 · 모든 크림슨 퀸 합계 최대 ${QUEEN_CAP}G`;
   return unitHero(s,u).trait.text;
 }
 // The Stardew Spring raises a run's starlight ceiling; older saves keep 120.
@@ -1398,7 +1399,7 @@ function bossStep(s,e,dt){
 
 function completeWave(s){
   const payout={base:waveIncome(s.wave),dividend:dividend(s),edict:s.edictWave===s.wave?Math.round(waveIncome(s.wave)*.5):0};
-  giveGold(s,payout.base,'웨이브');giveGold(s,payout.dividend,'배당');if(payout.edict)giveGold(s,payout.edict,'여왕의 칙령');
+  giveGold(s,payout.base,'웨이브');giveGold(s,payout.dividend,'배당');if(payout.edict)giveGold(s,payout.edict,'붉은 조공');
   if(has(s,'feather'))giveGold(s,Math.round(Math.min(RV.feather.cap,RV.feather.base+RV.feather.perWave*s.wave)*relicScaleIn(s,'feather')),'첫새벽의 깃털');
   if(has(s,'royal_crown'))giveGold(s,Math.round(RV.royal_crown.gold*relicScaleIn(s,'royal_crown')),'로열 크라운');
   s.settlement=payout;s.amuletUsed=0;addGauge(s,8);if(s.oathMods?.carry!==undefined)s.gauge=Math.min(s.gauge,s.oathMods.carry);s.shots=[];s.finishers=[];s.volleys=[];s.zones=[];s.telegraph=null;s.goldCharge=null;

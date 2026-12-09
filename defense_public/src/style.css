@@ -2138,6 +2138,13 @@ em.scaled{font-style:normal;font-weight:800;color:var(--teal);text-shadow:0 0 8p
 .form-load,.prep-load{display:grid;gap:10px;flex-shrink:0}
 .form-load .relic-slots.compact,.prep-load .relic-slots.compact{margin:0}
 .form-bar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:12px 0 10px;flex-shrink:0}
+/* Formation presets: three saved teams between the loadout and the tabs. */
+.preset-row{display:flex;align-items:center;gap:8px;margin:12px 0 0;flex-shrink:0}
+.preset-row .preset-tabs{flex:1;min-width:0}
+.preset-row .preset-tabs button{min-height:40px}
+.preset-row .preset-tabs button b{font-size:12.5px}
+.preset-row .preset-save{flex-shrink:0;min-height:44px;padding-inline:14px;white-space:nowrap}
+.preset-row .preset-save:disabled{opacity:.5}
 .form-bar .tabbar{flex:1;min-width:0}
 .form-bar .auto-btn{flex-shrink:0;min-height:44px;padding-inline:12px;white-space:nowrap}
 .form-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding-bottom:16px}

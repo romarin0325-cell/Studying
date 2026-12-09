@@ -1,5 +1,5 @@
 import {HERO,ASSET_PATHS,BOSSES,CHAPTERS,TRANSFORM_ART} from '../content.js';
-import {BOARD,cellPoint,pathPoint,PATH,canMerge,charging,formationCells,neighbors,unitForm,unitHero,unitStunned,topCinderella} from './engine.js';
+import {BOARD,cellPoint,pathPoint,PATH,canMerge,charging,formationCells,neighbors,silenceState,unitForm,unitHero,unitStunned,topCinderella} from './engine.js';
 import {CombatFX,drawAttackRange,isUR} from './effects.js';
 import {COMPANION_VISUALS} from './companion-vfx.js';
 import {RAGNAROK_LIFE} from './blade-vfx.js';
@@ -29,6 +29,24 @@ function rounded(ctx,x,y,w,h,r=6){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+
 function line(ctx,points,color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();}
 function star(ctx,x,y,r,color,rotation=0){ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,rad=i%2?r*.3:r;i?ctx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad):ctx.moveTo(Math.cos(a)*rad,Math.sin(a)*rad);}ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.restore();}
 function shadow(ctx,x,y,r,alpha=.28){ctx.fillStyle=`rgba(9,21,24,${alpha})`;ctx.beginPath();ctx.ellipse(x,y,r,r*.28,0,0,Math.PI*2);ctx.fill();}
+function silenceSeal(ctx,x,y,state){
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle='#474153';ctx.strokeStyle='#c6b9d4';ctx.lineWidth=1.3;ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(-5,6);ctx.lineTo(-9,9);ctx.lineTo(-9,4);
+  ctx.quadraticCurveTo(-13,-1,-8,-6);ctx.quadraticCurveTo(0,-11,8,-6);
+  ctx.quadraticCurveTo(14,-1,8,5);ctx.quadraticCurveTo(4,8,-5,6);
+  ctx.closePath();ctx.fill();ctx.stroke();
+  line(ctx,[[-3,-4],[3,2]],'#dfd1ec',1.6);line(ctx,[[-3,2],[3,-4]],'#dfd1ec',1.6);
+  if(state.kind==='experiment'){
+    ctx.save();ctx.translate(9,6);ctx.rotate(.43);
+    ctx.fillStyle='#92cb8b';rounded(ctx,-2.5,-4,5,9,2);ctx.fill();
+    line(ctx,[[-3,-4],[3,-4]],'#c7eac0',1.2);ctx.restore();
+  }else if(state.kind==='timed'){
+    ctx.strokeStyle='#debcef';ctx.lineWidth=1.2;ctx.beginPath();
+    ctx.arc(0,0,12,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,state.remaining/state.total));ctx.stroke();
+  }
+  ctx.restore();
+}
 
 export class Renderer {
   constructor(canvas,art){this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});this.art=art;this.fx=new CombatFX(this.ctx,art);this.effects=[];this.particles=[];this.floats=[];this.skills=[];this.entities=[];this.mergeable=[];this.boardSignature='';this.clock=0;this.shake=0;this.skill=null;this.skillSeq=0;this.selected=-1;this.hover=-1;this.drag=null;this.press=-1;this.reduced=false;this.background=null;this.bgReady=false;
@@ -97,7 +115,7 @@ export class Renderer {
     if(e.type==='ribbon'){const p=cellPoint(e.index);this.effects.push({type:'ribbon',...p,color:'#ff9ecf',life:1.1,total:1.1});this.bursts(p.x,p.y-34,'#ffc6e3',16,.9);this.float('리본 2성!',p.x,p.y-88,'#ffd3ec',22);}
     if(e.type==='merge'){const p=cellPoint(e.to);this.effects.push({type:'merge',...p,color:HERO[e.hero].color,life:1,total:1});this.bursts(p.x,p.y-25,'#ffe4a0',28,1.1);this.float(`${e.rank}성`,p.x,p.y-72,'#ffe5aa',31);if(e.refund)this.float(`+${e.refund} G`,p.x,p.y-35,'#ffe5aa');this.shake=3;}
     if(e.type==='dreamPhase')this.shake=e.phase===3?8:4;
-    if(e.type==='skill'&&e.kind==='bigshow'){this.shake=Math.max(this.shake||0,16);this.float('빅쇼!',360,330,'#ffe3b0',58);}
+    if(e.type==='skill'&&e.kind==='bigshow'){this.shake=Math.max(this.shake||0,16);this.float('자이언트킬!',360,330,'#ffe3b0',58);}
     if(e.type==='reduce')this.float('환원',e.x,e.y-58,'#ffd6a0',22);
     // Armageddon shakes when its black sun lands (companion-vfx.js), not when the engine resolves the blast.
     if(e.type==='deathhandBlast')this.float('데스핸드',Math.min(600,Math.max(120,e.x)),Math.max(140,e.y-250),'#e7b6ff',30);
@@ -118,7 +136,7 @@ export class Renderer {
         const gold=this.skill.ur?.gold;if(gold&&this.hold&&this.goldHolds)this.goldHolds.push({skillUid:this.skill.uid,amount:gold.amount,until:this.clock+gold.at});
         if(this.hold&&this.moves)for(const m of this.skill.ur?.moves||[])this.moves.set(m.uid,{skillUid:this.skill.uid,from:m.from,start:this.clock+(m.delay||0),dur:m.dur,ease:m.ease||(t=>t)});}
       this.skills.push(this.skill);if(this.skills.length>6){const i=this.skills.findIndex(k=>!k.ur),[old]=this.skills.splice(i<0?0:i,1);if(old.ur)this.releaseSkill(old.uid);}if(!spec&&!e.locked&&e.kind!=='ultimate_breath')this.shake=COMPANION_VISUALS[e.hero]?(e.hero==='underdog'?6:e.hero==='ash'?4:2):isUR(e.hero)?7:4;}
-    if(e.type==='finisherImpact'){this.shake=3;if(e.kind==='mirror')this.float(`${HERO[e.hero]?.skill.name||'천면경'} ${Math.round(e.damage)}`,e.x,e.y-85,'#f0c9ff',22);}
+    if(e.type==='finisherImpact'){this.shake=3;if(e.kind==='mirror')this.float(`${HERO[e.hero]?.skill.name||'퍼펙트플랜'} ${Math.round(e.damage)}`,e.x,e.y-85,'#f0c9ff',22);}
     if(e.type==='income')this.float(`+${e.gold} G`,e.x,e.y-40,'#f2d596',17);
     if(e.type==='chain'){const life=e.hero==='lightning_sage'?LIGHTNING_CHAIN_LIFE:.24;this.effects.push({...e,life,total:life});}
     if(e.type==='leak'){this.shake=6;this.effects.push({type:'leak',x:76,y:142,color:'#ef8c80',life:.8,total:.8});}
@@ -245,6 +263,8 @@ export class Renderer {
     for(let i=0;i<u.rank;i++)star(ctx,start+i*12,p.y+36,4.8,u.rank>=4?'#fff3c7':'#efd295');
     if(u.cursed&&!charging(s,u)){ctx.save();ctx.globalAlpha=.85;ctx.strokeStyle='#b77bff';ctx.lineWidth=3;for(const k of [-1,1]){ctx.beginPath();ctx.moveTo(p.x-30,p.y-50+k*8);ctx.quadraticCurveTo(p.x,p.y-30+k*16,p.x+30,p.y-10+k*8);ctx.stroke();}ctx.fillStyle='rgba(60,20,90,.35)';rounded(ctx,p.x-40,p.y-40,80,80,8);ctx.fill();star(ctx,p.x,p.y-56,8,'#d8a8ff',this.clock);ctx.restore();}
     if(unitStunned(u)&&!charging(s,u)){ctx.strokeStyle='#c9a5ef';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y-16,20,-Math.PI/2,-Math.PI/2+Math.PI*2*(u.waveStun?1:u.disabled/3.2));ctx.stroke();star(ctx,p.x,p.y-16,9,'#e2cbff');}
+    const silence=silenceState(s,u,index);
+    if(silence)silenceSeal(ctx,p.x+20+dx,p.y-87+dy,silence);
   }
   drawClock(s,u,p){
     const ctx=this.ctx,hour=u.clock||0,midnight=s.buffs.midnight>0,ready=hour>=(midnight?9:11),pulse=ready?.6+Math.sin(this.clock*10)*.4:1,cx=p.x,cy=p.y+28,rx=42,ry=16;

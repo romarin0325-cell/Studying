@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as E from '../src/combat/engine.js';
 import {DEFAULT_DECK,HERO} from '../src/content.js';
 import {EXPANSION_IDS,EXPANSION_RARITIES,EXPANSION_VFX_ASSET_PATHS} from '../src/expansion-companions.js';
-import {EXPANSION_VFX,EXPANSION_FX_PROFILES,EXPANSION_RASTER_VFX,drawExpansionEmblem,drawExpansionShot,drawExpansionSkill,expansionAllyPoints} from '../src/combat/expansion-vfx.js';
+import {EXPANSION_VFX,EXPANSION_FX_PROFILES,EXPANSION_RASTER_VFX,drawExpansionEmblem,drawExpansionShot,drawExpansionSkill,expansionAllyPoints,syncExpansionVfx} from '../src/combat/expansion-vfx.js';
 import {CombatFX,FX_PROFILES} from '../src/combat/effects.js';
 
 const noop=()=>{},gradient={addColorStop:noop};
@@ -77,15 +77,42 @@ test('the four authored raster atlases map one attack and ultimate frame to ever
   }
 });
 
-test('production attack and skill renderers prefer their authored raster frames',()=>{
+test('only piercing attacks draw the full raster and non-piercing attacks crop the comet head',()=>{
   for(const id of EXPANSION_IDS){
-    const {fx}=effect(arena(id)),calls=[],spec=EXPANSION_RASTER_VFX[id];
-    fx.art.images[spec.atlas]={};fx.atlasStamp=(...args)=>calls.push(args);
-    assert.equal(drawExpansionShot(fx,{hero:id,rank:3,from:{x:120,y:300},origin:{x:120,y:300},to:{x:320,y:360}},null,{x:230,y:330,angle:.14,t:.5,target:{x:320,y:360}}),true,id+' shot');
-    assert.ok(calls.some(call=>call[0]===spec.atlas&&call[1]===spec.attackFrame&&call[2]===4&&call[3]===2),id+' attack frame');
-    calls.length=0;
-    assert.equal(drawExpansionSkill(fx,{hero:id,total:1.6,life:1.22,origin:{x:180,y:390},targets:[{x:350,y:390}],allies:[]}),true,id+' skill');
-    assert.ok(calls.some(call=>call[0]===spec.atlas&&call[1]===spec.ultimateFrame&&call[2]===4&&call[3]===2),id+' ultimate frame');
+    const {fx,ctx}=effect(arena(id)),draws=[],lines=[],spec=EXPANSION_RASTER_VFX[id];
+    fx.art.images[spec.atlas]={naturalWidth:1024,naturalHeight:512};
+    ctx.drawImage=(...args)=>draws.push(args);
+    ctx.moveTo=(...args)=>lines.push(args);
+    assert.equal(drawExpansionShot(fx,{hero:id,rank:3},null,{x:230,y:330,angle:0,t:.5}),true,id);
+    assert.equal(draws.length,1,id);
+    const [,sx,sy,sw,sh,,,w,h]=draws[0];
+    if(HERO[id].shape==='beam'){
+      assert.deepEqual([sx,sy,sw,sh,w,h],[spec.attackFrame*256,0,256,256,116,48],id);
+      assert.deepEqual(lines,[],id+' beam has an extra line');
+    }else{
+      assert.deepEqual([sx,sy,sw,sh,w,h],[(spec.attackFrame+.55)*256,.28*256,.45*256,.44*256,50,34],id);
+      assert.equal(lines.length,1,id);
+      assert.ok(230-lines[0][0]<21,id+' trail footprint');
+    }
+    draws.length=0;lines.length=0;
+    fx.event({type:'impact',hero:id,x:290,y:320,rank:3});
+    assert.ok(fx.impacts.find(e=>e.type==='impact').total<.3,id+' quiet contact lifetime');
+  }
+});
+
+test('field marks are board-centred and the area edge follows the engine blast, with no generic cast',()=>{
+  for(const id of EXPANSION_IDS){
+    const {fx,ctx}=effect(arena(id)),stamps=[],edges=[],spec=EXPANSION_RASTER_VFX[id];
+    fx.art.images[spec.atlas]={};fx.atlasStamp=(...args)=>stamps.push(args);
+    ctx.ellipse=(...args)=>edges.push(args);
+    fx.drawCast=()=>assert.fail(id+' played the generic cast');
+    const field=['ancient_soul','deep_lord','dainichi_nyorai','archangel','sylphid','blessing_tail','mimic','silent_librarian'].includes(id);
+    const blast={x:644,y:560},radius=137;
+    assert.equal(drawExpansionSkill(fx,{hero:id,total:1.6,life:1.07,origin:{x:180,y:390},blast,radius,targets:[{x:644,y:571}]}),true,id);
+    assert.equal(stamps.some(call=>call[4]===360&&call[5]===405),field,id+' board emblem');
+    if(['succubus','skull_dragon','mad_scientist','marshmallow'].includes(id)){
+      assert.ok(edges.some(([x,y,r,h])=>x===blast.x&&y===blast.y&&r===radius&&h===radius),id+' real edge');
+    }
   }
 });
 
@@ -106,17 +133,54 @@ test('real engine attacks and casts route every expansion hero through dedicated
     if(id==='archangel'){assert.equal(skillEvent.support,false);assert.deepEqual(expansionAllyPoints(skillEvent),skillEvent.allies);assert.ok(skillEvent.targets.every(p=>s.enemies.some(e=>e.uid===p.uid)),'sanctuary damage receipts stay on enemies');}
     const skillView=effect(s);skillView.fx.event(skillEvent);
     assert.ok(skillView.fx.impacts.every(e=>!['ultimate','support'].includes(e.type)),id+' borrowed a generic target emblem');
-    assert.ok(skillView.fx.impacts.every(e=>['expansionReceipt','expansionSupport','foxShot'].includes(e.type)),id+' non-dedicated skill receipt');
+    assert.ok(skillView.fx.impacts.every(e=>['expansionSupport','foxShot','archivePages'].includes(e.type)),id+' non-dedicated skill receipt');
     if(id==='gumiho'){
       const shots=skillView.fx.impacts;
       assert.deepEqual(shots.map(p=>p.uid),skillEvent.foxShots.map(p=>p.uid));
       assert.equal(shots.length,9);
       for(const [i,p] of shots.entries())assert.ok(Math.abs(p.delay-(.15+i*.1))<1e-9);
     }
-    const skill={...skillEvent,uid:99,life:1.05,total:1.6},beforeSkill=skillView.ctx.ops;
-    skillView.fx.drawSkillField(skill);skillView.fx.draw(.05);
+    const skill={...skillEvent,uid:99,life:1.36,total:1.6},beforeSkill=skillView.ctx.ops;
+    skillView.fx.drawSkillField(skill);skillView.fx.drawSkillOver([skill],s);skillView.fx.draw(.19);
     assert.ok(skillView.ctx.ops>beforeSkill,id+' dedicated ultimate did not draw');assert.equal(skillView.ctx.depth,0,id+' skill context');
   }
+});
+
+test('reduced motion still draws a receipt on every target of a field skill',()=>{
+  const {fx}=effect(arena('silent_librarian')),targets=Array.from({length:26},(_,i)=>({uid:90+i,x:76+i*17,y:276}));
+  const receipts=[];fx.glow=(kind,color,x)=>receipts.push(x);fx.reduced=true;
+  fx.drawSkillOver([{hero:'silent_librarian',targets,total:1.6,life:1.35}],fx.s);
+  assert.deepEqual(receipts,targets.map(p=>p.x));
+});
+
+test('a fox shot above the cut-in holds all nine ground flames without changing their order',()=>{
+  const {fx,ctx}=effect(arena('gumiho')),rings=[];
+  ctx.ellipse=(...args)=>rings.push(args);
+  const foxShots=Array.from({length:9},(_,i)=>({uid:i,x:160+40*i,y:i?685:143,radius:30}));
+  fx.event({type:'skill',hero:'gumiho',foxShots});
+  assert.deepEqual(fx.impacts.map(p=>p.uid),foxShots.map(p=>p.uid));
+  assert.deepEqual(fx.impacts.map(p=>p.delay),foxShots.map((_,i)=>1+i*.1));
+  fx.draw(.97);fx.drawAttackShapes();assert.equal(rings.length,0);
+  fx.draw(.06);fx.drawAttackShapes();assert.deepEqual(rings.map(p=>p.slice(0,4)),[[160,143,30,30]]);
+});
+
+test('Gale refresh preserves whether the cast was boosted and battle events carry their own visuals',()=>{
+  const s=arena('sylphid'),{fx}=effect(s);
+  for(const boosted of [false,true]){
+    s.buffs.gale=boosted?3:0;s.events=[];s.gauge=120;
+    syncExpansionVfx(fx,s);
+    assert.ok(E.cast(s,'sylphid').ok);
+    const event=s.events.find(e=>e.type==='skill');
+    for(const e of s.events)fx.event(e);
+    assert.equal(!!fx.expansionBoostedGale?.has(event.targets),boosted);
+    assert.equal(fx.impacts.at(-1).type,'expansionGale');
+  }
+  const p=E.cellPoint(12);
+  fx.event({type:'sunBless',...p,seconds:8});
+  assert.deepEqual([fx.impacts.at(-1).type,fx.impacts.at(-1).x,fx.impacts.at(-1).y],['expansionSunBless',p.x,p.y]);
+  s.events=[];assert.equal(E.silenceUnit(s,12,2),true);
+  fx.event(s.events.find(e=>e.type==='silence'));
+  assert.equal(fx.impacts.at(-1).type,'expansionSilence');
 });
 
 test('Victoria charge immunity and Archangel ward receipts keep their actual provider and dedicated art',()=>{

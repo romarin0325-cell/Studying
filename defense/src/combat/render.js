@@ -97,7 +97,7 @@ export class Renderer {
     if(e.type==='ribbon'){const p=cellPoint(e.index);this.effects.push({type:'ribbon',...p,color:'#ff9ecf',life:1.1,total:1.1});this.bursts(p.x,p.y-34,'#ffc6e3',16,.9);this.float('리본 2성!',p.x,p.y-88,'#ffd3ec',22);}
     if(e.type==='merge'){const p=cellPoint(e.to);this.effects.push({type:'merge',...p,color:HERO[e.hero].color,life:1,total:1});this.bursts(p.x,p.y-25,'#ffe4a0',28,1.1);this.float(`${e.rank}성`,p.x,p.y-72,'#ffe5aa',31);if(e.refund)this.float(`+${e.refund} G`,p.x,p.y-35,'#ffe5aa');this.shake=3;}
     if(e.type==='dreamPhase')this.shake=e.phase===3?8:4;
-    if(e.type==='skill'&&e.kind==='bigshow'){this.shake=Math.max(this.shake||0,16);this.float('빅쇼!',360,330,'#ffe3b0',58);}
+    if(e.type==='skill'&&e.kind==='bigshow'){this.shake=Math.max(this.shake||0,16);this.float('자이언트킬!',360,330,'#ffe3b0',58);}
     if(e.type==='reduce')this.float('환원',e.x,e.y-58,'#ffd6a0',22);
     // Armageddon shakes when its black sun lands (companion-vfx.js), not when the engine resolves the blast.
     if(e.type==='deathhandBlast')this.float('데스핸드',Math.min(600,Math.max(120,e.x)),Math.max(140,e.y-250),'#e7b6ff',30);
@@ -118,7 +118,7 @@ export class Renderer {
         const gold=this.skill.ur?.gold;if(gold&&this.hold&&this.goldHolds)this.goldHolds.push({skillUid:this.skill.uid,amount:gold.amount,until:this.clock+gold.at});
         if(this.hold&&this.moves)for(const m of this.skill.ur?.moves||[])this.moves.set(m.uid,{skillUid:this.skill.uid,from:m.from,start:this.clock+(m.delay||0),dur:m.dur,ease:m.ease||(t=>t)});}
       this.skills.push(this.skill);if(this.skills.length>6){const i=this.skills.findIndex(k=>!k.ur),[old]=this.skills.splice(i<0?0:i,1);if(old.ur)this.releaseSkill(old.uid);}if(!spec&&!e.locked&&e.kind!=='ultimate_breath')this.shake=COMPANION_VISUALS[e.hero]?(e.hero==='underdog'?6:e.hero==='ash'?4:2):isUR(e.hero)?7:4;}
-    if(e.type==='finisherImpact'){this.shake=3;if(e.kind==='mirror')this.float(`${HERO[e.hero]?.skill.name||'천면경'} ${Math.round(e.damage)}`,e.x,e.y-85,'#f0c9ff',22);}
+    if(e.type==='finisherImpact'){this.shake=3;if(e.kind==='mirror')this.float(`${HERO[e.hero]?.skill.name||'퍼펙트플랜'} ${Math.round(e.damage)}`,e.x,e.y-85,'#f0c9ff',22);}
     if(e.type==='income')this.float(`+${e.gold} G`,e.x,e.y-40,'#f2d596',17);
     if(e.type==='chain'){const life=e.hero==='lightning_sage'?LIGHTNING_CHAIN_LIFE:.24;this.effects.push({...e,life,total:life});}
     if(e.type==='leak'){this.shake=6;this.effects.push({type:'leak',x:76,y:142,color:'#ef8c80',life:.8,total:.8});}

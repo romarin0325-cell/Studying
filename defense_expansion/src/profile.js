@@ -118,7 +118,7 @@ export function validateProfile(p){
     if(!record(a.relicLevels)||Object.keys(a.relicLevels).length!==relicKeys.length||Object.keys(a.relicLevels).some(id=>!relicKeys.includes(id)||!integer(a.relicLevels[id])||a.relicLevels[id]<1))return false;
     if(a.run!==null&&!resumeBattle(p))return false;
   }
-  if(!validOath(p)||!validTwin(p)||!validRequests(p))return false;
+  if(!validOath(p)||!validTwin(p)||!validRequests(p)||!validPresets(p))return false;
   return true;
 }
 
@@ -225,6 +225,10 @@ function validTwin(p){
   }
   return !(t.lifetime!==undefined&&t.lifetime!==null&&(!TIERS[t.lifetime.tier]||!integer(t.lifetime.total,TWIN_WAVES*2)||!integer(t.lifetime.at)));
 }
+// Formation presets: three saved teams (companions and relics). Saves made before presets have none until the first one is stored.
+export const PRESET_SLOTS=3;
+function validPreset(p,e){return e===null||record(e)&&Object.keys(e).sort().join()==='deck,relics'&&Array.isArray(e.deck)&&e.deck.length===TEAM_SIZE&&new Set(e.deck).size===TEAM_SIZE&&e.deck.every(id=>p.heroes[id]?.owned)&&Array.isArray(e.relics)&&e.relics.length<=3&&new Set(e.relics).size===e.relics.length&&e.relics.every(id=>p.relics[id]?.owned);}
+function validPresets(p){return p.presets===undefined||Array.isArray(p.presets)&&p.presets.length===PRESET_SLOTS&&p.presets.every(e=>validPreset(p,e));}
 function validRequests(p){
   if(p.requests===undefined)return true;
   const r=p.requests;if(!r||typeof r!=='object'||Array.isArray(r)||!integer(r.next)||!Array.isArray(r.active)||r.active.length>REQUEST_MAX||!Array.isArray(r.claimed)||!Array.isArray(r.after)||!Array.isArray(r.read))return false;
@@ -384,6 +388,12 @@ export function command(p,action,args={},now=Date.now()){
   if(action==='lobby'){if(args.id===null){p.lobby=null;return {ok:true};}const e=p.heroes[args.id];if(!MEMORIAL_STORIES[args.id]||!e?.owned||e.bond<BOND_MAX)return no('호감도 10에서 메모리얼을 메인 화면으로 쓸 수 있습니다.');p.lobby=args.id;p.partner=args.id;return {ok:true};}
   if(action==='deck'){
     const ids=args.ids;if(!Array.isArray(ids)||ids.length!==TEAM_SIZE||new Set(ids).size!==TEAM_SIZE||ids.some(id=>!p.heroes[id]?.owned||away(p,id)))return no(`파견 중이 아닌 서로 다른 동료 ${TEAM_SIZE}명을 선택하세요.`);p.deck=[...ids];return {ok:true,message:'편성을 저장했습니다.'};
+  }
+  // A preset may hold companions who are away on dispatch; the formation sheet leaves them out when it loads the preset.
+  if(action==='preset'){
+    const slot=args.slot,entry={deck:Array.isArray(args.deck)?[...args.deck]:null,relics:Array.isArray(args.relics)?[...args.relics]:[]};
+    if(!integer(slot,PRESET_SLOTS-1)||!validPreset(p,entry))return no(`보유한 서로 다른 동료 ${TEAM_SIZE}명과 유물 3개까지 프리셋에 저장할 수 있습니다.`);
+    p.presets=Array.isArray(p.presets)?p.presets:Array(PRESET_SLOTS).fill(null);p.presets[slot]=entry;return {ok:true,message:`프리셋 ${slot+1}에 저장했습니다.`};
   }
   if(action==='relics'){
     const ids=args.ids;if(!Array.isArray(ids)||ids.length>3||new Set(ids).size!==ids.length||ids.some(id=>!p.relics[id]?.owned))return no('보유한 서로 다른 유물을 3개까지 장착할 수 있습니다.');p.equipped=[...ids];return {ok:true,message:'유물 장착을 저장했습니다.'};

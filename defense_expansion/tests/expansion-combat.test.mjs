@@ -121,7 +121,7 @@ test('Gumiho rolls nine foxfires with replacement, using the run RNG and skippin
   assert.ok(boss.burnTime>0&&boss.divineTime>0);
   solo.deck[4]='star_boy';close(E.personalTrait(solo,solo.board[12]).damageMultiplier,1);
 
-  const s=arena([{hero:'gumiho',index:12}]),foes=enemiesFor(s,[{hp:1},{},{},{}]),before=E.serialize(s);
+  const s=arena([{hero:'gumiho',index:12}]),foes=enemiesFor(s,[{hp:1,progress:1100},{progress:1200},{progress:1300},{progress:1400}]),before=E.serialize(s);
   s.gauge=120;const rng={rng:s.rng},pool=[...foes],expected=[];
   for(let i=0;i<9;i++){
     const index=Math.floor(E.random(rng)*pool.length),e=pool[index];expected.push(e.uid);
@@ -130,6 +130,23 @@ test('Gumiho rolls nine foxfires with replacement, using the run RNG and skippin
   assert.ok(expected.includes(foes[0].uid));
   assert.deepEqual(ready(s,'gumiho').foxShots.map(p=>p.uid),expected);assert.equal(s.rng,rng.rng);
   assert.deepEqual(ready(E.restore(before),'gumiho').foxShots.map(p=>p.uid),expected);
+});
+
+test('Gumiho splashes all living enemies within 30 of each foxfire and records each point',()=>{
+  const s=arena([{hero:'gumiho',index:12}]);
+  const foes=enemiesFor(s,[{progress:1100},{progress:1130},{progress:1131},{progress:1300}]);
+  const base=E.combatStats(s,s.board[12]).damage,points=foes.map(e=>E.pathPoint(e.progress));
+  assert.match(E.castPreview(s,'gumiho').lines[0],/반경 30/);
+  const {foxShots}=ready(s,'gumiho');assert.equal(foxShots.length,9);
+  for(const shot of foxShots){
+    const p=points[foes.findIndex(e=>e.uid===shot.uid)];
+    assert.deepEqual([shot.x,shot.y,shot.radius],[p.x,p.y,30]);
+  }
+  for(const [i,e] of foes.entries()){
+    const hits=foxShots.filter(shot=>Math.hypot(points[i].x-shot.x,points[i].y-shot.y)<=30).length;
+    close(e.maxHp-e.hp,base*2*hits);
+  }
+  assert.ok(foes.reduce((n,e)=>n+e.maxHp-e.hp,0)>base*2*9);
 });
 
 test('Archangel pierces for 1.5× against divine targets, and Sanctuary dispels and wards allies',()=>{
@@ -166,36 +183,70 @@ test('Succubus fourth hit stuns and slows without moving the target',()=>{
   }
 });
 
-test('Skull Dragon gains only 50% in solitude, and saved recoil lasts through the current wave',()=>{
+test('Skull Breath silences every current ally through wave end while basic attacks continue',()=>{
   const s=arena([{hero:'skull_dragon',index:12},{hero:'star_boy',index:0}]);
   const [target]=enemiesFor(s,[{}]),u=s.board[12];
   close(E.combatStats(s,u).damage,45*1.5);close(E.combatStats(s,u).radius,92);
   assert.ok(E.move(s,0,11).ok);close(E.combatStats(s,u).damage,45);
   close(E.combatStats(s,u).radius,92);assert.ok(E.move(s,11,0).ok);
-  assert.equal(E.unitStunned(E.restore(E.serialize(s)).board[12]),false,'older save has no recoil flag');
-  ready(s,'skull_dragon');close(target.maxHp-target.hp,45*1.5*14);assert.ok(E.unitStunned(u));
+  assert.equal(E.silenceState(s,u),null);
+  assert.match(E.castPreview(s,'skull_dragon').lines.at(-1),/웨이브가 끝날 때까지 침묵/);
+  ready(s,'skull_dragon');close(target.maxHp-target.hp,45*1.5*17);
+  assert.deepEqual(s.events.filter(e=>e.type==='silence').map(({index,uid,x,y,kind})=>({index,uid,x,y,kind})),
+    [0,12].map(index=>({index,uid:s.board[index].uid,...E.cellPoint(index),kind:'wave'})));
   const restored=E.restore(E.serialize(s));assert.ok(restored);const dragon=restored.board[12];
-  dragon.cooldown=0;advance(restored,5);assert.ok(E.unitStunned(dragon));assert.equal(dragon.attacks,0);
+  assert.deepEqual(E.silenceState(restored,dragon),{kind:'wave',remaining:Infinity,total:Infinity});
+  assert.equal(E.cast(restored,'star_boy').kind,'silence');
+  assert.equal(E.castLock(restored,'skull_dragon').reason,'침묵 상태라 필살기를 쓸 수 없습니다.');
+  dragon.cooldown=0;advance(restored,5);assert.equal(E.unitStunned(dragon),false);assert.ok(dragon.attacks>0);
   restored.queue=[];restored.enemies=[];E.step(restored,.05);
-  assert.equal(restored.phase,'reward');assert.equal(E.unitStunned(dragon),false);
+  assert.equal(restored.phase,'reward');assert.equal(E.silenceState(restored,dragon),null);
+  assert.equal(E.silenceState(restored,restored.board[0]),null);
   assert.ok(E.chooseReward(restored,restored.reward[0]).ok);advance(restored,2.4);
   assert.equal(restored.wave,2);assert.ok(dragon.attacks>0);
-  const bad=JSON.parse(E.serialize(s));bad.board[12].waveStun='true';assert.equal(E.restore(bad),null);
+  const bad=JSON.parse(E.serialize(s));bad.board[12].waveSilence='true';assert.equal(E.restore(bad),null);
 });
 
-test('Skull Breath recoil respects Cure Master and Sanctuary ward protection',()=>{
-  const guarded=arena([{hero:'skull_dragon',index:12},{hero:'cure_master',index:13}]);enemiesFor(guarded,[{}]);
-  assert.equal(E.castPreview(guarded,'skull_dragon').lines.at(-1),'시전한 스컬드래곤이 이번 웨이브가 끝날 때까지 기절합니다.','protection is stated by its source, as for Toffee Apple and Underdog');
-  ready(guarded,'skull_dragon');assert.equal(E.unitStunned(guarded.board[12]),false);
-  const warded=arena([{hero:'skull_dragon',index:12},{hero:'archangel',index:13}]);enemiesFor(warded,[{}]);
-  ready(warded,'archangel');ready(warded,'skull_dragon');
-  assert.equal(warded.board[12].stunWard,0);assert.equal(E.unitStunned(warded.board[12]),false);
-  ready(warded,'skull_dragon');assert.ok(E.unitStunned(warded.board[12]));
-  assert.deepEqual(ready(warded,'archangel').freed,[{...E.cellPoint(12),uid:warded.board[12].uid}]);
-  assert.equal(E.unitStunned(warded.board[12]),false);
+test('Silence is per unit, selects the best available caster and reports the first timed unlock',()=>{
+  const s=arena([{hero:'star_boy',index:12,rank:3},{hero:'star_boy',index:0}]);enemiesFor(s,[{}]);
+  const top=s.board[12],other=s.board[0];
+  assert.ok(E.silenceUnit(s,12,4));
+  assert.deepEqual(E.silenceState(s,top),{kind:'timed',remaining:4,total:4});
+  assert.deepEqual(s.events.at(-1),{type:'silence',time:s.time,index:12,uid:top.uid,...E.cellPoint(12),kind:'timed'});
+  assert.equal(E.bestUnit(s,'star_boy'),other);
+  assert.equal(E.castLock(s,'star_boy'),null);
+  assert.deepEqual(ready(s,'star_boy').origin,E.cellPoint(0));
+  assert.ok(E.silenceUnit(s,0,2));s.gauge=120;
+  assert.equal(E.bestUnit(s,'star_boy'),undefined);
+  assert.deepEqual(E.castLock(s,'star_boy'),{kind:'silence',remaining:2,total:2,reason:'침묵 상태라 필살기를 쓸 수 없습니다. (2초 남음)'});
+  const before=E.serialize(s);assert.equal(E.cast(s,'star_boy').kind,'silence');assert.equal(E.serialize(s),before);
+  const restored=E.restore(before);assert.ok(restored);advance(restored,2);
+  assert.equal(E.bestUnit(restored,'star_boy'),restored.board[0]);
+  close(E.silenceState(restored,restored.board[12]).remaining,2);
+  const bad=JSON.parse(before);bad.board[0].silence=31;assert.equal(E.restore(bad),null);
 });
 
-test('Scientist aura uses the highest uncursed adjacent source and locks the whole hero',()=>{
+test('Silence immunity emits wards, Sanctuary stun wards remain, and all three cleanses clear silence',()=>{
+  const guarded=arena([{hero:'skull_dragon',index:12},{hero:'cure_master',index:13},{hero:'antropy',index:0},{hero:'archangel',index:24},{hero:'star_boy',index:1}]);
+  enemiesFor(guarded,[{}]);ready(guarded,'archangel');ready(guarded,'skull_dragon');
+  for(const i of [0,12,13])assert.equal(E.silenceState(guarded,guarded.board[i]),null);
+  assert.equal(guarded.events.filter(e=>e.type==='ward').length,3);
+  assert.equal(guarded.board[24].stunWard,1);
+  assert.equal(E.silenceState(guarded,guarded.board[24]).kind,'wave');
+  ready(guarded,'cure_master');assert.equal(E.silenceState(guarded,guarded.board[24]),null);
+  assert.equal(E.silenceUnit(guarded,24,2),false,'Lemonade immunity');
+  for(const hero of ['archangel','jasmine','cure_master']){
+    const s=arena([{hero,index:24},{hero:'star_boy',index:12},{hero:'mad_scientist',index:11}]);
+    enemiesFor(s,[{}]);assert.ok(E.move(s,11,0).ok);
+    const ally=s.board[12];assert.ok(E.silenceUnit(s,12,2));assert.ok(E.silenceUnit(s,12,0,{untilWaveEnd:true}));
+    ally.disabled=1;ally.cursed=true;
+    assert.match(E.castPreview(s,hero).lines.at(-1),/기절·저주·침묵 상태인 동료 1명/);
+    ready(s,hero);assert.equal(E.silenceState(s,ally),null);assert.equal(ally.experimentUntil,undefined);
+    assert.equal(ally.silence,undefined);assert.equal(ally.waveSilence,undefined);assert.equal(E.unitStunned(ally),false);assert.equal(ally.cursed,false);
+  }
+});
+
+test('Scientist aura uses the highest uncursed adjacent source without locking other copies',()=>{
   const s=arena([{hero:'mad_scientist',index:11},{hero:'mad_scientist',index:13,rank:3},
     {hero:'star_boy',index:12},{hero:'star_boy',index:24,rank:3},{hero:'siren',index:20}]);
   s.upgrades.mad_scientist=2;s.meta.mad_scientist={special:1.5};enemiesFor(s,[{}]);
@@ -203,8 +254,9 @@ test('Scientist aura uses the highest uncursed adjacent source and locks the who
   close(stats().damage,E.power(s,u)*(1+.31*1.5*1.4));close(stats().cooldown,HERO.star_boy.interval/(1+.19*1.5*1.4));
   assert.match(E.trainingBonus('mad_scientist',2),/31%.*19%/);
   assert.deepEqual(E.liveTraitTokens(s,s.board[13]),[['25%','65.1%'],['15%','39.9%']]);
-  assert.equal(E.bestUnit(s,'star_boy'),s.board[24]);assert.equal(E.castLock(s,'star_boy').kind,'experiment');
-  s.gauge=120;const before=E.serialize(s);assert.equal(E.cast(s,'star_boy').kind,'experiment');assert.equal(E.serialize(s),before);
+  assert.equal(E.silenceState(s,u).kind,'experiment');
+  assert.equal(E.bestUnit(s,'star_boy'),s.board[24]);assert.equal(E.castLock(s,'star_boy'),null);
+  assert.deepEqual(ready(s,'star_boy').origin,E.cellPoint(24));
   s.board[13].cursed=true;close(stats().damage,E.power(s,u)*(1+.31*1.5));
   s.board[11].cursed=true;close(stats().damage,E.power(s,u));assert.equal(E.castLock(s,'star_boy'),null);
   assert.equal(E.supportAura(s,12),false);
@@ -213,7 +265,8 @@ test('Scientist aura uses the highest uncursed adjacent source and locks the who
 test('Scientist lock survives moves and saves, then expires exactly three seconds after exit',()=>{
   const s=arena([{hero:'mad_scientist',index:11},{hero:'star_boy',index:12},{hero:'siren',index:24}]);
   enemiesFor(s,[{}]);advance(s,4);
-  assert.equal(E.castLock(E.restore(E.serialize(s)),'star_boy').inAura,true);
+  const restoredInAura=E.restore(E.serialize(s));
+  assert.equal(E.silenceState(restoredInAura,restoredInAura.board[12]).kind,'experiment');
   assert.ok(E.move(s,11,0).ok);assert.equal(E.castLock(s,'star_boy').remaining,3);
   const restored=E.restore(E.serialize(s));assert.ok(restored);advance(restored,2.95);
   close(E.castLock(restored,'star_boy').remaining,.05);
@@ -225,10 +278,28 @@ test('Scientist lock survives moves and saves, then expires exactly three second
 test('a boss curse removes the Scientist aura and leaves only the existing recipients’ cooldown',()=>{
   const s=arena([{hero:'mad_scientist',index:11},{hero:'star_boy',index:12}]);
   const [boss]=enemiesFor(s,[{kind:'boss'}]);boss.boss='curse_iris';boss.skillIn=0;s.rng=1;
-  assert.equal(E.castLock(s,'star_boy').inAura,true);
+  assert.equal(E.silenceState(s,s.board[12]).kind,'experiment');
   E.step(s,.05);assert.equal(s.board[11].cursed,true);assert.equal(E.supportAura(s,12),false);
-  const lock=E.castLock(s,'star_boy');assert.equal(lock.inAura,undefined);close(lock.remaining,3);
+  const lock=E.castLock(s,'star_boy');assert.equal(lock.kind,'silence');close(lock.remaining,3);
   advance(s,3);assert.equal(E.castLock(s,'star_boy'),null);
+});
+
+test('Scientist aura respects immunity, immediately returns after cleanse, and Experiment hits at 7×',()=>{
+  const s=arena([{hero:'mad_scientist',index:12},{hero:'antropy',index:11},{hero:'star_boy',index:13},{hero:'jasmine',index:24}]);
+  const [plain,controlled]=enemiesFor(s,[{},{}]),u=s.board[12];
+  assert.equal(E.silenceState(s,s.board[11]),null);
+  close(E.combatStats(s,s.board[11]).damage,E.power(s,s.board[11])*1.25);
+  ready(s,'jasmine');
+  assert.equal(E.silenceState(s,s.board[13]).kind,'experiment');
+  assert.equal(s.events.some(e=>e.type==='silence'),false);
+  addStatus(s,controlled,'stun');addSlow(s,controlled);
+  const hp=plain.hp,base=E.combatStats(s,u).damage;
+  ready(s,'mad_scientist');assert.equal(s.gauge,50);assert.equal(HERO.mad_scientist.skill.cost,70);
+  for(const e of [plain,controlled]){
+    close(hp-e.hp,base*7);
+    close(e.exposure??e.exposed,.15);close(e.exposeTime,10);
+    assert.equal(e.poison,3);close(e.poisonTime,10);
+  }
 });
 
 test('both auto modes skip a locked ultimate and cast an available one',()=>{
@@ -238,6 +309,33 @@ test('both auto modes skip a locked ultimate and cast an available one',()=>{
     assert.ok(E.castLock(s,'star_boy'));autoplay(s);assert.equal(s.stats.skills,1);
     assert.equal(s.events.find(e=>e.type==='skill').hero,'siren');
   }
+});
+
+test('Already cast buffs, finishers, bombs and charges resolve through silence',()=>{
+  const s=arena([{hero:'siren',index:0},{hero:'star_boy',index:4},{hero:'toffee_apple',index:8},{hero:'gold_dragon',index:12},{hero:'victoria',index:24}]);
+  const [foe]=enemiesFor(s,[{}]);
+  ready(s,'siren');ready(s,'star_boy');ready(s,'toffee_apple');
+  for(const hero of ['gold_dragon','victoria']){s.gauge=120;assert.ok(E.cast(s,hero).ok);}
+  for(const i of [0,4,8])assert.ok(E.silenceUnit(s,i,0,{untilWaveEnd:true}));
+  for(const i of [12,24]){
+    assert.equal(E.silenceUnit(s,i,0,{untilWaveEnd:true}),false);
+    // Even a preexisting status on a charging unit cannot change the committed caster.
+    s.board[i].waveSilence=true;
+    assert.equal(E.bestUnit(s,s.board[i].hero),s.board[i]);assert.equal(E.castLock(s,s.board[i].hero).kind,'charge');
+  }
+  foe.progress=s.bombs[0].progress;
+  advance(s,E.GOLD_DRAGON.charge+E.GOLD_DRAGON.flight+.1);
+  assert.ok(s.buffs.haste>0&&s.buffs.victoriaMiracle>0);
+  for(const type of ['finisherImpact','bombBlast','goldBreathImpact'])assert.ok(s.events.some(e=>e.type===type),type);
+});
+
+test('Silenced Larvae and Time Magicians still evolve and transform through an available copy',()=>{
+  const s=arena([{hero:'miracle_larva',index:12},{hero:'miracle_larva',index:0},{hero:'time_magician',index:19},{hero:'time_magician',index:24}]);
+  enemiesFor(s,[{}]);
+  for(const i of [12,19])assert.ok(E.silenceUnit(s,i,5));
+  ready(s,'miracle_larva');assert.match(E.unitForm(s,s.board[12]),/^(miracle_wing|abyss_wing)$/);
+  ready(s,'time_magician');assert.equal(E.unitForm(s,s.board[19]),'trauma');
+  for(const i of [12,19])assert.equal(E.silenceState(s,s.board[i]).kind,'timed');
 });
 
 test('Blessing Tail merges into map-wide divine and deals 6× or 12× without adding divine',()=>{
@@ -253,14 +351,34 @@ test('Blessing Tail merges into map-wide divine and deals 6× or 12× without ad
   assert.equal(plain.divine,0);assert.equal(target.divine,1);
 });
 
-test('Marshmallow pierces with four-second burn and keeps its seeded merge blessing',()=>{
+test('Marshmallow pierces with four-second burn and every merge grants team crit damage',()=>{
   const s=arena([{hero:'marshmallow',index:14},{hero:'marshmallow',index:13}]);
   const [target,inline,off]=enemiesFor(s,[{progress:863},{progress:873},{progress:875}]);
   const h=HERO.marshmallow;assert.deepEqual([h.shape,h.radius,h.damage,h.interval],['beam',22,20,.9]);
   const shot=launch(s,s.board[14]);shot.target=target.uid;land(s,shot);
   for(const e of [target,inline]){close(e.maxHp-e.hp,shot.damage);close(e.burnTime,4);close(status(e,'burn',h.id).amount,shot.damage*E.BURN.attack);}
   assert.equal(off.hp,off.maxHp);assert.equal(off.burnTime,0);
-  s.rng=1;assert.ok(E.move(s,14,13).merged);close(s.buffs.sunBless,8);
+  s.crit={chance:.05,damage:1.5};s.rng=0xffffffff;
+  assert.ok(E.silenceUnit(s,14,2));assert.ok(E.move(s,14,13).merged);
+  assert.equal(s.rng,0xffffffff);close(s.buffs.sunBless,8);
+  assert.deepEqual(s.events.find(e=>e.type==='sunBless'),{type:'sunBless',time:s.time,seconds:8,...E.cellPoint(13)});
+  const merged=s.board[13],ally={...merged,hero:'star_boy'};
+  assert.deepEqual(E.unitCrit(s,merged),{chance:.05,damage:2.5});
+  assert.deepEqual(E.unitCrit(s,ally),{chance:.05,damage:2.5});
+  close(E.combatStats(s,merged).cooldown,h.interval);
+  advance(s,8.05);assert.equal(E.unitCrit(s,merged).damage,1.5);
+});
+
+test('Melting Hug damages and slows the densest radius 150 for ten seconds without burning',()=>{
+  const s=arena([{hero:'marshmallow',index:12,rank:3}]);
+  const [a,b,far]=enemiesFor(s,[{progress:1100},{progress:1200},{progress:1500}]),u=s.board[12];
+  s.upgrades.marshmallow=2;
+  close(E.resolvedUltimate(s,u).slow,(.6+.02*2)*1.2);
+  s.meta.marshmallow={special:1.2};
+  assert.match(E.castPreview(s,'marshmallow').lines[0],/10초간 80% 감속/);
+  const base=E.combatStats(s,u).damage;ready(s,'marshmallow');assert.equal(s.gauge,60);
+  for(const e of [a,b]){close(e.maxHp-e.hp,base*5);close(e.slow,.8);close(e.slowTime,10);assert.equal(e.burnTime,0);}
+  assert.equal(far.hp,far.maxHp);assert.equal(far.slow,0);
 });
 
 test('old in-flight splash shots restore with the new beam widths',()=>{
@@ -275,35 +393,39 @@ test('old in-flight splash shots restore with the new beam widths',()=>{
   }
 });
 
-test('Mimic pays boss loot once for the highest uncursed rank, regardless of who lands the kill',()=>{
+test('Mimic gains one team stack per cleared wave with an uncursed copy',()=>{
   const s=arena([{hero:'mimic',index:14,rank:2},{hero:'mimic',index:11,rank:4},
     {hero:'mimic',index:10,rank:5},{hero:'star_boy',index:12}]);
   const [boss,ordinary]=enemiesFor(s,[{kind:'boss',hp:1,progress:1200},{hp:1,progress:863}]);
   s.board[10].cursed=true;const shot=launch(s,s.board[14]);shot.target=ordinary.uid;land(s,shot);
   assert.ok(ordinary.hp<=0);assert.equal(s.stats.income['미믹 전리품'],undefined);
   ready(s,'star_boy');advance(s,.5);
-  assert.ok(boss.hp<=0);assert.equal(s.stats.income['미믹 전리품'],35);
-  const solo=arena([{hero:'mimic',index:12},{hero:'star_boy',index:0}]);
-  const [first,second]=enemiesFor(solo,[{kind:'boss',hp:1},{kind:'boss',hp:1,progress:1300}]);
-  const firstShot=launch(solo,solo.board[12]);firstShot.target=first.uid;land(solo,firstShot);
-  assert.equal(solo.stats.income['미믹 전리품'],20);
-  solo.board[12].cursed=true;ready(solo,'star_boy');advance(solo,.5);
-  assert.ok(second.hp<=0);assert.equal(solo.stats.income['미믹 전리품'],20);
+  assert.ok(boss.hp<=0);assert.equal(s.stats.income['미믹 전리품'],undefined);assert.equal(s.mimicTreasure,0);
+  s.queue=[];E.step(s,.05);assert.equal(s.mimicTreasure,1);
+  assert.equal(E.personalTrait(s,s.board[11]).label,'보물 1스택 · 공격력 +10%');
+  for(const i of [10,11,14])close(E.personalTrait(s,s.board[i]).damageMultiplier,1.1);
+  assert.equal(E.restore(E.serialize(s)).mimicTreasure,1);
+  E.chooseReward(s,s.reward[0]);advance(s,1.5);assert.equal(s.wave,2);
+  for(const i of [11,14])s.board[i].cursed=true;
+  s.queue=[];s.enemies=[];E.step(s,.05);assert.equal(s.mimicTreasure,1);
 });
 
-test('Mimic Treasure Chest pays seeded integer gold without hitting enemies and costs 65 starlight',()=>{
-  const s=arena([{hero:'mimic',index:12}]),[target]=enemiesFor(s,[{}]);
-  assert.match(E.castPreview(s,'mimic').lines[0],/10~30G/);
-  s.mimicGold=10;assert.ok(E.restore(E.serialize(s)),'old capped loot field restores');
-  const seen=new Set(),rng={rng:s.rng};let total=0;
-  for(let i=0;i<64;i++){
-    const expected=10+Math.floor(E.random(rng)*21),gold=s.gold;seen.add(expected);
-    const receipt=ready(s,'mimic');assert.equal(s.gauge,55);
-    assert.equal(s.gold-gold,expected);assert.equal(receipt.gold,expected);assert.deepEqual(receipt.targets,[]);
-    total+=expected;
+test('Mimic Treasure Chest strikes with stacked attack, pays current gold, then resets stacks',()=>{
+  assert.equal(HERO.mimic.damage,30);
+  for(const [stacks,level,expected] of [[0,0,0],[1,0,21],[3,0,81],[5,0,165],[10,0,480],[3,5,108]]){
+    const s=arena([{hero:'mimic',index:12}]),targets=enemiesFor(s,[{progress:100},{progress:1200}]);
+    s.mimicTreasure=stacks;s.upgrades.mimic=level;
+    const gold=s.gold,rng=s.rng,base=E.combatStats(s,s.board[12]).damage;
+    assert.match(E.castPreview(s,'mimic').lines[1],new RegExp(`${expected}G`));
+    const receipt=ready(s,'mimic');assert.equal(s.gauge,55);assert.equal(s.mimicTreasure,0);
+    assert.equal(s.gold-gold,expected);assert.equal(receipt.gold,expected);assert.equal(receipt.stacks,stacks);
+    for(const e of targets)close(e.maxHp-e.hp,base*5);
+    assert.equal(s.rng,rng);
   }
-  assert.ok(seen.has(10)&&seen.has(30));assert.equal(s.stats.income['미믹 보물상자'],total);
-  assert.equal(target.hp,target.maxHp);assert.equal(s.stats.damage,0);assert.equal(s.rng,rng.rng);
+  const s=arena([{hero:'mimic',index:12}]);
+  const old=JSON.parse(E.serialize(s));delete old.mimicTreasure;old.mimicGold=10;old.sylphidExtension=4;
+  assert.equal(E.restore(old).mimicTreasure,0);
+  for(const stacks of [-1,.5,2]){const bad=JSON.parse(E.serialize(s));bad.mimicTreasure=stacks;assert.equal(E.restore(bad),null);}
 });
 
 test('Librarian merge applies map-wide exposure without damage, and Silence adds stronger stun',()=>{
@@ -334,17 +456,40 @@ test('exposure descriptions and previews agree with real cast values and the cap
   }
 });
 
-test('unchanged Deep Lord, Dainichi and Sylphid keep their status and timing rules',()=>{
+test('Deep Lord and Dainichi keep their status and team buff rules',()=>{
   const deep=arena([{hero:'deep_lord',index:12}]),[plain,loaded]=enemiesFor(deep,[{progress:1100},{progress:1300}]);
   for(const type of ['divine','stun','freeze'])addStatus(deep,loaded,type);
   const abyss=E.combatStats(deep,deep.board[12]).damage,progress=loaded.progress;ready(deep,'deep_lord');
   close(plain.maxHp-plain.hp,abyss*3);close(loaded.maxHp-loaded.hp,abyss*9);assert.ok(loaded.progress<progress&&loaded.stun>0);
   const sun=arena([{hero:'dainichi_nyorai',index:12}]);sun.buffs.haste=4;sun.buffs.awaken=4;
   close(E.personalTrait(sun,sun.board[12]).damageMultiplier,1.16);
-  const wind=arena([{hero:'sylphid',index:12}]),[victim]=enemiesFor(wind,[{hp:1}]);land(wind,launch(wind,wind.board[12]));
-  assert.ok(victim.hp<=0);close(wind.sylphidExtension,.5);
-  wind.waveTime=10.25;assert.equal(E.personalTrait(wind,wind.board[12]).active,true);
-  wind.waveTime=10.51;assert.equal(E.personalTrait(wind,wind.board[12]).active,false);
+});
+
+test('Sylphid starts gale each wave, doubles Tempest Claw during gale, and Dainichi consumes it',()=>{
+  const s=arena([{hero:'sylphid',index:12},{hero:'dainichi_nyorai',index:0}],{artifacts:['broken_clock']});
+  const u=s.board[12],ally=s.board[0];
+  s.queue=[];E.step(s,.05);assert.ok(E.chooseReward(s,s.reward[0]).ok);advance(s,1.4);
+  assert.equal(s.wave,2);assert.equal(s.buffs.gale,12);
+  assert.equal(E.activeSkill(s,'sylphid').total,12);
+  assert.deepEqual(s.events.findLast(e=>e.type==='gale'),{type:'gale',time:s.time,seconds:12,reason:'wave'});
+  s.crit={chance:.05,damage:1.5};
+  assert.deepEqual(E.unitCrit(s,ally),{chance:.25,damage:1.5});
+  assert.deepEqual(E.unitCrit(s,u),{chance:.25,damage:2});
+  u.cursed=true;assert.equal(E.unitCrit(s,u).damage,1.5);u.cursed=false;
+  s.crit=null;const [enemy]=enemiesFor(s,[{}]),base=E.combatStats(s,u).damage;
+  assert.ok(E.castPreview(s,'sylphid').boost.on);
+  ready(s,'sylphid');close(enemy.maxHp-enemy.hp,base*6);assert.equal(enemy.slow,0);
+  assert.deepEqual(s.events.findLast(e=>e.type==='gale'),{type:'gale',time:s.time,seconds:12,reason:'skill'});
+  assert.ok(E.restore(E.serialize(s)));
+  s.buffs.sunBless=8;
+  assert.deepEqual(E.teamStatBuffs(s),['sunBless','gale']);
+  assert.deepEqual(ready(s,'dainichi_nyorai').consumed,['sunBless','gale']);assert.equal(s.buffs.gale,0);
+  assert.equal(E.castPreview(s,'sylphid').boost.on,false);
+  const hp=enemy.hp,power=E.combatStats(s,u).damage;
+  ready(s,'sylphid');close(hp-enemy.hp,power*3);assert.equal(s.buffs.gale,12);
+  s.buffs.gale=0;u.cursed=true;s.queue=[];s.enemies=[];E.step(s,.05);
+  assert.ok(E.chooseReward(s,s.reward[0]).ok);advance(s,1.4);
+  assert.equal(s.wave,3);assert.equal(s.buffs.gale,0);
 });
 
 test('Crystal Dancer deterministically ripostes one boss stun per ten seconds and the state restores',()=>{
@@ -405,16 +550,18 @@ test('original-only decks retain their pre-patch seeded event and state replay',
     [314159,['jasmine','behemoth','ancient_dragon','cure_master','toffee_apple'],'0e70ab2f7384250fe822b81abe8a55d508a492145717fb7510e0fced909a1c5d'],
     [70231,['rumi','demon_king','gold_dragon','cinderella','venom'],'77fbfd95daa9800f8453cebd3c4dcc9b93842fc359a867df5b9d65538654178c'],
   ];
+  // Normalize only the renamed run fields so combat stays comparable to the frozen baseline.
+  const replayState=s=>E.serialize(s).replace('"mimicTreasure":0','"mimicGold":0,"sylphidExtension":0');
   for(const [seed,deck,expected] of cases){
     const s=E.newRun({seed,deck,artifacts:['guild','twin','ember']}),hash=createHash('sha256');
     assert.deepEqual(s.deck,deck);
     for(let frame=0;frame<4800;frame++){
       smartAutoPlay(s);E.step(s,.05);
       if(s.events.length){hash.update(JSON.stringify(s.events));s.events=[];}
-      if(frame%200===0)hash.update(E.serialize(s));
+      if(frame%200===0)hash.update(replayState(s));
       if(['victory','defeat'].includes(s.phase))break;
     }
-    hash.update(E.serialize(s));
+    hash.update(replayState(s));
     assert.equal(s.phase,'victory');assert.equal(hash.digest('hex'),expected,`seed ${seed}`);
   }
 });
