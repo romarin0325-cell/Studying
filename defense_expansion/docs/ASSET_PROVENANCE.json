@@ -60,8 +60,8 @@
     },
     {
       "id": "unit-victoria",
-      "source": "defense_expansion/assets/cast-v2/victoria.webp",
-      "sha256": "9d91163cd13dd3ec73f0219555d79637f2319f5c5c5c65b6f6f7e47aafeb48ed",
+      "source": "defense_expansion/assets/cast-expansion-20261209/victoria.webp",
+      "sha256": "8b55320bfafdcbaa1619d514c4eaaa8e9a6cf2a6abf1547b1effb18a4ea8571b",
       "width": 1024,
       "height": 1024
     },
@@ -74,8 +74,8 @@
     },
     {
       "id": "unit-sakura",
-      "source": "defense_expansion/assets/cast-v2/sakura.webp",
-      "sha256": "1f80472041f4917555ce2fe9569d2b01e8dbb525d506e1e5f273c21baaada03a",
+      "source": "defense_expansion/assets/cast-expansion-20261209/sakura.webp",
+      "sha256": "60708ff0d2921d298d114bd099da65f9f03ed0ae2d437c0367de577da0390d3e",
       "width": 1024,
       "height": 1024
     },
@@ -88,15 +88,15 @@
     },
     {
       "id": "unit-gumiho",
-      "source": "defense_expansion/assets/cast-v2/gumiho.webp",
-      "sha256": "9135379c8a96c684ec0cfc05811adee182e00c160b25b0067d1b2c757a7d1539",
+      "source": "defense_expansion/assets/cast-expansion-20261209/gumiho.webp",
+      "sha256": "4f8da9c4200ef9ad5a5e7dba7fd887cf1b1e53e978d8b10f49f8a5ff4a65c0bd",
       "width": 1024,
       "height": 1024
     },
     {
       "id": "unit-archangel",
-      "source": "defense_expansion/assets/cast-v2/archangel.webp",
-      "sha256": "abded146b0a08151119fcabaee09939c36c811a9daff45951737e6f8609f57e1",
+      "source": "defense_expansion/assets/cast-expansion-20261209/archangel.webp",
+      "sha256": "eaa63461765f11bce7f681975297485c02dc8a237959ddc2e0488835dca03c1c",
       "width": 1024,
       "height": 1024
     },
@@ -123,15 +123,15 @@
     },
     {
       "id": "unit-mad_scientist",
-      "source": "defense_expansion/assets/cast-v2/mad_scientist.webp",
-      "sha256": "a7bc225c86bf6e8b4ce9d2c1e7ff0ff8bb3b690db94e99b5554069a8314fd187",
+      "source": "defense_expansion/assets/cast-expansion-20261209/mad_scientist.webp",
+      "sha256": "e08ff5bb24e75a61604da2bbdba9669c139c53210127536a1df9f37e983ba3a6",
       "width": 1024,
       "height": 1024
     },
     {
       "id": "unit-crystal_dancer",
-      "source": "defense_expansion/assets/cast-v2/crystal_dancer.webp",
-      "sha256": "263b8bb8e85ddd7eed4a3087ff029a736366ee9b4643511ef4d44d4d7e33dc6b",
+      "source": "defense_expansion/assets/cast-expansion-20261209/crystal_dancer.webp",
+      "sha256": "0c9ea6d4e725b2a48080de5b7e26d237f3555330cf94fb50d50b6a663ee50492",
       "width": 1024,
       "height": 1024
     },
@@ -144,8 +144,8 @@
     },
     {
       "id": "unit-marshmallow",
-      "source": "defense_expansion/assets/cast-v2/marshmallow.webp",
-      "sha256": "cbbcff86a4b432698727b003c4aa26eeb56bf2317d41b0bb6642f87571e979a9",
+      "source": "defense_expansion/assets/cast-expansion-20261209/marshmallow.webp",
+      "sha256": "4a0e54739eb010dc10717771c7f5525001db60145dda33149160638d437b20c8",
       "width": 1024,
       "height": 1024
     },
@@ -158,8 +158,8 @@
     },
     {
       "id": "unit-silent_librarian",
-      "source": "defense_expansion/assets/cast-v2/silent_librarian.webp",
-      "sha256": "a07a10f13a2a4dcaeeb11fd2e359f174958790cc2bac1c64a016d73967a23e66",
+      "source": "defense_expansion/assets/cast-expansion-20261209/silent_librarian.webp",
+      "sha256": "771d046431eda1fd3b5c407c1dc44a8ee29ec0d1a7deeba3fe0985475ea16f1c",
       "width": 1024,
       "height": 1024
     },

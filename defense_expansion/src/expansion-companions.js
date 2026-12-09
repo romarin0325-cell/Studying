@@ -1,10 +1,10 @@
 // Sixteen companions adapted from the card game. Combat handlers are wired in the
 // defense engine; this module owns their stable identities, numbers and copy.
 const portraitCenters=Object.freeze({
-  ancient_soul:[249,188],victoria:[250,183],deep_lord:[237,181],sakura:[249,207],
-  dainichi_nyorai:[257,170],gumiho:[249,186],archangel:[266,194],sylphid:[245,197],
-  succubus:[255,225],skull_dragon:[249,185],mad_scientist:[253,163],crystal_dancer:[256,191],
-  blessing_tail:[241,229],marshmallow:[277,158],mimic:[253,203],silent_librarian:[253,195],
+  ancient_soul:[249,188],victoria:[256,215],deep_lord:[237,181],sakura:[256,214],
+  dainichi_nyorai:[257,170],gumiho:[256,212],archangel:[256,222],sylphid:[245,197],
+  succubus:[255,225],skull_dragon:[249,185],mad_scientist:[254,224],crystal_dancer:[249,222],
+  blessing_tail:[241,229],marshmallow:[256,215],mimic:[253,203],silent_librarian:[256,224],
 });
 
 const art=id=>({
@@ -154,7 +154,9 @@ export const EXPANSION_VFX_ASSET_PATHS=Object.freeze({
   'effects-card-expansion-c':'./assets/merge/effects-card-expansion-c.webp',
 });
 
+const EXPANSION_20261209_IDS=new Set(['victoria','sakura','gumiho','archangel','mad_scientist','crystal_dancer','marshmallow','silent_librarian']);
+
 export const EXPANSION_ASSET_PATHS=Object.freeze({
-  ...Object.fromEntries(EXPANSION_IDS.map(id=>['unit-'+id,'./assets/cast-v2/'+id+'.webp'])),
+  ...Object.fromEntries(EXPANSION_IDS.map(id=>['unit-'+id,(EXPANSION_20261209_IDS.has(id)?'./assets/cast-expansion-20261209/':'./assets/cast-v2/')+id+'.webp'])),
   ...EXPANSION_VFX_ASSET_PATHS,
 });
