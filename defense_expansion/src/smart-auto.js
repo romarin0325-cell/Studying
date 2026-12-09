@@ -146,8 +146,38 @@ function ultValue(s,m,id,gv){
     case 'gift':return (summonValue(s)*m.scale*timeLeft(s))+buff(fam('festive','speed',E.ULT_BUFF.festive.speed*scale),E.ULT_BUFF.festive.seconds);
     case 'dividend':return strike(4)+(E.QUEEN_TAX+(s.edictWave!==s.wave?E.waveIncome(s.wave)*.5:0))*gv;
     case 'treasure_bite':{
-      const {factor,gold}=E.resolvedUltimate(s,u);
-      return strike(factor)+gold*gv;
+      // Casting resets the stacks. Waiting is worth the convex gold curve g(n)=(15+training)·n·(1.2+.2n): casting now and again
+      // at the end of the run earns g(n)+g(r), one late cast earns g(n+r), so the cost of casting early is .4·(15+training)·n·r gold.
+      // The stacks' attack power (+10% each) is also lost for the stretch they take to regrow.
+      const {factor,gold,stacks}=E.resolvedUltimate(s,u),R=E.EXPANSION_RULES.mimic;
+      const later=Math.max(0,E.lastWave(s)-s.wave),waitGold=.4*(15+(s.upgrades[id]||0))*stacks*later;
+      const bonus=stacks*R.powerPerStack,lostPower=unitValue(s,u,s.board.indexOf(u))*m.scale*bonus/(1+bonus)*(rem+.5*Math.min(timeLeft(s),later*50));
+      return strike(factor)+(gold-waitGold)*gv-lostPower;
+    }
+    case 'skull_breath':{
+      // 17x on the densest crowd, paid for by every ally's ultimates being silenced for ten seconds (basic attacks go on):
+      // the ultimates that could be cast right now are the ones that wait, the rest are only delayed.
+      const fx=E.resolvedUltimate(s,u),crowd=E.areaTargets(s,fx.radius).targets,left=s.gauge-E.skillCost(s,id);
+      const delayed=s.deck.filter(o=>o!==id&&E.bestUnit(s,o)).reduce((n,o)=>{
+        const v=ultValue(s,m,o,gv),ready=left>=E.skillCost(s,o)&&s.gold>=E.skillGoldCost(o);
+        return n+(Number.isFinite(v)&&v>0?v*(ready?.5:.15):0);},0);
+      return crowd.reduce((n,e)=>n+hit(fx.factor,e),0)-delayed;
+    }
+    case 'tempest_claw':{
+      // All enemies, doubled while the gale blows; the gale itself adds team crit chance, counted only for the seconds it extends.
+      const fx=E.resolvedUltimate(s,u),windy=s.buffs.gale>0,crit=E.unitCrit(s,u,s.board.indexOf(u)),sec=Math.max(0,fx.seconds-(windy?s.buffs.gale:0));
+      return strike(windy?fx.boostFactor:fx.factor)+buff(E.EXPANSION_RULES.sylphid.galeChance*((crit?.damage??2)-1),sec);
+    }
+    case 'experiment':{
+      // Dense-crowd hit, poison (.1·attack per stack per second) on the survivors, and exposure weighted by the crowd's share of enemy health.
+      const fx=E.resolvedUltimate(s,u),crowd=E.areaTargets(s,fx.radius).targets,total=list.reduce((n,e)=>n+e.hp,0)||1;
+      const poison=crowd.reduce((n,e)=>n+Math.min(Math.max(0,e.hp+(e.shield||0)-hit(fx.factor,e)),fx.poison*P*.1*fx.poisonSeconds),0);
+      return crowd.reduce((n,e)=>n+hit(fx.factor,e),0)+poison+buff(fx.exposure,fx.seconds)*crowd.reduce((n,e)=>n+e.hp,0)/total;
+    }
+    case 'marshmallow_bomb':{
+      // Dense-crowd hit and a long slow; the slow counts as stopping that share of the enemies for slow·seconds.
+      const fx=E.resolvedUltimate(s,u),crowd=E.areaTargets(s,fx.radius).targets;
+      return crowd.reduce((n,e)=>n+hit(fx.factor,e),0)+control(fx.slow*fx.slowSeconds)*(list.length?crowd.length/list.length:0);
     }
     case 'fortune':return strike(E.fortuneFactor(s.gold-E.skillGoldCost(id),s.upgrades[id]||0))-E.skillGoldCost(id)*gv;
     case 'expose':{const ex=E.detectiveExposure(s,u),lasting=list.reduce((n,e)=>n+e.hp,0)>dps*4;return strike(3)+(lasting?dps*ex*Math.min(10,rem):0)+follow()*ex;}
@@ -259,6 +289,8 @@ export const dodgeLit=s=>dodge(s,mem(s),false);
 function helperMemory(s){const m=mem(s),bv=boardValue(s);if(!m.scale)m.scale=.6;m.dps=Math.max(m.dps||0,bv*m.scale*.7);return m;}
 export const chooseBlessingFor=s=>chooseBlessing(s,helperMemory(s));
 export const pickUltimateFor=s=>pickUltimate(s,helperMemory(s));
+// The value the smart auto gives one ultimate right now, in damage units (used by the tests).
+export const ultimateValueFor=(s,id)=>{const m=helperMemory(s);return ultValue(s,m,id,goldValue(s,m));};
 function bestMerge(s,m,gv){
   let best=null;const cells=CELLS.filter(c=>s.board[c]);
   for(let x=0;x<cells.length;x++)for(let y=0;y<cells.length;y++){

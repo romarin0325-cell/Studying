@@ -20,7 +20,7 @@ export const ROLES=Object.freeze({
   galaxy_whale:['strike','control'],doom:['strike','economy'],cinderella:['strike'],harmonious:['support'],
   frost_witch:['strike','control'],
   ancient_soul:['strike'],victoria:['support'],deep_lord:['strike','control'],sakura:['strike'],
-  dainichi_nyorai:['strike','support'],gumiho:['strike'],archangel:['strike','support'],sylphid:['strike','control'],
+  dainichi_nyorai:['strike','support'],gumiho:['strike'],archangel:['strike','support'],sylphid:['strike','support'],
   succubus:['strike','control'],skull_dragon:['strike'],mad_scientist:['strike','support'],crystal_dancer:['strike','control'],
   blessing_tail:['support'],marshmallow:['strike','support'],mimic:['strike','economy'],silent_librarian:['strike','control'],
 });
@@ -31,7 +31,7 @@ export const hasRole=(id,role)=>role==='area'?HERO[id].shape!=='single':ROLES[id
 const GIVES=Object.freeze({
   burn:['red_dragon','flame_sage','ash','zeke','venom','ancient_soul','sakura','marshmallow'],
   radiance:['silver_rabbit','aurora','jasmine','ancient_soul','sakura','archangel','blessing_tail'],
-  slow:['snow_rabbit','phantom','time_ruler','galaxy_whale','frost_witch','storm_sage','sylphid','succubus','marshmallow'],
+  slow:['snow_rabbit','phantom','time_ruler','galaxy_whale','frost_witch','storm_sage','succubus','marshmallow'],
   stop:['snow_rabbit','guardian','lightning_sage','storm_sage','time_ruler','deep_lord','crystal_dancer','silent_librarian'],
   poison:['mushroom_king','venom','phantom','mad_scientist'],
   rabbit:['snow_rabbit','silver_rabbit'],

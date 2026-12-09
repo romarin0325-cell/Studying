@@ -405,7 +405,7 @@ export function command(p,action,args={},now=Date.now()){
   if(action==='deck'){
     const ids=args.ids;if(!Array.isArray(ids)||ids.length!==TEAM_SIZE||new Set(ids).size!==TEAM_SIZE||ids.some(id=>!p.heroes[id]?.owned))return no(`서로 다른 동료 ${TEAM_SIZE}명을 선택하세요.`);p.deck=[...ids];return {ok:true,message:'편성을 저장했습니다.'};
   }
-  // A preset may hold companions who are away on dispatch; the formation sheet leaves them out when it loads the preset.
+  // The public version lets companions on dispatch join a formation, so a preset keeps them and loads them as they are.
   if(action==='preset'){
     const slot=args.slot,entry={deck:Array.isArray(args.deck)?[...args.deck]:null,relics:Array.isArray(args.relics)?[...args.relics]:[]};
     if(!integer(slot,PRESET_SLOTS-1)||!validPreset(p,entry))return no(`보유한 서로 다른 동료 ${TEAM_SIZE}명과 유물 3개까지 프리셋에 저장할 수 있습니다.`);

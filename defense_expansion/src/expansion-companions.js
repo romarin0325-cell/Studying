@@ -35,7 +35,7 @@ export const EXPANSION_RULES=Object.freeze({
   archangel:Object.freeze({factor:2.5,marked:1.5,statusSeconds:6}),
   sylphid:Object.freeze({critDamage:.5,factor:3,galeFactor:2,galeChance:.2,galeSeconds:6}),
   succubus:Object.freeze({factor:4,radius:160,every:4,basicStun:2,basicSlow:.35,basicSlowSeconds:5,skillSlow:.4,seconds:6,exposure:.15,stun:1.2}),
-  skullDragon:Object.freeze({isolatedPower:.5,factor:17,radius:190}),
+  skullDragon:Object.freeze({isolatedPower:.5,factor:17,radius:190,silenceSeconds:10}),
   madScientist:Object.freeze({auraPower:.25,trainingPower:.03,auraSpeed:.15,trainingSpeed:.02,lockSeconds:3,base:7,cost:70,radius:150,poison:3,poisonSeconds:10,exposure:.15,exposureSeconds:10}),
   crystalDancer:Object.freeze({cooldown:10,reflectFactor:4,reflectStun:1,base:6,controlled:12,targets:5,extendStun:1}),
   blessingTail:Object.freeze({damage:26,factor:6,marked:12,mergeSeconds:8}),
@@ -107,7 +107,7 @@ export const EXPANSION_HEROES=Object.freeze([
     id:'skull_dragon',name:'스컬드래곤',title:'보라 불씨의 독룡',color:'#8560b8',art:art('skull_dragon'),
     damage:45,interval:1.75,range:480,radius:92,shape:'splash',attack:'shadow',heightGroup:'tall',role:'독거 · 위험한 브레스',
     trait:{type:'solitary_dragon',text:`상하좌우에 동료가 없으면 공격력이 ${percent(skullDragon.isolatedPower)}% 증가합니다.`},
-    skill:{name:'스컬브레스',cost:85,type:'skull_breath',text:`적이 가장 밀집한 반경 ${skullDragon.radius} 범위에 공격력 ${skullDragon.factor}배 피해를 줍니다. 시전자와 모든 동료는 이번 웨이브가 끝날 때까지 침묵합니다.`},
+    skill:{name:'스컬브레스',cost:85,type:'skull_breath',text:`적이 가장 밀집한 반경 ${skullDragon.radius} 범위에 공격력 ${skullDragon.factor}배 피해를 줍니다. 시전자와 모든 동료는 ${skullDragon.silenceSeconds}초간 침묵합니다.`},
   },
   {
     id:'mad_scientist',name:'매드사이언티스트',title:'한계를 두 배로 시험하는 연구자',color:'#58bea9',art:art('mad_scientist'),

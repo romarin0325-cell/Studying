@@ -311,9 +311,22 @@ function fieldMotion(fx,skill,age){
       break;
     }
     case 'silent_librarian':{
-      const travel=span(age,.12,.8),py=300+345*travel;
-      kit(fx,KIT.crescent,'pale',x,py,850,117,Math.PI/2,a*.56);
-      kit(fx,KIT.mist,'pale',x,py,770,30,0,a*.34);
+      // The archive hits every enemy at once, so quiet ripples spread from the book across the whole field at one steady speed
+      // (the field is squashed to the road's perspective) and each enemy flinches the moment a ripple front reaches it.
+      const REACH=620,SQUASH=.72,rings=fx.reduced?1:3;
+      for(let i=0;i<rings;i++){
+        const start=.1+i*.1,front=span(age,start,start+.78),late=span(age,start+.52,start+.86);
+        if(front<=0||late>=1)continue;
+        const r=REACH*front,ring=span(age,start,start+.1)*(1-late)*(1-.22*i);
+        kit(fx,KIT.ring,'pale',x,y,2*r,2*r*SQUASH,0,ring*.8);
+        if(i===0)kit(fx,KIT.mist,'pale',x,y,2*r*.96,2*r*SQUASH*.96,0,ring*.22);
+      }
+      for(const p of skill.targets||[]){
+        if(!Number.isFinite(p?.x)||!Number.isFinite(p?.y))continue;
+        const reach=.1+.78*Math.min(1,Math.hypot(p.x-x,(p.y-y)/SQUASH)/REACH);
+        const flinch=pulse(age,reach-.02,reach+.06,reach+.34);
+        if(flinch>0)kit(fx,KIT.ring,'pale',p.x,p.y+12,34+28*flinch,16+12*flinch,0,flinch*.7);
+      }
       break;
     }
   }

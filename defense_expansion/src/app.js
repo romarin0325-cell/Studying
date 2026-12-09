@@ -354,8 +354,10 @@ let editingDeck=[],editingRelics=[],formTab='hero',formReturn=null,formHeroes=tr
 // Nothing is applied until 편성 확정, like every other change in the sheet.
 const presetOf=i=>p().presets?.[i]||null;
 const sameSet=(a,b)=>a.length===b.length&&[...a].sort().join()===[...b].sort().join();
+// A slot is the current formation only when the relics match too (relics are compared only while they are unlocked).
+const samePreset=e=>sameSet(e.deck,editingDeck)&&(!featureOpen(p(),'relic')||sameSet(e.relics||[],editingRelics));
 function presetRow(){
-  const tabs=Array.from({length:PRESET_SLOTS},(_,i)=>{const e=presetOf(i);return `<button data-preset="${i}" aria-pressed="${presetSlot===i}"><b>프리셋 ${i+1}</b><small>${e?(sameSet(e.deck,editingDeck)?'지금 편성':'저장됨'):'비어 있음'}</small></button>`;}).join('');
+  const tabs=Array.from({length:PRESET_SLOTS},(_,i)=>{const e=presetOf(i);return `<button data-preset="${i}" aria-pressed="${presetSlot===i}"><b>프리셋 ${i+1}</b><small>${e?(samePreset(e)?'지금 편성':'저장됨'):'비어 있음'}</small></button>`;}).join('');
   return `<div class="preset-row"><div class="tabbar preset-tabs">${tabs}</div><button class="secondary preset-save" data-action="preset-save" ${editingDeck.length!==TEAM_SIZE?'disabled':''}>저장</button></div>`;
 }
 function loadPreset(i){
@@ -365,7 +367,7 @@ function loadPreset(i){
   formation(formTab,true);toast(gone?`파견 중인 동료 ${gone}명은 빼고 불러왔어요.`:`프리셋 ${i+1}을 불러왔어요. 편성 확정을 눌러야 적용돼요.`);
 }
 function formation(tab='hero',edit=false){
-  if(!edit){formReturn=modal==='prepare'?modalInfo:null;formHeroes=formReturn?.kind!=='weekly';editingDeck=[...p().deck];editingRelics=[...p().equipped];const match=Array.from({length:PRESET_SLOTS},(_,i)=>i).find(i=>presetOf(i)&&sameSet(presetOf(i).deck,editingDeck));if(match!==undefined)presetSlot=match;}
+  if(!edit){formReturn=modal==='prepare'?modalInfo:null;formHeroes=formReturn?.kind!=='weekly';editingDeck=[...p().deck];editingRelics=[...p().equipped];const match=Array.from({length:PRESET_SLOTS},(_,i)=>i).find(i=>presetOf(i)&&samePreset(presetOf(i)));if(match!==undefined)presetSlot=match;}
   const profile=p(),relicsOpen=featureOpen(profile,'relic'),next=!formHeroes?'relic':!relicsOpen?'hero':tab,keep=edit&&next===formTab?qs('#sheet .form-list')?.scrollTop||0:0;formTab=next;
   const bonus=collectionBonus(profile.relics),power=id=>combatPower(id,profile.heroes[id],profile.beds,bonus);
   const relicSlot=i=>{const id=editingRelics[i];return id?`<button class="relic-slot filled" data-relic-pick="${id}" data-rarity="${ARTIFACT[id].rarity}" aria-label="${ARTIFACT[id].name} 장착 해제">${image(id)}<span><b>${ARTIFACT[id].name}</b></span></button>`:`<button class="relic-slot empty" data-form-tab="relic" aria-label="${i+1}번째 유물 선택">${icon('plus')}<small>유물</small></button>`;};
@@ -535,6 +537,8 @@ function cutIn(e){
 function updateAuraChips(){
   const box=$('aura-chips');if(!box)return;
   const live=Object.entries(E.ACTIVE_SKILLS).flatMap(([id])=>{const a=run.deck.includes(id)&&E.activeSkill(run,id);return a?[[id,a]]:[];});
+  // The marshmallow's sweet sunlight comes from a merge, not from an ultimate, so it is not in ACTIVE_SKILLS (saves only accept those keys in buffTotals): its chip is added here.
+  if(run.buffs.sunBless>0)live.push(['marshmallow',{remaining:run.buffs.sunBless,total:Math.max(run.buffs.sunBless,E.EXPANSION_RULES.marshmallow.mergeSeconds)}]);
   const wait=E.moveWait(run);if(wait>0)live.push(['stiff',{remaining:wait,total:run.oathMods.moveCooldown}]);
   for(const node of [...box.children])if(!live.some(([id])=>id===node.dataset.aura))node.remove();
   for(const [id,a] of live){let node=box.querySelector(`[data-aura="${id}"]`);
