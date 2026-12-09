@@ -95,10 +95,12 @@ test('expansion conditions: auras, silence, isolation, same rarity, merge, gale,
  const mimic=hero('mimic'),treasure=measure(mimic,{mimicTreasure:true}),empty=measure(mimic);
  assert.ok(Math.abs(treasure.power/empty.power-1.1)<1e-9);
  assert.equal(treasure.skillGold,21);assert.equal(empty.skillGold,0);assert.ok(empty.skill>0);
+ const late=measure(mimic,{mimicLate:true});assert.ok(Math.abs(late.power/empty.power-2.2)<1e-9);assert.equal(late.skillGold,648);
+ assert.ok(Math.abs(measure(mimic,{heroMax:true}).power/empty.power-2.2)<1e-9);
  const sylphid=hero('sylphid');assert.equal(measure(sylphid,{gale:true}).skill,2*measure(sylphid).skill);
  assert.equal(measure(hero('marshmallow'),{mergeEvent:true,critical:true}).merge.merged,true);
  const dancer=hero('crystal_dancer');assert.ok(measure(dancer,{boss:true,bossStun:true}).dps>measure(dancer,{boss:true}).dps);
  assert.ok(measure(hero('luna'),{boss:true,bossStun:true}).dps<measure(hero('luna'),{boss:true}).dps);
- const o=baselineOptions({victoriaCommand:true,madAura:true,mergeEvent:true,mimicTreasure:true,gale:true,bossStun:true});
- for(const key of ['victoriaCommand','madAura','mergeEvent','mimicTreasure','gale','bossStun'])assert.equal(o[key],false,key);
+ const o=baselineOptions({victoriaCommand:true,madAura:true,mergeEvent:true,mimicTreasure:true,mimicLate:true,gale:true,bossStun:true});
+ for(const key of ['victoriaCommand','madAura','mergeEvent','mimicTreasure','mimicLate','gale','bossStun'])assert.equal(o[key],false,key);
 });

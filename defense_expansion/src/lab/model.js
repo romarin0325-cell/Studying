@@ -12,17 +12,17 @@ export const roster=[...HEROES,...Object.entries(MIRACLE_FORMS).filter(([id])=>i
 export const effects=['감속','노출','기절','빙결','성광','중독','화상','침묵'];
 export function tags(h){const text=h.trait.text+' '+h.skill.text;return effects.filter(t=>text.includes(t)||t==='중독'&&/독 \d|독이|독 피해/.test(text)||t==='화상'&&/불태|불타|불타는/.test(text)||t==='빙결'&&/얼리|얼어|얼립/.test(text)||t==='성광'&&h.trait.type==='battery');}
 export function skillType(h){const t=h.skill.type;if(['echo','haste','awaken','march','harmony','gift','lemonade','miracle_eclose','miracle_proof'].includes(t))return '보조';if(['fox_judgment','heartbreaker'].includes(t))return '다중';if(['execute','royal','starfall','mirror'].includes(t))return '단일';if(['dragon','deathhand','armageddon','crush','singularity','applebomb','ultimate_breath','blazing_seal','dark_fantasy','skull_breath','experiment','marshmallow_bomb'].includes(t))return '범위';return '전체';}
-export const conditionDefaults={coreNear:false,coreCrisis:false,auroraEven:false,normalDeck:false,lightningTeam:false,rabbitTeam:false,powerAura:false,speedAura:false,harmonyTeam:false,falseCinderella:false,supportTeam:false,goldOpening:false,appleApproach:false,prism:false,heroMax:false,victoriaCommand:false,madAura:false,adjacentAlly:false,sameRarity:false,teamBuffs:false,mergeEvent:false,sunBless:false,gale:false,mimicTreasure:false,bossStun:false,age:1,joker:0,gold:200,gauge:120};
+export const conditionDefaults={coreNear:false,coreCrisis:false,auroraEven:false,normalDeck:false,lightningTeam:false,rabbitTeam:false,powerAura:false,speedAura:false,harmonyTeam:false,falseCinderella:false,supportTeam:false,goldOpening:false,appleApproach:false,prism:false,heroMax:false,victoriaCommand:false,madAura:false,adjacentAlly:false,sameRarity:false,teamBuffs:false,mergeEvent:false,sunBless:false,gale:false,mimicTreasure:false,mimicLate:false,bossStun:false,age:1,joker:0,gold:200,gauge:120};
 const nativeConditions={
  gold_dragon:{goldOpening:true},zeke:{coreNear:true,coreCrisis:true},aurora:{auroraEven:true},underdog:{normalDeck:true},lightning_sage:{lightningTeam:true},night_rabbit:{rabbitTeam:true},sunflower:{sun:3},star_boy:{age:0},time_ruler:{age:2},behemoth:{powerAura:true,speedAura:true},harmonious:{harmonyTeam:true},time_magician:{supportTeam:true},doom:{gold:240},cinderella:{falseCinderella:false},joker:{joker:5},toffee_apple:{appleApproach:true},
- sylphid:{gale:true},gumiho:{sameRarity:true},dainichi_nyorai:{teamBuffs:true},blessing_tail:{mergeEvent:true},silent_librarian:{mergeEvent:true},marshmallow:{mergeEvent:true},mimic:{mimicTreasure:true},crystal_dancer:{boss:true,bossStun:true},
+ sylphid:{gale:true},gumiho:{sameRarity:true},dainichi_nyorai:{teamBuffs:true},blessing_tail:{mergeEvent:true},silent_librarian:{mergeEvent:true},marshmallow:{mergeEvent:true},mimic:{mimicLate:true},crystal_dancer:{boss:true,bossStun:true},
 };
 // What a fixed-target damage run cannot value. Shown in each row's details, never added to DPS.
 export const unmeasured={
- mimic:'웨이브 클리어로 얻은 보물 1스택의 공격력과 필살기 골드를 봅니다. 골드는 따로 표시합니다.',
+ mimic:'웨이브 클리어로 얻은 보물 1스택, 또는 장기전 후반의 12스택에서 공격력과 필살기 골드를 봅니다. 골드는 따로 표시합니다. 대표 조건은 12스택입니다.',
  mad_scientist:'"매드사이언티스트 인접" 조건은 받는 동료의 공격력과 공격 속도를 높이고 그 유닛을 침묵시킵니다.',
  victoria:'대열 지휘 오라는 받는 동료 쪽에서 "빅토리아 행·열 지휘" 조건으로 봅니다.',
- skull_dragon:'측정 칸에 혼자 있으면 고립 강화가 켜집니다. "인접 동료 1명"으로 해제 상태를 봅니다. 필살기 뒤에는 시전자와 모든 동료가 웨이브 끝까지 침묵합니다.',
+ skull_dragon:'측정 칸에 혼자 있으면 고립 강화가 켜집니다. "인접 동료 1명"으로 해제 상태를 봅니다. 필살기 뒤에는 시전자와 모든 동료가 10초간 침묵합니다.',
  crystal_dancer:'보스 기절 반격은 "보스 기절 공격" 조건(보스 표적)에서 실제 기절 판정으로 실행합니다.',
  archangel:'성광이 있는 적에게만 1.5배이므로 "성광" 적 상태로 봅니다. 성역의 기절·저주·침묵 해제는 별도 효과입니다.',
  sakura:'폭염부의 기절은 피해에 넣지 않습니다.',
@@ -72,7 +72,7 @@ export function arena(h,opt={},draft={}){
  if(o.sunBless)s.buffs.sunBless=E.EXPANSION_RULES.marshmallow.mergeSeconds;
  delete s.buffs.gale;delete s.buffTotals.gale;
  if(o.gale)s.buffs.gale=E.skillDuration(s,E.EXPANSION_RULES.sylphid.galeSeconds*E.special(s,'sylphid'),'gale');
- if(o.mimicTreasure&&id==='mimic')s.mimicTreasure=1;
+ if(id==='mimic')s.mimicTreasure=o.mimicLate?12:o.mimicTreasure?1:0;
  s.queue=Array.from({length:o.targets},()=>({kind:(o.boss||h.id==='storm_sage')?'boss':'grunt',hp:1e12}));
  for(let i=0,n=s.queue.length;i<n;i++){s.spawnIn=0;E.step(s,.001);}
  s.queue=[{kind:'grunt',hp:1e12}];s.spawnIn=1e8;s.events=[];s.shots=[];s.stats.damage=0;s.stats.byHero={};

@@ -1244,7 +1244,7 @@ export function cast(s,id){
     const cluster=densestTargets(targets,fx.radius);visualTargets=cluster.targets;for(const e of visualTargets){const slowed=e.slowTime>0;damage(s,e,base*fx.factor,id);if(e.hp>0){addStatus(s,e,'exposure',source,id,fx.exposure,fx.seconds);addSlow(s,e,source,fx.slow,fx.seconds);if(slowed)addControl(s,e,'stun',source,id,fx.stun);}marks.set(e.uid,{slowed});}if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:fx.radius};
   }
   else if(type==='skull_breath'){
-    const cluster=densestTargets(targets,fx.radius);visualTargets=cluster.targets;for(const e of visualTargets)damage(s,e,base*fx.factor,id);if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:fx.radius};for(const [index,ally] of s.board.entries())if(ally)silenceUnit(s,index,0,{untilWaveEnd:true});
+    const cluster=densestTargets(targets,fx.radius);visualTargets=cluster.targets;for(const e of visualTargets)damage(s,e,base*fx.factor,id);if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:fx.radius};for(const [index,ally] of s.board.entries())if(ally)silenceUnit(s,index,EXPANSION_RULES.skullDragon.silenceSeconds);
   }
   else if(type==='experiment'){
     const cluster=densestTargets(targets,fx.radius);visualTargets=cluster.targets;for(const e of visualTargets){damage(s,e,base*fx.factor,id);if(e.hp>0){addPoison(s,e,source,id,fx.poison,fx.poisonSeconds,base);addStatus(s,e,'exposure',source,id,fx.exposure,fx.seconds);}}if(cluster.centre)look={blast:pathPoint(cluster.centre.progress),radius:fx.radius};
@@ -1504,7 +1504,7 @@ export function castPreview(s,id){
   }else if(type==='skull_breath'){
     const cluster=densestTargets(targets,fx.radius);
     lines.push(`${crowd(fx.radius,cluster.targets.length)}에게 ${hit(fx.factor)}를 줍니다.`);
-    lines.push('시전자와 모든 동료는 이번 웨이브가 끝날 때까지 침묵합니다.');
+    lines.push(`시전자와 모든 동료는 ${EXPANSION_RULES.skullDragon.silenceSeconds}초간 침묵합니다.`);
   }else if(type==='experiment'){
     const cluster=densestTargets(targets,fx.radius);
     lines.push(`${crowd(fx.radius,cluster.targets.length)}에게 ${hit(fx.factor)}를 줍니다.`);

@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import * as E from '../src/combat/engine.js';
 import {DEFAULT_DECK,HERO} from '../src/content.js';
 import {EXPANSION_IDS} from '../src/expansion-companions.js';
-import {playerAutoPlay,smartAutoPlay} from '../src/smart-auto.js';
+import {playerAutoPlay,smartAutoPlay,ultimateValueFor} from '../src/smart-auto.js';
 
 function close(actual,expected,label='numeric contract',epsilon=1e-8){
   assert.ok(Math.abs(actual-expected)<=epsilon*Math.max(1,Math.abs(expected)),`${label}: ${actual} != ${expected}`);
@@ -183,27 +183,25 @@ test('Succubus fourth hit stuns and slows without moving the target',()=>{
   }
 });
 
-test('Skull Breath silences every current ally through wave end while basic attacks continue',()=>{
+test('Skull Breath silences every current ally for 10 seconds while basic attacks continue',()=>{
   const s=arena([{hero:'skull_dragon',index:12},{hero:'star_boy',index:0}]);
   const [target]=enemiesFor(s,[{}]),u=s.board[12];
   close(E.combatStats(s,u).damage,45*1.5);close(E.combatStats(s,u).radius,92);
   assert.ok(E.move(s,0,11).ok);close(E.combatStats(s,u).damage,45);
   close(E.combatStats(s,u).radius,92);assert.ok(E.move(s,11,0).ok);
   assert.equal(E.silenceState(s,u),null);
-  assert.match(E.castPreview(s,'skull_dragon').lines.at(-1),/웨이브가 끝날 때까지 침묵/);
+  assert.match(E.castPreview(s,'skull_dragon').lines.at(-1),/10초간 침묵/);
   ready(s,'skull_dragon');close(target.maxHp-target.hp,45*1.5*17);
   assert.deepEqual(s.events.filter(e=>e.type==='silence').map(({index,uid,x,y,kind})=>({index,uid,x,y,kind})),
-    [0,12].map(index=>({index,uid:s.board[index].uid,...E.cellPoint(index),kind:'wave'})));
+    [0,12].map(index=>({index,uid:s.board[index].uid,...E.cellPoint(index),kind:'timed'})));
   const restored=E.restore(E.serialize(s));assert.ok(restored);const dragon=restored.board[12];
-  assert.deepEqual(E.silenceState(restored,dragon),{kind:'wave',remaining:Infinity,total:Infinity});
+  assert.deepEqual(E.silenceState(restored,dragon),{kind:'timed',remaining:10,total:10});
   assert.equal(E.cast(restored,'star_boy').kind,'silence');
-  assert.equal(E.castLock(restored,'skull_dragon').reason,'침묵 상태라 필살기를 쓸 수 없습니다.');
+  assert.equal(E.castLock(restored,'skull_dragon').reason,'침묵 상태라 필살기를 쓸 수 없습니다. (10초 남음)');
   dragon.cooldown=0;advance(restored,5);assert.equal(E.unitStunned(dragon),false);assert.ok(dragon.attacks>0);
-  restored.queue=[];restored.enemies=[];E.step(restored,.05);
-  assert.equal(restored.phase,'reward');assert.equal(E.silenceState(restored,dragon),null);
-  assert.equal(E.silenceState(restored,restored.board[0]),null);
-  assert.ok(E.chooseReward(restored,restored.reward[0]).ok);advance(restored,2.4);
-  assert.equal(restored.wave,2);assert.ok(dragon.attacks>0);
+  assert.equal(E.silenceState(restored,dragon)?.kind,'timed');assert.equal(E.castLock(restored,'skull_dragon').kind,'silence');
+  advance(restored,5.2);
+  assert.equal(E.silenceState(restored,dragon),null);assert.equal(E.silenceState(restored,restored.board[0]),null);
   const bad=JSON.parse(E.serialize(s));bad.board[12].waveSilence='true';assert.equal(E.restore(bad),null);
 });
 
@@ -232,7 +230,7 @@ test('Silence immunity emits wards, Sanctuary stun wards remain, and all three c
   for(const i of [0,12,13])assert.equal(E.silenceState(guarded,guarded.board[i]),null);
   assert.equal(guarded.events.filter(e=>e.type==='ward').length,3);
   assert.equal(guarded.board[24].stunWard,1);
-  assert.equal(E.silenceState(guarded,guarded.board[24]).kind,'wave');
+  assert.equal(E.silenceState(guarded,guarded.board[24]).kind,'timed');
   ready(guarded,'cure_master');assert.equal(E.silenceState(guarded,guarded.board[24]),null);
   assert.equal(E.silenceUnit(guarded,24,2),false,'Lemonade immunity');
   for(const hero of ['archangel','jasmine','cure_master']){
@@ -563,5 +561,29 @@ test('original-only decks retain their pre-patch seeded event and state replay',
     }
     hash.update(replayState(s));
     assert.equal(s.phase,'victory');assert.equal(hash.digest('hex'),expected,`seed ${seed}`);
+  }
+});
+
+test('smart auto values the five reworked ultimates by what they actually do',()=>{
+  const value=(s,id)=>{const v=ultimateValueFor(s,id);assert.ok(Number.isFinite(v),id+' value is finite');return v;};
+  // Skull Breath is paid for with the other ultimates it silences: a ready teammate ultimate lowers its value.
+  const alone=arena([{hero:'skull_dragon',index:12}],{deck:['skull_dragon','guardian','star_boy','snow_rabbit','siren']}),
+    team=arena([{hero:'skull_dragon',index:12},{hero:'star_boy',index:0},{hero:'snow_rabbit',index:1}],{deck:['skull_dragon','guardian','star_boy','snow_rabbit','siren']});
+  for(const s of [alone,team]){enemiesFor(s,[{progress:1200},{progress:1210},{progress:1220}]);s.gauge=120;}
+  assert.ok(value(alone,'skull_dragon')>value(team,'skull_dragon'));
+  // Mimic: stacks are worth more waiting than spending while later waves remain; on the last wave nothing is left to wait for.
+  const mimic=wave=>{const s=arena([{hero:'mimic',index:12}]);s.wave=wave;s.mimicTreasure=Math.min(wave,8);enemiesFor(s,[{},{}]);s.gauge=120;s.gold=500;return s;};
+  const early=mimic(8),late=mimic(E.lastWave(mimic(1)));
+  early.mimicTreasure=late.mimicTreasure=8;late.wave=E.lastWave(late);early.wave=Math.max(8,E.lastWave(late)-4);
+  assert.ok(value(late,'mimic')>value(early,'mimic'));
+  // Sylphid: the gale already blowing makes the extension (and the crit gain) smaller, but the doubled hit counts.
+  const wind=arena([{hero:'sylphid',index:12},{hero:'star_boy',index:0}]);enemiesFor(wind,[{},{}]);wind.gauge=120;
+  const calm=value(wind,'sylphid');wind.buffs.gale=E.EXPANSION_RULES.sylphid.galeSeconds;wind.buffTotals.gale=wind.buffs.gale;
+  assert.ok(calm>0&&value(wind,'sylphid')>0);
+  // Scientist and marshmallow aim at a dense crowd: a packed crowd beats the same enemies spread along the road.
+  for(const hero of ['mad_scientist','marshmallow']){
+    const pack=arena([{hero,index:12}]),spread=arena([{hero,index:12}]);
+    enemiesFor(pack,[{progress:1200},{progress:1205},{progress:1210},{progress:1215}]);enemiesFor(spread,[{progress:300},{progress:700},{progress:1100},{progress:1500}]);
+    pack.gauge=spread.gauge=120;assert.ok(value(pack,hero)>value(spread,hero),hero);
   }
 });
