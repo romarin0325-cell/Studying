@@ -198,7 +198,7 @@ test('an oath run and a twin run restore with recomputed mods and reject a bad s
   for(const oaths of [['tough1','tough2'],['nope'],'lowstar']){const bad=JSON.parse(E.serialize(oath));bad.oaths=oaths;assert.equal(E.restore(bad),null);}
   const side=JSON.parse(E.serialize(twin));side.side='up';assert.equal(E.restore(side),null);
   const lineup=JSON.parse(E.serialize(twin));lineup.lineup=['not-a-boss'];assert.equal(E.restore(lineup),null);
-  const legacy=JSON.parse(E.serialize(E.newRun({seed:13})));delete legacy.checkpointRevision;delete legacy.oaths;delete legacy.oathMods;delete legacy.side;delete legacy.lineup;
+  const legacy=JSON.parse(E.serialize(E.newRun({seed:13})));delete legacy.checkpointRevision;legacy.phoenixUsed=legacy.phoenixUses>0;delete legacy.oaths;delete legacy.oathMods;delete legacy.side;delete legacy.lineup;
   const old=E.restore(legacy);assert.ok(old);assert.deepEqual(old.oaths,[]);assert.equal(old.side,null);assert.equal(old.lineup,null);assert.deepEqual(old.oathMods,{});
   const hurt=JSON.parse(E.serialize(oath));hurt.health=21;assert.equal(E.restore(hurt),null);
 });

@@ -383,7 +383,7 @@ test('old in-flight splash shots restore with the new beam widths',()=>{
   for(const hero of ['ancient_soul','marshmallow']){
     const s=arena([{hero,index:14}]),[target,off]=enemiesFor(s,[{progress:863},{progress:890}]);
     const shot=launch(s,s.board[14]);shot.target=target.uid;shot.radius=62;
-    const legacy=JSON.parse(E.serialize(s));delete legacy.checkpointRevision;
+    const legacy=JSON.parse(E.serialize(s));delete legacy.checkpointRevision;legacy.phoenixUsed=legacy.phoenixUses>0;
     const restored=E.restore(legacy);assert.ok(restored);
     assert.equal(restored.shots[0].radius,HERO[hero].radius);
     land(restored,restored.shots[0]);
@@ -422,7 +422,7 @@ test('Mimic Treasure Chest strikes with stacked attack, pays current gold, then 
     assert.equal(s.rng,rng);
   }
   const s=arena([{hero:'mimic',index:12}]);
-  const old=JSON.parse(E.serialize(s));delete old.checkpointRevision;delete old.mimicTreasure;old.mimicGold=10;old.sylphidExtension=4;
+  const old=JSON.parse(E.serialize(s));delete old.checkpointRevision;old.phoenixUsed=old.phoenixUses>0;delete old.mimicTreasure;old.mimicGold=10;old.sylphidExtension=4;
   assert.equal(E.restore(old).mimicTreasure,0);
   for(const stacks of [-1,.5,2]){const bad=JSON.parse(E.serialize(s));bad.mimicTreasure=stacks;assert.equal(E.restore(bad),null);}
 });
@@ -553,7 +553,8 @@ test('original-only decks retain their pre-patch seeded event and state replay',
   // revisions; the summon bag and frost stacks left the format) so combat stays comparable to the frozen baseline.
   const replayState=s=>E.serialize(s).replace('"mimicTreasure":0','"mimicGold":0,"sylphidExtension":0')
     .replace(`"checkpointRevision":${E.CHECKPOINT_REVISION},`,'"balanceRevision":3,"statusRevision":1,')
-    .replace(/("nextId":\d+,)("artifacts")/,'$1"bag":[],$2').replace(/("divineTime":[^,]+,)("rage")/g,'$1"frostStacks":0,"frostTime":0,$2');
+    .replace(/("nextId":\d+,)("artifacts")/,'$1"bag":[],$2').replace(/("divineTime":[^,]+,)("rage")/g,'$1"frostStacks":0,"frostTime":0,$2')
+    .replace(/("surgeWave":[^,]+,)("reserves")/,`$1"phoenixUsed":${s.phoenixUses>0},$2`);
   for(const [seed,deck,expected] of cases){
     const s=E.newRun({seed,deck,artifacts:['guild','twin','ember']}),hash=createHash('sha256');
     assert.deepEqual(s.deck,deck);

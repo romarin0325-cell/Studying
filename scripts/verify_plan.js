@@ -524,9 +524,12 @@ function createPlan(changes, options = {}) {
   }
 
   // The editions copy shared code instead of importing it; scripts/defense-editions.json lists what must stay equal.
-  const editionInput = file => /^(?:defense(?:_public|_expansion)?\/(?:src|tests|scripts|tools)\/|scripts\/defense-editions\.(?:mjs|json)$)/.test(file);
+  const editionInput = file => /^(?:defense(?:_public|_expansion)?\/(?:src|tests|scripts|tools)\/|scripts\/defense-editions\.(?:mjs|json|test\.mjs)$)/.test(file);
   if ((!onlyGame || /^defense(?:_public|_expansion)?$/.test(onlyGame)) && files.some(editionInput)) {
     addStep(plan, makeStep('defense:editions', 'defense', 'Check the files the three Star Garden editions share are still the same', 'node', ['scripts/defense-editions.mjs', '--check']));
+  }
+  if (files.some(file => /^scripts\/defense-editions\.(?:mjs|test\.mjs)$/.test(file))) {
+    addStep(plan, makeStep('defense:editions-tool', 'defense', 'Run the edition checker\'s own tests', 'node', ['--test', 'scripts/defense-editions.test.mjs']));
   }
 
   for (const game of plan.detectedGames) {
@@ -549,7 +552,7 @@ function createPlan(changes, options = {}) {
     ...files.filter(file => file.startsWith('scripts/verify_card_')),
     ...files.filter(file => file === 'scripts/verify_gemini_api_models.js'),
     ...files.filter(file => /^scripts\/(?:build|test)-defense-migrator\.mjs$/.test(file)),
-    ...files.filter(file => /^scripts\/defense-editions\.(?:mjs|json)$/.test(file)),
+    ...files.filter(file => /^scripts\/defense-editions\.(?:mjs|json|test\.mjs)$/.test(file)),
     ...ordinaryDocs,
     ...files.filter(file => file.startsWith('rpg/')),
     '.gitignore',

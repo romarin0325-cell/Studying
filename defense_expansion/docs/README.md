@@ -28,6 +28,7 @@ docs/
 
 ## 2. 규칙·절차 (코드와 같이 고친다)
 
+- 세 판본 공통: [저장 변환 안내](../../defense/docs/SAVE_MIGRATION.md)(단일 HTML 변환 도구, 12개 저장 칸, 전투 체크포인트 변환 위치), [유지보수 검토](../../defense/docs/MAINTENANCE_REVIEW.md), [필살기·특성 문구 규칙](../../defense/docs/SKILL_TEXT_RULES.md). 원본과 공통인 설계 문서는 원본 `defense/docs/`가 기준이다(이 폴더의 같은 이름 문서는 2026-12-02 복사본이며, 확장본 고유 내용만 이 폴더가 기준).
 - [SD_CAST_GUIDE.md](SD_CAST_GUIDE.md): Sol Cast V2 현행 제작 기준, 이전 일괄 교체의 기록, 실제 구조 마스터·화풍 참조, 머리/얼굴 검수와 보존 경로.
 
 - [2026-10-27 확정 밸런스 패치](archive/2026-10-27-BALANCE_FINAL.md): 수치·카오스·사과·보호·문구·측정 도구 반영.

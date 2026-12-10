@@ -3,7 +3,6 @@ import {ULT_BUFF,CINDERELLA,DEATHHAND,FINISHER_DELAY,STARFALL_FACTOR,THUNDER_FAC
 
 // Read the same unexpired statuses for prediction and resolution, without touching the enemy.
 export function ultimateStatus(enemy,time){
-  if(!Array.isArray(enemy.statusEffects))return {burnTime:enemy.burnTime||0,controlTime:Math.max(enemy.controlTime||0,enemy.stun||0,enemy.freeze||0),divine:enemy.divine||0,divineTime:enemy.divineTime||0};
   let burnTime=0,burn=0,stun=0,freeze=0,divine=0,divineTime=0;
   for(const effect of enemy.statusEffects){
     const remaining=effect.until-time;if(remaining<=1e-9)continue;

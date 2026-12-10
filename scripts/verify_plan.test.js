@@ -19,7 +19,7 @@ function ids(plan) {
 
 // Steps of the changed game itself, without the cross-edition Star Garden check.
 function ownSteps(plan) {
-  return plan.steps.filter(step => step.id !== 'defense:editions');
+  return plan.steps.filter(step => !step.id.startsWith('defense:editions'));
 }
 
 function games(plan) {
@@ -37,12 +37,14 @@ test('save migrator inputs rebuild once before the browser contract test across 
 });
 
 test('a change to shared Star Garden code checks that the three editions still match', () => {
-  for (const file of ['scripts/defense-editions.mjs', 'scripts/defense-editions.json', 'defense/src/combat/audio.js', 'defense_public/tests/combat.test.mjs', 'defense_expansion/scripts/simulate.mjs']) {
+  for (const file of ['scripts/defense-editions.mjs', 'scripts/defense-editions.json', 'scripts/defense-editions.test.mjs', 'defense/src/combat/audio.js', 'defense_public/tests/combat.test.mjs', 'defense_expansion/scripts/simulate.mjs']) {
     const plan=createPlan(changes(file));
     assert.equal(plan.steps.filter(s=>s.id==='defense:editions').length,1,file);
     assert.equal(plan.warnings.some(w=>w.includes('No automated test mapped')),false,file);
   }
   assert.equal(createPlan(changes('defense/docs/STAGES.md')).steps.some(s=>s.id==='defense:editions'),false);
+  assert.equal(createPlan(changes('scripts/defense-editions.mjs')).steps.some(s=>s.id==='defense:editions-tool'),true);
+  assert.equal(createPlan(changes('defense/src/combat/audio.js')).steps.some(s=>s.id==='defense:editions-tool'),false);
 });
 
 test('retired Card folders select no checks and raise no unmapped-file warning when deleted', () => {

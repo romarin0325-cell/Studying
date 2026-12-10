@@ -1,6 +1,7 @@
 import {DEATHHAND,FINISHER_DELAY,ULT_BUFF,STARFALL_FACTOR,QUAKE_FACTOR,WINTER_EXPOSURE,BURN,TRAUMA,SNOW_RABBIT,WINTER_COURT,CRUSH,GOLD_DRAGON,WHALE,RUMI_DREAM,QUEEN_TAX,fortuneFactor,executeThresholdFor,CINDERELLA,UNDERDOG,APPLEBOMB,SUNFLOWER,JOKER,REQUIEM,LEMONADE,ARMAGEDDON,VENOM_PLAGUE,THUNDER_FACTOR} from './ultimate-rules.js';
 export {DEATHHAND,FINISHER_DELAY,ULT_BUFF,STARFALL_FACTOR,QUAKE_FACTOR,WINTER_EXPOSURE,BURN,TRAUMA,SNOW_RABBIT,WINTER_COURT,CRUSH,GOLD_DRAGON,WHALE,RUMI_DREAM,QUEEN_TAX,fortuneFactor,executeThresholdFor,CINDERELLA,UNDERDOG,APPLEBOMB,SUNFLOWER,JOKER,REQUIEM,LEMONADE,ARMAGEDDON,VENOM_PLAGUE,THUNDER_FACTOR} from './ultimate-rules.js';
 import {ultimateEffect,ultimateStatus,royalEmpowered,ultimatePayment} from './ultimate-effects.js';
+import {upgradeCheckpoint} from './checkpoint-upgrade.js';
 import { HERO, ARTIFACT, BLESSINGS, BLESSING, validArtifacts, BOSSES, BOSS_ORDER, CHAPTERS, DEFAULT_DECK, VERSION, GRID, MAX_RANK, TIERS, CHALLENGE_WAVES, PREVIOUS_MAIN_STAGES, previousStageHp, routeHp, battleChapter } from '../content.js';
 import { TEAM_SIZE } from '../team-config.js';
 import {oathMods,oathConflict,OATH_WAVES} from '../preview/oath.js';
@@ -79,7 +80,7 @@ export const goldBreathTargets=s=>areaTargets(s,GOLD_DRAGON.radius);
 export const crushRadius=s=>CRUSH.radius*(1+(s.upgrades.behemoth||0)*CRUSH.trainingRadius);
 export const rumiDream=(s,u=bestUnit(s,'rumi'))=>!!u&&u.hero==='rumi'&&u.rank>=RUMI_DREAM.rank;
 export const ACTIVE_SKILLS=Object.freeze({rumi:'echo',siren:'haste',ancient_dragon:'awaken',silver_rabbit:'march',santa:'festive',jasmine:'radiance',time_magician:'trauma',harmonious:'harmony',cinderella:'midnight',frost_witch:'winter',venom:'venom'});
-const buffScale=(s,key)=>s.buffScale?.[key]||1;
+const buffScale=(s,key)=>s.buffScale[key]||1;
 // Core health: 20 in stages and drafts, 7 in the monthly boss rush (one boss leak ends it).
 // Zeke's crisis reads "below half" of that, so a full monthly core is never a crisis.
 export const MONTHLY_HEALTH=7;
@@ -87,7 +88,7 @@ export const coreHealthMax=s=>s.mode==='monthly'?MONTHLY_HEALTH:(s.oathMods?.cor
 export const coreCrisis=s=>s.health<coreHealthMax(s)/2;
 // Zeke's trait: an enemy alive in the last quarter of the path (next to the core) raises his attack by 40%.
 export const zekeFury=s=>s.enemies.some(e=>e.hp>0&&e.progress>=PATH_LENGTH*.75);
-export function activeSkill(s,id){const key=ACTIVE_SKILLS[id],remaining=s.buffs[key]||0;return remaining>0?{key,remaining,total:Math.max(remaining,s.buffTotals?.[key]||remaining)}:null;}
+export function activeSkill(s,id){const key=ACTIVE_SKILLS[id],remaining=s.buffs[key]||0;return remaining>0?{key,remaining,total:Math.max(remaining,s.buffTotals[key]||remaining)}:null;}
 // Running ultimates that refuse a second press: a pure buff would only restart its timer, and the
 // dream form keeps one sequence of phases. Damage-and-buff hybrids
 // (glassfall, gift, goddess, trauma, ice court, crush, venomplague) stay recastable because the hit is the point.
@@ -117,7 +118,7 @@ export function pathPoint(distance){
 export function random(s){let x=s.rng|0;x^=x<<13;x^=x>>>17;x^=x<<5;s.rng=x>>>0;return s.rng/4294967296;}
 // Critical hits (the dawn garden): chance and total damage multiplier, rolled on a stream of their own so the
 // other randomness of a run (summons, rewards, targets) is the same with or without them.
-const critSeed=seed=>((seed>>>0)^0x9e3779b9)>>>0||1;
+export const critSeed=seed=>((seed>>>0)^0x9e3779b9)>>>0||1;
 function cleanCrit(c){return c&&Number.isFinite(c.chance)&&Number.isFinite(c.damage)&&c.chance>0?{chance:clamp(c.chance,0,1),damage:clamp(c.damage,1,10)}:null;}
 function critRoll(s,chance){let x=s.critRng|0;x^=x<<13;x^=x>>>17;x^=x<<5;s.critRng=x>>>0||1;return s.critRng/4294967296<chance;}
 function shuffle(s,values){const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(random(s)*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -161,7 +162,7 @@ export function neighbors(index){const x=index%5,y=Math.floor(index/5);return [x
 // debuffs and removal alike: Thor's judgement and Ash's Armageddon.
 export function invincible(s,index){
   const u=s.board[index];if(!u)return false;
-  if(charging(s,u)||u.hero==='cure_master'||(u.invincible||0)>0)return true;
+  if(charging(s,u)||u.hero==='cure_master'||u.invincible>0)return true;
   return neighbors(index).some(i=>{const n=s.board[i];return n?.hero==='cure_master'&&!n.cursed&&!(n.disabled>0);});
 }
 // Debuff immunity: stuns, seals and curses from enemies or allies. Antropy always has it. Removal is not a debuff,
@@ -171,7 +172,7 @@ export function immune(s,index){
   return u.hero==='antropy'||invincible(s,index);
 }
 const wardHero=(s,i)=>charging(s,s.board[i])?'gold_dragon':invincible(s,i)?'cure_master':'antropy';
-export function stunUnit(s,index,seconds){const u=s.board[index];if(!u||immune(s,index))return;u.disabled=Math.max(u.disabled||0,seconds);}
+export function stunUnit(s,index,seconds){const u=s.board[index];if(!u||immune(s,index))return;u.disabled=Math.max(u.disabled,seconds);}
 export const targetingLocked=id=>id==='avalanche_maid'||id==='flame_sage';
 export const GROUND_BOUNDS=Object.freeze({left:24,right:696,top:72,bottom:734});
 export const skillGoldCost=id=>HERO[id]?.skill.goldCost||0;
@@ -191,7 +192,7 @@ export const jokerChaos=s=>s.jokerColor==='chaos';
 export const jokerReady=s=>!jokerChaos(s)&&s.jokerSeen===JOKER.all;
 export const skillCost=(s,id)=>(id==='joker'&&(jokerChaos(s)||jokerReady(s))?JOKER.chaosCost:HERO[id]?.skill.cost||0)+(s?.oathMods?.skillCost||0);
 export const skillName=(s,id)=>id==='joker'&&(jokerChaos(s)||jokerReady(s))?JOKER_NAMES.chaos:HERO[id]?.skill.name;
-const jokerBit=color=>1<<JOKER.colors.indexOf(color);
+export const jokerBit=color=>1<<JOKER.colors.indexOf(color);
 // The roulette picks a new colour at random among the four it is not showing, so every cast changes the colour.
 export const pickJokerColor=(s,color)=>{const others=JOKER.colors.filter(c=>c!==color);return others[Math.min(others.length-1,Math.floor(random(s)*others.length))];};
 export function personalTrait(s,u,index=s.board.indexOf(u)){
@@ -208,7 +209,7 @@ export function personalTrait(s,u,index=s.board.indexOf(u)){
     const size=seen.size;Object.assign(trait,{key:'lightning',size,active:size>=2,label:size>=2?`번개 연결 ${size}기 · 공격력 +${LIGHTNING_LINK[Math.min(size,5)]*100}%`:'번개 연결 대기'});
     if(size>=2){trait.damageMultiplier=1+LIGHTNING_LINK[Math.min(size,5)];trait.chainRatio=size===2?.70:size===3?.75:.80;trait.extraChain=size>=4?1:0;}
   }else if(u.hero==='star_boy'||u.hero==='time_ruler'){
-    const age=Math.max(0,s.wave-(u.birthWave??s.wave)),star=u.hero==='star_boy';
+    const age=Math.max(0,s.wave-u.birthWave),star=u.hero==='star_boy';
     trait.damageMultiplier=star?(age===0?1.5:age===1?1:.75):(age===0?.75:age===1?1:1.5);
     Object.assign(trait,{key:'wave-age',age,active:age!==1,label:`${star?'별의 주기':'시간의 흐름'} · ${age===0?'등장':age===1?'다음':'이후'} 웨이브 ${Math.round(trait.damageMultiplier*100)}%`});
   }else if(u.hero==='aurora'){
@@ -274,7 +275,6 @@ export function trainingBonus(id,level){
 }
 // Base-power comparison excludes rank, relics and temporary buffs; it never
 // claims a compounding +25% increase over the previous upgrade.
-export const trainingPower=(id,level)=>Number((HERO[id].damage*(1+level*TRAINING_STEP)).toFixed(2));
 const pctText=v=>`${Number((v*100).toFixed(1))}%`,secText=v=>`${Number(v.toFixed(1))}초`;
 // Numbers in the hero sheet text that grow with enhancement milestones (special): [as written for a 1-star unit, current value].
 // Ultimate durations, control times and ultimate slows grow too.
@@ -342,23 +342,9 @@ export function unitEconomy(s,u){
 export const gaugeCap=s=>s.gaugeMax;
 function addGauge(s,value){s.gauge=clamp(s.gauge+value,0,gaugeCap(s));}
 function giveGold(s,value,source){s.gold+=value;s.stats.income[source]=(s.stats.income[source]||0)+value;}
-const statusTypes=['poison','burn','exposure','stun','freeze','divine'];
+export const statusTypes=['poison','burn','exposure','stun','freeze','divine'];
 const sourceKey=(kind,hero,uid)=>`${kind}:${hero}:${uid}`;
-function legacyStatuses(s,e){
-  const effects=[];
-  const legacy=(type,amount,duration,owner=null,power)=>{
-    if(amount>0&&duration>0)effects.push({type,source:`legacy:${type}`,owner,amount,until:s.time+duration,...(power===undefined?{}:{power})});
-  };
-  legacy('exposure',Math.min(DAMAGE_TAKEN_CAP,e.exposed||0),e.exposeTime);
-  legacy('burn',e.burn,e.burnTime,e.burnOwner||'flame_sage');
-  // Old poison was a Mushroom-only effect. Preserve that remaining DPS once;
-  // future applications use the actual caster's complete attack snapshot.
-  legacy('poison',Math.min(POISON_CAP,e.poison||0),e.poisonTime,'mushroom_king',HERO.mushroom_king.damage*(s.meta?.mushroom_king?.power||1)*(1+(s.relicAttack||0)));
-  legacy('stun',1,e.stun);legacy('freeze',1,e.freeze||0);
-  legacy('divine',Math.min(DIVINE_CAP,e.divine||0),e.divineTime);
-  return effects;
-}
-function syncStatuses(s,e,at=s.time){
+export function syncStatuses(s,e,at=s.time){
   e.statusEffects=e.statusEffects.filter(effect=>effect.until-at>1e-9);
   e.exposed=0;e.exposeTime=0;e.burn=0;e.burnTime=0;e.burnOwner=null;e.burnCrit=undefined;
   e.poison=0;e.poisonTime=0;e.divine=0;e.divineTime=0;e.stun=0;e.freeze=0;
@@ -438,9 +424,9 @@ function addControl(s,e,type,source,owner,duration){
   if(auraMods(s,e).control.has(type))return;
   if(e.boss&&!source.startsWith('interrupt:')){
     const ult=source.startsWith('skill:');
-    if(!ult&&(e.ccImmune||0)-s.time>1e-9)return;
-    duration*=BOSS_CONTROL_SCALE*(ult&&(e.ultControl||0)-s.time>1e-9?ULT_CONTROL_REPEAT:1);
-    e.ccImmune=Math.max(e.ccImmune||0,s.time+duration+BOSS_CONTROL_IMMUNITY);if(ult)e.ultControl=s.time+duration+BOSS_CONTROL_IMMUNITY;
+    if(!ult&&e.ccImmune-s.time>1e-9)return;
+    duration*=BOSS_CONTROL_SCALE*(ult&&e.ultControl-s.time>1e-9?ULT_CONTROL_REPEAT:1);
+    e.ccImmune=Math.max(e.ccImmune,s.time+duration+BOSS_CONTROL_IMMUNITY);if(ult)e.ultControl=s.time+duration+BOSS_CONTROL_IMMUNITY;
   }
   addStatus(s,e,type,source,owner,1,duration);
 }
@@ -448,8 +434,8 @@ function pushBack(e,distance){e.progress=Math.max(0,e.progress-distance*(e.boss?
 function makeUnit(s,hero,rank=1){return {uid:s.nextId++,hero,rank,...(hero==='miracle_larva'?{form:'miracle_larva'}:{}),cooldown:.25,windup:0,target:null,attacks:0,pose:0,born:s.time,birthWave:s.wave+(['reward','intermission'].includes(s.phase)?1:0),harvest:12,disabled:0,invincible:0,facing:'down',aim:Math.PI/2,idleFor:0,priority:targetingLocked(hero)?'random':HERO[hero].bossDamage||HERO[hero].bossPriority?'boss':'first'};}
 export function closedCell(s,i){return !!s?.oathMods?.closed?.includes(i);}
 export function rankCap(s){return Math.min(MAX_RANK,s?.oathMods?.rankCap??MAX_RANK);}
-export function moveWait(s){return s?.phase==='combat'&&s?.oathMods?.moveCooldown?Math.max(0,s.moveCooldown||0):0;}
-export function castSpent(s,id){return !!(s?.oathMods?.oncePerWave&&s.castWave?.includes(id));}
+export function moveWait(s){return s?.phase==='combat'&&s?.oathMods?.moveCooldown?Math.max(0,s.moveCooldown):0;}
+export function castSpent(s,id){return !!(s?.oathMods?.oncePerWave&&s.castWave.includes(id));}
 function freeCell(s){const order=[17,12,16,18,11,13,7,6,8,21,23,2,10,14,20,24,1,3,5,9,15,19,0,4,22];return order.find(i=>!s.board[i]&&!closedCell(s,i))??-1;}
 function place(s,id,rank=1,index=-1){rank=Math.min(rank,rankCap(s));const slot=Number.isInteger(index)&&index>=0&&index<25&&!s.board[index]&&!closedCell(s,index)?index:freeCell(s);if(slot<0)return -1;s.board[slot]=makeUnit(s,id,rank);syncTimeRuler(s);event(s,'summon',{index:slot,hero:id,rank});return slot;}
 
@@ -458,7 +444,7 @@ export function newRun({deck=DEFAULT_DECK,chapter=0,legacyMainStage,seed=Date.no
   const levels=Object.fromEntries(arts.filter(id=>Number.isInteger(relicLevels?.[id])&&relicLevels[id]>=1&&relicLevels[id]<=999).map(id=>[id,relicLevels[id]]));
   const s={version:VERSION,checkpointRevision:CHECKPOINT_REVISION,seed:seed>>>0,rng:(seed>>>0)||1,deck:chosen,chapter:clamp(chapter|0,0,chapterLimit(mode)-1),phase:'combat',wave:1,time:0,waveTime:0,
     board:Array(25).fill(null),enemies:[],shots:[],finishers:[],volleys:[],zones:[],events:[],critRevision:2,crit:cleanCrit(crit),critRng:critSeed(seed),bombs:[],sunlight:0,jokerColor:'red',jokerSeen:1,gold:70+Math.max(0,startGold|0),gauge:90,gaugeMax:Math.max(GAUGE_MAX,gaugeMax|0),health:20,summons:0,paidSummons:0,freeSummons:3,nextId:1,artifacts:arts,upgrades:Object.fromEntries(chosen.map(x=>[x,0])),meta,relicAttack,relicLevels:levels,mode,boon,tier:TIERS[tier]?tier:'easy',met:Math.max(1,Math.min(BOSS_ORDER.length,met|0)),
-    buffs:{},buffTotals:{},buffScale:{},buffSpotlight:{},goldCharge:null,queue:[],spawnIn:0,breakTime:0,reward:null,endless:false,telegraph:null,settlement:null,trainingDiscount:0,globalAttack:0,surgeWave:0,phoenixUsed:false,reserves:[],blessings:[],waveTotal:0,timeRulerUid:null,edictWave:0,phoenixUses:0,sandStore:0,amuletUsed:0,toffeeBlooms:0,appleBase:0,
+    buffs:{},buffTotals:{},buffScale:{},buffSpotlight:{},goldCharge:null,queue:[],spawnIn:0,breakTime:0,reward:null,endless:false,telegraph:null,settlement:null,trainingDiscount:0,globalAttack:0,surgeWave:0,reserves:[],blessings:[],waveTotal:0,timeRulerUid:null,edictWave:0,phoenixUses:0,sandStore:0,amuletUsed:0,toffeeBlooms:0,appleBase:0,
     stats:{kills:0,merges:0,summons:0,skills:0,damage:0,income:{},byHero:{},leaks:0},tutorial:0,won:false};
   if(legacyMainStage!==undefined)s.legacyMainStage=legacyMainStage;
   s.oaths=Array.isArray(oaths)?[...oaths]:[];s.oathMods=oathMods(s.oaths);s.side=side??null;s.lineup=Array.isArray(lineup)?[...lineup]:null;
@@ -495,7 +481,7 @@ export function move(s,from,to){
     if(refund)giveGold(s,refund,'합성 환급');
     const unit=makeUnit(s,id,rank);if(id==='miracle_larva')unit.form='miracle_cocoon';unit.priority=targetingLocked(id)?'random':(b.hero==='rumi'?a:b).priority;unit.cooldown=.06;unit.mergedWave=s.wave+(['reward','intermission'].includes(s.phase)?1:0);s.board[to]=unit;s.board[from]=null;syncTimeRuler(s);
     if(a.hero==='mushroom_king'||b.hero==='mushroom_king')for(const e of s.enemies)addPoison(s,e,sourceKey('merge',id,unit.uid),id,2,8,power(s,unit));
-    s.stats.merges++;if(!s.oathMods?.noMergeStar){const gain=MERGE_STARLIGHT+(has(s,'hourglass')?RV.hourglass.starlight*relicScaleIn(s,'hourglass'):0);if(has(s,'hourglass'))s.sandStore=Math.min(RV.hourglass.store,(s.sandStore||0)+Math.max(0,s.gauge+gain-gaugeCap(s)));addGauge(s,gain);}s.tutorial=Math.max(s.tutorial,2);
+    s.stats.merges++;if(!s.oathMods?.noMergeStar){const gain=MERGE_STARLIGHT+(has(s,'hourglass')?RV.hourglass.starlight*relicScaleIn(s,'hourglass'):0);if(has(s,'hourglass'))s.sandStore=Math.min(RV.hourglass.store,s.sandStore+Math.max(0,s.gauge+gain-gaugeCap(s)));addGauge(s,gain);}s.tutorial=Math.max(s.tutorial,2);
     event(s,'merge',{from,to,hero:id,rank,refund});return {ok:true,merged:true,index:to,refund};
   }
   if(s.phase==='combat'&&s.oathMods?.moveCooldown&&s.moveCooldown>0)return {ok:false,reason:`굳은 발걸음: ${Math.ceil(s.moveCooldown)}초 뒤에 옮길 수 있습니다.`,wait:s.moveCooldown};
@@ -637,7 +623,7 @@ function damage(s,e,value,hero,{dot=false,recordMirror=true,instant=false,status
   if(!e||e.hp<=0)return 0;
   syncStatuses(s,e,statusAt);syncSlows(s,e,statusAt);
   const aura=auraMods(s,e),own=e.boss?BOSSES[e.boss]:null;
-  let amount=instant?e.hp+(e.shield||0):flat?value:value*(1+e.takenBonus*aura.exposeScale)*(aura.dotScale[dotType]||1)*(basic?own?.basicScale||1:1)*(e.boss?(HERO[hero]?.bossDamage||1):1)*(e.boss&&has(s,'lens')?1+RV.lens.boss*relicScaleIn(s,'lens'):1)*(e.boss&&has(s,'royal_seal')?1+RV.royal_seal.boss*relicScaleIn(s,'royal_seal'):1)*(e.slowTime>0&&has(s,'frost')?1+RV.frost.slowed*relicScaleIn(s,'frost'):1)*(has(s,'amulet')&&e.progress>=PATH_LENGTH*2/3?1+RV.amulet.near*relicScaleIn(s,'amulet'):1)*(has(s,'chalice')&&e.burn>0&&e.poison>=RV.chalice.poison?1+RV.chalice.taken*relicScaleIn(s,'chalice'):1)*(1+(e.dawn||0));
+  let amount=instant?e.hp+e.shield:flat?value:value*(1+e.takenBonus*aura.exposeScale)*(aura.dotScale[dotType]||1)*(basic?own?.basicScale||1:1)*(e.boss?(HERO[hero]?.bossDamage||1):1)*(e.boss&&has(s,'lens')?1+RV.lens.boss*relicScaleIn(s,'lens'):1)*(e.boss&&has(s,'royal_seal')?1+RV.royal_seal.boss*relicScaleIn(s,'royal_seal'):1)*(e.slowTime>0&&has(s,'frost')?1+RV.frost.slowed*relicScaleIn(s,'frost'):1)*(has(s,'amulet')&&e.progress>=PATH_LENGTH*2/3?1+RV.amulet.near*relicScaleIn(s,'amulet'):1)*(has(s,'chalice')&&e.burn>0&&e.poison>=RV.chalice.poison?1+RV.chalice.taken*relicScaleIn(s,'chalice'):1)*(1+(e.dawn||0));
   if(!instant&&!flat){
     if(e.rage>0&&!dot)amount*=.75;
     if((dotType==='burn'||dotType==='poison')&&s.buffs.venom>0)amount*=1+VENOM_PLAGUE.amp;
@@ -646,11 +632,11 @@ function damage(s,e,value,hero,{dot=false,recordMirror=true,instant=false,status
   let critical=false;
   const criticalStats=crit===undefined?(castCrits.get(s)||s.crit):crit;
   if(criticalStats&&!instant&&!flat&&critRoll(s,criticalStats.chance)){amount*=criticalStats.damage;critical=true;}
-  const absorbed=Math.min(e.shield||0,amount);e.shield=Math.max(0,(e.shield||0)-absorbed);
+  const absorbed=Math.min(e.shield,amount);e.shield=Math.max(0,e.shield-absorbed);
   const actual=Math.min(e.hp,amount-absorbed)+absorbed;e.hp-=amount-absorbed;e.hit=.13;s.stats.damage+=actual;s.stats.byHero[hero]=(s.stats.byHero[hero]||0)+actual;
   // No mirror detonation can feed another recording, even when several marks
   // resolve in this frame. Ordinary resolved damage includes shield absorption.
-  if(recordMirror)for(const f of s.finishers||[])if(f.kind==='mirror'&&f.target===e.uid&&f.life>0)f.stored+=actual;
+  if(recordMirror)for(const f of s.finishers)if(f.kind==='mirror'&&f.target===e.uid&&f.life>0)f.stored+=actual;
   if(!dot&&!instant)event(s,'hit',{uid:e.uid,...pathPoint(e.progress),damage:Math.round(amount),hero,big:amount>100||!!e.boss,...(critical?{crit:true}:{})});
   if(e.hp<=0){
     s.stats.kills++;const gold=e.boss?BOSS_GOLD:e.kind==='armor'?3:2;giveGold(s,gold,'격파');
@@ -669,7 +655,7 @@ function normalHit(s,e,value,shot,options={},seen){
   if(shot.hero==='storm_sage'&&shot.proc!==false&&e.hp>0&&!e.boss&&e.kind!=='boss'&&!seen.has(e.uid)){
     seen.add(e.uid);
     if(!deathWarded(s,e)&&random(s)<stormExecuteChance(s,shot.rank)){
-      const shieldDamage=e.shield||0,actual=damage(s,e,0,shot.hero,{instant:true});
+      const shieldDamage=e.shield,actual=damage(s,e,0,shot.hero,{instant:true});
       event(s,'instantKill',{uid:e.uid,hero:shot.hero,...pathPoint(e.progress),damage:actual,shieldDamage});return actual;
     }
   }
@@ -763,7 +749,7 @@ function applyHit(s,shot){
   if(type==='burn')for(const t of area)addStatus(s,t,'burn',sourceKey('attack',hero.id,shot.uid),hero.id,amount*BURN.attack,BURN.attackSeconds,undefined,shot.crit);
   if(type==='venom'&&shot.proc!==false){const src=sourceKey('attack',hero.id,shot.uid);for(const t of area){addPoison(s,t,src,hero.id,1,7,amount,shot.crit);addStatus(s,t,'burn',src,hero.id,amount*BURN.attack,BURN.attackSeconds,undefined,shot.crit);}}
   if(type==='joker'&&shot.proc!==false){
-    const color=s.jokerColor||'red',src=sourceKey('attack',hero.id,shot.uid);
+    const color=s.jokerColor,src=sourceKey('attack',hero.id,shot.uid);
     for(const t of area){
       if(color==='red'||jokerChaos(s))addStatus(s,t,'burn',src,hero.id,amount*JOKER.burn,BURN.attackSeconds,undefined,shot.crit);
       if(color==='blue'||jokerChaos(s))addSlow(s,t,src,JOKER.slow,2.4);
@@ -896,7 +882,7 @@ function debuffCount(s,e){
     if((e.poison||0)>0&&(e.poisonTime||0)>0)n++;
     if((e.stun||0)>0)n++;
     if((e.freeze||0)>0)n++;
-    if((e.divine||0)>0&&(e.divineTime||0)>0)n++;
+    if(e.divine>0&&e.divineTime>0)n++;
     if((e.slow||0)>0&&(e.slowTime||0)>0)n++;
     return n;
   }
@@ -914,15 +900,15 @@ function reductionTarget(s,u){
   for(let i=0;i<s.board.length;i++){const ally=s.board[i];if(!ally||ally.uid===u.uid)continue;if(!pick||ally.rank<pick.ally.rank||ally.rank===pick.ally.rank&&ally.uid<pick.ally.uid)pick={ally,i};}
   return pick;
 }
-function appleSource(s){return s.board.filter(a=>a?.hero==='toffee_apple').sort((a,b)=>b.rank-a.rank)[0];}
+export function appleSource(s){return s.board.filter(a=>a?.hero==='toffee_apple').sort((a,b)=>b.rank-a.rank)[0];}
 function rememberAppleBase(s,u){
   if(u)s.appleBase=combatStats(s,u).damage/toffeeBloomMult(s);
-  else if(!(s.appleBase>0)&&s.bombs?.length)s.appleBase=s.bombs[0].damage/APPLEBOMB.factor/toffeeBloomMult(s);
+  else if(!(s.appleBase>0)&&s.bombs.length)s.appleBase=s.bombs[0].damage/APPLEBOMB.factor/toffeeBloomMult(s);
 }
 // Shared combat power already includes the wave bloom. Waiting apples store that result,
 // not a second copy of the 30% stacks, and keep the last base if no Toffee remains.
 function refreshAppleBombs(s){
-  if(!s.bombs?.length)return;
+  if(!s.bombs.length)return;
   const u=appleSource(s);
   rememberAppleBase(s,u);if(!(s.appleBase>0))return;
   const amount=s.appleBase*toffeeBloomMult(s)*APPLEBOMB.factor,crit=u?unitCrit(s,u):null;
@@ -930,7 +916,7 @@ function refreshAppleBombs(s){
 }
 // Pick an individual, not a hero type. Board order resolves equal live attack power.
 // Each global buff records this uid at cast time so its own power boost cannot change the winner.
-function spotlightTarget(s){
+export function spotlightTarget(s){
   let best=null;
   for(let i=0;i<s.board.length;i++){
     const u=s.board[i];if(!u)continue;
@@ -940,7 +926,7 @@ function spotlightTarget(s){
   return best?.unit??null;
 }
 function spotlightBuffFactor(s,key,u){
-  const target=s.buffSpotlight?.[key];
+  const target=s.buffSpotlight[key];
   if(!has(s,'spotlight')||target===undefined)return 1;
   return u.uid===target?1+RV.spotlight.top*relicScaleIn(s,'spotlight'):RV.spotlight.rest;
 }
@@ -951,14 +937,14 @@ function skillPayment(s,id){
 // Resolve numerical effects once through the same definition in both consumers.
 function resolvedUltimate(s,u,{gauge=s.gauge,gold=s.gold}={}){
   return ultimateEffect(HERO[u.hero].skill.type,{control:special(s,u.hero),scale:rankControl(u.rank),
-    training:s.upgrades[u.hero]||0,gold,gauge,sunlight:s.sunlight||0,crisis:coreCrisis(s),chaos:jokerChaos(s)||jokerReady(s),
+    training:s.upgrades[u.hero]||0,gold,gauge,sunlight:s.sunlight,crisis:coreCrisis(s),chaos:jokerChaos(s)||jokerReady(s),
     duration:(seconds,key)=>skillDuration(s,seconds*special(s,u.hero),key)});
 }
 export function cast(s,id){
   if(s.phase!=='combat'||!s.enemies.some(e=>e.hp>0))return {ok:false,reason:'적이 나타나면 사용할 수 있습니다.'};
   const u=bestUnit(s,id),hero=HERO[id];if(!u||!s.deck.includes(id))return {ok:false,reason:'전장에 이 영웅이 있어야 합니다.'};
   const lock=castLock(s,id);if(lock)return {ok:false,kind:lock.kind,reason:lock.reason||(lock.kind==='dream'?'꿈의 형태가 아직 이어지고 있습니다.':`${hero.skill.name}이(가) 지속 중입니다. (${Math.ceil(lock.remaining)}초 남음)`)};
-  if(hero.skill.type==='applebomb'&&(s.bombs||[]).length>=APPLEBOMB.max)return {ok:false,reason:'폭탄이 가득 찼습니다.'};
+  if(hero.skill.type==='applebomb'&&s.bombs.length>=APPLEBOMB.max)return {ok:false,reason:'폭탄이 가득 찼습니다.'};
   const goldCost=skillGoldCost(id);if(s.gold<goldCost)return {ok:false,reason:`골드가 부족합니다. (${goldCost} 필요)`};
   const cost=skillCost(s,id),name=skillName(s,id);
   if(s.gauge<cost)return {ok:false,reason:`별빛이 부족합니다. (${cost} 필요)`};
@@ -1066,12 +1052,12 @@ export function cast(s,id){
     if(jokerChaos(s)){look={chaos:true};strike(fx.factor);}
     else if(jokerReady(s)){
       look={chaos:true};strike(fx.factor);
-      const from=s.jokerColor||'red';s.jokerColor='chaos';
+      const from=s.jokerColor;s.jokerColor='chaos';
       event(s,'jokerColor',{from,color:'chaos',points:points()});
     }else{
       strike(fx.factor);
-      const from=s.jokerColor||'red',color=pickJokerColor(s,from);
-      s.jokerSeen=(s.jokerSeen||1)|jokerBit(from)|jokerBit(color);
+      const from=s.jokerColor,color=pickJokerColor(s,from);
+      s.jokerSeen=s.jokerSeen|jokerBit(from)|jokerBit(color);
       s.jokerColor=color;
       event(s,'jokerColor',{from,color,points:points()});
     }
@@ -1116,7 +1102,7 @@ export function cast(s,id){
   }
   for(const delayed of [...s.finishers,...s.volleys,...s.bombs])if(delayed.uid>=castStart)delayed.crit=castCrits.get(s);
   const support=!dream&&['echo','haste','awaken','march','gift','trauma','harmony','lemonade','miracle_eclose'].includes(type);
-  const key=ACTIVE_SKILLS[id];if(key&&!dream){s.buffTotals[key]=s.buffs[key];if(!s.buffScale)s.buffScale={};s.buffScale[key]=scale;if(Object.hasOwn(ULT_BUFF,key)){s.buffSpotlight??={};if(buffTarget!==null)s.buffSpotlight[key]=buffTarget;else delete s.buffSpotlight[key];}}
+  const key=ACTIVE_SKILLS[id];if(key&&!dream){s.buffTotals[key]=s.buffs[key];s.buffScale[key]=scale;if(Object.hasOwn(ULT_BUFF,key)){if(buffTarget!==null)s.buffSpotlight[key]=buffTarget;else delete s.buffSpotlight[key];}}
   const points=support?s.board.flatMap((ally,index)=>ally&&(type!=='trauma'||ally.hero==='time_magician')?[{...cellPoint(index),uid:ally.uid}]:[]):visualTargets.map(e=>({...pathPoint(e.progress),uid:e.uid,from:before.get(e.uid),...marks.get(e.uid)}));
   castCrits.delete(s);event(s,'skill',{hero:id,name:dream?RUMI_DREAM.name:name,kind:dream?'dream':type,rank:u.rank,goldCost,origin:cellPoint(s.board.indexOf(u)),support,locked:['royal','starfall','mirror'].includes(type),targets:points,...(gift!==undefined?{gift}:{}),...look});return {ok:true};
 }
@@ -1151,7 +1137,7 @@ export function castPreview(s,id){
   // activePoison after expired effects are dropped.
   const poisonNow=e=>selectPoison(e.statusEffects.filter(effect=>effect.until-s.time>1e-9));
   const burnPerSecond=num(base*fx.burn*(has(s,'ember')?1+RV.ember.burn*relicScaleIn(s,'ember'):1));
-  const repeat=e=>!!e.boss&&(e.ultControl||0)-s.time>1e-9;
+  const repeat=e=>!!e.boss&&e.ultControl-s.time>1e-9;
 
   // One wording per effect, the same words as the companion texts: damage is the live number (no multiplier),
   // statuses read "N초간 …", and a boss on the field shows its own control right after the value (halved, and
@@ -1285,12 +1271,12 @@ export function castPreview(s,id){
     const n=fx.sunlight;
     lines.push(`햇빛 ${n}중첩을 모두 소모해 적 전체에게 ${hit(fx.factor)}를 줍니다.`);
   }else if(type==='roulette'){
-    const color=s.jokerColor||'red';
+    const color=s.jokerColor;
     if(jokerChaos(s))lines.push(`적 전체에게 ${hit(fx.factor)}를 줍니다(카오스 유지).`);
     else if(jokerReady(s))lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 카오스가 되어, 이후 기본 공격 시 5가지 디버프를 모두 부여합니다.`);
     else lines.push(`적 전체에게 ${hit(fx.factor)}를 주고 ${JOKER_NAMES[color].split(' · ')[0]}을 뺀 네 색 중 하나로 무작위로 바꿉니다.`);
   }else if(type==='applebomb'){
-    lines.push(`경로 위 무작위 위치에 사과 폭탄을 설치합니다(지금 ${(s.bombs||[]).length}/${APPLEBOMB.max}개).`);
+    lines.push(`경로 위 무작위 위치에 사과 폭탄을 설치합니다(지금 ${s.bombs.length}/${APPLEBOMB.max}개).`);
     lines.push(`적이 다가오면 폭발해 반경 ${fx.radius} 범위에 ${hit(fx.factor)}를 줍니다.`);
     lines.push(`시전한 토피애플이 ${fx.allyStun}초간 기절합니다.`);
   }else if(type==='requiem'){
@@ -1373,7 +1359,7 @@ function bossStep(s,e,dt){
   // Thor, once per appearance at the path midpoint: three random columns, telegraphed 3.5 s, lit cells stunned 3 s.
   // A stun on Thor during that channel cancels it (tickEnemyStatuses).
   if(boss.judgement&&!e.judged&&e.progress>=PATH_LENGTH*.5){
-    e.channel=3.5;e.judging=true;e.channelHp=e.hp+(e.shield||0);
+    e.channel=3.5;e.judging=true;e.channelHp=e.hp+e.shield;
     s.telegraph={uid:e.uid,pattern:'thunder',text:boss.judgement,cells:bossCells(s,'thunder'),ends:s.time+3.5,total:3.5};event(s,'warning',{text:boss.judgement,cells:s.telegraph.cells,pattern:'thunder'});return;
   }
   e.skillIn-=dt*(s.oathMods?.bossHaste||1);if(e.skillIn>0)return;
@@ -1388,7 +1374,7 @@ function bossStep(s,e,dt){
     if(immune(s,i)){event(s,'ward',{...cellPoint(i),hero:wardHero(s,i)});return;}
     s.board[i].cursed=true;event(s,'curse',{index:i,hero:s.board[i].hero,...cellPoint(i)});return;
   }
-  const time=TELEGRAPH_TIME[pattern]||2.6;e.channel=time;e.channelHp=e.hp+(e.shield||0);
+  const time=TELEGRAPH_TIME[pattern]||2.6;e.channel=time;e.channelHp=e.hp+e.shield;
   const text=boss.warnings?.[pattern]||boss.warning,cells=bossCells(s,pattern);
   s.telegraph={uid:e.uid,pattern,text,cells,ends:s.time+time,total:time};event(s,'warning',{text,cells,pattern});
 }
@@ -1399,7 +1385,7 @@ function completeWave(s){
   if(has(s,'feather'))giveGold(s,Math.round(Math.min(RV.feather.cap,RV.feather.base+RV.feather.perWave*s.wave)*relicScaleIn(s,'feather')),'첫새벽의 깃털');
   if(has(s,'royal_crown'))giveGold(s,Math.round(RV.royal_crown.gold*relicScaleIn(s,'royal_crown')),'로열 크라운');
   s.settlement=payout;s.amuletUsed=0;addGauge(s,8);if(s.oathMods?.carry!==undefined)s.gauge=Math.min(s.gauge,s.oathMods.carry);s.shots=[];s.finishers=[];s.volleys=[];s.zones=[];s.telegraph=null;s.goldCharge=null;
-  if((s.sunlight||0)<SUNFLOWER.max&&s.board.some(u=>u?.hero==='sunflower')){s.sunlight=(s.sunlight||0)+1;event(s,'sunCharge',{sunlight:s.sunlight,points:s.board.flatMap((u,i)=>u?.hero==='sunflower'?[cellPoint(i)]:[])});}
+  if(s.sunlight<SUNFLOWER.max&&s.board.some(u=>u?.hero==='sunflower')){s.sunlight++;event(s,'sunCharge',{sunlight:s.sunlight,points:s.board.flatMap((u,i)=>u?.hero==='sunflower'?[cellPoint(i)]:[])});}
   event(s,'clear',{wave:s.wave,...payout});
   if(s.wave===lastWave(s)&&!s.endless){s.reward=null;s.phase='victory';s.won=true;return;}
   s.reward=shuffle(s,BLESSINGS.map(b=>b.id)).slice(0,3);s.phase='reward';
@@ -1473,7 +1459,7 @@ export function step(s,dt){
     if(e.rage>0)e.rage=Math.max(0,e.rage-dt);
     if(e.progress>=PATH_LENGTH&&e.hp>0){
       // Returning Dawn: once per run the boss walks back to the middle of the path and takes more damage from then on.
-      if((e.boss||e.kind==='boss')&&has(s,'phoenix')&&(s.phoenixUses||0)<RV.phoenix.uses){s.phoenixUses=(s.phoenixUses||0)+1;s.phoenixUsed=true;e.progress=PATH_LENGTH/2;e.dawn=RV.phoenix.taken*relicScaleIn(s,'phoenix');event(s,'phoenix');}
+      if((e.boss||e.kind==='boss')&&has(s,'phoenix')&&s.phoenixUses<RV.phoenix.uses){s.phoenixUses++;e.progress=PATH_LENGTH/2;e.dawn=RV.phoenix.taken*relicScaleIn(s,'phoenix');event(s,'phoenix');}
       else{e.hp=0;s.health-=(e.boss?7:e.kind==='armor'?2:1)*(has(s,'royal_crown')?RV.royal_crown.core:1);s.stats.leaks=(s.stats.leaks||0)+1;event(s,'leak',{boss:e.boss,health:s.health});if(has(s,'amulet'))addGauge(s,RV.amulet.starlight*relicScaleIn(s,'amulet'));}
     }
   }
@@ -1586,99 +1572,6 @@ export function serialize(s){const {events,...value}=s;return JSON.stringify(val
 // upgradeCheckpoint, which keeps the run where it was (wave, HP, wallet, board, pending strikes) and writes what older
 // engines did not, then the same validation runs. A higher revision is a future format and is refused.
 export const CHECKPOINT_REVISION=1;
-function upgradeCheckpoint(s){
-  // Older engines wrote statusRevision 1 and balanceRevision 2 or 3; anything else is not a Star Garden checkpoint.
-  if(s.statusRevision!==undefined&&s.statusRevision!==1||s.balanceRevision!==undefined&&s.balanceRevision!==2&&s.balanceRevision!==3)return false;
-  const legacyStatus=s.statusRevision===undefined,unscaledBosses=s.balanceRevision===undefined;
-  delete s.statusRevision;delete s.balanceRevision;
-  // Retired: the summon bag (summons sample the deck), the clock relic's bank and the Queen's tax buff.
-  if(s.bag!==undefined){if(!Array.isArray(s.bag)||s.bag.length>6||new Set(s.bag).size!==s.bag.length||s.bag.some(h=>!s.deck.includes(h)))return false;delete s.bag;}
-  delete s.clockBank;
-  if(s.finishers===undefined)s.finishers=[];
-  if(s.volleys===undefined)s.volleys=[];
-  if(s.goldCharge===undefined)s.goldCharge=null;
-  if(s.buffTotals===undefined)s.buffTotals={...s.buffs};
-  if(s.buffScale===undefined)s.buffScale={};
-  if(s.buffSpotlight===undefined)s.buffSpotlight={};
-  for(const o of [s.buffs,s.buffTotals,s.buffScale])if(o&&o.tax!==undefined)delete o.tax;
-  if(s.edictWave===undefined)s.edictWave=0;
-  if(s.sunlight===undefined)s.sunlight=0;if(s.jokerColor===undefined)s.jokerColor='red';
-  // Older saves can prove only the initial red and the currently displayed colour.
-  if(s.jokerSeen===undefined){if(jokerChaos(s))return false;s.jokerSeen=1|jokerBit(s.jokerColor);}
-  if(s.bombs===undefined)s.bombs=[];if(s.sandStore===undefined)s.sandStore=0;if(s.amuletUsed===undefined)s.amuletUsed=0;
-  if(s.gaugeMax===undefined)s.gaugeMax=GAUGE_MAX;
-  for(const e of s.enemies)if(e){
-    for(const key of ['divine','divineTime','rage','shield','ccImmune','frostLock','dawn','ultControl'])if(e[key]===undefined)e[key]=0;
-    // Frost stacks were retired by the stat renewal; an in-progress run drops them.
-    if(Array.isArray(e.statusEffects))e.statusEffects=e.statusEffects.filter(effect=>effect?.type!=='frost');
-    delete e.frostStacks;delete e.frostTime;
-  }
-  if(s.phoenixUses===undefined)s.phoenixUses=s.phoenixUsed?1:0;
-  if(!Number.isInteger(s.critRng)||s.critRng<=0)s.critRng=critSeed(s.seed);
-  for(const u of s.board)if(u){
-    if(u.hero==='miracle_larva'&&u.form===undefined)u.form='miracle_larva';
-    // An old checkpoint cannot reveal its birth wave. Start its new age
-    // effect here once, rather than inventing past waves or changing rank.
-    if(u.birthWave===undefined)u.birthWave=s.wave;
-    if(u.invincible===undefined)u.invincible=0;
-    if(targetingLocked(u.hero)){
-      if(!['first','boss','strong','last','random'].includes(u.priority))return false;
-      u.priority='random';
-    }
-  }
-  if(s.tier===undefined)s.tier='easy';
-  if(s.met===undefined)s.met=BOSS_ORDER.length;
-  if(s.timeRulerUid===undefined)s.timeRulerUid=null;
-  for(const e of s.enemies)if(e&&legacyStatus){
-    // Before the status renewal an enemy kept one value per status; each becomes one effect with its remaining time.
-    if(['slow','slowTime','stun','burn','burnTime','poison','poisonTime','exposed','exposeTime','divine','divineTime'].some(key=>!Number.isFinite(e[key])))return false;
-    if(e.statusEffects===undefined)e.statusEffects=legacyStatuses(s,e);
-    if(e.slowEffects===undefined)e.slowEffects=e.slowTime>0&&e.slow>0?[{source:'legacy',amount:e.slow,until:s.time+e.slowTime}]:[];
-    if(!Array.isArray(e.slowEffects))return false;
-    for(const effect of e.slowEffects){
-      if(effect?.source==='legacy'){effect.source='legacy:slow';effect.owner=null;}
-      else if(/^(attack|skill):[a-z_]+$/.test(effect?.source)){effect.owner=effect.source.split(':')[1];effect.source=`legacy:slow:${effect.source}`;}
-    }
-    // The per-status fields are rebuilt from the effects, as for every checkpoint after validation.
-    if(!Array.isArray(e.statusEffects)||e.statusEffects.some(effect=>!statusTypes.includes(effect?.type)||!Number.isFinite(effect.until)||!Number.isFinite(effect.amount)))return false;
-    syncStatuses(s,e);
-  }
-  for(const shot of s.shots)if(shot?.hero==='flame_sage'&&shot.ground===undefined){shot.ground=true;shot.target=null;}
-  // Aurora's mirror once echoed 45% of what it caught up to a cap; it now echoes its own ratio and stores without a cap.
-  for(const f of s.finishers)if(f?.kind==='mirror'){if(f.ratio===undefined)f.ratio=.45;delete f.cap;}
-  // Pending pre-patch shocks already committed to their old radius; do not shrink them on resume.
-  for(const v of s.volleys)if(v?.kind==='crush'&&v.radius===undefined)v.radius=150;
-  if(s.toffeeBlooms===undefined)s.toffeeBlooms=0;
-  if(s.appleBase===undefined){
-    const u=appleSource(s);
-    if(u)s.appleBase=combatStats(s,u).damage/toffeeBloomMult(s);
-    else if(s.bombs[0]?.damage>0)s.appleBase=s.bombs[0].damage/APPLEBOMB.factor/toffeeBloomMult(s);
-    else s.appleBase=0;
-  }
-  if(s.relicLevels===undefined)s.relicLevels={};
-  if(s.oaths===undefined)s.oaths=[];
-  if(s.moveCooldown===undefined)s.moveCooldown=0;
-  if(s.castWave===undefined)s.castWave=[];
-  if(s.side===undefined)s.side=null;
-  if(s.lineup===undefined)s.lineup=null;
-  if(s.stats&&s.stats.leaks===undefined)s.stats.leaks=s.health<coreHealthMax({...s,oathMods:oathMods(s.oaths)})?1:0;
-  if(s.settlement&&s.settlement.edict===undefined)s.settlement.edict=0;
-  if(unscaledBosses){
-    // Keep an in-progress v2 expedition and its boss HP ratio; the revision mark stops a second reduction.
-    for(const e of s.enemies)if(e?.kind==='boss'){
-      const maxHp=Math.max(1,Math.round(e.maxHp*BOSS_HEALTH_SCALE)),ratio=maxHp/e.maxHp;
-      e.maxHp=maxHp;e.hp*=ratio;e.channelHp*=ratio;
-    }
-    for(const e of s.queue)if(e?.kind==='boss')e.hp=Math.max(1,Math.round(e.hp*BOSS_HEALTH_SCALE));
-  }
-  // Old runs had no recipient snapshots. Choose once when resuming, then preserve each buff's target.
-  if(has(s,'spotlight')){
-    const target=spotlightTarget(s);
-    if(target)for(const key of Object.keys(ULT_BUFF))if(s.buffs[key]>0&&s.buffSpotlight[key]===undefined)s.buffSpotlight[key]=target.uid;
-  }
-  s.checkpointRevision=CHECKPOINT_REVISION;
-  return true;
-}
 export function restore(raw){
   try{
     const s=typeof raw==='string'?JSON.parse(raw):raw;
@@ -1693,7 +1586,7 @@ export function restore(raw){
     if(!Number.isInteger(s.jokerSeen)||s.jokerSeen<1||s.jokerSeen>JOKER.all||!(s.jokerSeen&1)||(jokerChaos(s)&&s.jokerSeen!==JOKER.all)||!jokerChaos(s)&&!(s.jokerSeen&jokerBit(s.jokerColor)))return null;
     if(!Number.isInteger(s.amuletUsed)||s.amuletUsed<0||s.amuletUsed>9)return null;if(!Number.isFinite(s.sandStore)||s.sandStore<0||s.sandStore>1000)return null;
     if(!numeric(s,['gold','gauge','health','time','waveTime','spawnIn','breakTime','summons','paidSummons','freeSummons','trainingDiscount','globalAttack','surgeWave','waveTotal','tutorial','seed'])||s.gold<0||s.time<0||s.health<0||s.health>20||!Number.isInteger(s.gaugeMax)||s.gaugeMax<GAUGE_MAX||s.gaugeMax>GAUGE_MAX+400||s.gauge<0||s.gauge>gaugeCap(s)||!Number.isInteger(s.wave)||s.wave<1||s.wave>1000||!Number.isInteger(s.rng)||s.rng<=0||s.rng>0xffffffff||!id(s.nextId))return null;
-    if(s.freeSummons<0||s.freeSummons>3||!Number.isInteger(s.freeSummons)||s.paidSummons<0||!Number.isInteger(s.paidSummons)||s.trainingDiscount<0||s.trainingDiscount>.5||s.globalAttack<0||typeof s.phoenixUsed!=='boolean')return null;
+    if(s.freeSummons<0||s.freeSummons>3||!Number.isInteger(s.freeSummons)||s.paidSummons<0||!Number.isInteger(s.paidSummons)||s.trainingDiscount<0||s.trainingDiscount>.5||s.globalAttack<0)return null;
     if(!Number.isInteger(s.phoenixUses)||s.phoenixUses<0||s.phoenixUses>9)return null;
     if(!['combat','intermission','reward','victory','defeat'].includes(s.phase)||!Number.isInteger(s.chapter)||s.chapter<0||s.chapter>=chapterLimit(s.mode))return null;
     if(s.legacyMainStage!==undefined&&(s.mode!=='main'||!Number.isInteger(s.legacyMainStage)||s.legacyMainStage<1||s.legacyMainStage>PREVIOUS_MAIN_STAGES))return null;

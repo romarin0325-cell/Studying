@@ -19,9 +19,9 @@
 1. 고치려는 것이 아래 **2장의 차이 항목**에 해당하는가?
    - 해당하면: 그 항목의 "수정이 오면" 칸을 따른다(대개 공개판은 자기 값으로 따로 정한다).
    - 해당하지 않으면 2번으로.
-2. 고치려는 코드가 **3장의 '같은 파일'** 에 있는가? → 두 판본에 똑같이 적용한다(파일째 복사해도 된다).
+2. 고치려는 코드가 **3장의 '같은 파일'**(`scripts/defense-editions.json`에 두 판본이 함께 적힌 파일)에 있는가? → 두 판본에 똑같이 적용한다. `node scripts/defense-editions.mjs --sync <고친 판본> <파일>`로 옮긴다.
 3. **3장의 '갈라진 파일'** 에 있는가? → 두 판본에 적용하되, 파일째 덮어쓰지 말고 바뀐 부분만 옮긴다(갈라진 이유가 그 파일에 섞여 있다).
-4. **원본에만 있는 파일**(학습, 신규 동료 16명 등)이면 원본만. 공개판에 필요하면 5장의 절차로 옮긴다.
+4. **원본에만 있는 파일**(학습)이면 원본만. 공개판에 필요하면 5장의 절차로 옮긴다. 카드 동료 16명은 원본에도 없다(K: 확장본 `defense_expansion/`).
 5. 판단이 서지 않으면: "같은 날 하루 안에 보는 테스터에게도 같은 경험이어야 하는가?"를 묻는다. 그렇다면 두 판본, 아니면 원본만이고, 공개판에는 공개판 값으로 따로 넣는다.
 
 옮긴 뒤 공개판은 `npm run test:defense-public`, `node defense_public/scripts/build.mjs`, 시간·수입을 건드렸다면 `node defense_public/scripts/day-sim.mjs`를 돌리고 [PUBLIC_TEMPO.md](PUBLIC_TEMPO.md)의 측정표를 갱신한다.
@@ -126,15 +126,15 @@
 루미 대사의 주기 낱말("4시간마다" 대 "달마다" 등)은 `app.js`의 `PACE`, 서재 소개는 `LIBRARY_LINES`, 새싹 안내는 `SPROUT_TIP` 한 곳에 모았다. 나머지 튜토리얼 코드는 두 판본이 같다.
 **수정이 오면**: 대사·안내를 고치면 두 판본에 같이 적용하고, 주기·서재·새싹에 관한 낱말만 각 판본의 `PACE`·`LIBRARY_LINES`·`SPROUT_TIP`에서 따로 고친다.
 
-### K. 카드 동료 16명 — 어느 판본에도 넣지 않음 (시험판 전용)
-- 카드 게임에서 옮긴 16명(빅토리아 등, PR 701)은 **별도 시험판**용이다. 시험판은 브랜치 `codex/defense-full-roster`(작업 폴더 `full-test`)에 있다.
-- 원본에 잘못 병합되었던 것을 2026-11-24 PR 705로 원본에서 뺐다(소유자 결정). 공개판에는 처음부터 없다.
-- **수정이 오면**: 16명 관련 작업은 시험판에서만 한다. 원본·공개판에 넣으려면 소유자 결정이 먼저다.
+### K. 카드 동료 16명 — 확장본에만 있음
+- 카드 게임에서 옮긴 16명(빅토리아 등, PR 701·707·711·713)은 2026-12-02부터 별도 판본 **확장본 `defense_expansion/`**에 있다(규칙: [../../defense_expansion/AGENTS.md](../../defense_expansion/AGENTS.md)). 예전 시험 브랜치 `codex/defense-full-roster`와 작업 폴더는 더 쓰지 않는다.
+- 원본에 잘못 병합되었던 것을 2026-11-24 PR 705로 원본에서 뺐고, 원본 편입은 소유자가 나중에 정한다. 공개판에는 없다.
+- **수정이 오면**: 16명 관련 작업은 확장본에서만 한다. 원본·공개판에 넣으려면 소유자 결정이 먼저다. 원본과 확장본이 함께 쓰는 파일은 `scripts/defense-editions.json`에 있다.
 
-## 3. 파일 지도 (2026-11-24, `defense/src`와 `defense_public/src` 비교, PR 705로 카드 동료를 뺀 원본 기준)
+## 3. 파일 지도 (2026-12-10 다시 맞춤)
 
-**같은 파일 — 두 판본에 그대로 적용(파일째 복사 가능)**
-`asset-policy.js`, `audio-tracks.js`, `coach.js`, `fx.js`, `icons.js`, `runtime.js`, `memorial.js`, `memorial-media.js`, `new-companions.js`, `new-memorial-media.js`, `portrait-layout.js`, `lab/*`, `combat/audio.js`, `combat/blade-vfx.js`, `combat/companion-vfx.js`, `combat/gold-dragon-vfx.js`, `combat/lightning-vfx.js`, `combat/new-companion-vfx.js`, `combat/ur-vfx.js`, `combat/ur-warm.js`, 그리고 `index.html`.
+**같은 파일 — 두 판본에 그대로 적용**
+목록은 [`scripts/defense-editions.json`](../../scripts/defense-editions.json)이 기준이다(손으로 적은 목록은 쉽게 낡아 이 문서에서 뺐다). 각 판본 시험(`npm run test:defense*`)과 `verify:plan`이 `node scripts/defense-editions.mjs --check`로 두 판본의 사본이 같은지 검사하고, 고친 파일은 `--sync <고친 판본> <파일>`로 옮긴다. 판본 폴더 이름(`defense/`·`defense_public/`)만 다른 경로는 같은 내용으로 본다.
 
 **갈라진 파일 — 두 판본에 적용하되 바뀐 부분만 옮김(괄호는 갈라진 이유)**
 | 파일 | 갈라진 이유(이 문서의 항목) |
@@ -154,11 +154,13 @@
 | `library.js` | G 서재 별 |
 | `auto-team.js` | F 파견 중 동료 포함 |
 | `team-config.js` | I 저장 키 |
+| `save/defaults.js`, `save/legacy.js` | H 학습 저장(원본만 `QUIZ_REV`·오답), D 108→90→36 스테이지 환산(공개판만) |
+| `power-factor.js` | 주석만 다름: 공개판에는 `power-factor-bench.mjs`가 없어 원본의 도구를 가리킨다 |
 | `test-unlock.js` | D 스테이지 수(테스트 도구) |
 | `style.css`, `theme-bright.css` | E 새싹 걸음 스타일, I 공개 웹, H 학습 화면(원본) |
 
 **원본에만 있는 파일**: `course.js`, `quiz.js`, `tutor.js`(H 학습).
-**공개판에만 있는 파일**: `tempo.js`(A), `analytics.js`, `analytics-schema.js`, `public-session.js`, `public-web.css`(I).
+**공개판에만 있는 파일**: `tempo.js`(A), `save/stages.js`(D), `analytics.js`, `analytics-schema.js`, `public-session.js`, `public-web.css`(I).
 
 ## 4. 두 판본에 공통으로 둔 최근 결정 (헷갈리기 쉬운 것)
 아래는 "공개판만 바꾼 것 아니냐"는 질문이 나오기 쉬운 공통 사항이다. 한쪽만 고치지 않는다.
@@ -167,11 +169,12 @@
 - 원정 저장 중 성장 허용(출격 스냅숏), 근접 동료 자동 편성 제외, 서약 '닫힌 십자로', 보스 이름, 첫 파트너 명탐정, 처음부터 가득 찬 별똥별 항아리, 배속 2배, 진행 초기화
 
 ## 5. 원본 변경을 공개판으로 옮기는 절차
-`defense_public/AGENTS.md`의 규칙을 따른다: 갈라진 파일은 차이를 보고 옮기고, 같은 파일·데이터·에셋은 그대로 옮겨도 된다. 옮긴 뒤 공개판 단위 시험·빌드·브라우저 시험, 시간·수입이 걸리면 하루 시뮬레이션을 돌리고, 이 문서의 3장 파일 지도를 다시 맞춘다(`cmp`로 두 `src`를 비교하면 같은 파일·갈라진 파일 목록이 바로 나온다).
+`defense_public/AGENTS.md`의 규칙을 따른다: 갈라진 파일은 차이를 보고 옮기고, 같은 파일·데이터·에셋은 그대로 옮겨도 된다. 옮긴 뒤 공개판 단위 시험·빌드·브라우저 시험, 시간·수입이 걸리면 하루 시뮬레이션을 돌리고, 이 문서의 3장 '갈라진 파일' 표를 다시 맞춘다. `node scripts/defense-editions.mjs --report`가 판본마다 다른 파일을 모두 보여 준다. 갈라졌던 파일이 다시 같아지면 `--update`, 같은 파일을 일부러 가르면 `--split <파일>`로 목록을 고치고 이유를 이 문서에 적는다.
 
 ## 변경 기록
 - 2026-11-24: 문서 작성. D(90스테이지·도전 구간) 기록. K: 카드 동료 16명은 시험판 전용으로 정리(PR 705로 원본에서 제거).
 - 2026-12-09: D를 36스테이지로 다시 압축하고 기능 해금표를 공개판 고유로 분리. E 새싹 일곱째 걸음 8. L 튜토리얼 건너뛰기 추가.
+- 2026-12-10: K를 확장본 기준으로 고침. 3장 '같은 파일' 목록을 `scripts/defense-editions.json`과 검사 도구로 대체하고, 빠져 있던 `save/*`·`power-factor.js`를 갈라진 파일에 추가. 전투 체크포인트의 과거 형식 변환은 `src/combat/checkpoint-upgrade.js`(원본·공개판 같은 파일)에 있다.
 
 ## 2026-12-09 저장 경계·필살기 정의 정리
 

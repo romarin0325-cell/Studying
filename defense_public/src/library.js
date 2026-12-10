@@ -21,7 +21,6 @@ export const CONSTELLATIONS=Object.freeze([
 // Illustrations (assets/library, 720px webp made from the supplied Rumi art). The build embeds them as window.__LIBRARY_MEDIA__.
 export const LIBRARY_ART=Object.freeze(Object.fromEntries(CONSTELLATIONS.map(c=>[c.id,`./assets/library/${c.id}.webp`])));
 export const LIBRARY_STARS=CONSTELLATIONS.reduce((n,c)=>n+c.stars.length,0);
-export const constellationAt=index=>CONSTELLATIONS[Math.min(index,CONSTELLATIONS.length-1)];
 export function lightStar(library){
   const c=CONSTELLATIONS[library.index];if(!c)return null;
   const stars=++library.stars,of=c.stars.length,completed=stars===of?c.id:null;

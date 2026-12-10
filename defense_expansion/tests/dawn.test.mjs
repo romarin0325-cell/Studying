@@ -122,7 +122,7 @@ test('critical hit frequency follows the chance and damage never shrinks',()=>{
 });
 
 test('runs saved before critical hits restore without them, and bad crit data is refused',()=>{
-  const run=fresh({chance:.1,damage:1.5});const raw=JSON.parse(E.serialize(run));delete raw.checkpointRevision;delete raw.crit;delete raw.critRng;
+  const run=fresh({chance:.1,damage:1.5});const raw=JSON.parse(E.serialize(run));delete raw.checkpointRevision;raw.phoenixUsed=raw.phoenixUses>0;delete raw.crit;delete raw.critRng;
   const old=E.restore(raw);assert.ok(old);assert.ok(!old.crit);assert.ok(Number.isInteger(old.critRng)&&old.critRng>0);
   const bad=JSON.parse(E.serialize(run));bad.crit={chance:.5,damage:.2};assert.equal(E.restore(bad),null);
   const nan=JSON.parse(E.serialize(run));nan.crit={chance:'x',damage:2};assert.equal(E.restore(nan),null);
@@ -137,7 +137,7 @@ test('a battle locks its crit setting on entry and rejects checkpoint edits',()=
   const forged=JSON.parse(p.active.run);forged.crit=critStats(p.beds,p.cleared);
   p.active.run=JSON.stringify(forged);assert.equal(resumeBattle(p),null);
   // a run from before crits existed still resumes
-  const legacy=JSON.parse(E.serialize(run));delete legacy.checkpointRevision;delete legacy.crit;delete legacy.critRng;p.active.run=JSON.stringify(legacy);assert.ok(resumeBattle(p));
+  const legacy=JSON.parse(E.serialize(run));delete legacy.checkpointRevision;legacy.phoenixUsed=legacy.phoenixUses>0;delete legacy.crit;delete legacy.critRng;p.active.run=JSON.stringify(legacy);assert.ok(resumeBattle(p));
   const early=createProfile(NOW);early.cleared=10;ok(early,'begin',{mode:'main',stage:10},NOW);assert.deepEqual(createBattle(early).crit,{chance:.05,damage:1.5});
 });
 

@@ -74,7 +74,7 @@ function advanceTo(s,until){
   close(s.time,until,'requested absolute combat time');
 }
 // A checkpoint as an engine before checkpointRevision wrote it: restore upgrades it once.
-const legacyRun=s=>{const raw=JSON.parse(E.serialize(s));delete raw.checkpointRevision;return raw;};
+const legacyRun=s=>{const raw=JSON.parse(E.serialize(s));delete raw.checkpointRevision;raw.phoenixUsed=raw.phoenixUses>0;return raw;};
 function quiet(s){for(const u of s.board)if(u){u.cooldown=100;u.windup=0;u.disabled=100;}s.shots=[];s.zones=[];}
 function readyCast(s,id){s.gauge=120;assert.ok(E.cast(s,id).ok,id+' ultimate');}
 function landZone(s,u,e){const shot=launchNormal(s,u);if(shot.ground)shot.to=E.pathPoint(e.progress);resolveNormal(s,shot);return shot;}
@@ -1408,13 +1408,13 @@ test('legacy status migration preserves deadlines and old poison attribution onc
 test('new checkpoints carry the current revision and no retired fields; only an unrevised checkpoint is upgraded',()=>{
   const s=E.newRun({seed:42});s.queue=[{kind:'grunt',hp:1e9}];s.spawnIn=0;E.step(s,.05);assert.ok(s.enemies.length);
   const raw=JSON.parse(E.serialize(s));assert.equal(raw.checkpointRevision,E.CHECKPOINT_REVISION);
-  for(const key of ['bag','statusRevision','balanceRevision','clockBank'])assert.equal(key in raw,false,key);
+  for(const key of ['bag','statusRevision','balanceRevision','clockBank','phoenixUsed'])assert.equal(key in raw,false,key);
   for(const e of raw.enemies)assert.equal('frostStacks' in e||'frostTime' in e,false);
   // A current checkpoint is validated as written: a missing field is damage, not an old format to fill in.
   const damaged=JSON.parse(E.serialize(s));delete damaged.relicLevels;assert.equal(E.restore(damaged),null);
   const old=legacyRun(s);delete old.relicLevels;old.bag=[];old.statusRevision=1;old.balanceRevision=3;
   const up=E.restore(old);assert.ok(up);assert.equal(up.checkpointRevision,E.CHECKPOINT_REVISION);assert.deepEqual(up.relicLevels,{});
-  for(const key of ['bag','statusRevision','balanceRevision'])assert.equal(key in up,false,key);
+  for(const key of ['bag','statusRevision','balanceRevision','phoenixUsed'])assert.equal(key in up,false,key);
   assert.equal(E.serialize(E.restore(E.serialize(up))),E.serialize(up),'an upgraded checkpoint restores as written');
 });
 
@@ -1424,7 +1424,7 @@ test('restore rejects malformed status ownership, unknown revisions, uncapped st
   // Keep one real field to validate its complete save schema too.
   s.board[12].disabled=0;landZone(s,s.board[12],s.enemies[0]);s.board[12].disabled=100;assert.ok(E.restore(E.serialize(s)));
   const mutations=[
-    bad=>{bad.checkpointRevision=E.CHECKPOINT_REVISION+1;},bad=>{delete bad.checkpointRevision;bad.statusRevision=2;},bad=>{delete bad.enemies[0].statusEffects;},bad=>{bad.enemies[0].statusEffects='bad';},
+    bad=>{bad.checkpointRevision=E.CHECKPOINT_REVISION+1;},bad=>{delete bad.checkpointRevision;bad.phoenixUsed=bad.phoenixUses>0;bad.statusRevision=2;},bad=>{delete bad.enemies[0].statusEffects;},bad=>{bad.enemies[0].statusEffects='bad';},
     bad=>{bad.enemies[0].statusEffects[0].type='unknown';},bad=>{bad.enemies[0].statusEffects[0].owner='not_a_hero';},
     bad=>{bad.enemies[0].statusEffects[0].source='skill:phantom:'+bad.nextId;},bad=>{bad.enemies[0].statusEffects[0].owner='siren';},
     bad=>{bad.enemies[0].statusEffects[0].until=-1;},bad=>{bad.enemies[0].statusEffects[0].until=bad.time+30.001;},
@@ -1571,12 +1571,12 @@ test('phoenix returns bosses that touch the core, a limited number of times per 
   const s=traitArena([{hero:'star_boy',index:12}],{artifacts:['phoenix']});s.relicLevels={phoenix:5};const m=relicScale(5);
   quiet(s);s.enemies=[];
   const [grunt]=enemiesFor(s,[{progress:E.PATH_LENGTH,hp:100}]);const health=s.health;E.step(s,.05);
-  assert.equal(s.health,health-1);assert.equal(s.phoenixUsed,false);assert.equal(s.events.some(event=>event.type==='phoenix'),false);assert.equal(s.enemies.includes(grunt),false);
+  assert.equal(s.health,health-1);assert.equal(s.phoenixUses,0);assert.equal(s.events.some(event=>event.type==='phoenix'),false);assert.equal(s.enemies.includes(grunt),false);
   s.enemies=[];s.events=[];
   const [boss]=enemiesFor(s,[{kind:'boss',progress:E.PATH_LENGTH,hp:800,shield:40}]);
   boss.frostLock=s.time+9;boss.channel=3;const lock=boss.frostLock,channel=boss.channel,shield=boss.shield,hp=boss.hp,health2=s.health;
   quiet(s);E.step(s,.05);
-  assert.equal(s.health,health2);assert.equal(s.phoenixUsed,true);close(boss.progress,E.PATH_LENGTH/2);assert.equal(boss.shield,shield);
+  assert.equal(s.health,health2);assert.equal(s.phoenixUses,1);close(boss.progress,E.PATH_LENGTH/2);assert.equal(boss.shield,shield);
   close(boss.hp,hp,'no health cut');close(boss.dawn,E.RELIC_VALUES.phoenix.taken*m);close(boss.frostLock,lock);close(boss.channel,channel-.05);
   assert.ok(E.restore(E.serialize(s)),'the dawn mark saves');
   assert.equal(s.enemies.includes(boss),true);assert.equal(s.events.filter(event=>event.type==='phoenix').length,1);assert.equal(s.events.some(event=>event.type==='leak'),false);

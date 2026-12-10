@@ -30,7 +30,7 @@ test('Victoria charge snapshots through save, cancels at wave end, and rejects i
   const {s,unit}=setup();unit('victoria',12,3);assert.ok(E.cast(s,'victoria').ok);advance(s,2);
   const back=E.restore(E.serialize(s));assert.ok(back);near(back.victoriaCharge.ends-back.time,3);advance(back,3);near(back.buffs.victoriaMiracle,8);near(back.buffScale.victoriaMiracle,1.2);
   for(const change of [x=>x.victoriaCharge.source=999999,x=>x.victoriaCharge.wave++,x=>x.victoriaCharge.ends++,x=>x.phase='reward']){const x=JSON.parse(E.serialize(s));change(x);assert.equal(E.restore(JSON.stringify(x)),null);}
-  const legacy=E.newRun({deck,seed:11});delete legacy.checkpointRevision;delete legacy.victoriaCharge;assert.equal(E.restore(E.serialize(legacy)).victoriaCharge,null);
+  const legacy=E.newRun({deck,seed:11});delete legacy.checkpointRevision;legacy.phoenixUsed=legacy.phoenixUses>0;delete legacy.victoriaCharge;assert.equal(E.restore(E.serialize(legacy)).victoriaCharge,null);
   s.queue=[];for(const enemy of s.enemies)enemy.hp=0;E.step(s,.05);assert.equal(s.victoriaCharge,null);assert.equal(s.phase,'reward');
 });
 
