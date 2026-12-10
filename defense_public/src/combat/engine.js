@@ -2,10 +2,11 @@ import {DEATHHAND,FINISHER_DELAY,ULT_BUFF,STARFALL_FACTOR,QUAKE_FACTOR,WINTER_EX
 export {DEATHHAND,FINISHER_DELAY,ULT_BUFF,STARFALL_FACTOR,QUAKE_FACTOR,WINTER_EXPOSURE,BURN,TRAUMA,SNOW_RABBIT,WINTER_COURT,CRUSH,GOLD_DRAGON,WHALE,RUMI_DREAM,QUEEN_TAX,fortuneFactor,executeThresholdFor,CINDERELLA,UNDERDOG,APPLEBOMB,SUNFLOWER,JOKER,REQUIEM,LEMONADE,ARMAGEDDON,VENOM_PLAGUE,THUNDER_FACTOR} from './ultimate-rules.js';
 import {ultimateEffect,ultimateStatus,royalEmpowered,ultimatePayment} from './ultimate-effects.js';
 import {upgradeCheckpoint} from './checkpoint-upgrade.js';
-import { HERO, ARTIFACT, BLESSINGS, BLESSING, validArtifacts, BOSSES, BOSS_ORDER, CHAPTERS, DEFAULT_DECK, VERSION, GRID, MAX_RANK, TIERS, CHALLENGE_WAVES, PREVIOUS_MAIN_STAGES, previousStageHp, routeHp, battleChapter } from '../content.js';
+import { HERO, ARTIFACT, BLESSINGS, BLESSING, validArtifacts, BOSSES, BOSS_ORDER, DEFAULT_DECK, VERSION, GRID, MAX_RANK ,TIERS,CHALLENGE_WAVES} from '../content.js';
 import { TEAM_SIZE } from '../team-config.js';
 import {oathMods,oathConflict,OATH_WAVES} from '../preview/oath.js';
 import {TWIN_WAVES} from '../preview/twin.js';
+import {chapterLimit,validStage,battleChapter,challengePace,bandHp,stageHp,modeHp} from './difficulty.js';
 import { RELIC_LEVEL_STEP } from '../economy.js';
 import {MIRACLE_FORMS} from '../new-companions.js';
 export {MIRACLE_FORMS} from '../new-companions.js';
@@ -275,6 +276,7 @@ export function trainingBonus(id,level){
 }
 // Base-power comparison excludes rank, relics and temporary buffs; it never
 // claims a compounding +25% increase over the previous upgrade.
+export const trainingPower=(id,level)=>Number((HERO[id].damage*(1+level*TRAINING_STEP)).toFixed(2));
 const pctText=v=>`${Number((v*100).toFixed(1))}%`,secText=v=>`${Number(v.toFixed(1))}초`;
 // Numbers in the hero sheet text that grow with enhancement milestones (special): [as written for a 1-star unit, current value].
 // Ultimate durations, control times and ultimate slows grow too.
@@ -515,22 +517,16 @@ const enemyKind=(i,wave)=>i%7===6&&wave>=3?'armor':i%5===4&&wave>=2?'runner':i%9
 // can park that add-on on the last waves. `weeklyLate` in wavePlan raises a whole weekly wave the same way.
 // See docs/archive/2026-10-28-CHALLENGE_RETUNE.md.
 const CHALLENGE_BEND=.33;
-// One enemy-health multiplier per mode, measured at the public easy and hard unlock gates.
-const CHALLENGE_HP=Object.freeze({weekly:.44,monthly:.20,oath:.31,twin:.30});
-const chapterLimit=mode=>mode==='main'?CHAPTERS.length:PREVIOUS_MAIN_STAGES;
-// Tier bands are old-curve positions (content.js TIERS), so abyss can run past the last public stage.
-const bandHp=(tier,progress)=>routeHp(tier.from+(tier.to-tier.from)*Math.pow(progress,CHALLENGE_BEND));
+// Where a challenge wave sits on the curve (k, progress through the tier band, waves past the end) is the
+// edition's (difficulty.js challengePace), and so is the stage factor of the tier band (bandHp).
 export function challengeBase(wave,tier='easy',mode='weekly'){
-  const t=TIERS[tier]||TIERS.easy,waves=mode==='oath'?OATH_WAVES:CHALLENGE_WAVES;
-  const progress=(Math.min(wave,waves)-1)/(waves-1),over=Math.max(0,wave-waves);
-  // The oath still uses the former 1–12 wave pacing and late multiplier over its nine waves.
-  const k=mode==='oath'?progress*11/(CHALLENGE_WAVES-1):progress;
+  const t=TIERS[tier]||TIERS.easy,{k,progress,over}=challengePace(wave,mode);
   const bend=Math.pow(k,CHALLENGE_BEND);
   // `lateAt` (default: the same bend) is when the late add-on arrives.
   // A higher power leaves the middle waves alone and raises only the clear.
   const lateK=Math.pow(k,t.lateAt??CHALLENGE_BEND);
   const oldWave=2+10*bend;
-  return {base:WAVE_BASE_HEALTH*Math.pow(1.34,oldWave-1)*bandHp(t,progress)*(1+t.late*lateK)*Math.pow(1.25,over),oldWave};
+  return {base:WAVE_BASE_HEALTH*Math.pow(1.34,oldWave-1)*bandHp(t,Math.pow(progress,CHALLENGE_BEND))*(1+t.late*lateK)*Math.pow(1.25,over),oldWave};
 }
 export function wavePlan(wave,chapter=0,mode='main',tier='easy',legacyMainStage){
   if(mode==='monthly'){
@@ -556,8 +552,8 @@ export function wavePlan(wave,chapter=0,mode='main',tier='easy',legacyMainStage)
     if(grow!==1)for(const e of sequence)e.hp=Math.round(e.hp*grow);
     return {sequence,interval:Math.max(.46,1.05-(oldWave-1)*.06),healthBudget:sequence.reduce((n,e)=>n+e.hp,0)};
   }
-  // Main and twin keep their six-wave composition. Twin changes the stage difficulty on each wave.
-  const hp=mode==='twin'?bandHp(TIERS[tier]||TIERS.easy,(wave-1)/(TWIN_WAVES-1)):legacyMainStage===undefined?CHAPTERS[chapter].hp:previousStageHp(legacyMainStage);
+  // Main and twin: six waves sample the original twelve-wave curve at 2,4,...,12, at the edition's stage health.
+  const hp=stageHp({chapter,mode,tier,legacyMainStage,band:Math.pow((wave-1)/(TWIN_WAVES-1),CHALLENGE_BEND)});
   const oldWave=wave*2,base=WAVE_BASE_HEALTH*Math.pow(1.34,oldWave-1)*hp,oldCount=12+oldWave*2;
   const budget=Array.from({length:oldCount},(_,i)=>Math.round(base*enemyWeight[enemyKind(i,wave)])).reduce((a,b)=>a+b,0);
   const count=Math.round(oldCount*Math.min(.9,.64+(wave-1)*.025));
@@ -580,7 +576,7 @@ function beginWave(s,wave){
 function spawnEnemy(s,{kind,hp}){
   const wave=s.wave,chapter=battleChapter(s);
   const isBoss=kind==='boss',bossId=isBoss?(s.mode==='monthly'?monthlyBoss(wave,s.met):s.mode==='weekly'?weeklyBoss(s.chapter,wave,s.met):(s.mode==='oath'||s.mode==='twin')&&s.lineup?.[Math.floor(wave/3)-1]||chapter.bosses[0]):null;
-  const healthScale=(s.oathMods?.hp||1)*(CHALLENGE_HP[s.mode]??1);
+  const healthScale=(s.oathMods?.hp||1)*modeHp(s.mode);
   hp=Math.round(hp*healthScale*(isBoss?s.oathMods?.bossHp||1:1));
   const e={uid:s.nextId++,kind,boss:bossId,hp,maxHp:hp,progress:0,speed:isBoss?34:kind==='runner'?82:kind==='armor'?39:kind==='wisp'?67:49,
     slow:0,slowTime:0,slowEffects:[],statusEffects:[],stun:0,freeze:0,controlTime:0,burn:0,burnTime:0,burnOwner:null,poison:0,poisonTime:0,exposed:0,exposeTime:0,takenBonus:0,hit:0,skillIn:7.5,channel:0,channelHp:0,dotFlash:0,divine:0,divineTime:0,rage:0,shield:0,ccImmune:0,frostLock:0,dawn:0,ultControl:0};
@@ -1588,8 +1584,7 @@ export function restore(raw){
     if(!numeric(s,['gold','gauge','health','time','waveTime','spawnIn','breakTime','summons','paidSummons','freeSummons','trainingDiscount','globalAttack','surgeWave','waveTotal','tutorial','seed'])||s.gold<0||s.time<0||s.health<0||s.health>20||!Number.isInteger(s.gaugeMax)||s.gaugeMax<GAUGE_MAX||s.gaugeMax>GAUGE_MAX+400||s.gauge<0||s.gauge>gaugeCap(s)||!Number.isInteger(s.wave)||s.wave<1||s.wave>1000||!Number.isInteger(s.rng)||s.rng<=0||s.rng>0xffffffff||!id(s.nextId))return null;
     if(s.freeSummons<0||s.freeSummons>3||!Number.isInteger(s.freeSummons)||s.paidSummons<0||!Number.isInteger(s.paidSummons)||s.trainingDiscount<0||s.trainingDiscount>.5||s.globalAttack<0)return null;
     if(!Number.isInteger(s.phoenixUses)||s.phoenixUses<0||s.phoenixUses>9)return null;
-    if(!['combat','intermission','reward','victory','defeat'].includes(s.phase)||!Number.isInteger(s.chapter)||s.chapter<0||s.chapter>=chapterLimit(s.mode))return null;
-    if(s.legacyMainStage!==undefined&&(s.mode!=='main'||!Number.isInteger(s.legacyMainStage)||s.legacyMainStage<1||s.legacyMainStage>PREVIOUS_MAIN_STAGES))return null;
+    if(!['combat','intermission','reward','victory','defeat'].includes(s.phase)||!validStage(s))return null;
     // A run saved before critical hits has no `crit`; it stays that way (resumeBattle accepts it) and never rolls.
     if(s.critRevision!==undefined&&s.critRevision!==2)return null;
     if(s.crit!==undefined&&s.crit!==null&&!(numeric(s.crit,['chance','damage'])&&s.crit.chance>0&&s.crit.chance<=1&&s.crit.damage>=1&&s.crit.damage<=10))return null;
