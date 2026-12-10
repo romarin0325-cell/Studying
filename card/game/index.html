@@ -1888,6 +1888,7 @@
                 { src: 'toeic_explanations.js', label: '토익 해설' },
                 { src: 'api.js', label: 'API 모듈' },
                 { src: 'logic.js', label: '게임 로직' },
+                { src: 'save.js', label: '여정 저장' },
                 { src: 'skill_display.js', label: '스킬 표시' },
                 { src: 'card_pool_rules.js', label: '카드풀 규칙' },
                 { src: 'battle_runtime.js', label: '전투 런타임' },
@@ -2546,48 +2547,8 @@
          * Pure calculations live in Logic; turn processing lives in BattleRuntime.
          */
         const RPG = {
-            global: {
-                unlocked_modes: ['origin'],
-                unlocked_bonus_cards: [],
-                unlocked_bonus_transcendence_cards: [],
-                unlocked_divine_artifacts: [],
-                achievements: { origin: false },
-                chaosTickets: 0,
-                chaosTicketVersion: 0,
-                lastAttendanceDate: null,
-                pendingTranscendenceCards: [],
-                bonusPoolPresets: [null, null, null],
-                activeBonusPoolPresetIndex: 0,
-                tutoringEventEnabled: true,
-                hiddenStudyReady: false,
-                hiddenStudyPracticeCount: 0,
-                monthlyMission: null,
-                weeklyMission: null,
-                specialMission: null,
-                unlocked_special_cards: [],
-                activeSpecialCardSelections: {},
-                lumiSearchEnabled: true
-            },
-
-            // Run state persisted by SaveDataMigrator through saveGame().
-            state: {
-                mode: 'origin',
-                tickets: 20,
-                inventory: [],
-                deck: [null, null, null],
-                enemyScale: 0,
-                chaosBlessingUses: getDefaultBlessingUses(),
-                greatSageBlessingUses: getDefaultBlessingUses(),
-                chaosBuffs: [], // Array of { id: cardId, multiplier: float } (Merged)
-                activeChaosBlessing: [], // Specific buffs from Chaos Blessing
-                activeSageBlessing: [],   // Specific buffs from Great Sage Blessing
-                activeBonusPoolIds: [],
-                activeSpecialCardSelections: {},
-                quiz_stats: { correct: 0, total: 0 },
-                pendingEnemyId: null,
-                pendingEnemyStage: null,
-                puzzlePiecesClaimed: false
-            },
+            global: null,
+            state: null,
 
             // Battle State (Transient)
             battle: {
@@ -2606,7 +2567,6 @@
             selectedSlot: -1,
             tempOnClose: null,
             isApiLoading: false,
-            pendingActiveBonusPoolIds: [],
             selectedSpecialCardGroup: null,
             lumiChatSessions: { general: null },
             activeLumiChatSessionKey: 'general',
@@ -2620,6 +2580,8 @@
             hydrateModules() {
                 if (this._featuresInstalled) return;
                 if (typeof RPGFeatureModules === 'undefined') return;
+                this.global = createCardGlobalDefaults();
+                this.state = createCardRunDefaults();
                 RPGFeatureModules.install(this);
                 this._featuresInstalled = true;
             },
@@ -2744,7 +2706,7 @@
             renderBonusPoolPresetButtons() {
                 const container = document.getElementById('bonus-pool-preset-list');
                 if (!container) return;
-                this.ensureCardPoolConfigState();
+                if (!this.global.cardPoolConfig) restoreCardPoolConfig(this.global);
                 const draft = this._cardPoolEditorDraft || this.global.cardPoolConfig;
                 const profile = draft.profiles[draft.selectedSetId];
                 const activeIndex = profile.activePresetIndex;
@@ -2770,7 +2732,7 @@
             updateBonusPoolEditorButton() {
                 const btn = document.getElementById('btn-bonus-pool-editor');
                 if (!btn) return;
-                this.ensureCardPoolConfigState();
+                if (!this.global.cardPoolConfig) restoreCardPoolConfig(this.global);
                 const config = this.global.cardPoolConfig;
                 const set = CardPoolRules.getSet(config.selectedSetId);
                 const profile = config.profiles[config.selectedSetId];
@@ -2926,101 +2888,6 @@
                 this.openCardPoolEditor('extras');
             },
 
-            renderBonusPoolEditor() {
-                const list = document.getElementById('bonus-pool-editor-list');
-                const summary = document.getElementById('bonus-pool-editor-summary');
-                const presetStatus = document.getElementById('bonus-pool-preset-status');
-                const cards = this.sortCardDataByGrade(this.getUnlockedBonusCards());
-                const activeIds = new Set(this.normalizeActiveBonusPoolIds(this.pendingActiveBonusPoolIds));
-                const activePresetIndex = this.getActiveBonusPoolPresetIndex();
-
-                this.pendingActiveBonusPoolIds = [...activeIds];
-                this.renderBonusPoolPresetButtons();
-                list.innerHTML = "";
-
-                if (presetStatus) {
-                    presetStatus.innerText = `다음 런 적용 세팅: ${activePresetIndex + 1}`;
-                }
-
-                if (cards.length === 0) {
-                    summary.innerText = '해금된 보너스 카드가 없습니다.';
-                    list.innerHTML = '<div style="padding:12px; border:1px solid #444; border-radius:8px; background:#2a2a2a; color:#aaa; font-size:0.85rem;">아직 해금된 보너스 카드가 없습니다.</div>';
-                    return;
-                }
-
-                const maxActive = GAME_CONSTANTS.MAX_BONUS_POOL_ACTIVE || 15;
-                summary.innerText = `세팅 ${activePresetIndex + 1} · 활성 ${activeIds.size} / ${cards.length} (최대 ${maxActive})`;
-
-                const grid = document.createElement('div');
-                grid.className = 'bonus-pool-grid';
-
-                cards.forEach(card => {
-                    const isActive = activeIds.has(card.id);
-                    const item = document.createElement('label');
-                    item.className = `bonus-pool-item${isActive ? '' : ' is-disabled'}`;
-                    item.innerHTML = `
-                        <div class="bonus-pool-name">${card.name}</div>
-                        <div class="bonus-pool-grade">${card.grade.toUpperCase()} / ${card.role}</div>
-                        <div class="bonus-pool-toggle">
-                            <input type="checkbox" ${isActive ? 'checked' : ''}>
-                            <span>사용</span>
-                        </div>
-                    `;
-                    item.insertBefore(ImageAssets.createPortrait(card), item.firstChild);
-
-                    const checkbox = item.querySelector('input');
-                    checkbox.addEventListener('change', () => {
-                        this.setPendingBonusCardActive(card.id, checkbox.checked);
-                    });
-
-                    grid.appendChild(item);
-                });
-
-                list.appendChild(grid);
-            },
-
-            setPendingBonusCardActive(cardId, isActive) {
-                let ids = this.normalizeActiveBonusPoolIds(this.pendingActiveBonusPoolIds);
-                const maxActive = GAME_CONSTANTS.MAX_BONUS_POOL_ACTIVE || 15;
-                if (isActive) {
-                    if (ids.length >= maxActive) {
-                        this.showAlert(`보너스 카드는 최대 ${maxActive}장까지만 활성화할 수 있습니다.`);
-                        this.renderBonusPoolEditor();
-                        return;
-                    }
-                    if (!ids.includes(cardId)) ids.push(cardId);
-                } else {
-                    ids = ids.filter(id => id !== cardId);
-                }
-                this.pendingActiveBonusPoolIds = ids;
-                this.persistPendingActiveBonusPoolIds();
-                this.renderBonusPoolEditor();
-                this.updateBonusPoolEditorButton();
-            },
-
-            resetBonusPoolSelection() {
-                this.pendingActiveBonusPoolIds = [];
-                this.persistPendingActiveBonusPoolIds();
-                this.renderBonusPoolEditor();
-                this.updateBonusPoolEditorButton();
-            },
-
-            randomizeBonusPoolSelection() {
-                const unlockedCards = this.getUnlockedBonusCards();
-                if (!unlockedCards || unlockedCards.length === 0) return;
-
-                const maxActive = GAME_CONSTANTS.MAX_BONUS_POOL_ACTIVE || 15;
-                const limit = Math.min(unlockedCards.length, maxActive);
-
-                const shuffled = [...unlockedCards].sort(() => 0.5 - Math.random());
-                const selectedIds = shuffled.slice(0, limit).map(card => card.id);
-
-                this.pendingActiveBonusPoolIds = selectedIds;
-                this.persistPendingActiveBonusPoolIds();
-                this.renderBonusPoolEditor();
-                this.updateBonusPoolEditorButton();
-            },
-
             getMissingRequiredData() {
                 const requiredData = [
                     { name: 'CARDS', ref: typeof CARDS !== 'undefined' ? CARDS : null },
@@ -3163,7 +3030,7 @@
 
             openTypeSelect() {
                 this.selectedModeId = null;
-                this.resetPendingActiveBonusPoolIds();
+                this.updateBonusPoolEditorButton();
                  this.updateSpecialCardEditorButton();
                 document.getElementById('modal-type-select').classList.add('active');
             },
@@ -3179,7 +3046,6 @@
 
             selectGameType(type) {
                 this.tempGameType = type;
-                this.pendingActiveBonusPoolIds = this.normalizeActiveBonusPoolIds(this.pendingActiveBonusPoolIds);
                 document.getElementById('modal-type-select').classList.remove('active');
                 this.openModeSelect();
             },

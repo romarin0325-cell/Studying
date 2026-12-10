@@ -3848,426 +3848,7 @@ const DISPLAY_NAMES = Object.freeze({
 
 ;
 /* ---- card_pixel/game/core/logic.js ---- */
-/**
- * @file logic.js
- * @module GameLogic
- * @description
- * Game utilities, save compatibility, central damage calculation, and constants for Card RPG.
- * Provides:
- * - Storage: Centralized localStorage abstraction with safe JSON parsing
- * - SaveDataMigrator: Backward-compatible run-save normalization/serialization
- * - GAME_CONSTANTS: Named constants replacing magic numbers
- * - Logic: Core calculation engine (Damage, Stats, Death/OnHit traits, SideEffects)
- * - GameUtils: Deck helpers, pool selection, gacha tables
- */
-
-// ─── Storage Layer ────────────────────────────────────────────────────────────
-
-const Storage = {
-    keys: {
-        SAVE: 'cardRpgSave',
-        GLOBAL: 'cardRpgGlobal',
-        VOCAB: 'cardRpgVocab',
-        COLLOCATION: 'cardRpgCollocation',
-        COLLOCATION_DETAILS: 'cardRpgCollocationDetails',
-        API_KEY: 'cardRpgApiKey',
-        RECORDS: 'cardRpgRecords',
-        MODE_RECORDS: 'cardRpgModeRecords',
-        MUSIC_PREFS: 'cardRpgMusicPrefs',
-        FORTUNE_LAST_USED: 'fortuneCookieLastUsedDate',
-        FORTUNE_LAST_RESULT: 'fortuneCookieLastResult'
-    },
-
-    /**
-     * Load and parse JSON from localStorage. Returns null on failure.
-     * @param {string} key - localStorage key
-     * @returns {*|null}
-     */
-    load(key) {
-        try {
-            const raw = localStorage.getItem(key);
-            return raw ? JSON.parse(raw) : null;
-        } catch (e) {
-            console.error(`[Storage] Parse error for key "${key}":`, e);
-            return null;
-        }
-    },
-
-    /**
-     * Load with detailed status. Distinguishes between:
-     * - { ok: true, data } — parsed successfully
-     * - { ok: false, reason: 'missing' } — key doesn't exist
-     * - { ok: false, reason: 'parse_error', raw, error } — key exists but JSON is broken
-     * @param {string} key
-     * @returns {Object}
-     */
-    loadDetailed(key) {
-        try {
-            const raw = localStorage.getItem(key);
-            if (raw === null) return { ok: false, reason: 'missing' };
-            const data = JSON.parse(raw);
-            return { ok: true, data };
-        } catch (e) {
-            let raw = null;
-            try { raw = localStorage.getItem(key); } catch (e2) { /* ignore */ }
-            console.error(`[Storage] Parse error for key "${key}":`, e);
-            return { ok: false, reason: 'parse_error', raw, error: e };
-        }
-    },
-
-    /**
-     * Save data as JSON to localStorage.
-     * @param {string} key
-     * @param {*} data
-     * @returns {boolean} true if saved successfully
-     */
-    save(key, data) {
-        try {
-            localStorage.setItem(key, JSON.stringify(data));
-            return true;
-        } catch (e) {
-            console.error(`[Storage] Save error for key "${key}":`, e);
-            return false;
-        }
-    },
-
-    /**
-     * Save backup only if validation passes and data hasn't regressed.
-     * @param {string} key - primary key (backup will use key + '_backup')
-     * @param {*} data - data to back up
-     * @param {Function} [validator] - returns true if data is structurally valid
-     * @returns {boolean}
-     */
-    saveBackup(key, data, validator) {
-        if (validator && !validator(data)) return false;
-        const backupKey = key + '_backup';
-        const existingBackup = this.load(backupKey);
-        if (existingBackup && validator && validator(existingBackup)) {
-            if (this._hasRegressed(existingBackup, data)) {
-                console.warn(`[Storage] Backup skipped for "${key}": regression detected`);
-                return false;
-            }
-        }
-        return this.save(backupKey, data);
-    },
-
-    /**
-     * Check if newData has fewer monotonically-increasing items than oldData.
-     * Used to prevent overwriting a good backup with regressed data.
-     * @param {Object} oldData
-     * @param {Object} newData
-     * @returns {boolean} true if regression detected
-     */
-    _hasRegressed(oldData, newData) {
-        const fields = [
-            'unlocked_bonus_cards',
-            'unlocked_modes',
-            'unlocked_divine_artifacts',
-            'unlocked_special_cards',
-            'unlocked_bonus_transcendence_cards'
-        ];
-        for (const field of fields) {
-            const oldVal = Array.isArray(oldData[field]) ? oldData[field].length : 0;
-            const newVal = Array.isArray(newData[field]) ? newData[field].length : 0;
-            if (newVal < oldVal) return true;
-        }
-        return false;
-    },
-
-    /**
-     * Remove a key from localStorage.
-     * @param {string} key
-     */
-    remove(key) {
-        try {
-            localStorage.removeItem(key);
-            return true;
-        } catch (e) {
-            console.error(`[Storage] Remove error for key "${key}":`, e);
-            return false;
-        }
-    },
-
-    /**
-     * Get raw string value (for API key which doesn't need JSON).
-     * @param {string} key
-     * @returns {string|null}
-     */
-    getRaw(key) {
-        try {
-            return localStorage.getItem(key);
-        } catch (e) {
-            console.error(`[Storage] Read error for key "${key}":`, e);
-            return null;
-        }
-    },
-
-    /**
-     * Set raw string value.
-     * @param {string} key
-     * @param {string} value
-     */
-    setRaw(key, value) {
-        try {
-            localStorage.setItem(key, value);
-            return true;
-        } catch (e) {
-            console.error(`[Storage] Write error for key "${key}":`, e);
-            return false;
-        }
-    }
-};
-
-// ─── Save Data Compatibility ─────────────────────────────────────────────────
-
-/**
- * Normalizes persisted run data without renaming or removing existing fields.
- *
- * Keep migrations here so beginners can find every save-compatibility rule in
- * one place. Unknown properties inside supported schemas are preserved, future
- * schema versions are rejected, and UI-only state is removed only on save.
- */
-const LEGACY_CARD_ID_ALIASES = Object.freeze({
-    holy_night: 'holy_bomb'
-});
-
-function normalizeLegacyCardId(id) {
-    if (typeof id !== 'string' || !id) return id;
-    return Object.prototype.hasOwnProperty.call(LEGACY_CARD_ID_ALIASES, id)
-        ? LEGACY_CARD_ID_ALIASES[id]
-        : id;
-}
-
-function normalizeLegacyCardIdList(ids, options = {}) {
-    if (!Array.isArray(ids)) return [];
-    const preserveNulls = !!options.preserveNulls;
-    const allowDuplicates = !!options.allowDuplicates;
-    const seen = new Set();
-    const result = [];
-    ids.forEach(rawId => {
-        if ((rawId === null || rawId === undefined) && preserveNulls) {
-            result.push(null);
-            return;
-        }
-        const id = normalizeLegacyCardId(rawId);
-        if (!id) return;
-        if (!allowDuplicates && seen.has(id)) return;
-        seen.add(id);
-        result.push(id);
-    });
-    return result;
-}
-
-class SaveDataMigrator {
-    static getSchemaVersion(rawSave) {
-        if (!rawSave || rawSave.saveSchemaVersion === undefined) return 0;
-        const version = rawSave.saveSchemaVersion;
-        return Number.isInteger(version) && version >= 0 ? version : null;
-    }
-
-    static isFutureVersion(rawSave) {
-        const version = SaveDataMigrator.getSchemaVersion(rawSave);
-        return version !== null && version > SaveDataMigrator.CURRENT_VERSION;
-    }
-
-    static mergeObjectDefaults(value, defaults, arrayKeys = []) {
-        const isObject = value && typeof value === 'object' && !Array.isArray(value);
-        const normalized = isObject ? { ...defaults, ...value } : { ...defaults };
-        arrayKeys.forEach(key => {
-            if (!Array.isArray(normalized[key])) normalized[key] = [];
-        });
-        return normalized;
-    }
-
-    static normalizeRunState(rawSave, defaultState, options = {}) {
-        if (!rawSave || typeof rawSave !== 'object' || Array.isArray(rawSave)) return null;
-        const savedVersion = SaveDataMigrator.getSchemaVersion(rawSave);
-        if (savedVersion === null || savedVersion > SaveDataMigrator.CURRENT_VERSION) return null;
-
-        const state = { ...(defaultState || {}), ...rawSave };
-        const defaultBlessingUses = Number.isFinite(options.defaultBlessingUses)
-            ? options.defaultBlessingUses
-            : 3;
-        const defaultDraftRerolls = Number.isFinite(options.defaultDraftRerolls)
-            ? options.defaultDraftRerolls
-            : 3;
-        const ensureArray = key => {
-            if (!Array.isArray(state[key])) state[key] = [];
-        };
-
-        [
-            'inventory',
-            'chaosBuffs',
-            'activeChaosBlessing',
-            'activeSageBlessing',
-            'tutoredItems',
-            'artifacts',
-            'artifactReservePool',
-            'activeBonusPoolIds',
-            'activeTranscendenceCards',
-            'activeEventCards',
-            'chaosPool',
-            'factoryPool',
-            'completedToeicSets',
-            'wrongWords',
-            'wrongCollocations'
-        ].forEach(ensureArray);
-
-        state.inventory = normalizeLegacyCardIdList(state.inventory, { allowDuplicates: true });
-        state.chaosPool = normalizeLegacyCardIdList(state.chaosPool, { allowDuplicates: true });
-        state.factoryPool = normalizeLegacyCardIdList(state.factoryPool, { allowDuplicates: true });
-        state.activeBonusPoolIds = normalizeLegacyCardIdList(state.activeBonusPoolIds);
-        if (!Array.isArray(state.deck)) state.deck = [null, null, null];
-        else state.deck = normalizeLegacyCardIdList(state.deck, { preserveNulls: true, allowDuplicates: true });
-        if (state.runCardPool && typeof state.runCardPool === 'object' && !Array.isArray(state.runCardPool)) {
-            state.runCardPool = {
-                ...state.runCardPool,
-                ...(Array.isArray(state.runCardPool.baseCardIds) ? { baseCardIds: normalizeLegacyCardIdList(state.runCardPool.baseCardIds) } : {}),
-                ...(Array.isArray(state.runCardPool.extraCardIds) ? { extraCardIds: normalizeLegacyCardIdList(state.runCardPool.extraCardIds) } : {})
-            };
-        }
-        if (!state.mode) state.mode = 'origin';
-        if (!state.gameType) state.gameType = 'challenge';
-        if (typeof state.hardMode !== 'boolean') state.hardMode = false;
-        const savedQuizStats = state.quiz_stats;
-        const validQuizStats = savedQuizStats
-            && typeof savedQuizStats === 'object'
-            && !Array.isArray(savedQuizStats);
-        const normalizeQuizCount = value => {
-            const count = Number(value);
-            return Number.isFinite(count) && count >= 0 ? Math.floor(count) : 0;
-        };
-        state.quiz_stats = validQuizStats
-            ? {
-                ...savedQuizStats,
-                correct: normalizeQuizCount(savedQuizStats.correct),
-                total: normalizeQuizCount(savedQuizStats.total)
-            }
-            : { correct: 0, total: 0 };
-        if (!state.wrongCollocationDetails || typeof state.wrongCollocationDetails !== 'object'
-            || Array.isArray(state.wrongCollocationDetails)) {
-            state.wrongCollocationDetails = {};
-        }
-        if (state.chaosBlessingUses === undefined) state.chaosBlessingUses = defaultBlessingUses;
-        if (state.greatSageBlessingUses === undefined) state.greatSageBlessingUses = defaultBlessingUses;
-        if (state.pendingEnemyId === undefined) state.pendingEnemyId = null;
-        if (state.pendingEnemyStage === undefined) state.pendingEnemyStage = null;
-        if (state.puzzlePiecesClaimed === undefined) state.puzzlePiecesClaimed = false;
-
-        state.draft = SaveDataMigrator.mergeObjectDefaults(state.draft, {
-            active: false,
-            round: 0,
-            rerolls: defaultDraftRerolls,
-            currentOptions: []
-        }, ['currentOptions']);
-
-        state.factoryDraft = SaveDataMigrator.mergeObjectDefaults(state.factoryDraft, {
-            active: false,
-            round: 1,
-            maxRounds: 10,
-            pool: [],
-            seenCards: [],
-            currentBundles: [],
-            choiceSeq: 0,
-            busy: false,
-            scrollTop: 0
-        }, ['pool', 'seenCards', 'currentBundles']);
-
-        state.artifactReserveDraft = SaveDataMigrator.mergeObjectDefaults(state.artifactReserveDraft, {
-            active: false,
-            round: 1,
-            maxRounds: 4,
-            pool: [],
-            currentBundles: []
-        }, ['pool', 'currentBundles']);
-
-        state.perfectPlanDraft = SaveDataMigrator.mergeObjectDefaults(state.perfectPlanDraft, {
-            active: false,
-            step: 0,
-            selected: [],
-            currentGradeSelected: []
-        }, ['selected', 'currentGradeSelected']);
-
-        if (!state.runCardPool && typeof options.normalizeBonusPoolIds === 'function') {
-            state.activeBonusPoolIds = options.normalizeBonusPoolIds(state.activeBonusPoolIds);
-        }
-        if (!state.runCardPool && Array.isArray(state.activeBonusPoolIds) && typeof CardPoolRules !== 'undefined') {
-            state.runCardPool = {
-                schemaVersion: 1,
-                source: 'basic_set',
-                setId: 'classic',
-                setRevision: 1,
-                presetIndex: 0,
-                baseCardIds: CardPoolRules.getClassicBaseCardIds(typeof GameUtils !== 'undefined' ? GameUtils.getAllCards() : []),
-                extraCardIds: state.activeBonusPoolIds.slice(),
-                migratedFromLegacy: true
-            };
-        }
-        if (typeof options.normalizeSpecialSelections === 'function') {
-            state.activeSpecialCardSelections = options.normalizeSpecialSelections(
-                state.activeSpecialCardSelections || options.defaultSpecialSelections || {}
-            );
-        } else if (!state.activeSpecialCardSelections || typeof state.activeSpecialCardSelections !== 'object') {
-            state.activeSpecialCardSelections = {};
-        }
-
-        if (state.mode === 'dream_corridor' && state.dreamCorridorLives === undefined) {
-            state.dreamCorridorLives = 3;
-        }
-
-        state.saveSchemaVersion = SaveDataMigrator.CURRENT_VERSION;
-        return state;
-    }
-
-    static serializeRunState(state) {
-        const saveState = { ...(state || {}) };
-        delete saveState.currentToeicSession;
-        const stateVersion = SaveDataMigrator.getSchemaVersion(saveState);
-        saveState.saveSchemaVersion = stateVersion === null
-            ? SaveDataMigrator.CURRENT_VERSION
-            : Math.max(stateVersion, SaveDataMigrator.CURRENT_VERSION);
-        return saveState;
-    }
-}
-
-SaveDataMigrator.CURRENT_VERSION = 1;
-
-// Per-mode records never infer a mode from the old unlabelled Top 5.
-const ModeRecords = {
-    modeNames: Object.freeze({ origin: '오리진', restriction: '제약의 시련', balance: '균형의 도전',
-        suffering: '고난의 여정', puzzle: '퍼즐', archive: '아카이브', curse: '저주의 증폭',
-        flood: '축복의 범람', chaos: '카오스', artifact_chaos: '아티팩트카오스', draft: '드래프트',
-        factory: '팩토리', perfect_plan: '퍼펙트플랜', artifact: '아티팩트', artifact_reserve: '아티팩트리저브',
-        overdrive: '오버드라이브', dream_corridor: '꿈의회랑' }),
-    validStage(value) { return Number.isSafeInteger(value) && value >= 1; },
-    validate(data) {
-        if (!data || typeof data !== 'object' || Array.isArray(data) || data.version !== 1
-            || data.metric !== 'max_reached_stage' || !data.modes || typeof data.modes !== 'object' || Array.isArray(data.modes)) return false;
-        return Object.entries(data.modes).every(([id, record]) => Object.prototype.hasOwnProperty.call(this.modeNames, id)
-            && record && typeof record === 'object' && !Array.isArray(record) && this.validStage(record.maxStage));
-    },
-    read() {
-        const result = Storage.loadDetailed(Storage.keys.MODE_RECORDS);
-        if (result.reason === 'missing') return { ok: true, data: { version: 1, metric: 'max_reached_stage', modes: {} } };
-        if (!result.ok || !this.validate(result.data)) return { ok: false,
-            message: '모드별 기록을 읽지 못했습니다. 손상되었거나 지원하지 않는 버전이며 기존 기록은 보존됩니다.' };
-        return result;
-    },
-    update({ modeId, gameType, reachedStage }) {
-        if (gameType !== 'endless') return { ok: true, changed: false };
-        if (!Object.prototype.hasOwnProperty.call(this.modeNames, modeId) || !this.validStage(reachedStage)) {
-            return { ok: false, message: '모드 또는 도달 스테이지가 올바르지 않아 기록을 저장하지 못했습니다.' };
-        }
-        const result = this.read();
-        if (!result.ok) return result;
-        const previous = result.data.modes[modeId]?.maxStage || 0;
-        if (previous >= reachedStage) return { ok: true, changed: false };
-        const data = { ...result.data, modes: { ...result.data.modes, [modeId]: { maxStage: reachedStage } } };
-        if (!Storage.save(Storage.keys.MODE_RECORDS, data)) return { ok: false, message: '모드별 최고 기록 저장에 실패했습니다. 저장 공간을 확인해 주세요.' };
-        return { ok: true, changed: true };
-    }
-};
-
+// RELAYMARE battle rules and card catalogue. Save codecs live in src/engine/.
 const SkillTypes = Object.freeze({
     names: Object.freeze({ phy: '물리', mag: '마법', sup: '보조' }),
     label(type) { return this.names[type] || '타입 미확인'; }
@@ -4280,15 +3861,6 @@ window.GAME_CONSTANTS = {
     MAX_FIELD_BUFFS: 3,
     BASE_CRIT_MULT: 1.5,
     SUN_BLESS_CRIT_BONUS: 0.6,
-    CHAOS_POOL_SIZE: 15,
-    PUZZLE: {
-        PIECE_COUNT: 36,
-        QUIZ_COUNT: 10,
-        CHALLENGE_RATE_THRESHOLD: 0.7,
-        BONUS_BLESSING_USES: 5,
-        ENEMY_SCALE_BONUS: 0.2
-    },
-    
     // Core combat stat constants
     BASE_CRIT: 10,
     BASE_EVA_BONUS: 5,
@@ -4317,34 +3889,7 @@ window.GAME_CONSTANTS = {
         HARD_MODE_MULT: 1.1  // multiplied to scale for hard modes
     },
 
-    INITIAL_TICKETS: {
-        default: 20,
-        suffering: 10,
-        overdrive: 10,
-        puzzle: 0,
-        restriction: 10,
-        balance: 10,
-        archive: 10,
-        flood: 10,
-        curse: 10,
-        chaos: 0,
-        draft: 5,
-        artifact: 10,
-        artifact_chaos: 0
-    },
     DECK_SIZE: 3,
-    MAX_RECORDS: 5,
-    MAX_ARTIFACTS: 4,
-    SAGE_BLESSING_PICK_COUNT: 12,
-    DEFAULT_BLESSING_USES: 3,
-    MAX_BONUS_POOL_PRESETS: 3,
-    MAX_BONUS_POOL_ACTIVE: 15,
-
-    TUTORING_EVENT: {
-        PROB_BASE: 0.3,
-        PROB_HIGH: 0.5,
-        STAGE_THRESHOLD: 30
-    },
 
     /** Stack cap configuration for stackable buffs/debuffs */
     STACK_CAP: {
@@ -4357,68 +3902,6 @@ window.GAME_CONSTANTS = {
             divine: 'over_divine'
         }
     },
-
-    // Costs
-    COSTS: {
-        GACHA_SINGLE: 1,
-        CHAOS_SHUFFLE: 1,
-        DRAFT_REROLL_WITH_TICKET: 1
-    },
-
-    DRAFT: {
-        INITIAL_REROLLS: 3
-    },
-
-    PERFECT_PLAN: {
-        GRADES: ['legend', 'epic', 'rare', 'normal'],
-        PICKS_PER_GRADE: 10,
-        HIDDEN_BOSS_AFTER_STAGE: 12
-    },
-
-    DREAM_CORRIDOR_MAX_LIVES: 3,
-    DREAM_CORRIDOR_TOEIC_WRONG_THRESHOLD: 2,
-
-    LOADING: {
-        MAX_ATTEMPTS: 200,
-        POLLING_MS: 150,
-        START_RETRY_LIMIT: 6,
-        START_RETRY_DELAY_MS: 180
-    },
-
-    MODE_CLEAR_STAGES: {
-        default: 24,
-        origin: Infinity,
-        restriction: 18,
-        balance: 18,
-        archive: 18,
-        overdrive: 30,
-        puzzle: 12,
-        curse: 24,
-        flood: 24,
-        chaos: 24,
-        draft: 24,
-        artifact: 30,
-        artifact_chaos: 24,
-        artifact_reserve: 24
-    },
-
-    MODE_REWARDS: {
-        default: 1,
-        suffering: 0,
-        chaos: 0,
-        artifact_chaos: 0,
-        puzzle: 0
-    },
-
-    BONUS_REWARDS: {
-        SAGE_BLESSING: 1,
-        QUIZ: 1,
-        CREATOR_GOD_QUIZ: 3,
-        LOOTER: 1,
-        OVERDRIVE: 1
-    },
-    WEEKLY_CHAOS_TICKET_REWARD: 3,
-    CHAOS_TICKET_VERSION: 2,
 
     // Field buff stat contributions. Runtime multipliers are applied elsewhere.
     FIELD_BUFF_STATS: {
@@ -4436,34 +3919,6 @@ window.GAME_CONSTANTS = {
         'gale': { crit: 20, evasion: 20 }
     }
 };
-
-// ─── Gacha Rate Tables ────────────────────────────────────────────────────────
-
-/**
- * Gacha probability tables by mode.
- * Each mode has `normal` and `challenge` sub-tables.
- * Thresholds are cumulative: checked in order, remaining probability = 'normal' grade.
- *
- * Format: [ { grade, threshold }, ... ] checked from top to bottom.
- */
-const GACHA_RATES = {
-    restriction: {
-        normal: [{ grade: 'rare', threshold: 0.20 }],
-        challenge: [{ grade: 'rare', threshold: 0.40 }]
-    },
-    balance: {
-        normal: [{ grade: 'epic', threshold: 0.10 }, { grade: 'rare', threshold: 0.30 }],
-        challenge: [{ grade: 'epic', threshold: 0.20 }, { grade: 'rare', threshold: 0.50 }]
-    },
-    default: {
-        normal: [{ grade: 'legend', threshold: 0.10 }, { grade: 'epic', threshold: 0.30 }, { grade: 'rare', threshold: 0.60 }],
-        challenge: [{ grade: 'legend', threshold: 0.20 }, { grade: 'epic', threshold: 0.45 }, { grade: 'rare', threshold: 0.75 }]
-    }
-};
-
-const DEFAULT_UNLOCKED_BONUS_CARD_IDS = ['ancient_soul', 'sun_priestess', 'cotton_candy_sheep', 'joker'];
-
-// ─── Artifact Definitions ─────────────────────────────────────────────────────
 
 const BASE_ARTIFACT_LIST = [
     { id: 'nature_blessing', name: '대자연의 축복', desc: '대지의축복 효과 2배' },
@@ -4585,25 +4040,12 @@ const ARTIFACT_LIST = [
 let cachedAllCards = null;
 let cachedCardById = null;
 let cachedArtifactById = null;
-let cachedAllGrammarQuizzes = null;
 
 // ─── Game Utilities ───────────────────────────────────────────────────────────
 
 const GameUtils = {
-    getBonusCards() {
-        return [
-            ...CARDS.filter(card => card.unlockSource === 'bonus' || card.unlockSource === 'hidden'),
-            ...BONUS_CARDS
-        ];
-    },
-
     getBattleOnlyForms() {
         return typeof BATTLE_ONLY_FORMS !== 'undefined' ? [...BATTLE_ONLY_FORMS] : [];
-    },
-
-    isBattleOnlyCard(cardOrId) {
-        const card = typeof cardOrId === 'string' ? this.getCardById(cardOrId) : cardOrId;
-        return !!(card && card.battleOnly);
     },
 
     hasCardTag(cardOrId, tag) {
@@ -4626,62 +4068,12 @@ const GameUtils = {
         return allowed.includes(nextFormId);
     },
 
-    formatRandomDebuffPhrase(pool, count) {
-        const names = (pool || []).map(id => (typeof BUFF_NAMES !== 'undefined' && BUFF_NAMES[id]) || id);
-        return `‘${names.join('·')}’ 중 무작위 ${count}종`;
-    },
-
-    getDefaultUnlockedBonusCardIds() {
-        return [...DEFAULT_UNLOCKED_BONUS_CARD_IDS];
-    },
-
     getArtifactById(id) {
         if (!id) return null;
         if (!cachedArtifactById) {
             cachedArtifactById = new Map(ARTIFACT_LIST.map(artifact => [artifact.id, artifact]));
         }
         return cachedArtifactById.get(id) || null;
-    },
-
-    getDivineArtifactUnlockByBossId(bossId) {
-        if (!bossId) return null;
-        return DIVINE_ARTIFACT_UNLOCKS.find(artifact => artifact.bossId === bossId) || null;
-    },
-
-    getUnlockedDivineArtifactIds(globalData) {
-        const unlocked = Array.isArray(globalData && globalData.unlocked_divine_artifacts)
-            ? globalData.unlocked_divine_artifacts
-            : [];
-        const validIds = new Set(DIVINE_ARTIFACT_UNLOCKS.map(artifact => artifact.id));
-        const normalized = [];
-        unlocked.forEach(id => {
-            if (validIds.has(id) && !normalized.includes(id)) normalized.push(id);
-        });
-        return normalized;
-    },
-
-    getArtifactSelectionPool(globalData) {
-        const unlockedDivineIds = new Set(this.getUnlockedDivineArtifactIds(globalData));
-        const replacements = new Map();
-        const additions = [];
-
-        DIVINE_ARTIFACT_UNLOCKS.forEach(artifact => {
-            if (!unlockedDivineIds.has(artifact.id)) return;
-            if (artifact.replaces) replacements.set(artifact.replaces, artifact.id);
-            else additions.push(artifact.id);
-        });
-
-        const pool = BASE_ARTIFACT_LIST.map(artifact => {
-            const replacementId = replacements.get(artifact.id);
-            return replacementId ? this.getArtifactById(replacementId) : artifact;
-        }).filter(Boolean);
-
-        additions.forEach(id => {
-            const artifact = this.getArtifactById(id);
-            if (artifact) pool.push(artifact);
-        });
-
-        return pool;
     },
 
     getAllTranscendenceCards() {
@@ -4695,74 +4087,6 @@ const GameUtils = {
         return typeof SPECIAL_CARDS !== 'undefined' ? SPECIAL_CARDS : [];
     },
 
-    getUnlockedBonusTranscendenceCards(globalData) {
-        const unlocked = new Set(
-            globalData && Array.isArray(globalData.unlocked_bonus_transcendence_cards)
-                ? globalData.unlocked_bonus_transcendence_cards
-                : []
-        );
-        return (typeof BONUS_TRANSCENDENCE_CARDS !== 'undefined' ? BONUS_TRANSCENDENCE_CARDS : [])
-            .filter(card => unlocked.has(card.id));
-    },
-
-    buildTranscendencePool(globalData, options = {}) {
-        let pool = [...(typeof TRANSCENDENCE_CARDS !== 'undefined' ? TRANSCENDENCE_CARDS : [])];
-
-        if (options.includeUnlockedBonus !== false) {
-            pool = pool.concat(this.getUnlockedBonusTranscendenceCards(globalData));
-        }
-
-        if (Array.isArray(options.excludeIds) && options.excludeIds.length > 0) {
-            const excluded = new Set(options.excludeIds);
-            pool = pool.filter(card => !excluded.has(card.id));
-        }
-
-        return pool;
-    },
-
-    drawWeightedCards(pool, count, weightFn = () => 1, options = {}) {
-        if (!Array.isArray(pool) || pool.length === 0 || count <= 0) return [];
-
-        const allowDuplicates = !!options.allowDuplicates;
-        const source = allowDuplicates ? pool : [...pool];
-        const picks = [];
-
-        while (picks.length < count && source.length > 0) {
-            const totalWeight = source.reduce((sum, card) => {
-                const weight = Number(weightFn(card));
-                return sum + (Number.isFinite(weight) && weight > 0 ? weight : 0);
-            }, 0);
-
-            if (totalWeight <= 0) break;
-
-            let roll = Math.random() * totalWeight;
-            let pickedIndex = source.length - 1;
-
-            for (let i = 0; i < source.length; i++) {
-                const weight = Number(weightFn(source[i]));
-                const safeWeight = Number.isFinite(weight) && weight > 0 ? weight : 0;
-                roll -= safeWeight;
-                if (roll < 0) {
-                    pickedIndex = i;
-                    break;
-                }
-            }
-
-            const pickedCard = source[pickedIndex];
-            picks.push(pickedCard);
-
-            if (!allowDuplicates) {
-                source.splice(pickedIndex, 1);
-            }
-        }
-
-        return picks;
-    },
-
-    /**
-     * Get all collectible cards in lookup order.
-     * @returns {Array}
-     */
     getAllCards() {
         if (!cachedAllCards) {
             cachedAllCards = [
@@ -4781,16 +4105,8 @@ const GameUtils = {
      * @param {Array} [pool]
      * @returns {Object|null}
      */
-    normalizeCardId(id) {
-        return normalizeLegacyCardId(id);
-    },
-
-    normalizeCardIdList(ids, options = {}) {
-        return normalizeLegacyCardIdList(ids, options);
-    },
-
     getCardById(id, pool) {
-        const normalizedId = this.normalizeCardId(id);
+        const normalizedId = id === 'holy_night' ? 'holy_bomb' : id;
         if (!normalizedId) return null;
         if (Array.isArray(pool)) {
             return pool.find(card => card.id === normalizedId) || null;
@@ -4809,16 +4125,6 @@ const GameUtils = {
             [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
         }
         return shuffled;
-    },
-
-    getAllGrammarQuizzes() {
-        if (!cachedAllGrammarQuizzes) {
-            cachedAllGrammarQuizzes = [];
-            GRAMMAR_DATA.forEach(lecture => {
-                cachedAllGrammarQuizzes.push(...(lecture.quizzes || []));
-            });
-        }
-        return [...cachedAllGrammarQuizzes];
     },
 
     /**
@@ -4913,230 +4219,7 @@ const GameUtils = {
         );
     },
 
-    getRunPoolGradeBucket(card) {
-        if (!card) return 'normal';
-        if (card.grade === 'legend' || card.grade === 'transcendence' || card.grade === 'event') return 'legend';
-        return card.grade;
-    },
 
-    /**
-     * Build a card pool with bonus and transcendence cards.
-     * Replaces 6 duplicated card pool construction patterns throughout the codebase.
-     *
-     * @param {Object} globalData - RPG.global object
-     * @param {Object} [options]
-     * @param {boolean} [options.includeTranscendence=false] - Include active transcendence cards
-     * @param {string[]} [options.activeTranscendenceCards=[]] - IDs of active transcendence cards
-     * @param {string[]} [options.activeBonusPoolIds=[]] - Enabled bonus card IDs for the current run
-     * @param {string[]} [options.activeEventCards=[]] - IDs of active event cards for the current run
-     * @param {Object} [options.specialCardSelections={}] - Base card id => selected special card id
-     * @param {boolean} [options.excludeTranscendence=false] - Filter out transcendence grade cards
-     * @param {boolean} [options.excludeEvent=false] - Filter out event grade cards
-     * @param {string}  [options.maxGrade] - Max grade filter: 'rare' or 'epic'
-     * @returns {Array} Array of card objects
-     */
-    buildCardPool(globalData, options = {}) {
-        const applyCommonPoolFilters = pool => {
-            let next = Array.isArray(pool) ? pool.slice() : [];
-            if (options.includeTranscendence && options.activeTranscendenceCards && options.activeTranscendenceCards.length > 0) {
-                const transObjs = this.getAllTranscendenceCards().filter(c => options.activeTranscendenceCards.includes(c.id));
-                next = next.concat(transObjs);
-            }
-            if (options.activeEventCards && options.activeEventCards.length > 0) {
-                const eventObjs = CARDS.filter(c => c.grade === 'event' && options.activeEventCards.includes(c.id));
-                next = next.concat(eventObjs);
-            }
-            if (options.specialCardSelections && Object.keys(options.specialCardSelections).length > 0) {
-                const specialById = new Map(this.getSpecialCards().map(card => [card.id, card]));
-                next = next.map(card => {
-                    const selectedId = options.specialCardSelections[card.id];
-                    const specialCard = specialById.get(selectedId);
-                    if (specialCard && specialCard.specialBaseId === card.id) return specialCard;
-                    return card;
-                });
-            }
-            if (options.excludeTranscendence) next = next.filter(c => c.grade !== 'transcendence');
-            if (options.excludeEvent) next = next.filter(c => c.grade !== 'event');
-            if (options.maxGrade === 'rare') next = next.filter(c => c.grade === 'rare' || c.grade === 'normal');
-            else if (options.maxGrade === 'epic') next = next.filter(c => c.grade === 'epic' || c.grade === 'rare' || c.grade === 'normal');
-            return next.filter(card => card && !card.battleOnly);
-        };
-
-        if (options.limitedPoolMode) {
-            if (options.factoryPool && Array.isArray(options.factoryPool) && options.factoryPool.length > 0) {
-                options = { ...options, limitedPoolMode: false };
-            } else {
-                return [];
-            }
-        }
-
-        if (options.factoryPool && Array.isArray(options.factoryPool) && options.factoryPool.length > 0) {
-            // [Factory Mode] Limit pool entirely to the drafted 40 cards
-            const allPossible = [
-                ...CARDS,
-                ...this.getBonusCards(),
-                ...this.getAllTranscendenceCards(),
-                ...(typeof SPECIAL_CARDS !== 'undefined' ? SPECIAL_CARDS : [])
-            ];
-            const factorySet = new Set(options.factoryPool);
-            let pool = allPossible.filter(c => factorySet.has(c.id));
-            
-            if (options.specialCardSelections && Object.keys(options.specialCardSelections).length > 0) {
-                const specialById = new Map(this.getSpecialCards().map(card => [card.id, card]));
-                pool = pool.map(card => {
-                    const selectedId = options.specialCardSelections[card.id];
-                    const specialCard = specialById.get(selectedId);
-                    if (specialCard && specialCard.specialBaseId === card.id) {
-                        return specialCard;
-                    }
-                    return card;
-                });
-            }
-
-            // Still respect maxGrade if specified (e.g. for great sage blessing)
-            if (options.maxGrade) {
-                const gradeOrder = {
-                    transcendence: 0,
-                    legend: 1,
-                    epic: 2,
-                    rare: 3,
-                    normal: 4,
-                    event: 5
-                };
-                const getGradeVal = (g) => gradeOrder[g] ?? 99;
-                const limitVal = getGradeVal(options.maxGrade);
-                pool = pool.filter(c => getGradeVal(c.grade) >= limitVal);
-            }
-            return pool.filter(card => !card.battleOnly);
-        }
-
-        if (Array.isArray(options.baseCardIds)) {
-            const seen = new Set();
-            const ids = [].concat(options.baseCardIds, options.extraCardIds || []).filter(id => {
-                if (!id || seen.has(id)) return false;
-                seen.add(id);
-                return true;
-            });
-            const pool = ids.map(id => this.getCardById(id)).filter(Boolean);
-            return applyCommonPoolFilters(pool);
-        }
-
-        let pool = CARDS.filter(c => !c.hide_from_gacha && c.unlockSource !== 'bonus' && c.unlockSource !== 'hidden');
-
-        // Add unlocked bonus cards
-        if (globalData.unlocked_bonus_cards && globalData.unlocked_bonus_cards.length > 0) {
-            const unlockedBonusIds = new Set(globalData.unlocked_bonus_cards);
-            const activeBonusIds = Array.isArray(options.activeBonusPoolIds)
-                ? new Set(options.activeBonusPoolIds.filter(id => unlockedBonusIds.has(id)))
-                : unlockedBonusIds;
-            const bonus = this.getBonusCards().filter(c => activeBonusIds.has(c.id));
-            pool = pool.concat(bonus);
-        }
-
-        // Add transcendence cards if requested
-        if (options.includeTranscendence && options.activeTranscendenceCards && options.activeTranscendenceCards.length > 0) {
-            const transObjs = this.getAllTranscendenceCards().filter(c => options.activeTranscendenceCards.includes(c.id));
-            pool = pool.concat(transObjs);
-        }
-
-        // [목적] 카오스/드래프트 모드 등에서 런 도중 획득한 이벤트 카드를 랜덤 풀에 포함시키기 위함
-        if (options.activeEventCards && options.activeEventCards.length > 0) {
-            const eventObjs = CARDS.filter(c => c.grade === 'event' && options.activeEventCards.includes(c.id));
-            pool = pool.concat(eventObjs);
-        }
-
-        if (options.specialCardSelections && Object.keys(options.specialCardSelections).length > 0) {
-            const specialById = new Map(this.getSpecialCards().map(card => [card.id, card]));
-            pool = pool.map(card => {
-                const selectedId = options.specialCardSelections[card.id];
-                const specialCard = specialById.get(selectedId);
-                if (specialCard && specialCard.specialBaseId === card.id) {
-                    return specialCard;
-                }
-                return card;
-            });
-        }
-
-        // Exclude transcendence grade
-        if (options.excludeTranscendence) {
-            pool = pool.filter(c => c.grade !== 'transcendence');
-        }
-
-        // Exclude event grade
-        if (options.excludeEvent) {
-            pool = pool.filter(c => c.grade !== 'event');
-        }
-
-        // Apply max grade filter
-        if (options.maxGrade === 'rare') {
-            pool = pool.filter(c => c.grade === 'rare' || c.grade === 'normal');
-        } else if (options.maxGrade === 'epic') {
-            pool = pool.filter(c => c.grade === 'epic' || c.grade === 'rare' || c.grade === 'normal');
-        }
-
-        return pool.filter(card => !card.battleOnly);
-    },
-
-    /**
-     * Get the max grade filter string for a given mode.
-     * @param {string} mode
-     * @returns {string|undefined}
-     */
-    getMaxGradeForMode(mode) {
-        if (mode === 'restriction') return 'rare';
-        if (mode === 'balance') return 'epic';
-        return undefined;
-    },
-
-    /**
-     * Resolve gacha grade from the rate tables.
-     * @param {string} mode - Game mode
-     * @param {boolean} isChallenge - Whether this is a challenge pull
-     * @returns {string} Grade string ('normal', 'rare', 'epic', 'legend')
-     */
-    resolveGachaGrade(mode, isChallenge) {
-        const rateTable = GACHA_RATES[mode] || GACHA_RATES['default'];
-        const rates = isChallenge ? rateTable.challenge : rateTable.normal;
-        const rand = Math.random();
-
-        for (const entry of rates) {
-            if (rand < entry.threshold) return entry.grade;
-        }
-        return 'normal';
-    },
-
-    /**
-     * Get initial ticket count for a mode.
-     * @param {string} mode
-     * @returns {number}
-     */
-    getInitialTickets(mode) {
-        return GAME_CONSTANTS.INITIAL_TICKETS[mode] !== undefined
-            ? GAME_CONSTANTS.INITIAL_TICKETS[mode]
-            : GAME_CONSTANTS.INITIAL_TICKETS.default;
-    },
-
-    /**
-     * Get the clear stage requirement for a mode/game type.
-     * @param {string} mode
-     * @param {string} gameType
-     * @returns {number}
-     */
-    getClearStage(mode, gameType) {
-        if (gameType === 'endless') return Infinity;
-        return GAME_CONSTANTS.MODE_CLEAR_STAGES[mode] !== undefined
-            ? GAME_CONSTANTS.MODE_CLEAR_STAGES[mode]
-            : GAME_CONSTANTS.MODE_CLEAR_STAGES.default;
-    },
-
-    /**
-     * Check if a mode uses a limited 40-card factoryPool.
-     * @param {string} mode
-     * @returns {boolean}
-     */
-    usesLimitedCardPool(mode) {
-        return mode === 'factory' || mode === 'perfect_plan';
-    }
 };
 
 
@@ -14447,7 +13530,7 @@ const BattleRuntime = {
   }
 
   // card_pixel/game/src/engine/run-codec.js
-  var RUN_VERSION = 1;
+  var RUN_VERSION = 2;
   var PHASES = ["start", "map", "room", "reward", "result", "done"];
   var dictionary = (value) => !!value && typeof value === "object" && !Array.isArray(value);
   var count = (value) => Number.isSafeInteger(value) && value >= 0;
@@ -14474,7 +13557,10 @@ const BattleRuntime = {
     return JSON.stringify(runData(run));
   }
   function restoreRun(data, { core: core2, roster: roster2, migrate } = {}) {
-    const run = readVersion(data, RUN_VERSION, migrate)?.run;
+    const decoded = parse(data);
+    const legacy = decoded?.version === 1;
+    const snapshot = legacy || decoded?.version === RUN_VERSION ? decoded : readVersion(decoded, RUN_VERSION, migrate);
+    const run = snapshot?.run;
     if (!dictionary(run) || !string(run.id) || !Object.hasOwn(DUNGEONS, run.dungeonId) || !PHASES.includes(run.phase) || run.phase !== "result" && run.resultRewards !== void 0 || !["easy", "normal", "nightmare"].includes(run.difficulty) || run.difficulty !== "normal" && (run.daily || DUNGEONS[run.dungeonId].layout === "intro") || !count(run.floor) || !count(run.floors) || run.floor > run.floors || !count(run.crystals) || !Number.isInteger(run.rng?.state) || run.rng.state < 0 || run.rng.state > 4294967295 || ![
       "pool",
       "bench",
@@ -14507,7 +13593,7 @@ const BattleRuntime = {
     run.lastParty ??= null;
     run.guide ??= { bossOrder: false };
     run.joinOrder ??= run.bench.slice();
-    migrateResult(run);
+    if (legacy) migrateResult(run);
     if (run.phase === "result" && !validHeldResult(run)) return null;
     return bindRun(run, { core: core2, roster: roster2 });
   }
@@ -14653,6 +13739,7 @@ const BattleRuntime = {
         const run = restoreRun(active2.snapshot, { core: core2, roster: roster2 });
         const checkpoint = activeCheckpoint(data, run);
         if (!checkpoint || !validAttempt(run.daily, roster2) || !validCheckpoint(active2.checkpoint, day.spec) || run.id !== `rift/v${day.spec.ruleVersion}/${active2.dayKey}/${day.starts}` || run.pool.length !== day.spec.loanIds.length || run.pool.some((id, index) => id !== day.spec.loanIds[index]) || active2.kind === "official" && day.official !== null || previousResult(data, run.id) || checkpoint.floor !== active2.checkpoint.floor || checkpoint.turns !== active2.checkpoint.turns || checkpoint.heirloomsUsed !== active2.checkpoint.heirloomsUsed || checkpoint.livingIds.join(",") !== active2.checkpoint.livingIds.join(",")) return null;
+        return { ...data, active: { ...active2, snapshot: serializeRun(run) } };
       }
       return data;
     } catch {
@@ -14924,10 +14011,12 @@ const BattleRuntime = {
   var uniqueIds = (value) => strings(value) && new Set(value).size === value.length;
   var validSetting = (key, value) => SETTING_VALUES[key]?.includes(value) ?? typeof value === "boolean";
   function normalizeSettings(raw) {
-    return Object.fromEntries(Object.entries(DEFAULT_SETTINGS).map(([key, fallback]) => [
+    const settings2 = Object.fromEntries(Object.entries(DEFAULT_SETTINGS).map(([key, fallback]) => [
       key,
       validSetting(key, raw?.[key]) ? raw[key] : fallback
     ]));
+    for (const key of ["shake", "flash"]) if (typeof raw?.[key] === "boolean") settings2[key] = raw[key];
+    return settings2;
   }
   function hasProgress(profile) {
     const { records, recruits, notebook, ui } = profile;
@@ -14999,9 +14088,61 @@ const BattleRuntime = {
     return value == null ? null : parse(value) ?? value;
   }
   var failed = (reason) => ({ ok: false, reason });
+  function readSession(raw, deps) {
+    if (raw == null) return { status: "empty" };
+    const data = readVersion(raw, SESSION_VERSION);
+    if (data?.profile === null && data.run === null && sessionRevision(data) > 0) return { status: "empty" };
+    let profile;
+    try {
+      profile = restoreProfile(data?.profile, { migrate: deps.migrateProfile });
+    } catch {
+      return { status: "profileDamaged" };
+    }
+    if (!profile) return { status: "profileDamaged" };
+    if (data.run == null) return { status: "ok", profile, run: null };
+    try {
+      const run = restoreRun(data.run, { ...deps, migrate: deps.migrateRun });
+      if (run && !run.daily) {
+        if (data.profile?.ui?.entry === void 0) profile.ui.entry = entryState(true);
+        return { status: "ok", profile: recordRunProgress(profile, run).profile, run };
+      }
+    } catch {
+    }
+    return { status: "runDamaged", profile, run: null };
+  }
+  function validateBackup(data, deps) {
+    if (!dictionary(data) || data.format !== "relaymare" || data.version !== BACKUP_VERSION || !["session", "daily", "settings"].every((entry) => Object.hasOwn(data, entry))) return failed("invalid_format");
+    const session = readSession(data.session, deps);
+    if (session.status === "profileDamaged") return failed("invalid_session");
+    if (session.status === "runDamaged") return failed("invalid_run");
+    const daily = data.daily === null ? null : restoreDailyData(data.daily, deps);
+    if (data.daily !== null && !daily || data.damagedDaily !== void 0 && typeof data.damagedDaily !== "string") return failed("invalid_daily");
+    if (!dictionary(data.settings) || Object.keys(DEFAULT_SETTINGS).some((entry) => Object.hasOwn(data.settings, entry) && !validSetting(entry, data.settings[entry]))) return failed("invalid_settings");
+    const days = Object.values(data.daily?.days ?? {});
+    const active2 = data.daily?.active ?? null;
+    const summary = {
+      recruits: Object.keys(session.profile?.recruits ?? {}).length,
+      dungeonId: session.run?.dungeonId ?? null,
+      floor: session.run?.floor ?? null,
+      dailyOfficialStarts: days.length,
+      dailyOfficialResults: days.filter((day) => day.official !== null).length,
+      dailyActive: active2 ? { dayKey: active2.dayKey, kind: active2.kind, floor: active2.checkpoint.floor } : null
+    };
+    return { ok: true, summary, session, daily };
+  }
+  function convertBackup(input, deps) {
+    const backup = parse(input);
+    const checked = validateBackup(backup, deps);
+    if (!checked.ok) return checked;
+    const { profile, run } = checked.session;
+    if (profile) backup.session = { ...parse(backup.session), profile, run: run ? runData(run) : null };
+    backup.daily = checked.daily;
+    backup.settings = normalizeSettings(backup.settings);
+    return { ...checked, backup };
+  }
   function createSaveStore(storage2, { key = SESSION_KEY, core: core2, roster: roster2, migrateRun, migrateProfile } = {}) {
     const slots = backupSlots(storage2);
-    const deps = { core: core2, roster: roster2 };
+    const deps = { core: core2, roster: roster2, migrateRun, migrateProfile };
     let observed;
     let lastRevision = 0;
     let stale = false;
@@ -15030,31 +14171,9 @@ const BattleRuntime = {
       slots.write(head2.slot, key, raw);
       remember({ ...head2, revision, hasSave: true });
     }
-    function readSession(raw) {
-      if (raw == null) return { status: "empty" };
-      const data = readVersion(raw, SESSION_VERSION);
-      if (data?.profile === null && data.run === null && sessionRevision(data) > 0) return { status: "empty" };
-      let profile;
-      try {
-        profile = restoreProfile(data?.profile, { migrate: migrateProfile });
-      } catch {
-        return { status: "profileDamaged" };
-      }
-      if (!profile) return { status: "profileDamaged" };
-      if (data.run == null) return { status: "ok", profile, run: null };
-      try {
-        const run = restoreRun(data.run, { ...deps, migrate: migrateRun });
-        if (run && !run.daily) {
-          if (data.profile?.ui?.entry === void 0) profile.ui.entry = entryState(true);
-          return { status: "ok", profile: recordRunProgress(profile, run).profile, run };
-        }
-      } catch {
-      }
-      return { status: "runDamaged", profile, run: null };
-    }
     function loadFrom(entry) {
       try {
-        return readSession(slots.read(slots.active(), entry));
+        return readSession(slots.read(slots.active(), entry), deps);
       } catch {
         return { status: "unavailable" };
       }
@@ -15065,7 +14184,7 @@ const BattleRuntime = {
         remember(head2);
         stale = false;
         notified = false;
-        return readSession(head2.raw);
+        return readSession(head2.raw, deps);
       } catch {
         return { status: "unavailable" };
       }
@@ -15109,36 +14228,17 @@ const BattleRuntime = {
         settings: live.settings ? normalizeSettings(live.settings) : decodeStored(read(SETTINGS_KEY)) ?? normalizeSettings()
       };
     }
-    function validateBackup(data) {
-      if (!dictionary(data) || data.format !== "relaymare" || data.version !== BACKUP_VERSION || !["session", "daily", "settings"].every((entry) => Object.hasOwn(data, entry))) return failed("invalid_format");
-      const session = readSession(data.session);
-      if (session.status === "profileDamaged") return failed("invalid_session");
-      if (session.status === "runDamaged") return failed("invalid_run");
-      if (data.daily !== null && !restoreDailyData(data.daily, deps) || data.damagedDaily !== void 0 && typeof data.damagedDaily !== "string") return failed("invalid_daily");
-      if (!dictionary(data.settings) || Object.keys(DEFAULT_SETTINGS).some((entry) => Object.hasOwn(data.settings, entry) && !validSetting(entry, data.settings[entry]))) return failed("invalid_settings");
-      const days = Object.values(data.daily?.days ?? {});
-      const active2 = data.daily?.active ?? null;
-      const summary = {
-        recruits: Object.keys(session.profile?.recruits ?? {}).length,
-        dungeonId: session.run?.dungeonId ?? null,
-        floor: session.run?.floor ?? null,
-        dailyOfficialStarts: days.length,
-        dailyOfficialResults: days.filter((day) => day.official !== null).length,
-        dailyActive: active2 ? { dayKey: active2.dayKey, kind: active2.kind, floor: active2.checkpoint.floor } : null
-      };
-      return { ok: true, summary, session };
-    }
     function dailyWarning(data) {
       return typeof data.damagedDaily === "string" ? { warnings: ["invalid_daily"] } : {};
     }
     function inspectBackup(data) {
       const backup = parse(data);
-      const result = validateBackup(backup);
+      const result = validateBackup(backup, deps);
       return result.ok ? { ok: true, summary: result.summary, ...dailyWarning(backup) } : { ...result, summary: null };
     }
     function restoreBackup(data) {
-      const backup = parse(data);
-      const checked = validateBackup(backup);
+      const checked = convertBackup(data, deps);
+      const { backup } = checked;
       if (!checked.ok) return checked;
       const { profile, run } = checked.session;
       try {
@@ -15165,7 +14265,7 @@ const BattleRuntime = {
           session: decodeStored(staged.get(key)),
           daily: decodeStored(staged.get(DAILY_KEY)),
           settings: decodeStored(staged.get(SETTINGS_KEY))
-        });
+        }, deps);
         if (!verified.ok) return failed("storage_failed");
         slots.activate(next);
         remember({ slot: next, revision, hasSave: true, restoreId });
@@ -15206,7 +14306,7 @@ const BattleRuntime = {
         const revision = revisionAfter(head2);
         const snapshot = JSON.stringify({ ...sessionData(profile, run), revision });
         writeSession(head2, snapshot, revision);
-        if (!run && profile.records.appliedRuns.length && readSession(snapshot).status === "ok") {
+        if (!run && profile.records.appliedRuns.length && readSession(snapshot, deps).status === "ok") {
           try {
             slots.write(head2.slot, LAST_GOOD_KEY, snapshot);
           } catch {
@@ -17957,19 +17057,8 @@ const BattleRuntime = {
   };
   var tools = () => '<button class="b-full ic" aria-label="' + (document.fullscreenElement ? "\uC804\uCCB4\uD654\uBA74 \uB098\uAC00\uAE30" : "\uC804\uCCB4\uD654\uBA74") + '"><span class="i-full">' + ICON.full + '</span><span class="i-shrink">' + ICON.shrink + '</span></button><button class="b-set ic" aria-label="\uC124\uC815">' + ICON.gear + "</button>";
   function readingSettings(raw, effectsOn) {
-    const settings2 = normalizeSettings?.(raw) ?? {
-      sound: raw?.sound !== false,
-      music: raw?.music !== false,
-      rim: raw?.rim !== false,
-      speed: raw?.speed === 2 ? 2 : 1,
-      textScale: raw?.textScale === 1.25 ? 1.25 : 1,
-      markers: raw?.markers !== false
-    };
-    return {
-      ...settings2,
-      shake: typeof raw?.shake === "boolean" ? raw.shake : effectsOn,
-      flash: typeof raw?.flash === "boolean" ? raw.flash : effectsOn
-    };
+    const settings2 = normalizeSettings(raw);
+    return { ...settings2, shake: settings2.shake ?? effectsOn, flash: settings2.flash ?? effectsOn };
   }
   function syncBattleSpeed(stage2) {
     const button = $("#b-speed");

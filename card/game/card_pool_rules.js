@@ -9,18 +9,11 @@
         return Array.isArray(ids) ? ids.slice() : [];
     }
 
-    function normalizeLegacyCardId(id) {
-        if (typeof GameUtils !== 'undefined' && typeof GameUtils.normalizeCardId === 'function') {
-            return GameUtils.normalizeCardId(id);
-        }
-        return id === 'holy_night' ? 'holy_bomb' : id;
-    }
-
     function uniquePreserve(ids) {
         const seen = new Set();
         const out = [];
         (ids || []).forEach(rawId => {
-            const id = normalizeLegacyCardId(rawId);
+            const id = GameUtils.normalizeCardId(rawId);
             if (typeof id !== 'string' || !id || seen.has(id)) return;
             if (id === '__proto__' || id === 'constructor' || id === 'prototype') return;
             seen.add(id);
@@ -73,6 +66,7 @@
     function emptyProfile() {
         return {
             activePresetIndex: 0,
+            reviewFlags: [],
             presets: emptyPresets()
         };
     }
@@ -287,6 +281,7 @@
             if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) {
                 return { ok: false, code: 'missing' };
             }
+            if (snapshot.schemaVersion !== undefined && snapshot.schemaVersion !== 1) return { ok: false, code: 'unsupported_version' };
             if (snapshot.source === 'mode_owned') return { ok: true, snapshot };
             if (snapshot.source !== 'basic_set') return { ok: false, code: 'unknown_source' };
             if (!Array.isArray(snapshot.baseCardIds) || !Array.isArray(snapshot.extraCardIds || [])) {
@@ -345,10 +340,11 @@
                 const extra = presets[i] && Array.isArray(presets[i].extraCardIds)
                     ? uniquePreserve(presets[i].extraCardIds)
                     : [];
-                cloned.push({ extraCardIds: extra });
+                cloned.push({ ...presets[i], extraCardIds: extra });
             }
             const index = Number.isInteger(source.activePresetIndex) ? source.activePresetIndex : 0;
             return {
+                ...source,
                 activePresetIndex: Math.min(PRESET_COUNT - 1, Math.max(0, index)),
                 presets: cloned,
                 reviewFlags: Array.isArray(source.reviewFlags) ? source.reviewFlags.slice() : []
@@ -367,7 +363,7 @@
             });
             next.version = 1;
             next.revision = Number.isInteger(config.revision) ? config.revision : 1;
-            return next;
+            return { ...config, ...next };
         },
 
         migrateSetRevisions(config, catalogue) {
@@ -386,31 +382,18 @@
             const max = PRESET_COUNT;
             const presets = Array.isArray(legacyPresets) ? legacyPresets.slice(0, max) : [];
             while (presets.length < max) presets.push(null);
-            const migrated = [];
-            const origins = [];
-            presets.forEach(preset => {
-                if (!Array.isArray(preset)) {
-                    if (preset == null) {
-                        origins.push('null_or_missing');
-                        migrated.push({ extraCardIds: uniquePreserve(unlockedBonusIds), origin: 'null_or_missing', reviewRequired: false });
-                    } else {
-                        origins.push('invalid');
-                        migrated.push({ extraCardIds: [], origin: 'invalid', reviewRequired: true });
-                    }
-                    return;
-                }
-                const unique = uniquePreserve(preset);
-                origins.push(preset.length === 0 ? 'explicit_empty' : 'explicit_array');
-                migrated.push({
-                    extraCardIds: unique,
-                    origin: preset.length === 0 ? 'explicit_empty' : 'explicit_array',
-                    reviewRequired: unique.length > EXTRA_LIMIT
-                });
+            const classic = config.profiles.classic;
+            classic.legacyOrigins = [];
+            classic.reviewFlags = [];
+            classic.presets = presets.map(preset => {
+                const valid = Array.isArray(preset);
+                const ids = uniquePreserve(valid ? preset : preset == null ? unlockedBonusIds : []);
+                classic.legacyOrigins.push(valid ? (preset.length ? 'explicit_array' : 'explicit_empty')
+                    : preset == null ? 'null_or_missing' : 'invalid');
+                classic.reviewFlags.push(valid ? ids.length > EXTRA_LIMIT : preset != null);
+                return { extraCardIds: ids };
             });
-            config.profiles.classic.presets = migrated.map(item => ({ extraCardIds: item.extraCardIds.slice() }));
-            config.profiles.classic.activePresetIndex = Math.min(max - 1, Math.max(0, Number.isInteger(activeIndex) ? activeIndex : 0));
-            config.profiles.classic.legacyOrigins = origins;
-            config.profiles.classic.reviewFlags = migrated.map(item => item.reviewRequired);
+            classic.activePresetIndex = Math.min(max - 1, Math.max(0, Number.isInteger(activeIndex) ? activeIndex : 0));
             return config;
         },
 

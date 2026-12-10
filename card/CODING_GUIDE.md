@@ -9,7 +9,7 @@
 3. 모듈 연결: `card/card_game_structure.md`
 4. 화면·레이아웃: `card/src/shell.html`, `card/src/astra.css`, `card/src/astra.js`
 5. 버튼·레거시 DOM 계약: `card/game/index.html`
-6. 저장·미션·모드: `card/game/rpg_features.js`
+6. 저장 형식과 변환: `card/game/save.js`. 미션·모드와 저장 호출: `card/game/rpg_features.js`
 7. 턴·스킬 실행: `card/game/battle_runtime.js`
 8. 스탯·대미지·특성: `card/game/logic.js`
 9. 카드·적 문구: `card/game/data.js`
@@ -20,7 +20,7 @@
 | 위치 | 넣어야 하는 처리 | 넣지 말아야 하는 처리 |
 |---|---|---|
 | `card/game/data.js` | 카드·적의 정적 수치, ID, 표시 문구 | DOM, 저장, 턴 진행 |
-| `card/game/logic.js` | 순수 계산, 효과 핸들러, 저장 형식 보정 | 화면 표시, 모달 열기 |
+| `card/game/logic.js` | 전투 계산, 효과 핸들러, 브라우저 저장소 접근 | 화면 표시, 모달 열기 |
 | `card/game/battle_runtime.js` | 전투 상태 변경, 턴 순서, 스킬 실행 | 카드 목록 DOM |
 | `card/game/rpg_features.js` | 런/전역 상태와 모드·미션 규칙 | 미션 목록 DOM, 이미지 경로 |
 | `card/game/index.html` | RPG 조립, 레거시 DOM ID, 퀴즈/TOEIC 진입 | 새 DREAMWEAVER 레이아웃, 새 전투 공식 |
@@ -57,7 +57,7 @@
 
 DREAMWEAVER 초상화 경로는 `astraPortraitPath`입니다. 백업 포맷 `astra-progress` v1에는 API 키를 넣지 않습니다.
 
-런 저장은 `SaveDataMigrator.normalizeRunState` / `serializeRunState`를 거칩니다.
+여정 로드와 가져오기는 `save.js`의 `readCardRun`을 거치며, 쓰기에는 `SaveDataMigrator.serializeRunState`를 사용합니다. [변환기 빌드와 확인](docs/save-migration.md)
 
 1. 알 수 없는 필드는 삭제하지 않습니다. 카드 ID 목록처럼 검증 함수가 있으면 유효 값만 남깁니다.
 2. 더 높은 `saveSchemaVersion`은 추측해서 낮추지 않습니다.

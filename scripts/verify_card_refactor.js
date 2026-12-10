@@ -25,7 +25,7 @@ function run() {
 
     assert(indexSource.includes('class ImageAssetManager'));
     assert(indexSource.includes('class MissionView'));
-    assert(logicSource.includes('class SaveDataMigrator'));
+    assert(fs.readFileSync(path.join(cardRoot, 'save.js'), 'utf8').includes('class SaveDataMigrator'));
     assert.strictEqual(fs.existsSync(path.join(cardRoot, 'lumi-portrait.svg')), false);
     assert.strictEqual(indexSource.includes('lumi-portrait.svg'), false);
     assert.strictEqual(indexSource.includes('onerror="this.src=\'\'"'), false);
@@ -99,6 +99,7 @@ function run() {
         'toeic_explanations.js',
         'api.js',
         'logic.js',
+        'save.js',
         'skill_display.js',
         'card_pool_rules.js',
         'battle_runtime.js',
@@ -107,7 +108,9 @@ function run() {
         'listening_data.js',
         'fortune_cookie.js',
         'music_data.js',
-        'music_player.js'
+        'music_player.js',
+        'progress_transfer.js',
+        'chain_challenge.js'
     ]);
     ['SaveDataMigrator', 'LISTENING_DATA', 'FortuneCookie', 'MusicPlayer', 'CardPoolRules', 'CardPoolView'].forEach(name => {
         assert(indexSource.includes(`{ name: '${name}'`), `${name} is missing from initial readiness checks`);
@@ -125,7 +128,7 @@ function run() {
     sandbox.globalThis = sandbox;
     vm.createContext(sandbox);
 
-    ['data.js', 'logic.js', 'rpg_features.js'].forEach(fileName => {
+    ['data.js', 'logic.js', 'save.js', 'rpg_features.js'].forEach(fileName => {
         const filePath = path.join(cardRoot, fileName);
         vm.runInContext(fs.readFileSync(filePath, 'utf8'), sandbox, { filename: filePath });
     });

@@ -46,7 +46,9 @@
     "test:card-uis": "node scripts/verify_card_uis.mjs",
     "check:defense-editions": "node scripts/defense-editions.mjs --check",
     "build:defense:migrator": "node scripts/build-defense-migrator.mjs",
-    "test:defense:migrator": "node scripts/test-defense-migrator.mjs"
+    "test:defense:migrator": "node scripts/test-defense-migrator.mjs",
+    "build:card:migrator": "node scripts/build-card-migrator.mjs",
+    "test:card:migrator": "node scripts/build-card-migrator.mjs --check && node scripts/test-card-migrator.mjs"
   },
   "dependencies": {
     "playwright": "^1.59.1"
