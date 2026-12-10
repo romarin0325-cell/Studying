@@ -53,7 +53,7 @@ export function resumeBattle(profile){
   const s=engine.restore(saved);if(!s||s.mode!==a.mode||s.chapter!==a.stage-1||s.legacyMainStage!==a.legacyMainStage||s.deck.join()!==a.deck.join())return null;
   s.oaths=oaths;
   const expected=createBattle(profile);
-  if(!expected||JSON.stringify(s.meta)!==JSON.stringify(expected.meta)||s.relicAttack!==expected.relicAttack||JSON.stringify(s.relicLevels||{})!==JSON.stringify(expected.relicLevels)||(s.gaugeMax||engine.GAUGE_MAX)!==expected.gaugeMax||s.critRevision===2&&s.crit!==undefined&&JSON.stringify(s.crit)!==JSON.stringify(expected.crit)||s.artifacts.join()!==expected.artifacts.join()||s.boon!==a.boon||s.seed!==a.seed||(s.tier||'easy')!==(a.tier||'easy'))return null;
+  if(!expected||JSON.stringify(s.meta)!==JSON.stringify(expected.meta)||s.relicAttack!==expected.relicAttack||JSON.stringify(s.relicLevels||{})!==JSON.stringify(expected.relicLevels)||s.gaugeMax!==expected.gaugeMax||s.critRevision===2&&s.crit!==undefined&&JSON.stringify(s.crit)!==JSON.stringify(expected.crit)||s.artifacts.join()!==expected.artifacts.join()||s.boon!==a.boon||s.seed!==a.seed||s.tier!==(a.tier||'easy'))return null;
   return s;
 }
 export const autoPlay=playerAutoPlay;

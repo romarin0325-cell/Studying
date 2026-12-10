@@ -26,7 +26,6 @@ export const special=(s,id)=>(s.meta?.[id]?.special||1);
 
 export const PATH = [[76,142],[644,142],[644,684],[76,684],[76,142]];
 export const PATH_LENGTH = 2220;
-export const BALANCE_REVISION = 3;
 export const BOSS_HEALTH_SCALE = .65;
 // Renewal v1 raised average roster damage by about 36%. Main-stage health uses
 // base 100 and stage slope 2.5 (was 76 and 2.05) so a no-growth starter deck
@@ -35,7 +34,6 @@ export const BOSS_HEALTH_SCALE = .65;
 export const WAVE_BASE_HEALTH = 100;
 export const ATTACK_WINDUP = .13;
 export const GAUGE_MAX = 120;
-export const STATUS_REVISION=1;
 export const POISON_CAP=40;
 export const DIVINE_CAP=3;
 export const DAMAGE_TAKEN_CAP=.8;
@@ -78,7 +76,6 @@ export function areaTargets(s,radius){
   return {centre,targets};
 }
 export const goldBreathTargets=s=>areaTargets(s,GOLD_DRAGON.radius);
-export const goldBreathTarget=s=>goldBreathTargets(s).centre;
 export const crushRadius=s=>CRUSH.radius*(1+(s.upgrades.behemoth||0)*CRUSH.trainingRadius);
 export const rumiDream=(s,u=bestUnit(s,'rumi'))=>!!u&&u.hero==='rumi'&&u.rank>=RUMI_DREAM.rank;
 export const ACTIVE_SKILLS=Object.freeze({rumi:'echo',siren:'haste',ancient_dragon:'awaken',silver_rabbit:'march',santa:'festive',jasmine:'radiance',time_magician:'trauma',harmonious:'harmony',cinderella:'midnight',frost_witch:'winter',venom:'venom'});
@@ -341,8 +338,8 @@ export function unitEconomy(s,u){
   if(u.hero==='queen')return `이번 웨이브 종료 시 ${queenIncome(u.rank,s.wave,level)}G 배당 · 모든 크림슨 퀸 합계 최대 ${QUEEN_CAP}G`;
   return unitHero(s,u).trait.text;
 }
-// The Stardew Spring raises a run's starlight ceiling; older saves keep 120.
-export const gaugeCap=s=>s.gaugeMax||GAUGE_MAX;
+// The Stardew Spring raises a run's starlight ceiling (GAUGE_MAX without it).
+export const gaugeCap=s=>s.gaugeMax;
 function addGauge(s,value){s.gauge=clamp(s.gauge+value,0,gaugeCap(s));}
 function giveGold(s,value,source){s.gold+=value;s.stats.income[source]=(s.stats.income[source]||0)+value;}
 const statusTypes=['poison','burn','exposure','stun','freeze','divine'];
@@ -362,10 +359,9 @@ function legacyStatuses(s,e){
   return effects;
 }
 function syncStatuses(s,e,at=s.time){
-  if(e.statusEffects===undefined)e.statusEffects=legacyStatuses(s,e);
   e.statusEffects=e.statusEffects.filter(effect=>effect.until-at>1e-9);
   e.exposed=0;e.exposeTime=0;e.burn=0;e.burnTime=0;e.burnOwner=null;e.burnCrit=undefined;
-  e.poison=0;e.poisonTime=0;e.divine=0;e.divineTime=0;e.frostStacks=0;e.frostTime=0;e.stun=0;e.freeze=0;
+  e.poison=0;e.poisonTime=0;e.divine=0;e.divineTime=0;e.stun=0;e.freeze=0;
   for(const effect of e.statusEffects){
     const remaining=effect.until-at;
     if(effect.type==='exposure'){
@@ -460,8 +456,8 @@ function place(s,id,rank=1,index=-1){rank=Math.min(rank,rankCap(s));const slot=N
 export function newRun({deck=DEFAULT_DECK,chapter=0,legacyMainStage,seed=Date.now(),artifacts=[],meta={},relicAttack=0,relicLevels={},mode='main',boon=0,gaugeMax=GAUGE_MAX,startGold=0,tier='easy',met=BOSS_ORDER.length,crit={chance:.05,damage:1.5},oaths=[],side=null,lineup=null}={}){
   const chosen=validDeck(deck)?[...deck]:DEFAULT_DECK.slice(0,TEAM_SIZE),arts=validArtifacts(artifacts)?[...artifacts]:[];
   const levels=Object.fromEntries(arts.filter(id=>Number.isInteger(relicLevels?.[id])&&relicLevels[id]>=1&&relicLevels[id]<=999).map(id=>[id,relicLevels[id]]));
-  const s={version:VERSION,balanceRevision:BALANCE_REVISION,statusRevision:STATUS_REVISION,seed:seed>>>0,rng:(seed>>>0)||1,deck:chosen,chapter:clamp(chapter|0,0,chapterLimit(mode)-1),phase:'combat',wave:1,time:0,waveTime:0,
-    board:Array(25).fill(null),enemies:[],shots:[],finishers:[],volleys:[],zones:[],events:[],critRevision:2,crit:cleanCrit(crit),critRng:critSeed(seed),bombs:[],sunlight:0,jokerColor:'red',jokerSeen:1,gold:70+Math.max(0,startGold|0),gauge:90,gaugeMax:Math.max(GAUGE_MAX,gaugeMax|0),health:20,summons:0,paidSummons:0,freeSummons:3,nextId:1,bag:[],artifacts:arts,upgrades:Object.fromEntries(chosen.map(x=>[x,0])),meta,relicAttack,relicLevels:levels,mode,boon,tier:TIERS[tier]?tier:'easy',met:Math.max(1,Math.min(BOSS_ORDER.length,met|0)),
+  const s={version:VERSION,checkpointRevision:CHECKPOINT_REVISION,seed:seed>>>0,rng:(seed>>>0)||1,deck:chosen,chapter:clamp(chapter|0,0,chapterLimit(mode)-1),phase:'combat',wave:1,time:0,waveTime:0,
+    board:Array(25).fill(null),enemies:[],shots:[],finishers:[],volleys:[],zones:[],events:[],critRevision:2,crit:cleanCrit(crit),critRng:critSeed(seed),bombs:[],sunlight:0,jokerColor:'red',jokerSeen:1,gold:70+Math.max(0,startGold|0),gauge:90,gaugeMax:Math.max(GAUGE_MAX,gaugeMax|0),health:20,summons:0,paidSummons:0,freeSummons:3,nextId:1,artifacts:arts,upgrades:Object.fromEntries(chosen.map(x=>[x,0])),meta,relicAttack,relicLevels:levels,mode,boon,tier:TIERS[tier]?tier:'easy',met:Math.max(1,Math.min(BOSS_ORDER.length,met|0)),
     buffs:{},buffTotals:{},buffScale:{},buffSpotlight:{},goldCharge:null,queue:[],spawnIn:0,breakTime:0,reward:null,endless:false,telegraph:null,settlement:null,trainingDiscount:0,globalAttack:0,surgeWave:0,phoenixUsed:false,reserves:[],blessings:[],waveTotal:0,timeRulerUid:null,edictWave:0,phoenixUses:0,sandStore:0,amuletUsed:0,toffeeBlooms:0,appleBase:0,
     stats:{kills:0,merges:0,summons:0,skills:0,damage:0,income:{},byHero:{},leaks:0},tutorial:0,won:false};
   if(legacyMainStage!==undefined)s.legacyMainStage=legacyMainStage;
@@ -474,7 +470,6 @@ export function newRun({deck=DEFAULT_DECK,chapter=0,legacyMainStage,seed=Date.no
 }
 // The opening is three distinct random companions from the selected five.
 // Later summons sample with replacement: every companion remains 1/5.
-// The legacy bag is retained only for save compatibility and is never consumed.
 export function drawHero(s){return s.deck[Math.floor(random(s)*s.deck.length)];}
 export function summon(s,preferred=-1){
   if(!['combat','intermission'].includes(s.phase))return {ok:false,reason:'전투 중에 소환할 수 있습니다.'};
@@ -602,7 +597,7 @@ function spawnEnemy(s,{kind,hp}){
   const healthScale=(s.oathMods?.hp||1)*(CHALLENGE_HP[s.mode]??1);
   hp=Math.round(hp*healthScale*(isBoss?s.oathMods?.bossHp||1:1));
   const e={uid:s.nextId++,kind,boss:bossId,hp,maxHp:hp,progress:0,speed:isBoss?34:kind==='runner'?82:kind==='armor'?39:kind==='wisp'?67:49,
-    slow:0,slowTime:0,slowEffects:[],statusEffects:[],stun:0,freeze:0,controlTime:0,burn:0,burnTime:0,burnOwner:null,poison:0,poisonTime:0,exposed:0,exposeTime:0,takenBonus:0,hit:0,skillIn:7.5,channel:0,channelHp:0,dotFlash:0,divine:0,divineTime:0,frostStacks:0,frostTime:0,rage:0,shield:0,ccImmune:0,frostLock:0,dawn:0,ultControl:0};
+    slow:0,slowTime:0,slowEffects:[],statusEffects:[],stun:0,freeze:0,controlTime:0,burn:0,burnTime:0,burnOwner:null,poison:0,poisonTime:0,exposed:0,exposeTime:0,takenBonus:0,hit:0,skillIn:7.5,channel:0,channelHp:0,dotFlash:0,divine:0,divineTime:0,rage:0,shield:0,ccImmune:0,frostLock:0,dawn:0,ultControl:0};
   e.speed*=1.1;if(s.oathMods?.speed)e.speed*=s.oathMods.speed;s.enemies.push(e);if(isBoss){event(s,'boss',{id:bossId,name:BOSSES[bossId].name});if(has(s,'royal_seal'))addGauge(s,RV.royal_seal.starlight*relicScaleIn(s,'royal_seal'));}return e;
 }
 export function attackGeometry(hero,from,to){return {kind:hero.shape,from,to,range:hero.range,radius:hero.radius,angle:Math.atan2(to.y-from.y,to.x-from.x)};}
@@ -655,7 +650,7 @@ function damage(s,e,value,hero,{dot=false,recordMirror=true,instant=false,status
   const actual=Math.min(e.hp,amount-absorbed)+absorbed;e.hp-=amount-absorbed;e.hit=.13;s.stats.damage+=actual;s.stats.byHero[hero]=(s.stats.byHero[hero]||0)+actual;
   // No mirror detonation can feed another recording, even when several marks
   // resolve in this frame. Ordinary resolved damage includes shield absorption.
-  if(recordMirror)for(const f of s.finishers||[])if(f.kind==='mirror'&&f.target===e.uid&&f.life>0)f.stored=f.cap!==undefined?Math.min(f.cap/.45,f.stored+actual):f.stored+actual;
+  if(recordMirror)for(const f of s.finishers||[])if(f.kind==='mirror'&&f.target===e.uid&&f.life>0)f.stored+=actual;
   if(!dot&&!instant)event(s,'hit',{uid:e.uid,...pathPoint(e.progress),damage:Math.round(amount),hero,big:amount>100||!!e.boss,...(critical?{crit:true}:{})});
   if(e.hp<=0){
     s.stats.kills++;const gold=e.boss?BOSS_GOLD:e.kind==='armor'?3:2;giveGold(s,gold,'격파');
@@ -1153,15 +1148,8 @@ export function castPreview(s,id){
   const slowOf=amount=>Math.min(.8,amount*control);
   // Same fields cast() sees after syncStatuses, read from a copy of the effects.
   const snapshot=e=>ultimateStatus(e,s.time);
-  // activePoison after expired effects are dropped. Legacy saves keep the mushroom snapshot.
-  const poisonNow=e=>{
-    if(!Array.isArray(e.statusEffects)){
-      if(!(e.poison>0)||!(e.poisonTime>0))return [];
-      const power=HERO.mushroom_king.damage*(s.meta?.mushroom_king?.power||1)*(1+(s.relicAttack||0));
-      return selectPoison([{type:'poison',source:'legacy:poison',amount:Math.min(POISON_CAP,e.poison),until:s.time+e.poisonTime,power}]);
-    }
-    return selectPoison(e.statusEffects.filter(effect=>effect.until-s.time>1e-9));
-  };
+  // activePoison after expired effects are dropped.
+  const poisonNow=e=>selectPoison(e.statusEffects.filter(effect=>effect.until-s.time>1e-9));
   const burnPerSecond=num(base*fx.burn*(has(s,'ember')?1+RV.ember.burn*relicScaleIn(s,'ember'):1));
   const repeat=e=>!!e.boss&&(e.ultControl||0)-s.time>1e-9;
 
@@ -1549,7 +1537,7 @@ export function step(s,dt){
       syncStatuses(s,target);syncSlows(s,target);
       const factor=f.kind==='royal'&&royalEmpowered(ultimateStatus(target,s.time))?2:1;
       // Thousand Mirrors has no ceiling; only checkpoints from before the change keep one.
-      const echoDamage=f.kind==='mirror'?(f.cap!==undefined?Math.min(f.cap,f.stored*(f.ratio??.45)):f.stored*(f.ratio??.45)):0,before=s.stats.damage;
+      const echoDamage=f.kind==='mirror'?f.stored*f.ratio:0,before=s.stats.damage;
       const dealt=f.kind==='echo'?damage(s,target,f.damage,f.hero,{flat:true}):damage(s,target,f.damage*factor+echoDamage,f.hero,{recordMirror:f.kind!=='mirror',crit:f.crit});
       event(s,'finisherImpact',{hero:f.hero,kind:f.kind,target:f.target,targetBoss:!!target.boss,...f.to,origin:f.origin,rank:f.rank,damage:s.stats.damage-before,echoDamage,...(factor>1?{empowered:true}:{})});
       if(dealt>0&&target.hp>0&&has(s,'twin')&&(f.kind==='royal'||f.kind==='starfall'||f.kind==='mirror'))twinEchoes.push({uid:s.nextId++,source:f.source,hero:f.hero,kind:'echo',target:target.uid,origin:f.origin,to:pathPoint(target.progress),damage:dealt*RV.twin.echo*relicScaleIn(s,'twin'),rank:f.rank,life:1.5,total:1.5});
@@ -1593,76 +1581,145 @@ export function step(s,dt){
 }
 
 export function serialize(s){const {events,...value}=s;return JSON.stringify(value);}
+// Checkpoints this engine writes carry CHECKPOINT_REVISION and every field newRun and the step functions create, and
+// restore() only validates them. A checkpoint from before 2026-12-10 has no revision: it passes once through
+// upgradeCheckpoint, which keeps the run where it was (wave, HP, wallet, board, pending strikes) and writes what older
+// engines did not, then the same validation runs. A higher revision is a future format and is refused.
+export const CHECKPOINT_REVISION=1;
+function upgradeCheckpoint(s){
+  // Older engines wrote statusRevision 1 and balanceRevision 2 or 3; anything else is not a Star Garden checkpoint.
+  if(s.statusRevision!==undefined&&s.statusRevision!==1||s.balanceRevision!==undefined&&s.balanceRevision!==2&&s.balanceRevision!==3)return false;
+  const legacyStatus=s.statusRevision===undefined,unscaledBosses=s.balanceRevision===undefined;
+  delete s.statusRevision;delete s.balanceRevision;
+  // Retired: the summon bag (summons sample the deck), the clock relic's bank and the Queen's tax buff.
+  if(s.bag!==undefined){if(!Array.isArray(s.bag)||s.bag.length>6||new Set(s.bag).size!==s.bag.length||s.bag.some(h=>!s.deck.includes(h)))return false;delete s.bag;}
+  delete s.clockBank;
+  if(s.finishers===undefined)s.finishers=[];
+  if(s.volleys===undefined)s.volleys=[];
+  if(s.goldCharge===undefined)s.goldCharge=null;
+  if(s.buffTotals===undefined)s.buffTotals={...s.buffs};
+  if(s.buffScale===undefined)s.buffScale={};
+  if(s.buffSpotlight===undefined)s.buffSpotlight={};
+  for(const o of [s.buffs,s.buffTotals,s.buffScale])if(o&&o.tax!==undefined)delete o.tax;
+  if(s.edictWave===undefined)s.edictWave=0;
+  if(s.sunlight===undefined)s.sunlight=0;if(s.jokerColor===undefined)s.jokerColor='red';
+  // Older saves can prove only the initial red and the currently displayed colour.
+  if(s.jokerSeen===undefined){if(jokerChaos(s))return false;s.jokerSeen=1|jokerBit(s.jokerColor);}
+  if(s.bombs===undefined)s.bombs=[];if(s.sandStore===undefined)s.sandStore=0;if(s.amuletUsed===undefined)s.amuletUsed=0;
+  if(s.gaugeMax===undefined)s.gaugeMax=GAUGE_MAX;
+  for(const e of s.enemies)if(e){
+    for(const key of ['divine','divineTime','rage','shield','ccImmune','frostLock','dawn','ultControl'])if(e[key]===undefined)e[key]=0;
+    // Frost stacks were retired by the stat renewal; an in-progress run drops them.
+    if(Array.isArray(e.statusEffects))e.statusEffects=e.statusEffects.filter(effect=>effect?.type!=='frost');
+    delete e.frostStacks;delete e.frostTime;
+  }
+  if(s.phoenixUses===undefined)s.phoenixUses=s.phoenixUsed?1:0;
+  if(!Number.isInteger(s.critRng)||s.critRng<=0)s.critRng=critSeed(s.seed);
+  for(const u of s.board)if(u){
+    if(u.hero==='miracle_larva'&&u.form===undefined)u.form='miracle_larva';
+    // An old checkpoint cannot reveal its birth wave. Start its new age
+    // effect here once, rather than inventing past waves or changing rank.
+    if(u.birthWave===undefined)u.birthWave=s.wave;
+    if(u.invincible===undefined)u.invincible=0;
+    if(targetingLocked(u.hero)){
+      if(!['first','boss','strong','last','random'].includes(u.priority))return false;
+      u.priority='random';
+    }
+  }
+  if(s.tier===undefined)s.tier='easy';
+  if(s.met===undefined)s.met=BOSS_ORDER.length;
+  if(s.timeRulerUid===undefined)s.timeRulerUid=null;
+  for(const e of s.enemies)if(e&&legacyStatus){
+    // Before the status renewal an enemy kept one value per status; each becomes one effect with its remaining time.
+    if(['slow','slowTime','stun','burn','burnTime','poison','poisonTime','exposed','exposeTime','divine','divineTime'].some(key=>!Number.isFinite(e[key])))return false;
+    if(e.statusEffects===undefined)e.statusEffects=legacyStatuses(s,e);
+    if(e.slowEffects===undefined)e.slowEffects=e.slowTime>0&&e.slow>0?[{source:'legacy',amount:e.slow,until:s.time+e.slowTime}]:[];
+    if(!Array.isArray(e.slowEffects))return false;
+    for(const effect of e.slowEffects){
+      if(effect?.source==='legacy'){effect.source='legacy:slow';effect.owner=null;}
+      else if(/^(attack|skill):[a-z_]+$/.test(effect?.source)){effect.owner=effect.source.split(':')[1];effect.source=`legacy:slow:${effect.source}`;}
+    }
+    // The per-status fields are rebuilt from the effects, as for every checkpoint after validation.
+    if(!Array.isArray(e.statusEffects)||e.statusEffects.some(effect=>!statusTypes.includes(effect?.type)||!Number.isFinite(effect.until)||!Number.isFinite(effect.amount)))return false;
+    syncStatuses(s,e);
+  }
+  for(const shot of s.shots)if(shot?.hero==='flame_sage'&&shot.ground===undefined){shot.ground=true;shot.target=null;}
+  // Aurora's mirror once echoed 45% of what it caught up to a cap; it now echoes its own ratio and stores without a cap.
+  for(const f of s.finishers)if(f?.kind==='mirror'){if(f.ratio===undefined)f.ratio=.45;delete f.cap;}
+  // Pending pre-patch shocks already committed to their old radius; do not shrink them on resume.
+  for(const v of s.volleys)if(v?.kind==='crush'&&v.radius===undefined)v.radius=150;
+  if(s.toffeeBlooms===undefined)s.toffeeBlooms=0;
+  if(s.appleBase===undefined){
+    const u=appleSource(s);
+    if(u)s.appleBase=combatStats(s,u).damage/toffeeBloomMult(s);
+    else if(s.bombs[0]?.damage>0)s.appleBase=s.bombs[0].damage/APPLEBOMB.factor/toffeeBloomMult(s);
+    else s.appleBase=0;
+  }
+  if(s.relicLevels===undefined)s.relicLevels={};
+  if(s.oaths===undefined)s.oaths=[];
+  if(s.moveCooldown===undefined)s.moveCooldown=0;
+  if(s.castWave===undefined)s.castWave=[];
+  if(s.side===undefined)s.side=null;
+  if(s.lineup===undefined)s.lineup=null;
+  if(s.stats&&s.stats.leaks===undefined)s.stats.leaks=s.health<coreHealthMax({...s,oathMods:oathMods(s.oaths)})?1:0;
+  if(s.settlement&&s.settlement.edict===undefined)s.settlement.edict=0;
+  if(unscaledBosses){
+    // Keep an in-progress v2 expedition and its boss HP ratio; the revision mark stops a second reduction.
+    for(const e of s.enemies)if(e?.kind==='boss'){
+      const maxHp=Math.max(1,Math.round(e.maxHp*BOSS_HEALTH_SCALE)),ratio=maxHp/e.maxHp;
+      e.maxHp=maxHp;e.hp*=ratio;e.channelHp*=ratio;
+    }
+    for(const e of s.queue)if(e?.kind==='boss')e.hp=Math.max(1,Math.round(e.hp*BOSS_HEALTH_SCALE));
+  }
+  // Old runs had no recipient snapshots. Choose once when resuming, then preserve each buff's target.
+  if(has(s,'spotlight')){
+    const target=spotlightTarget(s);
+    if(target)for(const key of Object.keys(ULT_BUFF))if(s.buffs[key]>0&&s.buffSpotlight[key]===undefined)s.buffSpotlight[key]=target.uid;
+  }
+  s.checkpointRevision=CHECKPOINT_REVISION;
+  return true;
+}
 export function restore(raw){
   try{
     const s=typeof raw==='string'?JSON.parse(raw):raw;
     if(!s||s.version!==VERSION||!validDeck(s.deck)||!Array.isArray(s.board)||s.board.length!==25||!Array.isArray(s.enemies)||!Array.isArray(s.shots)||!Array.isArray(s.queue))return null;
+    if(s.checkpointRevision===undefined){if(!upgradeCheckpoint(s))return null;}
+    else if(s.checkpointRevision!==CHECKPOINT_REVISION)return null;
     const numeric=(o,keys)=>o&&keys.every(k=>Number.isFinite(o[k])&&Math.abs(o[k])<1e100);
     const record=o=>o&&typeof o==='object'&&!Array.isArray(o);
     const id=n=>Number.isSafeInteger(n)&&n>0;
     const kinds=['grunt','armor','runner','wisp','boss'];
-    if(s.statusRevision!==undefined&&s.statusRevision!==STATUS_REVISION)return null;
-    const legacyStatus=s.statusRevision===undefined;
-    // Additive migration: an old run keeps its wave, HP, wallet and target
-    // priorities. Only future waves use revision 3's pacing.
-    if(s.finishers===undefined)s.finishers=[];
-    if(s.volleys===undefined)s.volleys=[];
-    if(s.goldCharge===undefined)s.goldCharge=null;
-    if(s.buffTotals===undefined)s.buffTotals={...s.buffs};
-    if(s.buffScale===undefined)s.buffScale={};
-    if(s.buffSpotlight===undefined)s.buffSpotlight={};
-    if(s.buffs&&s.buffs.tax!==undefined)delete s.buffs.tax;
-    if(s.buffTotals&&s.buffTotals.tax!==undefined)delete s.buffTotals.tax;
-    if(s.buffScale&&s.buffScale.tax!==undefined)delete s.buffScale.tax;
-    if(s.edictWave===undefined)s.edictWave=0;
-    if(s.sunlight===undefined)s.sunlight=0;if(s.jokerColor===undefined)s.jokerColor='red';
     if(!Number.isInteger(s.sunlight)||s.sunlight<0||s.sunlight>SUNFLOWER.max||![...JOKER.colors,'chaos'].includes(s.jokerColor))return null;
-    // Older saves can prove only the initial red and the currently displayed colour.
-    if(s.jokerSeen===undefined){if(jokerChaos(s))return null;s.jokerSeen=1|jokerBit(s.jokerColor);}
     if(!Number.isInteger(s.jokerSeen)||s.jokerSeen<1||s.jokerSeen>JOKER.all||!(s.jokerSeen&1)||(jokerChaos(s)&&s.jokerSeen!==JOKER.all)||!jokerChaos(s)&&!(s.jokerSeen&jokerBit(s.jokerColor)))return null;
-    if(s.bombs===undefined)s.bombs=[];if(s.sandStore===undefined)s.sandStore=0;if(s.amuletUsed===undefined)s.amuletUsed=0;delete s.clockBank;if(!Number.isInteger(s.amuletUsed)||s.amuletUsed<0||s.amuletUsed>9)return null;if(!Number.isFinite(s.sandStore)||s.sandStore<0||s.sandStore>1000)return null;
-    for(const e of s.enemies)if(e){for(const key of ['divine','divineTime','frostStacks','frostTime','rage','shield','ccImmune','frostLock','dawn','ultControl'])if(e[key]===undefined)e[key]=0;}
-    // Frost stacks were retired by the stat renewal; an in-progress run drops them.
-    for(const e of s.enemies)if(e){if(Array.isArray(e.statusEffects))e.statusEffects=e.statusEffects.filter(effect=>effect?.type!=='frost');e.frostStacks=0;e.frostTime=0;}
-    if(!numeric(s,['gold','gauge','health','time','waveTime','spawnIn','breakTime','summons','paidSummons','freeSummons','trainingDiscount','globalAttack','surgeWave','waveTotal','tutorial','seed'])||s.gold<0||s.time<0||s.health<0||s.health>20||s.gaugeMax!==undefined&&(!Number.isInteger(s.gaugeMax)||s.gaugeMax<GAUGE_MAX||s.gaugeMax>GAUGE_MAX+400)||s.gauge<0||s.gauge>gaugeCap(s)||!Number.isInteger(s.wave)||s.wave<1||s.wave>1000||!Number.isInteger(s.rng)||s.rng<=0||s.rng>0xffffffff||!id(s.nextId))return null;
+    if(!Number.isInteger(s.amuletUsed)||s.amuletUsed<0||s.amuletUsed>9)return null;if(!Number.isFinite(s.sandStore)||s.sandStore<0||s.sandStore>1000)return null;
+    if(!numeric(s,['gold','gauge','health','time','waveTime','spawnIn','breakTime','summons','paidSummons','freeSummons','trainingDiscount','globalAttack','surgeWave','waveTotal','tutorial','seed'])||s.gold<0||s.time<0||s.health<0||s.health>20||!Number.isInteger(s.gaugeMax)||s.gaugeMax<GAUGE_MAX||s.gaugeMax>GAUGE_MAX+400||s.gauge<0||s.gauge>gaugeCap(s)||!Number.isInteger(s.wave)||s.wave<1||s.wave>1000||!Number.isInteger(s.rng)||s.rng<=0||s.rng>0xffffffff||!id(s.nextId))return null;
     if(s.freeSummons<0||s.freeSummons>3||!Number.isInteger(s.freeSummons)||s.paidSummons<0||!Number.isInteger(s.paidSummons)||s.trainingDiscount<0||s.trainingDiscount>.5||s.globalAttack<0||typeof s.phoenixUsed!=='boolean')return null;
-    if(s.phoenixUses===undefined)s.phoenixUses=s.phoenixUsed?1:0;if(!Number.isInteger(s.phoenixUses)||s.phoenixUses<0||s.phoenixUses>9)return null;
+    if(!Number.isInteger(s.phoenixUses)||s.phoenixUses<0||s.phoenixUses>9)return null;
     if(!['combat','intermission','reward','victory','defeat'].includes(s.phase)||!Number.isInteger(s.chapter)||s.chapter<0||s.chapter>=chapterLimit(s.mode))return null;
     if(s.legacyMainStage!==undefined&&(s.mode!=='main'||!Number.isInteger(s.legacyMainStage)||s.legacyMainStage<1||s.legacyMainStage>PREVIOUS_MAIN_STAGES))return null;
     // A run saved before critical hits has no `crit`; it stays that way (resumeBattle accepts it) and never rolls.
     if(s.critRevision!==undefined&&s.critRevision!==2)return null;
     if(s.crit!==undefined&&s.crit!==null&&!(numeric(s.crit,['chance','damage'])&&s.crit.chance>0&&s.crit.chance<=1&&s.crit.damage>=1&&s.crit.damage<=10))return null;
-    if(!Number.isInteger(s.critRng)||s.critRng<=0)s.critRng=critSeed(s.seed);
-    for(const u of s.board)if(u){
-      if(u.hero==='miracle_larva'){if(u.form===undefined)u.form='miracle_larva';if(!Object.hasOwn(MIRACLE_FORMS,u.form))return null;}
-      else if(u.form!==undefined)return null;
-      // An old checkpoint cannot reveal its birth wave. Start its new age
-      // effect here once, rather than inventing past waves or changing rank.
-      if(u.birthWave===undefined)u.birthWave=s.wave;
-      if(u.invincible===undefined)u.invincible=0;
-      if(targetingLocked(u.hero)){
-        if(!['first','boss','strong','last','random'].includes(u.priority))return null;
-        u.priority='random';
-      }
-    }
+    if(!Number.isInteger(s.critRng)||s.critRng<=0||s.critRng>0xffffffff)return null;
+    if(s.board.some(u=>u&&(u.hero==='miracle_larva'?!Object.hasOwn(MIRACLE_FORMS,u.form):u.form!==undefined)))return null;
     if(s.goldCharge!==null){
       const c=s.goldCharge;
       if(!record(c)||!id(c.source)||!numeric(c,['wave','started','ends'])||s.phase!=='combat'||c.wave!==s.wave||c.started<0||c.started>s.time||c.ends<=s.time||Math.abs(c.ends-c.started-GOLD_DRAGON.charge)>1e-8||!s.board.some(u=>u?.uid===c.source&&u.hero==='gold_dragon'))return null;
     }
     const latestBirthWave=s.wave+(['reward','intermission'].includes(s.phase)?1:0);
     if(s.board.some(u=>u&&(!s.deck.includes(u.hero)||!id(u.uid)||!Number.isInteger(u.rank)||u.rank<1||u.rank>MAX_RANK||!Number.isInteger(u.birthWave)||u.birthWave<1||u.birthWave>latestBirthWave||u.mergedWave!==undefined&&(!Number.isInteger(u.mergedWave)||u.mergedWave<1||u.mergedWave>latestBirthWave)||!numeric(u,['cooldown','windup','attacks','pose','born','harvest','disabled','invincible','aim','idleFor'])||u.invincible<0||u.invincible>10||u.clock!==undefined&&(!Number.isInteger(u.clock)||u.clock<0||u.clock>11)||!['down','up','left','right'].includes(u.facing)||!(targetingLocked(u.hero)?u.priority==='random':['first','boss','strong','last'].includes(u.priority)))))return null;
-    if(s.tier===undefined)s.tier='easy';if(!TIERS[s.tier])return null;
-    if(s.met===undefined)s.met=BOSS_ORDER.length;if(!Number.isInteger(s.met)||s.met<1||s.met>BOSS_ORDER.length)return null;
-    if(s.timeRulerUid===undefined)s.timeRulerUid=null;
+    if(!TIERS[s.tier])return null;
+    if(!Number.isInteger(s.met)||s.met<1||s.met>BOSS_ORDER.length)return null;
     // Time Ruler no longer has a solo bonus; its cached top unit only orders casts.
     if(s.timeRulerUid!==null&&!id(s.timeRulerUid))return null;
     if(!Number.isInteger(s.edictWave)||s.edictWave<0||s.edictWave>1000)return null;
     if(s.timeRulerUid!==null&&!s.board.some(u=>u?.hero==='time_ruler'&&u.uid===s.timeRulerUid))s.timeRulerUid=null;
     syncTimeRuler(s);
     if(s.enemies.length>1000||s.queue.length>2048||s.shots.length>1000||s.queue.some(k=>!kinds.includes(k?.kind)||!numeric(k,['hp'])||k.hp<=0))return null;
-    if(s.enemies.some(e=>!id(e?.uid)||!kinds.includes(e.kind)||!numeric(e,['hp','maxHp','progress','speed','slow','slowTime','stun','burn','burnTime','poison','poisonTime','exposed','exposeTime','hit','skillIn','channel','channelHp','dotFlash'])||e.maxHp<=0||e.burn<0||e.exposed<0||!Number.isInteger(e.poison)||e.poison<0||!Number.isInteger(e.divine)||e.divine<0||e.divine>DIVINE_CAP||!Number.isInteger(e.frostStacks)||e.frostStacks<0||e.frostStacks>2||e.progress<0||e.progress>PATH_LENGTH||e.boss&&!BOSSES[e.boss]||e.burnOwner&&!HERO[e.burnOwner]))return null;
+    if(s.enemies.some(e=>!id(e?.uid)||!kinds.includes(e.kind)||!numeric(e,['hp','maxHp','progress','speed','slow','slowTime','stun','burn','burnTime','poison','poisonTime','exposed','exposeTime','hit','skillIn','channel','channelHp','dotFlash'])||e.maxHp<=0||e.burn<0||e.exposed<0||!Number.isInteger(e.poison)||e.poison<0||!Number.isInteger(e.divine)||e.divine<0||e.divine>DIVINE_CAP||e.progress<0||e.progress>PATH_LENGTH||e.boss&&!BOSSES[e.boss]||e.burnOwner&&!HERO[e.burnOwner]))return null;
     const sourceValid=(effect,type,e)=>{
       if(typeof effect?.source!=='string'||!(effect.owner===null||HERO[effect.owner]))return false;
+      // Effects converted by upgradeCheckpoint keep their legacy source until they expire (30 s at most).
       if(effect.source===`legacy:${type}`)return type==='poison'?effect.owner==='mushroom_king':type==='burn'?!!HERO[effect.owner]:effect.owner===null;
       if(type==='slow'&&/^legacy:slow:(attack|skill):[a-z_]+$/.test(effect.source))return !!HERO[effect.source.split(':')[3]]&&effect.owner===effect.source.split(':')[3];
       const [kind,hero,rawUid,...extra]=effect.source.split(':'),uid=Number(rawUid);
@@ -1673,15 +1730,6 @@ export function restore(raw){
     };
     const deadlineValid=effect=>numeric(effect,['amount','until'])&&effect.until>=0&&effect.until<=s.time+30&&effect.amount>0;
     for(const e of s.enemies){
-      if(legacyStatus){
-        if(e.statusEffects===undefined)e.statusEffects=legacyStatuses(s,e);
-        if(e.slowEffects===undefined)e.slowEffects=e.slowTime>0&&e.slow>0?[{source:'legacy',amount:e.slow,until:s.time+e.slowTime}]:[];
-        if(!Array.isArray(e.slowEffects))return null;
-        for(const effect of e.slowEffects){
-          if(effect?.source==='legacy'){effect.source='legacy:slow';effect.owner=null;}
-          else if(/^(attack|skill):[a-z_]+$/.test(effect?.source)){effect.owner=effect.source.split(':')[1];effect.source=`legacy:slow:${effect.source}`;}
-        }
-      }
       if(!Array.isArray(e.statusEffects)||e.statusEffects.length>2048||new Set(e.statusEffects.map(effect=>`${effect?.type}:${effect?.source}`)).size!==e.statusEffects.length)return null;
       if(e.statusEffects.some(effect=>!statusTypes.includes(effect?.type)||!sourceValid(effect,effect.type,e)||!deadlineValid(effect)||
         effect.type==='poison'&&(!Number.isInteger(effect.amount)||effect.amount>POISON_CAP||!numeric(effect,['power'])||effect.power<=0)||
@@ -1692,10 +1740,9 @@ export function restore(raw){
       // selection is capped at 40 at every integration segment, not on storage.
       for(const [type,cap] of [['divine',DIVINE_CAP]])if(e.statusEffects.filter(effect=>effect.type===type).reduce((sum,effect)=>sum+effect.amount,0)>cap)return null;
       if(!Array.isArray(e.slowEffects)||e.slowEffects.length>2048||new Set(e.slowEffects.map(effect=>effect?.source)).size!==e.slowEffects.length||e.slowEffects.some(effect=>!sourceValid(effect,'slow',e)||!deadlineValid(effect)||effect.amount>.8))return null;
-      if(!legacyStatus&&(['poison','poisonTime','burn','burnTime','exposed','exposeTime','stun','divine','divineTime'].some(key=>e[key]<0)||!Number.isInteger(e.poison)||e.poison>POISON_CAP||e.exposed>DAMAGE_TAKEN_CAP))return null;
+      if(['poison','poisonTime','burn','burnTime','exposed','exposeTime','stun','divine','divineTime'].some(key=>e[key]<0)||!Number.isInteger(e.poison)||e.poison>POISON_CAP||e.exposed>DAMAGE_TAKEN_CAP)return null;
       syncStatuses(s,e);syncSlows(s,e);
     }
-    for(const shot of s.shots)if(shot?.hero==='flame_sage'&&shot.ground===undefined){shot.ground=true;shot.target=null;}
     if(s.shots.some(e=>!id(e?.uid)||!(e.ground===true&&e.hero==='flame_sage'&&e.target===null||e.ground===undefined&&id(e.target))||!id(e.source)||!s.deck.includes(e.hero)||!numeric(e,['damage','rank','count','life','total'])||e.total<=0||!numeric(e.from,['x','y'])||!numeric(e.to,['x','y'])||!numeric(e.origin,['x','y'])))return null;
     if(s.shots.some(e=>e.ground&&(e.to.x<GROUND_BOUNDS.left||e.to.x>GROUND_BOUNDS.right||e.to.y<GROUND_BOUNDS.top||e.to.y>GROUND_BOUNDS.bottom)||((e.chainRatio!==undefined||e.extraChain!==undefined)&&!(e.hero==='lightning_sage'&&[.65,.7,.75,.8].includes(e.chainRatio)&&Number.isInteger(e.extraChain)&&e.extraChain>=0&&e.extraChain<=1))))return null;
     if(s.shots.some(e=>e.form!==undefined&&e.form!==null&&!(e.form==='trauma'&&e.hero==='time_magician'||e.hero==='miracle_larva'&&Object.hasOwn(MIRACLE_FORMS,e.form))||e.proc!==undefined&&typeof e.proc!=='boolean'))return null;
@@ -1703,71 +1750,37 @@ export function restore(raw){
     if([...s.shots,...s.finishers,...s.volleys,...s.zones,...s.bombs,...s.enemies.flatMap(e=>e.statusEffects)].some(e=>!validCrit(e.crit)))return null;
     if(s.shots.some(e=>e.bell!==undefined&&e.bell!==true||e.bellPower!==undefined&&(e.bell!==true||!numeric(e,['bellPower'])||e.bellPower<0)))return null;
     if(s.shots.some(e=>e.delay!==undefined&&e.reflected!==true||e.reflected!==undefined&&(e.reflected!==true||e.hero!=='aurora'||e.proc!==false||!numeric(e,['delay'])||e.delay<0||e.delay>.42)))return null;
-    if(!Array.isArray(s.finishers)||s.finishers.length>100||s.finishers.some(f=>!id(f?.uid)||!id(f.source)||!id(f.target)||!s.deck.includes(f.hero)||!(f.kind==='echo'||['royal','starfall','mirror'].includes(f.kind)&&HERO[f.hero]?.skill.type===f.kind)||!numeric(f,['damage','rank','life','total'])||f.damage<0||f.kind==='echo'&&!(f.damage>0)||f.total<=0||f.life<=0||f.life>f.total||!numeric(f.origin,['x','y'])||!numeric(f.to,['x','y'])||f.kind==='mirror'&&(!numeric(f,['stored'])||f.stored<0||f.cap!==undefined&&(!numeric(f,['cap'])||f.cap<0||f.stored>f.cap/.45+1e-6))))return null;
+    if(!Array.isArray(s.finishers)||s.finishers.length>100||s.finishers.some(f=>!id(f?.uid)||!id(f.source)||!id(f.target)||!s.deck.includes(f.hero)||!(f.kind==='echo'||['royal','starfall','mirror'].includes(f.kind)&&HERO[f.hero]?.skill.type===f.kind)||!numeric(f,['damage','rank','life','total'])||f.damage<0||f.kind==='echo'&&!(f.damage>0)||f.total<=0||f.life<=0||f.life>f.total||!numeric(f.origin,['x','y'])||!numeric(f.to,['x','y'])||f.kind==='mirror'&&(!numeric(f,['stored','ratio'])||f.stored<0||f.ratio<=0||f.ratio>1)))return null;
     if(s.enemies.some(e=>!numeric(e,['divine','divineTime','rage','shield'])||!Number.isInteger(e.divine)||e.divine<0||e.divine>3||e.shield<0||e.rage<0))return null;
-    if(s.enemies.some(e=>!numeric(e,['frostStacks','frostTime','ccImmune','frostLock'])||!Number.isInteger(e.frostStacks)||e.frostStacks<0||e.frostStacks>2||e.frostTime<0||e.ccImmune<0||e.frostLock<0||e.ccImmune>s.time+30||e.frostLock>s.time+30||!Number.isFinite(e.dawn)||e.dawn<0||e.dawn>2||!Number.isFinite(e.ultControl)||e.ultControl<0||e.ultControl>s.time+30))return null;
+    if(s.enemies.some(e=>!numeric(e,['ccImmune','frostLock'])||e.ccImmune<0||e.frostLock<0||e.ccImmune>s.time+30||e.frostLock>s.time+30||!Number.isFinite(e.dawn)||e.dawn<0||e.dawn>2||!Number.isFinite(e.ultControl)||e.ultControl<0||e.ultControl>s.time+30))return null;
     if(!Array.isArray(s.zones)||s.zones.length>ZONE_CAP||s.zones.some(z=>!id(z?.uid)||!id(z.source)||z.source>=s.nextId||!s.deck.includes(z.hero)||!numeric(z,['rank','damage','x','y','radius','life','total','tick'])||!Number.isInteger(z.rank)||z.rank<1||z.rank>MAX_RANK||z.damage<0||z.x<GROUND_BOUNDS.left||z.x>GROUND_BOUNDS.right||z.y<GROUND_BOUNDS.top||z.y>GROUND_BOUNDS.bottom||z.radius<=0||z.radius>720||z.total<=0||z.total>30||z.life<=0||z.life>z.total||z.tick<-.05||z.tick>.5+1e-9||typeof z.orbit!=='boolean'))return null;
     const echoOk=v=>v.echo===undefined||!!(v.echo&&typeof v.echo==='object'&&!Array.isArray(v.echo)&&Object.keys(v.echo).length<=200&&Object.entries(v.echo).every(([k,d])=>id(Number(k))&&Number.isFinite(d)&&d>=0));
     const dreamOk=v=>v.hero==='rumi'&&v.kind==='dream'&&Number.isInteger(v.phase)&&v.phase>=0&&v.phase<RUMI_DREAM.phases.length&&Number.isInteger(v.rank)&&v.rank>=RUMI_DREAM.rank&&v.rank<=MAX_RANK&&v.total<=3;
-    // Pending pre-patch shocks already committed to their old radius; do not shrink them on resume.
-    for(const v of s.volleys||[])if(v?.kind==='crush'&&v.radius===undefined)v.radius=150;
     const crushOk=v=>v.hero==='behemoth'&&v.kind==='crush'&&Number.isInteger(v.phase)&&v.phase>=0&&v.phase<CRUSH.hits&&Number.isInteger(v.rank)&&v.rank>=1&&v.rank<=MAX_RANK&&v.total<=CRUSH.first+2*CRUSH.gap+.01&&[150,...Array.from({length:6},(_,level)=>CRUSH.radius*(1+level*CRUSH.trainingRadius))].some(radius=>Number.isFinite(v.radius)&&Math.abs(radius-v.radius)<1e-8);
     const goldOk=v=>v.hero==='gold_dragon'&&s.deck.includes(v.hero)&&v.kind==='gold_breath'&&Number.isInteger(v.rank)&&v.rank>=1&&v.rank<=MAX_RANK&&v.total===GOLD_DRAGON.flight&&v.radius===GOLD_DRAGON.radius&&typeof v.opening==='boolean'&&numeric(v,['started'])&&v.started>=0&&v.started<=s.time&&Math.abs(v.life-(v.started+v.total-s.time))<1e-8&&numeric(v.origin,['x','y'])&&numeric(v.to,['x','y'])&&v.to.x>=0&&v.to.x<=720&&v.to.y>=0&&v.to.y<=780;
     if(!Array.isArray(s.volleys)||s.volleys.length>RUMI_DREAM.phases.length+CRUSH.hits*CRUSH.queue+1||s.volleys.filter(v=>v?.kind==='dream').length>RUMI_DREAM.phases.length||s.volleys.filter(v=>v?.kind==='gold_breath').length>1||s.volleys.some(v=>!id(v?.uid)||!id(v.source)||!numeric(v,['damage','life','total'])||v.damage<0||v.total<=0||v.life<=0||v.life>v.total||!echoOk(v)||!(dreamOk(v)||crushOk(v)||goldOk(v))))return null;
     if(!Array.isArray(s.bombs)||s.bombs.length>16||s.bombs.some(b=>!id(b?.uid)||!numeric(b,['progress','damage'])||b.progress<0||b.progress>PATH_LENGTH||b.damage<0||b.source!==undefined&&!id(b.source)||b.rank!==undefined&&(!Number.isInteger(b.rank)||b.rank<1||b.rank>MAX_RANK)))return null;
-    if(s.toffeeBlooms===undefined)s.toffeeBlooms=0;
     if(!Number.isInteger(s.toffeeBlooms)||s.toffeeBlooms<0||s.toffeeBlooms>9999)return null;
-    if(s.appleBase===undefined){
-      const u=appleSource(s);
-      if(u)s.appleBase=combatStats(s,u).damage/toffeeBloomMult(s);
-      else if(s.bombs[0]?.damage>0)s.appleBase=s.bombs[0].damage/APPLEBOMB.factor/toffeeBloomMult(s);
-      else s.appleBase=0;
-    }
     if(!Number.isFinite(s.appleBase)||s.appleBase<0)return null;
     const ids=[...s.board.filter(Boolean),...s.enemies,...s.shots,...s.finishers,...s.volleys,...s.zones,...s.bombs].map(o=>o.uid);
     if(new Set(ids).size!==ids.length||ids.some(n=>n>=s.nextId))return null;
-    if(!Array.isArray(s.bag)||s.bag.length>6||new Set(s.bag).size!==s.bag.length||s.bag.some(h=>!s.deck.includes(h)))return null;
     if(!validArtifacts(s.artifacts)||!Array.isArray(s.reserves)||s.reserves.length>1000||s.reserves.some(h=>typeof h==='string'?!s.deck.includes(h):!h||!s.deck.includes(h.hero)||![1,2].includes(h.rank))||!Array.isArray(s.blessings)||s.blessings.length>1000||s.blessings.some(b=>!BLESSING[b]))return null;
-    if(s.relicLevels===undefined)s.relicLevels={};
     if(!record(s.relicLevels)||Object.entries(s.relicLevels).some(([id,n])=>!s.artifacts.includes(id)||!Number.isInteger(n)||n<1||n>999))return null;
     if(!record(s.upgrades)||s.deck.some(h=>!Number.isInteger(s.upgrades[h])||s.upgrades[h]<0||s.upgrades[h]>5)||!record(s.buffs)||Object.values(s.buffs).some(n=>!Number.isFinite(n)))return null;
     if(!record(s.buffTotals)||Object.entries(s.buffTotals).some(([k,n])=>!Object.values(ACTIVE_SKILLS).includes(k)||!Number.isFinite(n)||n<0||n>60))return null;
     if(!record(s.buffScale)||Object.entries(s.buffScale).some(([k,n])=>!Object.values(ACTIVE_SKILLS).includes(k)||!Number.isFinite(n)||n<1||n>rankControl(MAX_RANK)+1e-9))return null;
     if(!record(s.buffSpotlight)||Object.entries(s.buffSpotlight).some(([key,uid])=>!Object.hasOwn(ULT_BUFF,key)||!id(uid)||uid>=s.nextId))return null;
-    if(s.oaths===undefined)s.oaths=[];
     if(!Array.isArray(s.oaths)||oathConflict(s.oaths))return null;
     s.oathMods=oathMods(s.oaths);
-    if(s.moveCooldown===undefined)s.moveCooldown=0;
     if(typeof s.moveCooldown!=='number'||!Number.isFinite(s.moveCooldown)||s.moveCooldown<0||s.moveCooldown>8)return null;
-    if(s.castWave===undefined)s.castWave=[];
     if(!Array.isArray(s.castWave)||new Set(s.castWave).size!==s.castWave.length||s.castWave.some(id=>typeof id!=='string'||!s.deck.includes(id)))return null;
     if(s.board.some((u,i)=>u&&closedCell(s,i)))return null;
-    if(s.side===undefined)s.side=null;
     if(!(s.side===null||s.side==='left'||s.side==='right'))return null;
-    if(s.lineup===undefined)s.lineup=null;
     if(!(s.lineup===null||Array.isArray(s.lineup)&&s.lineup.every(id=>typeof id==='string'&&BOSSES[id])))return null;
-    if(s.stats&&s.stats.leaks===undefined)s.stats.leaks=s.health<coreHealthMax(s)?1:0;
     if(!numeric(s.stats,['kills','merges','summons','skills','damage'])||!Number.isInteger(s.stats.leaks)||s.stats.leaks<0||!record(s.stats.income)||!record(s.stats.byHero)||Object.values(s.stats.income).some(n=>!Number.isFinite(n))||Object.entries(s.stats.byHero).some(([h,n])=>!HERO[h]||!Number.isFinite(n)))return null;
     if(s.telegraph&&(!id(s.telegraph.uid)||!numeric(s.telegraph,['ends'])||!['seal','heal','drain','rush','storm','duel','creation','stun1','starlust','thunder','shuffle','warp','judgement'].includes(s.telegraph.pattern)||!Array.isArray(s.telegraph.cells)||s.telegraph.cells.some(n=>!Number.isInteger(n)||n<0||n>24)))return null;
-    if(s.settlement){if(s.settlement.edict===undefined)s.settlement.edict=0;if(!numeric(s.settlement,['base','dividend','edict']))return null;}
+    if(s.settlement&&!numeric(s.settlement,['base','dividend','edict']))return null;
     if(s.phase==='reward'&&(!Array.isArray(s.reward)||s.reward.length!==3||new Set(s.reward).size!==3||s.reward.some(a=>!BLESSING[a])))return null;
-    if(s.balanceRevision!==undefined&&s.balanceRevision!==2&&s.balanceRevision!==BALANCE_REVISION)return null;
-    if(s.balanceRevision===undefined){
-      // Keep an in-progress v2 expedition and its boss HP ratio. Mark it so
-      // repeated saves/resumes cannot apply the 20% reduction again.
-      for(const e of s.enemies)if(e.kind==='boss'){
-        const maxHp=Math.max(1,Math.round(e.maxHp*BOSS_HEALTH_SCALE)),ratio=maxHp/e.maxHp;
-        e.maxHp=maxHp;e.hp*=ratio;e.channelHp*=ratio;
-      }
-      for(const e of s.queue)if(e.kind==='boss')e.hp=Math.max(1,Math.round(e.hp*BOSS_HEALTH_SCALE));
-    }
-    s.balanceRevision=BALANCE_REVISION;
-    s.statusRevision=STATUS_REVISION;
-    // Old runs had no recipient snapshots. Choose once when resuming, then preserve each buff's target.
-    if(has(s,'spotlight')){
-      const target=spotlightTarget(s);
-      if(target)for(const key of Object.keys(ULT_BUFF))if(s.buffs[key]>0&&s.buffSpotlight[key]===undefined)s.buffSpotlight[key]=target.uid;
-    }
     s.events=[];return s;
   }catch{return null;}
 }

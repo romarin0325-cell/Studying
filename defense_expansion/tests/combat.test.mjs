@@ -73,6 +73,8 @@ function advanceTo(s,until){
   for(let i=0;s.time<until-1e-9&&i<20000;i++)E.step(s,Math.min(.05,until-s.time));
   close(s.time,until,'requested absolute combat time');
 }
+// A checkpoint as an engine before checkpointRevision wrote it: restore upgrades it once.
+const legacyRun=s=>{const raw=JSON.parse(E.serialize(s));delete raw.checkpointRevision;return raw;};
 function quiet(s){for(const u of s.board)if(u){u.cooldown=100;u.windup=0;u.disabled=100;}s.shots=[];s.zones=[];}
 function readyCast(s,id){s.gauge=120;assert.ok(E.cast(s,id).ok,id+' ultimate');}
 function landZone(s,u,e){const shot=launchNormal(s,u);if(shot.ground)shot.to=E.pathPoint(e.progress);resolveNormal(s,shot);return shot;}
@@ -194,7 +196,7 @@ test('crush uses the reduced trained radius for hit boundaries, previews, effect
   const crushHit=traitArena([{hero:'behemoth',index:12}]),[foe]=enemiesFor(crushHit,[{hp:1e9,progress:300}]);quiet(crushHit);
   const before=foe.hp;readyCast(crushHit,'behemoth');advanceTo(crushHit,crushHit.time+1.3);
   close(before-foe.hp,44*E.CRUSH.factor*E.CRUSH.hits);
-  const legacy=JSON.parse(E.serialize(s));for(const v of legacy.volleys)delete v.radius;
+  const legacy=legacyRun(s);for(const v of legacy.volleys)delete v.radius;
   const migrated=E.restore(legacy);assert.ok(migrated);assert.ok(migrated.volleys.every(v=>v.radius===150));
   const bad=JSON.parse(E.serialize(s));bad.volleys[0].radius=900;assert.equal(E.restore(bad),null);
 });
@@ -581,17 +583,18 @@ test('overlapping mirrors from different cast sources never record each other bu
   assert.equal(s.finishers.length,0);
 });
 
-test('mirror recording has no ceiling, survives resume, honours a legacy cap and rejects tampered records',()=>{
+test('mirror recording has no ceiling, survives resume, converts a legacy capped mirror and rejects tampered records',()=>{
   const s=traitArena([{hero:'aurora',index:0},{hero:'star_boy',index:12,rank:6}]);
   const [enemy]=enemiesFor(s,[{progress:1200,shield:50}]);s.gauge=120;assert.ok(E.cast(s,'aurora').ok);
   const mark=s.finishers[0];assert.equal(mark.cap,undefined,'Thousand Mirrors stores without a ceiling');
   const shot=launchNormal(s,s.board[12]),hp=enemy.hp,shield=enemy.shield;resolveNormal(s,shot);
   const actual=hp-enemy.hp+shield-enemy.shield;assert.ok(actual>HERO.aurora.damage*30/.45,'more than the old 30x ceiling');close(mark.stored,actual);
   const restored=E.restore(E.serialize(s));assert.ok(restored);close(restored.finishers[0].stored,actual);
-  for(const change of [{stored:-1},{cap:-1},{cap:1,stored:10},{life:mark.total+.001}]){
+  for(const change of [{stored:-1},{ratio:0},{ratio:1.01},{life:mark.total+.001}]){
     const bad=JSON.parse(E.serialize(s));Object.assign(bad.finishers[0],change);assert.equal(E.restore(bad),null,JSON.stringify(change));
   }
-  const legacy=JSON.parse(E.serialize(s));Object.assign(legacy.finishers[0],{cap:actual*.45/2,stored:actual/2});const old=E.restore(legacy);assert.ok(old,'a checkpoint from before the change keeps its cap');
+  const legacy=legacyRun(s);Object.assign(legacy.finishers[0],{cap:actual*.45/2,stored:actual/2});delete legacy.finishers[0].ratio;const old=E.restore(legacy);assert.ok(old,'a checkpoint from before the change resumes');
+  assert.equal(old.finishers[0].cap,undefined);assert.equal(old.finishers[0].ratio,.45,'an old mirror echoes its 45%');
   for(let i=0;i<110;i++){E.step(s,.05);E.step(restored,.05);E.step(old,.05);}
   assert.equal(E.serialize(restored),E.serialize(s));
   close(s.events.find(e=>e.type==='finisherImpact'&&e.kind==='mirror').echoDamage,actual*mark.ratio);
@@ -890,7 +893,7 @@ test('Queen edict strikes for 4x, pays 20G, and raises wave income 50% once per 
   assert.ok(E.cast(s,'queen').ok);close(hp-e.hp,base*4);assert.equal(s.gold,gold+E.QUEEN_TAX);assert.equal(s.edictWave,wave);assert.equal(s.buffs.tax,undefined);
   const gold2=s.gold;assert.ok(E.cast(s,'queen').ok);assert.equal(s.gold,gold2+E.QUEEN_TAX);assert.equal(s.edictWave,wave);
   e.hp=0;E.step(s,.05);assert.equal(s.phase,'reward');assert.equal(s.settlement.edict,Math.round(E.waveIncome(wave)*.5));assert.equal(s.stats.income['붉은 조공'],s.settlement.edict);
-  const raw=JSON.parse(E.serialize(s));raw.buffs.tax=4;raw.buffTotals={...raw.buffTotals,tax:8};raw.buffScale={...raw.buffScale,tax:1.1};
+  const raw=legacyRun(s);raw.buffs.tax=4;raw.buffTotals={...raw.buffTotals,tax:8};raw.buffScale={...raw.buffScale,tax:1.1};
   const restored=E.restore(raw);assert.ok(restored);assert.equal(restored.buffs.tax,undefined);assert.equal(restored.buffTotals.tax,undefined);assert.equal(restored.edictWave,wave);
 });
 
@@ -1393,13 +1396,26 @@ test('Night Rabbit ultimate selects 9 plus two targets per distinct other rabbit
 });
 
 test('legacy status migration preserves deadlines and old poison attribution once, clamps old excess to 40 and clears stale burn immediately',()=>{
-  const s=traitArena([{hero:'phantom',index:12}]),[e]=enemiesFor(s,[{}]),raw=JSON.parse(E.serialize(s));delete raw.statusRevision;
+  const s=traitArena([{hero:'phantom',index:12}]),[e]=enemiesFor(s,[{}]),raw=legacyRun(s);delete raw.statusRevision;
   const old=raw.enemies[0];delete old.statusEffects;Object.assign(old,{poison:64,poisonTime:12,burn:100,burnTime:.025,burnOwner:'zeke',exposed:.6,exposeTime:10,stun:3,divine:3,divineTime:6,frostStacks:1,frostTime:6,slow:.5,slowTime:6,slowEffects:[{source:'attack:phantom',amount:.25,until:s.time+2},{source:'skill:phantom',amount:.5,until:s.time+6}]});
-  const migrated=E.restore(raw);assert.ok(migrated);const now=migrated.enemies[0];assert.equal(migrated.statusRevision,1);assert.equal(now.poison,40);close(now.poisonTime,12);close(now.takenBonus,.6);assert.equal(now.frostStacks,0);
+  const migrated=E.restore(raw);assert.ok(migrated);const now=migrated.enemies[0];assert.equal(migrated.checkpointRevision,E.CHECKPOINT_REVISION);assert.equal(now.poison,40);close(now.poisonTime,12);close(now.takenBonus,.6);assert.equal(now.frostStacks,undefined);
   assert.equal(now.statusEffects.find(effect=>effect.type==='poison').owner,'mushroom_king');assert.equal(now.burnOwner,'zeke');assert.equal(now.slowEffects.length,2);
   const again=E.restore(E.serialize(migrated));assert.ok(again);assert.equal(E.serialize(again),E.serialize(migrated));
   E.step(migrated,.05);E.step(again,.05);assert.equal(E.serialize(again),E.serialize(migrated));assert.equal(now.burn,0);assert.equal(now.burnOwner,null);assert.ok(migrated.stats.byHero.mushroom_king>0);
   const stale=structuredClone(raw);stale.enemies[0].burnTime=0;stale.enemies[0].burn=999;const cleared=E.restore(stale);assert.ok(cleared);assert.equal(cleared.enemies[0].burn,0);assert.equal(cleared.enemies[0].burnOwner,null);
+});
+
+test('new checkpoints carry the current revision and no retired fields; only an unrevised checkpoint is upgraded',()=>{
+  const s=E.newRun({seed:42});s.queue=[{kind:'grunt',hp:1e9}];s.spawnIn=0;E.step(s,.05);assert.ok(s.enemies.length);
+  const raw=JSON.parse(E.serialize(s));assert.equal(raw.checkpointRevision,E.CHECKPOINT_REVISION);
+  for(const key of ['bag','statusRevision','balanceRevision','clockBank'])assert.equal(key in raw,false,key);
+  for(const e of raw.enemies)assert.equal('frostStacks' in e||'frostTime' in e,false);
+  // A current checkpoint is validated as written: a missing field is damage, not an old format to fill in.
+  const damaged=JSON.parse(E.serialize(s));delete damaged.relicLevels;assert.equal(E.restore(damaged),null);
+  const old=legacyRun(s);delete old.relicLevels;old.bag=[];old.statusRevision=1;old.balanceRevision=3;
+  const up=E.restore(old);assert.ok(up);assert.equal(up.checkpointRevision,E.CHECKPOINT_REVISION);assert.deepEqual(up.relicLevels,{});
+  for(const key of ['bag','statusRevision','balanceRevision'])assert.equal(key in up,false,key);
+  assert.equal(E.serialize(E.restore(E.serialize(up))),E.serialize(up),'an upgraded checkpoint restores as written');
 });
 
 test('restore rejects malformed status ownership, unknown revisions, uncapped stacks, impossible deadlines and invalid zone state',()=>{
@@ -1408,7 +1424,7 @@ test('restore rejects malformed status ownership, unknown revisions, uncapped st
   // Keep one real field to validate its complete save schema too.
   s.board[12].disabled=0;landZone(s,s.board[12],s.enemies[0]);s.board[12].disabled=100;assert.ok(E.restore(E.serialize(s)));
   const mutations=[
-    bad=>{bad.statusRevision=2;},bad=>{delete bad.enemies[0].statusEffects;},bad=>{bad.enemies[0].statusEffects='bad';},
+    bad=>{bad.checkpointRevision=E.CHECKPOINT_REVISION+1;},bad=>{delete bad.checkpointRevision;bad.statusRevision=2;},bad=>{delete bad.enemies[0].statusEffects;},bad=>{bad.enemies[0].statusEffects='bad';},
     bad=>{bad.enemies[0].statusEffects[0].type='unknown';},bad=>{bad.enemies[0].statusEffects[0].owner='not_a_hero';},
     bad=>{bad.enemies[0].statusEffects[0].source='skill:phantom:'+bad.nextId;},bad=>{bad.enemies[0].statusEffects[0].owner='siren';},
     bad=>{bad.enemies[0].statusEffects[0].until=-1;},bad=>{bad.enemies[0].statusEffects[0].until=bad.time+30.001;},
@@ -1487,7 +1503,7 @@ test('relicLevels restore defaults missing maps to {} and rejects invalid levels
   const s=E.newRun({artifacts:['lens'],relicLevels:{lens:5,ember:3,bad:1}});
   assert.deepEqual(s.relicLevels,{lens:5});
   const raw=JSON.parse(E.serialize(s));assert.ok(E.restore(raw));assert.deepEqual(E.restore(raw).relicLevels,{lens:5});
-  const missing=JSON.parse(E.serialize(s));delete missing.relicLevels;const restored=E.restore(missing);assert.ok(restored);assert.deepEqual(restored.relicLevels,{});
+  const missing=legacyRun(s);delete missing.relicLevels;const restored=E.restore(missing);assert.ok(restored);assert.deepEqual(restored.relicLevels,{});
   close(E.relicScaleIn(restored,'lens'),1,'missing level is 1');
   for(const levels of [{lens:0},{lens:1000},{lens:1.5},{hourglass:1},{lens:5,ember:2},[],null]){
     const bad=JSON.parse(E.serialize(s));bad.relicLevels=levels;assert.equal(E.restore(bad),null,JSON.stringify(levels));
@@ -1765,7 +1781,7 @@ test('broken clock doubles buff and trauma duration and grants no starlight',()=
   close(trauma.buffs.trauma,10*stretch);
   // No repayment: a haste buff leaves only the normal wave trickle. An old save drops clockBank.
   s.buffs={haste:5};s.gauge=0;for(let i=0;i<20;i++)E.step(s,.05);close(s.gauge,E.STARLIGHT_PER_SECOND);
-  const old=JSON.parse(E.serialize(s));old.clockBank=40;const back=E.restore(old);assert.ok(back);assert.equal(back.clockBank,undefined);
+  const old=legacyRun(s);old.clockBank=40;const back=E.restore(old);assert.ok(back);assert.equal(back.clockBank,undefined);
 });
 
 test('renewed relic rates: frost, banner, guild, constellation, meteor, tide, prism, orbit, lantern and seed',()=>{
@@ -1871,15 +1887,15 @@ test('a leak counts once and an older save defaults leaks from remaining core he
   s.queue=[{kind:'grunt',hp:1e9}];s.spawnIn=0;E.step(s,.05);
   const enemy=s.enemies[0];enemy.progress=E.PATH_LENGTH;enemy.speed=0;enemy.skillIn=1e9;const health=s.health;
   E.step(s,.05);assert.equal(s.health,health-1);assert.equal(s.stats.leaks,1);
-  const raw=JSON.parse(E.serialize(s));delete raw.stats.leaks;raw.health=19;
+  const raw=legacyRun(s);delete raw.stats.leaks;raw.health=19;
   const hurt=E.restore(raw);assert.ok(hurt);assert.equal(hurt.stats.leaks,1);
-  const full=JSON.parse(E.serialize(s));delete full.stats.leaks;full.health=20;
+  const full=legacyRun(s);delete full.stats.leaks;full.health=20;
   const intact=E.restore(full);assert.ok(intact);assert.equal(intact.stats.leaks,0);
   const kept=JSON.parse(E.serialize(s));kept.stats.leaks=2;kept.health=20;assert.equal(E.restore(kept).stats.leaks,2);
   for(const bad of [-1,1.5]){const broken=JSON.parse(E.serialize(s));broken.stats.leaks=bad;assert.equal(E.restore(broken),null);}
-  const month=JSON.parse(E.serialize(s));delete month.stats.leaks;month.mode='monthly';month.health=6;
+  const month=legacyRun(s);delete month.stats.leaks;month.mode='monthly';month.health=6;
   assert.equal(E.restore(month).stats.leaks,1);
-  const monthFull=JSON.parse(E.serialize(s));delete monthFull.stats.leaks;monthFull.mode='monthly';monthFull.health=7;
+  const monthFull=legacyRun(s);delete monthFull.stats.leaks;monthFull.mode='monthly';monthFull.health=7;
   assert.equal(E.restore(monthFull).stats.leaks,0);
 });
 
@@ -2112,7 +2128,7 @@ test('toffee bloom is shared, survives move merge sell and resummon, and resets 
   s.board[12]=snap;close(E.personalTrait(s,s.board[12]).damageMultiplier,1.3);
   const saved=E.restore(E.serialize(s));assert.ok(saved);assert.equal(saved.toffeeBlooms,1);
   close(E.combatStats(saved,saved.board[12]).damage,E.combatStats(s,s.board[12]).damage);
-  const old=JSON.parse(E.serialize(s));delete old.toffeeBlooms;delete old.appleBase;
+  const old=legacyRun(s);delete old.toffeeBlooms;delete old.appleBase;
   const legacy=E.restore(old);assert.ok(legacy);assert.equal(legacy.toffeeBlooms,0);
   s.enemies=[];s.queue=[];E.step(s,.05);assert.equal(s.phase,'reward');
   assert.ok(E.chooseReward(s,s.reward[0]).ok);
@@ -2318,8 +2334,8 @@ test('joker: five colours unlock the Chaos Roulette, and casting it is what ente
   for(const value of [0,32,1.5]){const bad=JSON.parse(E.serialize(s));bad.jokerSeen=value;assert.equal(E.restore(bad),null);}
   const bad=JSON.parse(E.serialize(s));bad.jokerColor='pink';assert.equal(E.restore(bad),null);
   const partial=JSON.parse(E.serialize(s));partial.jokerSeen=15;assert.equal(E.restore(partial),null,'chaos requires every colour');
-  const legacy=JSON.parse(E.serialize(s));legacy.jokerColor='blue';delete legacy.jokerSeen;assert.equal(E.restore(legacy).jokerSeen,3,'legacy saves retain only provable colours');
-  const legacyChaos=JSON.parse(E.serialize(s));delete legacyChaos.jokerSeen;assert.equal(E.restore(legacyChaos),null);
+  const legacy=legacyRun(s);legacy.jokerColor='blue';delete legacy.jokerSeen;assert.equal(E.restore(legacy).jokerSeen,3,'legacy saves retain only provable colours');
+  const legacyChaos=legacyRun(s);delete legacyChaos.jokerSeen;assert.equal(E.restore(legacyChaos),null);
 });
 
 test('queued joins keep their rank: Santa gifts stay 1 star, the arrival blessing and old saves arrive at 2 stars',()=>{
@@ -2359,7 +2375,7 @@ test('spotlight snapshots live attack power per buff, resolves duplicate ties by
   readyCast(s,'ancient_dragon');assert.equal(s.buffSpotlight.awaken,target.uid);
   const base=E.power(s,target);close(E.combatStats(s,target).damage/base,1+E.ULT_BUFF.awaken.power*2);close(E.combatStats(s,other).damage/base,1+E.ULT_BUFF.awaken.power*.5);
   const saved=E.restore(E.serialize(s));assert.ok(saved);assert.deepEqual(saved.buffSpotlight,s.buffSpotlight);
-  const legacy=JSON.parse(E.serialize(s));delete legacy.buffSpotlight;const back=E.restore(legacy);assert.ok(back);assert.equal(back.buffSpotlight.awaken,target.uid);
+  const legacy=legacyRun(s);delete legacy.buffSpotlight;const back=E.restore(legacy);assert.ok(back);assert.equal(back.buffSpotlight.awaken,target.uid);
   for(const invalid of [{awaken:0},{haste:s.nextId},{trauma:target.uid},{unknown:target.uid}]){
     const bad=JSON.parse(E.serialize(s));bad.buffSpotlight=invalid;assert.equal(E.restore(bad),null);
   }
@@ -2620,7 +2636,7 @@ test('lemonade clears disables and curses, grants invincible, and round-trips th
   const boosted=traitArena([{index:12,hero:'cure_master'}]);boosted.meta.cure_master={power:1,special:2};enemiesFor(boosted,[{hp:1e9}]);
   const boostedPreview=E.castPreview(boosted,'cure_master');assert.equal(boostedPreview.lines.length,1);assert.ok(boostedPreview.lines[0].includes('8초'));
   readyCast(boosted,'cure_master');assert.equal(boosted.board[12].invincible,8);
-  const old=JSON.parse(E.serialize(s));delete old.board[12].invincible;assert.equal(E.restore(old).board[12].invincible,0);
+  const old=legacyRun(s);delete old.board[12].invincible;assert.equal(E.restore(old).board[12].invincible,0);
   for(const bad of [-1,NaN,11]){const raw=JSON.parse(E.serialize(s));raw.board[12].invincible=bad;assert.equal(E.restore(raw),null,'invincible '+bad);}
 });
 

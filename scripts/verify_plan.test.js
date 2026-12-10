@@ -17,6 +17,11 @@ function ids(plan) {
   return plan.steps.map(step => step.id);
 }
 
+// Steps of the changed game itself, without the cross-edition Star Garden check.
+function ownSteps(plan) {
+  return plan.steps.filter(step => step.id !== 'defense:editions');
+}
+
 function games(plan) {
   return new Set(plan.steps.map(step => step.game));
 }
@@ -29,6 +34,15 @@ test('save migrator inputs rebuild once before the browser contract test across 
     assert.equal(plan.steps.filter(s=>s.id==='defense:migrator:1-build').length,1,file);
     assert.equal(plan.warnings.some(w=>w.includes('No automated test mapped')),false,file);
   }
+});
+
+test('a change to shared Star Garden code checks that the three editions still match', () => {
+  for (const file of ['scripts/defense-editions.mjs', 'scripts/defense-editions.json', 'defense/src/combat/audio.js', 'defense_public/tests/combat.test.mjs', 'defense_expansion/scripts/simulate.mjs']) {
+    const plan=createPlan(changes(file));
+    assert.equal(plan.steps.filter(s=>s.id==='defense:editions').length,1,file);
+    assert.equal(plan.warnings.some(w=>w.includes('No automated test mapped')),false,file);
+  }
+  assert.equal(createPlan(changes('defense/docs/STAGES.md')).steps.some(s=>s.id==='defense:editions'),false);
 });
 
 test('retired Card folders select no checks and raise no unmapped-file warning when deleted', () => {
@@ -240,7 +254,9 @@ test('public Star Garden product changes select its unit suite once without mapp
   const plan = createPlan(changes('defense_public/tests/profile.test.mjs', 'defense_public/scripts/progression-sim.mjs'));
   assert.deepEqual(plan.detectedGames, ['defense_public']);
   assert.deepEqual(plan.warnings, []);
-  assert.deepEqual(plan.steps.map(step => [step.command, ...step.args]), [['node', '--test', 'defense_public/tests/*.test.mjs']]);
+  // Shared-code changes also run the cross-edition check (its own step); the edition's own steps are unchanged.
+  assert.deepEqual(ownSteps(plan).map(step => [step.command, ...step.args]), [['node', '--test', 'defense_public/tests/*.test.mjs']]);
+  assert.ok(plan.steps.some(step => step.id === 'defense:editions'));
   assert.deepEqual(plan.browsers, []);
   assert.deepEqual(createPlan(changes('defense_public/README.md', 'defense_public/docs/notes.json')).steps, []);
 });
@@ -250,19 +266,19 @@ test('public Star Garden deployment inputs select one build with dependencies an
     ...['build', 'local-inputs', 'image-pack', 'image-policy', 'theme-bright'].map(name => 'scripts/' + name + '.mjs')];
   for (const files of [...inputs.map(input => [input]), inputs]) {
     const plan = createPlan(changes(...files.map(file => 'defense_public/' + file)));
-    assert.deepEqual(ids(plan).filter(id=>!id.startsWith('defense:migrator:')), ['defense_public:build', 'defense_public:build-web', 'defense_public:check-web', 'defense_public:collector:install', 'defense_public:collector:runtime', 'defense_public:contracts-and-regressions', 'defense_public:web-browser']);
-    assert.deepEqual(plan.steps[0].args, ['defense_public/scripts/build.mjs']);
-    assert.equal(plan.steps[0].needsInstall, true);
+    assert.deepEqual(ownSteps(plan).map(step=>step.id).filter(id=>!id.startsWith('defense:migrator:')), ['defense_public:build', 'defense_public:build-web', 'defense_public:check-web', 'defense_public:collector:install', 'defense_public:collector:runtime', 'defense_public:contracts-and-regressions', 'defense_public:web-browser']);
+    assert.deepEqual(ownSteps(plan)[0].args, ['defense_public/scripts/build.mjs']);
+    assert.equal(ownSteps(plan)[0].needsInstall, true);
   }
 });
 
 test('public Star Garden browser changes select Chromium and its unit suite', () => {
   const file = 'defense_public/tests/browser.mjs';
   const plan = createPlan(changes(file));
-  assert.deepEqual(ids(plan), ['defense_public:contracts-and-regressions', 'defense_public:offline-browser']);
+  assert.deepEqual(ownSteps(plan).map(step=>step.id), ['defense_public:contracts-and-regressions', 'defense_public:offline-browser']);
   assert.deepEqual(plan.browsers, ['chromium']);
-  assert.deepEqual(plan.steps[1].args, [file]);
-  assert.deepEqual(plan.steps[1].browsers, ['chromium']);
+  assert.deepEqual(ownSteps(plan)[1].args, [file]);
+  assert.deepEqual(ownSteps(plan)[1].browsers, ['chromium']);
 });
 
 test('public web scripts and collector changes select the HTTP release gate without other games', () => {
@@ -271,7 +287,7 @@ test('public web scripts and collector changes select the HTTP release gate with
     assert.ok(ids(plan).includes('defense_public:build-web'),file);
     assert.ok(ids(plan).includes('defense_public:collector:runtime'),file);
     assert.deepEqual(plan.browsers,['chromium','webkit'],file);
-    assert.ok(plan.steps.every(step=>step.game==='defense_public'),file);
+    assert.ok(ownSteps(plan).every(step=>step.game==='defense_public'),file);
   }
 });
 

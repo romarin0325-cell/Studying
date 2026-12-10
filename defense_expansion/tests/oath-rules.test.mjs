@@ -134,7 +134,7 @@ test('hollow keeps every unit off the central cross and rejects a closed-cell sa
   assert.equal(E.restore(JSON.stringify(saved)),null);
 
   const fresh=JSON.parse(E.serialize(E.newRun({seed:9})));
-  delete fresh.moveCooldown;delete fresh.castWave;
+  delete fresh.checkpointRevision;delete fresh.moveCooldown;delete fresh.castWave;
   const migrated=E.restore(JSON.stringify(fresh));
   assert.ok(migrated);
   assert.equal(migrated.moveCooldown,0);
