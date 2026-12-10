@@ -145,7 +145,7 @@
 | `economy.js` | B 수입, D 레벨 환산, A 파견 슬롯 |
 | `beginner.js` | D 기능 해금표·투어 순서, E 새싹 |
 | `battle.js`, `combat/render.js` | D 스테이지 환산(전투 배경·체력) |
-| `combat/engine.js` | D 도전 구간 |
+| `combat/difficulty.js` | D 스테이지 환산·도전 구간·모드별 적 체력 배율. 전투 엔진 `combat/engine.js`는 2026-12-10부터 원본과 같은 파일이고, 판본마다 다른 적 체력 규칙만 이 파일에 둔다 |
 | `bond.js` | B 호감도 |
 | `monthly.js`, `preview/season.js`, `preview/requests.js` | A 주기 |
 | `preview/twin.js` | B 도전 보상, D 난이도 구간, F 파견 중 동료 참여 |
@@ -175,6 +175,7 @@
 - 2026-11-24: 문서 작성. D(90스테이지·도전 구간) 기록. K: 카드 동료 16명은 시험판 전용으로 정리(PR 705로 원본에서 제거).
 - 2026-12-09: D를 36스테이지로 다시 압축하고 기능 해금표를 공개판 고유로 분리. E 새싹 일곱째 걸음 8. L 튜토리얼 건너뛰기 추가.
 - 2026-12-10: K를 확장본 기준으로 고침. 3장 '같은 파일' 목록을 `scripts/defense-editions.json`과 검사 도구로 대체하고, 빠져 있던 `save/*`·`power-factor.js`를 갈라진 파일에 추가. 전투 체크포인트의 과거 형식 변환은 `src/combat/checkpoint-upgrade.js`(원본·공개판 같은 파일)에 있다.
+- 2026-12-10(2): 공개판 전투 엔진의 D 차이(스테이지 범위·옛 스테이지 유지·도전 구간 체력·서약 진행·쌍성 웨이브별 난이도·모드별 체력 배율)를 `combat/difficulty.js`로 옮겨 `combat/engine.js`를 원본과 같은 파일로 만들었다. 엔진 수정은 이제 `--sync`로 옮기고 `--check`가 검사한다. 옛 엔진과 웨이브 계획·도전 체력·전투 진행·복원 판정이 모두 같음을 대조했다.
 
 ## 2026-12-09 저장 경계·필살기 정의 정리
 
