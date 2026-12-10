@@ -523,6 +523,12 @@ function createPlan(changes, options = {}) {
     addBrowserScript(plan, 'defense', 'defense:migrator:2-browser', 'Check migration and downloaded game backups offline', 'scripts/test-defense-migrator.mjs');
   }
 
+  // The editions copy shared code instead of importing it; scripts/defense-editions.json lists what must stay equal.
+  const editionInput = file => /^(?:defense(?:_public|_expansion)?\/(?:src|tests|scripts|tools)\/|scripts\/defense-editions\.(?:mjs|json)$)/.test(file);
+  if ((!onlyGame || /^defense(?:_public|_expansion)?$/.test(onlyGame)) && files.some(editionInput)) {
+    addStep(plan, makeStep('defense:editions', 'defense', 'Check the files the three Star Garden editions share are still the same', 'node', ['scripts/defense-editions.mjs', '--check']));
+  }
+
   for (const game of plan.detectedGames) {
     if (onlyGame && game !== onlyGame) {
       plan.skipped.push(game + ' is outside the requested dedicated game scope.');
@@ -543,6 +549,7 @@ function createPlan(changes, options = {}) {
     ...files.filter(file => file.startsWith('scripts/verify_card_')),
     ...files.filter(file => file === 'scripts/verify_gemini_api_models.js'),
     ...files.filter(file => /^scripts\/(?:build|test)-defense-migrator\.mjs$/.test(file)),
+    ...files.filter(file => /^scripts\/defense-editions\.(?:mjs|json)$/.test(file)),
     ...ordinaryDocs,
     ...files.filter(file => file.startsWith('rpg/')),
     '.gitignore',

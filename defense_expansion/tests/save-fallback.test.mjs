@@ -37,8 +37,8 @@ test('a checkpoint that no longer restores restarts the sortie instead of lockin
   assert.ok(createBattle(back),'the sortie can start again');
 });
 
-test('a checkpoint from another status revision is dropped the same way',()=>{
-  const p=midBattle(),run=JSON.parse(p.active.run);run.statusRevision=engine.STATUS_REVISION+1;p.active.run=JSON.stringify(run);
+test('a checkpoint from a newer checkpoint revision is dropped the same way',()=>{
+  const p=midBattle(),run=JSON.parse(p.active.run);run.checkpointRevision=engine.CHECKPOINT_REVISION+1;p.active.run=JSON.stringify(run);
   const back=parseProfile(JSON.stringify(p));
   assert.ok(back);assert.equal(back.active.run,null);
 });

@@ -383,7 +383,8 @@ test('old in-flight splash shots restore with the new beam widths',()=>{
   for(const hero of ['ancient_soul','marshmallow']){
     const s=arena([{hero,index:14}]),[target,off]=enemiesFor(s,[{progress:863},{progress:890}]);
     const shot=launch(s,s.board[14]);shot.target=target.uid;shot.radius=62;
-    const restored=E.restore(E.serialize(s));assert.ok(restored);
+    const legacy=JSON.parse(E.serialize(s));delete legacy.checkpointRevision;
+    const restored=E.restore(legacy);assert.ok(restored);
     assert.equal(restored.shots[0].radius,HERO[hero].radius);
     land(restored,restored.shots[0]);
     close(restored.enemies[0].maxHp-restored.enemies[0].hp,shot.damage);
@@ -421,7 +422,7 @@ test('Mimic Treasure Chest strikes with stacked attack, pays current gold, then 
     assert.equal(s.rng,rng);
   }
   const s=arena([{hero:'mimic',index:12}]);
-  const old=JSON.parse(E.serialize(s));delete old.mimicTreasure;old.mimicGold=10;old.sylphidExtension=4;
+  const old=JSON.parse(E.serialize(s));delete old.checkpointRevision;delete old.mimicTreasure;old.mimicGold=10;old.sylphidExtension=4;
   assert.equal(E.restore(old).mimicTreasure,0);
   for(const stacks of [-1,.5,2]){const bad=JSON.parse(E.serialize(s));bad.mimicTreasure=stacks;assert.equal(E.restore(bad),null);}
 });
@@ -548,8 +549,11 @@ test('original-only decks retain their pre-patch seeded event and state replay',
     [314159,['jasmine','behemoth','ancient_dragon','cure_master','toffee_apple'],'0e70ab2f7384250fe822b81abe8a55d508a492145717fb7510e0fced909a1c5d'],
     [70231,['rumi','demon_king','gold_dragon','cinderella','venom'],'77fbfd95daa9800f8453cebd3c4dcc9b93842fc359a867df5b9d65538654178c'],
   ];
-  // Normalize only the renamed run fields so combat stays comparable to the frozen baseline.
-  const replayState=s=>E.serialize(s).replace('"mimicTreasure":0','"mimicGold":0,"sylphidExtension":0');
+  // Normalize only the renamed and retired run fields (2026-12-10: checkpointRevision replaced the status and balance
+  // revisions; the summon bag and frost stacks left the format) so combat stays comparable to the frozen baseline.
+  const replayState=s=>E.serialize(s).replace('"mimicTreasure":0','"mimicGold":0,"sylphidExtension":0')
+    .replace(`"checkpointRevision":${E.CHECKPOINT_REVISION},`,'"balanceRevision":3,"statusRevision":1,')
+    .replace(/("nextId":\d+,)("artifacts")/,'$1"bag":[],$2').replace(/("divineTime":[^,]+,)("rage")/g,'$1"frostStacks":0,"frostTime":0,$2');
   for(const [seed,deck,expected] of cases){
     const s=E.newRun({seed,deck,artifacts:['guild','twin','ember']}),hash=createHash('sha256');
     assert.deepEqual(s.deck,deck);

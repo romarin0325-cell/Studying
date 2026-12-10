@@ -148,7 +148,7 @@ test('charge and launched beam checkpoints resume; old runs migrate without a ch
   for(const change of [x=>x.goldCharge.source=999999,x=>x.goldCharge.wave++,x=>x.goldCharge.ends++,x=>x.phase='reward']){
     const bad=JSON.parse(E.serialize(s));change(bad);assert.equal(E.restore(bad),null);
   }
-  const legacy=E.newRun({seed:11});delete legacy.goldCharge;assert.equal(E.restore(E.serialize(legacy)).goldCharge,null);
+  const legacy=E.newRun({seed:11});delete legacy.checkpointRevision;delete legacy.goldCharge;assert.equal(E.restore(E.serialize(legacy)).goldCharge,null);
 });
 test('starlight grants4 per merge,2 per combat second, none while intermission, with the existing cap',()=>{
   assert.equal(E.MERGE_STARLIGHT,4);assert.equal(E.STARLIGHT_PER_SECOND,2);

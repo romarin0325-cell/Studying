@@ -731,7 +731,6 @@ export class CombatFX{
   }
   drawStatus(e,p,size){
     const ctx=this.ctx,t=this.clock;
-    if(e.frostTime>0)for(let i=0;i<e.frostStacks;i++)diamond(ctx,p.x-size*.3+i*7,p.y+10,3,'#b0f1ff');
     if(e.divine>0)for(let i=0;i<e.divine;i++)diamond(ctx,p.x+(i-1)*7,p.y-size*.78-17,3,'#ffeac0');
     if(e.rage>0)this.atlasStamp('effects-expansion',8,4,3,p.x,p.y-20,size*.85,size*.85,0,.38);
     if(e.shield>0)this.atlasStamp('effects-expansion',11,4,3,p.x,p.y-25,size,size,0,.4);
@@ -850,12 +849,10 @@ export class CombatFX{
     for(const f of s.finishers){const target=s.enemies.find(e=>e.uid===f.target&&e.hp>0);if(!target)continue;if((f.kind==='royal'||UR_SPECS[f.hero]?.impact)&&urReady(this,f.hero))continue;
       const to=pathPoint(target.progress),p=1-f.life/f.total,row=f.kind==='royal'?0:4;
       if(f.kind==='mirror'){
-        // The lock follows its original enemy. Small shards fill from damage,
-        // while the timer line conveys a fixed three-second detonation.
-        const y=to.y+14,ctx=this.ctx,fill=f.cap?Math.min(1,f.stored*.45/f.cap):0;
+        // The lock follows its original enemy; the timer line runs to the detonation.
+        const y=to.y+14,ctx=this.ctx;
         stroke(ctx,[[to.x-18,y],[to.x+18,y]],'#b4a0ce66',2);
         stroke(ctx,[[to.x-18,y],[to.x-18+36*p,y]],'#e5d6ff',2);
-        for(let i=0;i<Math.ceil(fill*3);i++)diamond(ctx,to.x-8+i*8,y+7,2.5,'#ceb2ff');
         continue;
       }
       const from=f.kind==='royal'?{x:f.origin.x,y:f.origin.y-18}:{x:Math.max(30,to.x-100),y:Math.max(30,to.y-190)},end={x:to.x,y:to.y-(target.boss?35:18)},angle=Math.atan2(end.y-from.y,end.x-from.x);

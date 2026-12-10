@@ -74,7 +74,7 @@ test('spring and seed shape a new run: starlight ceiling and starting gold',()=>
   const run=createBattle(s.value);assert.equal(run.gaugeMax,springGauge(12));assert.equal(run.gold,70+seedGold(12));
   run.gauge=run.gaugeMax-1;E.step(run,.05);assert.ok(run.gauge<=run.gaugeMax);
   const restored=E.restore(E.serialize(run));assert.ok(restored);assert.equal(restored.gaugeMax,springGauge(12));
-  const legacy=JSON.parse(E.serialize(run));delete legacy.gaugeMax;legacy.gauge=Math.min(legacy.gauge,120);assert.ok(E.restore(legacy),'older runs keep the 120 ceiling');
+  const legacy=JSON.parse(E.serialize(run));delete legacy.checkpointRevision;delete legacy.gaugeMax;legacy.gauge=Math.min(legacy.gauge,120);assert.ok(E.restore(legacy),'older runs keep the 120 ceiling');
   const over=JSON.parse(E.serialize(run));over.gauge=over.gaugeMax+1;assert.equal(E.restore(over),null);
 });
 
