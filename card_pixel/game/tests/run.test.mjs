@@ -474,7 +474,7 @@ test('review SAVE: an unreadable run version or throwing migration keeps the rec
   const store = Save.createSaveStore(storage, { core, roster });
   store.save({ profile, run: make() });
   const corrupt = JSON.parse(persisted);
-  corrupt.run.version = 2;
+  corrupt.run.version = Save.RUN_VERSION + 1;
   persisted = JSON.stringify(corrupt);
   const restored = store.load();
   assert.deepEqual(restored?.profile, profile);
@@ -700,6 +700,7 @@ test('a final win keeps its battle panel, rewards and records through three relo
   }
 
   const old = JSON.parse(serialized);
+  old.version = 1;
   old.run.phase = 'reward';
   delete old.run.resultRewards;
   assert.deepEqual(Save.restoreRun(old, { core, roster }), run);
@@ -719,7 +720,7 @@ test('a saved intro finale gate reward resumes at recruitment', () => {
   run.phase = 'reward';
   delete run.resultRewards;
   run.pending = { kind: 'gate', candidates: run.room.enemies.map(enemy => enemy.source), relic: 'reverse' };
-  const restored = Save.restoreRun(Save.serializeRun(run), { core, roster });
+  const restored = Save.restoreRun({ version: 1, run }, { core, roster });
   assert.equal(restored.phase, 'done');
   assert.equal(restored.pending, null);
   assert.deepEqual(Run.finishRun(restored).recruitable, restored.bench);
@@ -751,6 +752,7 @@ test('first intro floor-five loss holds a retry result and confirmation restores
   const old = JSON.parse(Save.serializeRun(run));
   old.run.phase = 'room';
   old.run.room.status = 'order';
+  old.version = 1;
   old.run.awaitingRetryResult = true;
   assert.deepEqual(Save.restoreRun(old, { core, roster }), run);
   assert.equal(ok(Run.confirmResult(run)).retry, true);

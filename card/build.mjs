@@ -2,6 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { inline, readCardScripts } from './build-shared.mjs';
+
 const root = path.dirname(fileURLToPath(import.meta.url));
 const game = path.join(root, 'game');
 const read = name => fs.readFile(path.join(root, name), 'utf8');
@@ -14,17 +16,7 @@ function between(start, end) {
   if (a < 0 || b < 0) throw new Error(`Card view contract changed: ${start}`);
   return source.slice(a, b);
 }
-const scripts = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-if (scripts.length !== 2 || !scripts[1][1].includes('const RPG =')) {
-  throw new Error('Card controller contract changed; review the DREAMWEAVER builder.');
-}
-// Use the same ordered manifest as the original UI, including future datasets.
-const dependencies = [...scripts[0][1].matchAll(/\{\s*src:\s*'([^']+)'/g)].map(match => match[1]);
-if (!dependencies.length || dependencies.some(file => path.basename(file) !== file || !file.endsWith('.js'))) {
-  throw new Error('Invalid shared game dependency list.');
-}
-const inline = code => `<script>${code.replace(/<\/script/gi, '<\\/script')}</script>`;
-const code = await Promise.all(dependencies.map(name => fs.readFile(path.join(game, name), 'utf8')));
+const { controller, bundled } = await readCardScripts(source, game);
 const css = source.match(/<style>([\s\S]*?)<\/style>/)[1];
 const musicCSS = await fs.readFile(path.join(game, 'music_player.css'), 'utf8');
 const cardPoolCSS = await fs.readFile(path.join(game, 'card_pool_editor.css'), 'utf8');
@@ -51,7 +43,7 @@ const parts = {
   MODALS: between('<div id="modal-mode-select"', '<script>')
     + between('<!-- Fortune Cookie Modal -->', '</body>'),
   SCRIPTS: inline(`window._scriptLoadErrors=[];window._scriptLoadComplete=true;window.DREAMWEAVER_THEME_CARDS=${JSON.stringify(themeCards)};`)
-    + code.map(inline).join('\n') + inline(scripts[1][1]) + inline(await read('src/astra.js'))
+    + bundled + inline(controller) + inline(await read('src/astra.js'))
 };
 let html = await read('src/shell.html');
 for (const [key, value] of Object.entries(parts)) html = html.replace(`{{${key}}}`, () => value);

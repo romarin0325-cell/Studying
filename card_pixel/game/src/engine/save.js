@@ -19,9 +19,12 @@ const uniqueIds = value => strings(value) && new Set(value).size === value.lengt
 const validSetting = (key, value) => SETTING_VALUES[key]?.includes(value) ?? (typeof value === 'boolean');
 
 export function normalizeSettings(raw) {
-  return Object.fromEntries(Object.entries(DEFAULT_SETTINGS).map(([key, fallback]) => [
+  const settings = Object.fromEntries(Object.entries(DEFAULT_SETTINGS).map(([key, fallback]) => [
     key, validSetting(key, raw?.[key]) ? raw[key] : fallback
   ]));
+  // Absence uses the device's reduced-motion preference. Preserve explicit choices in backups.
+  for (const key of ['shake', 'flash']) if (typeof raw?.[key] === 'boolean') settings[key] = raw[key];
+  return settings;
 }
 
 export function serializeProfile(profile) {
@@ -161,9 +164,67 @@ function decodeStored(value) {
 
 const failed = reason => ({ ok: false, reason });
 
+function readSession(raw, deps) {
+  if (raw == null) return { status: 'empty' };
+  const data = readVersion(raw, SESSION_VERSION);
+  if (data?.profile === null && data.run === null && sessionRevision(data) > 0) return { status: 'empty' };
+  let profile;
+  try {
+    profile = restoreProfile(data?.profile, { migrate: deps.migrateProfile });
+  } catch {
+    return { status: 'profileDamaged' };
+  }
+  if (!profile) return { status: 'profileDamaged' };
+  if (data.run == null) return { status: 'ok', profile, run: null };
+  try {
+    const run = restoreRun(data.run, { ...deps, migrate: deps.migrateRun });
+    if (run && !run.daily) {
+      if (data.profile?.ui?.entry === undefined) profile.ui.entry = entryState(true);
+      return { status: 'ok', profile: recordRunProgress(profile, run).profile, run };
+    }
+  } catch {
+    // A run migration can fail independently of the profile.
+  }
+  return { status: 'runDamaged', profile, run: null };
+}
+
+function validateBackup(data, deps) {
+  if (!dictionary(data) || data.format !== 'relaymare' || data.version !== BACKUP_VERSION
+    || !['session', 'daily', 'settings'].every(entry => Object.hasOwn(data, entry))) return failed('invalid_format');
+  const session = readSession(data.session, deps);
+  if (session.status === 'profileDamaged') return failed('invalid_session');
+  if (session.status === 'runDamaged') return failed('invalid_run');
+  const daily = data.daily === null ? null : restoreDailyData(data.daily, deps);
+  if ((data.daily !== null && !daily)
+    || (data.damagedDaily !== undefined && typeof data.damagedDaily !== 'string')) return failed('invalid_daily');
+  if (!dictionary(data.settings) || Object.keys(DEFAULT_SETTINGS).some(entry => Object.hasOwn(data.settings, entry)
+    && !validSetting(entry, data.settings[entry]))) return failed('invalid_settings');
+  const days = Object.values(data.daily?.days ?? {});
+  const active = data.daily?.active ?? null;
+  const summary = {
+    recruits: Object.keys(session.profile?.recruits ?? {}).length,
+    dungeonId: session.run?.dungeonId ?? null, floor: session.run?.floor ?? null,
+    dailyOfficialStarts: days.length, dailyOfficialResults: days.filter(day => day.official !== null).length,
+    dailyActive: active ? { dayKey: active.dayKey, kind: active.kind, floor: active.checkpoint.floor } : null
+  };
+  return { ok: true, summary, session, daily };
+}
+
+// Decode exactly as a game import would, then re-encode the detached checkpoints.
+export function convertBackup(input, deps) {
+  const backup = parse(input);
+  const checked = validateBackup(backup, deps);
+  if (!checked.ok) return checked;
+  const { profile, run } = checked.session;
+  if (profile) backup.session = { ...parse(backup.session), profile, run: run ? runData(run) : null };
+  backup.daily = checked.daily;
+  backup.settings = normalizeSettings(backup.settings);
+  return { ...checked, backup };
+}
+
 export function createSaveStore(storage, { key = SESSION_KEY, core, roster, migrateRun, migrateProfile } = {}) {
   const slots = backupSlots(storage);
-  const deps = { core, roster };
+  const deps = { core, roster, migrateRun, migrateProfile };
   let observed;
   let lastRevision = 0;
   let stale = false;
@@ -195,33 +256,9 @@ export function createSaveStore(storage, { key = SESSION_KEY, core, roster, migr
     remember({ ...head, revision, hasSave: true });
   }
 
-  function readSession(raw) {
-    if (raw == null) return { status: 'empty' };
-    const data = readVersion(raw, SESSION_VERSION);
-    if (data?.profile === null && data.run === null && sessionRevision(data) > 0) return { status: 'empty' };
-    let profile;
-    try {
-      profile = restoreProfile(data?.profile, { migrate: migrateProfile });
-    } catch {
-      return { status: 'profileDamaged' };
-    }
-    if (!profile) return { status: 'profileDamaged' };
-    if (data.run == null) return { status: 'ok', profile, run: null };
-    try {
-      const run = restoreRun(data.run, { ...deps, migrate: migrateRun });
-      if (run && !run.daily) {
-        if (data.profile?.ui?.entry === undefined) profile.ui.entry = entryState(true);
-        return { status: 'ok', profile: recordRunProgress(profile, run).profile, run };
-      }
-    } catch {
-      // A run migration can fail independently of the profile.
-    }
-    return { status: 'runDamaged', profile, run: null };
-  }
-
   function loadFrom(entry) {
     try {
-      return readSession(slots.read(slots.active(), entry));
+      return readSession(slots.read(slots.active(), entry), deps);
     } catch {
       return { status: 'unavailable' };
     }
@@ -233,7 +270,7 @@ export function createSaveStore(storage, { key = SESSION_KEY, core, roster, migr
       remember(head);
       stale = false;
       notified = false;
-      return readSession(head.raw);
+      return readSession(head.raw, deps);
     } catch {
       return { status: 'unavailable' };
     }
@@ -278,40 +315,19 @@ export function createSaveStore(storage, { key = SESSION_KEY, core, roster, migr
     };
   }
 
-  function validateBackup(data) {
-    if (!dictionary(data) || data.format !== 'relaymare' || data.version !== BACKUP_VERSION
-      || !['session', 'daily', 'settings'].every(entry => Object.hasOwn(data, entry))) return failed('invalid_format');
-    const session = readSession(data.session);
-    if (session.status === 'profileDamaged') return failed('invalid_session');
-    if (session.status === 'runDamaged') return failed('invalid_run');
-    if ((data.daily !== null && !restoreDailyData(data.daily, deps))
-      || (data.damagedDaily !== undefined && typeof data.damagedDaily !== 'string')) return failed('invalid_daily');
-    if (!dictionary(data.settings) || Object.keys(DEFAULT_SETTINGS).some(entry => Object.hasOwn(data.settings, entry)
-      && !validSetting(entry, data.settings[entry]))) return failed('invalid_settings');
-    const days = Object.values(data.daily?.days ?? {});
-    const active = data.daily?.active ?? null;
-    const summary = {
-      recruits: Object.keys(session.profile?.recruits ?? {}).length,
-      dungeonId: session.run?.dungeonId ?? null, floor: session.run?.floor ?? null,
-      dailyOfficialStarts: days.length, dailyOfficialResults: days.filter(day => day.official !== null).length,
-      dailyActive: active ? { dayKey: active.dayKey, kind: active.kind, floor: active.checkpoint.floor } : null
-    };
-    return { ok: true, summary, session };
-  }
-
   function dailyWarning(data) {
     return typeof data.damagedDaily === 'string' ? { warnings: ['invalid_daily'] } : {};
   }
 
   function inspectBackup(data) {
     const backup = parse(data);
-    const result = validateBackup(backup);
+    const result = validateBackup(backup, deps);
     return result.ok ? { ok: true, summary: result.summary, ...dailyWarning(backup) } : { ...result, summary: null };
   }
 
   function restoreBackup(data) {
-    const backup = parse(data);
-    const checked = validateBackup(backup);
+    const checked = convertBackup(data, deps);
+    const { backup } = checked;
     if (!checked.ok) return checked;
     const { profile, run } = checked.session;
     try {
@@ -337,7 +353,7 @@ export function createSaveStore(storage, { key = SESSION_KEY, core, roster, migr
       const verified = validateBackup({
         format: 'relaymare', version: BACKUP_VERSION, session: decodeStored(staged.get(key)),
         daily: decodeStored(staged.get(DAILY_KEY)), settings: decodeStored(staged.get(SETTINGS_KEY))
-      });
+      }, deps);
       if (!verified.ok) return failed('storage_failed');
       slots.activate(next);
       remember({ slot: next, revision, hasSave: true, restoreId });
@@ -383,7 +399,7 @@ export function createSaveStore(storage, { key = SESSION_KEY, core, roster, migr
       const revision = revisionAfter(head);
       const snapshot = JSON.stringify({ ...sessionData(profile, run), revision });
       writeSession(head, snapshot, revision);
-      if (!run && profile.records.appliedRuns.length && readSession(snapshot).status === 'ok') {
+      if (!run && profile.records.appliedRuns.length && readSession(snapshot, deps).status === 'ok') {
         try {
           slots.write(head.slot, LAST_GOOD_KEY, snapshot);
         } catch {

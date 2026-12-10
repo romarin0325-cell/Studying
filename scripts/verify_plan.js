@@ -148,6 +148,7 @@ function planCard(plan, files) {
   const sourceFiles = productFiles.filter(file => (
     !file.startsWith('card/tests/')
     && !file.startsWith('card/dist/')
+    && !file.startsWith('card/tools/')
     && file !== 'card/AGENTS.override.md'
   ));
   for (const file of sourceFiles.filter(file => /\.(?:js|mjs|cjs)$/.test(file))) {
@@ -228,7 +229,7 @@ function planCardLegacy(plan, files, currentFiles) {
     file === 'scripts/verify_card_uis.mjs'
     || /^card\/game\/(?:progress_transfer\.js|chain_challenge\.(?:js|css))$/.test(file)
   ));
-  const sharedGame = files.some(file => file.startsWith('card/game/') && !isDocumentation(file));
+  const sharedGame = files.some(file => file === 'card/build-shared.mjs' || (file.startsWith('card/game/') && !isDocumentation(file)));
 
   for (const file of legacy.filter(file => /\.(?:js|mjs)$/.test(file))) addNodeCheck(plan, 'card', file);
   if (sharedGame || legacyBrowser) {
@@ -508,6 +509,10 @@ function createPlan(changes, options = {}) {
     planCard(plan, files);
     planCardLegacy(plan, files, currentFiles);
     planCardPixel(plan, files, currentFiles);
+    if (files.some(file => /^(?:card\/(?:game\/(?:data|logic|save|card_pool_rules|progress_transfer)\.js$|tools\/|dist\/CardSaveMigrator\.html$)|card_pixel\/game\/(?:core\/|src\/(?:engine|content)\/|src\/ui\/storage\.js$|tools\/core-bundle\.mjs$|assets\/sprites\.json$)|scripts\/(?:build|test)-card-migrator\.mjs$)/.test(file))) {
+      addStep(plan, makeStep('card:migrator:1-build', 'card', 'Build the offline Card save converter', 'node', ['scripts/build-card-migrator.mjs'], { needsInstall: true }));
+      addBrowserScript(plan, 'card', 'card:migrator:2-browser', 'Restore converted files in the shipped games', 'scripts/test-card-migrator.mjs');
+    }
   }
   if (shouldPlan('shooter')) planShooter(plan, files, currentFiles);
   if (shouldPlan('defense')) planDefense(plan, files, currentFiles);
@@ -551,7 +556,7 @@ function createPlan(changes, options = {}) {
     ...files.filter(file => /^card_(?:deepseek|astra|lumen|claude|meridian)\//.test(file) && !currentFiles.includes(file)),
     ...files.filter(file => file.startsWith('scripts/verify_card_')),
     ...files.filter(file => file === 'scripts/verify_gemini_api_models.js'),
-    ...files.filter(file => /^scripts\/(?:build|test)-defense-migrator\.mjs$/.test(file)),
+    ...files.filter(file => /^scripts\/(?:build|test)-(?:card|defense)-migrator\.mjs$/.test(file)),
     ...files.filter(file => /^scripts\/defense-editions\.(?:mjs|json|test\.mjs)$/.test(file)),
     ...ordinaryDocs,
     ...files.filter(file => file.startsWith('rpg/')),

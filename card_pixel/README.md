@@ -12,7 +12,7 @@
 | 확인할 수 있는 것 | 규칙 계산, 같은 조건·시드의 재현, 저장 복원 | 화면에 규칙이 보이고 실제 입력으로 진행되는지 | 방향, 결정한 사람과 이유, 확인할 질문 |
 | 별도 확인할 것 | 손맛과 실제 사람의 클리어율 | 개별 규칙 계산은 엔진 테스트로, 배치·연출·기기·소리는 직접 플레이로 | 구현 여부와 실제 수치는 코드·테스트로 |
 
-의존 방향은 **③ 결정 → ① 엔진 → ② 화면**이다. 카드 전투의 공용 원본은 `card/game/`에 있다. RELAYMARE는 `data.js`, `logic.js`, `skill_display.js`, `battle_runtime.js`를 그대로 감싸 쓴다. 공용 전투 규칙을 바꾸면 카드 게임 화면 다섯 개도 영향을 받는다.
+의존 방향은 **③ 결정 → ① 엔진 → ② 화면**이다. RELAYMARE 전투 규칙의 원본은 `game/core/`에 있고 자체 빌드·테스트·시뮬레이션에서 읽는다. DREAMWEAVER와 Legacy의 규칙은 `card/game/`에서 관리한다.
 
 ## ① 엔진 — 다시 확인할 수 있는 부분
 
@@ -32,7 +32,7 @@ Node 테스트는 전투·원정·저장 규칙과 음악 스케줄을 확인한
 
 ## ② 게임 — 손으로 플레이하는 부분
 
-[game/dist/Relaymare.html](game/dist/Relaymare.html)을 브라우저에서 연다. 그림·규칙·음악은 HTML에 들어 있고 Galmuri 글꼴은 CDN에서 읽는다.
+[game/dist/Relaymare.html](game/dist/Relaymare.html)을 브라우저에서 연다. 그림·규칙·음악·글꼴은 HTML에 들어 있다. 구형 백업은 독립 변환기에서 확인할 수 있다. [저장 변환 안내](../card/docs/save-migration.md)
 
 - 첫 실행은 새벽의 숲 대여 전투로 들어간다. 입문에서 생환한 동료를 영입한 뒤 관측소에서 본편에 출발한다. 이어하기, 동료·유물 도감, 꿈길 수첩, 기록과 엔딩을 포함한다.
 - `game/src/ui/`는 화면과 입력, `game/src/stage/`는 캔버스·효과음, `game/src/audio/`는 배경음을 맡는다. `game/assets/`에 포즈·배경·아이콘이 있고, 그림 원본과 생성 자료는 `art/`에 있다.
@@ -74,7 +74,7 @@ node card_pixel/game/tests/play.mjs
 
 | 바꾼 것 | 다시 볼 것 |
 |---|---|
-| `card/game/`, `game/src/engine/`, `game/src/content/` | 바뀐 규칙에 가장 가까운 테스트와 빌드. 숫자를 바꿨다면 해당 던전 시뮬레이션 |
+| `game/core/`, `game/src/engine/`, `game/src/content/` | 바뀐 규칙에 가장 가까운 테스트와 빌드. 숫자를 바꿨다면 해당 던전 시뮬레이션 |
 | `game/src/ui/`, `game/src/stage/`, `game/src/audio/`, `game/src/styles/`, 그림 | 빌드와 바뀐 화면·소리 확인 |
 | `plan/`, `history/`, `AGENTS.md` | 결정 장부와 문서 대조 |
 

@@ -15,7 +15,7 @@ flowchart TD
     HTML["game/index.html\nRPG, QuizEngine, ImageAssetManager, MissionView"]
     Data["game/data.js"]
     StudyData["vocab/collocation/grammar/toeic/listening/music data"]
-    Logic["game/logic.js\nStorage, SaveDataMigrator, GameUtils, Logic, SideEffects"]
+    Logic["game/logic.js\nStorage, GameUtils, Logic, SideEffects"]
     Battle["game/battle_runtime.js"]
     Features["game/rpg_features.js"]
     API["game/api.js"]
@@ -65,26 +65,9 @@ flowchart TD
 
 ## 로딩 순서
 
-개발용 `game/index.html` 순차 로더(14개):
+개발용 `game/index.html`의 순차 로더가 모듈과 데이터의 순서를 정합니다. `logic.js` 뒤에 `save.js`를, 카드풀 규칙 뒤에 진행 처리와 기록 옮기기를 읽습니다. 준비가 끝나면 `RPGFeatureModules.install(this)`를 호출합니다.
 
-1. `data.js`
-2. `vocab_data.js`
-3. `collocation_data.js`
-4. `grammar_data.js`
-5. `toeic.js`
-6. `toeic_explanations.js`
-7. `api.js`
-8. `logic.js`
-9. `battle_runtime.js`
-10. `rpg_features.js`
-11. `listening_data.js`
-12. `fortune_cookie.js`
-13. `music_data.js`
-14. `music_player.js`
-
-이후 인라인 `RPG`가 필수 전역 20개(기존 19 + `MusicPlayer`)를 검사하고 `RPGFeatureModules.install(this)`를 호출합니다.
-
-배포 `build.mjs`는 같은 14파일을 인라인한 뒤 RPG와 `src/astra.js`를 붙입니다. `Astra.init()`은 `RPG._featuresInstalled`가 없으면 실패합니다.
+DREAMWEAVER와 Legacy는 `build-shared.mjs`를 통해 같은 스크립트를 인라인합니다. DREAMWEAVER는 셸과 `src/astra.js`를, Legacy는 어두운 화면과 `src/legacy.js`를 적용합니다.
 
 빌드 계약이 깨지면 `build.mjs`가 명시적으로 throw합니다.
 
@@ -103,7 +86,8 @@ flowchart TD
 | `QuizEngine` | `card/game/index.html` | 단어/숙어/문법/튜터링 퀴즈 |
 | `ImageAssetManager` | `card/game/index.html` | 파일명·로드. Astra가 `ImageAssets.load`를 감싸 경로/폴백을 덮음 |
 | `MissionView` | `card/game/index.html` | 미션 DOM만 그림 |
-| `Storage` / `SaveDataMigrator` | `card/game/logic.js` | localStorage와 런 저장 정규화 |
+| `Storage` | `card/game/logic.js` | localStorage 읽기·쓰기와 백업 보호 |
+| 저장 형식과 기록 옮기기 | `card/game/save.js`, `card/game/progress_transfer.js` | 여정·전역 기록 검증, 구형 변환, 가져오기 |
 | `GameUtils` | `card/game/logic.js` | 카드 풀, 가챠, 덱 컨텍스트 |
 | `Logic` / `SideEffects` | `card/game/logic.js` | 스탯·대미지·특성, 버프 핸들러 |
 | `BattleRuntime` | `card/game/battle_runtime.js` | 전투 상태 머신 |

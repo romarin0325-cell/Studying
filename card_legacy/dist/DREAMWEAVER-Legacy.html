@@ -22279,10 +22279,9 @@ GameAPI.FORTUNE_LOW_KEYWORDS = FORTUNE_LOW_KEYWORDS;
  * @file logic.js
  * @module GameLogic
  * @description
- * Game utilities, save compatibility, central damage calculation, and constants for Card RPG.
+ * Game utilities, storage, central damage calculation, and constants for Card RPG.
  * Provides:
  * - Storage: Centralized localStorage abstraction with safe JSON parsing
- * - SaveDataMigrator: Backward-compatible run-save normalization/serialization
  * - GAME_CONSTANTS: Named constants replacing magic numbers
  * - Logic: Core calculation engine (Damage, Stats, Death/OnHit traits, SideEffects)
  * - GameUtils: Deck helpers, pool selection, gacha tables
@@ -22445,15 +22444,6 @@ const Storage = {
     }
 };
 
-// ─── Save Data Compatibility ─────────────────────────────────────────────────
-
-/**
- * Normalizes persisted run data without renaming or removing existing fields.
- *
- * Keep migrations here so beginners can find every save-compatibility rule in
- * one place. Unknown properties inside supported schemas are preserved, future
- * schema versions are rejected, and UI-only state is removed only on save.
- */
 const LEGACY_CARD_ID_ALIASES = Object.freeze({
     holy_night: 'holy_bomb'
 });
@@ -22484,180 +22474,6 @@ function normalizeLegacyCardIdList(ids, options = {}) {
     });
     return result;
 }
-
-class SaveDataMigrator {
-    static getSchemaVersion(rawSave) {
-        if (!rawSave || rawSave.saveSchemaVersion === undefined) return 0;
-        const version = rawSave.saveSchemaVersion;
-        return Number.isInteger(version) && version >= 0 ? version : null;
-    }
-
-    static isFutureVersion(rawSave) {
-        const version = SaveDataMigrator.getSchemaVersion(rawSave);
-        return version !== null && version > SaveDataMigrator.CURRENT_VERSION;
-    }
-
-    static mergeObjectDefaults(value, defaults, arrayKeys = []) {
-        const isObject = value && typeof value === 'object' && !Array.isArray(value);
-        const normalized = isObject ? { ...defaults, ...value } : { ...defaults };
-        arrayKeys.forEach(key => {
-            if (!Array.isArray(normalized[key])) normalized[key] = [];
-        });
-        return normalized;
-    }
-
-    static normalizeRunState(rawSave, defaultState, options = {}) {
-        if (!rawSave || typeof rawSave !== 'object' || Array.isArray(rawSave)) return null;
-        const savedVersion = SaveDataMigrator.getSchemaVersion(rawSave);
-        if (savedVersion === null || savedVersion > SaveDataMigrator.CURRENT_VERSION) return null;
-
-        const state = { ...(defaultState || {}), ...rawSave };
-        const defaultBlessingUses = Number.isFinite(options.defaultBlessingUses)
-            ? options.defaultBlessingUses
-            : 3;
-        const defaultDraftRerolls = Number.isFinite(options.defaultDraftRerolls)
-            ? options.defaultDraftRerolls
-            : 3;
-        const ensureArray = key => {
-            if (!Array.isArray(state[key])) state[key] = [];
-        };
-
-        [
-            'inventory',
-            'chaosBuffs',
-            'activeChaosBlessing',
-            'activeSageBlessing',
-            'tutoredItems',
-            'artifacts',
-            'artifactReservePool',
-            'activeBonusPoolIds',
-            'activeTranscendenceCards',
-            'activeEventCards',
-            'chaosPool',
-            'factoryPool',
-            'completedToeicSets',
-            'wrongWords',
-            'wrongCollocations'
-        ].forEach(ensureArray);
-
-        state.inventory = normalizeLegacyCardIdList(state.inventory, { allowDuplicates: true });
-        state.chaosPool = normalizeLegacyCardIdList(state.chaosPool, { allowDuplicates: true });
-        state.factoryPool = normalizeLegacyCardIdList(state.factoryPool, { allowDuplicates: true });
-        state.activeBonusPoolIds = normalizeLegacyCardIdList(state.activeBonusPoolIds);
-        if (!Array.isArray(state.deck)) state.deck = [null, null, null];
-        else state.deck = normalizeLegacyCardIdList(state.deck, { preserveNulls: true, allowDuplicates: true });
-        if (state.runCardPool && typeof state.runCardPool === 'object' && !Array.isArray(state.runCardPool)) {
-            state.runCardPool = {
-                ...state.runCardPool,
-                ...(Array.isArray(state.runCardPool.baseCardIds) ? { baseCardIds: normalizeLegacyCardIdList(state.runCardPool.baseCardIds) } : {}),
-                ...(Array.isArray(state.runCardPool.extraCardIds) ? { extraCardIds: normalizeLegacyCardIdList(state.runCardPool.extraCardIds) } : {})
-            };
-        }
-        if (!state.mode) state.mode = 'origin';
-        if (!state.gameType) state.gameType = 'challenge';
-        if (typeof state.hardMode !== 'boolean') state.hardMode = false;
-        const savedQuizStats = state.quiz_stats;
-        const validQuizStats = savedQuizStats
-            && typeof savedQuizStats === 'object'
-            && !Array.isArray(savedQuizStats);
-        const normalizeQuizCount = value => {
-            const count = Number(value);
-            return Number.isFinite(count) && count >= 0 ? Math.floor(count) : 0;
-        };
-        state.quiz_stats = validQuizStats
-            ? {
-                ...savedQuizStats,
-                correct: normalizeQuizCount(savedQuizStats.correct),
-                total: normalizeQuizCount(savedQuizStats.total)
-            }
-            : { correct: 0, total: 0 };
-        if (!state.wrongCollocationDetails || typeof state.wrongCollocationDetails !== 'object'
-            || Array.isArray(state.wrongCollocationDetails)) {
-            state.wrongCollocationDetails = {};
-        }
-        if (state.chaosBlessingUses === undefined) state.chaosBlessingUses = defaultBlessingUses;
-        if (state.greatSageBlessingUses === undefined) state.greatSageBlessingUses = defaultBlessingUses;
-        if (state.pendingEnemyId === undefined) state.pendingEnemyId = null;
-        if (state.pendingEnemyStage === undefined) state.pendingEnemyStage = null;
-        if (state.puzzlePiecesClaimed === undefined) state.puzzlePiecesClaimed = false;
-
-        state.draft = SaveDataMigrator.mergeObjectDefaults(state.draft, {
-            active: false,
-            round: 0,
-            rerolls: defaultDraftRerolls,
-            currentOptions: []
-        }, ['currentOptions']);
-
-        state.factoryDraft = SaveDataMigrator.mergeObjectDefaults(state.factoryDraft, {
-            active: false,
-            round: 1,
-            maxRounds: 10,
-            pool: [],
-            seenCards: [],
-            currentBundles: [],
-            choiceSeq: 0,
-            busy: false,
-            scrollTop: 0
-        }, ['pool', 'seenCards', 'currentBundles']);
-
-        state.artifactReserveDraft = SaveDataMigrator.mergeObjectDefaults(state.artifactReserveDraft, {
-            active: false,
-            round: 1,
-            maxRounds: 4,
-            pool: [],
-            currentBundles: []
-        }, ['pool', 'currentBundles']);
-
-        state.perfectPlanDraft = SaveDataMigrator.mergeObjectDefaults(state.perfectPlanDraft, {
-            active: false,
-            step: 0,
-            selected: [],
-            currentGradeSelected: []
-        }, ['selected', 'currentGradeSelected']);
-
-        if (!state.runCardPool && typeof options.normalizeBonusPoolIds === 'function') {
-            state.activeBonusPoolIds = options.normalizeBonusPoolIds(state.activeBonusPoolIds);
-        }
-        if (!state.runCardPool && Array.isArray(state.activeBonusPoolIds) && typeof CardPoolRules !== 'undefined') {
-            state.runCardPool = {
-                schemaVersion: 1,
-                source: 'basic_set',
-                setId: 'classic',
-                setRevision: 1,
-                presetIndex: 0,
-                baseCardIds: CardPoolRules.getClassicBaseCardIds(typeof GameUtils !== 'undefined' ? GameUtils.getAllCards() : []),
-                extraCardIds: state.activeBonusPoolIds.slice(),
-                migratedFromLegacy: true
-            };
-        }
-        if (typeof options.normalizeSpecialSelections === 'function') {
-            state.activeSpecialCardSelections = options.normalizeSpecialSelections(
-                state.activeSpecialCardSelections || options.defaultSpecialSelections || {}
-            );
-        } else if (!state.activeSpecialCardSelections || typeof state.activeSpecialCardSelections !== 'object') {
-            state.activeSpecialCardSelections = {};
-        }
-
-        if (state.mode === 'dream_corridor' && state.dreamCorridorLives === undefined) {
-            state.dreamCorridorLives = 3;
-        }
-
-        state.saveSchemaVersion = SaveDataMigrator.CURRENT_VERSION;
-        return state;
-    }
-
-    static serializeRunState(state) {
-        const saveState = { ...(state || {}) };
-        delete saveState.currentToeicSession;
-        const stateVersion = SaveDataMigrator.getSchemaVersion(saveState);
-        saveState.saveSchemaVersion = stateVersion === null
-            ? SaveDataMigrator.CURRENT_VERSION
-            : Math.max(stateVersion, SaveDataMigrator.CURRENT_VERSION);
-        return saveState;
-    }
-}
-
-SaveDataMigrator.CURRENT_VERSION = 1;
 
 // Per-mode records never infer a mode from the old unlabelled Top 5.
 const ModeRecords = {
@@ -23017,6 +22833,48 @@ let cachedAllGrammarQuizzes = null;
 // ─── Game Utilities ───────────────────────────────────────────────────────────
 
 const GameUtils = {
+    getCurrentDateKey(date = new Date()) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    },
+
+    getReleasedStandardBonusCards(date = new Date()) {
+        const today = this.getCurrentDateKey(date);
+        return this.getBonusCards().filter(card => card.unlockSource !== 'hidden' && (!card.releaseDate || card.releaseDate <= today));
+    },
+
+    getHiddenBonusCards() {
+        return this.getBonusCards().filter(card => card.unlockSource === 'hidden');
+    },
+
+    getUnlockedBonusCards(global) {
+        const unlocked = new Set(global.unlocked_bonus_cards || []);
+        return this.getReleasedStandardBonusCards()
+            .concat(this.getHiddenBonusCards())
+            .filter(card => unlocked.has(card.id));
+    },
+
+    normalizeSpecialCardSelections(global, selections) {
+        const owned = new Set(global.unlocked_special_cards || []);
+        const normalized = {};
+        if (!selections || typeof selections !== 'object') return normalized;
+
+        Object.entries(selections).forEach(([baseId, specialId]) => {
+            const card = this.getCardById(specialId);
+            if (!card || !card.specialCard || card.specialBaseId !== baseId || !owned.has(specialId)) return;
+            normalized[baseId] = specialId;
+        });
+
+        return normalized;
+    },
+
+    normalizeActiveBonusPoolIds(global, ids) {
+        const unlocked = this.getUnlockedBonusCards(global).map(card => card.id);
+        if (!Array.isArray(ids)) return unlocked;
+        const allowed = new Set(unlocked);
+        return this.normalizeCardIdList(ids).filter(id => allowed.has(id));
+    },
+
+
     getBonusCards() {
         return [
             ...CARDS.filter(card => card.unlockSource === 'bonus' || card.unlockSource === 'hidden'),
@@ -25634,6 +25492,252 @@ const Logic = {
     getBuffName: getBuffName
 };
 </script>
+<script>function createCardGlobalDefaults() {
+    return {
+        unlocked_modes: ['origin'],
+        unlocked_bonus_cards: [],
+        unlocked_bonus_transcendence_cards: [],
+        unlocked_divine_artifacts: [],
+        achievements: { origin: false },
+        chaosTickets: 0,
+        chaosTicketVersion: 0,
+        lastAttendanceDate: null,
+        pendingTranscendenceCards: [],
+        tutoringEventEnabled: true,
+        hiddenStudyReady: false,
+        hiddenStudyPracticeCount: 0,
+        monthlyMission: null,
+        weeklyMission: null,
+        specialMission: null,
+        unlocked_special_cards: [],
+        activeSpecialCardSelections: {},
+        lumiSearchEnabled: true
+    };
+}
+
+// Fresh defaults for a new journey and for missing or damaged optional fields on read.
+function createCardRunDefaults(options = {}) {
+    const blessings = options.defaultBlessingUses ?? GAME_CONSTANTS.DEFAULT_BLESSING_USES;
+    return {
+        mode: 'origin', gameType: 'challenge', hardMode: false, tickets: 20, enemyScale: 0,
+        inventory: [], deck: [null, null, null], endlessReachedStage: 0,
+        chaosBlessingUses: blessings, greatSageBlessingUses: blessings,
+        chaosBuffs: [], activeChaosBlessing: [], activeSageBlessing: [],
+        activeBonusPoolIds: [], activeSpecialCardSelections: {}, activeTranscendenceCards: [], activeEventCards: [],
+        tutoredItems: [], wrongWords: [], wrongCollocations: [], wrongCollocationDetails: {},
+        quiz_stats: { correct: 0, total: 0 }, completedToeicSets: [],
+        chaosPool: [], factoryPool: [], artifactReservePool: [], artifacts: [],
+        draft: { active: false, round: 0, rerolls: options.defaultDraftRerolls ?? GAME_CONSTANTS.DRAFT.INITIAL_REROLLS, currentOptions: [] },
+        factoryDraft: { active: false, round: 1, maxRounds: 10, pool: [], seenCards: [], currentBundles: [], choiceSeq: 0, busy: false, scrollTop: 0 },
+        artifactReserveDraft: { active: false, round: 1, maxRounds: 4, pool: [], currentBundles: [] },
+        perfectPlanDraft: { active: false, step: 0, selected: [], currentGradeSelected: [] },
+        pendingEnemyId: null, pendingEnemyStage: null, puzzlePiecesClaimed: false
+    };
+}
+
+class SaveDataMigrator {
+    static getSchemaVersion(rawSave) {
+        if (!rawSave || rawSave.saveSchemaVersion === undefined) return 0;
+        const version = rawSave.saveSchemaVersion;
+        return Number.isInteger(version) && version >= 0 ? version : null;
+    }
+
+    static isFutureVersion(rawSave) {
+        const version = SaveDataMigrator.getSchemaVersion(rawSave);
+        return version !== null && version > SaveDataMigrator.CURRENT_VERSION;
+    }
+
+    static mergeObjectDefaults(value, defaults, arrayKeys = []) {
+        const isObject = value && typeof value === 'object' && !Array.isArray(value);
+        const normalized = isObject ? { ...defaults, ...value } : { ...defaults };
+        arrayKeys.forEach(key => {
+            if (!Array.isArray(normalized[key])) normalized[key] = [];
+        });
+        return normalized;
+    }
+
+    static normalizeRunState(rawSave, defaultState, options = {}) {
+        if (!rawSave || typeof rawSave !== 'object' || Array.isArray(rawSave)) return null;
+        const savedVersion = SaveDataMigrator.getSchemaVersion(rawSave);
+        if (savedVersion === null || savedVersion > SaveDataMigrator.CURRENT_VERSION) return null;
+
+        const defaults = { ...createCardRunDefaults(options), ...defaultState };
+        const state = { ...defaults, ...rawSave };
+        for (const [key, fallback] of Object.entries(defaults)) {
+            if (Array.isArray(fallback) && !Array.isArray(state[key])) state[key] = fallback;
+        }
+        if (!state.mode) state.mode = defaults.mode;
+        if (!state.gameType) state.gameType = defaults.gameType;
+        if (typeof state.hardMode !== 'boolean') state.hardMode = false;
+        for (const key of ['draft', 'factoryDraft', 'artifactReserveDraft', 'perfectPlanDraft']) {
+            const fallback = defaults[key];
+            const arrays = Object.keys(fallback).filter(field => Array.isArray(fallback[field]));
+            state[key] = SaveDataMigrator.mergeObjectDefaults(state[key], fallback, arrays);
+        }
+        if (savedVersion < SaveDataMigrator.CURRENT_VERSION) {
+            SaveDataMigrator.upgradeLegacyRun(state, options);
+        }
+        const savedQuizStats = state.quiz_stats;
+        const validQuizStats = savedQuizStats
+            && typeof savedQuizStats === 'object'
+            && !Array.isArray(savedQuizStats);
+        const normalizeQuizCount = value => {
+            const count = Number(value);
+            return Number.isFinite(count) && count >= 0 ? Math.floor(count) : 0;
+        };
+        state.quiz_stats = validQuizStats
+            ? {
+                ...savedQuizStats,
+                correct: normalizeQuizCount(savedQuizStats.correct),
+                total: normalizeQuizCount(savedQuizStats.total)
+            }
+            : { correct: 0, total: 0 };
+        if (!state.wrongCollocationDetails || typeof state.wrongCollocationDetails !== 'object'
+            || Array.isArray(state.wrongCollocationDetails)) {
+            state.wrongCollocationDetails = {};
+        }
+        if (typeof options.normalizeSpecialSelections === 'function') {
+            state.activeSpecialCardSelections = options.normalizeSpecialSelections(
+                rawSave.activeSpecialCardSelections || options.defaultSpecialSelections || {}
+            );
+        } else if (!state.activeSpecialCardSelections || typeof state.activeSpecialCardSelections !== 'object') {
+            state.activeSpecialCardSelections = {};
+        }
+
+        if (state.mode === 'dream_corridor' && state.dreamCorridorLives === undefined) {
+            state.dreamCorridorLives = GAME_CONSTANTS.DREAM_CORRIDOR_MAX_LIVES;
+        }
+
+        state.saveSchemaVersion = SaveDataMigrator.CURRENT_VERSION;
+        return state;
+    }
+
+    static upgradeLegacyRun(state, options) {
+        state.inventory = normalizeLegacyCardIdList(state.inventory, { allowDuplicates: true });
+        state.chaosPool = normalizeLegacyCardIdList(state.chaosPool, { allowDuplicates: true });
+        state.factoryPool = normalizeLegacyCardIdList(state.factoryPool, { allowDuplicates: true });
+        state.activeBonusPoolIds = normalizeLegacyCardIdList(state.activeBonusPoolIds);
+        if (!Array.isArray(state.deck)) state.deck = [null, null, null];
+        else state.deck = normalizeLegacyCardIdList(state.deck, { preserveNulls: true, allowDuplicates: true });
+        if (state.runCardPool && typeof state.runCardPool === 'object' && !Array.isArray(state.runCardPool)) {
+            state.runCardPool = {
+                ...state.runCardPool,
+                ...(Array.isArray(state.runCardPool.baseCardIds) ? { baseCardIds: normalizeLegacyCardIdList(state.runCardPool.baseCardIds) } : {}),
+                ...(Array.isArray(state.runCardPool.extraCardIds) ? { extraCardIds: normalizeLegacyCardIdList(state.runCardPool.extraCardIds) } : {})
+            };
+        }
+        if (!state.runCardPool && typeof options.normalizeBonusPoolIds === 'function') {
+            state.activeBonusPoolIds = options.normalizeBonusPoolIds(state.activeBonusPoolIds);
+        }
+        if (!state.runCardPool && Array.isArray(state.activeBonusPoolIds) && typeof CardPoolRules !== 'undefined') {
+            state.runCardPool = {
+                schemaVersion: 1,
+                source: 'basic_set',
+                setId: 'classic',
+                setRevision: 1,
+                presetIndex: 0,
+                baseCardIds: CardPoolRules.getClassicBaseCardIds(typeof GameUtils !== 'undefined' ? GameUtils.getAllCards() : []),
+                extraCardIds: state.activeBonusPoolIds.slice(),
+                migratedFromLegacy: true
+            };
+        }
+    }
+
+    static serializeRunState(state) {
+        const saveState = { ...(state || {}) };
+        delete saveState.currentToeicSession;
+        const stateVersion = SaveDataMigrator.getSchemaVersion(saveState);
+        saveState.saveSchemaVersion = stateVersion === null
+            ? SaveDataMigrator.CURRENT_VERSION
+            : Math.max(stateVersion, SaveDataMigrator.CURRENT_VERSION);
+        return saveState;
+    }
+}
+
+SaveDataMigrator.CURRENT_VERSION = 2;
+
+function unsupportedGlobalVersion(data) {
+    return data?.progressSchemaVersion > 1 || data?.cardPoolConfig?.version > 1 || data?.chaosTicketVersion > GAME_CONSTANTS.CHAOS_TICKET_VERSION;
+}
+
+function validGlobalSave(data) {
+    return data && typeof data === 'object' && !Array.isArray(data) && !unsupportedGlobalVersion(data)
+        && (data.progressSchemaVersion === undefined || data.progressSchemaVersion === 1)
+        && Array.isArray(data.unlocked_bonus_cards) && Array.isArray(data.unlocked_modes)
+        && !!data.achievements && typeof data.achievements === 'object' && !Array.isArray(data.achievements);
+}
+
+function restoreCardPoolConfig(global) {
+    const rules = typeof CardPoolRules !== 'undefined' ? CardPoolRules : null;
+    if (!rules) return false;
+    const existing = global.cardPoolConfig;
+    if (existing && existing.version === 1 && existing.profiles && typeof existing.profiles === 'object') {
+        const cloned = rules.cloneConfig(existing);
+        if (rules.getSets().some(set => cloned.setRevisions[set.id] < set.revision)) {
+            rules.migrateSetRevisions(cloned, GameUtils.getAllCards());
+        }
+        if (JSON.stringify(cloned) === JSON.stringify(existing)) return false;
+        global.cardPoolConfig = cloned;
+        return true;
+    }
+    const unlocked = GameUtils.getUnlockedBonusCards(global).map(card => card.id);
+    global.cardPoolConfig = rules.migrateLegacyBonusPresets(
+        global.bonusPoolPresets,
+        global.activeBonusPoolPresetIndex,
+        unlocked
+    );
+    return true;
+}
+
+// Apply historical rules at storage/import boundaries. Calendar refresh and rewards belong to gameplay.
+function normalizeGlobalProgress(global) {
+    const before = JSON.stringify(global);
+    const legacy = global.progressSchemaVersion === undefined;
+    const owned = legacy ? GameUtils.normalizeCardIdList(global.unlocked_bonus_cards) : global.unlocked_bonus_cards;
+    global.unlocked_bonus_cards = [...new Set([...owned, ...GameUtils.getDefaultUnlockedBonusCardIds()])];
+    global.unlocked_divine_artifacts = GameUtils.getUnlockedDivineArtifactIds(global);
+    if (!Array.isArray(global.unlocked_bonus_transcendence_cards)) global.unlocked_bonus_transcendence_cards = [];
+    if (!Number.isFinite(global.chaosTickets) || global.chaosTicketVersion !== GAME_CONSTANTS.CHAOS_TICKET_VERSION) {
+        global.chaosTickets = 0;
+        global.chaosTicketVersion = GAME_CONSTANTS.CHAOS_TICKET_VERSION;
+    }
+    restoreCardPoolConfig(global);
+    if (legacy) {
+        delete global.bonusPoolPresets;
+        delete global.activeBonusPoolPresetIndex;
+        const missions = global.monthlyMission?.missions;
+        if (missions?.endless40) {
+            missions.endless35 = { label: '무한 모드 35 스테이지 돌파', progress: missions.endless40.progress || 0, target: 1 };
+            delete missions.endless40;
+        }
+        global.progressSchemaVersion = 1;
+    }
+    return before !== JSON.stringify(global);
+}
+
+function readCardRun(raw, global) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw) || Object.hasOwn(raw, 'format')
+        || (!SaveDataMigrator.isFutureVersion(raw) && !Object.keys(createCardRunDefaults()).some(key => Object.hasOwn(raw, key)))) {
+        throw new Error('DREAMWEAVER 여정 기록 형식이 올바르지 않습니다.');
+    }
+    const state = SaveDataMigrator.normalizeRunState(raw, null, {
+        normalizeBonusPoolIds: global ? ids => GameUtils.normalizeActiveBonusPoolIds(global, ids)
+            : ids => ids.filter(id => GameUtils.getCardById(id)),
+        normalizeSpecialSelections: global ? items => GameUtils.normalizeSpecialCardSelections(global, items) : undefined,
+        defaultSpecialSelections: global?.activeSpecialCardSelections
+    });
+    if (!state) throw new Error(SaveDataMigrator.isFutureVersion(raw)
+        ? '이 저장 데이터는 더 최신 버전에서 생성되어 현재 버전으로 불러올 수 없습니다.'
+        : '저장 데이터 형식이 올바르지 않아 불러오기를 중단했습니다.');
+    if (!Number.isFinite(state.tickets) || !Number.isFinite(state.enemyScale)
+        || !state.inventory.every(id => typeof id === 'string')
+        || !state.deck.every(id => id === null || typeof id === 'string')) throw new Error('여정의 재화 또는 카드 목록이 손상되었습니다.');
+    const check = CardPoolRules.validateSavedRunSnapshot(state.runCardPool, GameUtils.getAllCards());
+    if (!check.ok) throw new Error('진행 중 런의 카드풀 스냅샷이 올바르지 않아 불러오기를 중단했습니다.');
+    state.runCardPool = check.snapshot;
+    return state;
+}
+</script>
 <script>/** Pure presentation of structured skills. Never reads desc, rolls RNG or changes combat data. */
 const SkillDisplay = Object.freeze({
     number(value) {
@@ -25836,18 +25940,11 @@ const SkillDisplay = Object.freeze({
         return Array.isArray(ids) ? ids.slice() : [];
     }
 
-    function normalizeLegacyCardId(id) {
-        if (typeof GameUtils !== 'undefined' && typeof GameUtils.normalizeCardId === 'function') {
-            return GameUtils.normalizeCardId(id);
-        }
-        return id === 'holy_night' ? 'holy_bomb' : id;
-    }
-
     function uniquePreserve(ids) {
         const seen = new Set();
         const out = [];
         (ids || []).forEach(rawId => {
-            const id = normalizeLegacyCardId(rawId);
+            const id = GameUtils.normalizeCardId(rawId);
             if (typeof id !== 'string' || !id || seen.has(id)) return;
             if (id === '__proto__' || id === 'constructor' || id === 'prototype') return;
             seen.add(id);
@@ -25900,6 +25997,7 @@ const SkillDisplay = Object.freeze({
     function emptyProfile() {
         return {
             activePresetIndex: 0,
+            reviewFlags: [],
             presets: emptyPresets()
         };
     }
@@ -26114,6 +26212,7 @@ const SkillDisplay = Object.freeze({
             if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) {
                 return { ok: false, code: 'missing' };
             }
+            if (snapshot.schemaVersion !== undefined && snapshot.schemaVersion !== 1) return { ok: false, code: 'unsupported_version' };
             if (snapshot.source === 'mode_owned') return { ok: true, snapshot };
             if (snapshot.source !== 'basic_set') return { ok: false, code: 'unknown_source' };
             if (!Array.isArray(snapshot.baseCardIds) || !Array.isArray(snapshot.extraCardIds || [])) {
@@ -26172,10 +26271,11 @@ const SkillDisplay = Object.freeze({
                 const extra = presets[i] && Array.isArray(presets[i].extraCardIds)
                     ? uniquePreserve(presets[i].extraCardIds)
                     : [];
-                cloned.push({ extraCardIds: extra });
+                cloned.push({ ...presets[i], extraCardIds: extra });
             }
             const index = Number.isInteger(source.activePresetIndex) ? source.activePresetIndex : 0;
             return {
+                ...source,
                 activePresetIndex: Math.min(PRESET_COUNT - 1, Math.max(0, index)),
                 presets: cloned,
                 reviewFlags: Array.isArray(source.reviewFlags) ? source.reviewFlags.slice() : []
@@ -26194,7 +26294,7 @@ const SkillDisplay = Object.freeze({
             });
             next.version = 1;
             next.revision = Number.isInteger(config.revision) ? config.revision : 1;
-            return next;
+            return { ...config, ...next };
         },
 
         migrateSetRevisions(config, catalogue) {
@@ -26213,31 +26313,18 @@ const SkillDisplay = Object.freeze({
             const max = PRESET_COUNT;
             const presets = Array.isArray(legacyPresets) ? legacyPresets.slice(0, max) : [];
             while (presets.length < max) presets.push(null);
-            const migrated = [];
-            const origins = [];
-            presets.forEach(preset => {
-                if (!Array.isArray(preset)) {
-                    if (preset == null) {
-                        origins.push('null_or_missing');
-                        migrated.push({ extraCardIds: uniquePreserve(unlockedBonusIds), origin: 'null_or_missing', reviewRequired: false });
-                    } else {
-                        origins.push('invalid');
-                        migrated.push({ extraCardIds: [], origin: 'invalid', reviewRequired: true });
-                    }
-                    return;
-                }
-                const unique = uniquePreserve(preset);
-                origins.push(preset.length === 0 ? 'explicit_empty' : 'explicit_array');
-                migrated.push({
-                    extraCardIds: unique,
-                    origin: preset.length === 0 ? 'explicit_empty' : 'explicit_array',
-                    reviewRequired: unique.length > EXTRA_LIMIT
-                });
+            const classic = config.profiles.classic;
+            classic.legacyOrigins = [];
+            classic.reviewFlags = [];
+            classic.presets = presets.map(preset => {
+                const valid = Array.isArray(preset);
+                const ids = uniquePreserve(valid ? preset : preset == null ? unlockedBonusIds : []);
+                classic.legacyOrigins.push(valid ? (preset.length ? 'explicit_array' : 'explicit_empty')
+                    : preset == null ? 'null_or_missing' : 'invalid');
+                classic.reviewFlags.push(valid ? ids.length > EXTRA_LIMIT : preset != null);
+                return { extraCardIds: ids };
             });
-            config.profiles.classic.presets = migrated.map(item => ({ extraCardIds: item.extraCardIds.slice() }));
-            config.profiles.classic.activePresetIndex = Math.min(max - 1, Math.max(0, Number.isInteger(activeIndex) ? activeIndex : 0));
-            config.profiles.classic.legacyOrigins = origins;
-            config.profiles.classic.reviewFlags = migrated.map(item => item.reviewRequired);
+            classic.activePresetIndex = Math.min(max - 1, Math.max(0, Number.isInteger(activeIndex) ? activeIndex : 0));
             return config;
         },
 
@@ -27591,22 +27678,14 @@ const BattleRuntime = {
      * @param {*} data
      * @returns {boolean}
      */
-    validateGlobalData(data) {
-        if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
-        if (!Array.isArray(data.unlocked_bonus_cards)) return false;
-        if (!Array.isArray(data.unlocked_modes)) return false;
-        if (!data.achievements || typeof data.achievements !== 'object' || Array.isArray(data.achievements)) return false;
-        return true;
-    },
-
     /**
      * Attempt to restore global data from backup.
      * @returns {boolean} true if restoration succeeded
      */
     _tryRestoreFromBackup() {
         const backupResult = Storage.loadDetailed(Storage.keys.GLOBAL + '_backup');
-        if (backupResult.ok && this.validateGlobalData(backupResult.data)) {
-            const restoredGlobal = { ...this.global, ...backupResult.data };
+        if (backupResult.ok && validGlobalSave(backupResult.data)) {
+            const restoredGlobal = { ...createCardGlobalDefaults(), ...backupResult.data };
             if (!Storage.save(Storage.keys.GLOBAL, restoredGlobal)) {
                 console.error('[RPG] GLOBAL backup was valid but could not be restored to primary storage');
                 return false;
@@ -27625,8 +27704,13 @@ const BattleRuntime = {
         const result = Storage.loadDetailed(Storage.keys.GLOBAL);
 
         if (result.ok) {
-            if (this.validateGlobalData(result.data)) {
-                this.global = { ...this.global, ...result.data };
+            if (unsupportedGlobalVersion(result.data)) {
+                this._globalStorageBroken = true;
+                this.showAlert('더 최신 버전의 해금 기록입니다. 원본을 보존했습니다.');
+                return false;
+            }
+            if (validGlobalSave(result.data)) {
+                this.global = { ...createCardGlobalDefaults(), ...result.data };
             } else {
                 console.error('[RPG] GLOBAL data failed validation, trying backup');
                 if (!this._tryRestoreFromBackup()) {
@@ -27651,16 +27735,12 @@ const BattleRuntime = {
 
         this._globalLoaded = true;
 
-        const changedBonusCards = this.ensureDefaultUnlockedBonusCards();
-        const changedDivineArtifacts = this.ensureDivineArtifactState();
-        const changedTicketState = this.ensureChaosTicketState();
-        const changedSpecialData = this.ensureSpecialDataState();
-        const changed = changedBonusCards || changedDivineArtifacts || changedTicketState || changedSpecialData;
-        this.ensureBonusPoolPresetState();
-        const changedPool = this.ensureCardPoolConfigState();
-        if (changed || changedPool) this.saveGlobalData();
+        const progressChanged = normalizeGlobalProgress(this.global);
+        const specialChanged = this.ensureSpecialDataState();
+        if (progressChanged || specialChanged) this.saveGlobalData();
         return true;
     },
+
 
     saveGlobalData() {
         // Prevent in-memory defaults from overwriting disk data before the first load.
@@ -27680,7 +27760,7 @@ const BattleRuntime = {
             Storage.saveBackup(
                 Storage.keys.GLOBAL,
                 this.global,
-                (d) => this.validateGlobalData(d)
+                validGlobalSave
             );
         } else {
             this.global._storageStamp = previousStamp;
@@ -27688,31 +27768,6 @@ const BattleRuntime = {
             this.showAlert('⚠️ 저장 실패! 저장공간이 부족할 수 있습니다.');
         }
         return ok;
-    },
-
-
-    ensureDefaultUnlockedBonusCards() {
-        if (!Array.isArray(this.global.unlocked_bonus_cards)) {
-            this.global.unlocked_bonus_cards = [];
-        }
-
-        const before = JSON.stringify(this.global.unlocked_bonus_cards);
-        if (typeof GameUtils !== 'undefined' && typeof GameUtils.normalizeCardIdList === 'function') {
-            this.global.unlocked_bonus_cards = GameUtils.normalizeCardIdList(this.global.unlocked_bonus_cards);
-        }
-        let changed = JSON.stringify(this.global.unlocked_bonus_cards) !== before;
-
-        const defaults = (typeof GameUtils !== 'undefined' && typeof GameUtils.getDefaultUnlockedBonusCardIds === 'function')
-            ? GameUtils.getDefaultUnlockedBonusCardIds()
-            : [];
-
-        defaults.forEach(id => {
-            if (!this.global.unlocked_bonus_cards.includes(id)) {
-                this.global.unlocked_bonus_cards.push(id);
-                changed = true;
-            }
-        });
-        return changed;
     },
 
 
@@ -27731,21 +27786,6 @@ const BattleRuntime = {
 
         this.global.unlocked_divine_artifacts = normalized;
         return true;
-    },
-
-
-    ensureChaosTicketState() {
-        let changed = false;
-        if (!Number.isFinite(this.global.chaosTickets)) {
-            this.global.chaosTickets = 0;
-            changed = true;
-        }
-        if (this.global.chaosTicketVersion !== GAME_CONSTANTS.CHAOS_TICKET_VERSION) {
-            this.global.chaosTickets = 0;
-            this.global.chaosTicketVersion = GAME_CONSTANTS.CHAOS_TICKET_VERSION;
-            changed = true;
-        }
-        return changed;
     },
 
 
@@ -27836,17 +27876,7 @@ const BattleRuntime = {
 
 
     normalizeSpecialCardSelections(selections) {
-        const owned = new Set(this.global.unlocked_special_cards || []);
-        const normalized = {};
-        if (!selections || typeof selections !== 'object') return normalized;
-
-        Object.entries(selections).forEach(([baseId, specialId]) => {
-            const card = this.getCardData(specialId);
-            if (!card || !card.specialCard || card.specialBaseId !== baseId || !owned.has(specialId)) return;
-            normalized[baseId] = specialId;
-        });
-
-        return normalized;
+        return GameUtils.normalizeSpecialCardSelections(this.global, selections);
     },
 
 
@@ -27980,20 +28010,9 @@ const BattleRuntime = {
     },
 
 
-    getAllStandardBonusCards() {
-        if (typeof GameUtils !== 'undefined' && typeof GameUtils.getBonusCards === 'function') {
-            return GameUtils.getBonusCards().filter(card => card.unlockSource !== 'hidden');
-        }
-        return BONUS_CARDS.filter(card => card.unlockSource !== 'hidden');
-    },
-
 
     getReleasedStandardBonusCards(date = new Date()) {
-        const todayStr = this.getCurrentDateKey(date);
-        return this.getAllStandardBonusCards().filter(card => {
-            if (!card.releaseDate) return true;
-            return card.releaseDate <= todayStr;
-        });
+        return GameUtils.getReleasedStandardBonusCards(date);
     },
 
 
@@ -28003,10 +28022,7 @@ const BattleRuntime = {
 
 
     getHiddenBonusCards() {
-        if (typeof GameUtils !== 'undefined' && typeof GameUtils.getBonusCards === 'function') {
-            return GameUtils.getBonusCards().filter(card => card.unlockSource === 'hidden');
-        }
-        return BONUS_CARDS.filter(card => card.unlockSource === 'hidden');
+        return GameUtils.getHiddenBonusCards();
     },
 
 
@@ -28062,7 +28078,7 @@ const BattleRuntime = {
 
 
     getCurrentDateKey(date = new Date()) {
-        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        return GameUtils.getCurrentDateKey(date);
     },
 
 
@@ -28120,14 +28136,6 @@ const BattleRuntime = {
         const currentKey = this.getCurrentMonthKey();
         if (!this.global.monthlyMission || this.global.monthlyMission.monthKey !== currentKey) {
             this.global.monthlyMission = this.createMonthlyMissionState();
-            this.saveGlobalData();
-        }
-
-        // Migrate old progress key if present
-        if (this.global.monthlyMission.missions && this.global.monthlyMission.missions.endless40) {
-            let progress = this.global.monthlyMission.missions.endless40.progress || 0;
-            delete this.global.monthlyMission.missions.endless40;
-            this.global.monthlyMission.missions.endless35 = { label: '무한 모드 35 스테이지 돌파', progress: progress, target: 1 };
             this.saveGlobalData();
         }
 
@@ -28325,10 +28333,7 @@ const BattleRuntime = {
 
 
     getUnlockedBonusCards() {
-        const unlocked = new Set(this.global.unlocked_bonus_cards || []);
-        return this.getStandardBonusCards()
-            .concat(this.getHiddenBonusCards())
-            .filter(card => unlocked.has(card.id));
+        return GameUtils.getUnlockedBonusCards(this.global);
     },
 
 
@@ -28402,80 +28407,9 @@ const BattleRuntime = {
 
 
     normalizeActiveBonusPoolIds(ids) {
-        const unlockedIds = this.getUnlockedBonusCards().map(card => card.id);
-        if (unlockedIds.length === 0) return [];
-        if (!Array.isArray(ids)) return [...unlockedIds];
-
-        const allowed = new Set(unlockedIds);
-        const normalized = [];
-        ids.forEach(rawId => {
-            const id = typeof GameUtils !== 'undefined' && typeof GameUtils.normalizeCardId === 'function'
-                ? GameUtils.normalizeCardId(rawId)
-                : rawId;
-            if (allowed.has(id) && !normalized.includes(id)) normalized.push(id);
-        });
-        return normalized;
+        return GameUtils.normalizeActiveBonusPoolIds(this.global, ids);
     },
 
-
-    ensureBonusPoolPresetState() {
-        const maxPresets = GAME_CONSTANTS.MAX_BONUS_POOL_PRESETS || 3;
-        const presets = Array.isArray(this.global.bonusPoolPresets)
-            ? this.global.bonusPoolPresets.slice(0, maxPresets)
-            : [];
-
-        while (presets.length < maxPresets) {
-            presets.push(null);
-        }
-
-        this.global.bonusPoolPresets = presets.map(preset => {
-            if (!Array.isArray(preset)) return null;
-            const deduped = [];
-            preset.forEach(rawId => {
-                const id = typeof GameUtils !== 'undefined' && typeof GameUtils.normalizeCardId === 'function'
-                    ? GameUtils.normalizeCardId(rawId)
-                    : rawId;
-                if (id && !deduped.includes(id)) deduped.push(id);
-            });
-            return deduped;
-        });
-
-        const activeIndex = Number.isInteger(this.global.activeBonusPoolPresetIndex)
-            ? this.global.activeBonusPoolPresetIndex
-            : 0;
-        this.global.activeBonusPoolPresetIndex = Math.min(maxPresets - 1, Math.max(0, activeIndex));
-
-        if (!Array.isArray(this.global.unlocked_bonus_transcendence_cards)) {
-            this.global.unlocked_bonus_transcendence_cards = [];
-        }
-    },
-
-
-    getActiveBonusPoolPresetIndex() {
-        this.ensureBonusPoolPresetState();
-        return this.global.activeBonusPoolPresetIndex;
-    },
-
-
-    getBonusPoolPresetIds(index = this.getActiveBonusPoolPresetIndex()) {
-        this.ensureBonusPoolPresetState();
-        return this.normalizeActiveBonusPoolIds(this.global.bonusPoolPresets[index]);
-    },
-
-
-    syncPendingActiveBonusPoolIds() {
-        this.pendingActiveBonusPoolIds = [...this.getBonusPoolPresetIds()];
-    },
-
-
-    persistPendingActiveBonusPoolIds() {
-        this.ensureBonusPoolPresetState();
-        const activeIndex = this.getActiveBonusPoolPresetIndex();
-        const normalizedIds = this.normalizeActiveBonusPoolIds(this.pendingActiveBonusPoolIds);
-        this.global.bonusPoolPresets[activeIndex] = [...normalizedIds];
-        this.pendingActiveBonusPoolIds = [...normalizedIds];
-        this.saveGlobalData();
-    },
 
     getCardPoolCatalogue() {
         return GameUtils.getAllCards();
@@ -28496,31 +28430,6 @@ const BattleRuntime = {
         };
     },
 
-    ensureCardPoolConfigState() {
-        const rules = typeof CardPoolRules !== 'undefined' ? CardPoolRules : null;
-        if (!rules) return false;
-        const existing = this.global.cardPoolConfig;
-        if (existing && existing.version === 1 && existing.profiles && typeof existing.profiles === 'object') {
-            const cloned = rules.cloneConfig(existing);
-            rules.migrateSetRevisions(cloned, this.getCardPoolCatalogue());
-            const before = JSON.stringify(existing);
-            this.global.cardPoolConfig = cloned;
-            return JSON.stringify(cloned) !== before;
-        }
-        const unlocked = this.getUnlockedBonusCards().map(card => card.id);
-        this.global.cardPoolConfig = rules.migrateLegacyBonusPresets(
-            this.global.bonusPoolPresets,
-            this.global.activeBonusPoolPresetIndex,
-            unlocked
-        );
-        return true;
-    },
-
-    getSelectedCardPoolProfile() {
-        this.ensureCardPoolConfigState();
-        const config = this.global.cardPoolConfig;
-        return config.profiles[config.selectedSetId] || CardPoolRules.createEmptyProfile();
-    },
 
     createRunCardPoolSnapshot(selection) {
         const context = this.getCardPoolAvailabilityContext();
@@ -28576,7 +28485,7 @@ const BattleRuntime = {
     },
 
     openCardPoolEditor(tab) {
-        this.ensureCardPoolConfigState();
+        if (!this.global.cardPoolConfig) restoreCardPoolConfig(this.global);
         this._cardPoolEditorDraft = CardPoolRules.cloneConfig(this.global.cardPoolConfig);
         this._cardPoolEditorTab = tab === 'sets' ? 'sets' : 'extras';
         this._cardPoolEditorFilter = tab === 'sets' ? 'locked' : 'all';
@@ -28636,14 +28545,11 @@ const BattleRuntime = {
         const nextConfig = CardPoolRules.cloneConfig(draft);
         nextConfig.profiles[draft.selectedSetId].presets[profile.activePresetIndex].extraCardIds = validated.extraCardIds.slice();
         const previousConfig = this.global.cardPoolConfig;
-        const previousPending = this.pendingActiveBonusPoolIds;
         this.global.cardPoolConfig = nextConfig;
-        this.pendingActiveBonusPoolIds = validated.extraCardIds.slice();
         const ok = this.saveGlobalData();
         this._cardPoolEditorBusy = false;
         if (!ok) {
             this.global.cardPoolConfig = previousConfig;
-            this.pendingActiveBonusPoolIds = previousPending;
             this.showAlert('저장에 실패했습니다. 편집안을 유지합니다.');
             return false;
         }
@@ -28777,10 +28683,8 @@ const BattleRuntime = {
     },
 
 
-
-
     selectBonusPoolPreset(index) {
-        this.ensureCardPoolConfigState();
+        if (!this.global.cardPoolConfig) restoreCardPoolConfig(this.global);
         if (this._cardPoolEditorDraft) {
             const profile = this._cardPoolEditorDraft.profiles[this._cardPoolEditorDraft.selectedSetId];
             if (index < 0 || index >= 3) return;
@@ -28788,14 +28692,10 @@ const BattleRuntime = {
             this.renderCardPoolEditor();
             return;
         }
-        this.ensureBonusPoolPresetState();
-        if (index < 0 || index >= this.global.bonusPoolPresets.length) return;
-        this.global.activeBonusPoolPresetIndex = index;
         const config = this.global.cardPoolConfig;
-        if (config && config.profiles[config.selectedSetId]) {
-            config.profiles[config.selectedSetId].activePresetIndex = index;
-        }
-        this.syncPendingActiveBonusPoolIds();
+        const profile = config.profiles[config.selectedSetId];
+        if (!Number.isInteger(index) || index < 0 || index >= profile.presets.length) return;
+        profile.activePresetIndex = index;
         this.saveGlobalData();
         this.updateBonusPoolEditorButton();
     },
@@ -28813,7 +28713,7 @@ const BattleRuntime = {
         const rewardId = enemy ? enemy.bonusTranscendenceReward : null;
         if (!rewardId) return '';
 
-        this.ensureBonusPoolPresetState();
+        if (!Array.isArray(this.global.unlocked_bonus_transcendence_cards)) this.global.unlocked_bonus_transcendence_cards = [];
         if (this.global.unlocked_bonus_transcendence_cards.includes(rewardId)) return '';
         if (Math.random() >= 0.1) return '';
 
@@ -29036,11 +28936,6 @@ const BattleRuntime = {
         return activeIds;
     },
 
-    resetPendingActiveBonusPoolIds() {
-        this.syncPendingActiveBonusPoolIds();
-        this.updateBonusPoolEditorButton();
-    },
-
 
     startGame(mode, retryCount = 0) {
         this.hydrateModules();
@@ -29087,42 +28982,13 @@ const BattleRuntime = {
                 return;
             }
 
-            const migratedState = SaveDataMigrator.normalizeRunState(saveResult.data, this.state, {
-                defaultBlessingUses: GAME_CONSTANTS.DEFAULT_BLESSING_USES,
-                defaultDraftRerolls: GAME_CONSTANTS.DRAFT.INITIAL_REROLLS,
-                normalizeBonusPoolIds: ids => this.normalizeActiveBonusPoolIds(ids),
-                normalizeSpecialSelections: selections => this.normalizeSpecialCardSelections(selections),
-                defaultSpecialSelections: this.global.activeSpecialCardSelections
-            });
-            if (!migratedState) {
-                const futureVersion = SaveDataMigrator.isFutureVersion(saveResult.data);
-                const message = futureVersion
-                    ? '이 저장 데이터는 더 최신 버전에서 생성되어 현재 버전으로 불러올 수 없습니다.'
-                    : '저장 데이터 형식이 올바르지 않아 불러오기를 중단했습니다.';
-                this.showAlert(
-                    `${message}<br>기존 데이터는 변경하지 않았습니다.<br>`
-                    + '새 게임을 시작하려면 타이틀에서 [새로하기]를 직접 선택해주세요.'
-                );
+            try {
+                this.state = readCardRun(saveResult.data, this.global);
+            } catch (error) {
+                this.showAlert(error.message + '<br>기존 데이터는 변경하지 않았습니다.<br>'
+                    + '새 게임을 시작하려면 타이틀에서 [새로하기]를 직접 선택해주세요.');
                 return;
             }
-
-            if (typeof CardPoolRules !== 'undefined' && migratedState.runCardPool) {
-                const snapshotCheck = CardPoolRules.validateSavedRunSnapshot(
-                    migratedState.runCardPool,
-                    this.getCardPoolCatalogue()
-                );
-                if (!snapshotCheck.ok) {
-                    this.showAlert(
-                        '진행 중 런의 카드풀 스냅샷이 올바르지 않아 불러오기를 중단했습니다.<br>'
-                        + '기존 데이터는 변경하지 않았습니다.<br>'
-                        + '새 게임을 시작하려면 타이틀에서 [새로하기]를 직접 선택해주세요.'
-                    );
-                    return;
-                }
-                migratedState.runCardPool = snapshotCheck.snapshot;
-            }
-
-            this.state = migratedState;
             this.recordCurrentEndlessStage();
             this.loadStudyProgress();
             this.showAlert('불러오기 완료');
@@ -29135,7 +29001,7 @@ const BattleRuntime = {
 
 
     initNewGame(mode = 'origin') {
-        this.ensureCardPoolConfigState();
+        if (!this.global.cardPoolConfig) restoreCardPoolConfig(this.global);
         let runCardPool;
         if (GameUtils.usesLimitedCardPool(mode)) {
             runCardPool = {
@@ -29169,45 +29035,21 @@ const BattleRuntime = {
         let initTickets = GameUtils.getInitialTickets(mode);
 
         this.state = {
-            mode: mode,
+            ...createCardRunDefaults(),
+            mode,
             gameType: this.tempGameType || 'challenge',
             hardMode: this.tempGameType === 'challenge' && !!this.hardModeActive,
             tickets: initTickets,
-            inventory: [],
-            deck: [null, null, null],
-            enemyScale: 0,
-            endlessReachedStage: 0,
-            chaosBlessingUses: GAME_CONSTANTS.DEFAULT_BLESSING_USES,
-            greatSageBlessingUses: GAME_CONSTANTS.DEFAULT_BLESSING_USES,
-            chaosBuffs: [],
-            activeChaosBlessing: [],
-            activeSageBlessing: [],
-            activeBonusPoolIds: runCardPool.extraCardIds ? runCardPool.extraCardIds.slice() : this.normalizeActiveBonusPoolIds(this.pendingActiveBonusPoolIds),
+            activeBonusPoolIds: runCardPool.extraCardIds.slice(),
             runCardPool,
-            activeSpecialCardSelections: this.getActiveSpecialCardSelections('global'),
-            tutoredItems: [],
-            wrongWords: [],
-            quiz_stats: { correct: 0, total: 0 },
-            chaosPool: [],
-            factoryPool: [],
-            draft: { active: false, round: 0, rerolls: GAME_CONSTANTS.DRAFT.INITIAL_REROLLS, currentOptions: [] },
-            factoryDraft: { active: false, round: 1, maxRounds: 10, pool: [], seenCards: [], currentBundles: [], choiceSeq: 0, busy: false, scrollTop: 0 },
-            artifactReserveDraft: { active: false, round: 1, maxRounds: 4, pool: [], currentBundles: [] },
-            perfectPlanDraft: { active: false, step: 0, selected: [], currentGradeSelected: [] },
-            artifactReservePool: [],
-            artifacts: [],
-            pendingEnemyId: null,
-            pendingEnemyStage: null,
-            puzzlePiecesClaimed: false,
-            // [목적] 카오스/드래프트 모드에서 해당 런에서만 유효한 이벤트 카드 목록을 초기화
-            activeEventCards: []
+            activeSpecialCardSelections: this.getActiveSpecialCardSelections('global')
         };
 
         if (mode === 'dream_corridor') {
             this.global.hiddenStudyReady = false;
             this.global.hiddenStudyPracticeCount = 0;
             this.saveGlobalData();
-            this.state.dreamCorridorLives = 3;
+            this.state.dreamCorridorLives = GAME_CONSTANTS.DREAM_CORRIDOR_MAX_LIVES;
         }
 
         // Transfer Pending Transcendence to Active State (Endless Only)
@@ -29231,31 +29073,16 @@ const BattleRuntime = {
 
         if (mode === 'factory') {
             this.state.factoryDraft.active = true;
-            this.state.factoryDraft.round = 1;
-            this.state.factoryDraft.maxRounds = 10; // 10 rounds * 4 cards = 40
-            this.state.factoryDraft.pool = [];
-            this.state.factoryDraft.seenCards = [];
-            this.state.factoryDraft.choiceSeq = 0;
-            this.state.factoryDraft.busy = false;
-            this.state.factoryDraft.scrollTop = 0;
             this.generateFactoryBundles();
         }
 
         if (mode === 'artifact_reserve') {
             this.state.artifactReserveDraft.active = true;
-            this.state.artifactReserveDraft.round = 1;
-            this.state.artifactReserveDraft.maxRounds = 4;
-            this.state.artifactReserveDraft.pool = [];
-            this.state.artifactReserveDraft.currentBundles = [];
             this.generateArtifactReserveBundles();
         }
 
         if (mode === 'perfect_plan') {
             this.state.perfectPlanDraft.active = true;
-            this.state.perfectPlanDraft.step = 0;
-            this.state.perfectPlanDraft.selected = [];
-            this.state.perfectPlanDraft.currentGradeSelected = [];
-            this.state.factoryPool = [];
             this.openPerfectPlanDraft();
         }
 
@@ -29271,7 +29098,13 @@ const BattleRuntime = {
 
 
     saveGame(showMessage = true) {
-        const saveState = SaveDataMigrator.serializeRunState(this.state);
+        // Title-screen study can save before the first expedition creates a card pool.
+        let state = this.state;
+        if (!state.runCardPool) {
+            try { state = readCardRun(state, this.global); }
+            catch (error) { this.showAlert(error.message); return false; }
+        }
+        const saveState = SaveDataMigrator.serializeRunState(state);
 
         const saveOk = Storage.save(Storage.keys.SAVE, saveState);
         this.saveStudyProgress();
@@ -31855,6 +31688,7 @@ window.CARD_MUSIC_TRACKS = Object.freeze([
 'use strict';
 
 const CardProgressTransfer = {
+  maxBytes: 5 * 1024 * 1024,
   // Backup only the documented game progress keys, never API credentials.
   backupKeys() { return Object.values(Storage.keys).filter(key => key !== Storage.keys.API_KEY); },
   exportSave(notify = message => RPG.showAlert(message)) {
@@ -31874,29 +31708,32 @@ const CardProgressTransfer = {
       notify('저장된 기록을 내보냈습니다. 진행 중인 여정은 게임 메뉴에서 먼저 저장하세요.');
     } catch { notify('기록을 읽지 못했습니다. 현재 저장은 변경하지 않았습니다.'); }
   },
-  validateImport(payload) {
+  validateImport(payload, targetGlobal) {
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new Error('올바른 기록 파일이 아닙니다.');
     let values;
     if (payload.format === 'astra-progress') {
       if (payload.version !== 1 || !payload.values || typeof payload.values !== 'object' || Array.isArray(payload.values)) throw new Error('지원하지 않는 기록 버전입니다.');
       values = payload.values;
-    } else { values = { [Storage.keys.SAVE]:payload }; }
+    } else {
+      values = { [Storage.keys.SAVE]:payload };
+    }
     const allowed = new Set(this.backupKeys());
     const safe = Object.fromEntries(Object.entries(values).filter(([key]) => allowed.has(key)));
     if (!Object.keys(safe).length) throw new Error('게임 기록이 들어 있지 않습니다.');
     const hasOwn = key => Object.prototype.hasOwnProperty.call(safe, key);
-    if (hasOwn(Storage.keys.GLOBAL) && !RPG.validateGlobalData(safe[Storage.keys.GLOBAL])) {
-      throw new Error('전역 기록 형식이 잘못되었습니다.');
+    // Resolve unlock-dependent selections against the incoming profile on a detached copy.
+    const hasGlobal = hasOwn(Storage.keys.GLOBAL);
+    const profile = hasGlobal ? safe[Storage.keys.GLOBAL] : targetGlobal;
+    if (hasGlobal && !validGlobalSave(profile)) throw new Error('전역 기록 형식 또는 버전이 잘못되었습니다.');
+    let global;
+    if (validGlobalSave(profile)) {
+      global = { ...createCardGlobalDefaults(), ...structuredClone(profile) };
+      normalizeGlobalProgress(global);
+      if (hasGlobal) safe[Storage.keys.GLOBAL] = global;
     }
     if (hasOwn(Storage.keys.SAVE)) {
-      const normalized = SaveDataMigrator.normalizeRunState(safe[Storage.keys.SAVE], RPG.state, {
-        defaultBlessingUses:GAME_CONSTANTS.DEFAULT_BLESSING_USES,
-        defaultDraftRerolls:GAME_CONSTANTS.DRAFT.INITIAL_REROLLS,
-        normalizeBonusPoolIds:ids => RPG.normalizeActiveBonusPoolIds(ids),
-        normalizeSpecialSelections:items => RPG.normalizeSpecialCardSelections(items),
-        defaultSpecialSelections:RPG.global.activeSpecialCardSelections
-      });
-      if (!normalized) throw new Error('불러올 수 없는 여정 기록입니다.');
+      const run = readCardRun(safe[Storage.keys.SAVE], global);
+      safe[Storage.keys.SAVE] = SaveDataMigrator.serializeRunState(run);
     }
     if (hasOwn(Storage.keys.MODE_RECORDS) && !ModeRecords.validate(safe[Storage.keys.MODE_RECORDS])) throw new Error('모드별 최고 기록 형식 또는 버전이 잘못되었습니다.');
     for (const [key,value] of Object.entries(safe)) {
@@ -31908,23 +31745,44 @@ const CardProgressTransfer = {
   async importFile(file, { notify = message => RPG.showAlert(message), reset = () => {} } = {}) {
     if (!file) return;
     try {
-      if (file.size > 5 * 1024 * 1024) throw new Error('기록 파일은 5MB 이하여야 합니다.');
-      const safe = this.validateImport(JSON.parse(await file.text()));
+      if (file.size > this.maxBytes) throw new Error('기록 파일은 5MB 이하여야 합니다.');
+      const payload = JSON.parse(await file.text());
+      const globalKey = Storage.keys.GLOBAL;
+      const observedGlobal = localStorage.getItem(globalKey);
+      let targetGlobal;
+      try { targetGlobal = JSON.parse(observedGlobal); } catch { /* A complete backup may replace a damaged profile. */ }
+      const safe = this.validateImport(payload, targetGlobal);
+      const observed = new Map(Object.keys(safe).map(key => [key, localStorage.getItem(key)]));
+      // Standalone journeys use the receiving profile for ownership checks.
+      if (Object.hasOwn(safe, Storage.keys.SAVE)) observed.set(globalKey, observedGlobal);
       const recordNotice = Object.prototype.hasOwnProperty.call(safe, Storage.keys.MODE_RECORDS) ? '' : '<br>파일에 없는 모드별 최고 기록은 현재 기록을 유지합니다.';
       RPG.showConfirm('이 파일의 기록을 가져올까요?<br>같은 항목의 현재 저장 기록이 교체됩니다.' + recordNotice, () => {
-        const previous = new Map();
+        const written = new Map();
         try {
-          for (const key of this.backupKeys()) previous.set(key,localStorage.getItem(key));
+          for (const [key, raw] of observed) {
+            if (localStorage.getItem(key) !== raw) {
+              notify('확인하는 동안 기록이 바뀌었습니다. 파일을 다시 골라 가져오세요.');
+              return;
+            }
+          }
           const writes = new Map(Object.entries(safe).map(([key,value]) => [key,key === Storage.keys.FORTUNE_LAST_USED ? value : JSON.stringify(value)]));
-          for (const [key,raw] of writes) localStorage.setItem(key,raw);
+          for (const [key, raw] of writes) {
+            localStorage.setItem(key, raw);
+            written.set(key, raw);
+          }
           for (const [key,raw] of writes) {
             if (localStorage.getItem(key) !== raw) throw new Error(`Failed to verify imported key: ${key}`);
           }
           try { sessionStorage.setItem('astraImportNotice','기록을 가져왔습니다. 메모리를 새 기록으로 다시 불러왔어요. 직접 선택한 초상화 파일은 다시 연결해주세요.'); } catch { /* Reload still protects in-memory state. */ }
           location.reload();
         } catch {
-          for (const [key,raw] of previous) {
-            try { if (raw === null) localStorage.removeItem(key); else localStorage.setItem(key,raw); } catch { /* Report failure below. */ }
+          for (const [key, raw] of written) {
+            try {
+              if (localStorage.getItem(key) !== raw) continue;
+              const previous = observed.get(key);
+              if (previous === null) localStorage.removeItem(key);
+              else localStorage.setItem(key, previous);
+            } catch { /* Report failure below. */ }
           }
           notify('저장 공간에 기록을 쓰지 못했습니다. 기록 가져오기를 중단했습니다.');
         }
@@ -32718,48 +32576,8 @@ else setTimeout(() => CardChainChallenge.install(), 0);
          * Pure calculations live in Logic; turn processing lives in BattleRuntime.
          */
         const RPG = {
-            global: {
-                unlocked_modes: ['origin'],
-                unlocked_bonus_cards: [],
-                unlocked_bonus_transcendence_cards: [],
-                unlocked_divine_artifacts: [],
-                achievements: { origin: false },
-                chaosTickets: 0,
-                chaosTicketVersion: 0,
-                lastAttendanceDate: null,
-                pendingTranscendenceCards: [],
-                bonusPoolPresets: [null, null, null],
-                activeBonusPoolPresetIndex: 0,
-                tutoringEventEnabled: true,
-                hiddenStudyReady: false,
-                hiddenStudyPracticeCount: 0,
-                monthlyMission: null,
-                weeklyMission: null,
-                specialMission: null,
-                unlocked_special_cards: [],
-                activeSpecialCardSelections: {},
-                lumiSearchEnabled: true
-            },
-
-            // Run state persisted by SaveDataMigrator through saveGame().
-            state: {
-                mode: 'origin',
-                tickets: 20,
-                inventory: [],
-                deck: [null, null, null],
-                enemyScale: 0,
-                chaosBlessingUses: getDefaultBlessingUses(),
-                greatSageBlessingUses: getDefaultBlessingUses(),
-                chaosBuffs: [], // Array of { id: cardId, multiplier: float } (Merged)
-                activeChaosBlessing: [], // Specific buffs from Chaos Blessing
-                activeSageBlessing: [],   // Specific buffs from Great Sage Blessing
-                activeBonusPoolIds: [],
-                activeSpecialCardSelections: {},
-                quiz_stats: { correct: 0, total: 0 },
-                pendingEnemyId: null,
-                pendingEnemyStage: null,
-                puzzlePiecesClaimed: false
-            },
+            global: null,
+            state: null,
 
             // Battle State (Transient)
             battle: {
@@ -32778,7 +32596,6 @@ else setTimeout(() => CardChainChallenge.install(), 0);
             selectedSlot: -1,
             tempOnClose: null,
             isApiLoading: false,
-            pendingActiveBonusPoolIds: [],
             selectedSpecialCardGroup: null,
             lumiChatSessions: { general: null },
             activeLumiChatSessionKey: 'general',
@@ -32792,6 +32609,8 @@ else setTimeout(() => CardChainChallenge.install(), 0);
             hydrateModules() {
                 if (this._featuresInstalled) return;
                 if (typeof RPGFeatureModules === 'undefined') return;
+                this.global = createCardGlobalDefaults();
+                this.state = createCardRunDefaults();
                 RPGFeatureModules.install(this);
                 this._featuresInstalled = true;
             },
@@ -32916,7 +32735,7 @@ else setTimeout(() => CardChainChallenge.install(), 0);
             renderBonusPoolPresetButtons() {
                 const container = document.getElementById('bonus-pool-preset-list');
                 if (!container) return;
-                this.ensureCardPoolConfigState();
+                if (!this.global.cardPoolConfig) restoreCardPoolConfig(this.global);
                 const draft = this._cardPoolEditorDraft || this.global.cardPoolConfig;
                 const profile = draft.profiles[draft.selectedSetId];
                 const activeIndex = profile.activePresetIndex;
@@ -32942,7 +32761,7 @@ else setTimeout(() => CardChainChallenge.install(), 0);
             updateBonusPoolEditorButton() {
                 const btn = document.getElementById('btn-bonus-pool-editor');
                 if (!btn) return;
-                this.ensureCardPoolConfigState();
+                if (!this.global.cardPoolConfig) restoreCardPoolConfig(this.global);
                 const config = this.global.cardPoolConfig;
                 const set = CardPoolRules.getSet(config.selectedSetId);
                 const profile = config.profiles[config.selectedSetId];
@@ -33098,101 +32917,6 @@ else setTimeout(() => CardChainChallenge.install(), 0);
                 this.openCardPoolEditor('extras');
             },
 
-            renderBonusPoolEditor() {
-                const list = document.getElementById('bonus-pool-editor-list');
-                const summary = document.getElementById('bonus-pool-editor-summary');
-                const presetStatus = document.getElementById('bonus-pool-preset-status');
-                const cards = this.sortCardDataByGrade(this.getUnlockedBonusCards());
-                const activeIds = new Set(this.normalizeActiveBonusPoolIds(this.pendingActiveBonusPoolIds));
-                const activePresetIndex = this.getActiveBonusPoolPresetIndex();
-
-                this.pendingActiveBonusPoolIds = [...activeIds];
-                this.renderBonusPoolPresetButtons();
-                list.innerHTML = "";
-
-                if (presetStatus) {
-                    presetStatus.innerText = `다음 런 적용 세팅: ${activePresetIndex + 1}`;
-                }
-
-                if (cards.length === 0) {
-                    summary.innerText = '해금된 보너스 카드가 없습니다.';
-                    list.innerHTML = '<div style="padding:12px; border:1px solid #444; border-radius:8px; background:#2a2a2a; color:#aaa; font-size:0.85rem;">아직 해금된 보너스 카드가 없습니다.</div>';
-                    return;
-                }
-
-                const maxActive = GAME_CONSTANTS.MAX_BONUS_POOL_ACTIVE || 15;
-                summary.innerText = `세팅 ${activePresetIndex + 1} · 활성 ${activeIds.size} / ${cards.length} (최대 ${maxActive})`;
-
-                const grid = document.createElement('div');
-                grid.className = 'bonus-pool-grid';
-
-                cards.forEach(card => {
-                    const isActive = activeIds.has(card.id);
-                    const item = document.createElement('label');
-                    item.className = `bonus-pool-item${isActive ? '' : ' is-disabled'}`;
-                    item.innerHTML = `
-                        <div class="bonus-pool-name">${card.name}</div>
-                        <div class="bonus-pool-grade">${card.grade.toUpperCase()} / ${card.role}</div>
-                        <div class="bonus-pool-toggle">
-                            <input type="checkbox" ${isActive ? 'checked' : ''}>
-                            <span>사용</span>
-                        </div>
-                    `;
-                    item.insertBefore(ImageAssets.createPortrait(card), item.firstChild);
-
-                    const checkbox = item.querySelector('input');
-                    checkbox.addEventListener('change', () => {
-                        this.setPendingBonusCardActive(card.id, checkbox.checked);
-                    });
-
-                    grid.appendChild(item);
-                });
-
-                list.appendChild(grid);
-            },
-
-            setPendingBonusCardActive(cardId, isActive) {
-                let ids = this.normalizeActiveBonusPoolIds(this.pendingActiveBonusPoolIds);
-                const maxActive = GAME_CONSTANTS.MAX_BONUS_POOL_ACTIVE || 15;
-                if (isActive) {
-                    if (ids.length >= maxActive) {
-                        this.showAlert(`보너스 카드는 최대 ${maxActive}장까지만 활성화할 수 있습니다.`);
-                        this.renderBonusPoolEditor();
-                        return;
-                    }
-                    if (!ids.includes(cardId)) ids.push(cardId);
-                } else {
-                    ids = ids.filter(id => id !== cardId);
-                }
-                this.pendingActiveBonusPoolIds = ids;
-                this.persistPendingActiveBonusPoolIds();
-                this.renderBonusPoolEditor();
-                this.updateBonusPoolEditorButton();
-            },
-
-            resetBonusPoolSelection() {
-                this.pendingActiveBonusPoolIds = [];
-                this.persistPendingActiveBonusPoolIds();
-                this.renderBonusPoolEditor();
-                this.updateBonusPoolEditorButton();
-            },
-
-            randomizeBonusPoolSelection() {
-                const unlockedCards = this.getUnlockedBonusCards();
-                if (!unlockedCards || unlockedCards.length === 0) return;
-
-                const maxActive = GAME_CONSTANTS.MAX_BONUS_POOL_ACTIVE || 15;
-                const limit = Math.min(unlockedCards.length, maxActive);
-
-                const shuffled = [...unlockedCards].sort(() => 0.5 - Math.random());
-                const selectedIds = shuffled.slice(0, limit).map(card => card.id);
-
-                this.pendingActiveBonusPoolIds = selectedIds;
-                this.persistPendingActiveBonusPoolIds();
-                this.renderBonusPoolEditor();
-                this.updateBonusPoolEditorButton();
-            },
-
             getMissingRequiredData() {
                 const requiredData = [
                     { name: 'CARDS', ref: typeof CARDS !== 'undefined' ? CARDS : null },
@@ -33335,7 +33059,7 @@ else setTimeout(() => CardChainChallenge.install(), 0);
 
             openTypeSelect() {
                 this.selectedModeId = null;
-                this.resetPendingActiveBonusPoolIds();
+                this.updateBonusPoolEditorButton();
                  this.updateSpecialCardEditorButton();
                 document.getElementById('modal-type-select').classList.add('active');
             },
@@ -33351,7 +33075,6 @@ else setTimeout(() => CardChainChallenge.install(), 0);
 
             selectGameType(type) {
                 this.tempGameType = type;
-                this.pendingActiveBonusPoolIds = this.normalizeActiveBonusPoolIds(this.pendingActiveBonusPoolIds);
                 document.getElementById('modal-type-select').classList.remove('active');
                 this.openModeSelect();
             },
