@@ -359,7 +359,6 @@ export const EXPANSION_REQUESTS=Object.freeze([
     thanks:['별 셋이 모이자 적들 빈틈이 한꺼번에 드러났죠. 정리 끝났습니다.','이용자님이 기한 안에 맞춰 챙겨 주신 덕에 한 번도 안 밀렸습니다.','답례로 쓴 손편지입니다. 책상 위에 두고 갈 테니 천천히 보세요.']},
 ]);
 
-export const EXPANSION_REQUEST_HEROES=Object.freeze([...new Set(EXPANSION_REQUESTS.map(request=>request.hero))]);
 
 // Request follow-ups only. These are not memorial entries.
 export const EXPANSION_AFTERWORDS=Object.freeze({

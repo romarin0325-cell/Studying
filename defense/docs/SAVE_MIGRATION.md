@@ -51,7 +51,7 @@
 - `src/profile.js`의 `ProfileStore`: 저장소 입출력과 트랜잭션. 변환 도구에는 저장소 쓰기를 맡기지 않는다.
 - `scripts/build-defense-migrator.mjs`: 세 판본·네 빌드 모드를 각각 묶어 하나의 HTML을 만든다.
 
-- `src/combat/engine.js`의 `upgradeCheckpoint`: 전투 체크포인트의 과거 형식 변환. `restore`는 `checkpointRevision`이 없는 체크포인트만 이 함수에 한 번 넘기고, 그 뒤에는 현재 형식 검증과 상태 연결(hydrate)만 한다. 현재 체크포인트에는 과거 필드 채우기나 옛 규칙 적용이 실행되지 않는다. `CHECKPOINT_REVISION`보다 높은 값은 거부하고, 다음 형식 변경 때는 이 값을 올리고 단계 변환을 `upgradeCheckpoint` 쪽에 추가한다.
+- `src/combat/checkpoint-upgrade.js`의 `upgradeCheckpoint`: 전투 체크포인트의 과거 형식 변환(옛 상태 이상 변환 `legacyStatuses` 포함). 현재 전투 코드는 이 파일을 읽지 않아도 된다. `restore`는 `checkpointRevision`이 없는 체크포인트만 이 함수에 한 번 넘기고, 그 뒤에는 현재 형식 검증과 상태 연결(hydrate)만 한다. 현재 체크포인트에는 과거 필드 채우기나 옛 규칙 적용이 실행되지 않는다. `CHECKPOINT_REVISION`보다 높은 값은 거부하고, 다음 형식 변경 때는 이 값을 올리고 단계 변환을 `upgradeCheckpoint` 쪽에 추가한다.
 
 현재 형식의 유효한 저장은 과거 변환 체인을 실행하지 않는다. 기존 백업을 게임에서 곧바로 불러오는 호환성은 유지한다. `schemaRevision`은 변환 완료 표시이고, 저장 키의 `v1`이나 트랜잭션의 `revision`과 용도가 다르다. 현재 코드보다 높은 schema revision은 거부한다.
 

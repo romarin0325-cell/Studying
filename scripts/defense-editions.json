@@ -1,5 +1,5 @@
 {
- "about": "Files each listed Star Garden edition keeps identical (after reading its folder name as defense/). Checked by node scripts/defense-editions.mjs --check; regenerate with --update.",
+ "about": "Files each listed Star Garden edition keeps identical (after reading its own folder name as one placeholder). Checked by node scripts/defense-editions.mjs --check; see that script for --update and --split.",
  "files": {
   "scripts/analyze.mjs": ["defense","defense_expansion"],
   "scripts/art/add-optimized.mjs": ["defense","defense_expansion"],
@@ -61,7 +61,7 @@
   "scripts/generated-reports.mjs": ["defense","defense_expansion"],
   "scripts/golden-replay.mjs": ["defense","defense_expansion"],
   "scripts/helper-auto-bench.mjs": ["defense","defense_expansion"],
-  "scripts/image-pack.mjs": ["defense","defense_public","defense_expansion"],
+  "scripts/image-pack.mjs": ["defense","defense_expansion"],
   "scripts/image-policy.mjs": ["defense","defense_public"],
   "scripts/local-inputs.mjs": ["defense","defense_public","defense_expansion"],
   "scripts/oath-bench.mjs": ["defense","defense_expansion"],
@@ -105,6 +105,7 @@
   "src/coach.js": ["defense","defense_public","defense_expansion"],
   "src/combat/audio.js": ["defense","defense_public","defense_expansion"],
   "src/combat/blade-vfx.js": ["defense","defense_public","defense_expansion"],
+  "src/combat/checkpoint-upgrade.js": ["defense","defense_public"],
   "src/combat/companion-vfx.js": ["defense","defense_public","defense_expansion"],
   "src/combat/effects.js": ["defense","defense_public"],
   "src/combat/gold-dragon-vfx.js": ["defense","defense_public","defense_expansion"],
@@ -130,7 +131,6 @@
   "src/new-companions.js": ["defense","defense_public","defense_expansion"],
   "src/new-memorial-media.js": ["defense","defense_public","defense_expansion"],
   "src/portrait-layout.js": ["defense","defense_public","defense_expansion"],
-  "src/power-factor.js": ["defense","defense_public"],
   "src/preview/oath.js": ["defense","defense_expansion"],
   "src/preview/requests.js": ["defense","defense_expansion"],
   "src/preview/season.js": ["defense","defense_expansion"],

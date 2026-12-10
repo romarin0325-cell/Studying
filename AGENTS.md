@@ -11,6 +11,7 @@ Functional correctness of the browser app is more important than refactoring or 
 - 변경 범위 기반 **기본 검사** 자동 선택: `npm run verify:plan` (픽셀게임은 `node card_pixel/game/tools/verify.mjs`가 공용 파일 여부에 따라 `--quick`/`--full`을 자동 선택한다).
 - **전체 확인**은 `verify:plan`이 자동 선택하지 않으므로 대상 제품 명령을 직접 실행한다: `card`/`shooter`는 `npm run verify:full -- --game <게임>`, `card_pixel`은 `node card_pixel/game/tools/verify.mjs --full`, `defense` 계열(`defense`·`defense_public`·`defense_expansion`)은 각 제품 빌드 + `npm run test:defense*` + `npm run test:defense*:browser`(공개판 웹 배포 시 `check:defense-public:web`·`test:defense-public:web` 포함).
 - 디펜스 세 판본(`defense`·`defense_public`·`defense_expansion`)의 `src/`는 공용 저장 변환기 `defense/dist/StarGardenSaveMigrator.html`에 함께 묶인다. 어느 판본의 `src/`를 바꾸든 `node scripts/build-defense-migrator.mjs`로 다시 빌드해 같이 커밋한다. 세 판본의 `npm run test:defense*:browser`가 끝에 `test:defense:migrator`로 이를 확인한다(2026-12-09: 공개판 PR 728이 이 빌드를 빠뜨려 CI에서 실패).
+- 디펜스 세 판본에서 내용이 같은 파일은 `scripts/defense-editions.json`에 있다. 한 판본에서 고치면 `node scripts/defense-editions.mjs --sync <판본> <파일>`로 나머지에 옮기고, 각 판본 `npm run test:defense*`가 `--check`로 일치를 검사한다(의도적 분리는 `--split`, 사용법은 `defense/AGENTS.md`).
 - 푸시 직전에는 CI와 같은 명령 `npm run verify`를 한 번 실행하고, 그 뒤 `git status`에 다시 빌드된 파일이 남았으면 커밋한다(로컬 실행은 산출물을 새로 쓰고, CI는 같은 산출물이 커밋되어 있는지만 본다).
 - 일반 문서는 제품 검증이 필요 없다.
 - 배포 입력을 수정하면 해당 게임을 한 번 빌드한다.

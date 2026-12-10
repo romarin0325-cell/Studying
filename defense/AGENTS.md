@@ -56,10 +56,10 @@
 
 ### 기술 부채 방지 (2026-12-10)
 - 같은 작업 중에 만든 중간 사양·임시 필드는 영구 호환 대상이 아니다. 실제 사용자 저장(배포된 빌드가 쓴 형식)을 위한 변환과 개발·시험 편의를 구분하고, 앞의 것만 남긴다.
-- 과거 형식 변환은 데이터 입구에서 한 번 끝낸다. 프로필은 `src/save/legacy.js`의 `migrateLegacyProfile`, 전투 체크포인트는 `src/combat/engine.js`의 `upgradeCheckpoint`(`checkpointRevision`이 없을 때만)에만 둔다. 전투·화면·미리보기 코드에 옛 필드 대체값이나 옛 규칙 분기를 넣지 않는다. 저장 형식을 바꾸면 revision을 올리고 단계 변환·미래 revision 거부·재실행 방지 시험을 함께 둔다.
+- 과거 형식 변환은 데이터 입구에서 한 번 끝낸다. 프로필은 `src/save/legacy.js`의 `migrateLegacyProfile`, 전투 체크포인트는 `src/combat/checkpoint-upgrade.js`의 `upgradeCheckpoint`(`checkpointRevision`이 없을 때만 `restore`가 부른다)에만 둔다. 전투·화면·미리보기 코드에 옛 필드 대체값이나 옛 규칙 분기를 넣지 않는다. 저장 형식을 바꾸면 revision을 올리고 단계 변환·미래 revision 거부·재실행 방지 시험을 함께 둔다.
 - 기능을 바꾸거나 없애면 같은 변경에서 관련 시험·설정·문서·도구·변환기를 정리한다. 더 쓰지 않는 필드를 계속 저장하지 않는다. 시험 기대값은 의도한 동작 변경일 때만 바꾸고 그 이유를 PR에 적는다.
 - 같은 규칙·수치를 새로 적기 전에 기존 소유자(엔진 상수, `src/preview/`, `content.js`)를 찾아 재사용한다. 실패 가능성이 없는 곳에 습관적 방어 코드·대체값·미래용 인터페이스를 넣지 않는다.
-- 세 판본(`defense`·`defense_public`·`defense_expansion`)에서 내용이 같은 파일은 `scripts/defense-editions.json`에 기록돼 있고, 각 판본 시험과 `verify:plan`이 `node scripts/defense-editions.mjs --check`로 일치를 검사한다. 공통 파일을 고치면 `node scripts/defense-editions.mjs --sync <고친 판본> [파일…]`로 나머지 판본에 옮기고, 한 판본에만 둘 차이를 의도적으로 만들면 `--update`로 목록을 갱신하고 판본 차이 문서에 이유를 적는다. 공개판 템포·보상·스테이지와 확장본 동료·규칙은 공통화하지 않는다.
+- 세 판본(`defense`·`defense_public`·`defense_expansion`)에서 내용이 같은 파일은 `scripts/defense-editions.json`에 기록돼 있고, 각 판본 시험과 `verify:plan`이 `node scripts/defense-editions.mjs --check`로 일치(그리고 같아진 파일이 목록에 올랐는지)를 검사한다. 판본 폴더 이름만 다른 경로는 같은 내용으로 보지만, 다른 판본 폴더를 가리키는 사본은 다른 파일이다. 공통 파일을 고치면 `--sync <고친 판본> [파일…]`로 나머지 판본에 옮긴다. 한 판본에만 둘 차이를 의도적으로 만들면 `--split <파일>`로 목록에서 빼고 판본 차이 문서에 이유를 적는다. 새로 같아진 파일은 `--update`로 올린다(갈라진 파일이 있으면 거부한다). 공개판 템포·보상·스테이지와 확장본 동료·규칙은 공통화하지 않는다.
 
 ## 빌드와 에셋 배포
 
