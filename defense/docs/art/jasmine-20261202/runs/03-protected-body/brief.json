@@ -1,0 +1,97 @@
+{
+  "id": "jasmine",
+  "name": "자스민",
+  "heightClass": "medium",
+  "bodyFrame": "feminine-medium",
+  "original": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+  "style": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp",
+  "structure": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png",
+  "baseline": "/workspace/Studying/defense/assets/cast-v2/jasmine.webp",
+  "identityNotes": "Current Git identity, observed directly: gentle princess with large blue-violet irises, dark aubergine upper lashes, a small quiet closed smile, pale warm skin and soft blush. Long pale lavender/silvery hair, soft side-swept fringe partly covering the forehead, curling locks around the shoulders. White flowers and gold filigree circlet; translucent white veil with restrained gold details. White floor-length dress with off-shoulder flowing sleeves, fine gold accents at chest/waist, small pale shoe tip. Preserve calm dignity and the recognizable delicate smile; avoid replacing it with an exuberant generic expression. The current Git memorial illustration is the available full illustration, not the missing original card PNG. Current SD is the primary construction reference. Feminine medium frame: narrow stance, small hands/feet, short torso/legs under the gown. No exaggerated baby head, no extra skin, no new costume.\n",
+  "equipmentNotes": "Jasmine holds her physical gold sun/flower staff in her anatomical LEFT hand. Front: staff on viewer right. Back: staff on viewer left. Facing screen LEFT: left arm is near the viewer and grips the staff in front of the body. Facing screen RIGHT: left arm is far from the viewer, the shaft stays visible ahead of the body while the near right empty hand hangs relaxed. The empty right hand is gently open. Preserve the orb with gold petal ring, long pale-metal/gold shaft, pointed gold ferrule. Shaft must pass through one closed grip, not float or switch hands. Veil/circlet attachments wrap the same skull in all views; no mirrored redesign.\n",
+  "portraitSize": 250,
+  "styleSamples": {
+    "chin": [
+      255,
+      302
+    ],
+    "outerSleeve": [
+      186,
+      374
+    ],
+    "outerFoot": [
+      230,
+      474
+    ]
+  },
+  "peers": [
+    {
+      "id": "siren",
+      "name": "세이렌",
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/siren.webp"
+    },
+    {
+      "id": "luna",
+      "name": "루나",
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/luna.webp"
+    },
+    {
+      "id": "queen",
+      "name": "여왕",
+      "file": "/workspace/Studying/defense/assets/cast-v2/queen.webp"
+    }
+  ],
+  "generationReferences": [
+    {
+      "role": "current Jasmine identity and four-view construction",
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.png"
+    },
+    {
+      "role": "frozen FRONT-only rendering style; not a profile-size template",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/frozen-style-front.png"
+    },
+    {
+      "role": "complete actual compact body/head structure on a pale background",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/structure-visible.png"
+    }
+  ],
+  "sourceDerivatives": {
+    "structure": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png",
+      "sha256": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6",
+      "operation": "Whole guide flatten on pale background; geometry unchanged"
+    },
+    "style": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp",
+      "sha256": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f",
+      "operation": "Unscaled top-left512px crop then pale flatten"
+    },
+    "identity": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.webp",
+      "sha256": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41",
+      "operation": "Fixed128,112,256,256 face crop then pale flatten"
+    }
+  },
+  "extraPrompt": "Image1 controls style, Image2 structure, Image3 original design, Image4 previous face identity. These input derivatives are not independent anatomical proof. Preserve tiny individual expression and quiet idle; do not clone a blank mannequin face.",
+  "generationPrompt": "Edit ONLY IMAGE 4, the new Jasmine painting, following IMAGE 5's mask. Output the complete same square transparent 2x2 atlas at the same composition/resolution. This is an extremely controlled professional sprite correction. Image1 is the old Jasmine identity, Image2 is the frozen fine-line cel-rendering style, Image3 is the actual feminine-medium body guide, Image4 is the new painting to EDIT, Image5 is the permitted edit mask: WHITE may be redrawn; BLACK must remain exactly unchanged.\n\nThe beautiful faces, eyes, crown, top hair masses and staff heads in image4 are approved for this experiment. Keep EVERY black-masked pixel unchanged and keep the four heads at exactly their current coordinates and size. Do not copy a face from another reference. Do not scale, move or regenerate the atlas, the heads, eyes or the crown. The output will be composited over image4 using this exact mask, so changing a protected head or moving the painting would create a visible seam. Continue the existing neck/hair/veil contours smoothly across the mask boundary.\n\nRequired correction: the newly painted torso-to-floor length is just a little too long. REDRAW the four lower bodies slightly shorter, with naturally shorter torso/thigh/shin anatomy under the gown, without squashing pixels, without narrowing or inflating the dress, without changing the pose. Aim below-chin length about1.25 times anatomical skull height in EVERY direction (currently about1.37–1.45). Preserve a feminine medium compact SD frame, narrow relaxed stance and tiny hands/feet. Front/back hem and shoe move up about20 pixels in 512-cell units; side hem and shoe move up about28 pixels in 512-cell units. The face is not enlarged or stretched. The current heads are protected; the independent packer will translate the finished figures to one ground line afterwards. This shorter body is what makes their eye and chin lines match naturally at that common ground.\n\nPrecise proportional guide for the 1254x1254 source (each cell627): front chin stays near global y319 and its shoe sole ends near y546; back inferred chin near y322 and its foot contact near y549; left-profile chin stays near local y294 and its shoe sole ends near local y521 (global y1148); right-profile chin stays near local y294 and shoe sole near local y522 (global y1149). These are art-direction landmarks, not labels to draw. Keep at least the current transparent outer margins. Preserve exact body x position and connect at the current neck/shoulders. If your output is a different square pixel resolution, preserve these normalized coordinates exactly.\n\nRetain the original calm pose, luxurious flowing white off-shoulder dress, delicate white translucent veil with gold filigree, long silver-lavender curls, tiny gold chest accent, same shadow/hair-highlight vocabulary. Make a slightly shorter but elegant drape, not a crushed gown. Keep the gold sun staff in anatomical LEFT hand: viewer-right front, viewer-left back; near left hand in left-facing profile, far left hand in right-facing profile while the near right hand remains empty. Redraw the hand/forearm and lower shaft only as necessary to maintain a real grip and a natural elbow. Staff is one continuous straight shaft, with the gold ferrule ending at the new ground height. No duplicated hands, no disconnected shaft or shifted shoulder. The unoccupied right hand stays gently open.\n\nKeep image4's refined line quality; outer contour fine and confident about2px per512cell, colored navy/aubergine, finer inner lines. No globally thick black stroke, no white cutout border, no changed face or expression. Preserve actual transparency and opaque white cloth. Render all four finished sprites, no mask, labels, guide lines, scenery or ground shadow. This is a small proportion repair of a newly painted candidate; face identity must remain untouched and every neck, hair, fabric and staff seam must look like one continuous illustration.\n",
+  "edit": {
+    "baseFile": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/source/r1.png",
+    "maskFile": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/03-edit-mask.png",
+    "protectedRects": [
+      [
+        0,
+        0,
+        1254,
+        334
+      ],
+      [
+        0,
+        627,
+        1254,
+        308
+      ]
+    ],
+    "allowIsotropicCanvasResample": true,
+    "reason": "Preserve the newly painted head/identity pixels in all four views and redraw only below-neck anatomy, drapery, arms and lower staff to shorten chin-to-sole from 1.37–1.45 skulls to approximately1.25. Verify joins and equipment contact visually."
+  }
+}
