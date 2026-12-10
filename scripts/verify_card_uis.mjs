@@ -211,7 +211,7 @@ try {
     if (!payload) {
       await seed(page, { enemyScale: 4, tickets: 13 });
       await page.evaluate(() => {
-        RPG.global.unlocked_bonus_cards = [BONUS_CARDS[0].id];
+        RPG.global.unlocked_bonus_cards = [...new Set([...RPG.global.unlocked_bonus_cards, BONUS_CARDS[0].id])];
         RPG.saveGlobalData();
         RPG.saveGame(false);
         Storage.save(Storage.keys.VOCAB, ['comparison-word']);

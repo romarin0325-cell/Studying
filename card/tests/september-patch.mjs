@@ -90,7 +90,7 @@ try {
         });
         assert.deepEqual(backup, { missing: true, pass: 1, rejected: 2, noKey: true });
         const seasons = await page.evaluate(() => {
-            RPG.ensureCardPoolConfigState();
+            restoreCardPoolConfig(RPG.global);
             const specials = GameUtils.getSpecialCards(); let cases = 0;
             RPG.global.unlocked_special_cards = specials.map(c => c.id);
             for (const variant of specials) {

@@ -2,7 +2,7 @@
 
 `card/game`의 규칙 파일 네 개를 2026-11-21에 바이트 그대로 복사했다. 복사 시점의 `git rev-parse HEAD` 값은 `e98c361194d85b6116a2819e4b4fe50f1a00c758`이다.
 
-이 폴더는 이제 RELAYMARE 전용 원본이며 `card/`와 독립적으로 관리한다. RELAYMARE 빌드, 테스트, 시뮬레이션은 모두 `tools/core-bundle.mjs`를 통해 이 폴더에서 규칙을 읽는다. 이 파일을 고치면 RELAYMARE의 전투 데이터, 판정, 기술 설명 또는 턴 진행이 바뀐다. DREAMWEAVER의 다섯 빌드(card, legacy, astra, lumen, claude)는 계속 `card/game`의 규칙을 사용한다.
+이 폴더는 이제 RELAYMARE 전용 원본이며 `card/`와 독립적으로 관리한다. RELAYMARE 빌드, 테스트, 시뮬레이션은 모두 `tools/core-bundle.mjs`를 통해 이 폴더에서 규칙을 읽는다. 이 파일을 고치면 RELAYMARE의 전투 데이터, 판정, 기술 설명 또는 턴 진행이 바뀐다. DREAMWEAVER와 Legacy는 `card/game`의 규칙을 사용한다. RELAYMARE의 저장 규칙은 `../src/engine/`에 있다.
 
 | 파일 | 역할 |
 | --- | --- |

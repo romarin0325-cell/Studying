@@ -569,7 +569,7 @@ async function run() {
                 message: document.getElementById('info-content').textContent
             };
         });
-        assert.strictEqual(JSON.parse(futureSaveState.raw).saveSchemaVersion, 2);
+        assert.strictEqual(JSON.parse(futureSaveState.raw).saveSchemaVersion, 3);
         assert.strictEqual(futureSaveState.typeSelectOpen, false);
         assert(futureSaveState.message.includes('최신 버전'));
 
@@ -617,10 +617,10 @@ async function run() {
             factoryBundles: true,
             activeEventCards: true,
             futureSaveField: { keep: true },
-            schemaVersion: 1,
+            schemaVersion: 2,
             saveOk: true,
             persistedFutureField: { keep: true },
-            persistedSchemaVersion: 1,
+            persistedSchemaVersion: 2,
             persistedToeicSession: false
         });
 

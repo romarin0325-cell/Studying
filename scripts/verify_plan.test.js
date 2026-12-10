@@ -78,13 +78,15 @@ test('Legacy inputs and its browser scenario build the Legacy output before one 
   assert.deepEqual(createPlan(changes('card_legacy/README.md', 'card_legacy/dist/DREAMWEAVER-Legacy.html')).steps, []);
 });
 
-test('shared Card data rebuilds all consumers without selecting unrelated browser scenarios', () => {
+test('shared Card data rebuilds both UIs and the save converter', () => {
   const plan = createPlan(changes('card/game/data.js'));
   for (const id of ['card:build', 'card:legacy:build']) {
     assert.equal(ids(plan).filter(candidate => candidate === id).length, 1, id);
   }
   assert.deepEqual([...games(plan)], ['card']);
-  assert.deepEqual(plan.browsers, []);
+  assert.deepEqual(plan.browsers, ['chromium']);
+  assert.equal(plan.steps.filter(step => step.browsers.length).length, 1);
+  assert.ok(ids(plan).indexOf('card:migrator:1-build') < ids(plan).indexOf('card:migrator:2-browser'));
   assert.deepEqual(plan.warnings, []);
 });
 
@@ -354,7 +356,8 @@ test('RELAYMARE or shared Card rules select the headless suite once', () => {
       'card_pixel/game/tests/music.test.mjs', 'card_pixel/game/tests/rules.test.mjs', 'card_pixel/game/tests/run.test.mjs'
     ]);
     assert.equal(steps[0].needsInstall, false);
-    assert.deepEqual(plan.browsers, []);
+    assert.deepEqual(plan.browsers, ['chromium']);
+    assert.equal(ids(plan).filter(id => id === 'card:migrator:2-browser').length, 1);
     assert.deepEqual(plan.warnings, []);
     assert.deepEqual(plan.detectedGames, ['card']);
   }

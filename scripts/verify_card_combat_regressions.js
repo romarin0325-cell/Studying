@@ -36,7 +36,7 @@ function run() {
   assert(indexHtml.includes('올스탯 +${Math.round(b.multiplier * 100)}%'));
   assert(rpgFeaturesSource.includes('올스탯 +${Math.round(b.multiplier * 100)}%'));
   assert(/\.lumi-chat-top\s*\{[^}]*flex-direction:\s*column;/s.test(indexHtml));
-  ['data.js', 'logic.js', 'skill_display.js', 'battle_runtime.js', 'rpg_features.js'].forEach(fileName => {
+  ['data.js', 'logic.js', 'save.js', 'card_pool_rules.js', 'skill_display.js', 'battle_runtime.js', 'rpg_features.js'].forEach(fileName => {
     const filePath = path.join(cardRoot, fileName);
     vm.runInContext(fs.readFileSync(filePath, 'utf8'), sandbox, { filename: filePath });
   });
@@ -2005,11 +2005,10 @@ function run() {
     assert.strictEqual(getCard('holy_bomb')?.name, '홀리밤');
     const migrationRpg = { global: { unlocked_bonus_cards: ['holy_night', 'paladin'], bonusPoolPresets: [['holy_night']] }, state: {} };
     RPGFeatureModules.install(migrationRpg);
-    assert.strictEqual(migrationRpg.ensureDefaultUnlockedBonusCards(), true);
+    assert.strictEqual(normalizeGlobalProgress(migrationRpg.global), true);
     assert(migrationRpg.global.unlocked_bonus_cards.includes('holy_bomb'));
     assert(!migrationRpg.global.unlocked_bonus_cards.includes('holy_night'));
-    migrationRpg.ensureBonusPoolPresetState();
-    assert.deepStrictEqual(migrationRpg.global.bonusPoolPresets[0], ['holy_bomb']);
+    assert.deepStrictEqual(migrationRpg.global.cardPoolConfig.profiles.classic.presets[0].extraCardIds, ['holy_bomb']);
     assert.deepStrictEqual(
       migrationRpg.normalizeActiveBonusPoolIds(['holy_night', 'paladin', 'holy_bomb']),
       ['holy_bomb', 'paladin']

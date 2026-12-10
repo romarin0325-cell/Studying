@@ -18,7 +18,7 @@ function run() {
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
   const cardRoot = path.join(process.cwd(), 'card', 'game');
-  ['data.js', 'logic.js', 'card_pool_rules.js'].forEach(fileName => {
+  ['data.js', 'logic.js', 'save.js', 'card_pool_rules.js'].forEach(fileName => {
     vm.runInContext(fs.readFileSync(path.join(cardRoot, fileName), 'utf8'), sandbox, { filename: fileName });
   });
 
@@ -162,7 +162,6 @@ function run() {
       _globalLoaded: true,
       _globalStorageBroken: false,
       _cardPoolEditorBusy: false,
-      pendingActiveBonusPoolIds: [],
       global: {
         unlocked_bonus_cards: GameUtils.getDefaultUnlockedBonusCardIds(),
         cardPoolConfig: CardPoolRules.createEmptyConfig()
@@ -170,7 +169,6 @@ function run() {
       showAlert(message) { alerts.push(String(message)); }
     };
     RPGFeatureModules.install(rpg);
-    rpg.validateGlobalData = function () { return true; };
     rpg.renderCardPoolEditor = function () {};
     rpg.updateBonusPoolEditorButton = function () {};
     rpg.getCardPoolAvailabilityContext = function () {
@@ -199,7 +197,7 @@ function run() {
     });
     oldConfig.profiles.twilight_liturgy.presets[1].extraCardIds = ['behemoth'];
     rpg.global.cardPoolConfig = oldConfig;
-    assert.strictEqual(rpg.ensureCardPoolConfigState(), true);
+    assert.strictEqual(restoreCardPoolConfig(rpg.global), true);
     const upgraded = rpg.global.cardPoolConfig;
     const allUnlocked = catalogue.map(card => card.id);
     const allAvailable = {
@@ -216,7 +214,7 @@ function run() {
       assert.deepStrictEqual(oldConfig.profiles[setId].presets[0].extraCardIds, ids.concat(['behemoth']));
     });
     assert.deepStrictEqual(upgraded.profiles.twilight_liturgy.presets[1].extraCardIds, ['behemoth']);
-    assert.strictEqual(rpg.ensureCardPoolConfigState(), false);
+    assert.strictEqual(restoreCardPoolConfig(rpg.global), false);
     assert.strictEqual(rpg.saveGlobalData(), true);
     assert.deepStrictEqual(JSON.parse(localStorage.getItem(Storage.keys.GLOBAL)).cardPoolConfig.profiles.starlit_garden.presets[2].extraCardIds, ['behemoth']);
     assert.ok(rpg.global._storageStamp);
@@ -237,7 +235,6 @@ function run() {
     const before = JSON.stringify(rpg.global.cardPoolConfig);
     assert.strictEqual(rpg.commitCardPoolEditorDraft(), false);
     assert.strictEqual(JSON.stringify(rpg.global.cardPoolConfig), before);
-    assert.deepStrictEqual(rpg.pendingActiveBonusPoolIds, []);
     Storage.save = originalSave;
 
     // Legacy ID migration: holy_night -> holy_bomb

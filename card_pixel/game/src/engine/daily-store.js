@@ -123,6 +123,7 @@ export function restoreDailyData(data, { core, roster }) {
         || checkpoint.floor !== active.checkpoint.floor || checkpoint.turns !== active.checkpoint.turns
         || checkpoint.heirloomsUsed !== active.checkpoint.heirloomsUsed
         || checkpoint.livingIds.join(',') !== active.checkpoint.livingIds.join(',')) return null;
+      return { ...data, active: { ...active, snapshot: serializeRun(run) } };
     }
     return data;
   } catch {

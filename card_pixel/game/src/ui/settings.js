@@ -12,14 +12,8 @@ const ICON = {
 export const tools = () => '<button class="b-full ic" aria-label="' + (document.fullscreenElement ? '전체화면 나가기' : '전체화면') + '"><span class="i-full">' + ICON.full + '</span><span class="i-shrink">' + ICON.shrink + '</span></button><button class="b-set ic" aria-label="설정">' + ICON.gear + '</button>';
 
 function readingSettings(raw, effectsOn) {
-  const settings = Save.normalizeSettings?.(raw) ?? {
-    sound: raw?.sound !== false, music: raw?.music !== false, rim: raw?.rim !== false,
-    speed: raw?.speed === 2 ? 2 : 1, textScale: raw?.textScale === 1.25 ? 1.25 : 1, markers: raw?.markers !== false
-  };
-  return { ...settings,
-    shake: typeof raw?.shake === 'boolean' ? raw.shake : effectsOn,
-    flash: typeof raw?.flash === 'boolean' ? raw.flash : effectsOn
-  };
+  const settings = Save.normalizeSettings(raw);
+  return { ...settings, shake: settings.shake ?? effectsOn, flash: settings.flash ?? effectsOn };
 }
 
 export function syncBattleSpeed(stage) {

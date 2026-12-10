@@ -2,10 +2,9 @@
  * @file logic.js
  * @module GameLogic
  * @description
- * Game utilities, save compatibility, central damage calculation, and constants for Card RPG.
+ * Game utilities, storage, central damage calculation, and constants for Card RPG.
  * Provides:
  * - Storage: Centralized localStorage abstraction with safe JSON parsing
- * - SaveDataMigrator: Backward-compatible run-save normalization/serialization
  * - GAME_CONSTANTS: Named constants replacing magic numbers
  * - Logic: Core calculation engine (Damage, Stats, Death/OnHit traits, SideEffects)
  * - GameUtils: Deck helpers, pool selection, gacha tables
@@ -168,15 +167,6 @@ const Storage = {
     }
 };
 
-// ─── Save Data Compatibility ─────────────────────────────────────────────────
-
-/**
- * Normalizes persisted run data without renaming or removing existing fields.
- *
- * Keep migrations here so beginners can find every save-compatibility rule in
- * one place. Unknown properties inside supported schemas are preserved, future
- * schema versions are rejected, and UI-only state is removed only on save.
- */
 const LEGACY_CARD_ID_ALIASES = Object.freeze({
     holy_night: 'holy_bomb'
 });
@@ -207,180 +197,6 @@ function normalizeLegacyCardIdList(ids, options = {}) {
     });
     return result;
 }
-
-class SaveDataMigrator {
-    static getSchemaVersion(rawSave) {
-        if (!rawSave || rawSave.saveSchemaVersion === undefined) return 0;
-        const version = rawSave.saveSchemaVersion;
-        return Number.isInteger(version) && version >= 0 ? version : null;
-    }
-
-    static isFutureVersion(rawSave) {
-        const version = SaveDataMigrator.getSchemaVersion(rawSave);
-        return version !== null && version > SaveDataMigrator.CURRENT_VERSION;
-    }
-
-    static mergeObjectDefaults(value, defaults, arrayKeys = []) {
-        const isObject = value && typeof value === 'object' && !Array.isArray(value);
-        const normalized = isObject ? { ...defaults, ...value } : { ...defaults };
-        arrayKeys.forEach(key => {
-            if (!Array.isArray(normalized[key])) normalized[key] = [];
-        });
-        return normalized;
-    }
-
-    static normalizeRunState(rawSave, defaultState, options = {}) {
-        if (!rawSave || typeof rawSave !== 'object' || Array.isArray(rawSave)) return null;
-        const savedVersion = SaveDataMigrator.getSchemaVersion(rawSave);
-        if (savedVersion === null || savedVersion > SaveDataMigrator.CURRENT_VERSION) return null;
-
-        const state = { ...(defaultState || {}), ...rawSave };
-        const defaultBlessingUses = Number.isFinite(options.defaultBlessingUses)
-            ? options.defaultBlessingUses
-            : 3;
-        const defaultDraftRerolls = Number.isFinite(options.defaultDraftRerolls)
-            ? options.defaultDraftRerolls
-            : 3;
-        const ensureArray = key => {
-            if (!Array.isArray(state[key])) state[key] = [];
-        };
-
-        [
-            'inventory',
-            'chaosBuffs',
-            'activeChaosBlessing',
-            'activeSageBlessing',
-            'tutoredItems',
-            'artifacts',
-            'artifactReservePool',
-            'activeBonusPoolIds',
-            'activeTranscendenceCards',
-            'activeEventCards',
-            'chaosPool',
-            'factoryPool',
-            'completedToeicSets',
-            'wrongWords',
-            'wrongCollocations'
-        ].forEach(ensureArray);
-
-        state.inventory = normalizeLegacyCardIdList(state.inventory, { allowDuplicates: true });
-        state.chaosPool = normalizeLegacyCardIdList(state.chaosPool, { allowDuplicates: true });
-        state.factoryPool = normalizeLegacyCardIdList(state.factoryPool, { allowDuplicates: true });
-        state.activeBonusPoolIds = normalizeLegacyCardIdList(state.activeBonusPoolIds);
-        if (!Array.isArray(state.deck)) state.deck = [null, null, null];
-        else state.deck = normalizeLegacyCardIdList(state.deck, { preserveNulls: true, allowDuplicates: true });
-        if (state.runCardPool && typeof state.runCardPool === 'object' && !Array.isArray(state.runCardPool)) {
-            state.runCardPool = {
-                ...state.runCardPool,
-                ...(Array.isArray(state.runCardPool.baseCardIds) ? { baseCardIds: normalizeLegacyCardIdList(state.runCardPool.baseCardIds) } : {}),
-                ...(Array.isArray(state.runCardPool.extraCardIds) ? { extraCardIds: normalizeLegacyCardIdList(state.runCardPool.extraCardIds) } : {})
-            };
-        }
-        if (!state.mode) state.mode = 'origin';
-        if (!state.gameType) state.gameType = 'challenge';
-        if (typeof state.hardMode !== 'boolean') state.hardMode = false;
-        const savedQuizStats = state.quiz_stats;
-        const validQuizStats = savedQuizStats
-            && typeof savedQuizStats === 'object'
-            && !Array.isArray(savedQuizStats);
-        const normalizeQuizCount = value => {
-            const count = Number(value);
-            return Number.isFinite(count) && count >= 0 ? Math.floor(count) : 0;
-        };
-        state.quiz_stats = validQuizStats
-            ? {
-                ...savedQuizStats,
-                correct: normalizeQuizCount(savedQuizStats.correct),
-                total: normalizeQuizCount(savedQuizStats.total)
-            }
-            : { correct: 0, total: 0 };
-        if (!state.wrongCollocationDetails || typeof state.wrongCollocationDetails !== 'object'
-            || Array.isArray(state.wrongCollocationDetails)) {
-            state.wrongCollocationDetails = {};
-        }
-        if (state.chaosBlessingUses === undefined) state.chaosBlessingUses = defaultBlessingUses;
-        if (state.greatSageBlessingUses === undefined) state.greatSageBlessingUses = defaultBlessingUses;
-        if (state.pendingEnemyId === undefined) state.pendingEnemyId = null;
-        if (state.pendingEnemyStage === undefined) state.pendingEnemyStage = null;
-        if (state.puzzlePiecesClaimed === undefined) state.puzzlePiecesClaimed = false;
-
-        state.draft = SaveDataMigrator.mergeObjectDefaults(state.draft, {
-            active: false,
-            round: 0,
-            rerolls: defaultDraftRerolls,
-            currentOptions: []
-        }, ['currentOptions']);
-
-        state.factoryDraft = SaveDataMigrator.mergeObjectDefaults(state.factoryDraft, {
-            active: false,
-            round: 1,
-            maxRounds: 10,
-            pool: [],
-            seenCards: [],
-            currentBundles: [],
-            choiceSeq: 0,
-            busy: false,
-            scrollTop: 0
-        }, ['pool', 'seenCards', 'currentBundles']);
-
-        state.artifactReserveDraft = SaveDataMigrator.mergeObjectDefaults(state.artifactReserveDraft, {
-            active: false,
-            round: 1,
-            maxRounds: 4,
-            pool: [],
-            currentBundles: []
-        }, ['pool', 'currentBundles']);
-
-        state.perfectPlanDraft = SaveDataMigrator.mergeObjectDefaults(state.perfectPlanDraft, {
-            active: false,
-            step: 0,
-            selected: [],
-            currentGradeSelected: []
-        }, ['selected', 'currentGradeSelected']);
-
-        if (!state.runCardPool && typeof options.normalizeBonusPoolIds === 'function') {
-            state.activeBonusPoolIds = options.normalizeBonusPoolIds(state.activeBonusPoolIds);
-        }
-        if (!state.runCardPool && Array.isArray(state.activeBonusPoolIds) && typeof CardPoolRules !== 'undefined') {
-            state.runCardPool = {
-                schemaVersion: 1,
-                source: 'basic_set',
-                setId: 'classic',
-                setRevision: 1,
-                presetIndex: 0,
-                baseCardIds: CardPoolRules.getClassicBaseCardIds(typeof GameUtils !== 'undefined' ? GameUtils.getAllCards() : []),
-                extraCardIds: state.activeBonusPoolIds.slice(),
-                migratedFromLegacy: true
-            };
-        }
-        if (typeof options.normalizeSpecialSelections === 'function') {
-            state.activeSpecialCardSelections = options.normalizeSpecialSelections(
-                state.activeSpecialCardSelections || options.defaultSpecialSelections || {}
-            );
-        } else if (!state.activeSpecialCardSelections || typeof state.activeSpecialCardSelections !== 'object') {
-            state.activeSpecialCardSelections = {};
-        }
-
-        if (state.mode === 'dream_corridor' && state.dreamCorridorLives === undefined) {
-            state.dreamCorridorLives = 3;
-        }
-
-        state.saveSchemaVersion = SaveDataMigrator.CURRENT_VERSION;
-        return state;
-    }
-
-    static serializeRunState(state) {
-        const saveState = { ...(state || {}) };
-        delete saveState.currentToeicSession;
-        const stateVersion = SaveDataMigrator.getSchemaVersion(saveState);
-        saveState.saveSchemaVersion = stateVersion === null
-            ? SaveDataMigrator.CURRENT_VERSION
-            : Math.max(stateVersion, SaveDataMigrator.CURRENT_VERSION);
-        return saveState;
-    }
-}
-
-SaveDataMigrator.CURRENT_VERSION = 1;
 
 // Per-mode records never infer a mode from the old unlabelled Top 5.
 const ModeRecords = {
@@ -740,6 +556,48 @@ let cachedAllGrammarQuizzes = null;
 // ─── Game Utilities ───────────────────────────────────────────────────────────
 
 const GameUtils = {
+    getCurrentDateKey(date = new Date()) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    },
+
+    getReleasedStandardBonusCards(date = new Date()) {
+        const today = this.getCurrentDateKey(date);
+        return this.getBonusCards().filter(card => card.unlockSource !== 'hidden' && (!card.releaseDate || card.releaseDate <= today));
+    },
+
+    getHiddenBonusCards() {
+        return this.getBonusCards().filter(card => card.unlockSource === 'hidden');
+    },
+
+    getUnlockedBonusCards(global) {
+        const unlocked = new Set(global.unlocked_bonus_cards || []);
+        return this.getReleasedStandardBonusCards()
+            .concat(this.getHiddenBonusCards())
+            .filter(card => unlocked.has(card.id));
+    },
+
+    normalizeSpecialCardSelections(global, selections) {
+        const owned = new Set(global.unlocked_special_cards || []);
+        const normalized = {};
+        if (!selections || typeof selections !== 'object') return normalized;
+
+        Object.entries(selections).forEach(([baseId, specialId]) => {
+            const card = this.getCardById(specialId);
+            if (!card || !card.specialCard || card.specialBaseId !== baseId || !owned.has(specialId)) return;
+            normalized[baseId] = specialId;
+        });
+
+        return normalized;
+    },
+
+    normalizeActiveBonusPoolIds(global, ids) {
+        const unlocked = this.getUnlockedBonusCards(global).map(card => card.id);
+        if (!Array.isArray(ids)) return unlocked;
+        const allowed = new Set(unlocked);
+        return this.normalizeCardIdList(ids).filter(id => allowed.has(id));
+    },
+
+
     getBonusCards() {
         return [
             ...CARDS.filter(card => card.unlockSource === 'bonus' || card.unlockSource === 'hidden'),

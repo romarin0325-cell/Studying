@@ -2,23 +2,13 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { inline, readCardScripts } from '../card/build-shared.mjs';
+
 const root = path.dirname(fileURLToPath(import.meta.url));
 const game = path.resolve(root, '../card/game');
 let html = await fs.readFile(path.join(game, 'index.html'), 'utf8');
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-if (scripts.length !== 2 || !scripts[0][1].includes('var scripts = [') || !scripts[1][1].includes('const RPG =')) {
-  throw new Error('Legacy source contract changed; review the standalone builder.');
-}
-
-// Read the game's own ordered loader, so new datasets and mechanics reach Legacy
-// with the same source as the other editions instead of becoming a frozen copy.
-const dependencies = [...scripts[0][1].matchAll(/\{\s*src:\s*'([^']+)'/g)].map(match => match[1]);
-if (!dependencies.length || dependencies.some(file => path.basename(file) !== file || !file.endsWith('.js'))) {
-  throw new Error('Invalid shared game dependency list.');
-}
-const inline = code => `<script>${code.replace(/<\/script/gi, '<\\/script')}</script>`;
-const code = await Promise.all(dependencies.map(file => fs.readFile(path.join(game, file), 'utf8')));
-html = html.replace(scripts[0][0], () => inline('window._scriptLoadErrors=[];window._scriptLoadComplete=true;') + '\n' + code.map(inline).join('\n'));
+const { loader, bundled, count } = await readCardScripts(html, game);
+html = html.replace(loader, () => inline('window._scriptLoadErrors=[];window._scriptLoadComplete=true;') + '\n' + bundled);
 
 // Local CSS is bundled; the original optional Google font request is removed.
 for (const match of [...html.matchAll(/<link\b[^>]*href="([^"]+)"[^>]*>/g)]) {
@@ -53,4 +43,4 @@ if (/<script[^>]+src=|<link[^>]+stylesheet|fonts\.googleapis|\{\{[A-Z_]+\}\}/.te
 }
 await fs.mkdir(path.join(root, 'dist'), { recursive: true });
 await fs.writeFile(path.join(root, 'dist/DREAMWEAVER-Legacy.html'), html.replace(/[ \t]+$/gm, ''));
-console.log(`DREAMWEAVER Legacy: ${(Buffer.byteLength(html) / 1024 / 1024).toFixed(2)} MiB; ${dependencies.length} shared modules. Portraits/audio stay beside the HTML.`);
+console.log(`DREAMWEAVER Legacy: ${(Buffer.byteLength(html) / 1024 / 1024).toFixed(2)} MiB; ${count} shared modules. Portraits/audio stay beside the HTML.`);

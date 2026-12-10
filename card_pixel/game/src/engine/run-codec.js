@@ -6,7 +6,7 @@ import { calendarDate } from './dates.js';
 import { openFeatures } from './entry.js';
 import { bindRun, CHRONICLE_LIMIT, runRewards } from './run.js';
 
-export const RUN_VERSION = 1;
+export const RUN_VERSION = 2;
 const PHASES = ['start', 'map', 'room', 'reward', 'result', 'done'];
 
 export const dictionary = value => !!value && typeof value === 'object' && !Array.isArray(value);
@@ -39,7 +39,10 @@ export function serializeRun(run) {
 }
 
 export function restoreRun(data, { core, roster, migrate } = {}) {
-  const run = readVersion(data, RUN_VERSION, migrate)?.run;
+  const decoded = parse(data);
+  const legacy = decoded?.version === 1;
+  const snapshot = legacy || decoded?.version === RUN_VERSION ? decoded : readVersion(decoded, RUN_VERSION, migrate);
+  const run = snapshot?.run;
   if (!dictionary(run) || !string(run.id) || !Object.hasOwn(DUNGEONS, run.dungeonId) || !PHASES.includes(run.phase)
     || (run.phase !== 'result' && run.resultRewards !== undefined)
     || !['easy', 'normal', 'nightmare'].includes(run.difficulty)
@@ -72,7 +75,7 @@ export function restoreRun(data, { core, roster, migrate } = {}) {
   run.lastParty ??= null;
   run.guide ??= { bossOrder: false };
   run.joinOrder ??= run.bench.slice();
-  migrateResult(run);
+  if (legacy) migrateResult(run);
   if (run.phase === 'result' && !validHeldResult(run)) return null;
   return bindRun(run, { core, roster });
 }

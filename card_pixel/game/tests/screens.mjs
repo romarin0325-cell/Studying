@@ -3400,7 +3400,7 @@ async function main() {
   if (!validateOnly) {
     fs.mkdirSync(shots, { recursive: true });
     try {
-      browser = await chromium.launch({ channel: 'chrome' });
+      browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : { channel: 'chrome' });
     } catch (error) {
       launchError = error;
     }
