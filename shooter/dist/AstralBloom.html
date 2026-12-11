@@ -4867,24 +4867,27 @@ class Renderer {
 
   // ------------------------------------------------------------ lasers and bullets
   drawLasers(g, t) {
-    const c = this.c; c.lineCap = 'round';
+    // Wide beams use flat ends: a flat-ended straight stroke is a plain rectangle to the GPU,
+    // while round ends make it build a curved outline every frame. Every beam starts inside its
+    // glow and ends off screen, so the flat ends are hidden; thin lines keep their round ends.
+    const c = this.c, wide = () => { c.lineCap = 'butt'; }, thin = () => { c.lineCap = 'round'; }; thin();
     for (const l of g.lasers) {
       const s = laserSegment(l), col = l.color || '#ff8ad8';
       if (l.age < l.warn) {
         const q = l.age / Math.max(.001, l.warn), hot = l.warn - l.age < .16;
         if (l.harmless) { c.globalAlpha = .45 + .3 * Math.sin(t * 20); c.strokeStyle = col; c.lineWidth = 1.2; c.setLineDash([8, 8]); c.lineDashOffset = -t * 60; c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(s.tx, s.ty); c.stroke(); c.setLineDash([]); continue; }
-        c.globalAlpha = .08 + .1 * q; c.strokeStyle = col; c.lineWidth = l.width * .9; c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(s.tx, s.ty); c.stroke();
-        c.globalAlpha = hot ? 1 : .55 + .4 * Math.sin(t * (12 + q * 20)); c.strokeStyle = hot ? '#ffffff' : col; c.lineWidth = 1.2 + q * 2.2; c.stroke();
+        wide(); c.globalAlpha = .08 + .1 * q; c.strokeStyle = col; c.lineWidth = l.width * .9; c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(s.tx, s.ty); c.stroke();
+        thin(); c.globalAlpha = hot ? 1 : .55 + .4 * Math.sin(t * (12 + q * 20)); c.strokeStyle = hot ? '#ffffff' : col; c.lineWidth = 1.2 + q * 2.2; c.stroke();
         c.globalCompositeOperation = 'lighter'; this.glowAt(col, s.x, s.y, 20 + q * 50, .6 + q * .4); c.globalCompositeOperation = 'source-over';
       } else if (!l.harmless) {
         const w = laserHitWidth(l), after = l.age > l.warn + l.active;
         if (after) { const a = clamp((l.age - l.warn - l.active) / .25, 0, 1); c.globalAlpha = (1 - a) * .3; c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(s.tx, s.ty); c.stroke(); continue; }
         const flick = 1 + Math.sin(t * 60 + l.angle * 10) * .06;
-        c.globalCompositeOperation = 'lighter'; c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(s.tx, s.ty);
+        wide(); c.globalCompositeOperation = 'lighter'; c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(s.tx, s.ty);
         c.globalAlpha = .3; c.strokeStyle = col; c.lineWidth = w * 2.3 * flick; c.stroke();
         c.globalAlpha = .9; c.lineWidth = w * flick; c.stroke();
         c.globalAlpha = 1; c.strokeStyle = '#ffffff'; c.lineWidth = Math.max(1.5, w * .38); c.stroke();
-        this.glowAt(col, s.x, s.y, w * 2.6, .7); c.globalCompositeOperation = 'source-over';
+        this.glowAt(col, s.x, s.y, w * 2.6, .7); c.globalCompositeOperation = 'source-over'; thin();
       }
     }
     c.globalAlpha = 1; c.lineCap = 'butt';
