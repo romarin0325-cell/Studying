@@ -100,9 +100,13 @@ function showSortie() {
   const hero = HEROES[chosenHero], stage = STAGES[chosenStage];
   app.style.setProperty('--accent', hero.color); app.style.setProperty('--scene', `url("${art.urls.worlds[chosenStage]}")`);
   $('ambient').style.backgroundImage = `url("${art.urls.worlds[chosenStage]}")`;
+  // Picking another hero or weapon redraws this screen. Pictures that were already shown are kept as the
+  // same elements, so the phone does not decode them again and the row of portraits does not blink.
+  const shownImages=new Map();
+  for(const img of screen.querySelectorAll('.sortie img'))if(img.complete&&img.naturalWidth){const src=img.getAttribute('src');shownImages.set(src,[...(shownImages.get(src)||[]),img]);}
   screen.innerHTML = `<section class="sortie">
     <header class="masthead"><div class="brand"><i>✧</i> ASTRAL BLOOM</div><div class="masthead-actions"><button class="round-button" id="achievements" aria-label="업적">♕</button><button class="round-button" id="fullscreen" aria-label="전체화면">⛶</button><button class="round-button" id="help" aria-label="플레이 방법">?</button><button class="round-button sound-toggle" aria-label="소리 끄기">♪</button></div></header>
-    <div class="sortie-top"><div class="hero-heading"><span class="small-caps">${chosenRandom?'새로운 만남을 향해':hero.title}</span><h1>${chosenRandom?'랜덤':hero.name}</h1><span class="english-name">${chosenRandom?'A CHANCE ENCOUNTER':hero.en}</span></div>${chosenRandom?'':`<p class="hero-trait"><b>${hero.trait.name}</b><span>${hero.trait.text}</span></p>`}<span class="hero-index">0${chosenHero + 1}</span><div class="hero-aura"></div><button class="hero-portrait" id="wardrobe-hotspot" aria-label="${hero.name} 초상화로 의상실 열기"><img class="hero-large ${chosenRandom?'random-portrait':''}" src="${heroArtUrl(chosenHero)}" alt="${hero.name}의 SD 일러스트"></button><p class="hero-quote">“${chosenRandom?'오늘의 수호자, 혹은 숨겨진 이야기와 만나요.':hero.quote}”</p></div>
+    <div class="sortie-top"><div class="hero-heading"><span class="small-caps">${chosenRandom?'새로운 만남을 향해':hero.title}</span><h1>${chosenRandom?'랜덤':hero.name}</h1><span class="english-name">${chosenRandom?'A CHANCE ENCOUNTER':hero.en}</span></div>${chosenRandom?'':`<p class="hero-trait"><b>${hero.trait.name}</b><span>${hero.trait.text}</span></p>`}<span class="hero-index">0${chosenHero + 1}</span><div class="hero-aura" style="--orbit-delay:-${(performance.now()/1000%90).toFixed(2)}s"></div><button class="hero-portrait" id="wardrobe-hotspot" aria-label="${hero.name} 초상화로 의상실 열기"><img class="hero-large ${chosenRandom?'random-portrait':''}" src="${heroArtUrl(chosenHero)}" alt="${hero.name}의 SD 일러스트"></button><p class="hero-quote">“${chosenRandom?'오늘의 수호자, 혹은 숨겨진 이야기와 만나요.':hero.quote}”</p></div>
     <div class="sortie-controls"><p class="rotation-note">${menus.rotationLabel()}</p><nav class="roster" aria-label="캐릭터 선택">${HEROES.flatMap((h, i) => h.hidden ? [] : `<button class="${!chosenRandom && i === chosenHero ? 'active' : ''}" data-hero="${i}" aria-label="${h.name} 선택${heroAvailable(profile,i)?'':' · 문법 해금'}" aria-pressed="${!chosenRandom && i === chosenHero}"><img src="${heroArtUrl(i)}" alt=""><span>${heroAvailable(profile,i)?'':'◇ '}${h.name}</span></button>`).join('')}<button id="random-hero" class="${chosenRandom?'active':''}" aria-pressed="${chosenRandom}"><span class="random-sigil">✧</span><span>랜덤</span></button></nav>
     <div class="section-heading"><h2>공격 스타일</h2><small>${chosenRandom?'출격 전 만남과 스타일 선택':'두 가지 빛, 서로 다른 궤적'}</small></div>
     <div class="weapons ${chosenRandom?'random-weapons-placeholder':''}" ${chosenRandom?'inert aria-hidden="true"':''}>${hero.weapons.map((w, i) => `<button class="weapon-card ${i === chosenWeapon ? 'selected' : ''}" data-weapon="${i}" aria-pressed="${i === chosenWeapon}"><strong>${w.name}</strong><small>${w.tag}</small></button>`).join('')}</div>
@@ -112,6 +116,7 @@ function showSortie() {
     <button class="launch" id="launch">${chosenChallenge?'챌린지':stage.name} 출격<span>${chosenChallenge?'SEVEN SKIES · 21 STAGES':'THREE STAGES'}</span><b>→</b></button>
     <div class="footer-note"><span>◇ 다른 요일 수호자 · 문법으로 오늘 해금</span><span>${chosenChallenge?'SEVEN SKIES · 21 STAGES':'BEST '+Number(saved.best?.[bestKey()] || 0).toLocaleString()}</span></div></div>
   </section>`;
+  for(const img of screen.querySelectorAll('.sortie img')){const kept=shownImages.get(img.getAttribute('src'))?.shift();if(!kept)continue;kept.className=img.className;kept.alt=img.alt;img.replaceWith(kept);}
   screen.querySelectorAll('[data-hero]').forEach(b => b.onclick = () => menus.chooseHero(Number(b.dataset.hero),()=>{ chosenRandom = false; chosenHero = Number(b.dataset.hero); chosenWeapon = 0; save(); showSortie(); }));
   screen.querySelectorAll('[data-weapon]').forEach(b => b.onclick = () => { chosenWeapon = Number(b.dataset.weapon); showSortie(); });
   screen.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => { chosenStage = Number(b.dataset.stage); showSortie(); });
@@ -192,7 +197,7 @@ function handleEvent(event) {
   if (event.type === 'defeat') offerRevive();
   if (event.type === 'victory') finish(true);
 }
-// Spell declaration, Touhou style: the card's sign and name sweep in across the boss cut.
+// Spell declaration: the card's chapter title ("…의 장") and name sweep in across the boss cut.
 let spellBannerTimer;
 function declareSpell(event) {
   const el = $('spell-banner'); clearTimeout(spellBannerTimer); hideAnnouncement();

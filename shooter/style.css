@@ -252,3 +252,10 @@
 /* On very short screens the portrait area is too small; the trait is still in the help window. */
 @media(max-height:640px){.hero-trait{display:none}}
 .weapon-description{word-break:keep-all}
+/* 2026-12-11 (Claude): the sortie screen kept jumping when another hero was picked, because the trait box,
+   weapon names and tags took one to three lines depending on the hero. Every box now has one fixed size. */
+@media(min-height:641px){.hero-trait{height:calc(3 * 1.55em + 12px);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;box-sizing:border-box}}
+.sortie-top:has(.hero-trait) .hero-quote{bottom:66px}
+.weapon-card{padding-right:26px;min-width:0}
+.weapon-card strong,.weapon-card small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-aura::after{animation-delay:var(--orbit-delay,0s)}

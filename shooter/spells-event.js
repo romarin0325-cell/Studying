@@ -546,6 +546,9 @@ export const EVENT_SPELLS = {
       }
     },
     {
+      // Claude, 2026-12-11: act 3 used to leave a wide safe lane right under the boss, so a player who
+      // stayed still there was never touched. Now the clock moves its lane every turn, the spot where
+      // you stood comes back as a blast ("the past catches up"), and the paused ring is sent at you.
       name: '다시 흐르는 시간',
       time: 45,
       backdrop: 'clock',
@@ -558,70 +561,99 @@ export const EVENT_SPELLS = {
 
         every(s, 'rewind', t, period, n => {
           const minuteSide = n % 2 ? 1 : -1;
-          const targetY = g.height - 42;
-          const depth = targetY - b.y;
-          const opening = 117;
-          const edge = Math.atan2(opening, depth);
-          const minuteSpeed = .51;
-          const hourSpeed = .19;
-          const minuteActive = 2.16;
-          const warn = 1.12;
-          const length = Math.hypot(g.width, g.height);
+          // The lane follows the boss: it swings to the other side each turn.
+          const laneX = g.width / 2 + (n === 0 ? 0 : -minuteSide * 64);
+          const travelTime = .42;
+          g.bossMove(laneX, 157, travelTime);
+          g.sfx('tick');
 
-          g.charge(b.x, b.y, '#dbddff', warn, 113, b);
-          g.sfx('charge');
+          // Lasers follow the boss and stop it from moving, so they start once it has arrived.
+          g.later(travelTime + .03, () => {
+            const targetY = g.height - 42;
+            const depth = targetY - b.y;
+            const opening = 98;
+            const edge = Math.atan2(opening, depth);
+            const minuteSpeed = .51;
+            const hourSpeed = .19;
+            const minuteActive = 2.16;
+            const warn = 1.12;
+            const length = Math.hypot(g.width, g.height);
 
-          laser(g, b.x, b.y,
-            Math.PI / 2 + minuteSide * (edge + .065 + minuteSpeed * minuteActive), {
-              follow: b, warn, active: minuteActive, width: 15, length,
-              rot: -minuteSide * minuteSpeed, color: '#9ae3ff'
-            });
-          laser(g, b.x, b.y, Math.PI / 2 - minuteSide * (edge + .10), {
-            follow: b, warn, active: 2.36, width: 28, length,
-            rot: -minuteSide * hourSpeed, color: '#dec7ff'
-          });
+            g.charge(b.x, b.y, '#dbddff', warn, 113, b);
+            g.sfx('charge');
 
-          g.later(warn, () => {
-            g.shake(6);
-            g.flashScreen('#dde9ff', .27);
-            g.fxRing(b.x, b.y, '#dfd4ff', 145, .6, 4);
-            g.sfx('chime');
-
-            ring(g, b.x, b.y, dense(g, 19), 123, n * .22, {
-              kind: 'star', color: '#ded7ff', gapAngle: Math.PI / 2,
-              gapWidth: 1.12, stopAt: .91, releaseAt: 1.44,
-              release: 'reverse', releaseSpeed: 123, life: 2.42
-            });
-
-            const count = Math.max(2, dense(g, 29));
-            const travel = depth / 205;
-            const pause = .31;
-
-            for (let i = 0; i < count; i++) {
-              const x = 17 + (g.width - 34) * i / (count - 1);
-              const dx = x - b.x;
-              if (Math.abs(dx) < opening) continue;
-
-              const speed = Math.hypot(dx, depth) / travel;
-              shoot(g, b.x, b.y, Math.atan2(depth, dx), speed, {
-                kind: i % 3 === 0 ? 'knife' : 'crystal',
-                color: i % 3 === 0 ? '#eadcff' : '#a4ddff',
-                stopAt: travel, releaseAt: travel + pause,
-                release: 'reverse', releaseSpeed: speed,
-                life: 2 * travel + pause + .08
+            laser(g, b.x, b.y,
+              Math.PI / 2 + minuteSide * (edge + .065 + minuteSpeed * minuteActive), {
+                follow: b, warn, active: minuteActive, width: 15, length,
+                rot: -minuteSide * minuteSpeed, color: '#9ae3ff'
               });
-            }
+            laser(g, b.x, b.y, Math.PI / 2 - minuteSide * (edge + .10), {
+              follow: b, warn, active: 2.36, width: 28, length,
+              rot: -minuteSide * hourSpeed, color: '#dec7ff'
+            });
 
-            g.later(travel + pause, () => {
-              g.fxRing(b.x - opening - 34, targetY, '#aadfff', 59, .42, 3);
-              g.fxRing(b.x + opening + 34, targetY, '#dec7ff', 59, .42, 3);
+            // The moment the player settles into the lane is written down…
+            g.later(.42, () => {
+              const p = g.player, x = p.x, y = p.y;
+              g.fxRing(x, y, '#dfe3ff', 40, .5, 2);
               g.sfx('tick');
+              // …and comes back a little later as a blast on that spot.
+              g.later(.7, () => {
+                zone(g, x, y, 36, { warn: .95, active: .22, color: '#c9b8ff', style: 'blast' });
+              });
+            });
+
+            g.later(warn, () => {
+              g.shake(6);
+              g.flashScreen('#dde9ff', .27);
+              g.fxRing(b.x, b.y, '#dfd4ff', 145, .6, 4);
+              g.sfx('chime');
+
+              // The clock face pauses, then every star is released at the player at once.
+              ring(g, b.x, b.y, dense(g, 18), 123, n * .22, {
+                kind: 'star', color: '#ded7ff', stopAt: .62, releaseAt: 1.22,
+                release: 'aim', releaseSpeed: 158, life: 6
+              });
+
+              const count = Math.max(2, dense(g, 29));
+              const travel = depth / 205;
+              const pause = .31;
+
+              for (let i = 0; i < count; i++) {
+                const x = 17 + (g.width - 34) * i / (count - 1);
+                const dx = x - b.x;
+                if (Math.abs(dx) < opening) continue;
+
+                // shoot() scales speed by difficulty; divide it out so the hands reach the floor on every difficulty.
+                const speed = Math.hypot(dx, depth) / travel / g.enemyProjectileSpeedScale();
+                shoot(g, b.x, b.y, Math.atan2(depth, dx), speed, {
+                  kind: i % 3 === 0 ? 'knife' : 'crystal',
+                  color: i % 3 === 0 ? '#eadcff' : '#a4ddff',
+                  stopAt: travel, releaseAt: travel + pause,
+                  // The lane has moved by the time they turn back, so they only flicker back a little
+                  // and vanish: nothing should come at the player from below.
+                  release: 'reverse', releaseSpeed: speed,
+                  life: travel + pause + .3
+                });
+              }
+
+              // While the hands sweep, the second hand ticks: narrow volleys inside the lane.
+              for (let k = 0; k < 4; k++) g.later(.25 + k * cadence(g, .5), () => {
+                fan(g, b.x, b.y + 12, 3, 150, .13, aimAt(g, b.x, b.y + 12), { kind: 'needle', color: '#e6ecff' });
+                g.sfx('tick');
+              });
+
+              g.later(travel + pause, () => {
+                g.fxRing(b.x - opening - 34, targetY, '#aadfff', 59, .42, 3);
+                g.fxRing(b.x + opening + 34, targetY, '#dec7ff', 59, .42, 3);
+                g.sfx('tick');
+              });
             });
           });
 
-          g.later(period * .76, () => {
+          g.later(period * .8, () => {
             const y = b.y + 15;
-            stack(g, b.x, y, 3, aimAt(g, b.x, y), 172, 28, {
+            stack(g, b.x, y, 4, aimAt(g, b.x, y), 172, 26, {
               kind: 'star', color: '#f1eaff', life: 4.42
             });
           });

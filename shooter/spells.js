@@ -22,7 +22,7 @@ const RAINBOW = ['#ff6b81', '#ffa94d', '#ffe066', '#69db7c', '#4dabf7', '#8c7bff
 
 // ------------------------------------------------------------------ 0 인조마신
 const MAJIN = [
-  { name: '아이스빔', sign: '빙결부', declare: '광선 셋. 회전을 개시한다.', time: 40, backdrop: 'prism',
+  { name: '아이스빔', sign: '빙결의 장', declare: '광선 셋. 회전을 개시한다.', time: 40, backdrop: 'prism',
     start(g) { g.bossMove(225, 140, .8); },
     tick(g, b, s, t) {
       every(s, 'beam', t, cadence(g, 4.6), n => {
@@ -33,7 +33,7 @@ const MAJIN = [
       every(s, 'rice', t, cadence(g, .8), n => fan(g, b.x, b.y + 20, dense(g, 5), 140 + (n % 3) * 18, .17, aimAt(g, b.x, b.y), { kind: 'rice', color: '#c9f8ff' }), 1.6);
       every(s, 'snow', t, cadence(g, 1.6), n => ring(g, b.x, b.y, dense(g, 14), 80, n * .21, { kind: 'crystal', color: '#7de4f5' }), 2.2);
     } },
-  { name: '프리즘 세례', sign: '분광부', declare: '정지 완료. 결정 분해 개시.', time: 40, backdrop: 'prism',
+  { name: '프리즘 세례', sign: '분광의 장', declare: '정지 완료. 결정 분해 개시.', time: 40, backdrop: 'prism',
     tick(g, b, s, t) {
       const cols = ['#ff8fb1', '#a6ffbf', '#8fd8ff'];
       every(s, 'prism', t, cadence(g, 1.9), n => {
@@ -44,7 +44,7 @@ const MAJIN = [
       every(s, 'dust', t, cadence(g, .2), n => shoot(g, b.x, b.y, n * .53, 95, { kind: 'small', color: '#dffaff' }), 1);
       every(s, 'burst', t, cadence(g, 7), () => { big(g, b, '#ffffff', .9, 110); g.later(.9, () => { cols.forEach((c, k) => ring(g, b.x, b.y, dense(g, 22), 120 + k * 28, k * .09, { kind: 'rice', color: c })); impact(g, '#e8fbff'); }); }, 3.5);
     } },
-  { name: '파괴의 형태', sign: '모사부', declare: '별의 형상 재현. 소원은 공란.', time: 45, backdrop: 'prism', anchored: true,
+  { name: '파괴의 형태', sign: '재현의 장', declare: '별의 형상 재현. 소원은 공란.', time: 45, backdrop: 'prism', anchored: true,
     start(g) { g.bossMove(225, 175, 1); },
     tick(g, b, s, t) {
       every(s, 'star', t, cadence(g, 5.2), n => {
@@ -63,7 +63,7 @@ const MAJIN = [
 // ------------------------------------------------------------- 1 사랑의 여신
 const HEART = q => ({ x: 16 * Math.sin(q) ** 3, y: -(13 * Math.cos(q) - 5 * Math.cos(2 * q) - 2 * Math.cos(3 * q) - Math.cos(4 * q)) });
 const LOVE = [
-  { name: '홀리 레이', sign: '연심부', declare: '고개 들어요. 제 빛이 내려와요.', time: 40, backdrop: 'rose',
+  { name: '홀리 레이', sign: '연심의 장', declare: '고개 들어요. 제 빛이 내려와요.', time: 40, backdrop: 'rose',
     tick(g, b, s, t) {
       every(s, 'rays', t, cadence(g, 3.6), n => {
         const lane = 70 + ((n * 157) % 310);
@@ -73,7 +73,7 @@ const LOVE = [
       every(s, 'hearts', t, cadence(g, .5), n => { for (const side of [-1, 1]) shoot(g, b.x, b.y, Math.PI / 2 + side * (.4 + Math.sin(n * .45) * .5), 130, { kind: 'heart', color: '#ff9ccc', turn: -side * .35 }); }, 1);
       every(s, 'aim', t, cadence(g, 1.8), () => fan(g, b.x, b.y, dense(g, 7), 150, .13, aimAt(g, b.x, b.y), { kind: 'heart', color: '#ffffff' }), 2);
     } },
-  { name: '소울 드레인', sign: '귀환부', declare: '마음은 결국 제게 돌아와요.', time: 40, backdrop: 'rose',
+  { name: '소울 드레인', sign: '귀환의 장', declare: '마음은 결국 제게 돌아와요.', time: 40, backdrop: 'rose',
     tick(g, b, s, t) {
       every(s, 'drain', t, cadence(g, 2.4), n => {
         const cnt = dense(g, 16), R = Math.min(330, g.height * .4);
@@ -85,7 +85,7 @@ const LOVE = [
       every(s, 'pulse', t, cadence(g, 1.25), n => ring(g, b.x, b.y, dense(g, 12), 110, n * .26, { kind: 'orb', color: '#ff7fb8' }), .8);
       every(s, 'kiss', t, cadence(g, 6), () => { big(g, b, '#ffc2e0'); g.later(.85, () => { for (let k = 0; k < 3; k++) g.later(k * .18, () => fan(g, b.x, b.y, dense(g, 9), 170 + k * 20, .1, aimAt(g, b.x, b.y), { kind: 'heart', color: '#ff5f9f' })); impact(g, '#ffd6ea', 6, .16); }); }, 3);
     } },
-  { name: '더 홀리', sign: '새장부', declare: '조금 더 가까이… 거기 있어요.', time: 45, backdrop: 'rose',
+  { name: '더 홀리', sign: '새장의 장', declare: '조금 더 가까이… 거기 있어요.', time: 45, backdrop: 'rose',
     tick(g, b, s, t) {
       every(s, 'cage', t, cadence(g, 4.4), n => {
         const cx = g.player.x, cy = g.player.y, R = 200, cnt = dense(g, 34), gapA = -Math.PI / 2 + (n % 2 ? .9 : -.9) + (g.random() - .5) * .6;
@@ -103,7 +103,7 @@ const LOVE = [
 
 // ------------------------------------------------------------- 2 저주의 여신
 const CURSE = [
-  { name: '프레임 샷', sign: '색유리부', declare: '어느 빛깔에 먼저 베일까?', time: 40, backdrop: 'glass',
+  { name: '프레임 샷', sign: '색유리의 장', declare: '어느 빛깔에 먼저 베일까?', time: 40, backdrop: 'glass',
     tick(g, b, s, t) {
       every(s, 'frame', t, cadence(g, .95), n => fan(g, b.x, b.y, dense(g, 9), 150 + (n % 3) * 20, .12, aimAt(g, b.x, b.y) + (n % 2 ? .5 : -.5), { kind: 'knife', color: RAINBOW[n % 7], turn: (n % 2 ? -1 : 1) * .5 }), .4);
       every(s, 'pane', t, cadence(g, 3.2), n => {
@@ -114,14 +114,14 @@ const CURSE = [
       }, 2);
       every(s, 'shatter', t, cadence(g, 6.4), () => { big(g, b, '#ffffff', .8, 90); g.later(.8, () => { for (let k = 0; k < 7; k++) ring(g, b.x, b.y, dense(g, 7), 120 + k * 9, k * TAU / 49, { kind: 'crystal', color: RAINBOW[k] }); impact(g, '#f3e6ff', 6, .2); }); }, 4.2);
     } },
-  { name: '금단의 회랑', sign: '금쇄부', declare: '틈이 보였어? 벌써 옮겼는데.', time: 42, backdrop: 'glass',
+  { name: '금단의 회랑', sign: '금사슬의 장', declare: '틈이 보였어? 벌써 옮겼는데.', time: 42, backdrop: 'glass',
     tick(g, b, s, t) {
       const c = 225 + Math.sin(t * .5) * 115 + Math.sin(t * 1.27) * 28, half = Math.max(58, 92 - t * .6);
       every(s, 'wall', t, cadence(g, .14), n => { if (n % 9 === 4) return; for (const side of [-1, 1]) { shoot(g, c + side * half, -6, Math.PI / 2, 200, { kind: 'rice', color: side < 0 ? '#cea1ff' : '#ffc9f0' }); shoot(g, c + side * (half + 18), -6, Math.PI / 2, 200, { kind: 'small', color: '#ffffff' }); } });
       every(s, 'ash', t, cadence(g, .3), () => { const x = 10 + g.random() * 430; if (Math.abs(x - c) > half + 40) shoot(g, x, -6, Math.PI / 2 + (g.random() - .5) * .3, 120, { kind: 'small', color: '#9a76cf' }); });
       every(s, 'knife', t, cadence(g, 1.7), () => { g.charge(b.x, b.y, '#e6ccff', .45, 60, b); g.later(.45, () => stack(g, b.x, b.y, dense(g, 4), aimAt(g, b.x, b.y), 190, 30, { kind: 'knife', color: '#ffffff' })); }, 1.5);
     } },
-  { name: '아포칼립스', sign: '칠색부', declare: '일곱 빛 중에 네 마지막을 골라 봐.', time: 45, backdrop: 'glass',
+  { name: '아포칼립스', sign: '칠색의 장', declare: '일곱 빛 중에 네 마지막을 골라 봐.', time: 45, backdrop: 'glass',
     tick(g, b, s, t) {
       const k = Math.floor(t / 2.2) % 7, mods = [{}, { accel: 60, max: 240 }, { turn: .6 }, { turn: -.6 }, { wave: { amp: 60, freq: 5 } }, { accel: -45, min: 45 }, { gravity: 30 }];
       every(s, 'sp', t, cadence(g, .1), n => { const a = n * .37 * (k % 2 ? -1 : 1); for (let arm = 0; arm < 3; arm++) shoot(g, b.x, b.y, a + arm * TAU / 3, 120, { kind: k % 2 ? 'rice' : 'orb', color: RAINBOW[k], ...mods[k] }); }, .5);
@@ -135,14 +135,14 @@ const CURSE = [
 
 // ------------------------------------------------------------------ 3 플로라
 const FLORA = [
-  { name: '꽃잎의 윤무', sign: '쌍륜부', declare: '엇갈려도 함께 춤출 수 있어요.', time: 40, backdrop: 'garden',
+  { name: '꽃잎의 윤무', sign: '쌍륜의 장', declare: '엇갈려도 함께 춤출 수 있어요.', time: 40, backdrop: 'garden',
     tick(g, b, s, t) {
       const arms = dense(g, 4);
       every(s, 'a', t, cadence(g, .18), n => { for (let k = 0; k < arms; k++) shoot(g, b.x, b.y, n * .23 + k * TAU / arms, 115, { kind: 'petal', color: '#ffb4de', turn: .38, life: 7 }); }, .3);
       every(s, 'b', t, cadence(g, .18), n => { for (let k = 0; k < arms; k++) shoot(g, b.x, b.y, -n * .23 + k * TAU / arms + .4, 115, { kind: 'petal', color: '#b4ffd7', turn: -.38, life: 7 }); }, .39);
       every(s, 'bloom', t, cadence(g, 5), () => { big(g, b, '#ffe0f0', .7, 80); g.later(.7, () => { ring(g, b.x, b.y, dense(g, 24), 150, 0, { kind: 'petal', color: '#ffffff' }); g.fxRing(b.x, b.y, '#ffd6ee', 140, .5, 4); g.sfx('chime'); }); }, 2.5);
     } },
-  { name: '봄의 미로', sign: '씨앗부', declare: '발끝의 씨앗도 곧 꽃이 되어요.', time: 42, backdrop: 'garden',
+  { name: '봄의 미로', sign: '씨앗의 장', declare: '발끝의 씨앗도 곧 꽃이 되어요.', time: 42, backdrop: 'garden',
     tick(g, b, s, t) {
       every(s, 'seed', t, cadence(g, 1), n => {
         const nearPlayer = n % 3 === 2, ang = n * 2.4;
@@ -152,7 +152,7 @@ const FLORA = [
       });
       every(s, 'vine', t, cadence(g, 1.6), n => fan(g, b.x, b.y, dense(g, 3), 120, .25, aimAt(g, b.x, b.y), { kind: 'rice', color: '#9df2c5', wave: { amp: 40, freq: 4 } }), .8);
     } },
-  { name: '만개', sign: '개화부', declare: '이제 온 뜰이 한 송이예요.', time: 45, backdrop: 'garden', anchored: true,
+  { name: '만개', sign: '개화의 장', declare: '이제 온 뜰이 한 송이예요.', time: 45, backdrop: 'garden', anchored: true,
     start(g) { g.bossMove(225, 170, 1); },
     tick(g, b, s, t) {
       every(s, 'bloom', t, cadence(g, 2.6), n => {
@@ -167,7 +167,7 @@ const FLORA = [
 
 // --------------------------------------------------------------- 4 포세이돈
 const SEA = [
-  { name: '해류의 창', sign: '격랑부', declare: '창끝이 돌아올 때까지 버텨라.', time: 40, backdrop: 'sea',
+  { name: '해류의 창', sign: '격랑의 장', declare: '창끝이 돌아올 때까지 버텨라.', time: 40, backdrop: 'sea',
     tick(g, b, s, t) {
       every(s, 'spear', t, cadence(g, 1.4), n => {
         const a = aimAt(g, b.x, b.y) + (n % 2 ? .25 : -.25); g.charge(b.x, b.y, '#c8f6ff', .35, 50, b);
@@ -176,7 +176,7 @@ const SEA = [
       every(s, 'current', t, cadence(g, .4), n => { const left = n % 2 === 0; shoot(g, left ? -5 : 455, 90 + ((n * 97) % Math.max(200, g.height * .45)), left ? 0 : Math.PI, 90, { kind: 'bubble', color: '#77e6ff', wave: { amp: 50, freq: 3 } }); }, .2);
       every(s, 'trident', t, cadence(g, 6), () => { big(g, b, '#9ff0ff'); g.later(.85, () => { for (const o of [-.35, 0, .35]) stack(g, b.x, b.y, dense(g, 7), aimAt(g, b.x, b.y) + o, 150, 26, { kind: 'needle', color: '#ffffff' }); impact(g, '#c8f6ff', 6, .16); }); }, 3);
     } },
-  { name: '해신의 십자', sign: '십자부', declare: '두 물길이 만날 곳에 네가 있구나.', time: 42, backdrop: 'sea',
+  { name: '해신의 십자', sign: '십자의 장', declare: '두 물길이 만날 곳에 네가 있구나.', time: 42, backdrop: 'sea',
     tick(g, b, s, t) {
       every(s, 'cross', t, cadence(g, 3.2), () => {
         const px = g.player.x, py = g.player.y;
@@ -188,7 +188,7 @@ const SEA = [
       }, .5);
       every(s, 'tide', t, cadence(g, .9), n => fan(g, b.x, b.y, dense(g, 4), 130, .3, Math.PI / 2 + Math.sin(n * .5) * .6, { kind: 'orb', color: '#77e6ff' }), 1.5);
     } },
-  { name: '대해일', sign: '해일부', declare: '파도에 난 길을 읽을 수 있느냐?', time: 45, backdrop: 'sea',
+  { name: '대해일', sign: '해일의 장', declare: '파도에 난 길을 읽을 수 있느냐?', time: 45, backdrop: 'sea',
     tick(g, b, s, t) {
       every(s, 'wave', t, cadence(g, 2.3), n => {
         const surge = n % 4 === 3, gap = 70 + ((n * 149 + 40) % 310), cnt = 19;
@@ -202,7 +202,7 @@ const SEA = [
 
 // --------------------------------------------------------------- 5 벨제뷔트
 const DEMON = [
-  { name: '다크니스', sign: '흑태양부', declare: '꺼져 가는 별을 보아라. 그것이 너희다.', time: 40, backdrop: 'abyss', anchored: true,
+  { name: '다크니스', sign: '흑태양의 장', declare: '꺼져 가는 별을 보아라. 그것이 너희다.', time: 40, backdrop: 'abyss', anchored: true,
     start(g) { g.bossMove(225, 190, 1); },
     tick(g, b, s, t) {
       every(s, 'pull', t, cadence(g, .14), n => { const a = n * 2.39996, R = 420, x = b.x + Math.cos(a) * R, y = b.y + Math.sin(a) * R * .9; if (y < -20) return;
@@ -210,14 +210,14 @@ const DEMON = [
       every(s, 'ring', t, cadence(g, 1.6), n => ring(g, b.x, b.y, dense(g, 18), 95, n * .17, { kind: 'orb', color: '#ed9bff' }), .8);
       every(s, 'eclipse', t, cadence(g, 6), () => { big(g, b, '#2a0d3a', 1, 140); g.later(1, () => { for (let k = 0; k < 3; k++) ring(g, b.x, b.y, dense(g, 26), 90 + k * 30, k * .12, { kind: k === 1 ? 'big' : 'orb', color: k === 1 ? '#6b2a8f' : '#ed9bff' }); impact(g, '#ffd6ff', 9, .25); }); }, 3);
     } },
-  { name: '멸망의 왕관', sign: '왕관부', declare: '여덟 빛이 마지막 밤을 받든다.', time: 42, backdrop: 'abyss',
+  { name: '멸망의 왕관', sign: '왕관의 장', declare: '여덟 빛이 마지막 밤을 받든다.', time: 42, backdrop: 'abyss',
     tick(g, b, s, t) {
       every(s, 'crown', t, cadence(g, 5), n => { const dir = n % 2 ? 1 : -1; big(g, b, '#ffd1ff', 1.1, 120);
         for (let i = 0; i < 8; i++) laser(g, b.x, b.y, i * TAU / 8 + n * .2, { follow: b, warn: 1.25, active: 3, width: 14, rot: dir * .31, color: i % 2 ? '#ffd1ff' : '#b66bff' });
         g.later(1.25, () => impact(g, '#ffd1ff', 8, .2)); }, .5);
       every(s, 'kn', t, cadence(g, .45), n => fan(g, b.x, b.y, dense(g, 3), 160, .2, aimAt(g, b.x, b.y) + Math.sin(n * .7) * .4, { kind: 'knife', color: '#ffffff' }), 1.6);
     } },
-  { name: '제노사이드', sign: '종말부', declare: '한 점에 모여라. 함께 스러져라.', time: 45, backdrop: 'abyss',
+  { name: '제노사이드', sign: '종말의 장', declare: '한 점에 모여라. 함께 스러져라.', time: 45, backdrop: 'abyss',
     tick(g, b, s, t) {
       every(s, 'conv', t, cadence(g, 2.2), n => {
         const cx = g.player.x, cy = g.player.y, R = 260, cnt = dense(g, 24), T = 2.1, exit = cx < 225 ? .35 : Math.PI - .35;
@@ -232,14 +232,14 @@ const DEMON = [
 
 // ------------------------------------------------------------- 6 창조신 아스테아
 const CREATOR = [
-  { name: '앱솔루트 라이트', sign: '여명부', declare: '빛이 처음 뻗던 날을 보렴.', time: 42, backdrop: 'dawn',
+  { name: '앱솔루트 라이트', sign: '여명의 장', declare: '빛이 처음 뻗던 날을 보렴.', time: 42, backdrop: 'dawn',
     tick(g, b, s, t) {
       every(s, 'dawn', t, cadence(g, 4.4), n => { big(g, b, '#fff3c8', 1, 120); const side = n % 2 ? -1 : 1, base = Math.PI / 2 + side * .9;
         for (let i = 0; i < 5; i++) laser(g, b.x, b.y, base + (i - 2) * .24, { follow: b, warn: 1.2, active: 1.9, width: 16, rot: -side * .42, color: '#fff0b8' });
         g.later(1.2, () => impact(g, '#fff8e0', 7, .22)); }, .6);
       every(s, 'stars', t, cadence(g, .62), n => ring(g, b.x, b.y, dense(g, 20), 105 + (n % 2) * 25, n * .157, { kind: 'star', color: n % 2 ? '#ffe1a3' : '#ffffff' }), 1);
     } },
-  { name: '디바인 블레이드', sign: '천검부', declare: '하늘의 검에도 길이 있단다.', time: 44, backdrop: 'dawn',
+  { name: '디바인 블레이드', sign: '천검의 장', declare: '하늘의 검에도 길이 있단다.', time: 44, backdrop: 'dawn',
     tick(g, b, s, t) {
       every(s, 'swords', t, cadence(g, 2.6), n => { const lane = 60 + ((n * 173) % 330);
         for (let x = 30; x <= 420; x += 48) { if (Math.abs(x - lane) < 56) continue; shoot(g, x, 34, Math.PI / 2, 0, { kind: 'sword', color: '#fff4cf', delay: .95, accel: 520, max: 560, life: 5 }); }
@@ -247,7 +247,7 @@ const CREATOR = [
       every(s, 'blades', t, cadence(g, 1.2), n => fan(g, b.x, b.y, dense(g, 5), 165, .16, aimAt(g, b.x, b.y), { kind: 'knife', color: '#ffe1a3' }), 1.4);
       every(s, 'judge', t, cadence(g, 7.8), () => { big(g, b, '#ffffff', 1, 120); const x = g.player.x; column(g, clampX(x), 70, { warn: 1.15, active: .6, color: '#fff0b8', style: 'holy' }); g.later(1.15, () => impact(g, '#fffbe8', 8, .25)); }, 5);
     } },
-  { name: '저지먼트', sign: '명암부', declare: '어둠에도 네가 설 자리가 있단다.', time: 48, backdrop: 'dawn',
+  { name: '저지먼트', sign: '명암의 장', declare: '어둠에도 네가 설 자리가 있단다.', time: 48, backdrop: 'dawn',
     tick(g, b, s, t) {
       every(s, 'judge', t, cadence(g, 3.1), n => { const left = n % 3 === 2 ? g.player.x < 225 : n % 2 === 0;
         cell(g, left ? 0 : 225, 0, 225, g.height, { warn: 1.3, active: .6, color: '#fff0b8', style: 'judgment' }); g.sfx('charge');
@@ -259,19 +259,19 @@ const CREATOR = [
 // ------------------------------------------------------------- 7 하모니어스
 const CANDY = ['#ff8fc0', '#fff0a8', '#a8e6ff', '#c8f5c0'];
 const HARMONY = [
-  { name: '슈가 왈츠', sign: '삼박부', declare: '스위트-! 하나 둘 셋, 빙글!', time: 40, backdrop: 'candy',
+  { name: '슈가 왈츠', sign: '세 박자의 장', declare: '스위트-! 하나 둘 셋, 빙글!', time: 40, backdrop: 'candy',
     tick(g, b, s, t) {
       every(s, 'beat', t, cadence(g, .55), n => { const k = n % 3;
         if (k === 0) { ring(g, b.x, b.y, dense(g, 18), 120, n * .1, { kind: 'heart', color: '#ff8fc0' }); g.sfx('chime'); g.fxRing(b.x, b.y, '#ffd6ea', 60, .3, 3); }
         else ring(g, b.x, b.y, dense(g, 9), 90 + k * 15, n * .1 + k * .35, { kind: 'small', color: k === 1 ? '#fff0a8' : '#a8e6ff', turn: k === 1 ? .4 : -.4 }); }, .4);
       every(s, 'twirl', t, cadence(g, 3.3), n => g.bossMove(n % 2 ? 130 : 320, 140 + (n % 3) * 20, 1.1), 1);
     } },
-  { name: '마카롱 리본', sign: '물결부', declare: '꼬아 묶으면 달콤한 매듭!', time: 42, backdrop: 'candy',
+  { name: '마카롱 리본', sign: '물결의 장', declare: '꼬아 묶으면 달콤한 매듭!', time: 42, backdrop: 'candy',
     tick(g, b, s, t) {
       every(s, 'rib', t, cadence(g, .09), () => { for (const side of [-1, 1]) shoot(g, b.x + side * 20, b.y, Math.PI / 2 + side * .15, 150, { kind: 'heart', color: side < 0 ? '#ff9cc8' : '#a8e6ff', wave: { amp: side * 160, freq: 2.4 } }); }, .4);
       every(s, 'mac', t, cadence(g, 1.9), n => shoot(g, b.x, b.y, aimAt(g, b.x, b.y) + (g.random() - .5) * .5, 85, { kind: 'big', color: CANDY[n % 4], split: { near: 110, at: 4, count: dense(g, 10), speed: 110, kind: 'heart' } }), 1);
     } },
-  { name: '스위트 하모니', sign: '화음부', declare: '간식도 별빛도 한입에 냠!', time: 45, backdrop: 'candy',
+  { name: '스위트 하모니', sign: '화음의 장', declare: '간식도 별빛도 한입에 냠!', time: 45, backdrop: 'candy',
     tick(g, b, s, t) {
       every(s, 'fount', t, cadence(g, .1), n => shoot(g, b.x, b.y, -Math.PI / 2 + Math.sin(n * .31) * 1.1, 190 + (n * 37) % 60, { kind: n % 2 ? 'star' : 'small', color: CANDY[n % 4], gravity: 110, life: 9 }), .5);
       every(s, 'rings', t, cadence(g, 1.6), n => ring(g, b.x, b.y, dense(g, 12), 100, n * .3, { kind: 'heart', color: '#ffb8d6' }), 1);
@@ -281,19 +281,19 @@ const HARMONY = [
 
 // --------------------------------------------------------- 9 에인션트소울
 const SOUL = [
-  { name: '혼령의 메아리', sign: '잔향부', declare: '한 번 더 들리는군. 그날처럼.', time: 40, backdrop: 'ember',
+  { name: '혼령의 메아리', sign: '잔향의 장', declare: '한 번 더 들리는군. 그날처럼.', time: 40, backdrop: 'ember',
     tick(g, b, s, t) {
       every(s, 'v', t, cadence(g, 1.5), () => { const a = aimAt(g, b.x, b.y), x = b.x, y = b.y, mx = 450 - x;
         fan(g, x, y, dense(g, 7), 140, .16, a, { kind: 'orb', color: '#ffc184' });
         g.later(.7, () => { g.fxGhost(mx, y, 'boss', .45, .6, 120, '#9fd0ff'); fan(g, mx, y, dense(g, 7), 140, .16, Math.PI - a, { kind: 'orb', color: '#9fd0ff', delay: .15 }); g.sfx('echo'); }); }, .4);
       every(s, 'ring', t, cadence(g, 2.2), n => { const k = n * .3, x = b.x, y = b.y; ring(g, x, y, dense(g, 16), 100, k, { kind: 'rice', color: '#ffd9b0' }); g.later(.6, () => ring(g, 450 - x, y, dense(g, 16), 100, -k, { kind: 'rice', color: '#b9dcff', delay: .1 })); }, 1.2);
     } },
-  { name: '속삭이는 나선', sign: '도깨비부', declare: '길 잃은 밤엔 저 불빛을 따랐지.', time: 42, backdrop: 'ember',
+  { name: '속삭이는 나선', sign: '도깨비불의 장', declare: '길 잃은 밤엔 저 불빛을 따랐지.', time: 42, backdrop: 'ember',
     tick(g, b, s, t) {
       every(s, 'sp', t, cadence(g, .13), n => { for (let k = 0; k < 3; k++) shoot(g, b.x, b.y, n * .29 + k * TAU / 3, 80, { kind: 'flame', color: '#ffb070', turn: .9, accel: 25, max: 170, life: 8 }); }, .3);
       every(s, 'lantern', t, cadence(g, 2.4), () => { for (const side of [-1, 1]) shoot(g, b.x + side * 60, b.y, Math.PI / 2 + side * .6, 60, { kind: 'big', color: '#ffe0a8', stopAt: .9, releaseAt: 1.45, release: 'aim', releaseSpeed: 165 }); g.sfx('whoosh'); }, 1);
     } },
-  { name: '영원의 불씨', sign: '잔불부', declare: '꺼진 줄 알았지. 나도 그랬어.', time: 45, backdrop: 'ember',
+  { name: '영원의 불씨', sign: '잔불의 장', declare: '꺼진 줄 알았지. 나도 그랬어.', time: 45, backdrop: 'ember',
     tick(g, b, s, t) {
       every(s, 'emb', t, cadence(g, .1), () => shoot(g, b.x, b.y, -Math.PI / 2 + (g.random() - .5) * 2.2, 150 + g.random() * 90, { kind: 'flame', color: g.random() < .5 ? '#ffc184' : '#ff8a5c', gravity: 95, life: 9 }), .3);
       every(s, 'rekindle', t, cadence(g, 3.2), n => { ring(g, b.x, b.y, dense(g, 20), 140, n * .2, { kind: 'orb', color: '#ffe9c4', stopAt: .8, releaseAt: 1.7, release: 'aim', releaseSpeed: 125 }); g.later(1.7, () => { g.sfx('flare'); g.shake(3); }); }, .8);
@@ -303,9 +303,9 @@ const SOUL = [
 
 const withText = (cards, texts) => cards.map((card, i) => ({ ...card, ...(texts?.[i] || {}) }));
 const EVENT_TEXT = {
-  8: [{ sign: '금린부', declare: '비늘마다 볕을 담아 두었단다.' }, { sign: '날개부', declare: '날개를 펴마. 바람을 타 보아라.' }, { sign: '일륜부', declare: '가장 귀한 볕을 네게 보여 주마.' }],
-  10: [{ sign: '지진부', declare: '좋아! 땅부터 한바탕 울려 볼까!' }, { sign: '사슬부', declare: '하하! 이 사슬, 이제 내 거다!' }, { sign: '철권부', declare: '거기! 내 주먹이 먼저 간다!' }],
-  11: [{ sign: '시계부', declare: '후아암… 열두 눈금이 잠들었네.' }, { sign: '정지부', declare: '쉼표 뒤엔 한꺼번에 읽어 줄게.' }, { sign: '회귀부', declare: '지나간 순간이 더 볼 만하겠어.' }]
+  8: [{ sign: '금비늘의 장', declare: '비늘마다 볕을 담아 두었단다.' }, { sign: '날개의 장', declare: '날개를 펴마. 바람을 타 보아라.' }, { sign: '햇살의 장', declare: '가장 귀한 볕을 네게 보여 주마.' }],
+  10: [{ sign: '지진의 장', declare: '좋아! 땅부터 한바탕 울려 볼까!' }, { sign: '사슬의 장', declare: '하하! 이 사슬, 이제 내 거다!' }, { sign: '철권의 장', declare: '거기! 내 주먹이 먼저 간다!' }],
+  11: [{ sign: '시계의 장', declare: '후아암… 열두 눈금이 잠들었네.' }, { sign: '정지의 장', declare: '쉼표 뒤엔 한꺼번에 읽어 줄게.' }, { sign: '회귀의 장', declare: '지나간 순간이 더 볼 만하겠어.' }]
 };
 
 // Order matches STAGES: 0-5 main, 6 creator, 7-11 weekly events.
