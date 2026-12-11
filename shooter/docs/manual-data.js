@@ -3,16 +3,16 @@ export const MANUAL_BALANCE = {
   "schema": 1,
   "sources": {
     "engine.js": "96632903b1526de532df73117a940c019af006413035075b8aa9ce717eb29667",
-    "arsenal.js": "8aba5f32cfe613b2c1f17f0a8cd2a9b0cc8a0968518848ee08c47cb68ce234a4",
+    "arsenal.js": "81619fc5d3b729bb146fcd8655a466c02767288f69d7a26f5997dea8b8e9d786",
     "traits.js": "36ad631105d58da38f674d8f8e6a67fb20de8fddc29940eadba88fc2cae16a15",
     "danmaku.js": "0c029f648efc3665654d386b7c32420c97d018f681179f9f8220a28bd71560f7",
     "waves.js": "9e31cb701b09b5a787ca26d9f71b7f1dcd9a3bff64b3982380e5630b044716fe",
     "spells.js": "8277f444e2b086d6efcb1d5630eb924a0f3aac91f378b15f9bc88c974b33cdab",
     "spells-event.js": "4704a3cbf26e95618316d9a95e7697960cc30754253b93477d288c187d7bac14",
-    "content.js": "fd750e04187dbc2ea0d7e31ad313bfd664d022d5cc4361b0eab1f6f3eb51beaa",
+    "content.js": "416ea96f785d753bd608d5cedf95635e365e242b244690a2a0ade278f5776625",
     "meta.js": "db32976eb6fc23eb80672e851440469ffe036174ff8c6f50fb254edf2b7c7e05",
     "docs/generate-manual.mjs": "f0175a5904846c43cabf0dbf625de3f4b286d72dc1084fd9dd61c016a113d136",
-    "docs/manual-content.js": "5141dc5aa2d2dc95ab32021c86f2fb0f94454c229369fb05a02f09a67a236d22"
+    "docs/manual-content.js": "faeb0ac7f0ff3ce84f648b44a06d8398a6d7a90a40a6a15876e25517a8739104"
   },
   "fixture": {
     "hz": 60,
@@ -564,11 +564,11 @@ export const MANUAL_BALANCE = {
         {
           "id": "stillhand",
           "dps": {
-            "1": 307.5,
-            "3": 430.5,
-            "5": 553.5
+            "1": 405,
+            "3": 567,
+            "5": 729
           },
-          "closeDps": 172.2
+          "closeDps": 226.8
         },
         {
           "id": "orbit",

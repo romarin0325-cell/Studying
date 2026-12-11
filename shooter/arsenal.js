@@ -22,7 +22,7 @@ export const WEAPON_COEF = {
   nightstar: .94, seed: .89, field: .69,
   promise: 2.035,
   haven: 1.9, havenField: 2.2,
-  stillhand: 4.1,
+  stillhand: 5.4,
   darkglass: 8.3
 };
 const C = WEAPON_COEF;
@@ -195,12 +195,12 @@ const WEAPONS = {
   haven(g, p, d) { p.fire = .42; g.shot(0, d * C.haven, 'promise', { r: 16, homing: true, speed: 560, zone: true, zoneDamage: d * C.havenField, zoneRadius: g.power === 5 ? 110 : 100, fuse: 1, zoneKind: 'haven' }); },
   // Stopped second hands: each hand flies a short way and freezes in the air.
   // Every STILL_BEAT seconds the clock ticks and every frozen hand runs forward
-  // at once. Moving paints a wall, standing still stacks a column; a frozen
-  // hand also stops the first enemy bullet that touches it.
+  // at once. Moving paints a wall, standing still stacks a column. It does not
+  // block bullets: the delay is the risk, the volley is the reward.
   stillhand(g, p, d, ws) {
     p.fire = .15; ws.k = (ws.k || 0) + 1;
     const side = ws.k % 2 ? 1 : -1, reach = 30 + (ws.k % 5) * 30;
-    g.shot(0, d * C.stillhand, 'timehand', { x: p.x + side * 9, r: 11, pierce: true, speed: 1150, stopY: Math.max(24, p.y - 26 - reach), guard: 1, life: 99 });
+    g.shot(0, d * C.stillhand, 'timehand', { x: p.x + side * 9, r: 11, pierce: true, speed: 1150, stopY: Math.max(24, p.y - 26 - reach), life: 99 });
     return 'quiet';
   },
   orbit(g, p) { p.fire = .12; return false; }
@@ -214,14 +214,6 @@ function tickStillHands(g, ws, dt) {
     for (const e of g.enemies) {
       if (e.hp <= 0 || e.boss || e.miniboss || (e.haltCd || 0) > g.totalTime || Math.hypot(e.x - s.x, e.y - s.y) > s.r + e.r) continue;
       e.halt = STILL_HALT; e.haltCd = g.totalTime + 2.5; g.fxRing(e.x, e.y, '#f6c2f2', e.r + 10, .3, 2);
-    }
-    if (!(s.guard > 0)) continue;
-    for (const b of g.bullets) {
-      if (b.dead) continue;
-      const dx = b.x - s.x, dy = b.y - s.y, r = s.r + (b.r || 4);
-      if (dx * dx + dy * dy > r * r) continue;
-      b.dead = true; s.guard--; g.turnToStar(b, '#f6c2f2', 0, -30); g.stats.cancelled++; g.emit('cancel', { count: 1 });
-      break;
     }
   }
   ws.beat = (ws.beat ?? STILL_BEAT / 2) - dt; // the first tick comes sooner

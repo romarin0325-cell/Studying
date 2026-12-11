@@ -37,7 +37,7 @@ HEROES.push(
     { id: 'haven', name: '우리의 작은 집', tag: '영역 · 집중형', description: '빛이 적에게 날아가 닿은 곳에 작은 안식처를 세워 계속 피해를 줘요.', power: 5, reach: 4 }
   ] },
   { id: 'time', name: '시간의마술사', hidden: true, lifeBonus: 1, title: '열두 시에 남겨진 소망', en: 'THE TIME MAGICIAN', color: '#efa5ed', shadow: '#875397', sigil: '◷', quote: '이번에는… 다른 결말일 수 있을까.', description: '멈춰 세운 시간의 바늘과 멈춘 궤도로 전장을 다시 쓰는 수호자.', bomb: '다크신데렐라', bombInfo: '약한 전체 공격 뒤 10초간 검은 유리탄을 쏘는 모습으로 변해요. 무적은 처음 2초예요.', weapons: [
-    { id: 'stillhand', name: '멈춘 초침', tag: '시계침 · 지연형', description: '쏜 초침이 공중에 멈춰 쌓이다가, 3초마다 째깍 하고 한꺼번에 날아가요. 멈춘 초침은 닿은 적탄을 하나씩 막아요.', power: 5, reach: 4 },
+    { id: 'stillhand', name: '멈춘 초침', tag: '시계침 · 지연형', description: '쏜 초침이 공중에 멈춰 쌓이다가, 3초마다 째깍 하고 한꺼번에 날아가요. 멈춘 초침에 닿은 적은 잠깐 멈춰요.', power: 5, reach: 4 },
     { id: 'orbit', name: '멈춰 버린 내일', tag: '회전 · 근접형', description: '전방을 넓게 도는 두 시계가 큰 피해를 주고, 초침이 움직일 때마다 닿은 탄을 지워요.', power: 5, reach: 3 }
   ] }
 );
