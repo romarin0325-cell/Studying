@@ -28,7 +28,7 @@ let chosenChallenge = false;
 let chosenRandom = preferences.random === true;
 let runRewardDate;
 const sortieScroll={top:0,roster:0};
-let renderErrors = 0;
+let blindFrames = 0, frameError = null;
 function costumeIndex(hero) { const costume=costumeForHero(profile,hero);return costume?COSTUMES.findIndex(item=>item.id===costume.id):-1; }
 function heroArtUrl(hero) { const index=costumeIndex(hero);return index<0?art.urls.heroes[hero]:art.urls.costumes[index]; }
 function bombDetails(index,active=false) {
@@ -233,6 +233,7 @@ function renderHud() {
     else { bonus.textContent = `BONUS ${(Math.round((4000 + game.stageIndex * 700 + remaining * 160) / 10) * 10).toLocaleString()}`; bonus.classList.remove('failed'); }
   }
 }
+const BLIND_LIMIT = 3;
 function frame(now) {
   if (!game || paused) return;
   const delta = last ? Math.min((now - last) / 1000, .1) : 1 / 60; last = now;
@@ -244,21 +245,28 @@ function frame(now) {
     const rate = (keys.has('Shift') ? 160 : 390)*speedScale, norm = x && y ? Math.SQRT1_2 : 1;
     game.move(game.player.x + x * rate * delta * norm, game.player.y + y * rate * delta * norm);
   }
-  accumulator += delta; let ticks = 0;
-  while (accumulator >= 1 / 60 && ticks++ < 5) { game.update(1 / 60); accumulator -= 1 / 60; }
-  if (ticks >= 5) accumulator = 0;
-  audio.setFrozen?.(game.timeStop > 0);
-  // A drawing mistake must never freeze a run: report it and keep flying.
-  try { renderer.render(game, delta); } catch (error) { if (!renderErrors++) console.error(error); }
-  hudTimer += delta;
-  if (hudTimer >= .085) { renderHud(); hudTimer = 0; }
+  // The renderer skips a broken decoration by itself. But nobody should be hit by something they
+  // cannot see, so when a threat stays undrawn (or the frame itself fails) the run stops and says so.
+  try {
+    accumulator += delta; let ticks = 0;
+    while (accumulator >= 1 / 60 && ticks++ < 5) { game.update(1 / 60); accumulator -= 1 / 60; }
+    if (ticks >= 5) accumulator = 0;
+    audio.setFrozen?.(game.timeStop > 0);
+    blindFrames = renderer.render(game, delta) ? 0 : blindFrames + 1;
+    hudTimer += delta;
+    if (hudTimer >= .085) { renderHud(); hudTimer = 0; }
+  } catch (error) {
+    if (frameError !== error.message) { frameError = error.message; console.error(error); }
+    blindFrames = BLIND_LIMIT;
+  }
+  if (blindFrames >= BLIND_LIMIT) { blindFrames = 0; pauseGame('blind'); }
   renderer.observeFrame(delta);
   if (!paused && !game.finished && game.phase !== 'quiz') raf = requestAnimationFrame(frame);
 }
-function pauseGame() {
+function pauseGame(reason) {
   if (!game || game.finished || game.phase === 'quiz' || paused) return;
   paused = true; cancelAnimationFrame(raf); audio.pause(); keys.clear(); pointer = null; bombPointerId = null; hideAnnouncement();
-  setModal(`<span class="small-caps">A MOMENT BETWEEN STARS</span><h2>잠시, 숨 고르기</h2><p class="intro-copy">${game.stage.name}<br>별들은 여기서 기다리고 있어요.</p><button class="primary" id="resume">계속 날아가기</button>${game.challenge?'<button class="secondary" id="pause-artifacts">현재 적용 유물</button>':''}<button class="secondary" id="restart">${game.challenge?'챌린지':'던전'} 처음부터 다시 시작</button><button class="secondary" id="return">출격 화면으로</button><p class="tiny-note">${game.challenge?'다시 시작하면 마도제국부터 시작하며 이번에 얻은 유물은 사라져요.':'다시 시작하면 현재 던전의 1스테이지를 생명·화력·점수 초기 상태로 플레이해요.'}</p>`);
+  setModal(`<span class="small-caps">A MOMENT BETWEEN STARS</span>${reason==='blind'?'<h2>게임을 멈췄어요</h2><p class="intro-copy">화면을 제대로 그리지 못했어요.<br>계속해도 다시 멈추면 출격 화면으로 나가 주세요.</p>':`<h2>잠시, 숨 고르기</h2><p class="intro-copy">${game.stage.name}<br>별들은 여기서 기다리고 있어요.</p>`}<button class="primary" id="resume">계속 날아가기</button>${game.challenge?'<button class="secondary" id="pause-artifacts">현재 적용 유물</button>':''}<button class="secondary" id="restart">${game.challenge?'챌린지':'던전'} 처음부터 다시 시작</button><button class="secondary" id="return">출격 화면으로</button><p class="tiny-note">${game.challenge?'다시 시작하면 마도제국부터 시작하며 이번에 얻은 유물은 사라져요.':'다시 시작하면 현재 던전의 1스테이지를 생명·화력·점수 초기 상태로 플레이해요.'}</p>`);
   if($('pause-artifacts'))$('pause-artifacts').onclick=()=>menus.runArtifacts(game,()=>{paused=false;pauseGame();});
   $('resume').onclick = resumeGame; $('restart').onclick = () => startGame(game.stageIndex); $('return').onclick = showSortie;
 }
@@ -363,7 +371,7 @@ Object.defineProperty(globalThis, 'astralDiagnostics', { get() { return {
   paused, score: game?.score || 0, power: game?.power || 0, bombs: game?.bombs ?? 0, lives: game?.player.lives ?? 0, maxLife:game?.maxLife, room:game?.room, difficulty, reviveUsed:game?.reviveUsed, maskUses:game?.maskUses,
   player: game ? { x: game.player.x, y: game.player.y } : null, bullets: game?.bullets.length || 0,
   frames: frameSamples.length, fps: frameSamples.length ? Math.round(frameSamples.length / frameSamples.reduce((a, b) => a + b, 0)) : 0,
-  quality: renderer?.quality, stats: game ? { ...game.stats } : null, storageAvailable, audioState: audio.context?.state || 'idle'
+  quality: renderer?.quality, renderFaults: renderer ? [...renderer.faults.keys()] : [], stats: game ? { ...game.stats } : null, storageAvailable, audioState: audio.context?.state || 'idle'
 }; } });
 async function boot() { try {
   art = await loadArt(); renderer = new Renderer(world, art);menus=new CampaignUI({profile,save,setModal,closeModal,toast,art,onLibraryClose:()=>{closeModal();showSortie();}}); $('loading').hidden = true; showSortie();

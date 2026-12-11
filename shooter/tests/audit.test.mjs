@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { Game } from '../engine.js';
 import { SENTINEL_SPELLS } from '../spells.js';
 import { shoot, laser, stepBullet } from '../danmaku.js';
+import { cutBullets } from '../arsenal.js';
 import { startCard, waitForCard } from './helpers.mjs';
 
 // Holes found by the read-only audit of 2026-12-11. Each test fails on the code it was found in.
@@ -10,7 +11,8 @@ const DT = 1 / 60;
 
 test('a card whose time is up pays nothing for brushing bullets or collecting their stars', () => {
   const g = startCard(Game, { stage: 0 }, 2), p = g.player;
-  const gain = () => { const before = g.score; g.brush(); g.cancels = [{ x: p.x, y: p.y, vx: 0, vy: 0, age: 1, value: 10, color: '#fff' }]; g.updatePickups(DT); return g.score - before; };
+  const collect = () => { for (const s of g.cancels) Object.assign(s, { x: p.x, y: p.y, age: 1 }); g.updatePickups(DT); };
+  const gain = () => { const before = g.score; g.brush(); g.bullets = [{ x: 100, y: 100, color: '#fff' }]; cutBullets(g, 100, 100, 20); collect(); return g.score - before; };
   assert.ok(gain() > 0);
   g.boss.cardTime = 999; assert.equal(g.overtime, true); assert.equal(gain(), 0);
   assert.ok(g.graze >= 2, 'brushing still counts for traits and relics');
@@ -62,4 +64,47 @@ test('warming a diver with the sun lance does not break its dive', () => {
 test('brushing a beam counts for the glass slipper like brushing a bullet', () => {
   const g = startCard(Game, { stage: 0, artifacts: ['slipper'] }, 0);
   g.player.barrier = false; g.graze = 19; g.brush(); assert.ok(g.player.barrier);
+});
+
+// Found by the review of PR 733.
+const fight = (options = {}) => {
+  const g = new Game({ stage: 0, height: 900, seed: 41, ...options });
+  g.startStage(g.stageIndex, 2); g.spawnBoss(); g.phase = 'boss'; g.boss.y = 150; g.player.fire = 1e9; g.player.invincible = 1e9;
+  return g;
+};
+
+test('a chilled boss cannot be hurt while it is still declaring its card', () => {
+  for (const chill of [g => { g.frostTime = 1; }, g => { g.boss.slow = 1; }]) {
+    const g = fight(); g.declareCard(0);
+    let dealt = 0;
+    for (let i = 0; i < 400 && !g.boss.started; i++) { chill(g); g.update(DT); if (!g.boss.started) dealt += g.damage(g.boss, 10, g.boss.x, g.boss.y); }
+    assert.equal(g.boss.started, true); assert.equal(dealt, 0); assert.equal(g.boss.hp, g.boss.maxHp);
+    assert.ok(g.damage(g.boss, 10, g.boss.x, g.boss.y) > 0, 'and can be hurt once it starts');
+  }
+});
+
+test('the boss is guarded from the first frame of the fight', () => {
+  const g = new Game({ stage: 0, height: 900, seed: 41 });
+  g.startStage(0, 2); g.player.fire = 1e9; g.player.invincible = 1e9; g.spawnBoss();
+  let dealt = 0; g.fire = () => { if (!g.boss.started) dealt += g.damage(g.boss, 10, g.boss.x, g.boss.y); }; // a shot that lands inside the frame itself
+  for (let i = 0; i < 900 && !g.boss.started; i++) g.update(DT);
+  assert.equal(dealt, 0);
+  assert.equal(g.boss.started, true);
+});
+
+test('bullets cleared after the time is up are worth nothing, even when the boss falls', () => {
+  const worth = (card, late) => {
+    const g = startCard(Game, { stage: 0 }, card); g.boss.invuln = 0; g.bullets = [{ x: 100, y: 100, r: 4, color: '#fff' }]; g.cancels = [];
+    if (late) g.boss.cardTime = 999;
+    if (late && card < 2) g.breakCard('timeout'); else g.damage(g.boss, 1e9, g.boss.x, g.boss.y);
+    assert.equal(g.cancels.length, 1); return g.cancels[0].value;
+  };
+  assert.deepEqual([worth(2, false), worth(2, true), worth(0, false), worth(0, true)], [10, 0, 10, 0]);
+});
+
+test('a bullet that was already cut does not turn into a second star', () => {
+  const g = startCard(Game, { stage: 0 }, 0); g.cancels = []; g.stats.cancelled = 0;
+  g.bullets = [{ x: 200, y: 200, r: 4, color: '#fff' }];
+  cutBullets(g, 200, 200, 60); g.cancelBullets(true);
+  assert.equal(g.cancels.length, 1); assert.equal(g.stats.cancelled, 1);
 });

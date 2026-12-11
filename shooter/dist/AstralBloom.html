@@ -1561,7 +1561,7 @@ function cutBullets(g, x, y, radius, color = '#ffffff') {
   for (const b of g.bullets) {
     if (b.dead || Math.hypot(b.x - x, b.y - y) > radius) continue;
     b.dead = true; n++;
-    if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: (g.fxRandom() - .5) * 50, vy: -30 - g.fxRandom() * 40, age: 0, color: b.color || color, value: 10 });
+    g.turnToStar(b, b.color || color, (g.fxRandom() - .5) * 50, -30 - g.fxRandom() * 40);
   }
   if (n) { g.stats.cancelled += n; g.emit('cancel', { count: n }); }
   return n;
@@ -1627,7 +1627,7 @@ const WEAPONS = {
     }
     // Her guard: bullets in front of her are cut on every swing.
     const before = g.bullets.length; let cut = 0;
-    for (const b of g.bullets) if (!b.dead && b.y < p.y && Math.hypot(b.x - p.x, b.y - p.y) < reach * .6) { b.dead = true; cut++; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: (g.fxRandom() - .5) * 60, vy: -40, age: 0, color: '#cdb5ff', value: 10 }); }
+    for (const b of g.bullets) if (!b.dead && b.y < p.y && Math.hypot(b.x - p.x, b.y - p.y) < reach * .6) { b.dead = true; cut++; g.turnToStar(b, '#cdb5ff', (g.fxRandom() - .5) * 60, -40); }
     if (cut) { g.stats.cancelled += cut; g.emit('cancel', { count: cut }); }
     void before;
     g.shot(0, d * C.moon, 'moon', { vx: 0, vy: -470, r: 15 });
@@ -1861,7 +1861,7 @@ function updateHeroBomb(g, dt) {
     if (q < 1) {
       for (const e of everyone(g)) if (!st.hit.has(e) && Math.abs(e.y - y) < 70 + e.r) { st.hit.add(e); bombHit(g, e, spec.sweep, '#ffb27e'); e.burnT = 1.6; e.burnTick = .2; g.fxExplosion(e.x, e.y, 90, '#ff9a55'); }
       const keep = [];
-      for (const b of g.bullets) { if (Math.abs(b.y - y) < 80) { b.dead = true; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -40, age: 0, color: '#ffb27e', value: 10 }); } else keep.push(b); }
+      for (const b of g.bullets) { if (Math.abs(b.y - y) >= 80) keep.push(b); else if (!b.dead) { b.dead = true; g.turnToStar(b, '#ffb27e', 0, -40); } }
       g.bullets = keep;
     }
     for (const e of everyone(g)) if (e.burnT > 0) { e.burnT -= dt; e.burnTick -= dt; if (e.burnTick <= 0) { e.burnTick += .2; bombHit(g, e, spec.burn, '#ffcf9a', false); g.fxSpark(e.x, e.y, '#ffb27e', 3, .8, -Math.PI / 2); } }
@@ -1872,7 +1872,7 @@ function updateHeroBomb(g, dt) {
     if ((st.tick = (st.tick ?? 0) - dt) <= 0) {
       st.tick += .25;
       for (const e of everyone(g)) if (Math.abs(e.x - st.pillarX) < 60 + e.r) { bombHit(g, e, spec.pillar, '#fff1c8', false); g.fxSpark(e.x, e.y, '#fff7d8', 4, 1, -Math.PI / 2); }
-      for (const b of g.bullets) if (!b.dead && Math.abs(b.x - st.pillarX) < 64) { b.dead = true; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -30, age: 0, color: '#fff1c8', value: 10 }); }
+      for (const b of g.bullets) if (!b.dead && Math.abs(b.x - st.pillarX) < 64) { b.dead = true; g.turnToStar(b, '#fff1c8', 0, -30); }
     }
     if (!st.final && t >= 2.85) { st.final = true; g.flashScreen('#fffbe8', .6); g.shake(9); g.sfx('boom'); g.cancelBullets(true); for (const e of everyone(g)) bombHit(g, e, spec.finale, '#fff1c8'); }
   }
@@ -3449,16 +3449,22 @@ class Game {
     if (type === 'life' && (this.artifacts.has('cursedsword') || this.random() >= RECOVERY_DROP_RATE)) return;
     this.add('pickups', { x, y, type, age: 0, vx: (this.random() - .5) * 45 }, LIMITS.pickups);
   }
+  // A bullet becomes one score star. What it is worth is settled here, not when it is collected.
+  turnToStar(b, color = b.color, vx = (this.fxRandom() - .5) * 60, vy = -40 - this.fxRandom() * 60) {
+    if (this.cancels.length >= 320) return false;
+    this.cancels.push({ x: b.x, y: b.y, vx, vy, age: 0, color, value: this.overtime ? 0 : 10 });
+    return true;
+  }
   // Bullets either vanish (player hit) or turn into score stars that fly home.
   cancelBullets(toStars = true, area = null) {
-    const keep = [];
+    const keep = []; let removed = 0;
     for (const b of this.bullets) {
+      if (b.dead) continue; // cut earlier in this frame: it already had its star
       if (area && Math.hypot(b.x - area.x, b.y - area.y) > area.radius) { keep.push(b); continue; }
-      b.dead = true;
-      if (toStars && this.cancels.length < 320) this.cancels.push({ x: b.x, y: b.y, vx: (this.fxRandom() - .5) * 60, vy: -40 - this.fxRandom() * 60, age: 0, color: b.color, value: 10 });
-      else if (this.fxRandom() < .3) this.fxSpark(b.x, b.y, b.color, 1, .5);
+      b.dead = true; removed++;
+      if (toStars && this.turnToStar(b)) continue;
+      if (this.fxRandom() < .3) this.fxSpark(b.x, b.y, b.color, 1, .5);
     }
-    const removed = this.bullets.length - keep.length;
     this.bullets = keep; this.stats.cancelled += toStars ? removed : 0;
     if (toStars && removed) this.emit('cancel', { count: removed });
     return removed;
@@ -3607,6 +3613,8 @@ class Game {
   bossAttack(dt) {
     const b = this.boss; if (!b || b.hp <= 0) return;
     this.bossClock += dt;
+    // The declaration runs on the boss's own clock, which a chill slows; its guard lasts until the card really starts.
+    if (!b.started) b.invuln = Math.max(b.invuln, .1);
     if (b.card < 0) {
       if (this.bossClock >= (b.declareAt ?? 0)) this.declareCard(b.nextCard || 0);
       return;
@@ -3740,7 +3748,7 @@ class Game {
         else if (!this.enemies.some(e=>e.miniboss && e.hp>0)) this.clearRoom();
       }
     }
-    if (this.phase === 'warning' && this.phaseTime > 3) { this.phase = 'boss'; this.phaseTime = 0; this.boss.declareAt = this.bossClock; this.emit('bossStart'); }
+    if (this.phase === 'warning' && this.phaseTime > 3) { this.phase = 'boss'; this.phaseTime = 0; this.boss.declareAt = this.bossClock; this.boss.invuln = .1; this.emit('bossStart'); }
     if (this.phase === 'boss') this.bossElapsed += dt;
     if (['wave', 'boss'].includes(this.phase)) this.fire(dt);
     const frozen = this.timeStop > 0;
@@ -3860,11 +3868,12 @@ class Game {
     }
     this.shots = this.shots.filter(s => s.life > 0 && s.y > -90 && s.y < this.height + 40 && s.x > -90 && s.x < 540);
   }
-  // Refusing to finish a fight pays nothing: no points for bullets once its time is up.
+  // Refusing to finish a fight pays nothing: no points for bullets once its time is up,
+  // not even for the ones the final blow clears away.
   get overtime() {
     const b = this.boss;
-    if (this.phase === 'boss' && b && b.card >= 0) return b.cardTime >= (this.stageSpells[b.card]?.time ?? SPELL_TIME);
-    return this.phase === 'wave' && this.enemies.some(e => e.miniboss && e.hp > 0 && e.age > 45);
+    if (b && b.card >= 0) return b.cardTime >= (this.stageSpells[b.card]?.time ?? SPELL_TIME);
+    return this.phase === 'wave' && this.enemies.some(e => e.miniboss && e.age > 45);
   }
   // Brushing past a bullet or a beam.
   brush() {
@@ -3885,7 +3894,7 @@ class Game {
         this.emit('graze');
       }
       if(this.finished)return;
-      if (this.weapon === 'petal' && this.ws.ward > 0 && d < this.ws.wardRadius) { b.dead = true; this.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -30, age: 0, color: '#f7dfaa', value: 10 }); }
+      if (this.weapon === 'petal' && this.ws.ward > 0 && d < this.ws.wardRadius) { b.dead = true; this.turnToStar(b, '#f7dfaa', 0, -30); }
     }
     this.bullets = this.bullets.filter(b => !b.dead && b.age < (b.life ?? 14) && b.y < this.height + 40 && b.y > -160 && b.x > -90 && b.x < 540);
     this.stats.maxBullets = Math.max(this.stats.maxBullets, this.bullets.length);
@@ -3935,7 +3944,7 @@ class Game {
       if (s.age < .28) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 120 * dt; continue; }
       const dx = p.x - s.x, dy = p.y - s.y, d = Math.max(1, Math.hypot(dx, dy)), speed = 380 + s.age * 900;
       s.x += dx / d * Math.min(d, speed * dt); s.y += dy / d * Math.min(d, speed * dt);
-      if (d < 18) { s.dead = true; collected++; if (!this.overtime) this.score += s.value * this.multiplier * (this.artifacts.has('goldcoin') ? 2 : 1); }
+      if (d < 18) { s.dead = true; collected++; this.score += s.value * this.multiplier * (this.artifacts.has('goldcoin') ? 2 : 1); }
     }
     if (collected) { this.cancels = this.cancels.filter(s => !s.dead); this.emit('starCollect', { count: collected }); }
   }
@@ -4069,6 +4078,7 @@ class Renderer {
     this.spellFade = 0; this.spellKey = null; this.trail = []; this.trailClock = 0; this.cutin = null; this.declareCut = null; this.hurt = 0; this.warnBanner = 0; this.breakFx = null; this.lightTrails = [[], []];
     this.motes = Array.from({ length: 40 }, (_, i) => ({ x: hash(i) * 450, y: hash(i + 50) * 1100, r: .6 + hash(i + 9) * 1.6, speed: 14 + hash(i + 3) * 30 }));
     this.streaks = Array.from({ length: 22 }, (_, i) => ({ x: hash(i + 200) * 450, y: hash(i + 300) * 1300, len: 50 + hash(i + 400) * 120, speed: 700 + hash(i + 500) * 900, w: .6 + hash(i + 600) * 1.3 }));
+    this.faults = new Map();
     this.resize();
   }
   resize() {
@@ -4166,41 +4176,64 @@ class Renderer {
   }
 
   // ------------------------------------------------------------ frame
+  // Draws one frame, layer by layer. A layer that breaks is skipped and the rest are still
+  // drawn, so a faulty decoration cannot take the bullets off the screen. Returns false when
+  // something the player must see to survive is missing (the game pauses on that).
   render(g, dt = 1 / 60) {
     const c = this.c, h = this.height, t = g.totalTime;
+    let whole = true;
+    const layer = (name, draw, vital = false) => {
+      try { draw(); } catch (error) {
+        if (!this.faults.has(name)) { this.faults.set(name, error); console.error(`drawing ${name} failed`, error); }
+        if (vital) whole = false;
+        for (let i = 0; i < 24; i++) c.restore(); // drop whatever it left half done: clips, rotations, blend modes
+        open();
+      }
+    };
+    const amp = Math.min(18, g.cam.shake || 0), k = Math.floor(t * 60);
+    const open = () => {
+      c.setTransform(this.scaleX, 0, 0, this.scaleY, 0, 0);
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.setLineDash([]);
+      c.save();
+      if (amp > .05) c.translate((hash(k) * 2 - 1) * amp, (hash(k + 7.3) * 2 - 1) * amp * .65);
+    };
     c.setTransform(this.scaleX, 0, 0, this.scaleY, 0, 0);
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     c.fillStyle = '#070d1b'; c.fillRect(0, 0, 450, h);
     this.hurt = Math.max(0, this.hurt - dt * 1.8); this.warnBanner = Math.max(0, this.warnBanner - dt);
     if (g.phase !== 'warning') this.warnBanner = Math.min(this.warnBanner, .3);
-    c.save();
-    const amp = Math.min(18, g.cam.shake || 0);
-    if (amp > .05) { const k = Math.floor(t * 60); c.translate((hash(k) * 2 - 1) * amp, (hash(k + 7.3) * 2 - 1) * amp * .65); }
-    this.drawWorld(g, t);
-    this.drawSpellField(g, t, dt);
-    this.drawHazards(g, t);
-    this.drawZones(g, t);
-    this.drawSights(g, t);
-    this.drawEnemies(g, t);
-    this.drawPickups(g, t);
+    open();
+    layer('world', () => this.drawWorld(g, t));
+    layer('spell field', () => this.drawSpellField(g, t, dt));
+    layer('hazards', () => this.drawHazards(g, t), true);
+    layer('zones', () => this.drawZones(g, t));
+    layer('sights', () => this.drawSights(g, t));
+    layer('enemies', () => this.drawEnemies(g, t), true);
+    layer('pickups', () => this.drawPickups(g, t));
+    layer('shots', () => this.drawShots(g, t));
+    const effects = back => { for (const f of g.effects) layer(`effect ${f.type}`, () => this.drawEffect(f, g, t, back), f.type === 'detonation'); }; // only a detonation hurts
+    effects(true);
+    layer('blasts', () => this.drawBlasts(g, t));
+    layer('stars', () => this.drawCancels(g, t));
+    layer('trait', () => this.drawTrait(g, t));
+    layer('player', () => this.drawPlayer(g, t, dt), true);
+    effects(false);
+    layer('ultimate', () => this.drawBomb(g, t));
+    layer('beams', () => this.drawLasers(g, t), true);
+    layer('bullets', () => this.drawBullets(g, t), true);
+    layer('sparks', () => this.drawSparks(g));
+    layer('numbers', () => this.drawPopups(g));
+    c.restore();
+    layer('overlays', () => this.drawOverlays(g, t, dt));
+    return whole;
+  }
+  drawShots(g, t) {
+    const c = this.c;
     c.globalCompositeOperation = 'lighter';
     if (g.weapon === 'orbit' && (g.bombTime <= 0 || !g.usesHeroBomb)) for (const orb of g.orbitCenters()) { c.globalCompositeOperation = 'source-over'; this.sprite(this.art.sigil, orb.x, orb.y, 100.8, -t * 2, 1, .8); c.globalCompositeOperation = 'lighter'; }
     this.drawSunBeam(g, t);
     for (const s of g.shots) this.drawShot(s, g, t);
     c.globalCompositeOperation = 'source-over';
-    for (const f of g.effects) this.drawEffect(f, g, t, true);
-    this.drawBlasts(g, t);
-    this.drawCancels(g, t);
-    this.drawTrait(g, t);
-    this.drawPlayer(g, t, dt);
-    for (const f of g.effects) this.drawEffect(f, g, t, false);
-    this.drawBomb(g, t);
-    this.drawLasers(g, t);
-    this.drawBullets(g, t);
-    this.drawSparks(g);
-    this.drawPopups(g);
-    c.restore();
-    this.drawOverlays(g, t, dt);
   }
 
   // ------------------------------------------------------------ world and spell fields
@@ -4419,8 +4452,8 @@ class Renderer {
     if (!g.cancels.length) return;
     const c = this.c; c.globalCompositeOperation = 'lighter';
     for (const s of g.cancels) {
-      const size = s.age < .28 ? 18 : 12; c.globalAlpha = .9; c.drawImage(this.glow('#ffd86b'), s.x - size / 2, s.y - size / 2, size, size);
-      c.fillStyle = '#fff6cf'; star(c, s.x, s.y, 4, 4, s.age * 6); c.fill();
+      const size = s.age < .28 ? 18 : 12; c.globalAlpha = .9; c.drawImage(this.glow(s.value ? '#ffd86b' : '#6d7690'), s.x - size / 2, s.y - size / 2, size, size);
+      c.fillStyle = s.value ? '#fff6cf' : '#8d95ab'; // grey: the card's time was up star(c, s.x, s.y, 4, 4, s.age * 6); c.fill();
     }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
   }
@@ -6061,7 +6094,7 @@ let chosenChallenge = false;
 let chosenRandom = preferences.random === true;
 let runRewardDate;
 const sortieScroll={top:0,roster:0};
-let renderErrors = 0;
+let blindFrames = 0, frameError = null;
 function costumeIndex(hero) { const costume=costumeForHero(profile,hero);return costume?COSTUMES.findIndex(item=>item.id===costume.id):-1; }
 function heroArtUrl(hero) { const index=costumeIndex(hero);return index<0?art.urls.heroes[hero]:art.urls.costumes[index]; }
 function bombDetails(index,active=false) {
@@ -6266,6 +6299,7 @@ function renderHud() {
     else { bonus.textContent = `BONUS ${(Math.round((4000 + game.stageIndex * 700 + remaining * 160) / 10) * 10).toLocaleString()}`; bonus.classList.remove('failed'); }
   }
 }
+const BLIND_LIMIT = 3;
 function frame(now) {
   if (!game || paused) return;
   const delta = last ? Math.min((now - last) / 1000, .1) : 1 / 60; last = now;
@@ -6277,21 +6311,28 @@ function frame(now) {
     const rate = (keys.has('Shift') ? 160 : 390)*speedScale, norm = x && y ? Math.SQRT1_2 : 1;
     game.move(game.player.x + x * rate * delta * norm, game.player.y + y * rate * delta * norm);
   }
-  accumulator += delta; let ticks = 0;
-  while (accumulator >= 1 / 60 && ticks++ < 5) { game.update(1 / 60); accumulator -= 1 / 60; }
-  if (ticks >= 5) accumulator = 0;
-  audio.setFrozen?.(game.timeStop > 0);
-  // A drawing mistake must never freeze a run: report it and keep flying.
-  try { renderer.render(game, delta); } catch (error) { if (!renderErrors++) console.error(error); }
-  hudTimer += delta;
-  if (hudTimer >= .085) { renderHud(); hudTimer = 0; }
+  // The renderer skips a broken decoration by itself. But nobody should be hit by something they
+  // cannot see, so when a threat stays undrawn (or the frame itself fails) the run stops and says so.
+  try {
+    accumulator += delta; let ticks = 0;
+    while (accumulator >= 1 / 60 && ticks++ < 5) { game.update(1 / 60); accumulator -= 1 / 60; }
+    if (ticks >= 5) accumulator = 0;
+    audio.setFrozen?.(game.timeStop > 0);
+    blindFrames = renderer.render(game, delta) ? 0 : blindFrames + 1;
+    hudTimer += delta;
+    if (hudTimer >= .085) { renderHud(); hudTimer = 0; }
+  } catch (error) {
+    if (frameError !== error.message) { frameError = error.message; console.error(error); }
+    blindFrames = BLIND_LIMIT;
+  }
+  if (blindFrames >= BLIND_LIMIT) { blindFrames = 0; pauseGame('blind'); }
   renderer.observeFrame(delta);
   if (!paused && !game.finished && game.phase !== 'quiz') raf = requestAnimationFrame(frame);
 }
-function pauseGame() {
+function pauseGame(reason) {
   if (!game || game.finished || game.phase === 'quiz' || paused) return;
   paused = true; cancelAnimationFrame(raf); audio.pause(); keys.clear(); pointer = null; bombPointerId = null; hideAnnouncement();
-  setModal(`<span class="small-caps">A MOMENT BETWEEN STARS</span><h2>잠시, 숨 고르기</h2><p class="intro-copy">${game.stage.name}<br>별들은 여기서 기다리고 있어요.</p><button class="primary" id="resume">계속 날아가기</button>${game.challenge?'<button class="secondary" id="pause-artifacts">현재 적용 유물</button>':''}<button class="secondary" id="restart">${game.challenge?'챌린지':'던전'} 처음부터 다시 시작</button><button class="secondary" id="return">출격 화면으로</button><p class="tiny-note">${game.challenge?'다시 시작하면 마도제국부터 시작하며 이번에 얻은 유물은 사라져요.':'다시 시작하면 현재 던전의 1스테이지를 생명·화력·점수 초기 상태로 플레이해요.'}</p>`);
+  setModal(`<span class="small-caps">A MOMENT BETWEEN STARS</span>${reason==='blind'?'<h2>게임을 멈췄어요</h2><p class="intro-copy">화면을 제대로 그리지 못했어요.<br>계속해도 다시 멈추면 출격 화면으로 나가 주세요.</p>':`<h2>잠시, 숨 고르기</h2><p class="intro-copy">${game.stage.name}<br>별들은 여기서 기다리고 있어요.</p>`}<button class="primary" id="resume">계속 날아가기</button>${game.challenge?'<button class="secondary" id="pause-artifacts">현재 적용 유물</button>':''}<button class="secondary" id="restart">${game.challenge?'챌린지':'던전'} 처음부터 다시 시작</button><button class="secondary" id="return">출격 화면으로</button><p class="tiny-note">${game.challenge?'다시 시작하면 마도제국부터 시작하며 이번에 얻은 유물은 사라져요.':'다시 시작하면 현재 던전의 1스테이지를 생명·화력·점수 초기 상태로 플레이해요.'}</p>`);
   if($('pause-artifacts'))$('pause-artifacts').onclick=()=>menus.runArtifacts(game,()=>{paused=false;pauseGame();});
   $('resume').onclick = resumeGame; $('restart').onclick = () => startGame(game.stageIndex); $('return').onclick = showSortie;
 }
@@ -6396,7 +6437,7 @@ Object.defineProperty(globalThis, 'astralDiagnostics', { get() { return {
   paused, score: game?.score || 0, power: game?.power || 0, bombs: game?.bombs ?? 0, lives: game?.player.lives ?? 0, maxLife:game?.maxLife, room:game?.room, difficulty, reviveUsed:game?.reviveUsed, maskUses:game?.maskUses,
   player: game ? { x: game.player.x, y: game.player.y } : null, bullets: game?.bullets.length || 0,
   frames: frameSamples.length, fps: frameSamples.length ? Math.round(frameSamples.length / frameSamples.reduce((a, b) => a + b, 0)) : 0,
-  quality: renderer?.quality, stats: game ? { ...game.stats } : null, storageAvailable, audioState: audio.context?.state || 'idle'
+  quality: renderer?.quality, renderFaults: renderer ? [...renderer.faults.keys()] : [], stats: game ? { ...game.stats } : null, storageAvailable, audioState: audio.context?.state || 'idle'
 }; } });
 async function boot() { try {
   art = await loadArt(); renderer = new Renderer(world, art);menus=new CampaignUI({profile,save,setModal,closeModal,toast,art,onLibraryClose:()=>{closeModal();showSortie();}}); $('loading').hidden = true; showSortie();

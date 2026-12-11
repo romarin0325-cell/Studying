@@ -108,6 +108,7 @@ export class Renderer {
     this.spellFade = 0; this.spellKey = null; this.trail = []; this.trailClock = 0; this.cutin = null; this.declareCut = null; this.hurt = 0; this.warnBanner = 0; this.breakFx = null; this.lightTrails = [[], []];
     this.motes = Array.from({ length: 40 }, (_, i) => ({ x: hash(i) * 450, y: hash(i + 50) * 1100, r: .6 + hash(i + 9) * 1.6, speed: 14 + hash(i + 3) * 30 }));
     this.streaks = Array.from({ length: 22 }, (_, i) => ({ x: hash(i + 200) * 450, y: hash(i + 300) * 1300, len: 50 + hash(i + 400) * 120, speed: 700 + hash(i + 500) * 900, w: .6 + hash(i + 600) * 1.3 }));
+    this.faults = new Map();
     this.resize();
   }
   resize() {
@@ -205,41 +206,64 @@ export class Renderer {
   }
 
   // ------------------------------------------------------------ frame
+  // Draws one frame, layer by layer. A layer that breaks is skipped and the rest are still
+  // drawn, so a faulty decoration cannot take the bullets off the screen. Returns false when
+  // something the player must see to survive is missing (the game pauses on that).
   render(g, dt = 1 / 60) {
     const c = this.c, h = this.height, t = g.totalTime;
+    let whole = true;
+    const layer = (name, draw, vital = false) => {
+      try { draw(); } catch (error) {
+        if (!this.faults.has(name)) { this.faults.set(name, error); console.error(`drawing ${name} failed`, error); }
+        if (vital) whole = false;
+        for (let i = 0; i < 24; i++) c.restore(); // drop whatever it left half done: clips, rotations, blend modes
+        open();
+      }
+    };
+    const amp = Math.min(18, g.cam.shake || 0), k = Math.floor(t * 60);
+    const open = () => {
+      c.setTransform(this.scaleX, 0, 0, this.scaleY, 0, 0);
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.setLineDash([]);
+      c.save();
+      if (amp > .05) c.translate((hash(k) * 2 - 1) * amp, (hash(k + 7.3) * 2 - 1) * amp * .65);
+    };
     c.setTransform(this.scaleX, 0, 0, this.scaleY, 0, 0);
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     c.fillStyle = '#070d1b'; c.fillRect(0, 0, 450, h);
     this.hurt = Math.max(0, this.hurt - dt * 1.8); this.warnBanner = Math.max(0, this.warnBanner - dt);
     if (g.phase !== 'warning') this.warnBanner = Math.min(this.warnBanner, .3);
-    c.save();
-    const amp = Math.min(18, g.cam.shake || 0);
-    if (amp > .05) { const k = Math.floor(t * 60); c.translate((hash(k) * 2 - 1) * amp, (hash(k + 7.3) * 2 - 1) * amp * .65); }
-    this.drawWorld(g, t);
-    this.drawSpellField(g, t, dt);
-    this.drawHazards(g, t);
-    this.drawZones(g, t);
-    this.drawSights(g, t);
-    this.drawEnemies(g, t);
-    this.drawPickups(g, t);
+    open();
+    layer('world', () => this.drawWorld(g, t));
+    layer('spell field', () => this.drawSpellField(g, t, dt));
+    layer('hazards', () => this.drawHazards(g, t), true);
+    layer('zones', () => this.drawZones(g, t));
+    layer('sights', () => this.drawSights(g, t));
+    layer('enemies', () => this.drawEnemies(g, t), true);
+    layer('pickups', () => this.drawPickups(g, t));
+    layer('shots', () => this.drawShots(g, t));
+    const effects = back => { for (const f of g.effects) layer(`effect ${f.type}`, () => this.drawEffect(f, g, t, back), f.type === 'detonation'); }; // only a detonation hurts
+    effects(true);
+    layer('blasts', () => this.drawBlasts(g, t));
+    layer('stars', () => this.drawCancels(g, t));
+    layer('trait', () => this.drawTrait(g, t));
+    layer('player', () => this.drawPlayer(g, t, dt), true);
+    effects(false);
+    layer('ultimate', () => this.drawBomb(g, t));
+    layer('beams', () => this.drawLasers(g, t), true);
+    layer('bullets', () => this.drawBullets(g, t), true);
+    layer('sparks', () => this.drawSparks(g));
+    layer('numbers', () => this.drawPopups(g));
+    c.restore();
+    layer('overlays', () => this.drawOverlays(g, t, dt));
+    return whole;
+  }
+  drawShots(g, t) {
+    const c = this.c;
     c.globalCompositeOperation = 'lighter';
     if (g.weapon === 'orbit' && (g.bombTime <= 0 || !g.usesHeroBomb)) for (const orb of g.orbitCenters()) { c.globalCompositeOperation = 'source-over'; this.sprite(this.art.sigil, orb.x, orb.y, 100.8, -t * 2, 1, .8); c.globalCompositeOperation = 'lighter'; }
     this.drawSunBeam(g, t);
     for (const s of g.shots) this.drawShot(s, g, t);
     c.globalCompositeOperation = 'source-over';
-    for (const f of g.effects) this.drawEffect(f, g, t, true);
-    this.drawBlasts(g, t);
-    this.drawCancels(g, t);
-    this.drawTrait(g, t);
-    this.drawPlayer(g, t, dt);
-    for (const f of g.effects) this.drawEffect(f, g, t, false);
-    this.drawBomb(g, t);
-    this.drawLasers(g, t);
-    this.drawBullets(g, t);
-    this.drawSparks(g);
-    this.drawPopups(g);
-    c.restore();
-    this.drawOverlays(g, t, dt);
   }
 
   // ------------------------------------------------------------ world and spell fields
@@ -458,8 +482,8 @@ export class Renderer {
     if (!g.cancels.length) return;
     const c = this.c; c.globalCompositeOperation = 'lighter';
     for (const s of g.cancels) {
-      const size = s.age < .28 ? 18 : 12; c.globalAlpha = .9; c.drawImage(this.glow('#ffd86b'), s.x - size / 2, s.y - size / 2, size, size);
-      c.fillStyle = '#fff6cf'; star(c, s.x, s.y, 4, 4, s.age * 6); c.fill();
+      const size = s.age < .28 ? 18 : 12; c.globalAlpha = .9; c.drawImage(this.glow(s.value ? '#ffd86b' : '#6d7690'), s.x - size / 2, s.y - size / 2, size, size);
+      c.fillStyle = s.value ? '#fff6cf' : '#8d95ab'; // grey: the card's time was up star(c, s.x, s.y, 4, 4, s.age * 6); c.fill();
     }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
   }
