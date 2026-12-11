@@ -38,7 +38,8 @@ try{
  await page.evaluate(()=>{const g=__shields.game;g.enemyBullet(g.player.x,g.player.y,0,0);g.enemyBullet(100,300,0,0);});
  await page.clock.runFor(100);assert.ok(!(await page.locator('#barrier-status').isVisible()));
  const after=await page.evaluate(()=>{const g=__shields.game;return {resources:[g.player.lives,g.bombs,g.power],bullets:g.bullets.length,immune:g.player.invincible};});
- assert.deepEqual(after.resources,before);assert.equal(after.bullets,2);assert.ok(after.immune>2.3);await shot('barrier-break');
+ // A breaking barrier sweeps the bullets around the player; the distant one stays.
+ assert.deepEqual(after.resources,before);assert.equal(after.bullets,1);assert.ok(after.immune>2.3);await shot('barrier-break');
  await page.evaluate(()=>{const g=__shields.game;g.bullets=[];g.player.invincible=0;g.graze=19;g.enemyBullet(g.player.x+18,g.player.y,0,0);});
  await page.clock.runFor(100);assert.equal(await page.evaluate(()=>__shields.game.graze),20);assert.ok(await page.locator('#barrier-status').isVisible());
  await page.evaluate(()=>{const g=__shields.game;g.collect('power');g.collect('power');g.collect('power');});assert.equal(await page.evaluate(()=>__shields.game.power),2);

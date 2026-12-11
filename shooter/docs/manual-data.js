@@ -2,11 +2,17 @@
 export const MANUAL_BALANCE = {
   "schema": 1,
   "sources": {
-    "engine.js": "a7e62720b87337bf069cc426ae082acbffd0f3f503b5c03f4594f73df917e34e",
-    "content.js": "be6e71935cd0a15123597c4c18c33ff7c29498c3e85ffd5d0e32ba676f1ce66e",
-    "meta.js": "85072181dbbf3e5074e1d248cab1a9b1cab16ab7797a647778e59249e94d1982",
-    "docs/generate-manual.mjs": "f3c9b2f1f836c693e4fda96c3312539f13b47e81ed619b7e343078c349d0b7a2",
-    "docs/manual-content.js": "d96b4ec043713c426dd211618fbc2faa4943044b2cd92874bacc5c2bd0579f2a"
+    "engine.js": "cf593dc539344696fb164725dac260d39dcc6837bbe2f8c81e83c4872893c40c",
+    "arsenal.js": "766f57d8fc41c79ad79d8976626e393e2e3a98b0582873329f2771ccad39e8fe",
+    "traits.js": "36ad631105d58da38f674d8f8e6a67fb20de8fddc29940eadba88fc2cae16a15",
+    "danmaku.js": "0c029f648efc3665654d386b7c32420c97d018f681179f9f8220a28bd71560f7",
+    "waves.js": "3af89a79ccce51878cbf126e7e7975aa4dae86437ee9fe9f5b0c246b53ee4453",
+    "spells.js": "8277f444e2b086d6efcb1d5630eb924a0f3aac91f378b15f9bc88c974b33cdab",
+    "spells-event.js": "4704a3cbf26e95618316d9a95e7697960cc30754253b93477d288c187d7bac14",
+    "content.js": "0ac93db93c438ee25ecc1ea227dce6d269d8d06b3e18bbbfbc2091675dd0c7c7",
+    "meta.js": "db32976eb6fc23eb80672e851440469ffe036174ff8c6f50fb254edf2b7c7e05",
+    "docs/generate-manual.mjs": "f0175a5904846c43cabf0dbf625de3f4b286d72dc1084fd9dd61c016a113d136",
+    "docs/manual-content.js": "746b263d6da374f62bb7de7633d6bbef0900569f6c374805c521192a21734feb"
   },
   "fixture": {
     "hz": 60,
@@ -19,8 +25,8 @@ export const MANUAL_BALANCE = {
     "artifacts": []
   },
   "scoreRange": {
-    "min": 28.964654091096214,
-    "max": 140.4884612900981
+    "min": 31.214654091096214,
+    "max": 136.6197562194557
   },
   "heroes": [
     {
@@ -62,24 +68,24 @@ export const MANUAL_BALANCE = {
         {
           "id": "homing",
           "dps": {
-            "1": 116.4,
-            "3": 244.5,
-            "5": 419.1
+            "1": 116.5,
+            "3": 244.6,
+            "5": 419.4
           },
-          "closeDps": 244.5
+          "closeDps": 245.8
         },
         {
           "id": "laser",
           "dps": {
-            "1": 283,
-            "3": 396.2,
-            "5": 509.4
+            "1": 282.9,
+            "3": 396.1,
+            "5": 509.3
           },
-          "closeDps": 396.2
+          "closeDps": 396.1
         }
       ],
       "bomb": {
-        "damage": 1058,
+        "damage": 2795,
         "transformedDamage": 0,
         "duration": 4,
         "invincibility": 4
@@ -128,23 +134,23 @@ export const MANUAL_BALANCE = {
             "3": 312.4,
             "5": 401.7
           },
-          "closeDps": 312.4
+          "closeDps": 359.6
         },
         {
           "id": "melee",
           "dps": {
-            "1": 174.6,
-            "3": 244.4,
-            "5": 314.3
+            "1": 259.9,
+            "3": 363.8,
+            "5": 467.8
           },
-          "closeDps": 358.5
+          "closeDps": 486.9
         }
       ],
       "bomb": {
-        "damage": 1300,
+        "damage": 2600,
         "transformedDamage": 0,
-        "duration": 2,
-        "invincibility": 2
+        "duration": 2.4,
+        "invincibility": 2.6
       }
     },
     {
@@ -186,24 +192,24 @@ export const MANUAL_BALANCE = {
         {
           "id": "spread",
           "dps": {
-            "1": 323.9,
-            "3": 563.8,
-            "5": 724.9
+            "1": 371.7,
+            "3": 520.4,
+            "5": 669.1
           },
-          "closeDps": 619
+          "closeDps": 674.3
         },
         {
           "id": "lance",
           "dps": {
-            "1": 237.1,
-            "3": 332,
-            "5": 426.9
+            "1": 237.3,
+            "3": 332.2,
+            "5": 427.1
           },
-          "closeDps": 332
+          "closeDps": 332.2
         }
       ],
       "bomb": {
-        "damage": 1248,
+        "damage": 2500,
         "transformedDamage": 0,
         "duration": 3,
         "invincibility": 3
@@ -249,10 +255,10 @@ export const MANUAL_BALANCE = {
           "id": "chain",
           "dps": {
             "1": 143.3,
-            "3": 200.7,
+            "3": 200.6,
             "5": 258
           },
-          "closeDps": 200.7
+          "closeDps": 200.6
         },
         {
           "id": "petal",
@@ -261,11 +267,11 @@ export const MANUAL_BALANCE = {
             "3": 346.3,
             "5": 445.2
           },
-          "closeDps": 346.3
+          "closeDps": 349.6
         }
       ],
       "bomb": {
-        "damage": 773,
+        "damage": 1815,
         "transformedDamage": 0,
         "duration": 3,
         "invincibility": 3
@@ -310,24 +316,24 @@ export const MANUAL_BALANCE = {
         {
           "id": "frost",
           "dps": {
-            "1": 175.5,
-            "3": 245.7,
-            "5": 315.9
+            "1": 196.6,
+            "3": 275.3,
+            "5": 353.9
           },
-          "closeDps": 245.7
+          "closeDps": 275.3
         },
         {
           "id": "snowflake",
           "dps": {
             "1": 119.1,
-            "3": 166.7,
-            "5": 214.3
+            "3": 166.8,
+            "5": 214.5
           },
-          "closeDps": 166.7
+          "closeDps": 166.8
         }
       ],
       "bomb": {
-        "damage": 1058,
+        "damage": 2115,
         "transformedDamage": 0,
         "duration": 3,
         "invincibility": 3
@@ -372,27 +378,27 @@ export const MANUAL_BALANCE = {
         {
           "id": "glass",
           "dps": {
-            "1": 312.5,
-            "3": 437.5,
-            "5": 562.5
+            "1": 272,
+            "3": 380.8,
+            "5": 489.6
           },
-          "closeDps": 444.3
+          "closeDps": 386.8
         },
         {
           "id": "midnight",
           "dps": {
-            "1": 278.7,
-            "3": 390.2,
-            "5": 501.7
+            "1": 242.4,
+            "3": 339.3,
+            "5": 436.2
           },
-          "closeDps": 395.5
+          "closeDps": 334.7
         }
       ],
       "bomb": {
-        "damage": 1305,
+        "damage": 2804,
         "transformedDamage": 0,
-        "duration": 3,
-        "invincibility": 3
+        "duration": 3.6,
+        "invincibility": 3.6
       }
     },
     {
@@ -435,23 +441,23 @@ export const MANUAL_BALANCE = {
           "id": "nightfall",
           "dps": {
             "1": 202.6,
-            "3": 283.6,
-            "5": 364.6
+            "3": 283.7,
+            "5": 364.7
           },
-          "closeDps": 283.6
+          "closeDps": 273.5
         },
         {
           "id": "dreamfield",
           "dps": {
-            "1": 130.2,
-            "3": 182.2,
-            "5": 234.3
+            "1": 129.9,
+            "3": 181.8,
+            "5": 233.8
           },
-          "closeDps": 183.3
+          "closeDps": 182.9
         }
       ],
       "bomb": {
-        "damage": 1900,
+        "damage": 3290,
         "transformedDamage": 0,
         "duration": 3,
         "invincibility": 3
@@ -496,27 +502,27 @@ export const MANUAL_BALANCE = {
         {
           "id": "promise",
           "dps": {
-            "1": 237.3,
-            "3": 332.3,
-            "5": 427.2
+            "1": 237.4,
+            "3": 332.4,
+            "5": 427.4
           },
-          "closeDps": 332.3
+          "closeDps": 327.6
         },
         {
           "id": "haven",
           "dps": {
-            "1": 240.8,
-            "3": 337.1,
-            "5": 433.4
+            "1": 238.8,
+            "3": 334.3,
+            "5": 429.8
           },
-          "closeDps": 337.1
+          "closeDps": 334.3
         }
       ],
       "bomb": {
-        "damage": 1058,
+        "damage": 2800,
         "transformedDamage": 0,
-        "duration": 3,
-        "invincibility": 3
+        "duration": 4,
+        "invincibility": 4
       }
     },
     {
@@ -558,38 +564,38 @@ export const MANUAL_BALANCE = {
         {
           "id": "rewind",
           "dps": {
-            "1": 211.1,
-            "3": 295.5,
-            "5": 379.9
+            "1": 224.8,
+            "3": 314.8,
+            "5": 404.7
           },
-          "closeDps": 295.5
+          "closeDps": 311.5
         },
         {
           "id": "orbit",
           "dps": {
-            "1": 322.4,
-            "3": 451.4,
-            "5": 580.3
+            "1": 328.6,
+            "3": 460,
+            "5": 591.5
           },
-          "closeDps": 451.4
+          "closeDps": 460
         }
       ],
       "bomb": {
-        "damage": 82.4,
-        "transformedDamage": 8219.4,
+        "damage": 300,
+        "transformedDamage": 8211,
         "duration": 10,
         "invincibility": 2
       }
     }
   ],
   "corona": {
-    "damage": 2000,
+    "damage": 7000,
     "transformedDamage": 0,
     "duration": 1,
     "invincibility": 1
   },
   "holyflame": {
-    "damage": 5800,
+    "damage": 20000,
     "transformedDamage": 0,
     "duration": 2,
     "invincibility": 2
@@ -604,38 +610,38 @@ export const MANUAL_BALANCE = {
         "easy": {
           "enemyHp": 35.6,
           "gateHp": 0,
-          "waveSeconds": 25,
+          "waveSeconds": 34,
           "shotSpeed": 81.9,
           "shotInterval": 3.5,
-          "raw": 29,
+          "raw": 31.2,
           "score": 1
         },
         "normal": {
           "enemyHp": 48.9,
           "gateHp": 0,
-          "waveSeconds": 25,
+          "waveSeconds": 34,
           "shotSpeed": 105,
           "shotInterval": 2.9,
-          "raw": 34.3,
+          "raw": 36.5,
           "score": 6
         },
         "hard": {
           "enemyHp": 66.4,
           "gateHp": 0,
-          "waveSeconds": 25,
+          "waveSeconds": 34,
           "shotSpeed": 125,
           "shotInterval": 2.4,
-          "raw": 39.8,
+          "raw": 42.1,
           "score": 11
         },
         "abyss": {
           "enemyHp": 86.3,
           "gateHp": 0,
-          "waveSeconds": 25,
+          "waveSeconds": 34,
           "shotSpeed": 133.4,
           "shotInterval": 2.1,
-          "raw": 43.9,
-          "score": 14
+          "raw": 46.2,
+          "score": 15
         }
       }
     },
@@ -647,39 +653,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 39.8,
-          "gateHp": 1447.2,
+          "gateHp": 3020.2,
           "waveSeconds": 30,
           "shotSpeed": 81.9,
           "shotInterval": 3.5,
-          "raw": 42.8,
-          "score": 13
+          "raw": 49.2,
+          "score": 18
         },
         "normal": {
           "enemyHp": 54.8,
-          "gateHp": 1990.7,
+          "gateHp": 4154.6,
           "waveSeconds": 30,
           "shotSpeed": 105,
           "shotInterval": 2.9,
-          "raw": 50.9,
-          "score": 20
+          "raw": 57.9,
+          "score": 26
         },
         "hard": {
           "enemyHp": 74.4,
-          "gateHp": 2700.5,
+          "gateHp": 5635.8,
           "waveSeconds": 30,
           "shotSpeed": 125,
           "shotInterval": 2.4,
-          "raw": 59.3,
-          "score": 28
+          "raw": 66.9,
+          "score": 34
         },
         "abyss": {
           "enemyHp": 96.7,
-          "gateHp": 3780.7,
+          "gateHp": 7890.1,
           "waveSeconds": 30,
           "shotSpeed": 133.4,
           "shotInterval": 2.1,
-          "raw": 66.9,
-          "score": 35
+          "raw": 74.9,
+          "score": 42
         }
       }
     },
@@ -691,39 +697,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 44.1,
-          "gateHp": 4303.7,
-          "waveSeconds": 35,
+          "gateHp": 11704,
+          "waveSeconds": 24,
           "shotSpeed": 81.9,
           "shotInterval": 3.5,
-          "raw": 55,
-          "score": 24
+          "raw": 63.6,
+          "score": 31
         },
         "normal": {
           "enemyHp": 60.7,
-          "gateHp": 5920.2,
-          "waveSeconds": 35,
+          "gateHp": 16100,
+          "waveSeconds": 24,
           "shotSpeed": 105,
           "shotInterval": 2.9,
-          "raw": 64,
-          "score": 32
+          "raw": 73,
+          "score": 40
         },
         "hard": {
           "enemyHp": 82.3,
-          "gateHp": 8030.9,
-          "waveSeconds": 35,
+          "gateHp": 21840,
+          "waveSeconds": 24,
           "shotSpeed": 125,
           "shotInterval": 2.4,
-          "raw": 73.3,
-          "score": 40
+          "raw": 82.6,
+          "score": 49
         },
         "abyss": {
           "enemyHp": 107,
-          "gateHp": 12849.4,
-          "waveSeconds": 35,
+          "gateHp": 34944,
+          "waveSeconds": 24,
           "shotSpeed": 133.4,
           "shotInterval": 2.1,
-          "raw": 83.2,
-          "score": 49
+          "raw": 92.8,
+          "score": 59
         }
       }
     },
@@ -736,37 +742,37 @@ export const MANUAL_BALANCE = {
         "easy": {
           "enemyHp": 46.5,
           "gateHp": 0,
-          "waveSeconds": 28,
-          "shotSpeed": 92.8,
+          "waveSeconds": 35,
+          "shotSpeed": 89.7,
           "shotInterval": 3.5,
-          "raw": 35,
+          "raw": 36.5,
           "score": 6
         },
         "normal": {
           "enemyHp": 64,
           "gateHp": 0,
-          "waveSeconds": 28,
-          "shotSpeed": 119,
+          "waveSeconds": 35,
+          "shotSpeed": 115,
           "shotInterval": 2.9,
-          "raw": 40.9,
-          "score": 12
+          "raw": 42.3,
+          "score": 11
         },
         "hard": {
           "enemyHp": 86.9,
           "gateHp": 0,
-          "waveSeconds": 28,
-          "shotSpeed": 141.6,
+          "waveSeconds": 35,
+          "shotSpeed": 136.9,
           "shotInterval": 2.4,
-          "raw": 47,
+          "raw": 48.3,
           "score": 17
         },
         "abyss": {
           "enemyHp": 109.4,
           "gateHp": 0,
-          "waveSeconds": 28,
-          "shotSpeed": 151.1,
+          "waveSeconds": 35,
+          "shotSpeed": 146.1,
           "shotInterval": 2.1,
-          "raw": 51.1,
+          "raw": 52.4,
           "score": 21
         }
       }
@@ -779,39 +785,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 52.1,
-          "gateHp": 1942,
-          "waveSeconds": 33,
-          "shotSpeed": 92.8,
+          "gateHp": 3623.3,
+          "waveSeconds": 31,
+          "shotSpeed": 89.7,
           "shotInterval": 3.5,
-          "raw": 51.3,
-          "score": 21
+          "raw": 56.4,
+          "score": 25
         },
         "normal": {
           "enemyHp": 71.7,
-          "gateHp": 2671.4,
-          "waveSeconds": 33,
-          "shotSpeed": 119,
+          "gateHp": 4984.3,
+          "waveSeconds": 31,
+          "shotSpeed": 115,
           "shotInterval": 2.9,
-          "raw": 60.3,
-          "score": 29
+          "raw": 65.8,
+          "score": 33
         },
         "hard": {
           "enemyHp": 97.3,
-          "gateHp": 3623.8,
-          "waveSeconds": 33,
-          "shotSpeed": 141.6,
+          "gateHp": 6761.2,
+          "waveSeconds": 31,
+          "shotSpeed": 136.9,
           "shotInterval": 2.4,
-          "raw": 69.5,
-          "score": 37
+          "raw": 75.3,
+          "score": 42
         },
         "abyss": {
           "enemyHp": 122.6,
-          "gateHp": 4928.4,
-          "waveSeconds": 33,
-          "shotSpeed": 151.1,
+          "gateHp": 9195.3,
+          "waveSeconds": 31,
+          "shotSpeed": 146.1,
           "shotInterval": 2.1,
-          "raw": 76.9,
-          "score": 44
+          "raw": 83,
+          "score": 50
         }
       }
     },
@@ -823,39 +829,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 57.7,
-          "gateHp": 5634,
-          "waveSeconds": 38,
-          "shotSpeed": 92.8,
+          "gateHp": 13376,
+          "waveSeconds": 25,
+          "shotSpeed": 89.7,
           "shotInterval": 3.5,
-          "raw": 64.1,
-          "score": 32
+          "raw": 70.7,
+          "score": 38
         },
         "normal": {
           "enemyHp": 79.4,
-          "gateHp": 7750.1,
-          "waveSeconds": 38,
-          "shotSpeed": 119,
+          "gateHp": 18400,
+          "waveSeconds": 25,
+          "shotSpeed": 115,
           "shotInterval": 2.9,
-          "raw": 74,
-          "score": 41
+          "raw": 80.7,
+          "score": 47
         },
         "hard": {
           "enemyHp": 107.7,
-          "gateHp": 10513.2,
-          "waveSeconds": 38,
-          "shotSpeed": 141.6,
+          "gateHp": 24960,
+          "waveSeconds": 25,
+          "shotSpeed": 136.9,
           "shotInterval": 2.4,
-          "raw": 83.8,
-          "score": 50
+          "raw": 90.8,
+          "score": 57
         },
         "abyss": {
           "enemyHp": 135.7,
-          "gateHp": 16190.3,
-          "waveSeconds": 38,
-          "shotSpeed": 151.1,
+          "gateHp": 38438.4,
+          "waveSeconds": 25,
+          "shotSpeed": 146.1,
           "shotInterval": 2.1,
-          "raw": 93.3,
-          "score": 58
+          "raw": 100.4,
+          "score": 66
         }
       }
     },
@@ -868,38 +874,38 @@ export const MANUAL_BALANCE = {
         "easy": {
           "enemyHp": 58.2,
           "gateHp": 0,
-          "waveSeconds": 31,
-          "shotSpeed": 103.7,
+          "waveSeconds": 36,
+          "shotSpeed": 97.5,
           "shotInterval": 3.5,
-          "raw": 40.8,
-          "score": 12
+          "raw": 41.5,
+          "score": 11
         },
         "normal": {
           "enemyHp": 80,
           "gateHp": 0,
-          "waveSeconds": 31,
-          "shotSpeed": 133,
+          "waveSeconds": 36,
+          "shotSpeed": 125,
           "shotInterval": 2.9,
-          "raw": 47.3,
+          "raw": 47.9,
           "score": 17
         },
         "hard": {
           "enemyHp": 108.6,
           "gateHp": 0,
-          "waveSeconds": 31,
-          "shotSpeed": 158.3,
+          "waveSeconds": 36,
+          "shotSpeed": 148.8,
           "shotInterval": 2.4,
-          "raw": 53.9,
+          "raw": 54.3,
           "score": 23
         },
         "abyss": {
           "enemyHp": 132.5,
           "gateHp": 0,
-          "waveSeconds": 31,
-          "shotSpeed": 168.9,
+          "waveSeconds": 36,
+          "shotSpeed": 158.8,
           "shotInterval": 2.1,
-          "raw": 57.8,
-          "score": 27
+          "raw": 58.2,
+          "score": 26
         }
       }
     },
@@ -911,39 +917,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 65.2,
-          "gateHp": 2467.4,
-          "waveSeconds": 36,
-          "shotSpeed": 103.7,
+          "gateHp": 4260.6,
+          "waveSeconds": 32,
+          "shotSpeed": 97.5,
           "shotInterval": 3.5,
-          "raw": 59.4,
-          "score": 28
+          "raw": 63.3,
+          "score": 31
         },
         "normal": {
           "enemyHp": 89.6,
-          "gateHp": 3394.1,
-          "waveSeconds": 36,
-          "shotSpeed": 133,
+          "gateHp": 5860.9,
+          "waveSeconds": 32,
+          "shotSpeed": 125,
           "shotInterval": 2.9,
-          "raw": 69.1,
-          "score": 37
+          "raw": 73.2,
+          "score": 40
         },
         "hard": {
           "enemyHp": 121.6,
-          "gateHp": 4604.2,
-          "waveSeconds": 36,
-          "shotSpeed": 158.3,
+          "gateHp": 7950.5,
+          "waveSeconds": 32,
+          "shotSpeed": 148.8,
           "shotInterval": 2.4,
-          "raw": 78.9,
-          "score": 45
+          "raw": 83.2,
+          "score": 50
         },
         "abyss": {
           "enemyHp": 148.4,
-          "gateHp": 6077.6,
-          "waveSeconds": 36,
-          "shotSpeed": 168.9,
+          "gateHp": 10494.6,
+          "waveSeconds": 32,
+          "shotSpeed": 158.8,
           "shotInterval": 2.1,
-          "raw": 86,
-          "score": 52
+          "raw": 90.4,
+          "score": 57
         }
       }
     },
@@ -955,39 +961,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 72.2,
-          "gateHp": 7355.5,
-          "waveSeconds": 41,
-          "shotSpeed": 103.7,
+          "gateHp": 15466,
+          "waveSeconds": 26,
+          "shotSpeed": 97.5,
           "shotInterval": 3.5,
-          "raw": 73.2,
-          "score": 40
+          "raw": 77.7,
+          "score": 45
         },
         "normal": {
           "enemyHp": 99.2,
-          "gateHp": 10118.2,
-          "waveSeconds": 41,
-          "shotSpeed": 133,
+          "gateHp": 21275,
+          "waveSeconds": 26,
+          "shotSpeed": 125,
           "shotInterval": 2.9,
-          "raw": 83.7,
-          "score": 50
+          "raw": 88.3,
+          "score": 55
         },
         "hard": {
           "enemyHp": 134.6,
-          "gateHp": 13725.5,
-          "waveSeconds": 41,
-          "shotSpeed": 158.3,
+          "gateHp": 28860,
+          "waveSeconds": 26,
+          "shotSpeed": 148.8,
           "shotInterval": 2.4,
-          "raw": 94.1,
-          "score": 59
+          "raw": 98.7,
+          "score": 64
         },
         "abyss": {
           "enemyHp": 164.3,
-          "gateHp": 20313.7,
-          "waveSeconds": 41,
-          "shotSpeed": 168.9,
+          "gateHp": 42712.8,
+          "waveSeconds": 26,
+          "shotSpeed": 158.8,
           "shotInterval": 2.1,
-          "raw": 102.9,
-          "score": 67
+          "raw": 107.7,
+          "score": 73
         }
       }
     },
@@ -1000,37 +1006,37 @@ export const MANUAL_BALANCE = {
         "easy": {
           "enemyHp": 71.1,
           "gateHp": 0,
-          "waveSeconds": 34,
-          "shotSpeed": 114.7,
+          "waveSeconds": 38,
+          "shotSpeed": 105.3,
           "shotInterval": 3.5,
-          "raw": 45.6,
-          "score": 16
+          "raw": 45.8,
+          "score": 15
         },
         "normal": {
           "enemyHp": 97.7,
           "gateHp": 0,
-          "waveSeconds": 34,
-          "shotSpeed": 147,
+          "waveSeconds": 38,
+          "shotSpeed": 135,
           "shotInterval": 2.9,
           "raw": 52.6,
-          "score": 22
+          "score": 21
         },
         "hard": {
           "enemyHp": 132.6,
           "gateHp": 0,
-          "waveSeconds": 34,
-          "shotSpeed": 174.9,
+          "waveSeconds": 38,
+          "shotSpeed": 160.7,
           "shotInterval": 2.4,
-          "raw": 59.6,
-          "score": 28
+          "raw": 59.4,
+          "score": 27
         },
         "abyss": {
           "enemyHp": 156.5,
           "gateHp": 0,
-          "waveSeconds": 34,
-          "shotSpeed": 186.7,
+          "waveSeconds": 38,
+          "shotSpeed": 171.5,
           "shotInterval": 2.1,
-          "raw": 63.3,
+          "raw": 63,
           "score": 31
         }
       }
@@ -1043,39 +1049,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 79.6,
-          "gateHp": 3047.7,
-          "waveSeconds": 39,
-          "shotSpeed": 114.7,
+          "gateHp": 4971.9,
+          "waveSeconds": 34,
+          "shotSpeed": 105.3,
           "shotInterval": 3.5,
-          "raw": 66.3,
-          "score": 34
+          "raw": 69.3,
+          "score": 37
         },
         "normal": {
           "enemyHp": 109.5,
-          "gateHp": 4192.4,
-          "waveSeconds": 39,
-          "shotSpeed": 147,
+          "gateHp": 6839.3,
+          "waveSeconds": 34,
+          "shotSpeed": 135,
           "shotInterval": 2.9,
-          "raw": 76.7,
-          "score": 43
+          "raw": 79.8,
+          "score": 47
         },
         "hard": {
           "enemyHp": 148.5,
-          "gateHp": 5687.1,
-          "waveSeconds": 39,
-          "shotSpeed": 174.9,
+          "gateHp": 9277.6,
+          "waveSeconds": 34,
+          "shotSpeed": 160.7,
           "shotInterval": 2.4,
-          "raw": 87,
-          "score": 53
+          "raw": 90.2,
+          "score": 56
         },
         "abyss": {
           "enemyHp": 175.2,
-          "gateHp": 7279.5,
-          "waveSeconds": 39,
-          "shotSpeed": 186.7,
+          "gateHp": 11875.4,
+          "waveSeconds": 34,
+          "shotSpeed": 171.5,
           "shotInterval": 2.1,
-          "raw": 93.5,
-          "score": 58
+          "raw": 96.8,
+          "score": 63
         }
       }
     },
@@ -1087,39 +1093,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 88.1,
-          "gateHp": 9311.7,
-          "waveSeconds": 44,
-          "shotSpeed": 114.7,
+          "gateHp": 17138,
+          "waveSeconds": 28,
+          "shotSpeed": 105.3,
           "shotInterval": 3.5,
-          "raw": 80.9,
-          "score": 47
+          "raw": 83.4,
+          "score": 50
         },
         "normal": {
           "enemyHp": 121.2,
-          "gateHp": 12809.2,
-          "waveSeconds": 44,
-          "shotSpeed": 147,
+          "gateHp": 23575,
+          "waveSeconds": 28,
+          "shotSpeed": 135,
           "shotInterval": 2.9,
-          "raw": 91.9,
-          "score": 57
+          "raw": 94.4,
+          "score": 60
         },
         "hard": {
           "enemyHp": 164.4,
-          "gateHp": 17375.9,
-          "waveSeconds": 44,
-          "shotSpeed": 174.9,
+          "gateHp": 31980,
+          "waveSeconds": 28,
+          "shotSpeed": 160.7,
           "shotInterval": 2.4,
-          "raw": 102.8,
-          "score": 67
+          "raw": 105.2,
+          "score": 71
         },
         "abyss": {
           "enemyHp": 194,
-          "gateHp": 24673.8,
-          "waveSeconds": 44,
-          "shotSpeed": 186.7,
+          "gateHp": 45411.6,
+          "waveSeconds": 28,
+          "shotSpeed": 171.5,
           "shotInterval": 2.1,
-          "raw": 110.9,
-          "score": 74
+          "raw": 113.4,
+          "score": 78
         }
       }
     },
@@ -1132,38 +1138,38 @@ export const MANUAL_BALANCE = {
         "easy": {
           "enemyHp": 84.8,
           "gateHp": 0,
-          "waveSeconds": 37,
-          "shotSpeed": 125.6,
+          "waveSeconds": 39,
+          "shotSpeed": 113.1,
           "shotInterval": 3.5,
-          "raw": 51.3,
-          "score": 21
+          "raw": 50.7,
+          "score": 19
         },
         "normal": {
           "enemyHp": 116.6,
           "gateHp": 0,
-          "waveSeconds": 37,
-          "shotSpeed": 161,
+          "waveSeconds": 39,
+          "shotSpeed": 145,
           "shotInterval": 2.9,
-          "raw": 58.7,
-          "score": 27
+          "raw": 57.9,
+          "score": 26
         },
         "hard": {
           "enemyHp": 158.2,
           "gateHp": 0,
-          "waveSeconds": 37,
-          "shotSpeed": 191.6,
+          "waveSeconds": 39,
+          "shotSpeed": 172.5,
           "shotInterval": 2.4,
-          "raw": 66.1,
-          "score": 34
+          "raw": 65,
+          "score": 33
         },
         "abyss": {
           "enemyHp": 180.3,
           "gateHp": 0,
-          "waveSeconds": 37,
-          "shotSpeed": 204.5,
+          "waveSeconds": 39,
+          "shotSpeed": 184.2,
           "shotInterval": 2.1,
-          "raw": 69.5,
-          "score": 37
+          "raw": 68.3,
+          "score": 36
         }
       }
     },
@@ -1175,39 +1181,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 94.9,
-          "gateHp": 3666.3,
-          "waveSeconds": 42,
-          "shotSpeed": 125.6,
+          "gateHp": 5725.8,
+          "waveSeconds": 35,
+          "shotSpeed": 113.1,
           "shotInterval": 3.5,
-          "raw": 73.9,
-          "score": 41
+          "raw": 75.8,
+          "score": 43
         },
         "normal": {
           "enemyHp": 130.6,
-          "gateHp": 5043.3,
-          "waveSeconds": 42,
-          "shotSpeed": 161,
+          "gateHp": 7876.4,
+          "waveSeconds": 35,
+          "shotSpeed": 145,
           "shotInterval": 2.9,
-          "raw": 84.8,
-          "score": 51
+          "raw": 86.7,
+          "score": 53
         },
         "hard": {
           "enemyHp": 177.2,
-          "gateHp": 6841.3,
-          "waveSeconds": 42,
-          "shotSpeed": 191.6,
+          "gateHp": 10684.5,
+          "waveSeconds": 35,
+          "shotSpeed": 172.5,
           "shotInterval": 2.4,
-          "raw": 95.7,
-          "score": 60
+          "raw": 97.5,
+          "score": 63
         },
         "abyss": {
           "enemyHp": 202,
-          "gateHp": 8483.3,
-          "waveSeconds": 42,
-          "shotSpeed": 204.5,
+          "gateHp": 13248.8,
+          "waveSeconds": 35,
+          "shotSpeed": 184.2,
           "shotInterval": 2.1,
-          "raw": 101.6,
-          "score": 65
+          "raw": 103.4,
+          "score": 69
         }
       }
     },
@@ -1219,39 +1225,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 105.1,
-          "gateHp": 11346.2,
-          "waveSeconds": 47,
-          "shotSpeed": 125.6,
+          "gateHp": 18810,
+          "waveSeconds": 29,
+          "shotSpeed": 113.1,
           "shotInterval": 3.5,
-          "raw": 89,
-          "score": 54
+          "raw": 89.6,
+          "score": 56
         },
         "normal": {
           "enemyHp": 144.6,
-          "gateHp": 15607.8,
-          "waveSeconds": 47,
-          "shotSpeed": 161,
+          "gateHp": 25875,
+          "waveSeconds": 29,
+          "shotSpeed": 145,
           "shotInterval": 2.9,
-          "raw": 100.6,
-          "score": 65
+          "raw": 101,
+          "score": 67
         },
         "hard": {
           "enemyHp": 196.1,
-          "gateHp": 21172.3,
-          "waveSeconds": 47,
-          "shotSpeed": 191.6,
+          "gateHp": 35100,
+          "waveSeconds": 29,
+          "shotSpeed": 172.5,
           "shotInterval": 2.4,
-          "raw": 111.9,
-          "score": 75
+          "raw": 112.1,
+          "score": 77
         },
         "abyss": {
           "enemyHp": 223.6,
-          "gateHp": 28794.4,
-          "waveSeconds": 47,
-          "shotSpeed": 204.5,
+          "gateHp": 47736,
+          "waveSeconds": 29,
+          "shotSpeed": 184.2,
           "shotInterval": 2.1,
-          "raw": 119.2,
-          "score": 81
+          "raw": 119.4,
+          "score": 84
         }
       }
     },
@@ -1265,37 +1271,37 @@ export const MANUAL_BALANCE = {
           "enemyHp": 99.3,
           "gateHp": 0,
           "waveSeconds": 40,
-          "shotSpeed": 136.5,
+          "shotSpeed": 120.9,
           "shotInterval": 3.5,
-          "raw": 57.9,
-          "score": 27
+          "raw": 56.6,
+          "score": 25
         },
         "normal": {
           "enemyHp": 136.6,
           "gateHp": 0,
           "waveSeconds": 40,
-          "shotSpeed": 175,
+          "shotSpeed": 155,
           "shotInterval": 2.9,
-          "raw": 65.7,
-          "score": 34
+          "raw": 64.1,
+          "score": 32
         },
         "hard": {
           "enemyHp": 185.3,
           "gateHp": 0,
           "waveSeconds": 40,
-          "shotSpeed": 208.3,
+          "shotSpeed": 184.5,
           "shotInterval": 2.4,
-          "raw": 73.5,
-          "score": 41
+          "raw": 71.5,
+          "score": 39
         },
         "abyss": {
           "enemyHp": 203.9,
           "gateHp": 0,
           "waveSeconds": 40,
-          "shotSpeed": 222.3,
+          "shotSpeed": 196.9,
           "shotInterval": 2.1,
-          "raw": 76.5,
-          "score": 43
+          "raw": 74.4,
+          "score": 42
         }
       }
     },
@@ -1307,39 +1313,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 111.2,
-          "gateHp": 4323,
-          "waveSeconds": 45,
-          "shotSpeed": 136.5,
+          "gateHp": 6522.4,
+          "waveSeconds": 36,
+          "shotSpeed": 120.9,
           "shotInterval": 3.5,
-          "raw": 82.2,
-          "score": 48
+          "raw": 83.2,
+          "score": 50
         },
         "normal": {
           "enemyHp": 153,
-          "gateHp": 5946.7,
-          "waveSeconds": 45,
-          "shotSpeed": 175,
+          "gateHp": 8972.2,
+          "waveSeconds": 36,
+          "shotSpeed": 155,
           "shotInterval": 2.9,
-          "raw": 93.7,
-          "score": 58
+          "raw": 94.5,
+          "score": 60
         },
         "hard": {
           "enemyHp": 207.6,
-          "gateHp": 8066.8,
-          "waveSeconds": 45,
-          "shotSpeed": 208.3,
+          "gateHp": 12171,
+          "waveSeconds": 36,
+          "shotSpeed": 184.5,
           "shotInterval": 2.4,
-          "raw": 105,
-          "score": 68
+          "raw": 105.6,
+          "score": 71
         },
         "abyss": {
           "enemyHp": 228.3,
-          "gateHp": 9680.2,
-          "waveSeconds": 45,
-          "shotSpeed": 222.3,
+          "gateHp": 14605.2,
+          "waveSeconds": 36,
+          "shotSpeed": 196.9,
           "shotInterval": 2.1,
-          "raw": 110.1,
-          "score": 73
+          "raw": 110.7,
+          "score": 76
         }
       }
     },
@@ -1351,39 +1357,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 123.2,
-          "gateHp": 13302.4,
-          "waveSeconds": 50,
-          "shotSpeed": 136.5,
+          "gateHp": 20900,
+          "waveSeconds": 30,
+          "shotSpeed": 120.9,
           "shotInterval": 3.5,
-          "raw": 97.6,
-          "score": 62
+          "raw": 96.9,
+          "score": 63
         },
         "normal": {
           "enemyHp": 169.4,
-          "gateHp": 18298.8,
-          "waveSeconds": 50,
-          "shotSpeed": 175,
+          "gateHp": 28750,
+          "waveSeconds": 30,
+          "shotSpeed": 155,
           "shotInterval": 2.9,
-          "raw": 109.6,
-          "score": 73
+          "raw": 108.6,
+          "score": 74
         },
         "hard": {
           "enemyHp": 229.8,
-          "gateHp": 24822.7,
-          "waveSeconds": 50,
-          "shotSpeed": 208.3,
+          "gateHp": 39000,
+          "waveSeconds": 30,
+          "shotSpeed": 184.5,
           "shotInterval": 2.4,
-          "raw": 121.3,
-          "score": 83
+          "raw": 120,
+          "score": 84
         },
         "abyss": {
           "enemyHp": 252.8,
-          "gateHp": 32269.5,
-          "waveSeconds": 50,
-          "shotSpeed": 222.3,
+          "gateHp": 50700,
+          "waveSeconds": 30,
+          "shotSpeed": 196.9,
           "shotInterval": 2.1,
-          "raw": 127.6,
-          "score": 89
+          "raw": 126.3,
+          "score": 90
         }
       }
     },
@@ -1396,38 +1402,38 @@ export const MANUAL_BALANCE = {
         "easy": {
           "enemyHp": 127,
           "gateHp": 0,
-          "waveSeconds": 43,
-          "shotSpeed": 147.4,
+          "waveSeconds": 41,
+          "shotSpeed": 128.7,
           "shotInterval": 3.5,
-          "raw": 65.6,
-          "score": 34
+          "raw": 63.6,
+          "score": 31
         },
         "normal": {
           "enemyHp": 174.7,
           "gateHp": 0,
-          "waveSeconds": 43,
-          "shotSpeed": 189,
+          "waveSeconds": 41,
+          "shotSpeed": 165,
           "shotInterval": 2.9,
-          "raw": 74,
-          "score": 41
+          "raw": 71.5,
+          "score": 39
         },
         "hard": {
           "enemyHp": 237,
           "gateHp": 0,
-          "waveSeconds": 43,
-          "shotSpeed": 224.9,
+          "waveSeconds": 41,
+          "shotSpeed": 196.4,
           "shotInterval": 2.4,
-          "raw": 82.2,
-          "score": 48
+          "raw": 79.3,
+          "score": 46
         },
         "abyss": {
           "enemyHp": 260.7,
           "gateHp": 0,
-          "waveSeconds": 43,
-          "shotSpeed": 240,
+          "waveSeconds": 41,
+          "shotSpeed": 209.6,
           "shotInterval": 2.1,
-          "raw": 85.3,
-          "score": 51
+          "raw": 82.3,
+          "score": 49
         }
       }
     },
@@ -1439,39 +1445,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 142.2,
-          "gateHp": 5555.6,
-          "waveSeconds": 48,
-          "shotSpeed": 147.4,
+          "gateHp": 8150.5,
+          "waveSeconds": 37,
+          "shotSpeed": 128.7,
           "shotInterval": 3.5,
           "raw": 92.8,
-          "score": 58
+          "score": 59
         },
         "normal": {
           "enemyHp": 195.6,
-          "gateHp": 7642.2,
-          "waveSeconds": 48,
-          "shotSpeed": 189,
+          "gateHp": 11211.8,
+          "waveSeconds": 37,
+          "shotSpeed": 165,
           "shotInterval": 2.9,
-          "raw": 104.9,
-          "score": 68
+          "raw": 104.6,
+          "score": 70
         },
         "hard": {
           "enemyHp": 265.4,
-          "gateHp": 10366.8,
-          "waveSeconds": 48,
-          "shotSpeed": 224.9,
+          "gateHp": 15209,
+          "waveSeconds": 37,
+          "shotSpeed": 196.4,
           "shotInterval": 2.4,
-          "raw": 116.7,
-          "score": 79
+          "raw": 116.2,
+          "score": 81
         },
         "abyss": {
           "enemyHp": 291.9,
-          "gateHp": 12440.2,
-          "waveSeconds": 48,
-          "shotSpeed": 240,
+          "gateHp": 18250.8,
+          "waveSeconds": 37,
+          "shotSpeed": 209.6,
           "shotInterval": 2.1,
-          "raw": 122,
-          "score": 84
+          "raw": 121.4,
+          "score": 86
         }
       }
     },
@@ -1483,38 +1489,38 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 157.5,
-          "gateHp": 18075.7,
-          "waveSeconds": 53,
-          "shotSpeed": 147.4,
+          "gateHp": 25080,
+          "waveSeconds": 31,
+          "shotSpeed": 128.7,
           "shotInterval": 3.5,
-          "raw": 109.3,
+          "raw": 106.3,
           "score": 72
         },
         "normal": {
           "enemyHp": 216.6,
-          "gateHp": 24864.8,
-          "waveSeconds": 53,
-          "shotSpeed": 189,
+          "gateHp": 34500,
+          "waveSeconds": 31,
+          "shotSpeed": 165,
           "shotInterval": 2.9,
-          "raw": 121.9,
+          "raw": 118.5,
           "score": 83
         },
         "hard": {
           "enemyHp": 293.8,
-          "gateHp": 33729.7,
-          "waveSeconds": 53,
-          "shotSpeed": 224.9,
+          "gateHp": 46800,
+          "waveSeconds": 31,
+          "shotSpeed": 196.4,
           "shotInterval": 2.4,
-          "raw": 134,
+          "raw": 130.3,
           "score": 94
         },
         "abyss": {
           "enemyHp": 323.2,
-          "gateHp": 43848.6,
-          "waveSeconds": 53,
-          "shotSpeed": 240,
+          "gateHp": 60840,
+          "waveSeconds": 31,
+          "shotSpeed": 209.6,
           "shotInterval": 2.1,
-          "raw": 140.5,
+          "raw": 136.6,
           "score": 100
         }
       }
@@ -1528,38 +1534,38 @@ export const MANUAL_BALANCE = {
         "easy": {
           "enemyHp": 107.1,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 140.3,
+          "waveSeconds": 40,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 53.4,
-          "score": 23
+          "raw": 51.7,
+          "score": 20
         },
         "normal": {
           "enemyHp": 147.3,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 179.9,
+          "waveSeconds": 40,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 61.4,
-          "score": 30
+          "raw": 59.4,
+          "score": 27
         },
         "hard": {
           "enemyHp": 199.8,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 214.1,
+          "waveSeconds": 40,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 69.3,
-          "score": 37
+          "raw": 66.9,
+          "score": 35
         },
         "abyss": {
           "enemyHp": 219.8,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 228.5,
+          "waveSeconds": 40,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 72.4,
-          "score": 40
+          "raw": 69.8,
+          "score": 37
         }
       }
     },
@@ -1571,39 +1577,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 119.9,
-          "gateHp": 4670.3,
-          "waveSeconds": 46.1,
-          "shotSpeed": 140.3,
+          "gateHp": 6973.2,
+          "waveSeconds": 36,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 78.6,
-          "score": 45
+          "raw": 79.1,
+          "score": 46
         },
         "normal": {
           "enemyHp": 165,
-          "gateHp": 6424.4,
-          "waveSeconds": 46.1,
-          "shotSpeed": 179.9,
+          "gateHp": 9592.3,
+          "waveSeconds": 36,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 90.3,
-          "score": 55
+          "raw": 90.6,
+          "score": 57
         },
         "hard": {
           "enemyHp": 223.8,
-          "gateHp": 8714.9,
-          "waveSeconds": 46.1,
-          "shotSpeed": 214.1,
+          "gateHp": 13012.2,
+          "waveSeconds": 36,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 101.7,
-          "score": 66
+          "raw": 101.9,
+          "score": 67
         },
         "abyss": {
           "enemyHp": 246.2,
-          "gateHp": 10457.9,
-          "waveSeconds": 46.1,
-          "shotSpeed": 228.5,
+          "gateHp": 15614.6,
+          "waveSeconds": 36,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 106.9,
-          "score": 70
+          "raw": 107,
+          "score": 72
         }
       }
     },
@@ -1615,39 +1621,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 132.8,
-          "gateHp": 14241.4,
-          "waveSeconds": 51.1,
-          "shotSpeed": 140.3,
+          "gateHp": 19228,
+          "waveSeconds": 30,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 94,
-          "score": 59
+          "raw": 91.1,
+          "score": 57
         },
         "normal": {
           "enemyHp": 182.7,
-          "gateHp": 19590.5,
-          "waveSeconds": 51.1,
-          "shotSpeed": 179.9,
+          "gateHp": 26450,
+          "waveSeconds": 30,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 106.2,
-          "score": 70
+          "raw": 102.9,
+          "score": 68
         },
         "hard": {
           "enemyHp": 247.8,
-          "gateHp": 26574.9,
-          "waveSeconds": 51.1,
-          "shotSpeed": 214.1,
+          "gateHp": 35880,
+          "waveSeconds": 30,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 118,
-          "score": 80
+          "raw": 114.4,
+          "score": 79
         },
         "abyss": {
           "enemyHp": 272.6,
-          "gateHp": 34547.4,
-          "waveSeconds": 51.1,
-          "shotSpeed": 228.5,
+          "gateHp": 46644,
+          "waveSeconds": 30,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 124.4,
-          "score": 86
+          "raw": 120.7,
+          "score": 85
         }
       }
     },
@@ -1660,38 +1666,38 @@ export const MANUAL_BALANCE = {
         "easy": {
           "enemyHp": 107.1,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 140.3,
+          "waveSeconds": 40,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 57.4,
-          "score": 26
+          "raw": 55.7,
+          "score": 24
         },
         "normal": {
           "enemyHp": 147.3,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 179.9,
+          "waveSeconds": 40,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 65.4,
-          "score": 33
+          "raw": 63.4,
+          "score": 31
         },
         "hard": {
           "enemyHp": 199.8,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 214.1,
+          "waveSeconds": 40,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 73.3,
-          "score": 40
+          "raw": 70.9,
+          "score": 38
         },
         "abyss": {
           "enemyHp": 219.8,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 228.5,
+          "waveSeconds": 40,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 76.4,
-          "score": 43
+          "raw": 73.8,
+          "score": 41
         }
       }
     },
@@ -1703,39 +1709,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 119.9,
-          "gateHp": 4670.3,
-          "waveSeconds": 46.1,
-          "shotSpeed": 140.3,
+          "gateHp": 6973.2,
+          "waveSeconds": 36,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 82.6,
-          "score": 49
+          "raw": 83.1,
+          "score": 50
         },
         "normal": {
           "enemyHp": 165,
-          "gateHp": 6424.4,
-          "waveSeconds": 46.1,
-          "shotSpeed": 179.9,
+          "gateHp": 9592.3,
+          "waveSeconds": 36,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 94.3,
-          "score": 59
+          "raw": 94.6,
+          "score": 61
         },
         "hard": {
           "enemyHp": 223.8,
-          "gateHp": 8714.9,
-          "waveSeconds": 46.1,
-          "shotSpeed": 214.1,
+          "gateHp": 13012.2,
+          "waveSeconds": 36,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 105.7,
-          "score": 69
+          "raw": 105.9,
+          "score": 71
         },
         "abyss": {
           "enemyHp": 246.2,
-          "gateHp": 10457.9,
-          "waveSeconds": 46.1,
-          "shotSpeed": 228.5,
+          "gateHp": 15614.6,
+          "waveSeconds": 36,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 110.9,
-          "score": 74
+          "raw": 111,
+          "score": 76
         }
       }
     },
@@ -1747,38 +1753,38 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 132.8,
-          "gateHp": 14241.4,
-          "waveSeconds": 51.1,
-          "shotSpeed": 140.3,
+          "gateHp": 19228,
+          "waveSeconds": 30,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 98,
-          "score": 62
+          "raw": 95.1,
+          "score": 61
         },
         "normal": {
           "enemyHp": 182.7,
-          "gateHp": 19590.5,
-          "waveSeconds": 51.1,
-          "shotSpeed": 179.9,
+          "gateHp": 26450,
+          "waveSeconds": 30,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 110.2,
-          "score": 73
+          "raw": 106.9,
+          "score": 72
         },
         "hard": {
           "enemyHp": 247.8,
-          "gateHp": 26574.9,
-          "waveSeconds": 51.1,
-          "shotSpeed": 214.1,
+          "gateHp": 35880,
+          "waveSeconds": 30,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 122,
-          "score": 84
+          "raw": 118.4,
+          "score": 83
         },
         "abyss": {
           "enemyHp": 272.6,
-          "gateHp": 34547.4,
-          "waveSeconds": 51.1,
-          "shotSpeed": 228.5,
+          "gateHp": 46644,
+          "waveSeconds": 30,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 128.4,
+          "raw": 124.7,
           "score": 89
         }
       }
@@ -1792,38 +1798,38 @@ export const MANUAL_BALANCE = {
         "easy": {
           "enemyHp": 107.1,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 140.3,
+          "waveSeconds": 40,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 55.4,
-          "score": 24
+          "raw": 53.7,
+          "score": 22
         },
         "normal": {
           "enemyHp": 147.3,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 179.9,
+          "waveSeconds": 40,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 63.4,
-          "score": 32
+          "raw": 61.4,
+          "score": 29
         },
         "hard": {
           "enemyHp": 199.8,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 214.1,
+          "waveSeconds": 40,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 71.3,
-          "score": 39
+          "raw": 68.9,
+          "score": 36
         },
         "abyss": {
           "enemyHp": 219.8,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 228.5,
+          "waveSeconds": 40,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 74.4,
-          "score": 41
+          "raw": 71.8,
+          "score": 39
         }
       }
     },
@@ -1835,39 +1841,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 119.9,
-          "gateHp": 4670.3,
-          "waveSeconds": 46.1,
-          "shotSpeed": 140.3,
+          "gateHp": 6973.2,
+          "waveSeconds": 36,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 80.6,
-          "score": 47
+          "raw": 81.1,
+          "score": 48
         },
         "normal": {
           "enemyHp": 165,
-          "gateHp": 6424.4,
-          "waveSeconds": 46.1,
-          "shotSpeed": 179.9,
+          "gateHp": 9592.3,
+          "waveSeconds": 36,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 92.3,
-          "score": 57
+          "raw": 92.6,
+          "score": 59
         },
         "hard": {
           "enemyHp": 223.8,
-          "gateHp": 8714.9,
-          "waveSeconds": 46.1,
-          "shotSpeed": 214.1,
+          "gateHp": 13012.2,
+          "waveSeconds": 36,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 103.7,
-          "score": 67
+          "raw": 103.9,
+          "score": 69
         },
         "abyss": {
           "enemyHp": 246.2,
-          "gateHp": 10457.9,
-          "waveSeconds": 46.1,
-          "shotSpeed": 228.5,
+          "gateHp": 15614.6,
+          "waveSeconds": 36,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 108.9,
-          "score": 72
+          "raw": 109,
+          "score": 74
         }
       }
     },
@@ -1879,39 +1885,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 132.8,
-          "gateHp": 14241.4,
-          "waveSeconds": 51.1,
-          "shotSpeed": 140.3,
+          "gateHp": 19228,
+          "waveSeconds": 30,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 96,
-          "score": 61
+          "raw": 93.1,
+          "score": 59
         },
         "normal": {
           "enemyHp": 182.7,
-          "gateHp": 19590.5,
-          "waveSeconds": 51.1,
-          "shotSpeed": 179.9,
+          "gateHp": 26450,
+          "waveSeconds": 30,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 108.2,
-          "score": 71
+          "raw": 104.9,
+          "score": 70
         },
         "hard": {
           "enemyHp": 247.8,
-          "gateHp": 26574.9,
-          "waveSeconds": 51.1,
-          "shotSpeed": 214.1,
+          "gateHp": 35880,
+          "waveSeconds": 30,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 120,
-          "score": 82
+          "raw": 116.4,
+          "score": 81
         },
         "abyss": {
           "enemyHp": 272.6,
-          "gateHp": 34547.4,
-          "waveSeconds": 51.1,
-          "shotSpeed": 228.5,
+          "gateHp": 46644,
+          "waveSeconds": 30,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 126.4,
-          "score": 88
+          "raw": 122.7,
+          "score": 87
         }
       }
     },
@@ -1924,38 +1930,38 @@ export const MANUAL_BALANCE = {
         "easy": {
           "enemyHp": 107.1,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 140.3,
+          "waveSeconds": 40,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 54.4,
-          "score": 24
+          "raw": 52.7,
+          "score": 21
         },
         "normal": {
           "enemyHp": 147.3,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 179.9,
+          "waveSeconds": 40,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 62.4,
-          "score": 31
+          "raw": 60.4,
+          "score": 28
         },
         "hard": {
           "enemyHp": 199.8,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 214.1,
+          "waveSeconds": 40,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 70.3,
-          "score": 38
+          "raw": 67.9,
+          "score": 35
         },
         "abyss": {
           "enemyHp": 219.8,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 228.5,
+          "waveSeconds": 40,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 73.4,
-          "score": 40
+          "raw": 70.8,
+          "score": 38
         }
       }
     },
@@ -1967,39 +1973,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 119.9,
-          "gateHp": 4670.3,
-          "waveSeconds": 46.1,
-          "shotSpeed": 140.3,
+          "gateHp": 6973.2,
+          "waveSeconds": 36,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 79.6,
-          "score": 46
+          "raw": 80.1,
+          "score": 47
         },
         "normal": {
           "enemyHp": 165,
-          "gateHp": 6424.4,
-          "waveSeconds": 46.1,
-          "shotSpeed": 179.9,
+          "gateHp": 9592.3,
+          "waveSeconds": 36,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 91.3,
-          "score": 56
+          "raw": 91.6,
+          "score": 58
         },
         "hard": {
           "enemyHp": 223.8,
-          "gateHp": 8714.9,
-          "waveSeconds": 46.1,
-          "shotSpeed": 214.1,
+          "gateHp": 13012.2,
+          "waveSeconds": 36,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 102.7,
-          "score": 66
+          "raw": 102.9,
+          "score": 68
         },
         "abyss": {
           "enemyHp": 246.2,
-          "gateHp": 10457.9,
-          "waveSeconds": 46.1,
-          "shotSpeed": 228.5,
+          "gateHp": 15614.6,
+          "waveSeconds": 36,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 107.9,
-          "score": 71
+          "raw": 108,
+          "score": 73
         }
       }
     },
@@ -2011,39 +2017,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 132.8,
-          "gateHp": 14241.4,
-          "waveSeconds": 51.1,
-          "shotSpeed": 140.3,
+          "gateHp": 19228,
+          "waveSeconds": 30,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 95,
-          "score": 60
+          "raw": 92.1,
+          "score": 58
         },
         "normal": {
           "enemyHp": 182.7,
-          "gateHp": 19590.5,
-          "waveSeconds": 51.1,
-          "shotSpeed": 179.9,
+          "gateHp": 26450,
+          "waveSeconds": 30,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 107.2,
-          "score": 70
+          "raw": 103.9,
+          "score": 69
         },
         "hard": {
           "enemyHp": 247.8,
-          "gateHp": 26574.9,
-          "waveSeconds": 51.1,
-          "shotSpeed": 214.1,
+          "gateHp": 35880,
+          "waveSeconds": 30,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 119,
-          "score": 81
+          "raw": 115.4,
+          "score": 80
         },
         "abyss": {
           "enemyHp": 272.6,
-          "gateHp": 34547.4,
-          "waveSeconds": 51.1,
-          "shotSpeed": 228.5,
+          "gateHp": 46644,
+          "waveSeconds": 30,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 125.4,
-          "score": 87
+          "raw": 121.7,
+          "score": 86
         }
       }
     },
@@ -2056,38 +2062,38 @@ export const MANUAL_BALANCE = {
         "easy": {
           "enemyHp": 107.1,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 140.3,
+          "waveSeconds": 40,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 56.4,
-          "score": 25
+          "raw": 54.7,
+          "score": 23
         },
         "normal": {
           "enemyHp": 147.3,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 179.9,
+          "waveSeconds": 40,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 64.4,
-          "score": 32
+          "raw": 62.4,
+          "score": 30
         },
         "hard": {
           "enemyHp": 199.8,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 214.1,
+          "waveSeconds": 40,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 72.3,
-          "score": 39
+          "raw": 69.9,
+          "score": 37
         },
         "abyss": {
           "enemyHp": 219.8,
           "gateHp": 0,
-          "waveSeconds": 41.1,
-          "shotSpeed": 228.5,
+          "waveSeconds": 40,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 75.4,
-          "score": 42
+          "raw": 72.8,
+          "score": 40
         }
       }
     },
@@ -2099,39 +2105,39 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 119.9,
-          "gateHp": 4670.3,
-          "waveSeconds": 46.1,
-          "shotSpeed": 140.3,
+          "gateHp": 6973.2,
+          "waveSeconds": 36,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 81.6,
-          "score": 48
+          "raw": 82.1,
+          "score": 49
         },
         "normal": {
           "enemyHp": 165,
-          "gateHp": 6424.4,
-          "waveSeconds": 46.1,
-          "shotSpeed": 179.9,
+          "gateHp": 9592.3,
+          "waveSeconds": 36,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 93.3,
-          "score": 58
+          "raw": 93.6,
+          "score": 60
         },
         "hard": {
           "enemyHp": 223.8,
-          "gateHp": 8714.9,
-          "waveSeconds": 46.1,
-          "shotSpeed": 214.1,
+          "gateHp": 13012.2,
+          "waveSeconds": 36,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 104.7,
-          "score": 68
+          "raw": 104.9,
+          "score": 70
         },
         "abyss": {
           "enemyHp": 246.2,
-          "gateHp": 10457.9,
-          "waveSeconds": 46.1,
-          "shotSpeed": 228.5,
+          "gateHp": 15614.6,
+          "waveSeconds": 36,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 109.9,
-          "score": 73
+          "raw": 110,
+          "score": 75
         }
       }
     },
@@ -2143,38 +2149,38 @@ export const MANUAL_BALANCE = {
       "modes": {
         "easy": {
           "enemyHp": 132.8,
-          "gateHp": 14241.4,
-          "waveSeconds": 51.1,
-          "shotSpeed": 140.3,
+          "gateHp": 19228,
+          "waveSeconds": 30,
+          "shotSpeed": 123.6,
           "shotInterval": 3.5,
-          "raw": 97,
-          "score": 61
+          "raw": 94.1,
+          "score": 60
         },
         "normal": {
           "enemyHp": 182.7,
-          "gateHp": 19590.5,
-          "waveSeconds": 51.1,
-          "shotSpeed": 179.9,
+          "gateHp": 26450,
+          "waveSeconds": 30,
+          "shotSpeed": 158.5,
           "shotInterval": 2.9,
-          "raw": 109.2,
-          "score": 72
+          "raw": 105.9,
+          "score": 71
         },
         "hard": {
           "enemyHp": 247.8,
-          "gateHp": 26574.9,
-          "waveSeconds": 51.1,
-          "shotSpeed": 214.1,
+          "gateHp": 35880,
+          "waveSeconds": 30,
+          "shotSpeed": 188.6,
           "shotInterval": 2.4,
-          "raw": 121,
-          "score": 83
+          "raw": 117.4,
+          "score": 82
         },
         "abyss": {
           "enemyHp": 272.6,
-          "gateHp": 34547.4,
-          "waveSeconds": 51.1,
-          "shotSpeed": 228.5,
+          "gateHp": 46644,
+          "waveSeconds": 30,
+          "shotSpeed": 201.3,
           "shotInterval": 2.1,
-          "raw": 127.4,
+          "raw": 123.7,
           "score": 88
         }
       }

@@ -42,8 +42,8 @@ try{
  // Render and fight every new boss in the actual offline canvas. Use a resilient test-only target.
  for(const stage of [3,4,5]){
   await click('#dungeons');await click(`[data-dungeon="${stage}"]`);await click('#dungeon-done');await click('#launch');await page.waitForFunction(()=>__end.game?.phase==='wave');await page.clock.runFor(2800);
-  await page.evaluate(()=>{const g=__end.game;g.player.invincible=999;g.player.fire=999;g.spawnBoss();g.phase='boss';g.boss.y=150;g.boss.hp=g.boss.maxHp*.5;});
-  await page.clock.runFor(1700);if(stage===4){assert.ok(await page.evaluate(()=>__end.game.hazards.some(h=>h.axis==='horizontal')));}
+  await page.evaluate(()=>{const g=__end.game;g.player.invincible=999;g.player.fire=999;g.spawnBoss();g.phase='boss';g.boss.y=150;g.declareCard(1);});
+  await page.clock.runFor(2600);if(stage===4){assert.ok(await page.evaluate(()=>__end.game.lasers.some(l=>l.x===-10)),'the sea god draws a horizontal current');}
   await shot(`boss-${stage}`);await click('#pause');await click('#return');
  }
  await page.evaluate(()=>{__end.profile.equipped=[];__end.save();});

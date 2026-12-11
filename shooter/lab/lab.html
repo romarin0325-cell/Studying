@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>별의 잔향 · 밸런스 실험실</title>
+<style>
+:root{--bg:#0d1422;--panel:#141d2f;--line:#2a3650;--ink:#eef3fb;--ink2:#aebbd0;--ink3:#7f8da6;--a:#3987e5;--b:#d95926;--gold:#e6c784;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+button,select,input{font:inherit;color:inherit}main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-bottom:14px}h1{font-size:20px;margin:0}header p{margin:0;color:var(--ink2);font-size:13px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}nav button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 14px;color:var(--ink2);cursor:pointer}nav button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}.controls label{display:flex;align-items:center;gap:7px;color:var(--ink2);font-size:13px}
+select,.btn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;max-width:100%}select option,select optgroup{background:#141d2f}.btn.primary{background:#e6c784;color:#1c2030;border-color:#e6c784;font-weight:700}.btn:focus-visible,select:focus-visible,nav button:focus-visible,th button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:14px}.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}.side h2{display:flex;align-items:center;gap:8px;font-size:14px;margin:0 0 8px}.chip{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}.side select{width:100%;margin-bottom:8px}
+canvas{display:block;margin:0 auto;width:min(100%,calc(74vh*450/760));aspect-ratio:450/760;border-radius:8px;background:#070d1b;touch-action:pan-y}
+.live{display:flex;justify-content:space-between;gap:8px;margin:8px 2px 0;font-variant-numeric:tabular-nums}.live b{font-size:20px}.live span{color:var(--ink2);font-size:12px;align-self:end}
+.motion{color:var(--ink2);font-size:13px;margin:8px 2px 2px}.motion p{margin:0 0 5px}.motion b{color:var(--ink)}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}section.card h3{font-size:14px;margin:0 0 4px}section.card>p{margin:0 0 10px;color:var(--ink2);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin-bottom:8px}.legend span{display:flex;align-items:center;gap:7px}
+.metric{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:4px 14px;align-items:center;padding:7px 0;border-top:1px solid #ffffff0d}.metric>div:first-child{font-size:13px;color:var(--ink2)}.metric small{color:var(--ink3)}
+.bars{display:grid;gap:2px}.bar{display:flex;align-items:center;gap:8px;height:16px;font-size:12px;font-variant-numeric:tabular-nums}.bar i{display:block;height:11px;border-radius:0 4px 4px 0;min-width:2px}.bar b{font-weight:400;color:var(--ink2)}.bar.win b{font-weight:700;color:var(--ink)}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.two>*{min-width:0}
+.scroll{overflow:auto;max-height:76vh;border:1px solid var(--line);border-radius:12px;background:var(--panel)}table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #ffffff0d;white-space:nowrap;vertical-align:middle}th{position:sticky;top:0;background:#182238;z-index:2;font-weight:600;color:var(--ink2)}th button{background:none;border:0;padding:0;cursor:pointer;font-weight:600;color:inherit}th[aria-sort] button{color:var(--gold)}td:first-child,th:first-child{position:sticky;left:0;text-align:left;background:#141d2f;z-index:1}th:first-child{z-index:3;background:#182238}td small{display:block;color:var(--ink3);font-size:11px}td.text{white-space:normal;text-align:left;min-width:260px;color:var(--ink2);font-size:12px}
+.cell{display:grid;grid-template-columns:52px 70px;gap:7px;align-items:center;justify-content:end}.cell i{display:block;height:9px;border-radius:0 4px 4px 0;background:var(--a)}
+.plain{width:100%;font-size:13px}.plain td,.plain th{position:static;background:none;white-space:normal}.plain td:first-child{background:none;color:var(--ink2)}
+.note{color:var(--ink3);font-size:12px;margin:10px 2px 0}.boss{display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:18px}
+#tip{position:fixed;z-index:20;pointer-events:none;background:#0a1020;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12px;max-width:280px;opacity:0;transition:opacity .1s}#tip.on{opacity:1}
+svg text{fill:var(--ink2);font-size:11px}[hidden]{display:none!important}
+@media(max-width:720px){main{padding:12px 10px 40px}.two,.boss{grid-template-columns:1fr}.duel{gap:8px}.side{padding:7px}.live b{font-size:16px}.metric{grid-template-columns:1fr}.motion{font-size:12px}nav button{padding:9px 9px}}
+</style></head><body><main>
+<header><h1>별의 잔향 · 밸런스 실험실</h1><p>실제 게임 엔진과 그림으로 두 공격을 나란히 움직여 봅니다.</p></header>
+<nav role="tablist"><button role="tab" data-tab="duel" aria-selected="true">나란히 비교</button><button role="tab" data-tab="table" aria-selected="false">전체 표</button><button role="tab" data-tab="boss" aria-selected="false">보스 탄막</button><button role="tab" data-tab="compare" aria-selected="false">이전과 비교</button></nav>
+<div id="loading">그림을 불러오는 중이에요…</div>
+<div id="duel" hidden></div><div id="table" hidden></div><div id="boss" hidden></div><div id="compare" hidden></div>
+</main><div id="tip" role="status"></div>
+<!--SCRIPT--></body></html>

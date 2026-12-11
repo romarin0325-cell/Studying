@@ -1,0 +1,564 @@
+```js
+export const EVENT_SPELLS = {
+  8: [
+    {
+      name: '황금 비늘',
+      time: 40,
+      backdrop: 'gold',
+      anchored: true,
+      start(g, b, s) {
+        g.bossMove(133, 154, .65);
+      },
+      tick(g, b, s, t, dt) {
+        const period = Math.min(5, Math.max(4.35, cadence(g, 4.7)));
+        const spacing = Math.max(.18, cadence(g, .26));
+
+        every(s, 'rain', t, period, n => {
+          const side = n % 2 ? 1 : -1;
+          g.bossMove(g.width / 2 + side * 92, 154, .62);
+          g.charge(b.x, b.y, '#ffda66', .86, 85, b);
+          g.sfx('charge');
+
+          for (let wave = 0; wave < 3; wave++) {
+            g.later(.86 + wave * spacing, () => {
+              const coins = wave !== 1;
+              const count = dense(g, coins ? 13 : 11);
+              const x = b.x + side * wave * 7;
+              const angle = -Math.PI / 2 + side * (.115 + wave * .017);
+              const color = ['#ffce52', '#76ead5', '#fff0ad'][wave];
+
+              fan(g, x, b.y, count, 77 + wave * 6,
+                .205 / Math.max(1, count - 1), angle, {
+                  kind: coins ? 'coin' : 'crystal',
+                  color, gravity: 23, life: 14
+                });
+              g.fxRing(x, b.y, color, 43 + wave * 13, .42, 3);
+
+              if (wave === 0) {
+                g.shake(5);
+                g.flashScreen('#ffe191', .23);
+                g.sfx('chime');
+              }
+            });
+          }
+
+          g.later(period * .70, () => {
+            const y = b.y + 13;
+            g.fxBurst(b.x, y, '#a1f7e2', 25);
+            stack(g, b.x, y, 3, aimAt(g, b.x, y), 182, 23, {
+              kind: 'crystal', color: '#a1f7e2', life: 4.25
+            });
+          });
+        }, .35);
+      }
+    },
+    {
+      name: '드래곤 윙',
+      time: 42,
+      backdrop: 'gold',
+      anchored: true,
+      start(g, b, s) {
+        g.bossMove(96, 145, .65);
+      },
+      tick(g, b, s, t, dt) {
+        const period = Math.min(5, Math.max(4.25, cadence(g, 4.65)));
+
+        every(s, 'wing', t, period, n => {
+          const direction = n % 2 ? -1 : 1;
+          const edge = direction > 0 ? 16 : g.width - 16;
+          const opening = g.height * (n % 2 ? .74 : .55);
+          const rows = Math.max(2, dense(g, 25));
+
+          g.bossMove(direction > 0 ? 96 : g.width - 96, 145, .62);
+          g.charge(b.x, b.y, '#8cffe1', 1.09, 94, b);
+          g.sfx('charge');
+
+          g.later(.24, () => {
+            for (let i = 0; i < rows; i++) {
+              const u = i / (rows - 1);
+              const y = 56 + u * (g.height - 80);
+              const feather = Math.sin(Math.PI * u);
+
+              for (let layer = 0; layer < 2; layer++) {
+                const featherY = y + layer * 8;
+                if (Math.abs(featherY - opening) < 88) continue;
+
+                const x = edge + direction * (52 * feather - 12 * layer);
+                shoot(g, x, featherY, direction > 0 ? 0 : Math.PI,
+                  188 + layer * 11, {
+                    kind: layer ? 'crystal' : 'coin',
+                    color: layer ? '#67e5cb' : '#ffdb70',
+                    delay: .85 + (1 - feather) * .24 + layer * .13,
+                    life: 3.65
+                  });
+              }
+            }
+          });
+
+          g.later(1.09, () => {
+            g.fxRing(b.x, b.y, '#b7ffe9', 133, .57, 5);
+            g.shake(7);
+            g.flashScreen('#c0ffea', .23);
+            g.sfx('whoosh');
+          });
+
+          g.later(period * .69, () => {
+            g.charge(b.x, b.y, '#ffac4f', .82, 65, b);
+            g.sfx('charge');
+            g.later(.82, () => {
+              const y = b.y + 18;
+              g.fxBurst(b.x, y, '#ffdc8a', 46);
+              g.sfx('roar');
+              stack(g, b.x, y, 3, aimAt(g, b.x, y), 278, 43, {
+                kind: 'flame', color: '#ffb94f', life: 3.8
+              });
+            });
+          });
+        }, .45);
+      }
+    },
+    {
+      name: '태양의 보물',
+      time: 44,
+      backdrop: 'ember',
+      anchored: true,
+      start(g, b, s) {
+        g.bossMove(g.width / 2, 138, .72);
+      },
+      tick(g, b, s, t, dt) {
+        const period = Math.min(5, Math.max(4.5, cadence(g, 4.9)));
+
+        every(s, 'sun', t, period, n => {
+          const side = n % 2 ? -1 : 1;
+          const warn = 1.05;
+
+          g.charge(b.x, b.y, '#ffdf75', warn, 112, b);
+          g.sfx('charge');
+          laser(g, b.x, b.y, Math.PI / 2 - side * .61, {
+            follow: b, warn, active: 2.2, width: 32,
+            length: Math.hypot(g.width, g.height),
+            rot: side * .34, color: '#ffe786'
+          });
+
+          g.later(warn, () => {
+            g.shake(8);
+            g.flashScreen('#fff0ad', .29);
+            g.fxRing(b.x, b.y, '#ffdc73', 146, .58, 5);
+            g.sfx('roar');
+          });
+
+          g.later(2.15, () => {
+            const x = g.width / 2 + side * 117;
+            const y = Math.min(320, g.height * .34);
+            const flight = 1.1;
+            const dx = x - b.x;
+            const dy = y - b.y;
+            const sun = shoot(g, b.x, b.y, Math.atan2(dy, dx),
+              Math.hypot(dx, dy) / flight, {
+                kind: 'giant', color: '#ffd054', life: 1.28
+              });
+
+            g.later(flight, () => {
+              if (sun.dead) return;
+              sun.dead = true;
+              const gapAngle = Math.atan2(g.height * .78 - sun.y, g.width / 2 - sun.x);
+
+              g.fxBurst(sun.x, sun.y, '#fff5b4', 87);
+              g.fxRing(sun.x, sun.y, '#ffd454', 117, .55, 5);
+              g.sfx('boom');
+
+              ring(g, sun.x, sun.y, dense(g, 25), 204, n * .31, {
+                kind: 'coin', color: '#ffd454', gapAngle, gapWidth: 1.44, life: 4.05
+              });
+              ring(g, sun.x, sun.y, dense(g, 18), 158, n * .31 + .12, {
+                kind: 'crystal', color: '#80ead0', gapAngle, gapWidth: 1.44, life: 5.1
+              });
+            });
+          });
+        }, .68);
+      }
+    }
+  ],
+
+  10: [
+    {
+      name: '대지의 맥동',
+      time: 41,
+      backdrop: 'earth',
+      anchored: true,
+      start(g, b, s) {
+        g.bossMove(g.width / 2, 150, .68);
+      },
+      tick(g, b, s, t, dt) {
+        const period = Math.min(5, Math.max(4.25, cadence(g, 4.65)));
+        const spacing = Math.max(.30, cadence(g, .43));
+
+        every(s, 'tremor', t, period, n => {
+          const exits = [98, 342, 198, 318, 130, 257];
+          const gapAngle = Math.atan2(g.height * .78 - b.y,
+            exits[n % exits.length] - b.x);
+          const gapWidth = 2 * Math.atan2(64, g.height * .52 - b.y);
+
+          g.charge(b.x, b.y, '#d8eb81', .91, 105, b);
+          g.sfx('charge');
+
+          for (let wave = 0; wave < 3; wave++) {
+            g.later(.91 + wave * spacing, () => {
+              const color = ['#ffb568', '#cfe582', '#ae875e'][wave];
+              const count = dense(g, [29, 33, 35][wave]);
+
+              ring(g, b.x, b.y, count, 216 - wave * 24,
+                gapAngle + wave * TAU / (4 * count), {
+                  kind: wave === 0 ? 'big' : 'orb', color,
+                  gapAngle, gapWidth, life: 5.05 + wave * .82
+                });
+              g.fxRing(b.x, b.y, color, 150 - wave * 24, .56, 6 - wave);
+
+              if (wave === 0) {
+                g.shake(10);
+                g.flashScreen('#ffbd79', .26);
+                g.sfx('boom');
+              }
+            });
+          }
+
+          g.later(period * .73, () => {
+            for (const side of [-1, 1]) {
+              shoot(g, b.x, b.y, gapAngle + side * (gapWidth / 2 + .23), 129, {
+                kind: 'big', color: '#be865b', gravity: 15, life: 5.7
+              });
+            }
+          });
+        }, .55);
+      }
+    },
+    {
+      name: '끊어진 사슬',
+      time: 43,
+      backdrop: 'abyss',
+      anchored: true,
+      start(g, b, s) {
+        g.bossMove(g.width / 2, 158, .65);
+      },
+      tick(g, b, s, t, dt) {
+        const period = Math.min(5, Math.max(4.3, cadence(g, 4.7)));
+
+        every(s, 'chains', t, period, n => {
+          const side = n % 2 ? -1 : 1;
+          const angle = Math.PI / 2 - side * .67;
+          const links = Math.max(2, dense(g, 36));
+          const echoLinks = Math.max(2, dense(g, 25));
+
+          g.charge(b.x, b.y, '#d8ee91', 1.02, 107, b);
+          g.sfx('charge');
+          for (let i = 1; i <= 6; i++) {
+            const distance = i * 27;
+            g.fxRing(b.x + Math.cos(angle) * distance, b.y + Math.sin(angle) * distance,
+              '#d8ee91', 9, 1.02, 2);
+          }
+
+          g.later(1.02, () => {
+            stack(g, b.x, b.y, links, angle, 70, 168 / (links - 1), {
+              kind: 'small', color: '#dcf591', turn: side * .32, life: 5.55
+            });
+            stack(g, b.x, b.y, echoLinks, angle - side * .055, 79,
+              115 / (echoLinks - 1), {
+                kind: 'small', color: '#dfab70', turn: side * .32, life: 5.15
+              });
+            g.fxRing(b.x, b.y, '#edf7b8', 132, .5, 4);
+            g.shake(7);
+            g.flashScreen('#e3f2ae', .22);
+            g.sfx('whoosh');
+          });
+
+          g.later(period * .65, () => {
+            g.fxBurst(b.x, b.y, '#df9b62', 45);
+            const count = dense(g, 5);
+            fan(g, b.x, b.y + 16, count, 136, .70 / Math.max(1, count - 1),
+              Math.PI / 2 + side * .24, {
+                kind: 'big', color: '#d69a61', gravity: 16, life: 5.45
+              });
+          });
+        }, .56);
+      }
+    },
+    {
+      name: '거인의 각성',
+      time: 45,
+      backdrop: 'earth',
+      anchored: true,
+      start(g, b, s) {
+        g.bossMove(g.width / 2, 172, .7);
+      },
+      tick(g, b, s, t, dt) {
+        const period = Math.min(5, Math.max(4.45, cadence(g, 4.85)));
+        const beat = Math.min(1.16, Math.max(.94, cadence(g, 1.08)));
+
+        every(s, 'fists', t, period, n => {
+          const hits = n % 2 ? 3 : 2;
+          const marks = [.42, .42 + beat, .42 + beat * 1.76];
+
+          g.charge(b.x, b.y, '#ff9c48', 1.15, 113, b);
+          g.sfx('charge');
+
+          for (let hit = 0; hit < hits; hit++) {
+            g.later(marks[hit], () => {
+              const x = g.player.x;
+              const y = g.player.y;
+              const radius = 94 + hit * 3;
+              const warn = 1.24 - hit * .11;
+              const gapAngle = x < g.width / 2 ? 0 : Math.PI;
+
+              g.sfx('tick');
+              g.fxRing(x, y, '#fff1a0', radius, .46, 6);
+              zone(g, x, y, radius, {
+                warn, active: .20, style: 'slam', color: '#ff9c43',
+                onHit(world, h) {
+                  world.shake(8 + 2 * hit);
+                  world.flashScreen('#ffb96b', .23 + hit * .035);
+                  world.fxBurst(x, y, '#ffe19a', radius);
+                  world.fxRing(x, y, '#ffbf72', radius + 48, .54, 6);
+                  world.sfx('boom');
+                  ring(world, x, y, dense(world, 16 + hit * 2), 136 + hit * 14,
+                    gapAngle + hit * .17, {
+                      kind: hit === hits - 1 ? 'big' : 'orb',
+                      color: hit === hits - 1 ? '#d4e68a' : '#bf8e58',
+                      gapAngle, gapWidth: 1.54, life: 1.78
+                    });
+                }
+              });
+            });
+          }
+
+          g.later(period * .84, () => {
+            const count = dense(g, 5);
+            fan(g, b.x, b.y + 14, count, 154, .70 / Math.max(1, count - 1),
+              Math.PI / 2 + (n % 2 ? -.24 : .24), {
+                kind: 'orb', color: '#b88b5c', gravity: 13, life: 5.2
+              });
+          });
+        }, .58);
+      }
+    }
+  ],
+
+  11: [
+    {
+      name: '시계의 정원',
+      time: 41,
+      backdrop: 'clock',
+      anchored: true,
+      start(g, b, s) {
+        g.bossMove(g.width / 2, 205, .7);
+      },
+      tick(g, b, s, t, dt) {
+        const period = Math.min(5, Math.max(4.35, cadence(g, 4.65)));
+
+        every(s, 'dial', t, period, n => {
+          const turn = n % 2 ? -.76 : .76;
+          const phase = n % 2 ? TAU / 24 : 0;
+          const windup = .84;
+          const stopAt = 1.03;
+          const releaseAt = 2.16;
+
+          g.charge(b.x, b.y, '#bbdcff', windup, 108, b);
+          g.sfx('charge');
+
+          g.later(windup, () => {
+            for (let hour = 0; hour < 12; hour++) {
+              const angle = phase - Math.PI / 2 + hour * TAU / 12;
+              const accent = hour % 3 === 0;
+              const count = dense(g, accent ? 3 : 2);
+
+              for (let i = 0; i < count; i++) {
+                const fraction = i / Math.max(1, count - 1);
+                shoot(g, b.x, b.y, angle, 136 + 47 * fraction, {
+                  kind: accent ? 'knife' : 'crystal',
+                  color: accent ? '#edecff' : '#98d9ff',
+                  stopAt, releaseAt, release: angle + turn,
+                  releaseSpeed: 151 + 17 * fraction, life: 8.05
+                });
+              }
+            }
+
+            g.fxRing(b.x, b.y, '#d2ecff', 185, .65, 4);
+            g.flashScreen('#c8e7ff', .23);
+            g.shake(4);
+            g.sfx('chime');
+          });
+
+          g.later(windup + stopAt, () => {
+            g.fxRing(b.x, b.y, '#e8ddff', 194, .47, 2);
+            g.sfx('tick');
+          });
+
+          g.later(windup + releaseAt, () => {
+            g.fxBurst(b.x, b.y, '#dccaff', 78);
+            g.sfx('whoosh');
+          });
+
+          g.later(period * .79, () => {
+            const count = dense(g, 5);
+            fan(g, b.x, b.y + 15, count, 181, .66 / Math.max(1, count - 1),
+              Math.PI / 2 + turn * .36, {
+                kind: 'star', color: '#d1b7ff', life: 5.15
+              });
+          });
+        }, .58);
+      }
+    },
+    {
+      name: '정지한 문장',
+      time: 43,
+      backdrop: 'stars',
+      anchored: true,
+      start(g, b, s) {
+        g.bossMove(g.width / 2, 155, .68);
+      },
+      tick(g, b, s, t, dt) {
+        const period = Math.min(5, Math.max(4.45, cadence(g, 4.8)));
+
+        if (s.stasis && !(g.timeStop > 0)) {
+          const { x, y, knives } = s.stasis;
+          s.stasis = null;
+          g.flashScreen('#eff4ff', .36);
+          g.fxRing(x, y, '#e1d9ff', 151, .52, 4);
+          g.sfx('whoosh');
+
+          g.later(1.47, () => {
+            for (const knife of knives) knife.dead = true;
+          });
+          g.later(1.56, () => {
+            const count = dense(g, 5);
+            fan(g, b.x, b.y + 14, count, 186, .74 / Math.max(1, count - 1),
+              aimAt(g, b.x, b.y + 14), {
+                kind: 'star', color: '#b9e1ff', life: 4.85
+              });
+          });
+        }
+
+        every(s, 'stasisBeat', t, period, n => {
+          g.charge(b.x, b.y, '#dfcaff', .85, 117, b);
+          g.sfx('charge');
+
+          g.later(.85, () => {
+            const x = g.player.x;
+            const y = g.player.y;
+            const escape = x < g.width / 2 ? 0 : Math.PI;
+            const halfGap = .94;
+            const knives = [];
+            const colors = ['#eff4ff', '#a5dcff', '#dfbaff'];
+
+            s.stasis = { x, y, knives };
+            g.flashScreen('#c3caff', .34);
+            g.shake(4);
+            g.sfx('tick');
+            g.timeStop = 1.23;
+
+            for (let arc = 0; arc < 3; arc++) {
+              const radius = 110 + 41 * arc;
+              const count = dense(g, arc === 2 ? 17 : 15);
+              const offset = .18 + ((arc + n) % 3) * .21;
+
+              for (let i = 0; i < count; i++) {
+                const angle = escape + halfGap + (TAU - 2 * halfGap) * (i + offset) / count;
+                const knifeX = x + Math.cos(angle) * radius;
+                const knifeY = y + Math.sin(angle) * radius;
+                if (knifeX < 11 || knifeX > g.width - 11 ||
+                    knifeY < 11 || knifeY > g.height - 11) continue;
+
+                knives.push(shoot(g, knifeX, knifeY, angle + Math.PI, radius / .9, {
+                  kind: 'knife', color: colors[arc], delay: .45, life: 1.98
+                }));
+              }
+            }
+          });
+        }, .6);
+      }
+    },
+    {
+      name: '다시 흐르는 시간',
+      time: 45,
+      backdrop: 'clock',
+      anchored: true,
+      start(g, b, s) {
+        g.bossMove(g.width / 2, 157, .7);
+      },
+      tick(g, b, s, t, dt) {
+        const period = Math.min(5, Math.max(4.5, cadence(g, 4.85)));
+
+        every(s, 'rewind', t, period, n => {
+          const minuteSide = n % 2 ? 1 : -1;
+          const targetY = g.height - 42;
+          const depth = targetY - b.y;
+          const opening = 117;
+          const edge = Math.atan2(opening, depth);
+          const minuteSpeed = .51;
+          const hourSpeed = .19;
+          const minuteActive = 2.16;
+          const warn = 1.12;
+          const length = Math.hypot(g.width, g.height);
+
+          g.charge(b.x, b.y, '#dbddff', warn, 113, b);
+          g.sfx('charge');
+
+          laser(g, b.x, b.y,
+            Math.PI / 2 + minuteSide * (edge + .065 + minuteSpeed * minuteActive), {
+              follow: b, warn, active: minuteActive, width: 15, length,
+              rot: -minuteSide * minuteSpeed, color: '#9ae3ff'
+            });
+          laser(g, b.x, b.y, Math.PI / 2 - minuteSide * (edge + .10), {
+            follow: b, warn, active: 2.36, width: 28, length,
+            rot: -minuteSide * hourSpeed, color: '#dec7ff'
+          });
+
+          g.later(warn, () => {
+            g.shake(6);
+            g.flashScreen('#dde9ff', .27);
+            g.fxRing(b.x, b.y, '#dfd4ff', 145, .6, 4);
+            g.sfx('chime');
+
+            ring(g, b.x, b.y, dense(g, 19), 123, n * .22, {
+              kind: 'star', color: '#ded7ff', gapAngle: Math.PI / 2,
+              gapWidth: 1.12, stopAt: .91, releaseAt: 1.44,
+              release: 'reverse', releaseSpeed: 123, life: 2.42
+            });
+
+            const count = Math.max(2, dense(g, 29));
+            const travel = depth / 205;
+            const pause = .31;
+
+            for (let i = 0; i < count; i++) {
+              const x = 17 + (g.width - 34) * i / (count - 1);
+              const dx = x - b.x;
+              if (Math.abs(dx) < opening) continue;
+
+              const speed = Math.hypot(dx, depth) / travel;
+              shoot(g, b.x, b.y, Math.atan2(depth, dx), speed, {
+                kind: i % 3 === 0 ? 'knife' : 'crystal',
+                color: i % 3 === 0 ? '#eadcff' : '#a4ddff',
+                stopAt: travel, releaseAt: travel + pause,
+                release: 'reverse', releaseSpeed: speed,
+                life: 2 * travel + pause + .08
+              });
+            }
+
+            g.later(travel + pause, () => {
+              g.fxRing(b.x - opening - 34, targetY, '#aadfff', 59, .42, 3);
+              g.fxRing(b.x + opening + 34, targetY, '#dec7ff', 59, .42, 3);
+              g.sfx('tick');
+            });
+          });
+
+          g.later(period * .76, () => {
+            const y = b.y + 15;
+            stack(g, b.x, y, 3, aimAt(g, b.x, y), 172, 28, {
+              kind: 'star', color: '#f1eaff', life: 4.42
+            });
+          });
+        }, .57);
+      }
+    }
+  ]
+};
+```

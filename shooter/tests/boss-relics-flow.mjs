@@ -44,11 +44,11 @@ try {
       await page.screenshot({ path: fileURLToPath(new URL(`${width}-boss-${stage}-warning.png`, review)) });
       assert.equal(state.hidden, false);
       assert.equal(state.name, state.expected, 'warning shows this boss’s first pattern immediately');
-      for (const ratio of [.99, .6, .2]) {
-        await page.evaluate(ratio => {
-          const g = __presentation.game; g.phase = 'boss'; g.boss.hp = g.boss.maxHp * ratio;
-          g.bossAttack(0); __presentation.renderHud();
-        }, ratio);
+      for (const card of [0, 1, 2]) {
+        await page.evaluate(card => {
+          const g = __presentation.game; g.phase = 'boss'; g.declareCard(card);
+          __presentation.renderHud();
+        }, card);
         state = await hud(); assert.equal(state.name, state.expected);
       }
     }

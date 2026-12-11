@@ -1,12 +1,27 @@
 {
   "version": 1,
-  "sourceHash": "d31533c940b745ce9471ec5cd32bc51c237bc8edfd1d59d3ec8572cb8e77227b",
-  "processorHash": "2a590e146cf4cb0e8b29b522583c0d0801c4bc21188a04e6e719758e25785460",
+  "sourceHash": "dcb7d62991f3e274770e8d35fec8e2499dfedb3dfedd295dba9065208d7d85c7",
+  "processorHash": "4857ab28cc9e77b353a8cb0c44c46f3a6cca8524128048d133b2618ba57bb90b",
   "report": {
     "source": {
-      "fileCount": 45,
-      "bytes": 79329241,
+      "fileCount": 48,
+      "bytes": 85859628,
       "files": [
+        {
+          "file": "combat-fx.png",
+          "bytes": 1395408,
+          "sha256": "d4806dfe684b3cc4a070184ab1cc83d92c2b8fdba6e4b7576780d5b18bea8f64"
+        },
+        {
+          "file": "spell-fx.png",
+          "bytes": 3076052,
+          "sha256": "d63fc805feb57c6fe372e1d92cee794c9661c7d558d212d6cd88a2e2db810221"
+        },
+        {
+          "file": "spell-backdrops.png",
+          "bytes": 2058927,
+          "sha256": "4fefcbec150474f02434e68a6db8bd60e9cff45008243216dd06c3c731b8256a"
+        },
         {
           "file": "heroes.png",
           "bytes": 2016633,
@@ -235,8 +250,8 @@
       ]
     },
     "output": {
-      "fileCount": 121,
-      "bytes": 6741942,
+      "fileCount": 133,
+      "bytes": 6970636,
       "format": "webp",
       "files": [
         {
@@ -1337,12 +1352,96 @@
           "width": 512,
           "height": 512,
           "sha256": "f5871afe9a06c746d13d5c9010b9c6f026b20c37979a8a0d06103193d649910a"
+        },
+        {
+          "file": "combat-fx/0.webp",
+          "bytes": 29522,
+          "width": 512,
+          "height": 512,
+          "sha256": "664d036b186ae5e658c3fe41a8d1b913463fb935fe780bca357a08d289427108"
+        },
+        {
+          "file": "combat-fx/1.webp",
+          "bytes": 6302,
+          "width": 512,
+          "height": 512,
+          "sha256": "69dddf4d43639d1b3911fda5c29e0aa9149914de9d5ebc412874fea89df5cfc0"
+        },
+        {
+          "file": "combat-fx/2.webp",
+          "bytes": 8140,
+          "width": 512,
+          "height": 512,
+          "sha256": "bca6475fda58b7462b4066b68d87c5397b9ae9e990c3632b1368eeab381f2440"
+        },
+        {
+          "file": "combat-fx/3.webp",
+          "bytes": 8164,
+          "width": 512,
+          "height": 512,
+          "sha256": "bfc0d7bb6ce3302f470533f3dc801538ba8498c98edd878a0b906ea3ed508add"
+        },
+        {
+          "file": "spell-fx/0.webp",
+          "bytes": 62402,
+          "width": 512,
+          "height": 512,
+          "sha256": "fe7799a85329f7ac28fb9708cee21995cc2d1cf905ad48a9546cd12a32ac02c9"
+        },
+        {
+          "file": "spell-fx/1.webp",
+          "bytes": 36726,
+          "width": 512,
+          "height": 512,
+          "sha256": "69d381b825cfa1913762d603a8ebc89eb92fee400651a1cd421872253b99e830"
+        },
+        {
+          "file": "spell-fx/2.webp",
+          "bytes": 11192,
+          "width": 512,
+          "height": 512,
+          "sha256": "bcbf58c7bcc53ef0fce7a01404793f9c16615bdb8bb776ef734b1b80a0eff4aa"
+        },
+        {
+          "file": "spell-fx/3.webp",
+          "bytes": 3646,
+          "width": 512,
+          "height": 512,
+          "sha256": "f41ddbaa9f408d2552ae7017611777a92a2e9b47b5865a3c9e8ea0b267ccedf5"
+        },
+        {
+          "file": "spell-backdrops/0.webp",
+          "bytes": 20084,
+          "width": 512,
+          "height": 512,
+          "sha256": "3c3f49bf100838f4e2b2a4d338cb1527076113bb3847c7851f5a8c0acf39ae52"
+        },
+        {
+          "file": "spell-backdrops/1.webp",
+          "bytes": 13006,
+          "width": 512,
+          "height": 512,
+          "sha256": "2783192a4f118d5076f12d010a8b9009892b77764f2c77f809a44810c265cf53"
+        },
+        {
+          "file": "spell-backdrops/2.webp",
+          "bytes": 2974,
+          "width": 512,
+          "height": 512,
+          "sha256": "71361658cab9c7da1056e3e7580f1283105c6ed8006a54d68c80bd2dca93ba2f"
+        },
+        {
+          "file": "spell-backdrops/3.webp",
+          "bytes": 26536,
+          "width": 512,
+          "height": 512,
+          "sha256": "a9cdcb2164dfc4302628fec40eaaee54a95e3ff28892ed001744ff6fc2c7fec6"
         }
       ]
     },
     "reduction": {
-      "bytes": 72587299,
-      "percent": 91.5
+      "bytes": 78888992,
+      "percent": 91.88
     },
     "qualityProbes": [
       {

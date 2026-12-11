@@ -2,13 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Game} from '../engine.js';
 import {EVENT_DUNGEONS} from '../content.js';
+import {endWave,startCard} from './helpers.mjs';
 
 const tick = (g, t) => { for (let elapsed = 0; elapsed < t - 1e-9; elapsed += 1 / 60) g.update(1 / 60); };
 const offer = (g, id) => { g.phase = 'quiz'; g.room = 2; g.pendingArtifacts = [id]; assert.ok(g.chooseChallengeArtifact(id)); };
 function room(stage = 0, roomIndex = 0, challenge = false) {
   const g = new Game({ stage, challenge, height: 900 });
   if (!challenge) g.startStage(stage, roomIndex);
-  g.phase = 'wave'; g.player.invincible = 999; g.player.fire = 999; g.time = g.stage.duration;
+  g.phase = 'wave'; g.player.invincible = 999; g.player.fire = 999; endWave(g);
   return g;
 }
 
@@ -98,54 +99,22 @@ test('revival artifacts maximize power once and challenge effects do not retrigg
   assert.equal(picked.power, 2);
 });
 
-test('event subpatterns are independent, stationary, cancellable and do not add radial shots', () => {
-  const blast = EVENT_DUNGEONS.filter(d => ['behemoth', 'time-ruler', 'gold-dragon'].includes(d.asset));
-  const laser = EVENT_DUNGEONS.filter(d => ['harmonious', 'ancient-soul'].includes(d.asset));
+test('event bosses mark the ground, hold still while they aim, and a bomb wipes every marked danger', () => {
   for (const d of EVENT_DUNGEONS) {
-    const calm = new Game({ stage: d.id, height: 900 });
-    calm.startStage(d.id, 2); calm.spawnBoss(); calm.phase = 'boss'; calm.boss.y = 150; calm.boss.hp = calm.boss.maxHp; calm.player.invincible = 999;
-    tick(calm, 4);
-    assert.equal(calm.hazards.some(h => h.source === 'eventSubpattern'), false);
-  }
-  for (const d of [...blast, ...laser]) {
-    const g = new Game({ stage: d.id, height: 900 });
-    g.startStage(d.id, 2); g.spawnBoss(); g.phase = 'boss'; g.boss.y = 150; g.boss.hp = g.boss.maxHp * .5; g.boss.fire = 30;
-    g.player.x = g.player.targetX = 80; g.player.y = g.player.targetY = 500; g.player.invincible = 999; g.player.lives = 3;
-    tick(g, 3.05);
-    const hazard = g.hazards.find(h => h.source === 'eventSubpattern');
-    assert.ok(hazard);
-    assert.equal(g.bullets.some(b => b.split), false);
-    tick(g, .2);
-    if (blast.some(item => item.id === d.id)) {
-      assert.equal(hazard.kind, 'targetBlast');
-      assert.ok(Math.hypot(hazard.x - 80, hazard.y - 500) < 50);
-      g.player.x = g.player.targetX = 400; g.player.y = g.player.targetY = 700; g.boss.fire = 999; g.clearBullets(); g.effects.length = 0; g.player.invincible = 0; g.player.lives = 3;
-      assert.equal(hazard.x < 200, true);
-      tick(g, .9);
-      assert.equal(g.player.lives, 3);
-    } else {
-      assert.equal(hazard.axis, 'vertical');
-      assert.equal(hazard.width, 24);
-      assert.equal(hazard.kind, undefined);
+    let marked = 0;
+    for (let card = 0; card < 3; card++) {
+      const g = startCard(Game, { stage: d.id }, card);
+      for (let i = 0; i < 14 * 60; i++) {
+        g.update(1 / 60);
+        if (!g.hazards.length && !g.lasers.length) continue;
+        marked++;
+        assert.ok(g.hazards.length <= 14 && g.lasers.length <= 24);
+        assert.equal(g.bomb(), true);
+        assert.equal(g.hazards.length + g.lasers.length, 0, `${d.asset} card ${card}`);
+        break;
+      }
     }
-    const cancel = new Game({ stage: d.id, height: 900 });
-    cancel.startStage(d.id, 2); cancel.spawnBoss(); cancel.phase = 'boss'; cancel.boss.y = 150; cancel.boss.hp = cancel.boss.maxHp * .2; cancel.player.invincible = 999;
-    tick(cancel, 3.1);
-    assert.ok(cancel.hazards.some(h => h.source === 'eventSubpattern'));
-    assert.equal(cancel.bomb(), true);
-    assert.equal(cancel.hazards.some(h => h.source === 'eventSubpattern'), false);
-    tick(cancel, .4);
-    assert.equal(cancel.hazards.some(h => h.source === 'eventSubpattern'), false);
+    // Harmonious (hearts, petals) and the Ancient Soul (spirits, spirals) fight with bullets alone.
+    if (!['harmonious', 'ancient-soul'].includes(d.asset)) assert.ok(marked > 0, `${d.asset} uses at least one marked danger`);
   }
-  const skip = new Game({ stage: 10, height: 900 });
-  skip.startStage(10, 2); skip.spawnBoss(); skip.phase = 'boss'; skip.boss.y = 150; skip.boss.hp = skip.boss.maxHp * .2; skip.player.invincible = 999;
-  tick(skip, 1 / 60);
-  assert.equal(skip.bossPattern, 2);
-  assert.ok(skip.boss.subpatternNext > skip.bossClock + 2.5);
-  const capped = new Game({ stage: 8, height: 900 });
-  capped.startStage(8, 2); capped.spawnBoss(); capped.phase = 'boss'; capped.boss.y = 150; capped.boss.hp = capped.boss.maxHp * .5; capped.bossPattern = 1; capped.boss.subpatternNext = capped.bossClock; capped.player.invincible = 999;
-  for (let i = 0; i < 6; i++) capped.addHazard(40 + i * 20, 20);
-  tick(capped, 1 / 60);
-  assert.equal(capped.hazards.some(h => h.source === 'eventSubpattern'), false);
-  assert.equal(capped.hazards.length, 6);
 });

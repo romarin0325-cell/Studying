@@ -79,7 +79,8 @@ try {
     await click('#library');await click('[data-tab="collocation"]');await checkFrame();
     assert.equal(await page.locator('#library-search').isVisible(),false);assert.equal(await page.locator('#library-all').count(),0);
     const visibleRows=await page.locator('#library-list').evaluate(list=>[...list.children].filter(el=>el.getBoundingClientRect().bottom<=list.getBoundingClientRect().bottom).length);
-    assert.ok(visibleRows>=(width===320?4:width===844?2:6),`${width}: only ${visibleRows} visible phrases`);
+    // Rumi's private-lesson card above the tabs takes about 90 px, so fewer rows fit than before it existed.
+    assert.ok(visibleRows>=(width===320?3:width===844?2:4),`${width}: only ${visibleRows} visible phrases`);
     assert.equal(await page.locator('.library-entry').first().locator('small').count(),1);
     await shot('library');await page.locator('#library-list').evaluate(el=>{el.scrollTop=el.scrollHeight;});await checkFrame();
     await click('#library-search-toggle');await page.locator('#library-search').fill('conduct');assert.equal(await page.locator('.library-entry').count(),1);

@@ -1,0 +1,3 @@
+Saved [fx.png](/~/AppData/Local/Temp/claude/s/631196688091/scratchpad/fx-gen/beam/fx.png) as a 1024×1024 PNG. I normalized the generated image to pure black outside the glow and blended the side edges for seamless horizontal tiling. The outer thirds are pure black, and the left and right pixel columns match exactly.
+
+The built-in image generator prompt specified a centered, full-width anime laser sprite with a thin white core, a soft halo, and subtle flowing streaks, with all light confined to the middle third.

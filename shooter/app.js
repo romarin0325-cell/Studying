@@ -28,11 +28,12 @@ let chosenChallenge = false;
 let chosenRandom = preferences.random === true;
 let runRewardDate;
 const sortieScroll={top:0,roster:0};
+let renderErrors = 0;
 function costumeIndex(hero) { const costume=costumeForHero(profile,hero);return costume?COSTUMES.findIndex(item=>item.id===costume.id):-1; }
 function heroArtUrl(hero) { const index=costumeIndex(hero);return index<0?art.urls.heroes[hero]:art.urls.costumes[index]; }
 function bombDetails(index,active=false) {
   const has=id=>active&&game?game.artifacts.has(id):profile.equipped.includes(id)&&profile.owned.includes(id);
-  if(has('holyflame'))return {bomb:'홀리플레임',bombInfo:'모든 적에게 기본 피해 5800 · 무적 2초. 남은 봄을 모두 소모하고 파워와 누적 P를 초기화해요.'};
+  if(has('holyflame'))return {bomb:'홀리플레임',bombInfo:'모든 적에게 기본 피해 20000 · 무적 2초. 남은 봄을 모두 소모하고 파워와 누적 P를 초기화해요.'};
   return has('sun') ? {bomb:'코로나',bombInfo:'황금의 태양이 모든 적에게 피해를 줘요. 지속시간과 무적시간은 1초예요.'} : HEROES[index];
 }
 function powerRequirement(index=chosenHero) { return ([0,7].includes(index)?4:3)-(profile.equipped.includes('dew')?1:0); }
@@ -101,11 +102,12 @@ function showSortie() {
   $('ambient').style.backgroundImage = `url("${art.urls.worlds[chosenStage]}")`;
   screen.innerHTML = `<section class="sortie">
     <header class="masthead"><div class="brand"><i>✧</i> ASTRAL BLOOM</div><div class="masthead-actions"><button class="round-button" id="achievements" aria-label="업적">♕</button><button class="round-button" id="fullscreen" aria-label="전체화면">⛶</button><button class="round-button" id="help" aria-label="플레이 방법">?</button><button class="round-button sound-toggle" aria-label="소리 끄기">♪</button></div></header>
-    <div class="sortie-top"><div class="hero-heading"><span class="small-caps">${chosenRandom?'새로운 만남을 향해':hero.title}</span><h1>${chosenRandom?'랜덤':hero.name}</h1><span class="english-name">${chosenRandom?'A CHANCE ENCOUNTER':hero.en}</span></div><span class="hero-index">0${chosenHero + 1}</span><div class="hero-aura"></div><button class="hero-portrait" id="wardrobe-hotspot" aria-label="${hero.name} 초상화로 의상실 열기"><img class="hero-large ${chosenRandom?'random-portrait':''}" src="${heroArtUrl(chosenHero)}" alt="${hero.name}의 SD 일러스트"></button><p class="hero-quote">“${chosenRandom?'오늘의 수호자, 혹은 숨겨진 이야기와 만나요.':hero.quote}”</p></div>
+    <div class="sortie-top"><div class="hero-heading"><span class="small-caps">${chosenRandom?'새로운 만남을 향해':hero.title}</span><h1>${chosenRandom?'랜덤':hero.name}</h1><span class="english-name">${chosenRandom?'A CHANCE ENCOUNTER':hero.en}</span></div>${chosenRandom?'':`<p class="hero-trait"><b>${hero.trait.name}</b><span>${hero.trait.text}</span></p>`}<span class="hero-index">0${chosenHero + 1}</span><div class="hero-aura"></div><button class="hero-portrait" id="wardrobe-hotspot" aria-label="${hero.name} 초상화로 의상실 열기"><img class="hero-large ${chosenRandom?'random-portrait':''}" src="${heroArtUrl(chosenHero)}" alt="${hero.name}의 SD 일러스트"></button><p class="hero-quote">“${chosenRandom?'오늘의 수호자, 혹은 숨겨진 이야기와 만나요.':hero.quote}”</p></div>
     <div class="sortie-controls"><p class="rotation-note">${menus.rotationLabel()}</p><nav class="roster" aria-label="캐릭터 선택">${HEROES.flatMap((h, i) => h.hidden ? [] : `<button class="${!chosenRandom && i === chosenHero ? 'active' : ''}" data-hero="${i}" aria-label="${h.name} 선택${heroAvailable(profile,i)?'':' · 문법 해금'}" aria-pressed="${!chosenRandom && i === chosenHero}"><img src="${heroArtUrl(i)}" alt=""><span>${heroAvailable(profile,i)?'':'◇ '}${h.name}</span></button>`).join('')}<button id="random-hero" class="${chosenRandom?'active':''}" aria-pressed="${chosenRandom}"><span class="random-sigil">✧</span><span>랜덤</span></button></nav>
     <div class="section-heading"><h2>공격 스타일</h2><small>${chosenRandom?'출격 전 만남과 스타일 선택':'두 가지 빛, 서로 다른 궤적'}</small></div>
     <div class="weapons ${chosenRandom?'random-weapons-placeholder':''}" ${chosenRandom?'inert aria-hidden="true"':''}>${hero.weapons.map((w, i) => `<button class="weapon-card ${i === chosenWeapon ? 'selected' : ''}" data-weapon="${i}" aria-pressed="${i === chosenWeapon}"><strong>${w.name}</strong><small>${w.tag}</small></button>`).join('')}</div>
     <p class="weapon-description">${chosenRandom?`모든 수호자 9명이 같은 확률로 등장해요. 오늘 ${randomRemaining(profile)}/${RANDOM_DAILY_LIMIT}회 남음 · 하루 기본 ${RANDOM_DAILY_LIMIT}회, 리셋권 사용 시 추가 가능. 추첨 결과를 보면 1회 소모해요.`:hero.weapons[chosenWeapon].description}</p>
+
          <nav class="route campaign-route" aria-label="출격 준비"><button id="dungeons" class="${chosenChallenge?'challenge-route':''}" ${chosenChallenge?`style="--route-art:url('${art.urls.worlds[6]}')"`:''}><small>${chosenChallenge?'챌린지':'던전'} · ${DIFFICULTIES.find(d=>d.id===difficulty).name}</small><b>${chosenChallenge?'챌린지':stage.name} ⌄</b></button><button id="equipment"><small>유물 ${profile.equipped.length}/3 · 뽑기권 ${profile.tickets.length}</small><b>유물함</b></button><button id="shop"><small>꿈의결정 ${profile.dreamShards}</small><b>상점</b></button><button id="library"><small>LEARNING</small><b>도서관</b></button></nav>
     <button class="launch" id="launch">${chosenChallenge?'챌린지':stage.name} 출격<span>${chosenChallenge?'SEVEN SKIES · 21 STAGES':'THREE STAGES'}</span><b>→</b></button>
     <div class="footer-note"><span>◇ 다른 요일 수호자 · 문법으로 오늘 해금</span><span>${chosenChallenge?'SEVEN SKIES · 21 STAGES':'BEST '+Number(saved.best?.[bestKey()] || 0).toLocaleString()}</span></div></div>
@@ -128,7 +130,7 @@ function showHelp(launchAfter) {
   const bombTitle = chosenRandom ? '랜덤으로 만나는 수호자' : hero.bomb;
   const bombInfo = chosenRandom ? `수호자를 만난 뒤 두 공격 형태 중 하나를 선택해요. 하루 기본 ${RANDOM_DAILY_LIMIT}회, 리셋권 사용 시 추가 가능. 모든 수호자는 같은 확률이에요. 필살기는 캐릭터와 유물에 따라 달라지며, 출격 전에 효과를 확인할 수 있어요.` : hero.bombInfo;
   setModal(`<span class="small-caps">YOUR FIRST FLIGHT</span><h2>별의 잔향</h2><p class="intro-copy">익숙한 하늘과 매주 새로운 만남.<br>손끝으로 작은 빛을 지켜주세요.</p>
-    <div class="help-list"><div><em>↔</em><span><b>손가락을 편하게 드래그</b>누른 위치에서 움직인 만큼 이동해요. 공격은 자동이에요.</span></div><div><em><i class="core-dot"></i></em><span><b>중앙의 작은 코어만 조심</b>머리와 망토에는 맞아도 괜찮아요. 가까이 피하면 점수 보너스!</span></div><div><em>❖</em><span><b>${bombTitle}</b>${bombInfo}</span></div><div><em>✦</em><span><b>파워업과 보물 수집</b>P ${['','한','두','세','네'][powerRequirement()]} 개마다 화력이 올라요. 화면 위쪽으로 가면 보물이 모여요.</span></div></div>
+    <div class="help-list"><div><em>↔</em><span><b>손가락을 편하게 드래그</b>누른 위치에서 움직인 만큼 이동해요. 공격은 자동이에요.</span></div><div><em><i class="core-dot"></i></em><span><b>중앙의 작은 코어만 조심</b>머리와 망토에는 맞아도 괜찮아요. 가까이 피하면 점수 보너스!</span></div><div><em>❖</em><span><b>${bombTitle}</b>${bombInfo}</span></div>${chosenRandom?'':`<div><em>✧</em><span><b>고유 특성 · ${HEROES[chosenHero].trait.name}</b>${HEROES[chosenHero].trait.text}</span></div>`}<div><em>✦</em><span><b>파워업과 보물 수집</b>P ${['','한','두','세','네'][powerRequirement()]} 개마다 화력이 올라요. 화면 위쪽으로 가면 보물이 모여요.</span></div></div>
     <p class="tiny-note">키보드: 방향키 / WASD 이동 · Shift 정밀 이동 · Space 봄 · Esc 일시정지<br>던전당 3스테이지. 1·2스테이지 뒤 퀴즈는 생명이나 봄 회복, 마지막 퀴즈는 최종 점수 +10%. 퀴즈 도전은 선택이에요. 주간 첫 클리어로 유물 뽑기권을 모아보세요.</p>
     <button class="primary" id="help-done">${launchAfter ? (chosenRandom ? '수호자 만나기' : '준비됐어요 · 출격') : '알겠어요'}</button>`);
   $('help-done').onclick = () => { saved.tutorial = true; save(); closeModal(); if (launchAfter) startGame(); };
@@ -139,7 +141,7 @@ async function startGame(stage = chosenStage, randomResolved = false) {
     if(draw===null){setModal(`<h2>오늘의 만남을 모두 사용했어요</h2><p class="intro-copy">랜덤 출격은 하루 기본 ${RANDOM_DAILY_LIMIT}회예요. 리셋권이 있으면 상점에서 횟수를 되돌릴 수 있어요. 자정 이후 다시 ${RANDOM_DAILY_LIMIT}회를 만나요. 일반 캐릭터로는 계속 출격할 수 있어요.</p><button class="primary" id="random-limit-return">출격 준비로</button>`);$('random-limit-return').onclick=showSortie;return;}
     chosenHero=draw;chosenWeapon=0;save();
     const hero=HEROES[chosenHero];
-    setModal(`<span class="small-caps">${hero.hidden?'HIDDEN ENCOUNTER':'YOUR COMPANION'}</span><h2>${hero.name}</h2><img class="result-hero" src="${heroArtUrl(chosenHero)}" alt="${hero.name}"><p class="intro-copy">${hero.description}</p><div class="random-weapons">${hero.weapons.map((w,i)=>`<button class="secondary ${i===0?'selected':''}" data-random-weapon="${i}" aria-pressed="${i===0}"><b>${w.name}</b><small>${w.description}</small></button>`).join('')}</div><p class="tiny-note">필살기 · ${bombDetails(chosenHero).bomb}<br>${bombDetails(chosenHero).bombInfo}</p><button class="primary" id="random-launch">이 모습으로 출격</button><button class="secondary" id="random-cancel">출격 준비로</button>`);
+    setModal(`<span class="small-caps">${hero.hidden?'HIDDEN ENCOUNTER':'YOUR COMPANION'}</span><h2>${hero.name}</h2><img class="result-hero" src="${heroArtUrl(chosenHero)}" alt="${hero.name}"><p class="intro-copy">${hero.description}</p><div class="random-weapons">${hero.weapons.map((w,i)=>`<button class="secondary ${i===0?'selected':''}" data-random-weapon="${i}" aria-pressed="${i===0}"><b>${w.name}</b><small>${w.description}</small></button>`).join('')}</div><p class="tiny-note">필살기 · ${bombDetails(chosenHero).bomb}<br>${bombDetails(chosenHero).bombInfo}<br>고유 특성 · ${hero.trait.name}<br>${hero.trait.text}</p><button class="primary" id="random-launch">이 모습으로 출격</button><button class="secondary" id="random-cancel">출격 준비로</button>`);
     document.querySelectorAll('[data-random-weapon]').forEach(b=>b.onclick=()=>{chosenWeapon=Number(b.dataset.randomWeapon);document.querySelectorAll('[data-random-weapon]').forEach(item=>{const selected=Number(item.dataset.randomWeapon)===chosenWeapon;item.classList.toggle('selected',selected);item.setAttribute('aria-pressed',String(selected));});});
     $('random-launch').onclick=()=>startGame(stage,true);$('random-cancel').onclick=showSortie;return;
   }
@@ -167,16 +169,17 @@ async function startGame(stage = chosenStage, randomResolved = false) {
   renderHud(); bindSounds(); raf = requestAnimationFrame(frame);
 }
 function handleEvent(event) {
-  audio.event(event); renderer?.feedback(event.type);
+  audio.event(event); renderer?.feedback(event.type, event);
   if (event.type === 'stage') {
-    audio.stage = DUNGEONS[event.stage].specialType ?? event.stage; audio.boss = false;
+    audio.stage = event.stage; audio.boss = false;
     $('stage-label').textContent = `${DUNGEONS[event.stage].name} · ${event.room+1}/3`;
     $('ambient').style.backgroundImage = `url("${art.urls.worlds[event.stage]}")`;
     announce(`STAGE ${event.room+1} / 3`, DUNGEONS[event.stage].rooms[event.room], '');
   }
   if (event.type === 'warning') { audio.boss = true; announce('GUARDIAN APPROACHING', STAGES[game.stageIndex].boss, `“${game.stage.intro}”`, 2900); }
-  if (event.type === 'pattern' && event.phase > 0) toast(`✧ ${event.name}`);
-  if (event.type === 'bomb') announce('ASTRAL BLOOM', event.holyflame?'홀리플레임':event.corona?'코로나':HEROES[event.hero].bomb, '', 1800, true);
+  if (event.type === 'spellDeclare') declareSpell(event);
+  if (event.type === 'bomb') announce('ASTRAL BLOOM', event.holyflame?'홀리플레임':event.corona?'코로나':HEROES[event.hero].bomb, '', 1150, true);
+  buzz(event);
   if (event.type === 'powerup') toast(`✦ SHOT POWER ${game.power}`);
   if (event.type === 'heal') toast('♡ 생명 회복');
   if (event.type === 'bossDefeated') { audio.boss = false; announce('SKY LIBERATED', '하늘을 되찾았어요', `“${game.stage.outro}”`, 3000); }
@@ -185,6 +188,20 @@ function handleEvent(event) {
   if (event.type === 'quiz') showStageQuiz(event.kind);
   if (event.type === 'defeat') offerRevive();
   if (event.type === 'victory') finish(true);
+}
+// Spell declaration, Touhou style: the card's sign and name sweep in across the boss cut.
+let spellBannerTimer;
+function declareSpell(event) {
+  const el = $('spell-banner'); clearTimeout(spellBannerTimer); hideAnnouncement();
+  el.innerHTML = `<small>${event.sign || 'SPELL CARD'}</small><strong>「${event.name}」</strong>${event.declare ? `<em>${event.declare}</em>` : ''}`;
+  el.style.setProperty('--spell', event.color || '#ffffff'); el.className = ''; void el.offsetWidth; el.className = 'visible';
+  spellBannerTimer = setTimeout(() => { el.className = ''; }, 2100);
+}
+// Short haptic pulses on phones (ignored where unsupported).
+const BUZZ = { hurt: [70, 40, 110], bomb: [35], spellBreak: [20, 30, 20], bossDefeated: [60, 50, 60, 50, 140], sentinelDefeated: [40, 30, 60] };
+function buzz(event) {
+  const pattern = event.type === 'kill' && (event.elite || event.miniboss) ? [18] : BUZZ[event.type];
+  if (pattern && audio.enabled && typeof navigator.vibrate === 'function') try { navigator.vibrate(pattern); } catch {}
 }
 function renderHud() {
   if (!game) return;
@@ -200,9 +217,21 @@ function renderHud() {
   $('combo-hud').style.opacity = game.combo > 1 ? '1' : '0'; $('combo').textContent = `${game.combo} COMBO`; $('multiplier').textContent = `SCORE ×${game.multiplier}`;
   $('combo-meter').style.transform = `scaleX(${Math.max(0, game.comboTime / game.comboDuration)})`;
   const bossVisible = ['warning', 'boss'].includes(game.phase) && game.boss;
-  $('pattern-name').textContent = bossVisible ? game.stage.pattern[Math.max(0, game.bossPattern)] : '';
+  const card = bossVisible ? game.stageSpells?.[Math.max(0, game.bossPattern)] : null;
+  $('pattern-name').textContent = bossVisible ? (card?.name || game.stage.pattern[Math.max(0, game.bossPattern)]) : '';
+  $('spell-sign').textContent = card?.sign || '';
   $('boss-hud').hidden = !bossVisible;
-  if (bossVisible) { $('boss-name').textContent = game.stage.boss; $('boss-phase').textContent = `PHASE ${Math.max(1, game.bossPattern + 1)} / 3`; $('boss-health').style.width = `${Math.max(0, game.boss.hp / game.boss.maxHp) * 100}%`; }
+  if (bossVisible) {
+    const b = game.boss, total = game.stageSpells?.length || 3, left = Math.max(0, total - Math.max(0, game.bossPattern) - 1);
+    const limit = card?.time ?? 40, remaining = b.card >= 0 ? Math.max(0, limit - (b.started ? b.cardTime : 0)) : limit;
+    $('boss-name').textContent = game.stage.boss; $('boss-stars').textContent = '★'.repeat(left);
+    const timer = $('boss-phase'); timer.textContent = remaining.toFixed(remaining < 10 ? 1 : 0).padStart(2, '0'); timer.classList.toggle('urgent', b.card >= 0 && remaining < 10);
+    $('boss-health').style.width = `${Math.max(0, b.hp / b.maxHp) * 100}%`;
+    const bonus = $('spell-bonus');
+    if (b.card < 0) bonus.textContent = '';
+    else if (b.spellFailed) { bonus.textContent = 'BONUS FAILED'; bonus.classList.add('failed'); }
+    else { bonus.textContent = `BONUS ${(Math.round((4000 + game.stageIndex * 700 + remaining * 160) / 10) * 10).toLocaleString()}`; bonus.classList.remove('failed'); }
+  }
 }
 function frame(now) {
   if (!game || paused) return;
@@ -218,7 +247,10 @@ function frame(now) {
   accumulator += delta; let ticks = 0;
   while (accumulator >= 1 / 60 && ticks++ < 5) { game.update(1 / 60); accumulator -= 1 / 60; }
   if (ticks >= 5) accumulator = 0;
-  renderer.render(game, delta); hudTimer += delta;
+  audio.setFrozen?.(game.timeStop > 0);
+  // A drawing mistake must never freeze a run: report it and keep flying.
+  try { renderer.render(game, delta); } catch (error) { if (!renderErrors++) console.error(error); }
+  hudTimer += delta;
   if (hudTimer >= .085) { renderHud(); hudTimer = 0; }
   renderer.observeFrame(delta);
   if (!paused && !game.finished && game.phase !== 'quiz') raf = requestAnimationFrame(frame);

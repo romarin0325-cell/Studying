@@ -25,7 +25,7 @@ try {
     assert.equal(await page.locator('[data-artifact="divineiris"],[data-artifact="demonicbelzebuth"]').count(),0);
     await page.locator('[data-artifact="holyflame"]').scrollIntoViewIfNeeded();await shot('relics');
     await page.evaluate(()=>{__patch.profile.equipped=['holyflame'];});await click('#equipment-close');
-    await click('#help');assert.match(await page.locator('.help-list').innerText(),/홀리플레임[\s\S]*기본 피해 5800/);await click('#help-done');
+    await click('#help');assert.match(await page.locator('.help-list').innerText(),/홀리플레임[\s\S]*기본 피해 20000/);await click('#help-done');
     await click('#wardrobe-hotspot');
     await click('[data-wardrobe-hero="0"]');
     await page.waitForFunction(()=>!document.querySelector('.wardrobe-preview').hasAttribute('aria-busy')&&document.querySelector('.wardrobe-preview .anchored-art').alt.startsWith('루미 '));
@@ -112,11 +112,11 @@ try {
       const g=__patch.game;g.bomb();g.bombTime=1.35;__patch.renderer.render(g);__patch.renderHud();
       return {damage:g.stats.damage,bombs:g.bombs,power:g.power,points:g.powerPoints,kind:g.bombKind,invincible:g.player.invincible,label:document.querySelector('#bomb-label').textContent};
     });
-    assert.deepEqual(flame,{damage:5800,bombs:0,power:1,points:0,kind:'holyflame',invincible:2,label:'홀리플레임'});
+    assert.deepEqual(flame,{damage:20000,bombs:0,power:1,points:0,kind:'holyflame',invincible:2,label:'홀리플레임'});
     await shot('holyflame');
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
     results.push({width,height,characterSwitchAnimations:0,cancelBeforeAndAfterSwap:true,swapMs:Math.round(swap.ms),coverOpacity:cover,flame});
-    await context.close();console.log(`Relics, immediate character switch/cancellation, concealed 1.6s costume swap, rapid selection/close and 5800 holy flame: ${width}×${height} PASS`);
+    await context.close();console.log(`Relics, immediate character switch/cancellation, concealed 1.6s costume swap, rapid selection/close and 20000 holy flame: ${width}×${height} PASS`);
   }
 } finally {await browser.close();}
 await fs.writeFile(new URL('results.json',review),JSON.stringify(results,null,2)+'\n');

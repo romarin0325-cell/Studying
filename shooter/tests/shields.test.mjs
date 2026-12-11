@@ -2,11 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Game} from '../engine.js';
 import {ARTIFACTS,createProfile,drawArtifact} from '../meta.js';
+import {WEAPON_COEF as C} from '../arsenal.js';
+import {CORONA_DAMAGE} from '../engine.js';
+import {spawnFormation} from '../waves.js';
 const tick=(g,seconds,dt=1/60)=>{for(let t=0;t<seconds-1e-9;t+=dt)g.update(Math.min(dt,seconds-t));};
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-6,`${actual} != ${expected}`);
 function game(options={}){const g=new Game(options);g.phase='boss';g.player.x=g.player.targetX=225;g.player.y=g.player.targetY=600;g.player.invincible=0;g.player.fire=999;return g;}
 function target(g,tags={},x=225,y=200){g.spawnEnemy(x,y,{hp:1e7,r:1,speed:0,fire:999,image:0,...tags});return g.enemies.at(-1);}
-function graze(g,n){for(let i=0;i<n;i++){g.bullets=[];g.enemyBullet(g.player.x+18,g.player.y,0,0);g.update(.001);}}
+function graze(g,n){for(let i=0;i<n;i++){g.hitstop=0;g.bullets=[];g.enemyBullet(g.player.x+18,g.player.y,0,0);g.update(.001);}}
 
 test('ten new artifacts enter their rarity pools and survive save/load',()=>{
  const added=ARTIFACTS.slice(22,32);assert.equal(added.length,10);assert.equal(added.filter(a=>a.rarity==='normal').length,6);
@@ -27,11 +30,13 @@ test('draw uses 15 percent rare normally and 30 percent only on a correct option
  }
 });
 
-test('starting barrier absorbs a hit before shield artifact, without clearing bullets or losing resources',()=>{
+test('starting barrier absorbs a hit before shield artifact, sweeps only nearby bullets and loses no resources',()=>{
  for(const cloak of [false,true]){
   const g=game({artifacts:['clover','shield',...(cloak?['cloak']:[])]});g.power=4;g.combo=20;g.comboTime=2;
   const resources=[g.player.lives,g.bombs,g.power,g.combo,g.stats.deaths];g.enemyBullet(225,600,0,0);g.enemyBullet(20,20,0,0);
-  g.update(.001);assert.equal(g.player.barrier,false);assert.equal(g.bullets.length,2);near(g.player.invincible,cloak?4:2.5);
+  g.update(.001);assert.equal(g.player.barrier,false);
+  // 2026-12-11: the breaking barrier pushes away bullets within 120 px; distant ones fly on.
+  assert.deepEqual(g.bullets.map(b=>[Math.round(b.x),Math.round(b.y)]),[[20,20]]);near(g.player.invincible,cloak?4:2.5);
   assert.deepEqual([g.player.lives,g.bombs,g.power,g.combo,g.stats.deaths],resources);assert.ok(g.effects.some(f=>f.type==='barrierBreak'));
   assert.equal(g.hitPlayer(),false);tick(g,1);assert.equal(g.player.lives,resources[0]);
   g.player.invincible=0;g.hitPlayer();assert.equal(g.bombs,resources[1]-1);assert.equal(g.power,3);
@@ -42,7 +47,7 @@ test('barrier protects against contact, lasers and detonation, with exactly one 
  for(const kind of ['contact','laser','detonation']){
   const g=game({artifacts:['clover']});const life=g.player.lives;
   if(kind==='contact')target(g,{},225,600);
-  if(kind==='laser')g.hazards.push({x:225,width:20,warn:0,age:1,life:10});
+  if(kind==='laser')g.hazards.push({x:225,width:20,warn:0,age:.1,life:10});
   if(kind==='detonation')g.effect('detonation',{x:225,y:600,radius:82,life:2,age:.8,fired:false});
   g.update(.001);assert.equal(g.player.barrier,false,kind);assert.equal(g.player.lives,life);assert.ok(g.player.invincible>0);
   g.player.invincible=0;g.hitPlayer();assert.equal(g.player.lives,life-1);
@@ -81,16 +86,17 @@ test('enemy classification applies normal or elite/miniboss damage exactly once,
 test('conditional attack bonuses add once and respond to bomb inventory and power changes',()=>{
  const g=game({artifacts:['eye','startboost','crystal']}),e=target(g);
  for(const [bombs,power,expected] of [[1,1,155],[0,1,185],[0,2,135],[1,2,105]]){g.bombs=bombs;g.power=power;const before=g.stats.damage;g.damage(e,100,0,0);near(g.stats.damage-before,expected);}
- const last=game({artifacts:['eye']});target(last);last.bombs=1;last.bomb();near(last.stats.damage,260*1.3);
+ const spent=ids=>{const last=game({artifacts:ids});target(last);last.bombs=1;last.bomb();tick(last,5);return last.stats.damage;};
+ near(spent(['eye']),spent([])*1.3);
 });
 
 test('normal-only modifiers do not leak into bomb impacts, pulses or transformed projectiles',()=>{
  for(const [ids,attack,bomb] of [[['bigbang'],.9,1.6],[['kaleidoscope'],1.3,.8],[['bigbang','kaleidoscope'],1.2,1.4],[['bigbang','kaleidoscope','crystal'],1.25,1.4*1.05]]){
-  const g=game({artifacts:ids});const e=target(g);g.damage(e,100,0,0);near(g.stats.damage,100*attack);g.stats.damage=0;g.bomb();tick(g,4.1);near(g.stats.damage,1058*bomb);
-  const time=game({hero:8,artifacts:ids});time.bomb();time.player.fire=0;time.fire(.001);assert.ok(time.shots.every(s=>s.damageKind==='bomb'));
-  const t=target(time,{},time.shots[0].x,time.shots[0].y);time.shots=[time.shots[0]];time.shots[0].vx=time.shots[0].vy=0;time.update(.001);near(t.maxHp-t.hp,12.5*3.914*bomb);
+  const g=game({artifacts:ids});const e=target(g);g.damage(e,100,0,0);near(g.stats.damage,100*attack);g.stats.damage=0;g.bomb();tick(g,5);near(g.stats.damage,2795*bomb);
+  const time=game({hero:8,artifacts:ids});time.bomb();time.hitstop=0;time.player.fire=0;time.fire(.001);assert.ok(time.shots.every(s=>s.damageKind==='bomb'));
+  const t=target(time,{},time.shots[0].x,time.shots[0].y);time.shots=[time.shots[0]];time.shots[0].vx=time.shots[0].vy=0;time.update(.001);near(t.maxHp-t.hp,12.5*C.darkglass*bomb);
  }
-  for(const [ids,expected] of [[['sun','bigbang'],3200],[['sun','kaleidoscope'],1600]]){const g=game({artifacts:ids});target(g);g.bomb();near(g.stats.damage,expected);}
+  for(const [ids,expected] of [[['sun','bigbang'],CORONA_DAMAGE*1.6],[['sun','kaleidoscope'],CORONA_DAMAGE*.8]]){const g=game({artifacts:ids});target(g);g.bomb();near(g.stats.damage,expected);}
 });
 
 test('verdant dew removes one required P and adds five percent attack for standard and four-P heroes',()=>{
@@ -101,28 +107,36 @@ test('verdant dew removes one required P and adds five percent attack for standa
  const plain=game({hero:1}),dew=game({hero:1,artifacts:['dew']}),a=target(plain),b=target(dew);plain.damage(a,100,0,0);dew.damage(b,100,0,0);near(a.maxHp-a.hp,100);near(b.maxHp-b.hp,105);
 });
 
-test('requested projectile weapons use direct final coefficients at every power without cadence changes',()=>{
-  for(const [hero,weapon,coefficient,period] of [[1,0,.8926632,.095],[2,1,6.3099036,.36],[4,0,1.4041269,.19],[5,0,2.9295981,.23],[6,0,7.8414336,.48],[8,0,2.26141344,.25]])
-  for(const power of [1,2,3,4,5]){const g=game({hero,weapon});g.power=power;g.player.fire=0;g.fire(.001);near(g.shots[0].damage,(10+power*2.5)*(hero===2?1.1:1)*coefficient);near(g.player.fire,period);}
+test('projectile weapons use their table coefficient at every power, with one fixed cadence',()=>{
+  for(const [hero,weapon,coefficient,period] of [[1,0,C.dagger,.1],[2,1,C.lance,.5],[4,0,C.frost,.19],[5,0,C.glass,.23],[6,0,C.nightmoon,.5],[8,0,C.rewind,.3]])
+  for(const power of [1,2,3,4,5]){const g=game({hero,weapon});g.power=power;g.player.fire=0;g.fire(.001);near(g.player.fire,period);
+   if(hero===2){assert.equal(g.shots.length,0,'the flame sword winds up first');tick(g,.15);}
+   near(g.shots[0].damage,(10+power*2.5)*(hero===2?1.1:1)*coefficient);}
 });
-test('all remaining adjusted weapon components use direct final coefficients',()=>{
- const atPowerOne=(hero,weapon)=>{const g=game({hero,weapon});g.power=1;g.player.fire=0;return g;};
- const melee=atPowerOne(1,1);target(melee,{},225,520);melee.fire(.001);near(melee.stats.damage,12.5*14.0454);near(melee.shots[0].damage,12.5*.585225);
-  const spread=atPowerOne(2,0);spread.fire(.001);assert.deepEqual(spread.shots.map(s=>Number(s.damage.toFixed(6))),[14.59161,24.805737,14.59161]);
- const chain=atPowerOne(3,0);target(chain);chain.fire(.001);near(chain.stats.damage,12.5*2.646);
-  const petal=atPowerOne(3,1);petal.fire(.001);near(petal.shots[0].damage,12.5*.8993646);near(petal.shots[1].damage,12.5*1.498941);near(petal.shots[2].damage,12.5*.8993646);assert.equal(petal.shots.every(s=>s.homing),false);
-  const petalMax=game({hero:3,weapon:1});petalMax.power=5;petalMax.player.fire=0;petalMax.fire(.001);assert.equal(petalMax.shots.every(s=>s.homing),true);
- const snow=atPowerOne(4,1);snow.fire(.001);near(snow.shots[0].damage,12.5*2.3814);
- const midnight=atPowerOne(5,1);midnight.fire(.001);near(midnight.shots[0].damage,12.5*1.8326);
- const dream=atPowerOne(6,1);dream.fire(.001);near(dream.shots.find(s=>s.type==='nightstar').damage,12.5*.94031);const seed=dream.shots.find(s=>s.type==='seed');near(seed.damage,12.5*.89082);near(seed.zoneDamage,12.5*.69286);
+test('all remaining weapon components use their table coefficients',()=>{
+ const atPower=(hero,weapon,power=1)=>{const g=game({hero,weapon});g.power=power;g.player.fire=0;g.fire(.001);return g;};
+ // Assassin: the shadow cut lands .06 s later; targets within 135 px are cut 35% deeper.
+ for(const [y,close] of [[520,1.35],[400,1]]){
+  const melee=game({hero:1,weapon:1});target(melee,{},225,y);melee.player.fire=0;melee.fire(.001);near(melee.shots[0].damage,12.5*C.moon);
+  assert.equal(melee.stats.damage,0);melee.shots=[];melee.player.fire=999;tick(melee,.1);near(melee.stats.damage,12.5*C.melee*close);
+ }
+ const spread=atPower(2,0);spread.shots.forEach((s,i)=>near(s.damage,12.5*1.1*(i===1?C.spreadMid:C.spreadSide)));assert.equal(spread.shots.length,3);assert.equal(atPower(2,0,3).shots.length,5);
+ const chain=game({hero:3});target(chain,{},225,300);chain.player.fire=0;chain.fire(.001);near(chain.stats.damage,12.5*C.chainFirst);
+ for(const power of [1,5]){
+  const petal=atPower(3,1,power),d=10+power*2.5;assert.equal(petal.shots.length,3);petal.shots.forEach(s=>near(s.damage,d*C.bud));
+  petal.player.fire=999;tick(petal,.35);const shards=petal.shots.filter(s=>s.type==='petal');assert.equal(shards.length,15);
+  // The homing petals of power 5 hit a little softer: none of them misses.
+  shards.forEach(s=>{near(s.damage,d*C.petalShard*(power===5?.75:1));assert.equal(s.homing,power===5);});
+ }
+ near(atPower(4,1).shots[0].damage,12.5*C.snow);near(atPower(5,1).shots[0].damage,12.5*C.midnight);
+ const dream=atPower(6,1);near(dream.shots.find(s=>s.type==='nightstar').damage,12.5*C.nightstar);const seed=dream.shots.find(s=>s.type==='seed');near(seed.damage,12.5*C.seed);near(seed.zoneDamage,12.5*C.field);
 });
 
 test('P5 shot geometry and control effects are captured when firing, including visible glass size',()=>{
  for(const p of [4,5]){
   const fire=(hero,weapon)=>{const g=game({hero,weapon});g.power=p;g.player.fire=0;g.fire(.001);return g;};
   assert.equal(fire(4,0).shots[0].slow,p===5?2:1.6);assert.equal(fire(4,1).shots[0].bounce,p===5?4:3);
-   assert.equal(fire(3,1).shots[0].homing,p===5);
-  const glass=fire(5,0).shots;near(glass[0].r,p===5?13.2:12);assert.equal(glass[1].x-glass[0].x,p===5?32:26);
+  const glass=fire(5,0).shots;near(glass[0].r,p===5?13.2:12);assert.equal(glass[1].x-glass[0].x,p===5?60:52,'the two shards start wide and cross in front');
   near(fire(6,0).shots[0].r,p===5?38.8:28.8);
   for(const [hero,weapon,radius] of [[6,1,p===5?100:90],[7,1,p===5?110:100]]){
    const g=fire(hero,weapon),s=g.shots.find(s=>s.zone);g.power=1;g.plantZone(s);assert.equal(g.zones[0].r,radius);
@@ -133,9 +147,12 @@ test('P5 shot geometry and control effects are captured when firing, including v
 
 test('P5 echo and mark explosions actually reach farther enemies, with matching visual radii',()=>{
  for(const [hero,weapon,distance,normal,powered] of [[7,0,88,80,96],[5,1,110,100,120]])for(const power of [4,5]){
-  const g=game({hero,weapon});g.power=power;g.player.fire=0;g.fire(.001);const s=g.shots[0];g.shots=[s];s.vx=s.vy=0;s.homing=false;
+  const g=game({hero,weapon});g.power=power;g.player.fire=0;g.fire(.001);const s=g.shots[0];g.shots=[s];s.vx=s.vy=0;s.homing=false;s.wave=0;
   const e=target(g,{},s.x,s.y),other=target(g,{},s.x+distance,s.y);if(hero===5)e.marks=2;
-  g.player.fire=999;g.update(.001);assert.equal(other.hp<other.maxHp,power===5);assert.ok(g.effects.some(f=>f.radius===(power===5?powered:normal)));
+  const reach=power===5?powered:normal;g.player.fire=999;g.update(.001);
+  if(hero===7)assert.ok(g.fx.rings.some(f=>f.radius===reach));
+  else{assert.ok(g.effects.some(f=>f.type==='clockmark'&&f.radius===reach));assert.equal(other.hp,other.maxHp,'the clock needs a moment before it bursts');tick(g,.4);}
+  assert.equal(other.hp<other.maxHp,power===5);
  }
 });
 
@@ -147,7 +164,7 @@ test('hidden life and Night/Sisters bomb bonuses apply to initial resources and 
  }
 });
 
-test('sea ricochet specialist gains ten percent health and one projectile while preserving cadence',()=>{
- const g=game({stage:4});g.wave=1;g.spawnWave();const e=g.enemies.find(e=>e.special===4);near(e.maxHp,255*1.15*.9167*1.2*1.30);assert.equal(e.elite,true);
- g.enemies=[e];e.x=e.ox=100;e.y=100;e.fire=0;g.update(.001);assert.equal(g.bullets.length,4);assert.ok(g.bullets.every(b=>b.ricochet===5));near(e.fire,2.9);
+test('sea ricochet specialist keeps its health tuning, four bouncing bullets and a steady cadence',()=>{
+ const g=game({stage:4});spawnFormation(g,{kind:'special'});const e=g.enemies.find(e=>e.special===4);near(e.maxHp,255*1.15*.9167*1.2*1.30);assert.equal(e.elite,true);
+ g.enemies=[e];e.age=3;e.x=e.ox=e.tx=100;e.y=e.oy=e.ty=100;e.fire=0;g.update(.001);assert.equal(g.bullets.length,4);assert.ok(g.bullets.every(b=>b.ricochet===5));near(e.fire,1.5*g.difficulty.interval);
 });

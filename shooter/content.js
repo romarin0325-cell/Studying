@@ -1,44 +1,44 @@
 export const HEROES = [
-  { id: 'rumi', name: '루미', title: '별을 엮는 대현자', en: 'RUMI', color: '#84ebf4', shadow: '#247d9f', sigil: '✧', quote: '가장 어두운 밤에도, 별은 네 곁에.', description: '별을 엮는 마법으로 유도탄과 집중 레이저를 펼치는 수호자.', bomb: '꿈의형태', bombInfo: '별빛이 모든 탄을 지우고, 4초간 유성우가 쏟아져요.', weapons: [
-    { id: 'homing', name: '별의 편지', tag: '유도 · 안정형', description: '작은 별들이 적을 따라가요. 회피에 집중할 수 있어요.', power: 3, reach: 5 },
-    { id: 'laser', name: '한낮의 태양', tag: '레이저 · 집중형', description: '정면을 꿰뚫는 햇빛. 같은 적을 조준하면 피해가 커져요.', power: 5, reach: 3 }
+  { id: 'rumi', name: '루미', title: '별을 엮는 대현자', en: 'RUMI', color: '#84ebf4', shadow: '#247d9f', sigil: '✧', quote: '가장 어두운 밤에도, 별은 네 곁에.', description: '별을 엮는 마법으로 유도탄과 집중 레이저를 펼치는 수호자.', bomb: '꿈의형태', bombInfo: '별자리를 그린 뒤 유성 8개가 차례로 떨어지고 마지막에 별빛이 한꺼번에 터져요. 4초간 무적이에요.', weapons: [
+    { id: 'homing', name: '별의 편지', tag: '유도 · 안정형', description: '별 편지를 양옆으로 띄웠다가, 한 박자 멈춘 뒤 적에게 꽂아요.', power: 3, reach: 5 },
+    { id: 'laser', name: '한낮의 태양', tag: '레이저 · 집중형', description: '햇빛 기둥을 계속 비춰요. 한 적을 오래 비출수록 하얗게 달아올라 섬광이 터져요.', power: 5, reach: 3 }
   ] },
-  { id: 'luna', name: '루나', title: '달그림자의 암살자', en: 'LUNA', color: '#c7a4ff', shadow: '#6340aa', sigil: '☾', quote: '눈을 감아. 그림자는 내가 벨 테니까.', description: '달빛을 삼킨 칼날로 관통 공격과 근접전을 펼치는 수호자.', bomb: '이클립스', bombInfo: '탄을 지우고 2초간 무적. 그림자 분신이 적을 연속으로 베어요.', weapons: [
-    { id: 'dagger', name: '루나틱위치', tag: '관통 · 고속형', description: '빠른 그림자 칼날이 적의 대열을 관통해요.', power: 4, reach: 4 },
-    { id: 'melee', name: '어쌔신', tag: '근접 · 고위험', description: '넓은 전방 참격. 가까이 다가가면 강력해지고 적탄도 베어요.', power: 5, reach: 2 }
+  { id: 'luna', name: '루나', title: '달그림자의 암살자', en: 'LUNA', color: '#c7a4ff', shadow: '#6340aa', sigil: '☾', quote: '눈을 감아. 그림자는 내가 벨 테니까.', description: '달빛을 삼킨 칼날로 관통 공격과 근접전을 펼치는 수호자.', bomb: '이클립스', bombInfo: '시간이 멈춘 사이 베기 선을 긋고, 다시 흐르는 순간 한꺼번에 베어요. 2.6초간 무적이에요.', weapons: [
+    { id: 'dagger', name: '루나틱위치', tag: '관통 · 고속형', description: '쌍둥이 칼날이 대열을 꿰뚫고 다섯 번째마다 초승달이 날아요. 탄을 스칠수록 손이 빨라져요.', power: 4, reach: 4 },
+    { id: 'melee', name: '어쌔신', tag: '근접 · 고위험', description: '그림자가 가장 가까운 적에게 뛰어들어 베어요. 가까울수록 깊게 베고, 앞의 탄도 별로 잘라내요.', power: 5, reach: 2 }
   ] },
-    { id: 'zeke', radius: 6, speed: 1100, name: '지크', title: '새벽을 여는 화염검사', en: 'ZEKE', color: '#ffb27e', shadow: '#a04430', sigil: '✦', quote: '길이 없다면, 내가 먼저 열겠어.', description: '불꽃을 두른 대검으로 넓은 화염과 관통 공격을 펼치는 수호자.', bomb: '샤이닝플레임', bombInfo: '불사조가 전장을 휩쓸어요. 3초간 화력이 증가해요.', weapons: [
-    { id: 'spread', name: '프레임윙', tag: '3웨이 · 광역형', description: '세 방향의 불꽃이 넓게 퍼져요. 파워업으로 화염이 늘어나요.', power: 3, reach: 5 },
-    { id: 'lance', name: '프로미넌스', tag: '관통 · 폭발형', description: '거대한 불의 검을 발사해요. 관통한 적에게 폭발을 남겨요.', power: 5, reach: 3 }
+    { id: 'zeke', radius: 6, speed: 1100, name: '지크', title: '새벽을 여는 화염검사', en: 'ZEKE', color: '#ffb27e', shadow: '#a04430', sigil: '✦', quote: '길이 없다면, 내가 먼저 열겠어.', description: '불꽃을 두른 대검으로 넓은 화염과 관통 공격을 펼치는 수호자.', bomb: '샤이닝플레임', bombInfo: '불사조가 아래에서 위로 전장을 휩쓸며 적을 태우고 탄을 지워요. 3초간 화력이 올라가요.', weapons: [
+    { id: 'spread', name: '프레임윙', tag: '3웨이 · 광역형', description: '불꽃이 천천히 떠났다가 거세게 앞으로 치솟아요. 파워 3부터 양 날개 불꽃이 휘어 들어와요.', power: 3, reach: 5 },
+    { id: 'lance', name: '프로미넌스', tag: '관통 · 폭발형', description: '잠깐 숨을 모은 뒤 불의 검을 내질러요. 꿰뚫린 적에게 남은 화상 자국이 곧 터져요.', power: 5, reach: 3 }
   ] },
-  { id: 'jasmine', name: '자스민', title: '꽃과 원소의 성녀', en: 'JASMINE', color: '#f5dba2', shadow: '#9f793e', sigil: '❀', quote: '상처 난 하늘에도, 다시 꽃은 피어나요.', description: '꽃과 원소의 기도로 연쇄 번개와 수호 꽃잎을 펼치는 수호자.', bomb: '더홀리', bombInfo: '탄을 지우고 생명 1개를 회복해요. 3초간 성역이 적을 공격해요.', weapons: [
-    { id: 'chain', name: '라이트닝체인', tag: '체인 · 연쇄형', description: '가까운 적에서 다음 적으로 번개가 이어져요.', power: 4, reach: 4 },
-    { id: 'petal', name: '홀리플라워', tag: '꽃탄 · 방어형', description: '꽃잎이 넓게 회전하며 퍼지고, 작은 성역이 몸을 감싸요.', power: 3, reach: 4 }
+  { id: 'jasmine', name: '자스민', title: '꽃과 원소의 성녀', en: 'JASMINE', color: '#f5dba2', shadow: '#9f793e', sigil: '❀', quote: '상처 난 하늘에도, 다시 꽃은 피어나요.', description: '꽃과 원소의 기도로 연쇄 번개와 수호 꽃잎을 펼치는 수호자.', bomb: '더홀리', bombInfo: '생명 1개를 회복하고, 3초간 내 위로 빛기둥이 내려와 그 안의 적과 탄을 정화해요.', weapons: [
+    { id: 'chain', name: '라이트닝체인', tag: '체인 · 연쇄형', description: '번개가 하늘에서 적에게 내리꽂힌 뒤 가까운 적으로 차례차례 옮겨붙어요.', power: 4, reach: 4 },
+    { id: 'petal', name: '홀리플라워', tag: '꽃탄 · 방어형', description: '꽃봉오리가 날아가다 다섯 꽃잎으로 피어나요. 2초마다 몸 주변의 탄을 별로 바꿔요.', power: 3, reach: 4 }
   ] }
 ];
 
 HEROES.push(
-  { id: 'snow', radius: 4, name: '눈토끼', title: '겨울을 깨우는 설원 마법사', en: 'SNOW RABBIT', color: '#a5eaff', shadow: '#467dad', sigil: '❄', quote: '차가운 바람도, 우리 편으로 만들면 돼.', description: '얼음 결정으로 적을 늦추고 튕기는 눈꽃을 펼치는 수호자.', bomb: '프로즌 월드', bombInfo: '3초간 눈보라로 공격해요. 무적이 끝난 뒤에도 5초간 적과 적탄의 감속이 남아요.', weapons: [
-    { id: 'frost', name: '프로즌 샤드', tag: '빙결 · 제어형', description: '쌍얼음창이 적을 관통하고 느리게 해요.', power: 4, reach: 4 },
-    { id: 'snowflake', name: '스노우 바운드', tag: '도약 · 추적형', description: '눈꽃이 다른 적에게 연속으로 튕겨요.', power: 3, reach: 5 }
+  { id: 'snow', radius: 4, name: '눈토끼', title: '겨울을 깨우는 설원 마법사', en: 'SNOW RABBIT', color: '#a5eaff', shadow: '#467dad', sigil: '❄', quote: '차가운 바람도, 우리 편으로 만들면 돼.', description: '얼음 결정으로 적을 늦추고 튕기는 눈꽃을 펼치는 수호자.', bomb: '프로즌 월드', bombInfo: '3초간 눈보라로 공격하고 마지막에 얼음이 깨져요. 그 뒤로도 5초간 적과 적탄이 느려져요.', weapons: [
+    { id: 'frost', name: '프로즌 샤드', tag: '빙결 · 제어형', description: '쌍얼음창이 적을 꿰뚫고 느리게 해요. 처음 맞은 적에게서 얼음 조각이 양옆으로 튀어요.', power: 4, reach: 4 },
+    { id: 'snowflake', name: '스노우 바운드', tag: '도약 · 추적형', description: '눈꽃이 적을 따라가 맞힌 뒤 다른 적에게 연속으로 튕겨요.', power: 3, reach: 5 }
   ] },
-  { id: 'cinderella', hidden: true, lifeBonus: 1, name: '신데렐라', title: '자정을 거스르는 유리 마법사', en: 'CINDERELLA', color: '#ffc4e3', shadow: '#a35196', sigil: '♢', quote: '열두 시가 지나도, 우리의 마법은 계속돼.', description: '자정을 거스르는 유리 마법으로 관통창과 폭발 표식을 펼치는 수호자.', bomb: '미드나잇 · 미라클', bombInfo: '유리시계가 탄을 지우고, 3초간 유리 결정이 적에게 연속으로 폭발해요.', weapons: [
-    { id: 'glass', name: '크리스탈 킥', tag: '유리창 · 관통형', description: '두 유리창이 적을 관통해요.', power: 5, reach: 3 },
-    { id: 'midnight', name: '미드나잇 스펠', tag: '표식 · 폭발형', description: '세 번 명중하면 표식이 폭발해요.', power: 4, reach: 4 }
+  { id: 'cinderella', hidden: true, lifeBonus: 1, name: '신데렐라', title: '자정을 거스르는 유리 마법사', en: 'CINDERELLA', color: '#ffc4e3', shadow: '#a35196', sigil: '♢', quote: '열두 시가 지나도, 우리의 마법은 계속돼.', description: '자정을 거스르는 유리 마법으로 관통창과 폭발 표식을 펼치는 수호자.', bomb: '미드나잇 · 미라클', bombInfo: '열두 번 종이 울릴 때마다 유리가 터지고, 자정에 크게 폭발해요. 3.6초간 무적이에요.', weapons: [
+    { id: 'glass', name: '크리스탈 킥', tag: '유리창 · 관통형', description: '두 유리창이 앞에서 엇갈려요. 엇갈리는 거리에서 맞히면 크게 깨져요.', power: 5, reach: 3 },
+    { id: 'midnight', name: '미드나잇 스펠', tag: '표식 · 폭발형', description: '시계 탄이 적을 따라가요. 세 번 맞힌 적의 표식이 폭발해요.', power: 4, reach: 4 }
   ] }
 );
 HEROES.push(
-    { id: 'night', bombBonus: 1, name: '밤토끼', title: '잠들지 못한 밤의 친구', en: 'NIGHT RABBIT', radius: 4, color: '#dcadff', shadow: '#785494', sigil: '☽', quote: '잠이 오지 않으면, 나랑 조금만 더 있자.', description: '밤의 마법으로 묵직한 달과 오래 머무는 꿈의 영역을 펼치는 수호자.', bomb: '굿나잇 허그', bombInfo: '3초간 적에게 피해를 줘요. 사용하면 파워가 1단계 내려가요.', weapons: [
-    { id: 'nightfall', name: '문드롭', tag: '대형탄 · 일격형', description: '묵직한 달이 전방으로 곧게 날아가요.', power: 4, reach: 4 },
-    { id: 'dreamfield', name: '슬립리스 나이트', tag: '장판 · 지속형', description: '꿈의 씨앗이 3초간 장판을 남겨요.', power: 3, reach: 5 }
+    { id: 'night', bombBonus: 1, name: '밤토끼', title: '잠들지 못한 밤의 친구', en: 'NIGHT RABBIT', radius: 4, color: '#dcadff', shadow: '#785494', sigil: '☽', quote: '잠이 오지 않으면, 나랑 조금만 더 있자.', description: '밤의 마법으로 묵직한 달과 오래 머무는 꿈의 영역을 펼치는 수호자.', bomb: '굿나잇 허그', bombInfo: '별 담요가 덮여 일반 적이 잠들고 보스는 공격을 멈춰요. 3초간 피해를 줘요. 파워가 1단계 내려가요.', weapons: [
+    { id: 'nightfall', name: '문드롭', tag: '대형탄 · 일격형', description: '달이 천천히 떠올랐다가 앞으로 세게 떨어져요. 맞은 자리 주변까지 함께 부서져요.', power: 4, reach: 4 },
+    { id: 'dreamfield', name: '슬립리스 나이트', tag: '장판 · 지속형', description: '별탄을 쏘면서, 꿈의 씨앗이 적 곁에 내려앉아 잠시 뒤 장판으로 피어나요.', power: 3, reach: 5 }
   ] },
-  { id: 'sisters', bombBonus: 1, name: '루나&자스민', hidden: true, lifeBonus: 1, radius: 6, title: '이야기 속에서만 만난 내일', en: 'AN UNWRITTEN TOMORROW', color: '#e3c4fa', shadow: '#866599', sigil: '∞', quote: '이 이야기에서만큼은, 끝까지 손을 놓지 말자.', description: '서로의 진심을 이해한 미래를 그리며 두 사람의 빛을 함께 펼치는 수호자.', bomb: '끝나지 않는 이야기', bombInfo: '함께 바란 내일이 펼쳐져 3초간 탄을 지우고 전장을 감싸요.', weapons: [
-    { id: 'promise', name: '이어 쓴 내일', tag: '약속 · 추적형', description: '두 빛이 적을 따라가며 반향을 남겨요.', power: 5, reach: 5 },
-    { id: 'haven', name: '우리의 작은 집', tag: '영역 · 집중형', description: '적 곁에 지속 피해를 주는 안식처를 만들어요.', power: 5, reach: 4 }
+  { id: 'sisters', bombBonus: 1, name: '루나&자스민', hidden: true, lifeBonus: 1, radius: 6, title: '이야기 속에서만 만난 내일', en: 'AN UNWRITTEN TOMORROW', color: '#e3c4fa', shadow: '#866599', sigil: '∞', quote: '이 이야기에서만큼은, 끝까지 손을 놓지 말자.', description: '서로의 진심을 이해한 미래를 그리며 두 사람의 빛을 함께 펼치는 수호자.', bomb: '끝나지 않는 이야기', bombInfo: '두 빛이 ∞ 모양으로 돌며 지나가는 적을 맞히고 마지막에 함께 터져요. 4초간 무적이에요.', weapons: [
+    { id: 'promise', name: '이어 쓴 내일', tag: '약속 · 추적형', description: '두 빛이 서로 감기며 적을 따라가요. 맞힌 자리에 반향이 한 번 더 울려요.', power: 5, reach: 5 },
+    { id: 'haven', name: '우리의 작은 집', tag: '영역 · 집중형', description: '빛이 적에게 날아가 닿은 곳에 작은 안식처를 세워 계속 피해를 줘요.', power: 5, reach: 4 }
   ] },
-  { id: 'time', name: '시간의마술사', hidden: true, lifeBonus: 1, title: '열두 시에 남겨진 소망', en: 'THE TIME MAGICIAN', color: '#efa5ed', shadow: '#875397', sigil: '◷', quote: '이번에는… 다른 결말일 수 있을까.', description: '되감은 시간의 바늘과 멈춘 궤도로 전장을 다시 쓰는 수호자.', bomb: '다크신데렐라', bombInfo: '약한 전체 공격 후 10초간 강력한 유리탄을 쏴요. 무적은 처음 2초예요.', weapons: [
-    { id: 'rewind', name: '리와인드', tag: '시계침 · 관통형', description: '엇갈린 두 시간의 바늘이 적을 관통하며 하늘을 다시 써요.', power: 4, reach: 4 },
-    { id: 'orbit', name: '멈춰 버린 내일', tag: '회전 · 근접형', description: '전방을 넓게 도는 두 시계가 큰 피해를 줘요. 코어를 들이대지 않아도 닿는 거리예요.', power: 5, reach: 3 }
+  { id: 'time', name: '시간의마술사', hidden: true, lifeBonus: 1, title: '열두 시에 남겨진 소망', en: 'THE TIME MAGICIAN', color: '#efa5ed', shadow: '#875397', sigil: '◷', quote: '이번에는… 다른 결말일 수 있을까.', description: '되감은 시간의 바늘과 멈춘 궤도로 전장을 다시 쓰는 수호자.', bomb: '다크신데렐라', bombInfo: '약한 전체 공격 뒤 10초간 검은 유리탄을 쏘는 모습으로 변해요. 무적은 처음 2초예요.', weapons: [
+    { id: 'rewind', name: '리와인드', tag: '시계침 · 관통형', description: '시계바늘이 앞으로 날아가 한 박자 멈춘 뒤, 되감기듯 돌아오며 다시 꿰뚫어요.', power: 4, reach: 4 },
+    { id: 'orbit', name: '멈춰 버린 내일', tag: '회전 · 근접형', description: '전방을 넓게 도는 두 시계가 큰 피해를 주고, 초침이 움직일 때마다 닿은 탄을 지워요.', power: 5, reach: 3 }
   ] }
 );
 export const STAGES = [
@@ -88,5 +88,19 @@ for(const dungeon of EVENT_DUNGEONS) {
 const weaponNames={dagger:'루나틱 위치',spread:'프레임 윙',chain:'라이트닝 체인',petal:'홀리 플라워',nightfall:'문 드롭'};
 HEROES.forEach(hero=>hero.weapons.forEach(weapon=>{if(weaponNames[weapon.id])weapon.name=weaponNames[weapon.id];}));
 
-export const LIMITS = Object.freeze({ enemies: 40, bullets: 360, shots: 170, particles: 180, pickups: 55, effects: 40 });
+// What each guardian's habit does, in the player's words (rules live in traits.js).
+const heroTraits=[
+  ['별자리','적을 쓰러뜨리거나 탄을 스치면 별이 남아요. 다섯 개가 이어지면 별자리 선이 적을 때리고 탄을 지워요.'],
+  ['달그림자 걸음','탄을 스칠 때마다 걸음이 쌓여 손이 빨라지고, 다섯 걸음이면 그림자 칼날이 함께 날아요.'],
+  ['역경의 불꽃','맞으면 불길이 터져 주변 적을 태워요. 생명이 하나 남으면 화력이 20% 올라가요.'],
+  ['꽃의 기도','보물 40개를 모으면 보호막이 피어나요.'],
+  ['고요한 설원','천천히 움직이면 서리 원이 펼쳐져, 그 안의 탄이 느려져요.'],
+  ['열두 번의 종','탄을 열두 번 스치면 종이 울려요. 주변 탄이 별로 바뀌고 유리 조각이 사방으로 튀어요.'],
+  ['졸음 가루','맞은 적은 졸려서 느려져요. 쓰러뜨리면 그 주변 탄도 별로 바뀌어요.'],
+  ['놓지 않는 손','보스를 만나기 전에 두 사람의 보호막이 생겨요.'],
+  ['멈춘 초침','탄을 아슬아슬하게 피하면 시간이 잠깐 멈춰요. 8초마다 한 번이에요.']
+];
+HEROES.forEach((hero,i)=>{hero.trait={name:heroTraits[i][0],text:heroTraits[i][1]};});
+
+export const LIMITS = Object.freeze({ enemies: 40, bullets: 500, shots: 170, particles: 180, pickups: 55, effects: 40 });
 export const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
