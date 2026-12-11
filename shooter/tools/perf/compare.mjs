@@ -1,6 +1,6 @@
 // Compares two renderer versions pixel by pixel on the bench scenarios (see compare.html).
 //
-//   node shooter/tests/perf/compare.mjs --base <folder> [--other <folder>] [--scenarios wave,dense,spell,bomb,chain]
+//   node shooter/tools/perf/compare.mjs --base <folder> [--other <folder>] [--scenarios wave,dense,spell,bomb,chain]
 //                                       [--snaps 60,150,240] [--out <folder for PNG pairs>]
 //
 // --other defaults to this checkout. A pixel counts as different when any colour channel differs
@@ -19,11 +19,11 @@ let worst = 0;
 try {
   for (const scenario of opt('scenarios', 'wave,dense,spell,bomb,chain').split(',')) {
     const [name, hero] = scenario.split(':');
-    const { page, close } = await browser.page(), errors = [];
+    const { page, wait, close } = await browser.page(), errors = [];
     page.on('pageerror', e => errors.push(e.message));
     const query = new URLSearchParams({ a: rel(base), b: rel(other), scenario: name, snaps: opt('snaps', '60,150,240'), ...(hero ? { hero } : {}) });
     await page.goto(`${origin}${rel(here)}/compare.html?${query}`);
-    await page.waitForFunction(() => globalThis.compareResult, { timeout: 600000, polling: 500 }).catch(() => {});
+    await wait(() => globalThis.compareResult, { timeout: 600000, polling: 500 }).catch(() => {});
     const result = await page.evaluate(() => globalThis.compareResult); await close();
     if (errors.length || !result) throw new Error(`${scenario}: ${errors.join('; ') || 'no result'}`);
     for (const f of result.frames) {

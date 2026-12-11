@@ -1,7 +1,7 @@
-// Runs tests/perf/bench.html in headless Chromium with a phone viewport and a slowed CPU,
+// Runs tools/perf/bench.html in headless Chromium with a phone viewport and a slowed CPU,
 // once per renderer version, alternating the order, and prints frame-time percentiles.
 //
-//   node shooter/tests/perf/run.mjs [--base <folder>] [--throttle 4] [--reps 3] [--frames 600]
+//   node shooter/tools/perf/run.mjs [--base <folder>] [--throttle 4] [--reps 3] [--frames 600]
 //                                   [--scenarios wave,dense,spell,bomb,chain] [--flush] [--gpu] [--json out.json]
 //
 // <folder> is another checkout's shooter folder (for example a `git worktree` of main) and must be
@@ -42,12 +42,12 @@ try {
     const [name, hero] = scenario.split(':');
     const runs = Object.fromEntries(versions.map(v => [v.name, []]));
     for (let rep = 0; rep < reps; rep++) for (const v of rep % 2 ? [...versions].reverse() : versions) {
-      const { page, cdp, close } = await browser.page(), errors = [];
+      const { page, cdp, wait, close } = await browser.page(), errors = [];
       page.on('pageerror', e => errors.push(e.message));
       await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
       const query = new URLSearchParams({ src: v.url, scenario: name, frames, ...(hero ? { hero } : {}), ...(flush ? { flush: 1 } : {}) });
       await page.goto(`${origin}/${path.relative(root, here).split(path.sep).join('/')}/bench.html?${query}`);
-      await page.waitForFunction(() => globalThis.benchResult || globalThis.benchError, { timeout: 600000, polling: 500 });
+      await wait(() => globalThis.benchResult || globalThis.benchError, { timeout: 600000, polling: 500 });
       const [result, benchError] = await page.evaluate(() => [globalThis.benchResult, globalThis.benchError]);
       await close();
       if (errors.length || benchError || !result) throw new Error(`${scenario} ${v.name}: ${benchError || errors.join('; ')}`);

@@ -28,7 +28,8 @@ export async function openBrowser({ gpu = false } = {}) {
     return { close: () => browser.close(), async page() {
       const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
       const page = await context.newPage(), cdp = await context.newCDPSession(page);
-      return { page, cdp, close: () => context.close() };
+      // Playwright takes the wait options third (after an argument); Puppeteer takes them second.
+      return { page, cdp, wait: (fn, options) => page.waitForFunction(fn, null, options), close: () => context.close() };
     } };
   } catch (error) {
     if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error;
@@ -36,7 +37,7 @@ export async function openBrowser({ gpu = false } = {}) {
     const browser = await puppeteer.launch({ headless: true, args: launchArgs });
     return { close: () => browser.close(), async page() {
       const page = await browser.newPage(); await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
-      return { page, cdp: await page.createCDPSession(), close: () => page.close() };
+      return { page, cdp: await page.createCDPSession(), wait: (fn, options) => page.waitForFunction(fn, options), close: () => page.close() };
     } };
   }
 }

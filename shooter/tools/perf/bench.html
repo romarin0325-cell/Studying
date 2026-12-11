@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Astral Bloom frame-time bench</title>
 <style>html,body{margin:0;background:#080e1c;width:100%;height:100%;overflow:hidden}canvas{display:block;width:100%;height:100%}</style><canvas id="world"></canvas>
 <script type="module">
-// Frame-time bench for the combat renderer (tests/perf/run.mjs drives it).
+// Frame-time bench for the combat renderer (tools/perf/run.mjs drives it).
 // Every scenario steps the real engine with a fixed 1/60 s per frame and a fixed seed, so two
 // renderer versions draw exactly the same scenes frame for frame; only the cost may differ.
 //   ?src=<folder with engine.js/render.js>  compare another checkout (default: this shooter folder)

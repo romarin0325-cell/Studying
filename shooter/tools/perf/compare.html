@@ -3,7 +3,7 @@
 <canvas id="left"></canvas><canvas id="right"></canvas>
 <script type="module">
 // Draws the same scenario with two renderer versions side by side (each with its own engine copy,
-// same seed, same input) and compares the pixels of chosen frames (tests/perf/compare.mjs drives it).
+// same seed, same input) and compares the pixels of chosen frames (tools/perf/compare.mjs drives it).
 //   ?a=<folder> ?b=<folder> ?scenario=<name> ?hero=<n> ?snaps=60,120,...  ?quality=1|0
 const params = new URLSearchParams(location.search);
 const scenario = params.get('scenario') || 'wave', snaps = (params.get('snaps') || '60,120,180').split(',').map(Number), quality = Number(params.get('quality') ?? 1);
