@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Astral Bloom frame-time bench</title>
+<style>html,body{margin:0;background:#080e1c;width:100%;height:100%;overflow:hidden}canvas{display:block;width:100%;height:100%}</style><canvas id="world"></canvas>
+<script type="module">
+// Frame-time bench for the combat renderer (tests/perf/run.mjs drives it).
+// Every scenario steps the real engine with a fixed 1/60 s per frame and a fixed seed, so two
+// renderer versions draw exactly the same scenes frame for frame; only the cost may differ.
+//   ?src=<folder with engine.js/render.js>  compare another checkout (default: this shooter folder)
+//   ?scenario=wave|dense|spell|bomb|chain   ?hero=<0..8>  ?frames=<n>  ?quality=1|0
+//   ?flush=1  read one pixel back after each frame so drawing cost lands inside the frame timer
+const params = new URLSearchParams(location.search);
+const src = params.get('src') || '../..', scenario = params.get('scenario') || 'wave';
+const frames = Number(params.get('frames') || 600), warmup = Number(params.get('warmup') || 90);
+const flush = params.get('flush') === '1', quality = Number(params.get('quality') ?? 1);
+const [{ Game }, { Renderer, loadArt }, { LIMITS }, { scenarios }] = await Promise.all([import(`${src}/engine.js`), import(`${src}/render.js`), import(`${src}/content.js`), import('./scenarios.js')]);
+const release = await fetch(params.get('dist') || '../../dist/AstralBloom.html').then(r => { if (!r.ok) throw new Error(`release ${r.status}`); return r.text(); });
+const embedded = release.match(/globalThis\.ASTRAL_EMBEDDED_ASSETS=(\{.*?\});\n/);
+if (!embedded) throw new Error('Embedded asset map not found in release HTML');
+globalThis.ASTRAL_EMBEDDED_ASSETS = JSON.parse(embedded[1]); globalThis.ASTRAL_ASSET_ROOT = 'assets';
+
+const SETUPS = scenarios(LIMITS);
+const spec = SETUPS[scenario]; if (!spec) throw new Error(`unknown scenario ${scenario}`);
+const hero = Number(params.get('hero') ?? spec.hero), stage = spec.stage;
+const art = await loadArt(); await art.ensureGameplay({ stage, hero, challenge: false });
+const canvas = document.getElementById('world'), renderer = new Renderer(canvas, art);
+if (!quality) { renderer.quality = 0; renderer.resize(); }
+const g = new Game({ hero, weapon: 0, stage, height: renderer.height, seed: 41, artifacts: spec.artifacts || [] });
+spec.setup(g);
+// A fixed figure-eight flight instead of a dodging bot: identical for every version and cheap, so
+// its own work does not hide the game's. The hero is kept alive by invincibility.
+const fly = i => g.move(225 + Math.sin(i / 70) * 150, g.height * .72 + Math.sin(i / 35) * 90);
+const ctx = canvas.getContext('2d'), DT = 1 / 60;
+const rows = []; let frame = 0, last = 0, heapPrev = performance.memory?.usedJSHeapSize || 0, allocated = 0, collections = 0;
+function tick(now) {
+  const interval = last ? now - last : 0; last = now;
+  fly(frame);
+  const t0 = performance.now();
+  g.player.invincible = Math.max(g.player.invincible, 2); g.player.lives = 9;
+  spec.each?.(g, frame);
+  g.update(DT);
+  const t1 = performance.now();
+  const whole = renderer.render(g, DT);
+  const t2 = performance.now();
+  if (flush) ctx.getImageData(0, 0, 1, 1);
+  const t3 = performance.now();
+  const heap = performance.memory?.usedJSHeapSize || 0;
+  if (frame >= warmup) {
+    if (heap >= heapPrev) allocated += heap - heapPrev; else collections++;
+    rows.push([interval, t1 - t0, t2 - t1, t3 - t2, g.bullets.length, g.particles.length + g.fx.sparks.length]);
+  }
+  heapPrev = heap;
+  if (!whole) globalThis.benchError = 'renderer reported a vital layer missing';
+  if (++frame < warmup + frames) requestAnimationFrame(tick);
+  else globalThis.benchResult = { scenario, hero, stage, frames: rows.length, rows, allocatedBytes: allocated, collections, faults: [...renderer.faults.keys()],
+    canvas: [canvas.width, canvas.height], cssHeight: innerHeight, quality: renderer.quality };
+}
+requestAnimationFrame(tick);
+</script>
