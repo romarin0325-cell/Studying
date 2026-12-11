@@ -85,5 +85,46 @@ try {
     renderer.drawCancels({ cancels: [{ x: 100, y: 200, age: .1, value: 10 }, { x: 200, y: 200, age: .1, value: 0 }] }, 0); delete c.fill; return fills;
   });
   assert.deepEqual(stars, ['#fff6cf', '#8d95ab']);
+  // Speed-ups in the renderer must not change the picture. Effect art is drawn without its black
+  // margin (it is added with 'lighter', where black adds nothing), and the world tint, vignette and
+  // a spell card's dark base are one stretched strip. Both are compared with the plain way here.
+  const same = await page.evaluate(async () => {
+    const { renderer, art } = __combat, out = { off: [], trimmed: 0 };
+    await art.ensureGameplay({ stage: 5, hero: 0, challenge: false });
+    const screen = (w, h) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { alpha: false }); c.fillStyle = '#000'; c.fillRect(0, 0, w, h); return c; };
+    const worst = (a, b) => { let m = 0; for (let i = 0; i < a.length; i++) m = Math.max(m, Math.abs(a[i] - b[i])); return m; };
+    const own = renderer.c;
+    try {
+      for (const name of ['explosion', 'shockwave', 'spellcircle', 'dangersigil', 'godrays', 'prism', 'petals', 'nebula', 'clockwork']) for (const size of [256, 512]) {
+        const image = renderer.tint(name, '#9fb6ff', size); if (!image) { out.off.push(`${name}: no picture`); continue; }
+        if (renderer.trimmed(name, image)) out.trimmed++;
+        for (const [scale, angle] of [[1.6, .7], [.3, 2.1]]) {
+          const [plain, trimmed] = [false, true].map(trim => {
+            const c = renderer.c = screen(640, 640), s = size * scale; c.globalCompositeOperation = 'lighter'; c.translate(320, 320); c.rotate(angle);
+            if (trim) renderer.fxDraw(name, image, -s / 2, -s / 2, s, s); else c.drawImage(image, -s / 2, -s / 2, s, s);
+            return c.getImageData(0, 0, 640, 640).data;
+          });
+          const d = worst(plain, trimmed); if (d > 2) out.off.push(`${name} ${size} x${scale}: off by ${d}`);
+        }
+      }
+      const W = renderer.canvas.width, H = renderer.canvas.height, h = renderer.height;
+      for (const base of ['', '#0a0418']) {
+        const [plain, strip] = [false, true].map(merged => {
+          const c = screen(W, H); c.setTransform(renderer.scaleX, 0, 0, renderer.scaleY, 0, 0);
+          const sky = c.createLinearGradient(0, 0, 450, h); sky.addColorStop(0, '#3a6fb0'); sky.addColorStop(1, '#d08a4a'); c.fillStyle = sky; c.fillRect(0, 0, 450, h);
+          if (merged) c.drawImage(renderer.overlay(base), 0, 0, 450, h);
+          else {
+            c.fillStyle = '#050a193e'; c.fillRect(0, 0, 450, h);
+            const v = c.createLinearGradient(0, 0, 0, h); v.addColorStop(0, '#06102199'); v.addColorStop(.2, '#06102110'); v.addColorStop(.8, '#080c2010'); v.addColorStop(1, '#080c2099'); c.fillStyle = v; c.fillRect(0, 0, 450, h);
+            if (base) { c.fillStyle = 'rgba(10,4,24,.66)'; c.fillRect(0, 0, 450, h); }
+          }
+          return c.getImageData(0, 0, W, H).data;
+        });
+        const d = worst(plain, strip); if (d > 3) out.off.push(`screen tint ${base || 'plain'}: off by ${d}`);
+      }
+    } finally { renderer.c = own; }
+    return out;
+  });
+  assert.deepEqual(same.off, []); assert.ok(same.trimmed >= 12, `only ${same.trimmed} effect pictures were trimmed`);
   console.log(JSON.stringify({ checks: [`Drew ${result.count.cards} spell cards, ${result.count.sentinels} sentinels, ${result.count.rooms} rooms, ${result.count.weapons} weapons and ${result.count.ultimates} ultimates (${result.count.draws} frames) without an error`] }));
 } finally { await browser.close(); }

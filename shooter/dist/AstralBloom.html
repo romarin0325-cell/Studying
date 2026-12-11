@@ -4007,10 +4007,14 @@ const FX_INDEX = {
 };
 const ease = q => 1 - Math.pow(1 - clamp(q, 0, 1), 3);
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+// Parsed once per colour: these run for several things every frame.
+const RGB = new Map(), WHITE = [255, 255, 255];
 function rgb(color) {
-  if (typeof color !== 'string' || color[0] !== '#') return [255, 255, 255];
+  if (typeof color !== 'string' || color[0] !== '#') return WHITE;
+  let out = RGB.get(color); if (out) return out;
   let h = color.slice(1); if (h.length === 3 || h.length === 4) h = h.slice(0, 3).split('').map(x => x + x).join('');
-  const n = parseInt(h.slice(0, 6), 16); return Number.isFinite(n) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : [255, 255, 255];
+  const n = parseInt(h.slice(0, 6), 16); out = Number.isFinite(n) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : WHITE;
+  RGB.set(color, out); return out;
 }
 const rgba = (color, a) => { const [r, g, b] = rgb(color); return `rgba(${r},${g},${b},${a})`; };
 const mix = (color, other, t) => { const a = rgb(color), b = rgb(other); return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`; };
@@ -4074,7 +4078,7 @@ class Renderer {
   constructor(element, art) {
     this.canvas = element; this.c = element.getContext('2d', { alpha: false }); this.art = art;
     this.width = 450; this.height = 900; this.quality = 1; this.slowFrames = 0;
-    this.glows = new Map(); this.bulletSprites = new Map(); this.tints = new Map(); this.silhouettes = new WeakMap(); this.hatches = new Map(); this.shotSprites = new Map();
+    this.glows = new Map(); this.bulletSprites = new Map(); this.crops = new WeakMap(); this.fxBoxes = new Map(); this.strip = null; this.ox = 0; this.oy = 0; this.tints = new Map(); this.silhouettes = new WeakMap(); this.hatches = new Map(); this.shotSprites = new Map();
     this.spellFade = 0; this.spellKey = null; this.trail = []; this.trailClock = 0; this.cutin = null; this.declareCut = null; this.hurt = 0; this.warnBanner = 0; this.breakFx = null; this.lightTrails = [[], []];
     this.motes = Array.from({ length: 40 }, (_, i) => ({ x: hash(i) * 450, y: hash(i + 50) * 1100, r: .6 + hash(i + 9) * 1.6, speed: 14 + hash(i + 3) * 30 }));
     this.streaks = Array.from({ length: 22 }, (_, i) => ({ x: hash(i + 200) * 450, y: hash(i + 300) * 1300, len: 50 + hash(i + 400) * 120, speed: 700 + hash(i + 500) * 900, w: .6 + hash(i + 600) * 1.3 }));
@@ -4114,14 +4118,62 @@ class Renderer {
   // GPT effect art recoloured: greyscale, multiplied by the colour, hot centre kept.
   tint(name, color, size = 256) {
     const image = this.fxImage(name); if (!image) return null;
-    const key = `${name}${color}${size}`; let out = this.tints.get(key); if (out) return out;
+    let byName = this.tints.get(name); if (!byName) this.tints.set(name, byName = new Map());
+    let bySize = byName.get(color); if (!bySize) byName.set(color, bySize = new Map());
+    let out = bySize.get(size); if (out) return out;
     out = canvas(size, size); const c = out.getContext('2d');
     c.drawImage(image, 0, 0, size, size);
     c.globalCompositeOperation = 'saturation'; c.fillStyle = '#808080'; c.fillRect(0, 0, size, size);
     const grey = canvas(size, size); grey.getContext('2d').drawImage(out, 0, 0);
     c.globalCompositeOperation = 'multiply'; c.fillStyle = color; c.fillRect(0, 0, size, size);
     c.globalCompositeOperation = 'lighter'; c.globalAlpha = .32; c.drawImage(grey, 0, 0);
-    this.tints.set(key, out); return out;
+    bySize.set(size, out); return out;
+  }
+  // The effect art is painted on black and only ever drawn with 'lighter', where black adds
+  // nothing. So the black margin can be left out of the draw: same picture, less to fill.
+  // The bounds are measured once per picture (as a share of its size) and padded generously.
+  fxBox(name) {
+    if (this.fxBoxes.has(name)) return this.fxBoxes.get(name);
+    let box = null; const image = this.fxImage(name);
+    if (image) try {
+      const w = image.naturalWidth || image.width, h = image.naturalHeight || image.height, m = canvas(w, h).getContext('2d', { willReadFrequently: true });
+      m.drawImage(image, 0, 0); const px = m.getImageData(0, 0, w, h).data;
+      let x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) if (px[i] | px[i + 1] | px[i + 2]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x1 >= 0) box = [x0 / w, y0 / h, (x1 + 1) / w, (y1 + 1) / h];
+    } catch { box = null; } // unreadable (e.g. opened from file://): draw the whole picture
+    this.fxBoxes.set(name, box); return box;
+  }
+  // A copy of a recoloured picture without its black margin. Edges are kept on a 16-pixel grid
+  // so the smaller copies the browser makes for shrunk drawing (mipmaps) average the same pixels.
+  // Only canvases: a decoded <img> is scaled by its own, sharper path, which a copy would lose.
+  trimmed(name, image) {
+    let k = this.crops.get(image); if (k !== undefined) return k;
+    const box = this.fxBox(name), w = image.width, h = image.height, pad = 6, grid = 16;
+    k = null;
+    if (box && typeof image.getContext === 'function' && w % grid === 0 && h % grid === 0) {
+      const x0 = Math.max(0, Math.floor((box[0] * w - pad) / grid) * grid), y0 = Math.max(0, Math.floor((box[1] * h - pad) / grid) * grid);
+      const x1 = Math.min(w, Math.ceil((box[2] * w + pad) / grid) * grid), y1 = Math.min(h, Math.ceil((box[3] * h + pad) / grid) * grid);
+      if ((x1 - x0) * (y1 - y0) < w * h * .85) {
+        const im = canvas(x1 - x0, y1 - y0); im.getContext('2d').drawImage(image, -x0, -y0);
+        k = { image: im, x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+      }
+    }
+    this.crops.set(image, k); return k;
+  }
+  // drawImage(image, x, y, w, h) for effect art under 'lighter'.
+  fxDraw(name, image, x, y, w, h) {
+    const c = this.c, k = c.globalCompositeOperation === 'lighter' ? this.trimmed(name, image) : null;
+    if (!k) { c.drawImage(image, x, y, w, h); return; }
+    const fx = w / image.width, fy = h / image.height;
+    c.drawImage(k.image, x + k.x * fx, y + k.y * fy, k.w * fx, k.h * fy);
+  }
+  // Moves the origin to (x, y) and turns it, like save/translate/rotate, without the save.
+  // Only for the shaken world layer; place() back to 0,0 (no angle) when done.
+  place(x, y, angle = 0) {
+    const a = this.scaleX, d = this.scaleY, e = this.ox + a * x, f = this.oy + d * y;
+    if (!angle) { this.c.setTransform(a, 0, 0, d, e, f); return; }
+    const cs = Math.cos(angle), sn = Math.sin(angle); this.c.setTransform(a * cs, d * sn, -a * sn, d * cs, e, f);
   }
   silhouette(image, color = '#ffffff') {
     if (!image || typeof image !== 'object') return null;
@@ -4145,7 +4197,8 @@ class Renderer {
   }
   // Touhou-style bullets: soft halo, a dark rim for bright backgrounds, coloured body, white core.
   bulletSprite(kind, color) {
-    const key = kind + color; let cached = this.bulletSprites.get(key); if (cached) return cached;
+    let byKind = this.bulletSprites.get(kind); if (!byKind) this.bulletSprites.set(kind, byKind = new Map());
+    let cached = byKind.get(color); if (cached) return cached;
     const spec = BULLET_KINDS[kind] || BULLET_KINDS.orb, size = spec.size, box = Math.ceil(size * 1.7), im = canvas(box * 2, box * 2), c = im.getContext('2d');
     c.scale(2, 2); c.translate(box / 2, box / 2);
     const light = mix(color, '#ffffff', .55), dark = 'rgba(10,6,24,.72)', s = size / 2;
@@ -4172,7 +4225,7 @@ class Renderer {
         if (kind === 'big' || kind === 'giant') { c.strokeStyle = light; c.lineWidth = kind === 'giant' ? 3 : 2; c.beginPath(); c.arc(0, 0, rr * 1.1, 0, TAU); c.stroke(); }
       }
     }
-    cached = { image: im, box }; this.bulletSprites.set(key, cached); return cached;
+    cached = { image: im, box }; byKind.set(color, cached); return cached;
   }
 
   // ------------------------------------------------------------ frame
@@ -4195,16 +4248,19 @@ class Renderer {
       c.setTransform(this.scaleX, 0, 0, this.scaleY, 0, 0);
       c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.setLineDash([]);
       c.save();
-      if (amp > .05) c.translate((hash(k) * 2 - 1) * amp, (hash(k + 7.3) * 2 - 1) * amp * .65);
+      const dx = amp > .05 ? (hash(k) * 2 - 1) * amp : 0, dy = amp > .05 ? (hash(k + 7.3) * 2 - 1) * amp * .65 : 0;
+      this.ox = this.scaleX * dx; this.oy = this.scaleY * dy;
+      if (dx || dy) c.translate(dx, dy);
     };
     c.setTransform(this.scaleX, 0, 0, this.scaleY, 0, 0);
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     c.fillStyle = '#070d1b'; c.fillRect(0, 0, 450, h);
     this.hurt = Math.max(0, this.hurt - dt * 1.8); this.warnBanner = Math.max(0, this.warnBanner - dt);
     if (g.phase !== 'warning') this.warnBanner = Math.min(this.warnBanner, .3);
+    this.stepSpell(g, dt);
     open();
     layer('world', () => this.drawWorld(g, t));
-    layer('spell field', () => this.drawSpellField(g, t, dt));
+    layer('spell field', () => this.drawSpellField(g, t));
     layer('hazards', () => this.drawHazards(g, t), true);
     layer('zones', () => this.drawZones(g, t));
     layer('sights', () => this.drawSights(g, t));
@@ -4242,34 +4298,51 @@ class Renderer {
     // Each chapter is a single painted journey: travel through the painting toward its skyline.
     const worldHeight = Math.max(h + 360, 1320), journey = clamp(g.time / g.stage.duration, 0, 1);
     if (background) c.drawImage(background, 0, -(worldHeight - h) * (1 - journey), 450, worldHeight);
-    c.fillStyle = '#050a193e'; c.fillRect(0, 0, 450, h);
-    const vignette = c.createLinearGradient(0, 0, 0, h);
-    vignette.addColorStop(0, '#06102199'); vignette.addColorStop(.2, '#06102110'); vignette.addColorStop(.8, '#080c2010'); vignette.addColorStop(1, '#080c2099');
-    c.fillStyle = vignette; c.fillRect(0, 0, 450, h);
+    // Darkening tint, vignette and (once a spell card is fully up) the card's dark base are
+    // one picture drawn in one pass. Streaks and motes then go on top at the strength they
+    // would have kept under the card's base, so the frame looks the same.
+    const base = this.spellBaked ? (BACKDROPS[this.spellKey] || BACKDROPS.prism).base : '';
+    c.drawImage(this.overlay(base), 0, 0, 450, h);
+    const keep = base ? 1 - .66 : 1;
     // Speed: thin streaks rush past while flying, slow down for the boss.
     const speed = g.phase === 'wave' || g.phase === 'intro' ? 1 : g.phase === 'boss' ? .4 : .7;
-    c.globalCompositeOperation = 'lighter'; c.strokeStyle = '#dff3ff';
+    c.globalCompositeOperation = 'lighter'; c.fillStyle = '#dff3ff'; c.globalAlpha = (.05 + .08 * speed) * keep;
     for (let i = 0; i < (this.quality ? 22 : 10); i++) {
       const s = this.streaks[i], y = (s.y + t * s.speed * speed) % (h + 260) - 130;
-      c.globalAlpha = .05 + .08 * speed; c.lineWidth = s.w; c.beginPath(); c.moveTo(s.x, y); c.lineTo(s.x, y + s.len * (.4 + speed)); c.stroke();
+      c.fillRect(s.x - s.w / 2, y, s.w, s.len * (.4 + speed)); // a butt-capped vertical line
     }
     c.fillStyle = g.stage.color;
-    for (let i = 0; i < (this.quality ? 40 : 16); i++) { const m = this.motes[i]; c.globalAlpha = .18 + Math.sin(t + i) * .1; c.beginPath(); c.arc(m.x + Math.sin(t * .3 + i) * 12, (m.y + t * m.speed * (1 + speed)) % h, m.r, 0, TAU); c.fill(); }
+    for (let i = 0; i < (this.quality ? 40 : 16); i++) { const m = this.motes[i]; c.globalAlpha = (.18 + Math.sin(t + i) * .1) * keep; c.beginPath(); c.arc(m.x + Math.sin(t * .3 + i) * 12, (m.y + t * m.speed * (1 + speed)) % h, m.r, 0, TAU); c.fill(); }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
   }
-  drawSpellField(g, t, dt) {
+  // One vertical strip, stretched across: world tint + vignette (+ spell base at full strength).
+  overlay(base) {
+    const H = this.canvas.height, h = this.height, s = this.strip;
+    if (s && s.H === H && s.h === h && s.base === base) return s.image;
+    const image = canvas(1, H), c = image.getContext('2d'); c.scale(1, H / h);
+    c.fillStyle = '#050a193e'; c.fillRect(0, 0, 1, h);
+    const vignette = c.createLinearGradient(0, 0, 0, h);
+    vignette.addColorStop(0, '#06102199'); vignette.addColorStop(.2, '#06102110'); vignette.addColorStop(.8, '#080c2010'); vignette.addColorStop(1, '#080c2099');
+    c.fillStyle = vignette; c.fillRect(0, 0, 1, h);
+    if (base) { c.fillStyle = rgba(base, .66); c.fillRect(0, 0, 1, h); }
+    this.strip = { image, H, h, base }; return image;
+  }
+  stepSpell(g, dt) {
     const b = g.boss, spell = g.spell, active = !!(spell && b && b.hp > 0 && g.phase === 'boss');
     if (spell) this.spellKey = spell.backdrop || 'prism';
     this.spellFade = clamp(this.spellFade + (active ? dt * 1.5 : -dt * 2.4), 0, 1);
+    this.spellBaked = this.spellFade >= 1 && !!this.spellKey;
+  }
+  drawSpellField(g, t) {
     if (this.spellFade <= 0 || !this.spellKey) return;
-    const c = this.c, h = this.height, f = this.spellFade, spec = BACKDROPS[this.spellKey] || BACKDROPS.prism;
+    const b = g.boss, c = this.c, h = this.height, f = this.spellFade, spec = BACKDROPS[this.spellKey] || BACKDROPS.prism;
     const cx = b ? b.x : 225, cy = b ? b.y + 40 : 200;
-    c.fillStyle = rgba(spec.base, .66 * f); c.fillRect(0, 0, 450, h);
+    if (!this.spellBaked) { c.fillStyle = rgba(spec.base, .66 * f); c.fillRect(0, 0, 450, h); }
     c.globalCompositeOperation = 'lighter';
     const image = this.tint(spec.image, spec.tint, 512);
     if (image) {
-      const size = spec.size; c.save(); c.translate(cx, cy); c.rotate(t * spec.spin); c.globalAlpha = (spec.image === 'godrays' ? .42 : .62) * f; c.drawImage(image, -size / 2, -size / 2, size, size);
-      if (spec.tint2) { const second = this.tint(spec.image, spec.tint2, 512); c.rotate(-t * spec.spin * 2.4); c.globalAlpha = .34 * f; c.drawImage(second, -size * .36, -size * .36, size * .72, size * .72); }
+      const size = spec.size; c.save(); c.translate(cx, cy); c.rotate(t * spec.spin); c.globalAlpha = (spec.image === 'godrays' ? .42 : .62) * f; this.fxDraw(spec.image, image, -size / 2, -size / 2, size, size);
+      if (spec.tint2) { const second = this.tint(spec.image, spec.tint2, 512); c.rotate(-t * spec.spin * 2.4); c.globalAlpha = .34 * f; this.fxDraw(spec.image, second, -size * .36, -size * .36, size * .72, size * .72); }
       c.restore();
     }
     const extra = spec.extra;
@@ -4287,7 +4360,7 @@ class Renderer {
       c.strokeStyle = '#ffd1ec'; c.lineWidth = 1.2;
       for (let i = 0; i < 14; i++) { const x = hash(i * 4.4) * 450, y = (hash(i * 9.1) * h + t * 20) % h, a = t * (.3 + hash(i)) + i; c.globalAlpha = f * .3; c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(0, -14); c.lineTo(6, 0); c.lineTo(0, 14); c.lineTo(-6, 0); c.closePath(); c.stroke(); c.restore(); }
     } else if (extra === 'clock') {
-      const second = this.tint('clockwork', '#e8d4ff', 512); if (second) { c.save(); c.translate(225, h * .62); c.rotate(-t * .09); c.globalAlpha = .3 * f; c.drawImage(second, -260, -260, 520, 520); c.restore(); }
+      const second = this.tint('clockwork', '#e8d4ff', 512); if (second) { c.save(); c.translate(225, h * .62); c.rotate(-t * .09); c.globalAlpha = .3 * f; this.fxDraw('clockwork', second, -260, -260, 520, 520); c.restore(); }
     }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
   }
@@ -4308,7 +4381,7 @@ class Renderer {
           c.globalAlpha = .2 + .16 * q; c.fillStyle = this.hatch(color); c.beginPath(); c.arc(0, 0, R, 0, TAU); c.fill();
           c.globalAlpha = .18 + .22 * q; c.fillStyle = color; c.beginPath(); c.arc(0, 0, R * ease(q), 0, TAU); c.fill();
           const sigil = this.tint('dangersigil', mix(color, '#ffffff', .2));
-          if (sigil) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .55 + .4 * blink; c.rotate(t * .7); c.drawImage(sigil, -R * 1.1, -R * 1.1, R * 2.2, R * 2.2); c.rotate(-t * .7); c.globalCompositeOperation = 'source-over'; }
+          if (sigil) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .55 + .4 * blink; c.rotate(t * .7); this.fxDraw('dangersigil', sigil, -R * 1.1, -R * 1.1, R * 2.2, R * 2.2); c.rotate(-t * .7); c.globalCompositeOperation = 'source-over'; }
           if (z.style === 'slam') for (let k = 0; k < 3; k++) { const p = (q * 1.6 + k / 3) % 1; c.globalAlpha = p * .8; c.strokeStyle = color; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, R * (2.1 - p * 1.1), 0, TAU); c.stroke(); }
           c.globalAlpha = .75 + .25 * blink; c.strokeStyle = hot ? '#ffffff' : color; c.lineWidth = 2.5 + q * 2.5; c.beginPath(); c.arc(0, 0, R, 0, TAU); c.stroke();
           if (R > 34) this.warnMark(0, 0, Math.min(16, R * .28), hot ? '#ffffff' : color, .6 + .4 * blink);
@@ -4409,8 +4482,8 @@ class Renderer {
     c.save(); c.globalCompositeOperation = 'lighter'; c.translate(b.x, b.y);
     if (circle && declared) {
       const size = 270 * (started ? 1 : 1 + (1 - ease(declareQ)) * 1.4), alpha = (started ? .38 : .85) * this.spellFade + (started ? 0 : .2);
-      c.rotate(t * .35); c.globalAlpha = Math.min(1, alpha); c.drawImage(circle, -size / 2, -size / 2, size, size);
-      c.rotate(-t * .8); c.globalAlpha *= .5; c.drawImage(circle, -size * .32, -size * .32, size * .64, size * .64);
+      c.rotate(t * .35); c.globalAlpha = Math.min(1, alpha); this.fxDraw('spellcircle', circle, -size / 2, -size / 2, size, size);
+      c.rotate(-t * .8); c.globalAlpha *= .5; this.fxDraw('spellcircle', circle, -size * .32, -size * .32, size * .64, size * .64);
     } else {
       c.rotate(t * .15); c.strokeStyle = rgba(color, .45); c.lineWidth = 1;
       for (let i = 0; i < 2; i++) { c.beginPath(); c.arc(0, 0, 73 + i * 10, 0, TAU); c.stroke(); }
@@ -4561,10 +4634,10 @@ class Renderer {
       const q = b.age / b.life, size = b.size * (.5 + .9 * ease(q / .5)), alpha = q < .3 ? 1 : 1 - (q - .3) / .7;
       if (b.age < .07) this.glowAt('#ffffff', b.x, b.y, b.size * 1.3, 1 - b.age / .07);
       const image = !explosion ? null : warm(b.color) ? explosion : this.tint('explosion', b.color);
-      if (image) { c.save(); c.translate(b.x, b.y); c.rotate(b.rot + q * .5); c.globalAlpha = alpha; c.drawImage(image, -size * .6, -size * .6, size * 1.2, size * 1.2); c.restore(); }
+      if (image) { this.place(b.x, b.y, b.rot + q * .5); c.globalAlpha = alpha; this.fxDraw('explosion', image, -size * .6, -size * .6, size * 1.2, size * 1.2); this.place(0, 0); }
       else this.glowAt(b.color, b.x, b.y, size * 1.4, alpha);
       const ring = this.tint('shockwave', mix(b.color, '#ffffff', .4));
-      if (ring) { const rs = b.size * (.6 + 1.6 * ease(q)); c.globalAlpha = (1 - q) * .8; c.drawImage(ring, b.x - rs, b.y - rs, rs * 2, rs * 2); }
+      if (ring) { const rs = b.size * (.6 + 1.6 * ease(q)); c.globalAlpha = (1 - q) * .8; this.fxDraw('shockwave', ring, b.x - rs, b.y - rs, rs * 2, rs * 2); }
     }
     c.globalAlpha = 1;
     for (const r of g.fx.rings) {
@@ -4580,7 +4653,8 @@ class Renderer {
       this.glowAt(b.color, b.tx, b.ty, 50, q);
     }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-    for (const d of g.fx.debris) { c.save(); c.translate(d.x, d.y); c.rotate(d.rot); c.globalAlpha = clamp(d.life / d.max * 1.5, 0, 1); c.fillStyle = d.color; c.beginPath(); c.moveTo(0, -d.size); c.lineTo(d.size, d.size); c.lineTo(-d.size, d.size * .6); c.closePath(); c.fill(); c.restore(); }
+    for (const d of g.fx.debris) { this.place(d.x, d.y, d.rot); c.globalAlpha = clamp(d.life / d.max * 1.5, 0, 1); c.fillStyle = d.color; c.beginPath(); c.moveTo(0, -d.size); c.lineTo(d.size, d.size); c.lineTo(-d.size, d.size * .6); c.closePath(); c.fill(); }
+    this.place(0, 0);
     for (const q of g.fx.ghosts) { if (q.image === 'boss') q.image = this.art.bosses[g.stageIndex]; if (q.image) this.sprite(q.tint ? this.silhouette(q.image, q.tint) : q.image, q.x, q.y, q.size, 0, 1, q.alpha * q.life / q.max); }
     c.globalAlpha = 1;
   }
@@ -4617,7 +4691,7 @@ class Renderer {
         for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + t, r1 = f.radius * (1.5 - q) , r2 = r1 - 18; c.globalAlpha = .7 * q; c.strokeStyle = '#ffffff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2); c.stroke(); }
         this.glowAt(col, x, y, 30 + q * f.radius * 1.4, .5 + q * .5); break;
       }
-      case 'flare': { c.globalCompositeOperation = 'lighter'; const rays = this.tint('godrays', col); const s = f.radius * (1.6 + q); if (rays) { c.translate(x, y); c.rotate(t); c.globalAlpha = 1 - q; c.drawImage(rays, -s, -s, s * 2, s * 2); } else this.glowAt(col, x, y, s * 2, 1 - q); break; }
+      case 'flare': { c.globalCompositeOperation = 'lighter'; const rays = this.tint('godrays', col); const s = f.radius * (1.6 + q); if (rays) { c.translate(x, y); c.rotate(t); c.globalAlpha = 1 - q; this.fxDraw('godrays', rays, -s, -s, s * 2, s * 2); } else this.glowAt(col, x, y, s * 2, 1 - q); break; }
       case 'starline': {
         // Five stars, joined one line at a time, then the whole figure glows.
         const draw = clamp(f.age / .22, 0, 1), fade = clamp((f.life - f.age) / .5, 0, 1), n = f.points.length - 1;
@@ -4719,7 +4793,7 @@ class Renderer {
       case 'midnightclock': {
         const face = this.tint('clockwork', col, 512), chimes = clamp(Math.floor((f.age - .55) / .24) + 1, 0, 12);
         c.globalCompositeOperation = 'lighter'; c.globalAlpha = fade; c.translate(x, y);
-        if (face) c.drawImage(face, -150, -150, 300, 300);
+        if (face) this.fxDraw('clockwork', face, -150, -150, 300, 300);
         for (let i = 0; i < 12; i++) { const a = i * TAU / 12 - Math.PI / 2; c.fillStyle = i < chimes ? '#ffffff' : rgba(col, .4); c.beginPath(); c.arc(Math.cos(a) * 124, Math.sin(a) * 124, i < chimes ? 6 : 3.5, 0, TAU); c.fill(); }
         c.strokeStyle = '#ffffff'; c.lineCap = 'round'; c.lineWidth = 5; c.rotate(chimes / 12 * TAU); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -96); c.stroke();
         break;
@@ -4764,7 +4838,7 @@ class Renderer {
     if (g.bombKind === 'corona') {
       const q = age / g.bombDuration, c = this.c, rays = this.tint('godrays', '#ffd36b', 512);
       c.save(); c.globalCompositeOperation = 'lighter'; c.translate(225, this.height * .4); c.rotate(t * .3);
-      if (rays) { const s = 300 + q * 500; c.globalAlpha = Math.sin(Math.PI * Math.min(.99, q)) * .8; c.drawImage(rays, -s / 2, -s / 2, s, s); }
+      if (rays) { const s = 300 + q * 500; c.globalAlpha = Math.sin(Math.PI * Math.min(.99, q)) * .8; this.fxDraw('godrays', rays, -s / 2, -s / 2, s, s); }
       c.restore();
       this.sprite(this.art['bloom-fx']?.[1], 225, this.height * .4, 220 + q * 400, q * .2, 1, Math.sin(Math.PI * Math.min(.99, q)) * .9);
     }
@@ -4808,7 +4882,7 @@ class Renderer {
       else if (spec.spin) angle = b.age * spec.spin;
       const size = sprite.box * scale;
       c.globalAlpha = alpha;
-      if (angle || sx !== 1) { c.save(); c.translate(b.x, b.y); c.rotate(angle); c.drawImage(sprite.image, -size * sx / 2, -size / 2, size * sx, size); c.restore(); }
+      if (angle || sx !== 1) { this.place(b.x, b.y, angle); c.drawImage(sprite.image, -size * sx / 2, -size / 2, size * sx, size); this.place(0, 0); }
       else c.drawImage(sprite.image, b.x - size / 2, b.y - size / 2, size, size);
       if (b.split) { c.globalAlpha = .7; c.strokeStyle = '#ffe6ff'; c.lineWidth = 1.2; c.beginPath(); c.arc(b.x, b.y, b.r + 10 + Math.sin(b.age * 7) * 2, 0, TAU); c.stroke(); }
     }
@@ -4820,7 +4894,7 @@ class Renderer {
     const c = this.c, h = this.height, p = g.player;
     if (g.timeStop > 0 && !g.effects.some(f => f.type === 'eclipse')) {
       c.fillStyle = 'rgba(120,140,255,.13)'; c.fillRect(0, 0, 450, h);
-      const face = this.tint('clockwork', '#c8d6ff', 512); if (face) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .22; c.drawImage(face, 25, h / 2 - 200, 400, 400); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; }
+      const face = this.tint('clockwork', '#c8d6ff', 512); if (face) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .22; this.fxDraw('clockwork', face, 25, h / 2 - 200, 400, 400); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; }
     }
     if (g.frostTime > 0) { const a = Math.min(1, g.frostTime / 2) * .5, grad = c.createRadialGradient(225, h / 2, h * .3, 225, h / 2, h * .75); grad.addColorStop(0, 'rgba(200,240,255,0)'); grad.addColorStop(1, `rgba(200,240,255,${a})`); c.fillStyle = grad; c.fillRect(0, 0, 450, h); }
     // Cut-ins sit across the middle band, away from the player's row and the boss.
@@ -6270,34 +6344,40 @@ function buzz(event) {
   const pattern = event.type === 'kill' && (event.elite || event.miniboss) ? [18] : BUZZ[event.type];
   if (pattern && audio.enabled && typeof navigator.vibrate === 'function') try { navigator.vibrate(pattern); } catch {}
 }
+// The HUD is refreshed about 12 times a second. Writing a value that has not changed still makes
+// the browser redo style and layout, so each write first checks the value on the page.
+const setText = (id, value) => { const el = $(id); if (el.textContent !== value) el.textContent = value; return el; };
+const setProp = (id, key, value) => { const el = $(id); if (el[key] !== value) el[key] = value; return el; };
+const setStyle = (id, key, value) => { const style = $(id).style; if (style[key] !== value) style[key] = value; };
+const setClass = (el, name, on) => { if (el.classList.contains(name) !== on) el.classList.toggle(name, on); };
 function renderHud() {
   if (!game) return;
-  $('bomb-label').textContent=bombDetails(game.heroIndex,true).bomb;
-  $('score').textContent = String(Math.round(game.score)).padStart(6, '0');
+  setText('bomb-label', bombDetails(game.heroIndex,true).bomb);
+  setText('score', String(Math.round(game.score)).padStart(6, '0'));
   const lives = `${game.player.lives}/${game.maxLife}`; if ($('lives').dataset.value !== lives) { $('lives').dataset.value = lives; $('lives').innerHTML = Array.from({ length: game.maxLife }, (_, i) => `<span class="${i < game.player.lives ? '' : 'empty'}"></span>`).join(''); $('lives').setAttribute('aria-label', `생명 ${lives}`); }
   const power = String(game.power); if ($('power').dataset.value !== power) { $('power').dataset.value = power; $('power').innerHTML = Array.from({ length: 5 }, (_, i) => `<i class="${i < game.power ? 'on' : ''}"></i>`).join(''); }
-  $('barrier-status').hidden = !game.player.barrier;
-  $('barrier-status').textContent = game.player.barrier ? '◇ 보호막' : '';
+  setProp('barrier-status', 'hidden', !game.player.barrier);
+  setText('barrier-status', game.player.barrier ? '◇ 보호막' : '');
   const holding = game.phase === 'wave' && game.room === 0 && game.time >= game.stage.duration && game.enemies.some(e => e.hp > 0 && !e.boss && (e.elite || e.miniboss));
-  $('hold-note').hidden = !holding;
-  $('bomb-count').textContent = String(game.bombs); $('bomb').disabled = game.bombTime > 0 || (game.bombs <= 0 && !(game.artifacts.has('mask')&&game.player.lives>1&&game.maskUses<3)) || !['wave', 'boss', 'warning'].includes(game.phase);
-  $('combo-hud').style.opacity = game.combo > 1 ? '1' : '0'; $('combo').textContent = `${game.combo} COMBO`; $('multiplier').textContent = `SCORE ×${game.multiplier}`;
-  $('combo-meter').style.transform = `scaleX(${Math.max(0, game.comboTime / game.comboDuration)})`;
+  setProp('hold-note', 'hidden', !holding);
+  setText('bomb-count', String(game.bombs)); setProp('bomb', 'disabled', game.bombTime > 0 || (game.bombs <= 0 && !(game.artifacts.has('mask')&&game.player.lives>1&&game.maskUses<3)) || !['wave', 'boss', 'warning'].includes(game.phase));
+  setStyle('combo-hud', 'opacity', game.combo > 1 ? '1' : '0'); setText('combo', `${game.combo} COMBO`); setText('multiplier', `SCORE ×${game.multiplier}`);
+  setStyle('combo-meter', 'transform', `scaleX(${Math.max(0, game.comboTime / game.comboDuration)})`);
   const bossVisible = ['warning', 'boss'].includes(game.phase) && game.boss;
   const card = bossVisible ? game.stageSpells?.[Math.max(0, game.bossPattern)] : null;
-  $('pattern-name').textContent = bossVisible ? (card?.name || game.stage.pattern[Math.max(0, game.bossPattern)]) : '';
-  $('spell-sign').textContent = card?.sign || '';
-  $('boss-hud').hidden = !bossVisible;
+  setText('pattern-name', bossVisible ? (card?.name || game.stage.pattern[Math.max(0, game.bossPattern)]) : '');
+  setText('spell-sign', card?.sign || '');
+  setProp('boss-hud', 'hidden', !bossVisible);
   if (bossVisible) {
     const b = game.boss, total = game.stageSpells?.length || 3, left = Math.max(0, total - Math.max(0, game.bossPattern) - 1);
     const limit = card?.time ?? 40, remaining = b.card >= 0 ? Math.max(0, limit - (b.started ? b.cardTime : 0)) : limit;
-    $('boss-name').textContent = game.stage.boss; $('boss-stars').textContent = '★'.repeat(left);
-    const timer = $('boss-phase'); timer.textContent = remaining.toFixed(remaining < 10 ? 1 : 0).padStart(2, '0'); timer.classList.toggle('urgent', b.card >= 0 && remaining < 10);
-    $('boss-health').style.width = `${Math.max(0, b.hp / b.maxHp) * 100}%`;
+    setText('boss-name', game.stage.boss); setText('boss-stars', '★'.repeat(left));
+    const timer = setText('boss-phase', remaining.toFixed(remaining < 10 ? 1 : 0).padStart(2, '0')); setClass(timer, 'urgent', b.card >= 0 && remaining < 10);
+    setStyle('boss-health', 'width', `${Math.max(0, b.hp / b.maxHp) * 100}%`);
     const bonus = $('spell-bonus');
-    if (b.card < 0) bonus.textContent = '';
-    else if (b.spellFailed) { bonus.textContent = 'BONUS FAILED'; bonus.classList.add('failed'); }
-    else { bonus.textContent = `BONUS ${(Math.round((4000 + game.stageIndex * 700 + remaining * 160) / 10) * 10).toLocaleString()}`; bonus.classList.remove('failed'); }
+    if (b.card < 0) setText('spell-bonus', '');
+    else if (b.spellFailed) { setText('spell-bonus', 'BONUS FAILED'); setClass(bonus, 'failed', true); }
+    else { setText('spell-bonus', `BONUS ${(Math.round((4000 + game.stageIndex * 700 + remaining * 160) / 10) * 10).toLocaleString()}`); setClass(bonus, 'failed', false); }
   }
 }
 const BLIND_LIMIT = 3;
