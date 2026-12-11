@@ -79,5 +79,11 @@ try {
   assert.deepEqual(broken.repaired, { paused: false, moving: true });
   assert.deepEqual(broken.rules, { paused: true, title: '게임을 멈췄어요' }); assert.equal(broken.after, false);
   assert.deepEqual(broken.pixel, [255, 0, 0]);
+  // A score star really has a star's shape, gold or (when it pays nothing) grey.
+  const stars = await page.evaluate(() => {
+    const { renderer } = __combat, c = renderer.c, fills = []; c.fill = function (...a) { fills.push(c.fillStyle); return CanvasRenderingContext2D.prototype.fill.apply(c, a); };
+    renderer.drawCancels({ cancels: [{ x: 100, y: 200, age: .1, value: 10 }, { x: 200, y: 200, age: .1, value: 0 }] }, 0); delete c.fill; return fills;
+  });
+  assert.deepEqual(stars, ['#fff6cf', '#8d95ab']);
   console.log(JSON.stringify({ checks: [`Drew ${result.count.cards} spell cards, ${result.count.sentinels} sentinels, ${result.count.rooms} rooms, ${result.count.weapons} weapons and ${result.count.ultimates} ultimates (${result.count.draws} frames) without an error`] }));
 } finally { await browser.close(); }

@@ -483,7 +483,8 @@ export class Renderer {
     const c = this.c; c.globalCompositeOperation = 'lighter';
     for (const s of g.cancels) {
       const size = s.age < .28 ? 18 : 12; c.globalAlpha = .9; c.drawImage(this.glow(s.value ? '#ffd86b' : '#6d7690'), s.x - size / 2, s.y - size / 2, size, size);
-      c.fillStyle = s.value ? '#fff6cf' : '#8d95ab'; // grey: the card's time was up star(c, s.x, s.y, 4, 4, s.age * 6); c.fill();
+      // Grey: the card's time was up when this star was born, so it pays nothing.
+      c.fillStyle = s.value ? '#fff6cf' : '#8d95ab'; star(c, s.x, s.y, 4, 4, s.age * 6); c.fill();
     }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
   }
