@@ -36,8 +36,8 @@ HEROES.push(
     { id: 'promise', name: '이어 쓴 내일', tag: '약속 · 추적형', description: '두 빛이 서로 감기며 적을 따라가요. 맞힌 자리에 반향이 한 번 더 울려요.', power: 5, reach: 5 },
     { id: 'haven', name: '우리의 작은 집', tag: '영역 · 집중형', description: '빛이 적에게 날아가 닿은 곳에 작은 안식처를 세워 계속 피해를 줘요.', power: 5, reach: 4 }
   ] },
-  { id: 'time', name: '시간의마술사', hidden: true, lifeBonus: 1, title: '열두 시에 남겨진 소망', en: 'THE TIME MAGICIAN', color: '#efa5ed', shadow: '#875397', sigil: '◷', quote: '이번에는… 다른 결말일 수 있을까.', description: '되감은 시간의 바늘과 멈춘 궤도로 전장을 다시 쓰는 수호자.', bomb: '다크신데렐라', bombInfo: '약한 전체 공격 뒤 10초간 검은 유리탄을 쏘는 모습으로 변해요. 무적은 처음 2초예요.', weapons: [
-    { id: 'rewind', name: '리와인드', tag: '시계침 · 관통형', description: '시계바늘이 앞으로 날아가 한 박자 멈춘 뒤, 되감기듯 돌아오며 다시 꿰뚫어요.', power: 4, reach: 4 },
+  { id: 'time', name: '시간의마술사', hidden: true, lifeBonus: 1, title: '열두 시에 남겨진 소망', en: 'THE TIME MAGICIAN', color: '#efa5ed', shadow: '#875397', sigil: '◷', quote: '이번에는… 다른 결말일 수 있을까.', description: '멈춰 세운 시간의 바늘과 멈춘 궤도로 전장을 다시 쓰는 수호자.', bomb: '다크신데렐라', bombInfo: '약한 전체 공격 뒤 10초간 검은 유리탄을 쏘는 모습으로 변해요. 무적은 처음 2초예요.', weapons: [
+    { id: 'stillhand', name: '멈춘 초침', tag: '시계침 · 지연형', description: '쏜 초침이 공중에 멈춰 쌓이다가, 3초마다 째깍 하고 한꺼번에 날아가요. 멈춘 초침에 닿은 적은 잠깐 멈춰요.', power: 5, reach: 4 },
     { id: 'orbit', name: '멈춰 버린 내일', tag: '회전 · 근접형', description: '전방을 넓게 도는 두 시계가 큰 피해를 주고, 초침이 움직일 때마다 닿은 탄을 지워요.', power: 5, reach: 3 }
   ] }
 );
@@ -98,7 +98,7 @@ const heroTraits=[
   ['열두 번의 종','탄을 열두 번 스치면 종이 울려요. 주변 탄이 별로 바뀌고 유리 조각이 사방으로 튀어요.'],
   ['졸음 가루','맞은 적은 졸려서 느려져요. 쓰러뜨리면 그 주변 탄도 별로 바뀌어요.'],
   ['놓지 않는 손','보스를 만나기 전에 두 사람의 보호막이 생겨요.'],
-  ['멈춘 초침','탄을 아슬아슬하게 피하면 시간이 잠깐 멈춰요. 8초마다 한 번이에요.']
+  ['되감기','맞는 순간 2초 전 자리로 되돌아가 생명을 지켜요. 방마다 한 번, 돌아갈 자리는 분홍 잔상으로 보여요.']
 ];
 HEROES.forEach((hero,i)=>{hero.trait={name:heroTraits[i][0],text:heroTraits[i][1]};});
 

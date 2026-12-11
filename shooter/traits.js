@@ -4,14 +4,15 @@
 // they never touch the plain weapon damage table.
 import { weaponDamageBase, cutBullets, near } from './arsenal.js';
 
-const CONSTELLATION = 5, PRAYER = 40, CHIME = 12, STILL_SPEED = 95, STILL_SECONDS = .7, WITCH_COOLDOWN = 8, WITCH_REACH = 9;
+const CONSTELLATION = 5, PRAYER = 40, CHIME = 12, STILL_SPEED = 95, STILL_SECONDS = .7, REWIND = 2, REWIND_SLIDE = .3;
 
-export const newTrait = () => ({ stars: [], starAt: -9, prayer: 0, chime: 0, still: 0, aura: 0, speed: 0, readyAt: 0, sleepAt: 0 });
+export const newTrait = () => ({ stars: [], starAt: -9, prayer: 0, chime: 0, still: 0, aura: 0, speed: 0, readyAt: 0, sleepAt: 0, trail: [], rewindUsed: false, slide: null });
 
 // A room begins: unfinished constellations fade, and the pair covers each other
 // before every boss.
 export function traitRoom(g) {
   g.trait.stars.length = 0; g.trait.still = 0; g.trait.aura = 0; g.trait.speed = 0; g.trait.readyAt = 0;
+  g.trait.trail.length = 0; g.trait.rewindUsed = false; g.trait.slide = null;
   if (g.heroIndex === 7 && g.room === 2) g.player.barrier = true;
 }
 
@@ -64,11 +65,22 @@ export function traitGraze(g, bullet, gap) {
     t.chime = 0; cutBullets(g, p.x, p.y, 135, '#ffc4e3'); g.fxRing(p.x, p.y, '#ffe6f6', 135, .5, 5); g.emit('chime');
     for (let i = 0; i < CHIME; i++) { const a = i * Math.PI / 6; g.shot(a, weaponDamageBase(g) * 1.1, 'glass', { x: p.x, y: p.y, vx: Math.sin(a) * 620, vy: -Math.cos(a) * 620, pierce: true, r: 9, life: .9 }); }
   }
-  // A whisker away from the core: the clock stops for the one who wanted it to.
-  if (g.heroIndex === 8 && gap < WITCH_REACH && g.totalTime >= t.readyAt && g.timeStop <= 0) {
-    t.readyAt = g.totalTime + WITCH_COOLDOWN; g.timeStop = .9; cutBullets(g, p.x, p.y, 64, '#efa5ed');
-    g.fxRing(p.x, p.y, '#ffffff', 190, .6, 5); g.flashScreen('#2a1440', .3); g.emit('chime'); g.fxPopup(p.x, p.y - 46, '시간 정지', '#ffd9fb', true);
-  }
+}
+
+// The Time Magician takes one blow back per room: instead of the hit she slides back
+// along the last two seconds of her own path. The spot she would return to follows her
+// as a pink afterimage, so the jump never looks like a dropped frame.
+export function traitRewind(g) {
+  const t = g.trait, p = g.player;
+  if (g.heroIndex !== 8 || t.rewindUsed || !t.trail.length) return false;
+  const to = t.trail[0], path = [{ x: p.x, y: p.y }, ...t.trail.map(q => ({ x: q.x, y: q.y })).reverse()];
+  t.rewindUsed = true; t.trail.length = 0; t.slide = { path, age: 0 };
+  p.invincible = Math.max(p.invincible, 1.5);
+  g.cancelBullets(false, { x: p.x, y: p.y, radius: 110 }); g.cancelBullets(false, { x: to.x, y: to.y, radius: 110 });
+  g.hitStop(.12); g.flashScreen('#3a3448', .5); g.shake(5);
+  g.effect('rewind', { x: to.x, y: to.y, from: { x: p.x, y: p.y }, path, life: 1, radius: 90, color: '#efa5ed' });
+  g.fxPopup(p.x, p.y - 46, '되감기', '#ffd9fb', true); g.emit('chime');
+  return true;
 }
 
 export function traitPickup(g) {
@@ -92,6 +104,16 @@ export function traitTick(g, dt) {
     t.still = t.speed < STILL_SPEED ? Math.min(STILL_SECONDS, t.still + dt) : Math.max(0, t.still - dt * 3);
     t.aura = t.still >= STILL_SECONDS ? Math.min(112, t.aura + dt * 340) : Math.max(0, t.aura - dt * 300);
   }
+  if (g.heroIndex === 8) {
+    if (t.slide) {
+      // Run the recorded path backwards, fast, then hand the hero back to the finger.
+      const s = t.slide; s.age += dt; const k = Math.min(1, s.age / REWIND_SLIDE), at = s.path[Math.round(k * (s.path.length - 1))];
+      p.x = p.targetX = at.x; p.y = p.targetY = at.y; if (k >= 1) t.slide = null;
+    } else if (!t.rewindUsed) {
+      t.trail.push({ x: p.x, y: p.y, at: g.totalTime });
+      while (t.trail.length > 1 && t.trail[1].at <= g.totalTime - REWIND) t.trail.shift();
+    }
+  }
 }
 
 // Little lights under the hero: how close the trait is to firing.
@@ -103,7 +125,7 @@ export function traitMeter(g) {
     case 3: return { value: Math.floor(t.prayer / PRAYER * 8), max: 8 };
     case 4: return { value: Math.round(t.still / STILL_SECONDS * 4), max: 4 };
     case 5: return { value: t.chime, max: CHIME };
-    case 8: return { value: g.totalTime >= t.readyAt ? 6 : Math.floor((1 - (t.readyAt - g.totalTime) / WITCH_COOLDOWN) * 6), max: 6 };
+    case 8: return { value: t.rewindUsed ? 0 : 1, max: 1 };
     default: return null;
   }
 }

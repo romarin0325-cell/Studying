@@ -4,7 +4,7 @@ import { Game } from '../engine.js';
 import { HEROES } from '../content.js';
 
 // The 2026-12-11 combat overhaul gave every weapon a motion of its own (homing
-// letters that pause, a moon that drops, clock hands that rewind ...). Damage was
+// letters that pause, a moon that drops, clock hands that stop and tick forward together ...). Damage was
 // then fitted back to the old manual at P3 / 200 px (the assassin was raised for her risk), so this table pins both the
 // new totals and the new cadence. Rows: P1/P3/P5 at gaps 80/200, three seconds of
 // warmup, then 15 seconds at 60 Hz, seed 41, no artifacts.
@@ -25,7 +25,7 @@ const baseline = [
   ['dreamfield', [130.633333, 129.891667, 182.886667, 181.848333, 235.14, 233.805], [114, 114, 114, 114, 114, 114]],
   ['promise', [234.025, 237.416667, 327.635, 332.383333, 421.245, 427.35], [168, 168, 168, 168, 168, 168]],
   ['haven', [238.75, 238.75, 334.25, 334.25, 429.75, 429.75], [42, 42, 42, 42, 42, 42]],
-  ['rewind', [222.466667, 224.833333, 311.453333, 314.766667, 400.44, 404.7], [114, 114, 114, 114, 114, 114]],
+  ['stillhand', [162, 405, 226.8, 567, 291.6, 729], [108, 108, 108, 108, 108, 108]],
   ['orbit', [328.6, 328.6, 460.04, 460.04, 591.48, 591.48], [0, 0, 0, 0, 0, 0]]
 ];
 const tick = (g, seconds) => { for (let i = 0; i < seconds * 60; i++) g.update(1 / 60); };
@@ -67,7 +67,7 @@ for (const mode of ['easy', 'normal', 'hard', 'abyss']) {
       };
       assert.ok(g.bomb()); tick(g, 13);
       near(direct, 300, 'initial hit');
-      near(transformed, ({ 1: 5865, 3: 8211, 5: 10557 })[power], 'transformed hits');
+      near(transformed, ({ 1: 12450, 3: 17430, 5: 22410 })[power], 'transformed hits');
       assert.equal(g.stats.shots, 120); assert.equal(g.bombDuration, 10); assert.equal(g.bombInvincibility, 2);
       assert.equal(g.bombTime, 0); assert.equal(g.shots.length, 0);
     }

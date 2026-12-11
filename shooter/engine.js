@@ -2,7 +2,7 @@ import { HEROES, STAGES, DUNGEONS, LIMITS, clamp } from './content.js';
 import { COLLECTIBLE_ARTIFACTS, DIFFICULTIES, loadoutStats } from './meta.js';
 import { TAU, shoot, aimAt, stepBullet, stepLaser, laserSegment, laserHitWidth, pointSegmentDistance } from './danmaku.js';
 import { fireWeapon, startHeroBomb, updateHeroBomb, BOMB_SPECS, weaponDamageBase, cutBullets } from './arsenal.js';
-import { newTrait, traitRoom, traitKill, traitStrike, traitGraze, traitPickup, traitHurt, traitTick } from './traits.js';
+import { newTrait, traitRoom, traitKill, traitStrike, traitGraze, traitPickup, traitHurt, traitTick, traitRewind } from './traits.js';
 import { roomPlan, spawnFormation, stepEnemy, enemyDeath, ENEMY_SCORE } from './waves.js';
 import { SPELLS, SENTINEL_SPELLS, bossCardHp, SPELL_TIME } from './spells.js';
 
@@ -336,6 +336,7 @@ export class Game {
   }
   hitPlayer() {
     const p = this.player; if (p.invincible > 0 || this.finished || !['wave', 'boss'].includes(this.phase)) return false;
+    if (traitRewind(this)) return true; // undone, so it costs neither a life nor the card bonus
     if (this.boss && this.phase === 'boss') this.failCard('hit');
     if (p.barrier) {
       p.barrier = false; p.invincible = this.artifacts.has('cloak') ? 4 : 2.5;
@@ -661,11 +662,10 @@ export class Game {
       }
       if (s.accel) { const speed = Math.hypot(s.vx, s.vy) || 1, next = Math.min(s.maxSpeed ?? 1200, speed + s.accel * dt); s.vx *= next / speed; s.vy *= next / speed; }
       if (s.curve) { const a = s.curve * dt, cs = Math.cos(a), sn = Math.sin(a), vx = s.vx; s.vx = vx * cs - s.vy * sn; s.vy = vx * sn + s.vy * cs; }
-      if (s.rewind && !s.returning && s.age >= s.rewind) { s.returning = true; s.hit = new Set(); this.fxRing(s.x, s.y, '#f6c2f2', 22, .25, 2); }
-      if (s.returning) { const dx = this.player.x - s.x, dy = this.player.y - 20 - s.y, d = Math.max(1, Math.hypot(dx, dy)); s.vx = dx / d * 820; s.vy = dy / d * 820; if (d < 26) s.life = 0; }
-      else if (s.rewind && s.age < s.rewind && s.age > s.rewind - (s.brake ?? s.rewind)) { const k = Math.pow(s.brake ? .0008 : .18, dt); s.vx *= k; s.vy *= k; }
+      if (s.stopY !== undefined && !s.frozen && !s.released && s.y + s.vy * dt <= s.stopY) { s.y = s.stopY; s.vx = s.vy = 0; s.frozen = true; this.fxRing(s.x, s.y, '#f6c2f2', 16, .2, 2); }
       s.x += s.vx * dt; s.y += s.vy * dt; if (s.wave) s.x += Math.sin(s.life * 10) * s.wave;
       if (s.trail && (s.trailCd = (s.trailCd || 0) - dt) <= 0) { s.trailCd = .03; if (this.fx.sparks.length < 240) this.fx.sparks.push({ x: s.x, y: s.y, vx: (this.fxRandom() - .5) * 30, vy: 40, life: .22, max: .22, color: s.trail, w: 1.4 }); }
+      if (s.stopY !== undefined && !s.released) continue; // a stopped hand only strikes once the clock ticks
       for (const e of this.enemies) {
         if (e.hp <= 0 || e.spawnInvincible > 0 || s.hit.has(e) || (e.boss && this.phase !== 'boss')) continue;
         if (distance(s, e) < e.r + s.r) {

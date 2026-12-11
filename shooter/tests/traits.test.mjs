@@ -28,13 +28,23 @@ test('Rumi joins five falling stars into a line that cuts bullets and strikes wh
   tick(g, .4); assert.ok(tough.hp < tough.maxHp); assert.deepEqual(g.bullets.map(b => Math.round(b.y)), [700]);
 });
 
-test('Luna, Cinderella and the Time Magician are paid for brushing past bullets', () => {
+test('Luna and Cinderella are paid for brushing past bullets', () => {
   const luna = game(1); graze(luna, 5); assert.equal(traitMeter(luna).value, 5); tick(luna, 2); graze(luna, 1);
   const cinderella = game(5); graze(cinderella, 11); assert.equal(cinderella.shots.length, 0); graze(cinderella, 1);
   assert.equal(cinderella.shots.length, 12); assert.equal(traitMeter(cinderella).value, 0);
-  const time = game(8); graze(time, 3, 14); assert.equal(time.timeStop, 0, 'an ordinary graze is not close enough');
-  graze(time, 1, 4); assert.ok(time.timeStop > .8); tick(time, 1); graze(time, 1, 4); assert.equal(time.timeStop, 0, 'eight seconds between stops');
-  tick(time, 8); graze(time, 1, 4); assert.ok(time.timeStop > .8);
+});
+
+test('the Time Magician takes one blow per room back, sliding to where she stood two seconds ago', () => {
+  const g = game(8), lives = g.player.lives;
+  g.player.y = g.player.targetY = 700; tick(g, 2.5); g.player.targetY = 500; tick(g, .6);
+  assert.equal(traitMeter(g).value, 1); assert.equal(Math.round(g.player.y), 500); assert.equal(Math.round(g.trait.trail[0].y), 700, 'remembers two seconds back');
+  g.enemyBullet(g.player.x, g.player.y, 0, 0, { r: 6 }); tick(g, 1 / 60);
+  assert.equal(g.player.lives, lives, 'the hit is undone'); assert.equal(g.stats.deaths, 0); assert.equal(traitMeter(g).value, 0);
+  assert.ok(g.effects.some(f => f.type === 'rewind'));
+  tick(g, .6); assert.equal(Math.round(g.player.y), 700, 'she slid back along her path'); assert.equal(g.trait.slide, null);
+  tick(g, 2); g.player.invincible = 0; g.enemyBullet(g.player.x, g.player.y, 0, 0, { r: 6 }); tick(g, 1 / 60);
+  assert.equal(g.player.lives, lives - 1, 'only once per room');
+  g.startStage(0, 1); g.phase = 'boss'; tick(g, 3); assert.equal(traitMeter(g).value, 1, 'a new room winds it again');
 });
 
 test('Zeke answers a blow with a ring of fire', () => {
