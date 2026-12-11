@@ -2,7 +2,7 @@
 // once per renderer version, alternating the order, and prints frame-time percentiles.
 //
 //   node shooter/tests/perf/run.mjs [--base <folder>] [--throttle 4] [--reps 3] [--frames 600]
-//                                   [--scenarios wave,dense,spell,bomb,chain] [--flush] [--json out.json]
+//                                   [--scenarios wave,dense,spell,bomb,chain] [--flush] [--gpu] [--json out.json]
 //
 // <folder> is another checkout's shooter folder (for example a `git worktree` of main) and must be
 // inside the folder this script serves, which is the parent of the repository. Without --base only
@@ -36,7 +36,7 @@ function summarize(result) {
 }
 const median = list => { const s = [...list].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
 
-const browser = await openBrowser(), out = [];
+const browser = await openBrowser({ gpu: args.includes('--gpu') }), out = [];
 try {
   for (const scenario of scenarios) {
     const [name, hero] = scenario.split(':');

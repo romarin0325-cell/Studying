@@ -18,6 +18,15 @@ export const scenarios = LIMITS => ({
   } },
   // Ultimates back to back during a wave (the hero is chosen with ?hero=).
   bomb: { hero: 0, stage: 2, setup(g) { g.phase = 'wave'; g.power = 4; }, each(g) { g.bombs = 9; if (g.bombTime <= 0) g.bomb(); } },
+  // Laser boss: a fan of wide rainbow lasers and a slow star of five, sweeping, kept topped up.
+  laser: { hero: 1, stage: 1, setup(g) {
+    g.spawnBoss(); g.phase = 'boss'; g.boss.hp = g.boss.maxHp = 9e5; g.boss.y = 170; g.power = 4;
+  }, each(g, i) {
+    g.player.invincible = 9000;
+    const add = (angle, o) => g.lasers.push({ x: g.boss.x, y: g.boss.y, angle, length: 1500, warn: .3, active: 1.8, rot: 0, warnRot: 0, follow: g.boss, offsetX: 0, offsetY: 0, age: 0, source: 'bench', harmless: false, ...o });
+    if (i % 120 === 0) for (let k = 0; k < 7; k++) add(Math.PI / 2 + (k - 3) * .32, { width: 12, rot: (i / 120 % 2 ? 1 : -1) * .25, color: ['#ff8a8a', '#ffc07a', '#fff08a', '#9dff9a', '#8ff0ff', '#9aa8ff', '#e09aff'][k] });
+    if (i % 120 === 60) for (let k = 0; k < 5; k++) add(-Math.PI / 2 + Math.PI / 5 + k * Math.PI * 2 / 5, { width: 20, rot: .3, color: '#8ff0ff' });
+  } },
   // Chain explosions: blasts, rings, sparks and debris going off all over the field.
   chain: { hero: 4, stage: 3, setup(g) { g.phase = 'wave'; g.power = 5; }, each(g, i) {
     if (i % 6 === 0) for (let k = 0; k < 3; k++) { const n = i * 3 + k; g.fxExplosion(40 + (n * 97) % 370, 120 + (n * 131) % 520, 50 + (n * 17) % 90, ['#ffd29a', '#ff8fc4', '#9fe8ff'][n % 3]); }

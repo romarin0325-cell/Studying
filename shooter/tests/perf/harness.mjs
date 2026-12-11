@@ -16,8 +16,12 @@ export async function serve(root) {
 }
 
 // Playwright is the repository's own browser driver; Puppeteer works the same way here.
-export async function openBrowser() {
-  const launchArgs = ['--enable-precise-memory-info', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : [])];
+// gpu: draw through a GPU path (SwiftShader, a GPU emulated on the processor) instead of the
+// plain software canvas, for machines without a graphics card. Its times show how much GPU-style
+// work a frame asks for, not how fast a phone's GPU does it.
+export async function openBrowser({ gpu = false } = {}) {
+  const launchArgs = ['--enable-precise-memory-info', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []),
+    ...(gpu ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-gpu-rasterization', '--ignore-gpu-blocklist'] : [])];
   try {
     const { chromium } = await import('playwright');
     const browser = await chromium.launch({ headless: true, args: launchArgs });
