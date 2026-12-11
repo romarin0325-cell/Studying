@@ -49,7 +49,7 @@ try {
   for(let i=0;i<21;i++) {
     const state=await page.evaluate(()=>{const g=__challenge.game;return [g.stageIndex,g.room,g.maskUses,g.reviveUsed];});
     assert.deepEqual(state,[Math.floor(i/3),i%3,3,true]);
-    await page.evaluate(()=>{const g=__challenge.game;g.player.invincible=999;g.phase='wave';if(g.room===2){g.spawnBoss();g.phase='boss';g.boss.y=160;g.damage(g.boss,1e9,225,160);}else g.clearRoom();});
+    await page.evaluate(()=>{const g=__challenge.game;g.player.invincible=999;g.phase='wave';if(g.room===2){g.spawnBoss();g.phase='boss';g.boss.y=160;g.phase='boss';g.declareCard(2);g.boss.invuln=0;g.damage(g.boss,1e9,g.boss.x,g.boss.y);}else g.clearRoom();});
     await page.clock.runFor(3600);
     if(i%3!==2){await click('#quiz-decline');continue;}
     await click('#quiz-accept');await answer();
@@ -70,7 +70,7 @@ try {
   checks.push('All 21 clear/quiz screens progress, nine run artifacts stay out of permanent inventory, one weekly ticket is saved and restart resets the run');
   await page.evaluate(()=>{const g=__challenge.game;g.startStage(6,2);g.spawnBoss();g.phase='boss';g.boss.y=150;g.player.invincible=999;g.player.fire=999;});
   for(const [phase,hp] of [[0,1],[1,.6],[2,.3]]) {
-    await page.evaluate(hp=>{const g=__challenge.game;g.boss.hp=g.boss.maxHp*hp;g.bossPattern=-1;},hp);await page.clock.runFor(1700);await shot(`astea-${phase}`);
+    await page.evaluate(hp=>{const g=__challenge.game;g.bullets=[];g.declareCard(hp===1?0:hp>.5?1:2);},hp);await page.clock.runFor(1700);await shot(`astea-${phase}`);
   }
   assert.equal(await page.evaluate(()=>__challenge.art.bosses.length),12);assert.equal(await page.evaluate(()=>__challenge.art.urls.relics.length),48);
   // The release uses preprocessed WebP files; decode their dimensions without a runtime canvas readback.

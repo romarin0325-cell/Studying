@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {Game} from '../engine.js';
 import {ARTIFACTS, artifactText, createProfile, drawArtifact} from '../meta.js';
 import {DUNGEONS, STAGES, LIMITS, HEROES} from '../content.js';
+import {spawnFormation} from '../waves.js';
+import {finishBoss,startCard} from './helpers.mjs';
 const tick=(g,t)=>{for(let elapsed=0;elapsed<t;elapsed+=1/60)g.update(1/60);};
 const offer=(g,id)=>{g.phase='quiz';g.room=2;g.pendingArtifacts=[id];assert.ok(g.chooseChallengeArtifact(id));};
 
@@ -15,7 +17,8 @@ test('epic draw boundaries reserve one or two percent without reducing rare odds
       assert.equal(p.tickets.length,0);
     }
   }
-  for(const a of ARTIFACTS.slice(32))assert.ok(createProfile({owned:[a.id],equipped:[a.id]}).equipped.includes(a.id));
+  // Hidden legendary relics are never collected or equipped, so they are not part of the pool.
+  for(const a of ARTIFACTS.slice(32).filter(a=>!a.hidden))assert.ok(createProfile({owned:[a.id],equipped:[a.id]}).equipped.includes(a.id));
 });
 test('fairy cloak shrinks actual collision radius and revival artifacts respect caps',()=>{
   for(const hero of [0,4,6,7]){
@@ -66,8 +69,9 @@ test('declines advance across dungeons and still apply rank at the end',()=>{
 });
 test('challenge sums each boss time-attack bonus and shows rank at the end',()=>{
   const g=new Game({challenge:true});
-  for(const [stage,seconds] of [[0,20],[1,30],[2,40],[3,50]]){
-    g.startStage(stage,2);g.spawnBoss();g.phase='boss';g.bossElapsed=seconds;g.damage(g.boss,1e9,0,0);
+  // Three spell cards make a longer fight: the marks are now 60, 80 and 100 seconds.
+  for(const [stage,seconds] of [[0,60],[1,80],[2,100],[3,101]]){
+    g.startStage(stage,2);g.spawnBoss();g.bossElapsed=seconds;finishBoss(g);
   }
   assert.equal(g.timeBonus,30000);
   g.phase='quiz';g.room=2;g.stageIndex=6;g.completeQuiz();
@@ -75,7 +79,7 @@ test('challenge sums each boss time-attack bonus and shows rank at the end',()=>
 });
 test('challenge defeat does not grant rank bonus while keeping earned time-attack points',()=>{
   const g=new Game({challenge:true});
-  g.startStage(0,2);g.spawnBoss();g.phase='boss';g.bossElapsed=20;g.damage(g.boss,1e9,0,0);
+  g.startStage(0,2);g.spawnBoss();g.bossElapsed=20;finishBoss(g);
   assert.equal(g.timeBonus,15000);assert.equal(g.rankBonus,0);
   g.phase='defeat';g.finished=true;
   assert.equal(g.bonusesFinalized,false);assert.equal(g.rankBonus,0);
@@ -97,7 +101,7 @@ test('challenge instant variants activate on selection and do not retrigger on r
 test('choice pool includes unowned epic items uniformly and never changes outside the run',()=>{
   const p=createProfile(),before=JSON.stringify(p),seen=new Set();
   const g=new Game({challenge:true,artifacts:p.equipped});g.phase='quiz';g.room=2;
-  const eligible=ARTIFACTS.filter(a=>!g.artifacts.has(a.id));
+  const eligible=ARTIFACTS.filter(a=>!a.hidden&&!g.artifacts.has(a.id));
   for(let i=0;i<eligible.length;i++) {
     g.pendingArtifacts=null;let n=0;g.random=()=>n++===0?(i+.5)/eligible.length:0;
     const ids=g.challengeChoices();assert.equal(ids[0],eligible[i].id);ids.forEach(id=>seen.add(id));
@@ -129,15 +133,14 @@ test('celestial elites combine the requested pairs and all boss phases remain bo
   assert.equal(DUNGEONS.filter(d=>!d.challengeOnly&&!d.event).length,6);assert.equal(STAGES[6].boss,'창조신 아스테아');
   for(const [room,expected] of [[0,[3,0]],[1,[1,5]]]) {
     const g=new Game({challenge:true});g.startStage(6,room);g.phase='wave';
-    for(let i=0;i<5;i++)g.spawnWave();
+    for(let i=0;i<2;i++)spawnFormation(g,{kind:'special'});
+    if(room===1)assert.equal(g.enemies.find(e=>e.special===5).fireKind,'embryo');
     const specials=g.enemies.filter(e=>e.elite).map(e=>e.special);assert.ok(expected.every(id=>specials.includes(id)));
   }
   for(let phase=0;phase<3;phase++) {
-    const g=new Game({challenge:true});g.startStage(6,2);g.spawnBoss();g.phase='boss';g.player.invincible=999;g.player.fire=999;g.boss.hp=g.boss.maxHp*[1,.6,.3][phase];
-    tick(g,phase===0?1.3:3.2);assert.equal(g.bossPattern,phase);
-    if(phase===0)assert.equal(g.bullets.length,7);
-    if(phase===1){assert.deepEqual(new Set(g.hazards.map(h=>h.axis)),new Set(['vertical','horizontal']));assert.equal(g.boss.asteaCrossCount,2);assert.deepEqual(g.hazards.slice(0,2).map(h=>h.x),[225,Math.min(g.height-120,Math.max(240,g.player.y))]);assert.notDeepEqual(g.hazards.slice(2,4).map(h=>h.x),g.hazards.slice(0,2).map(h=>h.x));}
-    if(phase===2){assert.ok(g.bullets.length>=5);assert.deepEqual(new Set(g.hazards.map(h=>h.axis)),new Set(['vertical','horizontal']));}
-    tick(g,12);assert.ok(g.bullets.length<=LIMITS.bullets);assert.ok(g.hazards.length<=6);
+    const g=startCard(Game,{stage:6},phase);assert.equal(g.bossPattern,phase);
+    let danger=0;for(let i=0;i<12*60;i++){g.update(1/60);danger+=g.lasers.length+g.hazards.length;}
+    assert.ok(danger>0,'every celestial card uses light beams or marked ground');
+    assert.ok(g.stats.maxBullets<=LIMITS.bullets);assert.ok(g.hazards.length<=14);
   }
 });

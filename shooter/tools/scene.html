@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Astral Bloom scene viewer</title>
+<style>html,body{margin:0;background:#080e1c;width:100%;height:100%;overflow:hidden}canvas{display:block;width:100%;height:100%}#hud{position:fixed;left:6px;top:6px;font:12px/1.35 monospace;color:#fff;background:#0009;padding:4px 6px;border-radius:4px;pointer-events:none;white-space:pre}</style>
+<canvas id="world"></canvas><div id="hud"></div>
+<script type="module">
+// Scene viewer for visual review (Claude, 2026-12-11). Runs the real engine and renderer
+// with the dodge bot steering. Served by serve.mjs: /tools/scene.html?scene=card&stage=5&card=1
+//   scene=card|wave|bomb  stage  card  room  hero  weapon  power  mode  seed  speed  god=0|1  bot=0|1  at=<seconds to skip>
+import { Game } from '../engine.js';
+import { Renderer, loadArt } from '../render.js';
+import { createDodgeBot } from '../sim/dodge-bot.mjs';
+const release = await fetch('../dist/AstralBloom.html').then(r => { if (!r.ok) throw new Error(`release ${r.status}`); return r.text(); });
+const embedded = release.match(/globalThis\.ASTRAL_EMBEDDED_ASSETS=(\{.*?\});\n/);
+if (!embedded) throw new Error('Embedded asset map not found in release HTML');
+globalThis.ASTRAL_EMBEDDED_ASSETS = JSON.parse(embedded[1]); globalThis.ASTRAL_ASSET_ROOT = 'assets';
+const q = new URLSearchParams(location.search), num = (k, d) => q.has(k) ? Number(q.get(k)) : d;
+const scene = q.get('scene') || 'card', stage = num('stage', 0), hero = num('hero', 0), weapon = num('weapon', 0), speed = num('speed', 1), god = num('god', 1), useBot = num('bot', 1);
+const art = await loadArt(); await art.ensureGameplay({ stage, hero, challenge: false });
+const renderer = new Renderer(document.getElementById('world'), art);
+const events = [];
+const g = new Game({ hero, weapon, stage, height: renderer.height, mode: q.get('mode') || 'normal', seed: num('seed', 41), onEvent: e => { renderer.feedback(e.type, e); if (e.type !== 'sfx') events.push(e.type); } });
+g.costumeIndex = -1; g.power = num('power', 3);
+const bot = createDodgeBot();
+function setup() {
+  if (scene === 'card') {
+    g.phase = 'wave'; g.room = 2; g.spawnBoss();
+    for (let i = 0; i < 400 && g.phase !== 'boss'; i++) g.update(1 / 60);
+    g.boss.cardHp = g.boss.cardHp.map(() => 1e9); g.declareCard(num('card', 0)); g.boss.hp = g.boss.maxHp = 1e9;
+  } else if (scene === 'wave') { g.startStage(stage, num('room', 0)); }
+  else if (scene === 'bomb') { g.startStage(stage, 1); }
+  for (let i = 0; i < num('at', 0) * 60; i++) { step(1 / 60); renderer.render(g, 1 / 60); }
+}
+let bombClock = 1.5;
+function step(dt) {
+  if (useBot) bot(g);
+  if (scene === 'bomb' && g.bombTime <= 0 && (bombClock -= dt) <= 0) { g.bombs = 3; bombClock = g.bomb() ? 2 : .25; }
+  g.update(dt); if (god) g.player.invincible = Math.max(g.player.invincible, .05);
+}
+setup();
+globalThis.scene = { g, renderer, step, events };
+let last = performance.now(), acc = 0, paused = q.get('paused') === '1';
+globalThis.scene.pause = v => { paused = v; };
+// Hidden panes throttle animation frames; advance() steps and renders deterministically.
+globalThis.scene.advance = seconds => { paused = true; for (let i = 0; i < Math.round(seconds * 60); i++) { step(1 / 60); renderer.render(g, 1 / 60); } return { t: g.boss?.cardTime, bullets: g.bullets.length, events: events.slice(-6) }; };
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (!paused) { acc += dt * speed; while (acc >= 1 / 60) { step(1 / 60); acc -= 1 / 60; } }
+  renderer.render(g, paused ? 0 : dt);
+  const b = g.boss, spell = g.spell;
+  document.getElementById('hud').textContent = `${scene} stage ${stage} ${spell ? spell.name + ' ' + (b.cardTime || 0).toFixed(1) + 's' : g.phase + ' ' + g.time.toFixed(1)}\nbullets ${g.bullets.length} lasers ${g.lasers.length} hazards ${g.hazards.length}`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>

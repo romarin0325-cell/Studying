@@ -1,0 +1,1 @@
+Saved [fx.png](~/AppData/Local/Temp/claude/s/631196688091/scratchpad/fx-gen/nebula/fx.png) as a 1024 × 1024 PNG. I resized the generated sprite and removed faint background noise. The outer 64-pixel margin is pure black on all sides.

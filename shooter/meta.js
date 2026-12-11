@@ -21,7 +21,7 @@ export const ARTIFACTS = [
   { id: 'origin', name: '시작의보석', icon: '◆', rarity: 'normal', text: '시작 파워 1 증가' },
   { id: 'boots', name: '바람의장화', icon: '➶', rarity: 'normal', text: '이동속도 200 증가', speed: 200 },
   { id: 'moonlight', name: '월광의목걸이', icon: '☽', rarity: 'rare', text: '스테이지 클리어마다 봄 1 추가 회복' },
-  { id: 'sun', name: '황금의태양', icon: '☀', rarity: 'rare', text: '필살기를 피해 2000의 코로나로 교체 · 지속과 무적 1초' },
+  { id: 'sun', name: '황금의태양', icon: '☀', rarity: 'rare', text: '필살기를 피해 7000의 코로나로 교체 · 지속과 무적 1초' },
   { id: 'hourglass', name: '모래시계', rarity: 'normal', text: '콤보 유지 시간 2초 증가' },
   { id: 'clover', name: '네잎클로버', rarity: 'normal', text: '시작 시 피격 1회를 막는 보호막 생성' },
   { id: 'witch', name: '마녀의계약서', rarity: 'normal', text: '일반 몬스터에게 주는 피해 20% 증가' },
@@ -47,7 +47,7 @@ export const ARTIFACTS = [
   { id: 'phoenixfeather', name: '불사조의깃털', rarity: 'rare', text: '공격력 20% 감소 · 부활 기회 1회 증가', attack: -.20, revives: 1 },
   { id: 'supernova', name: '초신성', rarity: 'rare', text: '봄 공격력 60% 증가 · 피격 시 봄 1 추가 소모', bomb: .60 },
   { id: 'holysword', name: '성검', rarity: 'epic', text: '적과 가까울수록 공격력 증가 · 최대 50%' },
-  { id: 'holyflame', name: '홀리플레임', rarity: 'epic', text: '필살기를 피해 5800의 홀리플레임으로 교체 · 무적 2초 · 남은 봄과 파워 전부 소모' },
+  { id: 'holyflame', name: '홀리플레임', rarity: 'epic', text: '필살기를 피해 20000의 홀리플레임으로 교체 · 무적 2초 · 남은 봄과 파워 전부 소모' },
   { id: 'divineiris', name: '신기 아이리스', appearance: '무지갯빛 왕관', rarity: 'legendary', hidden: true, text: '소지 봄과 최대 봄 3 증가', bombs: 3 },
   { id: 'demonicbelzebuth', name: '마신기 벨제뷔트', appearance: '어둠의 단검', rarity: 'legendary', hidden: true, text: '공격력 50% 증가 · 최대 생명 2 감소', attack: .50, life: -2 }
 ];

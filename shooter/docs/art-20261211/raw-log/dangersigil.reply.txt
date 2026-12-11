@@ -1,0 +1,3 @@
+Saved [fx.png](~/AppData/Local/Temp/claude/s/631196688091/scratchpad/fx-gen/dangersigil/fx.png) as a 1024×1024 RGB PNG with a pure black background for additive blending.
+
+The built-in image generator was prompted for a centered red-orange hazard sigil with a segmented outer ring, four inward-pointing triangles, diagonal hatching, and hot-white inner edges. The rings and markers are visually balanced, with slight asymmetry in the hatch spacing.

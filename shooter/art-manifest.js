@@ -35,6 +35,11 @@ export function createArtUrls(root = 'assets') {
   const asteaUrl = resolveAsset(`${root}/astea/0.webp`);
   const celestialWorldUrl = resolveAsset(`${root}/celestial-world/0.webp`);
   const darkFairyUrl = resolveAsset(`${root}/companions/dark-fairy.webp`);
+  // GPT effect sheets (2026-12-11): explosion, hitspark, shockwave, stardust / spellcircle,
+  // dangersigil, godrays, beam / prism, petals, nebula, clockwork.
+  const combatFx = numbered(root, 'combat-fx', 4);
+  const spellFx = numbered(root, 'spell-fx', 4);
+  const spellBackdrops = numbered(root, 'spell-backdrops', 4);
 
   const renderedBosses = [bosses[0], bosses[1], bosses[2], tides[0], tides[1], bosses[3], asteaUrl, ...eventBosses];
   const renderedEnemies = [enemies[0], enemies[1], enemies[2], tides[2], tides[3], enemies[3], enemies[1]];
@@ -66,6 +71,9 @@ export function createArtUrls(root = 'assets') {
     darkFairy: darkFairyUrl,
     holyFlame: holyFlameUrl,
     wardrobeFx: wardrobeFxUrl,
+    combatFx,
+    spellFx,
+    spellBackdrops,
     urls: {
       heroes: renderedHeroes,
       bosses: renderedBosses,

@@ -30,12 +30,12 @@ try {
       await page.evaluate(()=>{const g=__events.game;g.player.fire=999;g.player.invincible=999;g.phase='wave';if(g.room===2){g.spawnBoss();g.phase='boss';g.boss.y=155;}else g.clearRoom();});
       if(room===2){
         for(let phase=0;phase<3;phase++){
-          await page.evaluate(phase=>{const g=__events.game;g.boss.hp=g.boss.maxHp*[1,.6,.3][phase];g.bossPattern=-1;},phase);
+          await page.evaluate(phase=>{const g=__events.game;g.bullets=[];g.declareCard(phase);},phase);
           await page.clock.runFor(2100);await shot(`boss-${id}-${phase}`);
         }
-        await page.evaluate(()=>{const g=__events.game;g.damage(g.boss,1e9,g.boss.x,g.boss.y);});
+        await page.evaluate(()=>{const g=__events.game;g.phase='boss';g.declareCard(2);g.boss.invuln=0;g.damage(g.boss,1e9,g.boss.x,g.boss.y);});
       }
-      await page.clock.runFor(3600);await click('#quiz-decline');
+      await page.clock.runFor(room===2?7000:3600);await click('#quiz-decline');
     }
     assert.equal(await page.evaluate(()=>__events.game.phase),'victory');assert.equal(await page.evaluate(()=>__events.profile.tickets.length),before+2);
     assert.match(await page.locator('.panel').innerText(),/이번 주 첫 클리어/);

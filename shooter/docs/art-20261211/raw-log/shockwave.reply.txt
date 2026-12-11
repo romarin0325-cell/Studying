@@ -1,0 +1,1 @@
+Saved the ImageGen shockwave sprite as [fx.png](~/AppData/Local/Temp/claude/s/631196688091/scratchpad/fx-gen/shockwave/fx.png). I resized it to 1024×1024 and set near-black pixels to pure black for additive blending. This was the only workspace file changed.

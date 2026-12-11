@@ -1,0 +1,1 @@
+Saved [fx.png](~/AppData/Local/Temp/claude/s/631196688091/scratchpad/fx-gen/stardust/fx.png). I used the built-in image generator to create a centered burst of gold and white four-point stars with outward-flying glitter, then resized it to 1024×1024 and normalized the background to pure black (#000000) for additive blending.

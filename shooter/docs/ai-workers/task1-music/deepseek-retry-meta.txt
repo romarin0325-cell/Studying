@@ -1,0 +1,6 @@
+[모델 deepseek/deepseek-v4.1-flash-1017:free | 토큰 입력 2067 출력 7152 | 비용 $0.0 | 종료 stop]
+part=a seconds=21
+[모델 deepseek/deepseek-v4.1-flash-1017:free | 토큰 입력 2067 출력 7526 | 비용 $0.0 | 종료 stop]
+part=b seconds=23
+[모델 deepseek/deepseek-v4.1-flash-1017:free | 토큰 입력 2067 출력 7251 | 비용 $0.0 | 종료 stop]
+part=c seconds=23

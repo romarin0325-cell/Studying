@@ -1,0 +1,3 @@
+Saved [fx.png](/~/AppData/Local/Temp/claude/s/631196688091/scratchpad/fx-gen/hitspark/fx.png) as a 1024×1024 PNG. I used the built-in image generator, resized its output, and normalized near-black background pixels to `#000000`. The effect clears all four edges.
+
+The prompt specified a centered anime hit flash with a bright white core, six to eight uneven pointed spikes, pale cyan and warm gold accents, and a few tiny sparks on solid black.

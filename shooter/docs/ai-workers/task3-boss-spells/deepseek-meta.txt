@@ -1,0 +1,2 @@
+[모델 deepseek/deepseek-v4.1-flash-1017:free | 토큰 입력 3977 출력 5550 | 비용 $0.0 | 종료 stop]
+seconds=21 exit=0

@@ -23,11 +23,11 @@ for (const [key, val] of Object.entries(manifest)) {
   }
 }
 
-if (assetReport.output.files.length !== 121) {
-  throw new Error(`Asset preprocessing mismatch: expected 121 files, got ${assetReport.output.files.length}`);
+if (assetReport.output.files.length !== 133) {
+  throw new Error(`Asset preprocessing mismatch: expected 133 files, got ${assetReport.output.files.length}`);
 }
-if (requiredUrls.size !== 121) {
-  throw new Error(`Manifest mismatch: expected 121 unique URLs, got ${requiredUrls.size}`);
+if (requiredUrls.size !== 133) {
+  throw new Error(`Manifest mismatch: expected 133 unique URLs, got ${requiredUrls.size}`);
 }
 
 const embeddedMap = {};
@@ -51,8 +51,8 @@ for (const fileInfo of assetReport.output.files) {
   embeddedMap[logicalPath] = dataUrl;
 }
 
-if (Object.keys(embeddedMap).length !== 121) {
-  throw new Error(`Expected exactly 121 embedded assets, but got ${Object.keys(embeddedMap).length}`);
+if (Object.keys(embeddedMap).length !== 133) {
+  throw new Error(`Expected exactly 133 embedded assets, but got ${Object.keys(embeddedMap).length}`);
 }
 
 for (const url of requiredUrls) {
@@ -73,8 +73,13 @@ const modules = [
   ['tutoring.js',['TUTOR_MODELS','LumiTutorClient','offlineTutorLesson','tutorErrorMessage']],
   ['tutoring-ui.js',['TutoringUI']],
   ['menus.js',['CampaignUI']],
+  ['danmaku.js', ['TAU','BULLET_KINDS','aimAt','dense','cadence','shoot','ring','fan','stack','laser','zone','column','row','cell','every','stepBullet','laserHitWidth','laserSegment','pointSegmentDistance','stepLaser']],
+  ['arsenal.js', ['WEAPON_COEF','weaponDamageBase','near','cutBullets','fireWeapon','BOMB_SPECS','startHeroBomb','updateHeroBomb']],
+  ['traits.js', ['newTrait','traitRoom','traitKill','traitStrike','traitGraze','traitPickup','traitHurt','traitTick','traitMeter']],
+  ['waves.js', ['ENEMY_SCORE','roomPlan','spawnFormation','stepEnemy','enemyDeath']],
+  ['spells-event.js', ['EVENT_SPELLS']], ['spells.js', ['SPELL_TIME','bossCardHp','SPELLS','SENTINEL_SPELLS']],
   ['engine.js', ['Game']], ['render.js', ['Renderer', 'loadArt', 'BOSS_PRESENTATION']],
-  ['audio.js', ['AudioDirector']], ['app.js', []]
+  ['music.js', ['SCORES']], ['audio.js', ['AudioDirector']], ['app.js', []]
 ];
 let script = '(() => {\n"use strict";\n';
 for (const [file, names] of modules) {
@@ -111,4 +116,4 @@ await fs.writeFile(destination, html);
 await fs.rm(path.join(dist, 'assets'), { recursive: true, force: true });
 await fs.rm(path.join(dist, 'asset-report.json'), { force: true });
 
-console.log(`Offline single-file game: ${destination} (${(htmlBytes / 1024 / 1024).toFixed(2)} MiB HTML, 121 WebP assets embedded; cache ${assetReport.cache.hit ? 'hit' : 'regenerated'})`);
+console.log(`Offline single-file game: ${destination} (${(htmlBytes / 1024 / 1024).toFixed(2)} MiB HTML, 133 WebP assets embedded; cache ${assetReport.cache.hit ? 'hit' : 'regenerated'})`);

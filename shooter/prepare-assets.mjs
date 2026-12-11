@@ -11,8 +11,9 @@ const getSharp = async () => sharp ||= (await import('sharp')).default;
 const CACHE_VERSION = 1;
 const GENERATED_ASSETS = path.join(root, 'generated-assets');
 const EVENT_ASSETS = ['harmonious', 'gold-dragon', 'ancient-soul', 'behemoth', 'time-ruler'];
-const ASSET_INPUTS = ['heroes', 'bosses', 'enemies', 'worlds', 'companions', 'secrets', 'sentinels', 'relics', 'tides', 'bloom-fx', 'tide-worlds', 'tide-relics', 'shield-relics', 'astea', 'celestial-relics', 'celestial-world', 'balance-relics', 'astral-relics', 'holy-flame', 'wardrobe-veil', 'shop-items', 'dark-fairy', 'costume-tickets', ...COSTUMES.map(costume=>`costumes/${costume.id}`), ...EVENT_ASSETS.flatMap(name => [name, `${name}-world`])];
-const OUTPUT_COUNT = 121;
+const FX_SHEETS = ['combat-fx', 'spell-fx', 'spell-backdrops'];
+const ASSET_INPUTS = [...FX_SHEETS, 'heroes', 'bosses', 'enemies', 'worlds', 'companions', 'secrets', 'sentinels', 'relics', 'tides', 'bloom-fx', 'tide-worlds', 'tide-relics', 'shield-relics', 'astea', 'celestial-relics', 'celestial-world', 'balance-relics', 'astral-relics', 'holy-flame', 'wardrobe-veil', 'shop-items', 'dark-fairy', 'costume-tickets', ...COSTUMES.map(costume=>`costumes/${costume.id}`), ...EVENT_ASSETS.flatMap(name => [name, `${name}-world`])];
+const OUTPUT_COUNT = 133;
 const ART_WEBP = { quality: 88, alphaQuality: 100, effort: 6 };
 const WORLD_WEBP = { quality: 84, alphaQuality: 100, effort: 6 };
 const CHARACTER_KINDS = new Set(['heroes', 'companions', 'secrets']);
@@ -437,6 +438,16 @@ async function processEffect(name, destination, outputs) {
   await writeRaw(webpPath(destination,name,0),pixels,512,512,ART_WEBP,outputs);
 }
 
+// GPT effect sheets (2x2 on pure black, drawn with additive blending): no keying, no alpha.
+async function processFxSheet(name, destination, outputs) {
+  const sharp = await getSharp();
+  const input = imagePath(name), meta = await sharp(input).metadata(), half = Math.floor(meta.width / 2);
+  for (let index = 0; index < 4; index++) {
+    const pixels = await sharp(input).extract({ left: (index % 2) * half, top: Math.floor(index / 2) * half, width: half, height: half }).resize(512, 512).ensureAlpha().raw().toBuffer();
+    await writeRaw(webpPath(destination, name, index), pixels, 512, 512, ART_WEBP, outputs);
+  }
+}
+
 async function qualityProbe() {
   const sharp = await getSharp();
   const probes = [];
@@ -479,6 +490,7 @@ export async function prepareAssets({ outputDirectory = GENERATED_ASSETS, writeR
   await processSmallRelics('astral-relics', 3, 2, cacheDirectory, outputs);
   await processEffect('holy-flame', cacheDirectory, outputs);
   await processEffect('wardrobe-veil', cacheDirectory, outputs);
+  for (const name of FX_SHEETS) await processFxSheet(name, cacheDirectory, outputs);
   const sourceBytes = source.reduce((total, item) => total + item.bytes, 0), outputBytes = outputs.reduce((total, item) => total + item.bytes, 0);
   const report = {
     source: { fileCount: source.length, bytes: sourceBytes, files: source },

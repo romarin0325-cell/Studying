@@ -1,0 +1,1 @@
+Saved [fx.png](~/AppData/Local/Temp/claude/s/631196688091/scratchpad/fx-gen/prism/fx.png). I used the built-in image generator to create a centered kaleidoscope of dim cyan, violet, and rose crystal facets with thin glowing edges. I resized the result to 1024 × 1024, normalized near-black pixels to pure black, and verified a black margin on all four sides.

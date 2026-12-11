@@ -1,0 +1,3 @@
+Saved and verified [fx.png](~/AppData/Local/Temp/claude/s/631196688091/scratchpad/fx-gen/godrays/fx.png) as a 1024 × 1024 PNG. I resized the built-in image generator’s output and set the faint background pixels to pure black for additive blending. No other workspace files were changed.
+
+The generation prompt called for a centered, ethereal sunburst of varied-width white rays fading to pure black before the edges, with no text, watermark, frame, or UI.

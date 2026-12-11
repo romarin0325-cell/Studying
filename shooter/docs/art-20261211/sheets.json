@@ -1,0 +1,137 @@
+{
+  "explosion": {
+    "sheet": "combat-fx",
+    "cell": 0,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 695823,
+      "sha256": "ca42080ddda00b66c0496fa99167f2781fdf4bb0d5bb370ea194c215e09d4543"
+    }
+  },
+  "hitspark": {
+    "sheet": "combat-fx",
+    "cell": 1,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 145675,
+      "sha256": "8aa3d518d01ad8c2e7ade6bc198aea9c9d346392f898d2ca970f3ba6333b2474"
+    }
+  },
+  "shockwave": {
+    "sheet": "combat-fx",
+    "cell": 2,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 128039,
+      "sha256": "4969c7b6b68950a72a01441e48ad21a80a6116c3f65f2769f722b697b4fc0b4d"
+    }
+  },
+  "stardust": {
+    "sheet": "combat-fx",
+    "cell": 3,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 244103,
+      "sha256": "1c808d50a13edbfa6f40308bf06ac2347278106586994f34f45e8be9ddcbf773"
+    }
+  },
+  "combat-fx": {
+    "file": "assets/combat-fx.png",
+    "bytes": 1395408,
+    "sha256": "d4806dfe684b3cc4a070184ab1cc83d92c2b8fdba6e4b7576780d5b18bea8f64"
+  },
+  "spellcircle": {
+    "sheet": "spell-fx",
+    "cell": 0,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1194543,
+      "sha256": "1ce1364421913b89847358d64539e01bdcebc0cdc5a7eef45f0aedc538246caf"
+    }
+  },
+  "dangersigil": {
+    "sheet": "spell-fx",
+    "cell": 1,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 825204,
+      "sha256": "503ba7931451741ade7b97d8a02c93aadbcc0ea02e066673475fe7ff65c78f09"
+    }
+  },
+  "godrays": {
+    "sheet": "spell-fx",
+    "cell": 2,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 505758,
+      "sha256": "c455138e36109a169776f509a4d40e9d7e8ea291b3bf44db72b66665a9cf5e22"
+    }
+  },
+  "beam": {
+    "sheet": "spell-fx",
+    "cell": 3,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 195557,
+      "sha256": "933bdc1f79aedf07f7d58afbaa3515c041f1438947566901b505be57fb8dc4e5"
+    }
+  },
+  "spell-fx": {
+    "file": "assets/spell-fx.png",
+    "bytes": 3076052,
+    "sha256": "d63fc805feb57c6fe372e1d92cee794c9661c7d558d212d6cd88a2e2db810221"
+  },
+  "prism": {
+    "sheet": "spell-backdrops",
+    "cell": 0,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 584419,
+      "sha256": "8c993d2beab0ccb48dfe6eacdcaefd21bfca0c0db1ba26e4bf5083f470403251"
+    }
+  },
+  "petals": {
+    "sheet": "spell-backdrops",
+    "cell": 1,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 415005,
+      "sha256": "45257ef8c47fc3ba901a67b5d5b6906531cee168c2713b7217d52bb9caf2db0b"
+    }
+  },
+  "nebula": {
+    "sheet": "spell-backdrops",
+    "cell": 2,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 321784,
+      "sha256": "9b8058a8a1873124cffe9a53f7893648b1abd89183c5abf1c8f9c50ea9e366da"
+    }
+  },
+  "clockwork": {
+    "sheet": "spell-backdrops",
+    "cell": 3,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 492641,
+      "sha256": "e7262659870eea2d050a9560785a152a7b3b8fc6e21711ad27faf255dc6add6c"
+    }
+  },
+  "spell-backdrops": {
+    "file": "assets/spell-backdrops.png",
+    "bytes": 2058927,
+    "sha256": "4fefcbec150474f02434e68a6db8bd60e9cff45008243216dd06c3c731b8256a"
+  }
+}

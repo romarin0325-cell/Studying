@@ -32,16 +32,17 @@ try{
  await click('#dungeons');await shot('dungeon-select');await click('[data-difficulty="easy"]');await click('#dungeon-done');
  await click('#launch');await click('#help-done');await page.clock.runFor(4000);
  // Run the real first-room timer. Invulnerability avoids unattended random death.
- await page.evaluate(()=>{__flow.game.player.invincible=999;});await page.clock.runFor(28000);
+ // Hit-stop and slow motion stretch the 34 s room a little, so wait for the phase itself.
+ await page.evaluate(()=>{__flow.game.player.invincible=999;});for(let i=0;i<30&&(await state()).phase!=='quiz';i++)await page.clock.runFor(2000);
  assert.equal((await state()).phase,'quiz');await shot('vocabulary-quiz');await answer();await click('#reward-life');await page.clock.runFor(3000);assert.equal((await state()).room,1);
  checks.push('Real room timer to vocabulary quiz to recovery to room 2');
  await page.evaluate(()=>{__flow.game.player.invincible=999;});await page.clock.runFor(17500);await shot('sentinel-battle');
  assert.ok(await page.evaluate(()=>__flow.game.enemies.some(e=>e.miniboss)));
- await page.evaluate(()=>{const g=__flow.game;for(const e of [...g.enemies])if(e.miniboss)g.damage(e,1e6,e.x,e.y);g.time=g.stage.duration;});await page.clock.runFor(4000);
+ await page.evaluate(()=>{const g=__flow.game;for(const e of [...g.enemies])if(e.miniboss)g.damage(e,1e6,e.x,e.y);g.scriptClock=g.stage.duration;g.planIndex=g.plan.length;});await page.clock.runFor(6000);
  assert.equal((await state()).phase,'quiz');await shot('collocation-quiz');await answer(false);await page.clock.runFor(3000);assert.equal((await state()).room,2);
  checks.push('Sentinel gate and collocation wrong-answer continuation without blessing');
  await page.evaluate(()=>{const g=__flow.game;g.spawnBoss();g.player.invincible=999;});await page.clock.runFor(3500);
- await page.evaluate(()=>{const g=__flow.game;g.damage(g.boss,1e6,g.boss.x,g.boss.y);});await page.clock.runFor(4000);
+ await page.evaluate(()=>{const g=__flow.game;g.phase='boss';g.declareCard(2);g.boss.invuln=0;g.damage(g.boss,1e9,g.boss.x,g.boss.y);});await page.clock.runFor(6000);
  assert.equal((await state()).phase,'quiz');await answer();assert.equal((await state()).phase,'victory');assert.equal(await page.evaluate(()=>__flow.profile.tickets.length),1);await shot('dungeon-reward');
  await click('#sortie-return');await click('#equipment');await shot('artifact-collection');await click('#draw-ticket');await click('#quiz-decline');await shot('artifact-draw');assert.equal(await page.evaluate(()=>__flow.profile.tickets.length),0);await click('#reveal-done');await click('#equipment-done');
  checks.push('First clear ticket and single-use artifact draw');

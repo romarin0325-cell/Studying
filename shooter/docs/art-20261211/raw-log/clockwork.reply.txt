@@ -1,0 +1,1 @@
+Saved [fx.png](~/AppData/Local/Temp/claude/s/631196688091/scratchpad/fx-gen/clockwork/fx.png) as a 1024×1024 PNG. I used the built-in image generator, then resized the sprite and dimmed the pale blue and silver linework so bullets can read clearly over it. I verified that the outer border is pure black.
