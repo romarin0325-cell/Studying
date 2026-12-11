@@ -2,8 +2,8 @@
 export const MANUAL_BALANCE = {
   "schema": 1,
   "sources": {
-    "engine.js": "cf593dc539344696fb164725dac260d39dcc6837bbe2f8c81e83c4872893c40c",
-    "arsenal.js": "766f57d8fc41c79ad79d8976626e393e2e3a98b0582873329f2771ccad39e8fe",
+    "engine.js": "9d9b30dbe82bce76e45b53f105b324b96f314040cd246071324bbb318cb13a94",
+    "arsenal.js": "0269c8eadbe47f1ca375bc427c701c76de2a8f43bf353e27732200d12fa4cc62",
     "traits.js": "36ad631105d58da38f674d8f8e6a67fb20de8fddc29940eadba88fc2cae16a15",
     "danmaku.js": "0c029f648efc3665654d386b7c32420c97d018f681179f9f8220a28bd71560f7",
     "waves.js": "3af89a79ccce51878cbf126e7e7975aa4dae86437ee9fe9f5b0c246b53ee4453",

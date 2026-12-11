@@ -1,0 +1,6 @@
+=== engine.js
+<<<<
+    b.invuln = 1.7; b.startAt = this.bossClock + 1.5; b.started = false;
+====
+    b.invuln = Infinity; b.startAt = this.bossClock + 1.5; b.started = false;
+>>>>

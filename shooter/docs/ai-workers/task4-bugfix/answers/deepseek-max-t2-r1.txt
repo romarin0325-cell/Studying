@@ -1,0 +1,91 @@
+=== engine.js
+<<<<
+    if (enemy.boss) {
+      this.recoverRoom(); this.stats.bossKills++; this.bossDefeated = true; this.bossClearTime = this.bossElapsed; this.phase = 'clear'; this.phaseTime = 0;
+      if (this.challenge) this.awardBossTimeBonus();
+      this.captureCard(enemy, 'damage');
+      this.cancelBullets(true); this.hazards.length = 0; this.lasers.length = 0;
+====
+    if (enemy.boss) {
+      const starValue = this.overtime ? 0 : 10;
+      this.recoverRoom(); this.stats.bossKills++; this.bossDefeated = true; this.bossClearTime = this.bossElapsed; this.phase = 'clear'; this.phaseTime = 0;
+      if (this.challenge) this.awardBossTimeBonus();
+      this.captureCard(enemy, 'damage');
+      this.cancelBullets(true, null, starValue); this.hazards.length = 0; this.lasers.length = 0;
+>>>>
+
+=== engine.js
+<<<<
+    if (enemy.miniboss) {
+      this.hitStop(.11); this.slowMo(.7, .3); this.shake(12); this.flashScreen(color, .45);
+      for (let i = 0; i < 5; i++) this.fxExplosion(enemy.x + (i - 2) * 16, enemy.y + Math.sin(i * 2) * 14, 80 + i * 16, i % 2 ? '#ffffff' : color, i * .1);
+      this.fxRing(enemy.x, enemy.y, color, 260, .8, 7);
+      this.cancelBullets(true);
+    } else if (enemy.elite) {
+====
+    if (enemy.miniboss) {
+      this.hitStop(.11); this.slowMo(.7, .3); this.shake(12); this.flashScreen(color, .45);
+      for (let i = 0; i < 5; i++) this.fxExplosion(enemy.x + (i - 2) * 16, enemy.y + Math.sin(i * 2) * 14, 80 + i * 16, i % 2 ? '#ffffff' : color, i * .1);
+      this.fxRing(enemy.x, enemy.y, color, 260, .8, 7);
+      this.cancelBullets(true, null, (this.overtime || enemy.age > 45) ? 0 : 10);
+    } else if (enemy.elite) {
+>>>>
+
+=== engine.js
+<<<<
+  cancelBullets(toStars = true, area = null) {
+    const keep = [];
+    for (const b of this.bullets) {
+      if (area && Math.hypot(b.x - area.x, b.y - area.y) > area.radius) { keep.push(b); continue; }
+      b.dead = true;
+      if (toStars && this.cancels.length < 320) this.cancels.push({ x: b.x, y: b.y, vx: (this.fxRandom() - .5) * 60, vy: -40 - this.fxRandom() * 60, age: 0, color: b.color, value: 10 });
+====
+  cancelBullets(toStars = true, area = null, value = this.overtime ? 0 : 10) {
+    const keep = [];
+    for (const b of this.bullets) {
+      if (area && Math.hypot(b.x - area.x, b.y - area.y) > area.radius) { keep.push(b); continue; }
+      b.dead = true;
+      if (toStars && this.cancels.length < 320) this.cancels.push({ x: b.x, y: b.y, vx: (this.fxRandom() - .5) * 60, vy: -40 - this.fxRandom() * 60, age: 0, color: b.color, value });
+>>>>
+
+=== engine.js
+<<<<
+      if (this.weapon === 'petal' && this.ws.ward > 0 && d < this.ws.wardRadius) { b.dead = true; this.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -30, age: 0, color: '#f7dfaa', value: 10 }); }
+====
+      if (this.weapon === 'petal' && this.ws.ward > 0 && d < this.ws.wardRadius) { b.dead = true; this.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -30, age: 0, color: '#f7dfaa', value: this.overtime ? 0 : 10 }); }
+>>>>
+
+=== engine.js
+<<<<
+      if (d < 18) { s.dead = true; collected++; if (!this.overtime) this.score += s.value * this.multiplier * (this.artifacts.has('goldcoin') ? 2 : 1); }
+====
+      if (d < 18) { s.dead = true; collected++; this.score += s.value * this.multiplier * (this.artifacts.has('goldcoin') ? 2 : 1); }
+>>>>
+
+=== arsenal.js
+<<<<
+    if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: (g.fxRandom() - .5) * 50, vy: -30 - g.fxRandom() * 40, age: 0, color: b.color || color, value: 10 });
+====
+    if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: (g.fxRandom() - .5) * 50, vy: -30 - g.fxRandom() * 40, age: 0, color: b.color || color, value: g.overtime ? 0 : 10 });
+>>>>
+
+=== arsenal.js
+<<<<
+    for (const b of g.bullets) if (!b.dead && b.y < p.y && Math.hypot(b.x - p.x, b.y - p.y) < reach * .6) { b.dead = true; cut++; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: (g.fxRandom() - .5) * 60, vy: -40, age: 0, color: '#cdb5ff', value: 10 }); }
+====
+    for (const b of g.bullets) if (!b.dead && b.y < p.y && Math.hypot(b.x - p.x, b.y - p.y) < reach * .6) { b.dead = true; cut++; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: (g.fxRandom() - .5) * 60, vy: -40, age: 0, color: '#cdb5ff', value: g.overtime ? 0 : 10 }); }
+>>>>
+
+=== arsenal.js
+<<<<
+      for (const b of g.bullets) { if (Math.abs(b.y - y) < 80) { b.dead = true; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -40, age: 0, color: '#ffb27e', value: 10 }); } else keep.push(b); }
+====
+      for (const b of g.bullets) { if (Math.abs(b.y - y) < 80) { b.dead = true; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -40, age: 0, color: '#ffb27e', value: g.overtime ? 0 : 10 }); } else keep.push(b); }
+>>>>
+
+=== arsenal.js
+<<<<
+      for (const b of g.bullets) if (!b.dead && Math.abs(b.x - st.pillarX) < 64) { b.dead = true; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -30, age: 0, color: '#fff1c8', value: 10 }); }
+====
+      for (const b of g.bullets) if (!b.dead && Math.abs(b.x - st.pillarX) < 64) { b.dead = true; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -30, age: 0, color: '#fff1c8', value: g.overtime ? 0 : 10 }); }
+>>>>

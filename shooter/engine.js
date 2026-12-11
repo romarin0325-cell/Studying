@@ -273,16 +273,22 @@ export class Game {
     if (type === 'life' && (this.artifacts.has('cursedsword') || this.random() >= RECOVERY_DROP_RATE)) return;
     this.add('pickups', { x, y, type, age: 0, vx: (this.random() - .5) * 45 }, LIMITS.pickups);
   }
+  // A bullet becomes one score star. What it is worth is settled here, not when it is collected.
+  turnToStar(b, color = b.color, vx = (this.fxRandom() - .5) * 60, vy = -40 - this.fxRandom() * 60) {
+    if (this.cancels.length >= 320) return false;
+    this.cancels.push({ x: b.x, y: b.y, vx, vy, age: 0, color, value: this.overtime ? 0 : 10 });
+    return true;
+  }
   // Bullets either vanish (player hit) or turn into score stars that fly home.
   cancelBullets(toStars = true, area = null) {
-    const keep = [];
+    const keep = []; let removed = 0;
     for (const b of this.bullets) {
+      if (b.dead) continue; // cut earlier in this frame: it already had its star
       if (area && Math.hypot(b.x - area.x, b.y - area.y) > area.radius) { keep.push(b); continue; }
-      b.dead = true;
-      if (toStars && this.cancels.length < 320) this.cancels.push({ x: b.x, y: b.y, vx: (this.fxRandom() - .5) * 60, vy: -40 - this.fxRandom() * 60, age: 0, color: b.color, value: 10 });
-      else if (this.fxRandom() < .3) this.fxSpark(b.x, b.y, b.color, 1, .5);
+      b.dead = true; removed++;
+      if (toStars && this.turnToStar(b)) continue;
+      if (this.fxRandom() < .3) this.fxSpark(b.x, b.y, b.color, 1, .5);
     }
-    const removed = this.bullets.length - keep.length;
     this.bullets = keep; this.stats.cancelled += toStars ? removed : 0;
     if (toStars && removed) this.emit('cancel', { count: removed });
     return removed;
@@ -431,6 +437,8 @@ export class Game {
   bossAttack(dt) {
     const b = this.boss; if (!b || b.hp <= 0) return;
     this.bossClock += dt;
+    // The declaration runs on the boss's own clock, which a chill slows; its guard lasts until the card really starts.
+    if (!b.started) b.invuln = Math.max(b.invuln, .1);
     if (b.card < 0) {
       if (this.bossClock >= (b.declareAt ?? 0)) this.declareCard(b.nextCard || 0);
       return;
@@ -564,7 +572,7 @@ export class Game {
         else if (!this.enemies.some(e=>e.miniboss && e.hp>0)) this.clearRoom();
       }
     }
-    if (this.phase === 'warning' && this.phaseTime > 3) { this.phase = 'boss'; this.phaseTime = 0; this.boss.declareAt = this.bossClock; this.emit('bossStart'); }
+    if (this.phase === 'warning' && this.phaseTime > 3) { this.phase = 'boss'; this.phaseTime = 0; this.boss.declareAt = this.bossClock; this.boss.invuln = .1; this.emit('bossStart'); }
     if (this.phase === 'boss') this.bossElapsed += dt;
     if (['wave', 'boss'].includes(this.phase)) this.fire(dt);
     const frozen = this.timeStop > 0;
@@ -684,11 +692,12 @@ export class Game {
     }
     this.shots = this.shots.filter(s => s.life > 0 && s.y > -90 && s.y < this.height + 40 && s.x > -90 && s.x < 540);
   }
-  // Refusing to finish a fight pays nothing: no points for bullets once its time is up.
+  // Refusing to finish a fight pays nothing: no points for bullets once its time is up,
+  // not even for the ones the final blow clears away.
   get overtime() {
     const b = this.boss;
-    if (this.phase === 'boss' && b && b.card >= 0) return b.cardTime >= (this.stageSpells[b.card]?.time ?? SPELL_TIME);
-    return this.phase === 'wave' && this.enemies.some(e => e.miniboss && e.hp > 0 && e.age > 45);
+    if (b && b.card >= 0) return b.cardTime >= (this.stageSpells[b.card]?.time ?? SPELL_TIME);
+    return this.phase === 'wave' && this.enemies.some(e => e.miniboss && e.age > 45);
   }
   // Brushing past a bullet or a beam.
   brush() {
@@ -709,7 +718,7 @@ export class Game {
         this.emit('graze');
       }
       if(this.finished)return;
-      if (this.weapon === 'petal' && this.ws.ward > 0 && d < this.ws.wardRadius) { b.dead = true; this.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -30, age: 0, color: '#f7dfaa', value: 10 }); }
+      if (this.weapon === 'petal' && this.ws.ward > 0 && d < this.ws.wardRadius) { b.dead = true; this.turnToStar(b, '#f7dfaa', 0, -30); }
     }
     this.bullets = this.bullets.filter(b => !b.dead && b.age < (b.life ?? 14) && b.y < this.height + 40 && b.y > -160 && b.x > -90 && b.x < 540);
     this.stats.maxBullets = Math.max(this.stats.maxBullets, this.bullets.length);
@@ -759,7 +768,7 @@ export class Game {
       if (s.age < .28) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 120 * dt; continue; }
       const dx = p.x - s.x, dy = p.y - s.y, d = Math.max(1, Math.hypot(dx, dy)), speed = 380 + s.age * 900;
       s.x += dx / d * Math.min(d, speed * dt); s.y += dy / d * Math.min(d, speed * dt);
-      if (d < 18) { s.dead = true; collected++; if (!this.overtime) this.score += s.value * this.multiplier * (this.artifacts.has('goldcoin') ? 2 : 1); }
+      if (d < 18) { s.dead = true; collected++; this.score += s.value * this.multiplier * (this.artifacts.has('goldcoin') ? 2 : 1); }
     }
     if (collected) { this.cancels = this.cancels.filter(s => !s.dead); this.emit('starCollect', { count: collected }); }
   }

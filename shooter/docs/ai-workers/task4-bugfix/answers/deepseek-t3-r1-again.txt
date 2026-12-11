@@ -1,0 +1,189 @@
+=== render.js
+<<<<
+  // ------------------------------------------------------------ frame
+  render(g, dt = 1 / 60) {
+    const c = this.c, h = this.height, t = g.totalTime;
+    c.setTransform(this.scaleX, 0, 0, this.scaleY, 0, 0);
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    c.fillStyle = '#070d1b'; c.fillRect(0, 0, 450, h);
+    this.hurt = Math.max(0, this.hurt - dt * 1.8); this.warnBanner = Math.max(0, this.warnBanner - dt);
+    if (g.phase !== 'warning') this.warnBanner = Math.min(this.warnBanner, .3);
+    c.save();
+    const amp = Math.min(18, g.cam.shake || 0);
+    if (amp > .05) { const k = Math.floor(t * 60); c.translate((hash(k) * 2 - 1) * amp, (hash(k + 7.3) * 2 - 1) * amp * .65); }
+    this.drawWorld(g, t);
+    this.drawSpellField(g, t, dt);
+    this.drawHazards(g, t);
+    this.drawZones(g, t);
+    this.drawSights(g, t);
+    this.drawEnemies(g, t);
+    this.drawPickups(g, t);
+    c.globalCompositeOperation = 'lighter';
+    if (g.weapon === 'orbit' && (g.bombTime <= 0 || !g.usesHeroBomb)) for (const orb of g.orbitCenters()) { c.globalCompositeOperation = 'source-over'; this.sprite(this.art.sigil, orb.x, orb.y, 100.8, -t * 2, 1, .8); c.globalCompositeOperation = 'lighter'; }
+    this.drawSunBeam(g, t);
+    for (const s of g.shots) this.drawShot(s, g, t);
+    c.globalCompositeOperation = 'source-over';
+    for (const f of g.effects) this.drawEffect(f, g, t, true);
+    this.drawBlasts(g, t);
+    this.drawCancels(g, t);
+    this.drawTrait(g, t);
+    this.drawPlayer(g, t, dt);
+    for (const f of g.effects) this.drawEffect(f, g, t, false);
+    this.drawBomb(g, t);
+    this.drawLasers(g, t);
+    this.drawBullets(g, t);
+    this.drawSparks(g);
+    this.drawPopups(g);
+    c.restore();
+    this.drawOverlays(g, t, dt);
+  }
+====
+  // ------------------------------------------------------------ frame
+  initRenderGuard() {
+    if (this._renderGuardReady) return;
+    this._renderGuardReady = true;
+    this.renderFailures = new Map();
+    this.renderErrorLogged = new Set();
+    this.renderPause = false;
+    this._saveDepth = 0;
+    this._restoreFloor = null;
+    this._dangerousAttempted = new Set();
+    this._dangerousFailed = new Set();
+    const c = this.c;
+    const save = c.save.bind(c);
+    const restore = c.restore.bind(c);
+    c.save = () => { this._saveDepth++; save(); };
+    c.restore = () => {
+      if (this._saveDepth <= 0) return;
+      if (this._restoreFloor !== null && this._saveDepth <= this._restoreFloor) return;
+      this._saveDepth--;
+      restore();
+    };
+  }
+  resetRenderFailures() {
+    if (this.renderFailures) this.renderFailures.clear();
+    this.renderPause = false;
+  }
+  renderStage(name, dangerous, fn, logName = name) {
+    const c = this.c;
+    const before = this._saveDepth;
+    c.save();
+    this._restoreFloor = before + 1;
+    let failed = false;
+    try {
+      fn();
+    } catch (error) {
+      failed = true;
+      if (!this.renderErrorLogged.has(logName)) {
+        this.renderErrorLogged.add(logName);
+        console.error(error);
+      }
+    } finally {
+      this._restoreFloor = null;
+      while (this._saveDepth > before + 1) c.restore();
+      if (this._saveDepth > before) c.restore();
+    }
+    if (dangerous) {
+      this._dangerousAttempted.add(name);
+      if (failed) this._dangerousFailed.add(name);
+    }
+  }
+  renderEffectStage(f, g, t, under) {
+    const dangerous = f.type === 'detonation';
+    const name = dangerous ? 'drawEffect:detonation' : `drawEffect:${f.type}`;
+    this.renderStage(name, dangerous, () => this.drawEffect(f, g, t, under), 'drawEffect');
+  }
+  finishRenderFrame() {
+    for (const name of this._dangerousAttempted) {
+      if (this._dangerousFailed.has(name)) {
+        const n = (this.renderFailures.get(name) || 0) + 1;
+        this.renderFailures.set(name, n);
+        if (n >= 3) this.renderPause = true;
+      } else {
+        this.renderFailures.set(name, 0);
+      }
+    }
+    for (const name of this.renderFailures.keys()) {
+      if (!this._dangerousAttempted.has(name)) this.renderFailures.set(name, 0);
+    }
+  }
+  render(g, dt = 1 / 60) {
+    this.initRenderGuard();
+    this._dangerousAttempted.clear();
+    this._dangerousFailed.clear();
+    const c = this.c, h = this.height, t = g.totalTime;
+    c.setTransform(this.scaleX, 0, 0, this.scaleY, 0, 0);
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    c.fillStyle = '#070d1b'; c.fillRect(0, 0, 450, h);
+    this.hurt = Math.max(0, this.hurt - dt * 1.8); this.warnBanner = Math.max(0, this.warnBanner - dt);
+    if (g.phase !== 'warning') this.warnBanner = Math.min(this.warnBanner, .3);
+    c.save();
+    const amp = Math.min(18, g.cam.shake || 0);
+    if (amp > .05) { const k = Math.floor(t * 60); c.translate((hash(k) * 2 - 1) * amp, (hash(k + 7.3) * 2 - 1) * amp * .65); }
+    this.renderStage('drawWorld', false, () => this.drawWorld(g, t));
+    this.renderStage('drawSpellField', false, () => this.drawSpellField(g, t, dt));
+    this.renderStage('drawHazards', true, () => this.drawHazards(g, t));
+    this.renderStage('drawZones', false, () => this.drawZones(g, t));
+    this.renderStage('drawSights', false, () => this.drawSights(g, t));
+    this.renderStage('drawEnemies', true, () => this.drawEnemies(g, t));
+    this.renderStage('drawPickups', false, () => this.drawPickups(g, t));
+    c.globalCompositeOperation = 'lighter';
+    if (g.weapon === 'orbit' && (g.bombTime <= 0 || !g.usesHeroBomb)) for (const orb of g.orbitCenters()) {
+      this.renderStage('drawOrbit', false, () => {
+        c.globalCompositeOperation = 'source-over';
+        this.sprite(this.art.sigil, orb.x, orb.y, 100.8, -t * 2, 1, .8);
+        c.globalCompositeOperation = 'lighter';
+      });
+    }
+    c.globalCompositeOperation = 'lighter';
+    this.renderStage('drawSunBeam', false, () => this.drawSunBeam(g, t));
+    for (const s of g.shots) this.renderStage('drawShot', false, () => this.drawShot(s, g, t));
+    c.globalCompositeOperation = 'source-over';
+    for (const f of g.effects) this.renderEffectStage(f, g, t, true);
+    this.renderStage('drawBlasts', false, () => this.drawBlasts(g, t));
+    this.renderStage('drawCancels', false, () => this.drawCancels(g, t));
+    this.renderStage('drawTrait', false, () => this.drawTrait(g, t));
+    this.renderStage('drawPlayer', true, () => this.drawPlayer(g, t, dt));
+    for (const f of g.effects) this.renderEffectStage(f, g, t, false);
+    this.renderStage('drawBomb', false, () => this.drawBomb(g, t));
+    this.renderStage('drawLasers', true, () => this.drawLasers(g, t));
+    this.renderStage('drawBullets', true, () => this.drawBullets(g, t));
+    this.renderStage('drawSparks', false, () => this.drawSparks(g));
+    this.renderStage('drawPopups', false, () => this.drawPopups(g));
+    c.restore();
+    this.renderStage('drawOverlays', false, () => this.drawOverlays(g, t, dt));
+    this.finishRenderFrame();
+  }
+>>>>
+
+=== app.js
+<<<<
+  // A drawing mistake must never freeze a run: report it and keep flying.
+  try { renderer.render(game, delta); } catch (error) { if (!renderErrors++) console.error(error); }
+  hudTimer += delta;
+====
+  // A drawing mistake must never freeze a run: report it and keep flying.
+  try { renderer.render(game, delta); } catch (error) { if (!renderErrors++) console.error(error); }
+  if (renderer.renderPause) { renderer.renderPause = false; renderer.resetRenderFailures?.(); pauseGame('render'); return; }
+  hudTimer += delta;
+>>>>
+
+=== app.js
+<<<<
+function pauseGame() {
+  if (!game || game.finished || game.phase === 'quiz' || paused) return;
+  paused = true; cancelAnimationFrame(raf); audio.pause(); keys.clear(); pointer = null; bombPointerId = null; hideAnnouncement();
+  setModal(`<span class="small-caps">A MOMENT BETWEEN STARS</span><h2>잠시, 숨 고르기</h2><p class="intro-copy">${game.stage.name}<br>별들은 여기서 기다리고 있어요.</p><button class="primary" id="resume">계속 날아가기</button>${game.challenge?'<button class="secondary" id="pause-artifacts">현재 적용 유물</button>':''}<button class="secondary" id="restart">${game.challenge?'챌린지':'던전'} 처음부터 다시 시작</button><button class="secondary" id="return">출격 화면으로</button><p class="tiny-note">${game.challenge?'다시 시작하면 마도제국부터 시작하며 이번에 얻은 유물은 사라져요.':'다시 시작하면 현재 던전의 1스테이지를 생명·화력·점수 초기 상태로 플레이해요.'}</p>`);
+  if($('pause-artifacts'))$('pause-artifacts').onclick=()=>menus.runArtifacts(game,()=>{paused=false;pauseGame();});
+  $('resume').onclick = resumeGame; $('restart').onclick = () => startGame(game.stageIndex); $('return').onclick = showSortie;
+}
+====
+function pauseGame(reason) {
+  if (!game || game.finished || game.phase === 'quiz' || paused) return;
+  paused = true; cancelAnimationFrame(raf); audio.pause(); keys.clear(); pointer = null; bombPointerId = null; hideAnnouncement();
+  const renderFail = reason === 'render';
+  setModal(`<span class="small-caps">A MOMENT BETWEEN STARS</span><h2>${renderFail ? '게임을 멈췄어요' : '잠시, 숨 고르기'}</h2><p class="intro-copy">${renderFail ? '화면을 제대로 그리지 못했어요.<br>계속해도 다시 멈추면 출격 화면으로 나가 주세요.' : `${game.stage.name}<br>별들은 여기서 기다리고 있어요.`}</p><button class="primary" id="resume">계속 날아가기</button>${game.challenge?'<button class="secondary" id="pause-artifacts">현재 적용 유물</button>':''}<button class="secondary" id="restart">${game.challenge?'챌린지':'던전'} 처음부터 다시 시작</button><button class="secondary" id="return">출격 화면으로</button><p class="tiny-note">${game.challenge?'다시 시작하면 마도제국부터 시작하며 이번에 얻은 유물은 사라져요.':'다시 시작하면 현재 던전의 1스테이지를 생명·화력·점수 초기 상태로 플레이해요.'}</p>`);
+  if($('pause-artifacts'))$('pause-artifacts').onclick=()=>menus.runArtifacts(game,()=>{paused=false;pauseGame(reason);});
+  $('resume').onclick = resumeGame; $('restart').onclick = () => startGame(game.stageIndex); $('return').onclick = showSortie;
+}
+>>>>

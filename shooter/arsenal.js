@@ -40,7 +40,7 @@ export function cutBullets(g, x, y, radius, color = '#ffffff') {
   for (const b of g.bullets) {
     if (b.dead || Math.hypot(b.x - x, b.y - y) > radius) continue;
     b.dead = true; n++;
-    if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: (g.fxRandom() - .5) * 50, vy: -30 - g.fxRandom() * 40, age: 0, color: b.color || color, value: 10 });
+    g.turnToStar(b, b.color || color, (g.fxRandom() - .5) * 50, -30 - g.fxRandom() * 40);
   }
   if (n) { g.stats.cancelled += n; g.emit('cancel', { count: n }); }
   return n;
@@ -106,7 +106,7 @@ const WEAPONS = {
     }
     // Her guard: bullets in front of her are cut on every swing.
     const before = g.bullets.length; let cut = 0;
-    for (const b of g.bullets) if (!b.dead && b.y < p.y && Math.hypot(b.x - p.x, b.y - p.y) < reach * .6) { b.dead = true; cut++; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: (g.fxRandom() - .5) * 60, vy: -40, age: 0, color: '#cdb5ff', value: 10 }); }
+    for (const b of g.bullets) if (!b.dead && b.y < p.y && Math.hypot(b.x - p.x, b.y - p.y) < reach * .6) { b.dead = true; cut++; g.turnToStar(b, '#cdb5ff', (g.fxRandom() - .5) * 60, -40); }
     if (cut) { g.stats.cancelled += cut; g.emit('cancel', { count: cut }); }
     void before;
     g.shot(0, d * C.moon, 'moon', { vx: 0, vy: -470, r: 15 });
@@ -340,7 +340,7 @@ export function updateHeroBomb(g, dt) {
     if (q < 1) {
       for (const e of everyone(g)) if (!st.hit.has(e) && Math.abs(e.y - y) < 70 + e.r) { st.hit.add(e); bombHit(g, e, spec.sweep, '#ffb27e'); e.burnT = 1.6; e.burnTick = .2; g.fxExplosion(e.x, e.y, 90, '#ff9a55'); }
       const keep = [];
-      for (const b of g.bullets) { if (Math.abs(b.y - y) < 80) { b.dead = true; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -40, age: 0, color: '#ffb27e', value: 10 }); } else keep.push(b); }
+      for (const b of g.bullets) { if (Math.abs(b.y - y) >= 80) keep.push(b); else if (!b.dead) { b.dead = true; g.turnToStar(b, '#ffb27e', 0, -40); } }
       g.bullets = keep;
     }
     for (const e of everyone(g)) if (e.burnT > 0) { e.burnT -= dt; e.burnTick -= dt; if (e.burnTick <= 0) { e.burnTick += .2; bombHit(g, e, spec.burn, '#ffcf9a', false); g.fxSpark(e.x, e.y, '#ffb27e', 3, .8, -Math.PI / 2); } }
@@ -351,7 +351,7 @@ export function updateHeroBomb(g, dt) {
     if ((st.tick = (st.tick ?? 0) - dt) <= 0) {
       st.tick += .25;
       for (const e of everyone(g)) if (Math.abs(e.x - st.pillarX) < 60 + e.r) { bombHit(g, e, spec.pillar, '#fff1c8', false); g.fxSpark(e.x, e.y, '#fff7d8', 4, 1, -Math.PI / 2); }
-      for (const b of g.bullets) if (!b.dead && Math.abs(b.x - st.pillarX) < 64) { b.dead = true; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -30, age: 0, color: '#fff1c8', value: 10 }); }
+      for (const b of g.bullets) if (!b.dead && Math.abs(b.x - st.pillarX) < 64) { b.dead = true; g.turnToStar(b, '#fff1c8', 0, -30); }
     }
     if (!st.final && t >= 2.85) { st.final = true; g.flashScreen('#fffbe8', .6); g.shake(9); g.sfx('boom'); g.cancelBullets(true); for (const e of everyone(g)) bombHit(g, e, spec.finale, '#fff1c8'); }
   }
