@@ -599,7 +599,7 @@ export const EVENT_SPELLS = {
               g.sfx('tick');
               // …and comes back a little later as a blast on that spot.
               g.later(.7, () => {
-                zone(g, x, y, 36, { warn: .85, active: .22, color: '#c9b8ff', style: 'blast' });
+                zone(g, x, y, 36, { warn: .95, active: .22, color: '#c9b8ff', style: 'blast' });
               });
             });
 
