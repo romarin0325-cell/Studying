@@ -126,5 +126,25 @@ try {
     return out;
   });
   assert.deepEqual(same.off, []); assert.ok(same.trimmed >= 12, `only ${same.trimmed} effect pictures were trimmed`);
-  console.log(JSON.stringify({ checks: [`Drew ${result.count.cards} spell cards, ${result.count.sentinels} sentinels, ${result.count.rooms} rooms, ${result.count.weapons} weapons and ${result.count.ultimates} ultimates (${result.count.draws} frames) without an error`] }));
+  // The first bomb of a run must not build pictures mid-fight: the loading step plays one bomb
+  // off screen first. After that a real bomb of the same setup adds nothing new, and the warm-up
+  // leaves the renderer's own state as it found it.
+  const warm = await page.evaluate(async () => {
+    const { Game, renderer, art } = __combat, setup = { hero: 3, weapon: 0, stage: 2, height: renderer.height };
+    await art.ensureGameplay({ stage: setup.stage, hero: setup.hero, challenge: false });
+    const make = (seed, onEvent) => { const g = new Game({ ...setup, seed, onEvent }); g.costumeIndex = -1; return g; };
+    const pictures = () => [...renderer.tints.values()].reduce((n, m) => n + [...m.values()].reduce((k, x) => k + x.size, 0), 0) + renderer.fxBoxes.size;
+    const state = () => JSON.stringify(['trail', 'trailClock', 'hurt', 'warnBanner', 'cutin', 'declareCut', 'breakFx', 'spellFade', 'spellKey', 'spellBaked', 'slowFrames'].map(k => renderer[k])) + [...renderer.faults.keys()];
+    renderer.tints.clear(); renderer.fxBoxes.clear(); // earlier checks drew every bomb already
+    renderer.trail.push({ x: 1, y: 2, tilt: 0 }); renderer.hurt = .5; const before = state();
+    const drawn = renderer.prewarm(onEvent => make(7, onEvent)), after = state(), warmed = pictures();
+    renderer.trail.length = 0; renderer.hurt = 0;
+    const g = make(99, e => renderer.feedback(e.type, e));
+    for (let i = 0; i < 300 && g.phase === 'intro'; i++) g.update(1 / 60);
+    g.bombs = 1; g.player.invincible = 9; g.bomb();
+    for (let i = 0; i < 150; i++) { g.player.invincible = 9; g.update(1 / 60); renderer.render(g, 1 / 60); }
+    return { drawn, same: before === after, added: pictures() - warmed };
+  });
+  assert.ok(warm.drawn >= 4, `warm-up drew ${warm.drawn} frames`); assert.ok(warm.same, 'warm-up changed the renderer state'); assert.equal(warm.added, 0, 'the first real bomb still built pictures');
+  console.log(JSON.stringify({ checks: ['A warm-up bomb before the run left nothing for the first real bomb to build', `Drew ${result.count.cards} spell cards, ${result.count.sentinels} sentinels, ${result.count.rooms} rooms, ${result.count.weapons} weapons and ${result.count.ultimates} ultimates (${result.count.draws} frames) without an error`] }));
 } finally { await browser.close(); }

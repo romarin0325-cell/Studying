@@ -4101,6 +4101,27 @@ class Renderer {
     if (type === 'spellBreak') this.breakFx = { t: 0, bonus: event.bonus || 0, failed: !!event.failed, timeout: !!event.timeout };
     if (type === 'stage') { this.spellFade = 0; this.trail.length = 0; }
   }
+  // The first bomb of a run draws pictures nothing has drawn yet: the hero's cut-in at full
+  // size, tinted effect art, trimmed copies. Making them then froze that frame for a tenth of
+  // a second on phones. So while the loading screen is still up, a throwaway game of the same
+  // setup fires one bomb and it is drawn here. Everything drawing changes on the renderer is
+  // put back afterwards, and the first real frame paints over the whole canvas.
+  prewarm(makeGame) {
+    const keep = { trail: [...this.trail], trailClock: this.trailClock, hurt: this.hurt, warnBanner: this.warnBanner, cutin: this.cutin, declareCut: this.declareCut, breakFx: this.breakFx, spellFade: this.spellFade, spellKey: this.spellKey, spellBaked: this.spellBaked, slowFrames: this.slowFrames, faults: new Map(this.faults) };
+    let drawn = 0;
+    try {
+      // Copying the canvas out makes the browser really paint each warm-up frame instead of
+      // dropping it unseen, so pictures are decoded and scaled now. No pixels are read back.
+      const flush = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
+      const g = makeGame(event => { if (event.type === 'bomb') this.feedback('bomb', event); });
+      for (let i = 0; i < 300 && g.phase === 'intro'; i++) g.update(1 / 60);
+      g.bombs = Math.max(1, g.bombs); g.player.invincible = 9;
+      if (g.bomb()) for (let i = 0; i < 240 && (g.bombTime > 0 || this.cutin); i++) { g.player.invincible = 9; g.update(1 / 60); if (i % 15 === 0) { this.render(g, .25); flush.drawImage(this.canvas, 0, 0, 1, 1); drawn++; } }
+    } catch { /* a warm-up that fails only means the first bomb pays the cost, as before */ }
+    Object.assign(this, keep, { trail: this.trail });
+    this.trail.length = 0; this.trail.push(...keep.trail);
+    return drawn;
+  }
   observeFrame(dt) {
     this.slowFrames = dt > .026 ? this.slowFrames + 1 : Math.max(0, this.slowFrames - .3);
     if (this.slowFrames > 75 && this.quality) { this.quality = 0; this.resize(); }
@@ -6301,7 +6322,9 @@ async function startGame(stage = chosenStage, randomResolved = false) {
   cancelAnimationFrame(raf); closeModal(); hideAnnouncement(); audio.start();
   screen.hidden = true; hud.hidden = false; world.style.display = 'block'; renderer.resize();
   paused = false; keys.clear(); pointer = null; accumulator = 0; last = 0; frameSamples = []; startingStage = stage;
-  game = new Game({ hero: chosenHero, weapon: chosenWeapon, stage, challenge:chosenChallenge, artifacts:profile.equipped.filter(id=>profile.owned.includes(id)), height: renderer.height, mode: difficulty, seed: 1471 + ++runCount, onEvent: handleEvent });
+  const setup = { hero: chosenHero, weapon: chosenWeapon, stage, challenge:chosenChallenge, artifacts:profile.equipped.filter(id=>profile.owned.includes(id)), height: renderer.height, mode: difficulty };
+  renderer.prewarm(onEvent => { const g = new Game({ ...setup, seed: 7, onEvent }); g.costumeIndex = costumeIndex(chosenHero); return g; });
+  game = new Game({ ...setup, seed: 1471 + ++runCount, onEvent: handleEvent });
   game.costumeIndex=costumeIndex(chosenHero);
   $('run-artifacts').hidden=!game.challenge;
   $('weapon-label').textContent = HEROES[chosenHero].weapons[chosenWeapon].name;

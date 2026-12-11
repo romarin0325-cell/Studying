@@ -160,7 +160,9 @@ async function startGame(stage = chosenStage, randomResolved = false) {
   cancelAnimationFrame(raf); closeModal(); hideAnnouncement(); audio.start();
   screen.hidden = true; hud.hidden = false; world.style.display = 'block'; renderer.resize();
   paused = false; keys.clear(); pointer = null; accumulator = 0; last = 0; frameSamples = []; startingStage = stage;
-  game = new Game({ hero: chosenHero, weapon: chosenWeapon, stage, challenge:chosenChallenge, artifacts:profile.equipped.filter(id=>profile.owned.includes(id)), height: renderer.height, mode: difficulty, seed: 1471 + ++runCount, onEvent: handleEvent });
+  const setup = { hero: chosenHero, weapon: chosenWeapon, stage, challenge:chosenChallenge, artifacts:profile.equipped.filter(id=>profile.owned.includes(id)), height: renderer.height, mode: difficulty };
+  renderer.prewarm(onEvent => { const g = new Game({ ...setup, seed: 7, onEvent }); g.costumeIndex = costumeIndex(chosenHero); return g; });
+  game = new Game({ ...setup, seed: 1471 + ++runCount, onEvent: handleEvent });
   game.costumeIndex=costumeIndex(chosenHero);
   $('run-artifacts').hidden=!game.challenge;
   $('weapon-label').textContent = HEROES[chosenHero].weapons[chosenWeapon].name;
