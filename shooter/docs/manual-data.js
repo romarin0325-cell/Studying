@@ -2,17 +2,17 @@
 export const MANUAL_BALANCE = {
   "schema": 1,
   "sources": {
-    "engine.js": "9d9b30dbe82bce76e45b53f105b324b96f314040cd246071324bbb318cb13a94",
-    "arsenal.js": "0269c8eadbe47f1ca375bc427c701c76de2a8f43bf353e27732200d12fa4cc62",
+    "engine.js": "96632903b1526de532df73117a940c019af006413035075b8aa9ce717eb29667",
+    "arsenal.js": "8aba5f32cfe613b2c1f17f0a8cd2a9b0cc8a0968518848ee08c47cb68ce234a4",
     "traits.js": "36ad631105d58da38f674d8f8e6a67fb20de8fddc29940eadba88fc2cae16a15",
     "danmaku.js": "0c029f648efc3665654d386b7c32420c97d018f681179f9f8220a28bd71560f7",
-    "waves.js": "3af89a79ccce51878cbf126e7e7975aa4dae86437ee9fe9f5b0c246b53ee4453",
+    "waves.js": "9e31cb701b09b5a787ca26d9f71b7f1dcd9a3bff64b3982380e5630b044716fe",
     "spells.js": "8277f444e2b086d6efcb1d5630eb924a0f3aac91f378b15f9bc88c974b33cdab",
     "spells-event.js": "4704a3cbf26e95618316d9a95e7697960cc30754253b93477d288c187d7bac14",
-    "content.js": "0ac93db93c438ee25ecc1ea227dce6d269d8d06b3e18bbbfbc2091675dd0c7c7",
+    "content.js": "fd750e04187dbc2ea0d7e31ad313bfd664d022d5cc4361b0eab1f6f3eb51beaa",
     "meta.js": "db32976eb6fc23eb80672e851440469ffe036174ff8c6f50fb254edf2b7c7e05",
     "docs/generate-manual.mjs": "f0175a5904846c43cabf0dbf625de3f4b286d72dc1084fd9dd61c016a113d136",
-    "docs/manual-content.js": "746b263d6da374f62bb7de7633d6bbef0900569f6c374805c521192a21734feb"
+    "docs/manual-content.js": "5141dc5aa2d2dc95ab32021c86f2fb0f94454c229369fb05a02f09a67a236d22"
   },
   "fixture": {
     "hz": 60,
@@ -562,13 +562,13 @@ export const MANUAL_BALANCE = {
       ],
       "weapons": [
         {
-          "id": "rewind",
+          "id": "stillhand",
           "dps": {
-            "1": 224.8,
-            "3": 314.8,
-            "5": 404.7
+            "1": 307.5,
+            "3": 430.5,
+            "5": 553.5
           },
-          "closeDps": 311.5
+          "closeDps": 172.2
         },
         {
           "id": "orbit",
@@ -582,7 +582,7 @@ export const MANUAL_BALANCE = {
       ],
       "bomb": {
         "damage": 300,
-        "transformedDamage": 8211,
+        "transformedDamage": 17430,
         "duration": 10,
         "invincibility": 2
       }

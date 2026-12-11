@@ -108,7 +108,7 @@ test('verdant dew removes one required P and adds five percent attack for standa
 });
 
 test('projectile weapons use their table coefficient at every power, with one fixed cadence',()=>{
-  for(const [hero,weapon,coefficient,period] of [[1,0,C.dagger,.1],[2,1,C.lance,.5],[4,0,C.frost,.19],[5,0,C.glass,.23],[6,0,C.nightmoon,.5],[8,0,C.rewind,.3]])
+  for(const [hero,weapon,coefficient,period] of [[1,0,C.dagger,.1],[2,1,C.lance,.5],[4,0,C.frost,.19],[5,0,C.glass,.23],[6,0,C.nightmoon,.5],[8,0,C.stillhand,.15]])
   for(const power of [1,2,3,4,5]){const g=game({hero,weapon});g.power=power;g.player.fire=0;g.fire(.001);near(g.player.fire,period);
    if(hero===2){assert.equal(g.shots.length,0,'the flame sword winds up first');tick(g,.15);}
    near(g.shots[0].damage,(10+power*2.5)*(hero===2?1.1:1)*coefficient);}

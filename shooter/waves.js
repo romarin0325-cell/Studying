@@ -161,6 +161,7 @@ const FIRE = {
 
 export function stepEnemy(g, e, dt) {
   if (e.sleep > 0) { e.sleep = Math.max(0, e.sleep - dt); return; }
+  if (e.halt > 0) { e.halt = Math.max(0, e.halt - dt); return; } // caught by a stopped second hand
   (MOVES[e.move] || MOVES.fall)(g, e, dt);
   const live = ['wave', 'boss'].includes(g.phase);
   if (e.special === 3 && e.y > 35 && live) {

@@ -22,8 +22,8 @@ export const WEAPON_COEF = {
   nightstar: .94, seed: .89, field: .69,
   promise: 2.035,
   haven: 1.9, havenField: 2.2,
-  rewind: 1.42,
-  darkglass: 3.91
+  stillhand: 4.1,
+  darkglass: 8.3
 };
 const C = WEAPON_COEF;
 
@@ -193,13 +193,44 @@ const WEAPONS = {
     for (const side of [-1, 1]) g.shot(side * .12, d * C.promise, 'promise', { x: p.x + side * 20, homing: true, speed: 620, r: 10, wave: side * 2.4, echo: true, echoRadius: g.power === 5 ? 96 : 80 });
   },
   haven(g, p, d) { p.fire = .42; g.shot(0, d * C.haven, 'promise', { r: 16, homing: true, speed: 560, zone: true, zoneDamage: d * C.havenField, zoneRadius: g.power === 5 ? 110 : 100, fuse: 1, zoneKind: 'haven' }); },
-  // Clock hands fly out, stop for a tick, then run back through everything.
-  rewind(g, p, d) {
-    p.fire = .3;
-    for (const side of [-1, 1]) g.shot(side * .05, d * C.rewind, 'timehand', { x: p.x + side * 12, pierce: true, r: 11, speed: 1250, rewind: .5, brake: .14 });
+  // Stopped second hands: each hand flies a short way and freezes in the air.
+  // Every STILL_BEAT seconds the clock ticks and every frozen hand runs forward
+  // at once. Moving paints a wall, standing still stacks a column; a frozen
+  // hand also stops the first enemy bullet that touches it.
+  stillhand(g, p, d, ws) {
+    p.fire = .15; ws.k = (ws.k || 0) + 1;
+    const side = ws.k % 2 ? 1 : -1, reach = 30 + (ws.k % 5) * 30;
+    g.shot(0, d * C.stillhand, 'timehand', { x: p.x + side * 9, r: 11, pierce: true, speed: 1150, stopY: Math.max(24, p.y - 26 - reach), guard: 1, life: 99 });
+    return 'quiet';
   },
   orbit(g, p) { p.fire = .12; return false; }
 };
+
+export const STILL_BEAT = 3, STILL_HALT = .6;
+function tickStillHands(g, ws, dt) {
+  const held = g.shots.filter(s => s.frozen);
+  for (const s of held) {
+    // An ordinary enemy that walks into a stopped hand stops too, for a moment.
+    for (const e of g.enemies) {
+      if (e.hp <= 0 || e.boss || e.miniboss || (e.haltCd || 0) > g.totalTime || Math.hypot(e.x - s.x, e.y - s.y) > s.r + e.r) continue;
+      e.halt = STILL_HALT; e.haltCd = g.totalTime + 2.5; g.fxRing(e.x, e.y, '#f6c2f2', e.r + 10, .3, 2);
+    }
+    if (!(s.guard > 0)) continue;
+    for (const b of g.bullets) {
+      if (b.dead) continue;
+      const dx = b.x - s.x, dy = b.y - s.y, r = s.r + (b.r || 4);
+      if (dx * dx + dy * dy > r * r) continue;
+      b.dead = true; s.guard--; g.turnToStar(b, '#f6c2f2', 0, -30); g.stats.cancelled++; g.emit('cancel', { count: 1 });
+      break;
+    }
+  }
+  ws.beat = (ws.beat ?? STILL_BEAT / 2) - dt; // the first tick comes sooner
+  if (ws.beat > 0) return;
+  ws.beat += STILL_BEAT;
+  if (!held.length) return;
+  for (const s of held) { s.frozen = false; s.released = true; s.hit = new Set(); s.vx = 0; s.vy = -1350; s.life = 1.4; }
+  g.fxRing(g.player.x, g.player.y - 40, '#f6c2f2', 46, .3, 3); g.sfx('tick'); g.emit('shot', { weapon: 'stillhand' });
+}
 
 export function fireWeapon(g, dt) {
   const p = g.player, ws = g.ws;
@@ -209,6 +240,7 @@ export function fireWeapon(g, dt) {
     ws.ward = Math.max(0, (ws.ward || 0) - dt); ws.wardCd = (ws.wardCd ?? 1) - dt;
     if (ws.wardCd <= 0) { ws.wardCd = 2.2; ws.ward = .45; ws.wardRadius = 72 + g.power * 4; g.effect('ward', { x: p.x, y: p.y, radius: ws.wardRadius, life: .45, color: '#ffe9b0', follow: p }); g.emit('ward'); }
   }
+  if (g.weapon === 'stillhand') tickStillHands(g, ws, dt);
   p.fire -= dt; if (p.fire > 0) return;
   const d = weaponDamageBase(g);
   if (g.heroIndex === 8 && g.usesHeroBomb && g.bombTime > 0 && g.bombKind === 'hero') {
