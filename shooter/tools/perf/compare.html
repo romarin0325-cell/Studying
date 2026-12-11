@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Astral Bloom renderer comparison</title>
+<style>html,body{margin:0;background:#080e1c;width:100%;height:100%;overflow:hidden}canvas{position:absolute;inset:0;display:block;width:100%;height:100%}</style>
+<canvas id="left"></canvas><canvas id="right"></canvas>
+<script type="module">
+// Draws the same scenario with two renderer versions side by side (each with its own engine copy,
+// same seed, same input) and compares the pixels of chosen frames (tools/perf/compare.mjs drives it).
+//   ?a=<folder> ?b=<folder> ?scenario=<name> ?hero=<n> ?snaps=60,120,...  ?quality=1|0
+const params = new URLSearchParams(location.search);
+const scenario = params.get('scenario') || 'wave', snaps = (params.get('snaps') || '60,120,180').split(',').map(Number), quality = Number(params.get('quality') ?? 1);
+const load = src => Promise.all([import(`${src}/engine.js`), import(`${src}/render.js`), import(`${src}/content.js`)]);
+const [A, B, { scenarios }] = await Promise.all([load(params.get('a')), load(params.get('b')), import('./scenarios.js')]);
+const release = await fetch(params.get('dist') || '../../dist/AstralBloom.html').then(r => r.text());
+globalThis.ASTRAL_EMBEDDED_ASSETS = JSON.parse(release.match(/globalThis\.ASTRAL_EMBEDDED_ASSETS=(\{.*?\});\n/)[1]); globalThis.ASTRAL_ASSET_ROOT = 'assets';
+const spec = scenarios(A[2].LIMITS)[scenario], hero = Number(params.get('hero') ?? spec.hero);
+const side = async ([{ Game }, { Renderer, loadArt }], id) => {
+  const art = await loadArt(); await art.ensureGameplay({ stage: spec.stage, hero, challenge: false });
+  const canvas = document.getElementById(id), renderer = new Renderer(canvas, art);
+  if (!quality) { renderer.quality = 0; renderer.resize(); }
+  const g = new Game({ hero, weapon: 0, stage: spec.stage, height: renderer.height, seed: 41, artifacts: spec.artifacts || [] });
+  spec.setup(g); return { g, renderer, ctx: canvas.getContext('2d'), canvas };
+};
+const sides = [await side(A, 'left'), await side(B, 'right')], DT = 1 / 60, out = [];
+for (let i = 0; i <= Math.max(...snaps); i++) {
+  for (const { g, renderer } of sides) {
+    g.move(225 + Math.sin(i / 70) * 150, g.height * .72 + Math.sin(i / 35) * 90);
+    g.player.invincible = Math.max(g.player.invincible, 2); g.player.lives = 9;
+    spec.each?.(g, i); g.update(DT); renderer.render(g, DT);
+  }
+  if (!snaps.includes(i)) continue;
+  const [p, q] = sides.map(s => s.ctx.getImageData(0, 0, s.canvas.width, s.canvas.height).data);
+  let over2 = 0, over8 = 0, max = 0, sum = 0;
+  for (let k = 0; k < p.length; k += 4) {
+    const d = Math.max(Math.abs(p[k] - q[k]), Math.abs(p[k + 1] - q[k + 1]), Math.abs(p[k + 2] - q[k + 2]));
+    if (d > 2) over2++; if (d > 8) over8++; if (d > max) max = d; sum += d;
+  }
+  const pixels = p.length / 4;
+  out.push({ frame: i, same: sides[0].g.bullets.length === sides[1].g.bullets.length && sides[0].g.score === sides[1].g.score,
+    over2: over2 / pixels, over8: over8 / pixels, max, mean: sum / pixels, a: sides[0].canvas.toDataURL('image/png'), b: sides[1].canvas.toDataURL('image/png') });
+}
+globalThis.compareResult = { scenario, canvas: [sides[0].canvas.width, sides[0].canvas.height], frames: out, faults: sides.map(s => [...s.renderer.faults.keys()]) };
+</script>

@@ -160,7 +160,9 @@ async function startGame(stage = chosenStage, randomResolved = false) {
   cancelAnimationFrame(raf); closeModal(); hideAnnouncement(); audio.start();
   screen.hidden = true; hud.hidden = false; world.style.display = 'block'; renderer.resize();
   paused = false; keys.clear(); pointer = null; accumulator = 0; last = 0; frameSamples = []; startingStage = stage;
-  game = new Game({ hero: chosenHero, weapon: chosenWeapon, stage, challenge:chosenChallenge, artifacts:profile.equipped.filter(id=>profile.owned.includes(id)), height: renderer.height, mode: difficulty, seed: 1471 + ++runCount, onEvent: handleEvent });
+  const setup = { hero: chosenHero, weapon: chosenWeapon, stage, challenge:chosenChallenge, artifacts:profile.equipped.filter(id=>profile.owned.includes(id)), height: renderer.height, mode: difficulty };
+  renderer.prewarm(onEvent => { const g = new Game({ ...setup, seed: 7, onEvent }); g.costumeIndex = costumeIndex(chosenHero); return g; });
+  game = new Game({ ...setup, seed: 1471 + ++runCount, onEvent: handleEvent });
   game.costumeIndex=costumeIndex(chosenHero);
   $('run-artifacts').hidden=!game.challenge;
   $('weapon-label').textContent = HEROES[chosenHero].weapons[chosenWeapon].name;
@@ -203,34 +205,40 @@ function buzz(event) {
   const pattern = event.type === 'kill' && (event.elite || event.miniboss) ? [18] : BUZZ[event.type];
   if (pattern && audio.enabled && typeof navigator.vibrate === 'function') try { navigator.vibrate(pattern); } catch {}
 }
+// The HUD is refreshed about 12 times a second. Writing a value that has not changed still makes
+// the browser redo style and layout, so each write first checks the value on the page.
+const setText = (id, value) => { const el = $(id); if (el.textContent !== value) el.textContent = value; return el; };
+const setProp = (id, key, value) => { const el = $(id); if (el[key] !== value) el[key] = value; return el; };
+const setStyle = (id, key, value) => { const style = $(id).style; if (style[key] !== value) style[key] = value; };
+const setClass = (el, name, on) => { if (el.classList.contains(name) !== on) el.classList.toggle(name, on); };
 function renderHud() {
   if (!game) return;
-  $('bomb-label').textContent=bombDetails(game.heroIndex,true).bomb;
-  $('score').textContent = String(Math.round(game.score)).padStart(6, '0');
+  setText('bomb-label', bombDetails(game.heroIndex,true).bomb);
+  setText('score', String(Math.round(game.score)).padStart(6, '0'));
   const lives = `${game.player.lives}/${game.maxLife}`; if ($('lives').dataset.value !== lives) { $('lives').dataset.value = lives; $('lives').innerHTML = Array.from({ length: game.maxLife }, (_, i) => `<span class="${i < game.player.lives ? '' : 'empty'}"></span>`).join(''); $('lives').setAttribute('aria-label', `생명 ${lives}`); }
   const power = String(game.power); if ($('power').dataset.value !== power) { $('power').dataset.value = power; $('power').innerHTML = Array.from({ length: 5 }, (_, i) => `<i class="${i < game.power ? 'on' : ''}"></i>`).join(''); }
-  $('barrier-status').hidden = !game.player.barrier;
-  $('barrier-status').textContent = game.player.barrier ? '◇ 보호막' : '';
+  setProp('barrier-status', 'hidden', !game.player.barrier);
+  setText('barrier-status', game.player.barrier ? '◇ 보호막' : '');
   const holding = game.phase === 'wave' && game.room === 0 && game.time >= game.stage.duration && game.enemies.some(e => e.hp > 0 && !e.boss && (e.elite || e.miniboss));
-  $('hold-note').hidden = !holding;
-  $('bomb-count').textContent = String(game.bombs); $('bomb').disabled = game.bombTime > 0 || (game.bombs <= 0 && !(game.artifacts.has('mask')&&game.player.lives>1&&game.maskUses<3)) || !['wave', 'boss', 'warning'].includes(game.phase);
-  $('combo-hud').style.opacity = game.combo > 1 ? '1' : '0'; $('combo').textContent = `${game.combo} COMBO`; $('multiplier').textContent = `SCORE ×${game.multiplier}`;
-  $('combo-meter').style.transform = `scaleX(${Math.max(0, game.comboTime / game.comboDuration)})`;
+  setProp('hold-note', 'hidden', !holding);
+  setText('bomb-count', String(game.bombs)); setProp('bomb', 'disabled', game.bombTime > 0 || (game.bombs <= 0 && !(game.artifacts.has('mask')&&game.player.lives>1&&game.maskUses<3)) || !['wave', 'boss', 'warning'].includes(game.phase));
+  setStyle('combo-hud', 'opacity', game.combo > 1 ? '1' : '0'); setText('combo', `${game.combo} COMBO`); setText('multiplier', `SCORE ×${game.multiplier}`);
+  setStyle('combo-meter', 'transform', `scaleX(${Math.max(0, game.comboTime / game.comboDuration)})`);
   const bossVisible = ['warning', 'boss'].includes(game.phase) && game.boss;
   const card = bossVisible ? game.stageSpells?.[Math.max(0, game.bossPattern)] : null;
-  $('pattern-name').textContent = bossVisible ? (card?.name || game.stage.pattern[Math.max(0, game.bossPattern)]) : '';
-  $('spell-sign').textContent = card?.sign || '';
-  $('boss-hud').hidden = !bossVisible;
+  setText('pattern-name', bossVisible ? (card?.name || game.stage.pattern[Math.max(0, game.bossPattern)]) : '');
+  setText('spell-sign', card?.sign || '');
+  setProp('boss-hud', 'hidden', !bossVisible);
   if (bossVisible) {
     const b = game.boss, total = game.stageSpells?.length || 3, left = Math.max(0, total - Math.max(0, game.bossPattern) - 1);
     const limit = card?.time ?? 40, remaining = b.card >= 0 ? Math.max(0, limit - (b.started ? b.cardTime : 0)) : limit;
-    $('boss-name').textContent = game.stage.boss; $('boss-stars').textContent = '★'.repeat(left);
-    const timer = $('boss-phase'); timer.textContent = remaining.toFixed(remaining < 10 ? 1 : 0).padStart(2, '0'); timer.classList.toggle('urgent', b.card >= 0 && remaining < 10);
-    $('boss-health').style.width = `${Math.max(0, b.hp / b.maxHp) * 100}%`;
+    setText('boss-name', game.stage.boss); setText('boss-stars', '★'.repeat(left));
+    const timer = setText('boss-phase', remaining.toFixed(remaining < 10 ? 1 : 0).padStart(2, '0')); setClass(timer, 'urgent', b.card >= 0 && remaining < 10);
+    setStyle('boss-health', 'width', `${Math.max(0, b.hp / b.maxHp) * 100}%`);
     const bonus = $('spell-bonus');
-    if (b.card < 0) bonus.textContent = '';
-    else if (b.spellFailed) { bonus.textContent = 'BONUS FAILED'; bonus.classList.add('failed'); }
-    else { bonus.textContent = `BONUS ${(Math.round((4000 + game.stageIndex * 700 + remaining * 160) / 10) * 10).toLocaleString()}`; bonus.classList.remove('failed'); }
+    if (b.card < 0) setText('spell-bonus', '');
+    else if (b.spellFailed) { setText('spell-bonus', 'BONUS FAILED'); setClass(bonus, 'failed', true); }
+    else { setText('spell-bonus', `BONUS ${(Math.round((4000 + game.stageIndex * 700 + remaining * 160) / 10) * 10).toLocaleString()}`); setClass(bonus, 'failed', false); }
   }
 }
 const BLIND_LIMIT = 3;
