@@ -2,7 +2,7 @@ import { HEROES, STAGES, DUNGEONS, LIMITS, clamp } from './content.js';
 import { COLLECTIBLE_ARTIFACTS, DIFFICULTIES, loadoutStats } from './meta.js';
 import { TAU, shoot, aimAt, stepBullet, stepLaser, laserSegment, laserHitWidth, pointSegmentDistance } from './danmaku.js';
 import { fireWeapon, startHeroBomb, updateHeroBomb, BOMB_SPECS, weaponDamageBase, cutBullets } from './arsenal.js';
-import { newTrait, traitRoom, traitKill, traitStrike, traitGraze, traitPickup, traitHurt, traitTick } from './traits.js';
+import { newTrait, traitRoom, traitKill, traitStrike, traitGraze, traitPickup, traitHurt, traitTick, traitRewind } from './traits.js';
 import { roomPlan, spawnFormation, stepEnemy, enemyDeath, ENEMY_SCORE } from './waves.js';
 import { SPELLS, SENTINEL_SPELLS, bossCardHp, SPELL_TIME } from './spells.js';
 
@@ -336,6 +336,7 @@ export class Game {
   }
   hitPlayer() {
     const p = this.player; if (p.invincible > 0 || this.finished || !['wave', 'boss'].includes(this.phase)) return false;
+    if (traitRewind(this)) return true; // undone, so it costs neither a life nor the card bonus
     if (this.boss && this.phase === 'boss') this.failCard('hit');
     if (p.barrier) {
       p.barrier = false; p.invincible = this.artifacts.has('cloak') ? 4 : 2.5;

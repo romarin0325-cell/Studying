@@ -636,6 +636,15 @@ export class Renderer {
     // Fast moves leave afterimages: speed you can see.
     const ghost = this.silhouette(image, color);
     if (ghost) { c.globalCompositeOperation = 'lighter'; for (let i = this.trail.length - 1; i >= 2; i--) { const q = this.trail[i]; if (Math.hypot(q.x - p.x, q.y - p.y) < 14) continue; this.sprite(ghost, q.x, q.y, size, q.tilt, 1, .2 * (1 - i / 7)); } c.globalCompositeOperation = 'source-over'; }
+    // Time Magician: where a blow would send her back, and the path she runs back along.
+    const tr = g.trait;
+    if (g.heroIndex === 8 && tr && ['wave', 'boss'].includes(g.phase)) {
+      const pink = this.silhouette(image, '#efa5ed');
+      c.globalCompositeOperation = 'lighter';
+      if (tr.slide) { const n = tr.slide.path.length - 1, k = Math.min(1, tr.slide.age / .3); for (let i = 1; i <= 5; i++) { const at = tr.slide.path[Math.round(Math.max(0, k - i * .07) * n)]; this.sprite(pink, at.x, at.y, size, 0, 1, .32 * (1 - i / 6)); } }
+      else if (!tr.rewindUsed && tr.trail.length) { const q = tr.trail[0]; if (Math.hypot(q.x - p.x, q.y - p.y) > 10) this.sprite(pink, q.x, q.y, size, 0, 1, .2 + Math.sin(t * 4) * .06); }
+      c.globalCompositeOperation = 'source-over';
+    }
     if (g.artifacts.has('leaf')) this.sprite(this.art.companions[3], p.x + 44, p.y - 22 + Math.sin(t * 2) * 8, 40);
     if (g.artifacts.has('mirror')) this.sprite(this.art.darkFairy, p.x - 44, p.y - 22 - Math.sin(t * 2) * 8, 40);
     c.save(); c.translate(p.x, p.y); c.globalAlpha = .3; c.strokeStyle = color; c.lineWidth = 1.5;
@@ -747,7 +756,7 @@ export class Renderer {
   }
   // `under` draws effects that belong below the player (fields and pillars), the rest above.
   drawEffect(f, g, t, under) {
-    const UNDER = { pillar: 1, blanket: 1, phoenix: 1, midnightclock: 1, eclipse: 1, constellation: 1, infinity: 1, detonation: 1, ward: 1 };
+    const UNDER = { rewind: 1, pillar: 1, blanket: 1, phoenix: 1, midnightclock: 1, eclipse: 1, constellation: 1, infinity: 1, detonation: 1, ward: 1 };
     if (!!UNDER[f.type] !== under) return;
     const c = this.c, q = clamp(f.age / f.life, 0, 1), x = f.follow ? f.follow.x : f.x, y = f.follow ? f.follow.y : f.y, h = this.height, col = f.color || '#ffffff';
     const fade = Math.min(1, f.age / .2) * Math.min(1, (f.life - f.age) / .3);
@@ -790,6 +799,17 @@ export class Renderer {
       case 'ward': {
         c.translate(x, y); c.globalCompositeOperation = 'lighter'; const r = f.radius * (.4 + .6 * ease(q)); c.globalAlpha = 1 - q; c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke();
         for (let i = 0; i < 8; i++) { c.rotate(TAU / 8); c.fillStyle = '#fff3d6'; c.beginPath(); c.ellipse(0, -r, 4, 9, 0, 0, TAU); c.fill(); } break;
+      }
+      case 'rewind': {
+        // A pink clock face whose hands run backwards over the spot she returns to.
+        c.globalCompositeOperation = 'lighter';
+        if (f.path?.length > 1) { c.globalAlpha = .5 * (1 - q); c.strokeStyle = col; c.lineWidth = 3; c.lineCap = 'round'; c.setLineDash([2, 7]); c.beginPath(); f.path.forEach((a, i) => i ? c.lineTo(a.x, a.y) : c.moveTo(a.x, a.y)); c.stroke(); c.setLineDash([]); }
+        const face = this.tint('clockwork', col, 512), r = f.radius * (.7 + .3 * ease(Math.min(1, q * 3)));
+        c.translate(x, y); c.globalAlpha = fade * .85; c.rotate(-q * TAU * 1.5);
+        if (face) this.fxDraw('clockwork', face, -r * 1.3, -r * 1.3, r * 2.6, r * 2.6);
+        c.strokeStyle = '#ffffff'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -r * .62); c.stroke();
+        c.rotate(-q * TAU * 4); c.lineWidth = 2.5; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -r * .85); c.stroke();
+        this.glowAt(col, 0, 0, r * 1.2, fade * .6); break;
       }
       case 'clockmark': { c.translate(x, y); c.globalAlpha = 1 - q; c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, f.radius * (.5 + q * .5), 0, TAU); c.stroke(); c.rotate(q * TAU); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -f.radius * .5); c.stroke(); break; }
       case 'detonation': {

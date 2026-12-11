@@ -654,8 +654,8 @@
    "color": "#efa5ed",
    "hidden": true,
    "trait": {
-    "name": "멈춘 초침",
-    "text": "탄을 아슬아슬하게 피하면 시간이 잠깐 멈춰요. 8초마다 한 번이에요."
+    "name": "되감기",
+    "text": "맞는 순간 2초 전 자리로 되돌아가 생명을 지켜요. 방마다 한 번, 돌아갈 자리는 분홍 잔상으로 보여요."
    },
    "bombName": "다크신데렐라",
    "bombText": "약한 전체 공격 뒤 10초간 검은 유리탄을 쏘는 모습으로 변해요. 무적은 처음 2초예요.",
@@ -692,10 +692,10 @@
      "crowd": 567,
      "firstHit": 1.53,
      "battle": {
-      "dps": 354.9,
-      "hits": 1.33,
-      "graze": 60.4,
-      "cancelled": 10.3
+      "dps": 328.4,
+      "hits": 0.13,
+      "graze": 58.5,
+      "cancelled": 0
      }
     },
     {
@@ -717,10 +717,10 @@
      "crowd": 0,
      "firstHit": null,
      "battle": {
-      "dps": 205.7,
-      "hits": 0.93,
-      "graze": 45.2,
-      "cancelled": 545.1
+      "dps": 200.5,
+      "hits": 0.27,
+      "graze": 60.3,
+      "cancelled": 530.9
      }
     }
    ]
