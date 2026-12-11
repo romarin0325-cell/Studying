@@ -1,0 +1,34 @@
+=== engine.js
+<<<<
+    if (enemy.hp <= 0 || enemy.spawnInvincible > 0 || (enemy.boss && this.phase !== 'boss')) return 0;
+    if (enemy.invuln > 0) { if (this.fxRandom() < .15) this.fxSpark(x, y, '#c8d6ff', 1, .6); return 0; }
+====
+    if (enemy.hp <= 0 || enemy.spawnInvincible > 0 || (enemy.boss && this.phase !== 'boss')) return 0;
+    if (enemy.boss && enemy.startFrame !== undefined && enemy.startFrame === this.updateFrame) return 0;
+    if (enemy.invuln > 0) { if (this.fxRandom() < .15) this.fxSpark(x, y, '#c8d6ff', 1, .6); return 0; }
+>>>>
+
+=== engine.js
+<<<<
+    b.invuln = 1.7; b.startAt = this.bossClock + 1.5; b.started = false;
+====
+    b.invuln = Infinity; b.startAt = this.bossClock + 1.5; b.started = false; b.startFrame = -1;
+>>>>
+
+=== engine.js
+<<<<
+      b.started = true; b.cardTime = 0; b.invuln = 0; spell.start?.(this, b, b.cardState);
+====
+      b.started = true; b.cardTime = 0; b.invuln = 0; b.startFrame = this.updateFrame; spell.start?.(this, b, b.cardState);
+>>>>
+
+=== engine.js
+<<<<
+  update(dt) {
+    if (this.finished || this.phase === 'quiz' || dt <= 0) return;
+    dt = Math.min(dt, .05); this.realTime += dt;
+====
+  update(dt) {
+    if (this.finished || this.phase === 'quiz' || dt <= 0) return;
+    dt = Math.min(dt, .05); this.realTime += dt; this.updateFrame = (this.updateFrame || 0) + 1;
+>>>>

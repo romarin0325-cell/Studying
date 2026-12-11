@@ -1,0 +1,52 @@
+=== engine.js
+<<<<
+  damage(enemy, amount, x, y, kind = 'attack', opts = {}) {
+    if (enemy.hp <= 0 || enemy.spawnInvincible > 0 || (enemy.boss && this.phase !== 'boss')) return 0;
+    if (enemy.invuln > 0) { if (this.fxRandom() < .15) this.fxSpark(x, y, '#c8d6ff', 1, .6); return 0; }
+====
+  damage(enemy, amount, x, y, kind = 'attack', opts = {}) {
+    if (enemy.hp <= 0 || enemy.spawnInvincible > 0 || (enemy.boss && this.phase !== 'boss')) return 0;
+    if (enemy.invuln > 0 || enemy === this.updateFrameState?.startingBoss) { if (this.fxRandom() < .15) this.fxSpark(x, y, '#c8d6ff', 1, .6); return 0; }
+>>>>
+=== engine.js
+<<<<
+      card: -1, cardTime: 0, cardState: {}, invuln: 0, spellFailed: false, move: null, wander: 0, nextCard: 0, startAt: Infinity };
+====
+      card: -1, cardTime: 0, cardState: {}, invuln: Infinity, spellFailed: false, move: null, wander: 0, nextCard: 0, startAt: Infinity };
+>>>>
+=== engine.js
+<<<<
+    b.invuln = 1.7; b.startAt = this.bossClock + 1.5; b.started = false;
+====
+    b.invuln = Infinity; b.startAt = this.bossClock + 1.5; b.started = false;
+>>>>
+=== engine.js
+<<<<
+    if (!b.started) {
+      if (this.bossClock < b.startAt) return;
+      b.started = true; b.cardTime = 0; b.invuln = 0; spell.start?.(this, b, b.cardState);
+====
+    if (!b.started) {
+      if (this.bossClock < b.startAt) return;
+      if (this.updateFrameState) this.updateFrameState.startingBoss = b;
+      b.started = true; b.cardTime = 0; b.invuln = 0; spell.start?.(this, b, b.cardState);
+>>>>
+=== engine.js
+<<<<
+  update(dt) {
+    if (this.finished || this.phase === 'quiz' || dt <= 0) return;
+    dt = Math.min(dt, .05); this.realTime += dt;
+====
+  update(dt) {
+    if (this.finished || this.phase === 'quiz' || dt <= 0) return;
+    const previousFrameState = this.updateFrameState;
+    this.updateFrameState = { startingBoss: null };
+    try {
+      return this.updateFrame(dt);
+    } finally {
+      this.updateFrameState = previousFrameState;
+    }
+  }
+  updateFrame(dt) {
+    dt = Math.min(dt, .05); this.realTime += dt;
+>>>>

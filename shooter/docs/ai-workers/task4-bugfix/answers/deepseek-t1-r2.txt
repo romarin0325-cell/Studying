@@ -1,0 +1,32 @@
+=== engine.js
+<<<<
+    if (enemy.hp <= 0 || enemy.spawnInvincible > 0 || (enemy.boss && this.phase !== 'boss')) return 0;
+====
+    if (enemy.hp <= 0 || enemy.spawnInvincible > 0 || (enemy.boss && (this.phase !== 'boss' || (enemy.card >= 0 && !enemy.started) || enemy.cardJustStarted))) return 0;
+>>>>
+
+=== engine.js
+<<<<
+    b.invuln = 1.7; b.startAt = this.bossClock + 1.5; b.started = false;
+====
+    b.invuln = 1.7; b.startAt = this.bossClock + 1.5; b.started = false; b.cardJustStarted = false;
+>>>>
+
+=== engine.js
+<<<<
+      b.started = true; b.cardTime = 0; b.invuln = 0; spell.start?.(this, b, b.cardState);
+====
+      b.started = true; b.cardTime = 0; b.invuln = 0; b.cardJustStarted = true; spell.start?.(this, b, b.cardState);
+>>>>
+
+=== engine.js
+<<<<
+  update(dt) {
+    if (this.finished || this.phase === 'quiz' || dt <= 0) return;
+    dt = Math.min(dt, .05); this.realTime += dt;
+====
+  update(dt) {
+    if (this.finished || this.phase === 'quiz' || dt <= 0) return;
+    dt = Math.min(dt, .05); this.realTime += dt;
+    if (this.boss) this.boss.cardJustStarted = false;
+>>>>

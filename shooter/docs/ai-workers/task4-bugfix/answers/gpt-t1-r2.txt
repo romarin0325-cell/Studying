@@ -1,0 +1,52 @@
+=== engine.js
+<<<<
+  damage(enemy, amount, x, y, kind = 'attack', opts = {}) {
+    if (enemy.hp <= 0 || enemy.spawnInvincible > 0 || (enemy.boss && this.phase !== 'boss')) return 0;
+    if (enemy.invuln > 0) { if (this.fxRandom() < .15) this.fxSpark(x, y, '#c8d6ff', 1, .6); return 0; }
+====
+  damage(enemy, amount, x, y, kind = 'attack', opts = {}) {
+    if (enemy.hp <= 0 || enemy.spawnInvincible > 0 || (enemy.boss && this.phase !== 'boss')) return 0;
+    if (enemy.invuln > 0 || enemy === this.#bossFrame?.startingBoss) { if (this.fxRandom() < .15) this.fxSpark(x, y, '#c8d6ff', 1, .6); return 0; }
+>>>>
+=== engine.js
+<<<<
+    b.invuln = 1.7; b.startAt = this.bossClock + 1.5; b.started = false;
+====
+    b.invuln = Infinity; b.startAt = this.bossClock + 1.5; b.started = false;
+>>>>
+=== engine.js
+<<<<
+    if (!b.started) {
+      if (this.bossClock < b.startAt) return;
+      b.started = true; b.cardTime = 0; b.invuln = 0; spell.start?.(this, b, b.cardState);
+====
+    if (!b.started) {
+      if (this.bossClock < b.startAt) return;
+      if (this.#bossFrame) this.#bossFrame.startingBoss = b;
+      b.started = true; b.cardTime = 0; b.invuln = 0; spell.start?.(this, b, b.cardState);
+>>>>
+=== engine.js
+<<<<
+  update(dt) {
+    if (this.finished || this.phase === 'quiz' || dt <= 0) return;
+====
+  #bossFrame = null;
+
+  update(dt) {
+    this.#bossFrame = { startingBoss: null };
+    try {
+      this.#updateFrame(dt);
+    } finally {
+      this.#bossFrame = null;
+    }
+  }
+
+  #updateFrame(dt) {
+    if (this.finished || this.phase === 'quiz' || dt <= 0) return;
+>>>>
+=== engine.js
+<<<<
+    if (this.phase === 'warning' && this.phaseTime > 3) { this.phase = 'boss'; this.phaseTime = 0; this.boss.declareAt = this.bossClock; this.emit('bossStart'); }
+====
+    if (this.phase === 'warning' && this.phaseTime > 3) { this.boss.invuln = Infinity; this.phase = 'boss'; this.phaseTime = 0; this.boss.declareAt = this.bossClock; this.emit('bossStart'); }
+>>>>

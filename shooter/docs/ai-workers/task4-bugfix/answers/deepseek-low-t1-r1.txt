@@ -1,0 +1,17 @@
+=== engine.js
+<<<<
+  damage(enemy, amount, x, y, kind = 'attack', opts = {}) {
+    if (enemy.hp <= 0 || enemy.spawnInvincible > 0 || (enemy.boss && this.phase !== 'boss')) return 0;
+    if (enemy.invuln > 0) { if (this.fxRandom() < .15) this.fxSpark(x, y, '#c8d6ff', 1, .6); return 0; }
+====
+  damage(enemy, amount, x, y, kind = 'attack', opts = {}) {
+    if (enemy.hp <= 0 || enemy.spawnInvincible > 0 || (enemy.boss && this.phase !== 'boss')) return 0;
+    if (enemy.boss && this.phase === 'boss' && ((enemy.card >= 0 && !enemy.started) || enemy.startFrame === this.realTime)) return 0;
+    if (enemy.invuln > 0) { if (this.fxRandom() < .15) this.fxSpark(x, y, '#c8d6ff', 1, .6); return 0; }
+>>>>
+=== engine.js
+<<<<
+      b.started = true; b.cardTime = 0; b.invuln = 0; spell.start?.(this, b, b.cardState);
+====
+      b.started = true; b.cardTime = 0; b.invuln = 0; b.startFrame = this.realTime; spell.start?.(this, b, b.cardState);
+>>>>

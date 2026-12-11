@@ -1,0 +1,123 @@
+=== engine.js
+<<<<
+    if (enemy.boss) {
+      this.recoverRoom(); this.stats.bossKills++; this.bossDefeated = true; this.bossClearTime = this.bossElapsed; this.phase = 'clear'; this.phaseTime = 0;
+      if (this.challenge) this.awardBossTimeBonus();
+      this.captureCard(enemy, 'damage');
+      this.cancelBullets(true); this.hazards.length = 0; this.lasers.length = 0;
+====
+    if (enemy.boss) {
+      const suppressStarScore = this.overtime;
+      this.recoverRoom(); this.stats.bossKills++; this.bossDefeated = true; this.bossClearTime = this.bossElapsed; this.phase = 'clear'; this.phaseTime = 0;
+      if (this.challenge) this.awardBossTimeBonus();
+      this.captureCard(enemy, 'damage');
+      this.cancelBullets(true, null, suppressStarScore); this.hazards.length = 0; this.lasers.length = 0;
+>>>>
+
+=== engine.js
+<<<<
+      this.fxRing(enemy.x, enemy.y, color, 260, .8, 7);
+      this.cancelBullets(true);
+    } else if (enemy.elite) {
+====
+      this.fxRing(enemy.x, enemy.y, color, 260, .8, 7);
+      this.cancelBullets(true, null, enemy.age > 45);
+    } else if (enemy.elite) {
+>>>>
+
+=== engine.js
+<<<<
+  cancelBullets(toStars = true, area = null) {
+    const keep = [];
+    for (const b of this.bullets) {
+      if (area && Math.hypot(b.x - area.x, b.y - area.y) > area.radius) { keep.push(b); continue; }
+      b.dead = true;
+      if (toStars && this.cancels.length < 320) this.cancels.push({ x: b.x, y: b.y, vx: (this.fxRandom() - .5) * 60, vy: -40 - this.fxRandom() * 60, age: 0, color: b.color, value: 10 });
+====
+  cancelBullets(toStars = true, area = null, suppressStarScore = false) {
+    const keep = [];
+    const value = toStars && !suppressStarScore && !this.overtime ? 10 : 0;
+    for (const b of this.bullets) {
+      if (area && Math.hypot(b.x - area.x, b.y - area.y) > area.radius) { keep.push(b); continue; }
+      b.dead = true;
+      if (toStars && this.cancels.length < 320) this.cancels.push({ x: b.x, y: b.y, vx: (this.fxRandom() - .5) * 60, vy: -40 - this.fxRandom() * 60, age: 0, color: b.color, value });
+>>>>
+
+=== engine.js
+<<<<
+  breakCard(reason) {
+    const b = this.boss;
+    this.captureCard(b, reason);
+    this.cancelBullets(true); this.hazards.length = 0; this.lasers.length = 0; this.timeStop = 0;
+====
+  breakCard(reason) {
+    const b = this.boss;
+    this.captureCard(b, reason);
+    this.cancelBullets(true, null, reason === 'timeout'); this.hazards.length = 0; this.lasers.length = 0; this.timeStop = 0;
+>>>>
+
+=== engine.js
+<<<<
+      if (this.weapon === 'petal' && this.ws.ward > 0 && d < this.ws.wardRadius) { b.dead = true; this.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -30, age: 0, color: '#f7dfaa', value: 10 }); }
+====
+      if (this.weapon === 'petal' && this.ws.ward > 0 && d < this.ws.wardRadius) { b.dead = true; this.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -30, age: 0, color: '#f7dfaa', value: this.overtime ? 0 : 10 }); }
+>>>>
+
+=== engine.js
+<<<<
+      if (d < 18) { s.dead = true; collected++; if (!this.overtime) this.score += s.value * this.multiplier * (this.artifacts.has('goldcoin') ? 2 : 1); }
+====
+      if (d < 18) { s.dead = true; collected++; this.score += s.value * this.multiplier * (this.artifacts.has('goldcoin') ? 2 : 1); }
+>>>>
+
+=== arsenal.js
+<<<<
+export function cutBullets(g, x, y, radius, color = '#ffffff') {
+  let n = 0;
+  for (const b of g.bullets) {
+    if (b.dead || Math.hypot(b.x - x, b.y - y) > radius) continue;
+    b.dead = true; n++;
+    if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: (g.fxRandom() - .5) * 50, vy: -30 - g.fxRandom() * 40, age: 0, color: b.color || color, value: 10 });
+====
+export function cutBullets(g, x, y, radius, color = '#ffffff') {
+  let n = 0;
+  const value = g.overtime ? 0 : 10;
+  for (const b of g.bullets) {
+    if (b.dead || Math.hypot(b.x - x, b.y - y) > radius) continue;
+    b.dead = true; n++;
+    if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: (g.fxRandom() - .5) * 50, vy: -30 - g.fxRandom() * 40, age: 0, color: b.color || color, value });
+>>>>
+
+=== arsenal.js
+<<<<
+    // Her guard: bullets in front of her are cut on every swing.
+    const before = g.bullets.length; let cut = 0;
+    for (const b of g.bullets) if (!b.dead && b.y < p.y && Math.hypot(b.x - p.x, b.y - p.y) < reach * .6) { b.dead = true; cut++; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: (g.fxRandom() - .5) * 60, vy: -40, age: 0, color: '#cdb5ff', value: 10 }); }
+====
+    // Her guard: bullets in front of her are cut on every swing.
+    const before = g.bullets.length; let cut = 0;
+    const starValue = g.overtime ? 0 : 10;
+    for (const b of g.bullets) if (!b.dead && b.y < p.y && Math.hypot(b.x - p.x, b.y - p.y) < reach * .6) { b.dead = true; cut++; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: (g.fxRandom() - .5) * 60, vy: -40, age: 0, color: '#cdb5ff', value: starValue }); }
+>>>>
+
+=== arsenal.js
+<<<<
+      const keep = [];
+      for (const b of g.bullets) { if (Math.abs(b.y - y) < 80) { b.dead = true; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -40, age: 0, color: '#ffb27e', value: 10 }); } else keep.push(b); }
+      g.bullets = keep;
+====
+      const keep = [];
+      const starValue = g.overtime ? 0 : 10;
+      for (const b of g.bullets) { if (Math.abs(b.y - y) < 80) { b.dead = true; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -40, age: 0, color: '#ffb27e', value: starValue }); } else keep.push(b); }
+      g.bullets = keep;
+>>>>
+
+=== arsenal.js
+<<<<
+      for (const e of everyone(g)) if (Math.abs(e.x - st.pillarX) < 60 + e.r) { bombHit(g, e, spec.pillar, '#fff1c8', false); g.fxSpark(e.x, e.y, '#fff7d8', 4, 1, -Math.PI / 2); }
+      for (const b of g.bullets) if (!b.dead && Math.abs(b.x - st.pillarX) < 64) { b.dead = true; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -30, age: 0, color: '#fff1c8', value: 10 }); }
+====
+      for (const e of everyone(g)) if (Math.abs(e.x - st.pillarX) < 60 + e.r) { bombHit(g, e, spec.pillar, '#fff1c8', false); g.fxSpark(e.x, e.y, '#fff7d8', 4, 1, -Math.PI / 2); }
+      const starValue = g.overtime ? 0 : 10;
+      for (const b of g.bullets) if (!b.dead && Math.abs(b.x - st.pillarX) < 64) { b.dead = true; if (g.cancels.length < 320) g.cancels.push({ x: b.x, y: b.y, vx: 0, vy: -30, age: 0, color: '#fff1c8', value: starValue }); }
+>>>>

@@ -1,0 +1,606 @@
+[
+ {
+  "answer": "deepseek-low-t1-r1",
+  "pass": false,
+  "hidden": [
+   5,
+   8
+  ],
+  "regression": {
+   "pass": 175,
+   "fail": 1
+  },
+  "blocks": 2,
+  "problems": [
+   "✖ T1 nothing gets through from the very first frame of the fight: Expected values to be strictly equal: 10 !== 0",
+   "✖ T1 the second card is guarded too: Expected values to be strictly equal: true !== false",
+   "✖ T1 the boss can be hurt as soon as the card begins: The expression evaluated to a falsy value: assert.ok(hit(g) > 0)",
+   "✖ 기존 시험: a card breaks once, pays its bonus, and a huge hit never skips the next card"
+  ],
+  "seconds": 25,
+  "finish": "stop",
+  "outputTokens": 4661,
+  "reasoningTokens": 4297,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-low-t1-r2",
+  "pass": false,
+  "hidden": [
+   7,
+   8
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 1,
+  "problems": [
+   "✖ T1 nothing gets through from the very first frame of the fight: Expected values to be strictly equal: 10 !== 0"
+  ],
+  "seconds": 46,
+  "finish": "stop",
+  "outputTokens": 9233,
+  "reasoningTokens": 9021,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-max-t1-r1",
+  "pass": false,
+  "hidden": [
+   7,
+   8
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 1,
+  "problems": [
+   "✖ T1 nothing gets through from the very first frame of the fight: Expected values to be strictly equal: 10 !== 0"
+  ],
+  "seconds": 71,
+  "finish": "stop",
+  "outputTokens": 14652,
+  "reasoningTokens": 14581,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-max-t1-r2",
+  "pass": false,
+  "hidden": [
+   5,
+   8
+  ],
+  "regression": {
+   "pass": 175,
+   "fail": 1
+  },
+  "blocks": 4,
+  "problems": [
+   "✖ T1 nothing gets through from the very first frame of the fight: Expected values to be strictly equal: 10 !== 0",
+   "✖ T1 the second card is guarded too: Expected values to be strictly equal: true !== false",
+   "✖ T1 the boss can be hurt as soon as the card begins: The expression evaluated to a falsy value: assert.ok(hit(g) > 0)",
+   "✖ 기존 시험: a card breaks once, pays its bonus, and a huge hit never skips the next card"
+  ],
+  "seconds": 124,
+  "finish": "stop",
+  "outputTokens": 26052,
+  "reasoningTokens": 25551,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-max-t2-r1",
+  "pass": true,
+  "hidden": [
+   11,
+   11
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 9,
+  "problems": [],
+  "seconds": 120,
+  "finish": "stop",
+  "outputTokens": 31109,
+  "reasoningTokens": 29030,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-max-t2-r2",
+  "pass": true,
+  "hidden": [
+   11,
+   11
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 9,
+  "problems": [],
+  "seconds": 93,
+  "finish": "stop",
+  "outputTokens": 23907,
+  "reasoningTokens": 21990,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-max-t3-r1",
+  "pass": false,
+  "hidden": null,
+  "regression": null,
+  "blocks": 0,
+  "problems": [
+   "교체 블록이 없음"
+  ],
+  "seconds": 143,
+  "finish": "length",
+  "outputTokens": 32000,
+  "reasoningTokens": 32000,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-max-t3-r2",
+  "pass": false,
+  "hidden": null,
+  "regression": null,
+  "blocks": 0,
+  "problems": [
+   "교체 블록이 없음"
+  ],
+  "seconds": 152,
+  "finish": "length",
+  "outputTokens": 32000,
+  "reasoningTokens": 32000,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-max-t4-r1",
+  "pass": true,
+  "hidden": [
+   8,
+   8
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 3,
+  "problems": [],
+  "seconds": 63,
+  "finish": "stop",
+  "outputTokens": 15521,
+  "reasoningTokens": 14567,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-max-t4-r2",
+  "pass": true,
+  "hidden": [
+   8,
+   8
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 3,
+  "problems": [],
+  "seconds": 49,
+  "finish": "stop",
+  "outputTokens": 12162,
+  "reasoningTokens": 11252,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-t1-r1-again",
+  "pass": true,
+  "hidden": [
+   8,
+   8
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 2,
+  "problems": [],
+  "seconds": 53,
+  "finish": "stop",
+  "outputTokens": 12007,
+  "reasoningTokens": 11597,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-t1-r1",
+  "pass": false,
+  "hidden": [
+   5,
+   8
+  ],
+  "regression": {
+   "pass": 175,
+   "fail": 1
+  },
+  "blocks": 2,
+  "problems": [
+   "✖ T1 nothing gets through from the very first frame of the fight: Expected values to be strictly equal: 10 !== 0",
+   "✖ T1 the second card is guarded too: Expected values to be strictly equal: true !== false",
+   "✖ T1 the boss can be hurt as soon as the card begins: The expression evaluated to a falsy value: assert.ok(hit(g) > 0)",
+   "✖ 기존 시험: a card breaks once, pays its bonus, and a huge hit never skips the next card"
+  ],
+  "seconds": 59,
+  "finish": "stop",
+  "outputTokens": 13360,
+  "reasoningTokens": 12985,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-t1-r2-again",
+  "pass": true,
+  "hidden": [
+   8,
+   8
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 2,
+  "problems": [],
+  "seconds": 68,
+  "finish": "stop",
+  "outputTokens": 15365,
+  "reasoningTokens": 15159,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-t1-r2",
+  "pass": false,
+  "hidden": [
+   5,
+   8
+  ],
+  "regression": {
+   "pass": 175,
+   "fail": 1
+  },
+  "blocks": 4,
+  "problems": [
+   "✖ T1 nothing gets through from the very first frame of the fight: Expected values to be strictly equal: 10 !== 0",
+   "✖ T1 the second card is guarded too: Expected values to be strictly equal: true !== false",
+   "✖ T1 the boss can be hurt as soon as the card begins: The expression evaluated to a falsy value: assert.ok(hit(g) > 0)",
+   "✖ 기존 시험: a card breaks once, pays its bonus, and a huge hit never skips the next card"
+  ],
+  "seconds": 96,
+  "finish": "stop",
+  "outputTokens": 23524,
+  "reasoningTokens": 23127,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-t2-r1",
+  "pass": true,
+  "hidden": [
+   11,
+   11
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 8,
+  "problems": [],
+  "seconds": 112,
+  "finish": "stop",
+  "outputTokens": 29496,
+  "reasoningTokens": 27722,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-t2-r2",
+  "pass": true,
+  "hidden": [
+   11,
+   11
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 10,
+  "problems": [],
+  "seconds": 63,
+  "finish": "stop",
+  "outputTokens": 17695,
+  "reasoningTokens": 15933,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-t3-r1-again",
+  "pass": true,
+  "hidden": [
+   18,
+   18
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 3,
+  "problems": [],
+  "seconds": 82,
+  "finish": "stop",
+  "outputTokens": 20615,
+  "reasoningTokens": 17508,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-t3-r1",
+  "pass": false,
+  "hidden": null,
+  "regression": null,
+  "blocks": 2,
+  "problems": [
+   "마지막 블록이 닫히지 않음"
+  ],
+  "seconds": 115,
+  "finish": "length",
+  "outputTokens": 32000,
+  "reasoningTokens": 28943,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-t3-r2-again",
+  "pass": false,
+  "hidden": null,
+  "regression": null,
+  "blocks": 0,
+  "problems": [
+   "교체 블록이 없음"
+  ],
+  "seconds": 107,
+  "finish": "stop",
+  "outputTokens": 25910,
+  "reasoningTokens": 25910,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-t3-r2",
+  "pass": false,
+  "hidden": null,
+  "regression": null,
+  "blocks": 0,
+  "problems": [
+   "교체 블록이 없음"
+  ],
+  "seconds": 123,
+  "finish": "length",
+  "outputTokens": 32000,
+  "reasoningTokens": 32000,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-t4-r1",
+  "pass": true,
+  "hidden": [
+   8,
+   8
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 3,
+  "problems": [],
+  "seconds": 37,
+  "finish": "stop",
+  "outputTokens": 9455,
+  "reasoningTokens": 8506,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "deepseek-t4-r2",
+  "pass": true,
+  "hidden": [
+   8,
+   8
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 3,
+  "problems": [],
+  "seconds": 84,
+  "finish": "stop",
+  "outputTokens": 22350,
+  "reasoningTokens": 21402,
+  "cost": 0,
+  "model": "deepseek/deepseek-v4.1-flash-1017:free"
+ },
+ {
+  "answer": "gpt-t1-r1",
+  "pass": true,
+  "hidden": [
+   8,
+   8
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 5,
+  "problems": [],
+  "seconds": 67,
+  "finish": null,
+  "outputTokens": "9,417",
+  "reasoningTokens": null,
+  "cost": null,
+  "model": "gpt-6.2-sol (high)"
+ },
+ {
+  "answer": "gpt-t1-r2",
+  "pass": true,
+  "hidden": [
+   8,
+   8
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 5,
+  "problems": [],
+  "seconds": 87,
+  "finish": null,
+  "outputTokens": "11,556",
+  "reasoningTokens": null,
+  "cost": null,
+  "model": "gpt-6.2-sol (high)"
+ },
+ {
+  "answer": "gpt-t2-r1",
+  "pass": true,
+  "hidden": [
+   11,
+   11
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 10,
+  "problems": [],
+  "seconds": 69,
+  "finish": null,
+  "outputTokens": "12,295",
+  "reasoningTokens": null,
+  "cost": null,
+  "model": "gpt-6.2-sol (high)"
+ },
+ {
+  "answer": "gpt-t2-r2",
+  "pass": true,
+  "hidden": [
+   11,
+   11
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 10,
+  "problems": [],
+  "seconds": 71,
+  "finish": null,
+  "outputTokens": "27,837",
+  "reasoningTokens": null,
+  "cost": null,
+  "model": "gpt-6.2-sol (high)"
+ },
+ {
+  "answer": "gpt-t3-r1",
+  "pass": true,
+  "hidden": [
+   18,
+   18
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 3,
+  "problems": [],
+  "seconds": 245,
+  "finish": null,
+  "outputTokens": "19,659",
+  "reasoningTokens": null,
+  "cost": null,
+  "model": "gpt-6.2-sol (high)"
+ },
+ {
+  "answer": "gpt-t3-r2",
+  "pass": true,
+  "hidden": [
+   18,
+   18
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 5,
+  "problems": [],
+  "seconds": 177,
+  "finish": null,
+  "outputTokens": "31,802",
+  "reasoningTokens": null,
+  "cost": null,
+  "model": "gpt-6.2-sol (high)"
+ },
+ {
+  "answer": "gpt-t4-r1",
+  "pass": true,
+  "hidden": [
+   8,
+   8
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 3,
+  "problems": [],
+  "seconds": 32,
+  "finish": null,
+  "outputTokens": "8,810",
+  "reasoningTokens": null,
+  "cost": null,
+  "model": "gpt-6.2-sol (high)"
+ },
+ {
+  "answer": "gpt-t4-r2",
+  "pass": true,
+  "hidden": [
+   8,
+   8
+  ],
+  "regression": {
+   "pass": 176,
+   "fail": 0
+  },
+  "blocks": 3,
+  "problems": [],
+  "seconds": 37,
+  "finish": null,
+  "outputTokens": "9,013",
+  "reasoningTokens": null,
+  "cost": null,
+  "model": "gpt-6.2-sol (high)"
+ }
+]

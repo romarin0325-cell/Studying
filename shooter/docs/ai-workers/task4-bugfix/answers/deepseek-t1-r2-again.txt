@@ -1,0 +1,13 @@
+=== engine.js
+<<<<
+    b.invuln = 1.7; b.startAt = this.bossClock + 1.5; b.started = false;
+====
+    b.invuln = Infinity; b.startAt = this.bossClock + 1.5; b.started = false;
+>>>>
+
+=== engine.js
+<<<<
+    if (this.phase === 'warning' && this.phaseTime > 3) { this.phase = 'boss'; this.phaseTime = 0; this.boss.declareAt = this.bossClock; this.emit('bossStart'); }
+====
+    if (this.phase === 'warning' && this.phaseTime > 3) { this.phase = 'boss'; this.phaseTime = 0; this.boss.declareAt = this.bossClock; this.boss.invuln = Infinity; this.emit('bossStart'); }
+>>>>
