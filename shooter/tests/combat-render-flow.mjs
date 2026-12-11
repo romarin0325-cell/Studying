@@ -11,7 +11,7 @@ const original = await fs.readFile(new URL('dist/AstralBloom.html', root), 'utf8
 const marker = "Object.defineProperty(globalThis, 'astralDiagnostics'";
 assert.ok(original.includes(marker));
 const file = new URL('artifacts/combat-render.html', root);
-await fs.writeFile(file, original.replace(marker, `globalThis.__combat={Game,HEROES,DUNGEONS,get renderer(){return renderer},get art(){return art},get game(){return game},get paused(){return paused},startGame,resumeGame,stop(){cancelAnimationFrame(raf)}};\n${marker}`));
+await fs.writeFile(file, original.replace(marker, `globalThis.__combat={Game,HEROES,DUNGEONS,COSTUMES,get renderer(){return renderer},get art(){return art},get game(){return game},get paused(){return paused},startGame,resumeGame,stop(){cancelAnimationFrame(raf)}};\n${marker}`));
 const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } }), errors = [];
@@ -127,24 +127,81 @@ try {
   });
   assert.deepEqual(same.off, []); assert.ok(same.trimmed >= 12, `only ${same.trimmed} effect pictures were trimmed`);
   // The first bomb of a run must not build pictures mid-fight: the loading step plays one bomb
-  // off screen first. After that a real bomb of the same setup adds nothing new, and the warm-up
-  // leaves the renderer's own state as it found it.
+  // of the same setup off screen first (prewarm). That warm-up must leave nothing behind but
+  // finished pictures: not the renderer's frame-to-frame state, not the real game's dice, score
+  // or rewards, not a single pixel of what the real game then shows.
   const warm = await page.evaluate(async () => {
-    const { Game, renderer, art } = __combat, setup = { hero: 3, weapon: 0, stage: 2, height: renderer.height };
-    await art.ensureGameplay({ stage: setup.stage, hero: setup.hero, challenge: false });
-    const make = (seed, onEvent) => { const g = new Game({ ...setup, seed, onEvent }); g.costumeIndex = -1; return g; };
-    const pictures = () => [...renderer.tints.values()].reduce((n, m) => n + [...m.values()].reduce((k, x) => k + x.size, 0), 0) + renderer.fxBoxes.size;
-    const state = () => JSON.stringify(['trail', 'trailClock', 'hurt', 'warnBanner', 'cutin', 'declareCut', 'breakFx', 'spellFade', 'spellKey', 'spellBaked', 'slowFrames'].map(k => renderer[k])) + [...renderer.faults.keys()];
-    renderer.tints.clear(); renderer.fxBoxes.clear(); // earlier checks drew every bomb already
-    renderer.trail.push({ x: 1, y: 2, tilt: 0 }); renderer.hurt = .5; const before = state();
-    const drawn = renderer.prewarm(onEvent => make(7, onEvent)), after = state(), warmed = pictures();
-    renderer.trail.length = 0; renderer.hurt = 0;
-    const g = make(99, e => renderer.feedback(e.type, e));
-    for (let i = 0; i < 300 && g.phase === 'intro'; i++) g.update(1 / 60);
-    g.bombs = 1; g.player.invincible = 9; g.bomb();
-    for (let i = 0; i < 150; i++) { g.player.invincible = 9; g.update(1 / 60); renderer.render(g, 1 / 60); }
-    return { drawn, same: before === after, added: pictures() - warmed };
+    const { Game, HEROES, COSTUMES, renderer, art } = __combat, R = renderer.constructor, out = { problems: [], setups: 0 };
+    const fail = text => out.problems.push(text);
+    // Every renderer field is either frame-to-frame state, a picture cache or canvas setup.
+    const kinds = [R.LIVE, R.CACHE, R.SETUP].flat();
+    for (const name of Object.keys(renderer)) if (kinds.filter(k => k === name).length !== 1) fail(`renderer field ${name} is not in exactly one of LIVE, CACHE, SETUP`);
+    const pictures = () => [...renderer.tints.values()].reduce((n, m) => n + [...m.values()].reduce((k, x) => k + x.size, 0), 0) + renderer.fxBoxes.size + renderer.glows.size;
+    // The fields a frame changes, named here as well as in R.LIVE, so a field that slips out of
+    // R.LIVE (and so is no longer put back after a warm-up) still fails the checks below.
+    const frame = ['trail', 'trailClock', 'cutin', 'declareCut', 'breakFx', 'hurt', 'warnBanner', 'lightTrails', 'ox', 'oy', 'slowFrames', 'spellFade', 'spellKey'];
+    for (const k of frame) if (!R.LIVE.includes(k)) fail(`${k} changes every frame but is not put back after a warm-up`);
+    const liveState = r => JSON.stringify([...new Set([...frame, ...R.LIVE])].map(k => r[k]));
+    const make = (setup, seed, onEvent, costume = -1) => { const g = new Game({ weapon: 0, height: renderer.height, ...setup, seed, onEvent }); g.costumeIndex = costume; return g; };
+    // One whole bomb in a real game, drawn every other frame.
+    const playBomb = (g, r = renderer) => {
+      for (let i = 0; i < 300 && g.phase === 'intro'; i++) g.update(1 / 60);
+      g.bombs = Math.max(1, g.bombs); g.player.invincible = 9; g.bomb();
+      for (let i = 0; i < 420; i++) { g.player.invincible = 9; g.update(1 / 60); if (i % 2 === 0) r.render(g, 2 / 60); }
+    };
+    // 1. Every hero, the two relics that replace the hero's bomb, and a costume, on a cold cache.
+    renderer.tints.clear(); renderer.fxBoxes.clear(); renderer.glows.clear(); renderer.warmed.clear();
+    const setups = [...HEROES.map((_, hero) => ({ hero, stage: hero % 6 })), { hero: 0, stage: 2, artifacts: ['holyflame'] }, { hero: 4, stage: 3, artifacts: ['sun'] }];
+    const costume = COSTUMES.findIndex(c => c.hero === 0), withCostume = { hero: 0, stage: 1, costume };
+    for (const { costume: dress = -1, ...setup } of [...setups, withCostume]) {
+      await art.ensureGameplay({ stage: setup.stage, hero: setup.hero, challenge: false, costumeIndex: dress });
+      const key = JSON.stringify([setup, dress]);
+      // Odd values everywhere the warm-up could leave a mark, including objects it could mutate.
+      Object.assign(renderer, { trail: [{ x: 1, y: 2, tilt: 0 }], hurt: .5, ox: 3, oy: 4, declareCut: { t: .2 }, breakFx: { t: .1, bonus: 5, failed: false, timeout: false }, lightTrails: [[[5, 6]], []] });
+      const before = liveState(renderer), held = renderer.declareCut;
+      const drawn = renderer.prewarm(onEvent => make(setup, 7, onEvent, dress), key);
+      if (drawn < 4) fail(`${key}: warm-up drew ${drawn} frames`);
+      if (liveState(renderer) !== before || held.t !== .2) fail(`${key}: warm-up changed the renderer's frame state`);
+      if (renderer.prewarm(onEvent => make(setup, 7, onEvent, dress), key) !== 0) fail(`${key}: the same setup was warmed twice`);
+      Object.assign(renderer, { trail: [], hurt: 0, ox: 0, oy: 0, declareCut: null, breakFx: null, lightTrails: [[], []] });
+      const warmed = pictures(); playBomb(make(setup, 99 + out.setups, e => renderer.feedback(e.type, e), dress));
+      if (pictures() !== warmed) fail(`${key}: the first real bomb still built ${pictures() - warmed} pictures`);
+      out.setups++;
+    }
+    // 2. Going out again with every setup adds no pictures: the caches do not grow per run.
+    const total = pictures();
+    for (const { costume: dress = -1, ...setup } of [...setups, withCostume]) { renderer.warmed.clear(); renderer.prewarm(onEvent => make(setup, 7, onEvent, dress)); playBomb(make(setup, 5, e => renderer.feedback(e.type, e), dress)); }
+    if (pictures() !== total) fail(`a second round of runs added ${pictures() - total} pictures`);
+    out.pictures = total;
+    // 3. A warm-up between two identical runs changes nothing in the run: dice, score, rewards.
+    const run = () => {
+      const events = [], g = make({ hero: 7, stage: 4 }, 2024, e => events.push(e.type));
+      for (let i = 0; i < 1500; i++) { if (i % 400 === 200) { g.bombs = 3; g.bomb(); } g.update(1 / 60); }
+      return JSON.stringify({ seed: g.seed, fx: g.fxSeed, score: g.score, stats: g.stats, phase: g.phase, power: g.power, lives: g.player.lives, x: g.player.x, enemies: g.enemies.length, bullets: g.bullets.length, pickups: g.pickups.length, events });
+    };
+    const storage = JSON.stringify({ ...localStorage }), first = run();
+    renderer.warmed.clear(); renderer.prewarm(onEvent => make({ hero: 7, stage: 4 }, 2024, onEvent));
+    if (run() !== first) fail('a warm-up changed the next run (dice, score, stats or events)');
+    if (JSON.stringify({ ...localStorage }) !== storage) fail('a warm-up wrote to saved progress');
+    // 4. Pixels: two renderers draw the same run of the two sisters (whose bomb leaves light
+    // trails); one was warmed with another bomb first. Every frame must come out the same.
+    const host = (w, h) => { const el = Object.assign(document.createElement('canvas'), {}); el.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:${h}px;visibility:hidden`; document.body.append(el); return el; };
+    const [a, b] = [host(390, 844), host(390, 844)].map(el => { const r = new R(el, art); r.resize(); return r; });
+    await art.ensureGameplay({ stage: 4, hero: 7, challenge: false });
+    b.prewarm(onEvent => make({ hero: 7, stage: 4, height: b.height }, 7, onEvent));
+    const ga = make({ hero: 7, stage: 4, height: a.height }, 31, e => a.feedback(e.type, e)), gb = make({ hero: 7, stage: 4, height: b.height }, 31, e => b.feedback(e.type, e));
+    let worst = 0;
+    for (let i = 0; i < 480; i++) {
+      for (const g of [ga, gb]) { if (i === 150) { g.bombs = 3; g.bomb(); } g.player.invincible = 9; g.update(1 / 60); }
+      a.render(ga, 1 / 60); b.render(gb, 1 / 60);
+      if (i % 30 === 29 || (i > 150 && i < 200)) { // and every frame while the bomb's light trails start
+        const [pa, pb] = [a, b].map(r => r.c.getImageData(0, 0, r.canvas.width, r.canvas.height).data); for (let k = 0; k < pa.length; k++) worst = Math.max(worst, Math.abs(pa[k] - pb[k])); }
+    }
+    if (worst > 0) fail(`a warmed renderer drew the run differently (off by ${worst})`);
+    if (liveState(a) !== liveState(b)) fail('a warmed renderer ended the run in a different state');
+    a.canvas.remove(); b.canvas.remove();
+    return out;
   });
-  assert.ok(warm.drawn >= 4, `warm-up drew ${warm.drawn} frames`); assert.ok(warm.same, 'warm-up changed the renderer state'); assert.equal(warm.added, 0, 'the first real bomb still built pictures');
-  console.log(JSON.stringify({ checks: ['A warm-up bomb before the run left nothing for the first real bomb to build', `Drew ${result.count.cards} spell cards, ${result.count.sentinels} sentinels, ${result.count.rooms} rooms, ${result.count.weapons} weapons and ${result.count.ultimates} ultimates (${result.count.draws} frames) without an error`] }));
+  assert.deepEqual(warm.problems, []); assert.ok(warm.setups >= 11, `checked ${warm.setups} setups`);
+  console.log(JSON.stringify({ checks: [`Warm-up bombs for ${warm.setups} setups (every hero, relic bombs, a costume) left nothing for the first real bomb to build, no state, no change to the next run and no pixel difference; caches stay at ${warm.pictures} pictures across runs`, `Drew ${result.count.cards} spell cards, ${result.count.sentinels} sentinels, ${result.count.rooms} rooms, ${result.count.weapons} weapons and ${result.count.ultimates} ultimates (${result.count.draws} frames) without an error`] }));
 } finally { await browser.close(); }
