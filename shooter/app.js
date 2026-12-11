@@ -161,7 +161,8 @@ async function startGame(stage = chosenStage, randomResolved = false) {
   screen.hidden = true; hud.hidden = false; world.style.display = 'block'; renderer.resize();
   paused = false; keys.clear(); pointer = null; accumulator = 0; last = 0; frameSamples = []; startingStage = stage;
   const setup = { hero: chosenHero, weapon: chosenWeapon, stage, challenge:chosenChallenge, artifacts:profile.equipped.filter(id=>profile.owned.includes(id)), height: renderer.height, mode: difficulty };
-  renderer.prewarm(onEvent => { const g = new Game({ ...setup, seed: 7, onEvent }); g.costumeIndex = costumeIndex(chosenHero); return g; });
+  const costume = costumeIndex(chosenHero); // the same setup again (a retry) is already warm
+  renderer.prewarm(onEvent => { const g = new Game({ ...setup, seed: 7, onEvent }); g.costumeIndex = costume; return g; }, JSON.stringify([setup, costume]));
   game = new Game({ ...setup, seed: 1471 + ++runCount, onEvent: handleEvent });
   game.costumeIndex=costumeIndex(chosenHero);
   $('run-artifacts').hidden=!game.challenge;

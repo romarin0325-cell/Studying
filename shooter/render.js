@@ -105,10 +105,17 @@ export async function loadArt() {
 }
 
 export class Renderer {
+  // The renderer's fields come in three kinds. LIVE is what drawing changes from frame to frame
+  // (fades, cut-ins, trails, shake offset); prewarm puts these back. CACHE holds finished
+  // pictures that only ever grow by name, colour and size. SETUP is the canvas and its scale.
+  // A test checks every field is in exactly one list, so a new field cannot slip past prewarm.
+  static LIVE = ['spellFade', 'spellKey', 'spellBaked', 'trail', 'trailClock', 'cutin', 'declareCut', 'breakFx', 'hurt', 'warnBanner', 'lightTrails', 'ox', 'oy', 'slowFrames'];
+  static CACHE = ['glows', 'bulletSprites', 'crops', 'fxBoxes', 'strip', 'tints', 'silhouettes', 'hatches', 'shotSprites', 'warmed', 'faults'];
+  static SETUP = ['canvas', 'c', 'art', 'width', 'height', 'quality', 'scaleX', 'scaleY', 'motes', 'streaks'];
   constructor(element, art) {
     this.canvas = element; this.c = element.getContext('2d', { alpha: false }); this.art = art;
     this.width = 450; this.height = 900; this.quality = 1; this.slowFrames = 0;
-    this.glows = new Map(); this.bulletSprites = new Map(); this.crops = new WeakMap(); this.fxBoxes = new Map(); this.strip = null; this.ox = 0; this.oy = 0; this.tints = new Map(); this.silhouettes = new WeakMap(); this.hatches = new Map(); this.shotSprites = new Map();
+    this.glows = new Map(); this.bulletSprites = new Map(); this.crops = new WeakMap(); this.fxBoxes = new Map(); this.warmed = new Set(); this.strip = null; this.ox = 0; this.oy = 0; this.tints = new Map(); this.silhouettes = new WeakMap(); this.hatches = new Map(); this.shotSprites = new Map();
     this.spellFade = 0; this.spellKey = null; this.trail = []; this.trailClock = 0; this.cutin = null; this.declareCut = null; this.hurt = 0; this.warnBanner = 0; this.breakFx = null; this.lightTrails = [[], []];
     this.motes = Array.from({ length: 40 }, (_, i) => ({ x: hash(i) * 450, y: hash(i + 50) * 1100, r: .6 + hash(i + 9) * 1.6, speed: 14 + hash(i + 3) * 30 }));
     this.streaks = Array.from({ length: 22 }, (_, i) => ({ x: hash(i + 200) * 450, y: hash(i + 300) * 1300, len: 50 + hash(i + 400) * 120, speed: 700 + hash(i + 500) * 900, w: .6 + hash(i + 600) * 1.3 }));
@@ -132,24 +139,33 @@ export class Renderer {
     if (type === 'stage') { this.spellFade = 0; this.trail.length = 0; }
   }
   // The first bomb of a run draws pictures nothing has drawn yet: the hero's cut-in at full
-  // size, tinted effect art, trimmed copies. Making them then froze that frame for a tenth of
-  // a second on phones. So while the loading screen is still up, a throwaway game of the same
-  // setup fires one bomb and it is drawn here. Everything drawing changes on the renderer is
-  // put back afterwards, and the first real frame paints over the whole canvas.
-  prewarm(makeGame) {
-    const keep = { trail: [...this.trail], trailClock: this.trailClock, hurt: this.hurt, warnBanner: this.warnBanner, cutin: this.cutin, declareCut: this.declareCut, breakFx: this.breakFx, spellFade: this.spellFade, spellKey: this.spellKey, spellBaked: this.spellBaked, slowFrames: this.slowFrames, faults: new Map(this.faults) };
+  // size, tinted effect art, trimmed copies. Making them then froze that frame on phones. So
+  // while the loading screen is still up, a throwaway game of the same setup fires one bomb and
+  // it is drawn here until the bomb has finished. Every field in Renderer.LIVE (what drawing
+  // changes from frame to frame) is copied deeply first and put back afterwards, so nothing of
+  // the throwaway game reaches the real one; only the picture caches keep what was built. The
+  // same setup is warmed once (key), since its pictures are cached by then.
+  prewarm(makeGame, key = null) {
+    if (key !== null && this.warmed.has(key)) return 0;
+    const live = structuredClone(Object.fromEntries(Renderer.LIVE.map(name => [name, this[name]]))), faults = [...this.faults];
     let drawn = 0;
     try {
       // Copying the canvas out makes the browser really paint each warm-up frame instead of
       // dropping it unseen, so pictures are decoded and scaled now. No pixels are read back.
       const flush = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
       const g = makeGame(event => { if (event.type === 'bomb') this.feedback('bomb', event); });
-      for (let i = 0; i < 300 && g.phase === 'intro'; i++) g.update(1 / 60);
+      const busy = () => g.bombTime > 0 || this.cutin || g.timers.some(timer => timer.bomb);
+      // Into the first wave for a few seconds, so the bomb has enemies and bullets to hit.
+      for (let i = 0, wave = 0; i < 600 && wave < 240; i++) { g.player.invincible = 9; g.update(1 / 60); if (g.phase !== 'intro') wave++; }
       g.bombs = Math.max(1, g.bombs); g.player.invincible = 9;
-      if (g.bomb()) for (let i = 0; i < 240 && (g.bombTime > 0 || this.cutin); i++) { g.player.invincible = 9; g.update(1 / 60); if (i % 15 === 0) { this.render(g, .25); flush.drawImage(this.canvas, 0, 0, 1, 1); drawn++; } }
+      // Up to eight seconds of the bomb, then one more second for its last bursts to fade.
+      if (g.bomb()) for (let i = 0, after = 0; i < 480 && after < 60; i++) {
+        g.player.invincible = 9; g.update(1 / 60); if (!busy()) after++;
+        if (i % 30 === 0) { this.render(g, .25); flush.drawImage(this.canvas, 0, 0, 1, 1); drawn++; }
+      }
     } catch { /* a warm-up that fails only means the first bomb pays the cost, as before */ }
-    Object.assign(this, keep, { trail: this.trail });
-    this.trail.length = 0; this.trail.push(...keep.trail);
+    Object.assign(this, live); this.faults.clear(); for (const [name, error] of faults) this.faults.set(name, error);
+    if (key !== null && drawn) this.warmed.add(key);
     return drawn;
   }
   observeFrame(dt) {
