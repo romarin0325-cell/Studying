@@ -17,8 +17,8 @@ export class Art {
   })));}
   url(id){return window.__ASTRA_ASSETS__?.[id]||ASSET_PATHS[id];}
   hero(ctx,id,x,y,size,{pose=0,direction='down',flip=false,alpha=1,angle=0,squash=1,form=null}={}){
-    const base=HERO[id],h=form&&TRANSFORM_ART[form]?{...base,art:TRANSFORM_ART[form]}:base,img=this.images[h.art.atlas];ctx.save();ctx.globalAlpha*=alpha;ctx.translate(x,y);ctx.rotate(angle);if(flip)ctx.scale(-1,1);
-    ctx.scale(1/squash,squash);const k=h.art.scale||1,sz=size*k;
+    const base=HERO[id],h=form&&TRANSFORM_ART[form]?{...base,art:TRANSFORM_ART[form]}:base,img=this.images[h.art.atlas];ctx.save();ctx.globalAlpha*=alpha;ctx.translate(x,y);if(angle)ctx.rotate(angle);if(flip)ctx.scale(-1,1);
+    if(squash!==1)ctx.scale(1/squash,squash);const k=h.art.scale||1,sz=size*k;
     if(img){const cell=img.naturalWidth/h.art.columns,index=h.art.directional?({down:0,up:1,left:2,right:3}[direction]??0):0;const column=index%h.art.columns,row=h.art.directional?Math.floor(index/h.art.columns):h.art.row;ctx.drawImage(img,column*cell,row*cell,cell,cell,-sz/2,-sz*h.art.foot,sz,sz);}
     else {ctx.fillStyle=h.color;ctx.beginPath();ctx.arc(0,-size*.52,size*.17,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(0,-size*.42);ctx.lineTo(size*.22,0);ctx.lineTo(-size*.22,0);ctx.fill();star(ctx,0,-size*.23,size*.12,'#fff0c0');}
     ctx.restore();
@@ -27,7 +27,13 @@ export class Art {
 }
 function rounded(ctx,x,y,w,h,r=6){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function line(ctx,points,color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();}
-function star(ctx,x,y,r,color,rotation=0){ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,rad=i%2?r*.3:r;i?ctx.lineTo(Math.cos(a)*rad,Math.sin(a)*rad):ctx.moveTo(Math.cos(a)*rad,Math.sin(a)*rad);}ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.restore();}
+// Drops spent entries (life run out) in place, keeping the order; the per-frame lists are pruned this way rather than copied.
+function pruneSpent(list){let n=0;for(const item of list)if(item.life>0)list[n++]=item;list.length=n;}
+// Telegraph colours per enemy pattern: fill (A is the alpha) and outline.
+const TELEGRAPH_LOOK=Object.freeze({seal:['rgba(194,99,224,A)','#e3a2fb'],stun1:['rgba(194,99,224,A)','#e3a2fb'],storm:['rgba(141,204,250,A)','#ffe8aa'],judgement:['rgba(255,226,140,A)','#fff2c0'],thunder:['rgba(255,230,120,A)','#ffe27a'],shuffle:['rgba(255,150,110,A)','#ffb08a']});
+// Stars are the most drawn shape, so the points are placed directly (the same positions translate + rotate gave) without
+// save/restore. Only the fill colour outlives the call, and every caller sets its own colour before its next fill.
+function star(ctx,x,y,r,color,rotation=0){const c=Math.cos(rotation),s=Math.sin(rotation);ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,rad=i%2?r*.3:r,px=Math.cos(a)*rad,py=Math.sin(a)*rad,X=x+(px*c-py*s),Y=y+(px*s+py*c);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}ctx.closePath();ctx.fillStyle=color;ctx.fill();}
 function shadow(ctx,x,y,r,alpha=.28){ctx.fillStyle=`rgba(9,21,24,${alpha})`;ctx.beginPath();ctx.ellipse(x,y,r,r*.28,0,0,Math.PI*2);ctx.fill();}
 function silenceSeal(ctx,x,y,state){
   ctx.save();ctx.translate(x,y);
@@ -86,7 +92,7 @@ export class Renderer {
     if(holds.length)this.holds=holds.filter(h=>!h.released&&[...h.at.values()].some(at=>at>now));
   }
   // Other allies' damage stays visible while the sequenced hits wait to land.
-  heldHp(uid,liveHp){const pre=(this.holds||[]).filter(h=>!h.released&&h.at.get(uid)>this.clock&&h.pre.has(uid)).map(h=>h.pre.get(uid));if(!pre.length)return undefined;const held=(this.releases||[]).filter(r=>r.e.uid===uid&&r.at>this.clock).reduce((n,r)=>n+r.e.damage,0);return Math.min(...pre,liveHp+held);}
+  heldHp(uid,liveHp){if(!this.holds?.length)return undefined;const pre=(this.holds||[]).filter(h=>!h.released&&h.at.get(uid)>this.clock&&h.pre.has(uid)).map(h=>h.pre.get(uid));if(!pre.length)return undefined;const held=(this.releases||[]).filter(r=>r.e.uid===uid&&r.at>this.clock).reduce((n,r)=>n+r.e.damage,0);return Math.min(...pre,liveHp+held);}
   // An evicted sequence cannot draw its impact: land all of its pending presentation on the next draw.
   releaseSkill(uid){for(const h of this.holds||[])if(h.skillUid===uid)h.released=true;for(const r of this.releases||[])if(r.skillUid===uid)r.at=this.clock;for(const g of this.ghosts||[])if(g.skillUid===uid)g.until=this.clock;this.releaseGold(uid);for(const [id,m] of this.moves||[])if(m.skillUid===uid)this.moves.delete(id);}
   // Gold still flying to the HUD (the HUD shows the total without it); when it lands the HUD gives one pulse.
@@ -205,7 +211,7 @@ export class Renderer {
     const dragged=this.drag?s.board.find(u=>u?.uid===this.drag.uid):null;
     if(dragged)for(let i=0;i<25;i++)if(s.board[i]&&s.board[i].uid!==dragged.uid&&canMerge(dragged,s.board[i],s)){const p=cellPoint(i);rounded(ctx,p.x-42,p.y-42,84,82,8);ctx.fillStyle=`rgba(164,246,208,${.16+Math.sin(this.clock*6)*.05})`;ctx.fill();ctx.strokeStyle='#baf6df';ctx.lineWidth=3;ctx.stroke();star(ctx,p.x,p.y-30,9,'#daffe4',Math.PI/4);}
     if(this.hover>=0&&this.drag){const p=cellPoint(this.hover);rounded(ctx,p.x-42,p.y-42,84,82,6);ctx.fillStyle='#ffe9a433';ctx.fill();}
-    const tele=s.telegraph,look={seal:['rgba(194,99,224,A)','#e3a2fb'],stun1:['rgba(194,99,224,A)','#e3a2fb'],storm:['rgba(141,204,250,A)','#ffe8aa'],judgement:['rgba(255,226,140,A)','#fff2c0'],thunder:['rgba(255,230,120,A)','#ffe27a'],shuffle:['rgba(255,150,110,A)','#ffb08a']}[tele?.pattern];
+    const tele=s.telegraph,look=TELEGRAPH_LOOK[tele?.pattern];
     if(look){const left=Math.max(0,tele.ends-s.time),urgent=left<1?18:9,a=(tele.pattern==='shuffle'?.08:.16)+Math.sin(this.clock*urgent)*.08;ctx.fillStyle=look[0].replace('A',a.toFixed(3));ctx.strokeStyle=look[1];ctx.lineWidth=tele.pattern==='judgement'?3.5:2;
       for(const i of tele.cells){const p=cellPoint(i);rounded(ctx,p.x-43,p.y-43,86,86,5);ctx.fill();if(tele.pattern!=='shuffle')ctx.stroke();}
       if(tele.pattern==='judgement'){const p=cellPoint(tele.cells[0]),g=ctx.createLinearGradient(0,0,0,p.y);g.addColorStop(0,'#fff2c000');g.addColorStop(1,`rgba(255,236,170,${.25+(1-left/(tele.total||2.6))*.35})`);ctx.fillStyle=g;ctx.fillRect(p.x-14-(1-left/(tele.total||2.6))*10,0,28+(1-left/(tele.total||2.6))*20,p.y);}}
@@ -219,18 +225,18 @@ export class Renderer {
     for(const shot of s.shots)this.drawShot(shot,s);
     this.fx.drawFinishers(s);
     for(const e of this.effects){e.life-=dt;this.drawEffect(e);}
-    this.effects=this.effects.filter(e=>e.life>0);
-    for(const p of this.particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=110*dt;ctx.globalAlpha=Math.max(0,p.life/p.total);if(p.star)star(ctx,p.x,p.y,p.r*1.7,p.color,this.clock*2);else{ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}}ctx.globalAlpha=1;this.particles=this.particles.filter(p=>p.life>0);
+    pruneSpent(this.effects);
+    for(const p of this.particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=110*dt;ctx.globalAlpha=Math.max(0,p.life/p.total);if(p.star)star(ctx,p.x,p.y,p.r*1.7,p.color,this.clock*2);else{ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}}ctx.globalAlpha=1;pruneSpent(this.particles);
     this.fx.draw(dt);
     this.fx.drawSkillOver?.(this.skills,s);
     // Effects whose impact comes after the cast (the Death Hand's grip) ask for their shake when it lands.
     if(this.fx.shake){this.shake=Math.max(this.shake||0,this.fx.shake);this.fx.shake=0;}
     if(this.fx.hitstop){this.hitstop=Math.max(this.hitstop||0,this.fx.hitstop);this.fx.hitstop=0;}
-    for(const skill of this.skills)skill.life-=dt;this.skills=this.skills.filter(skill=>skill.life>0);this.skill=this.skills.at(-1)||null;
+    for(const skill of this.skills)skill.life-=dt;pruneSpent(this.skills);this.skill=this.skills.at(-1)||null;
     if(this.drag){this.art.hero(ctx,this.drag.hero,this.drag.x,this.drag.y+35,145,{alpha:.9,form:this.drag.form});}
     this.fx.drawAuraFrame(s);
     // Numbers pop in (a quick overshoot, larger for critical hits) and then rise as before.
-    for(const f of this.floats){f.life-=dt;f.y-=dt*31;const pop=1+(f.crit?.5:.28)*Math.pow(1-Math.min(1,(f.total-f.life)/.12),2);ctx.globalAlpha=Math.min(1,f.life*3);ctx.font=`700 ${Math.round(f.size*pop)}px Georgia,serif`;ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#172632';ctx.strokeText(f.text,f.x,f.y);ctx.fillStyle=f.color;ctx.fillText(f.text,f.x,f.y);}ctx.globalAlpha=1;this.floats=this.floats.filter(f=>f.life>0);
+    for(const f of this.floats){f.life-=dt;f.y-=dt*31;const pop=1+(f.crit?.5:.28)*Math.pow(1-Math.min(1,(f.total-f.life)/.12),2);ctx.globalAlpha=Math.min(1,f.life*3);ctx.font=`700 ${Math.round(f.size*pop)}px Georgia,serif`;ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#172632';ctx.strokeText(f.text,f.x,f.y);ctx.fillStyle=f.color;ctx.fillText(f.text,f.x,f.y);}ctx.globalAlpha=1;pruneSpent(this.floats);
     if(s.phase==='intermission'){const text=`다음 웨이브까지 ${Math.max(1,Math.ceil(s.breakTime))}초`;ctx.textAlign='center';ctx.font='600 21px system-ui';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='rgba(18,26,44,.6)';ctx.strokeText(text,360,737);ctx.fillStyle='#f4e5c0';ctx.fillText(text,360,737);}
     ctx.restore();
   }
