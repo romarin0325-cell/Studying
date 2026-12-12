@@ -1,3 +1,6 @@
+import { MANUAL_BALANCE } from './docs/manual-data.js';
+import { combatSources } from './tools/combat-sources.mjs';
+import { bundle, publish } from './tools/build-output.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,10 +11,15 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
 const generatedAssets = path.join(root, 'generated-assets');
 
+const manualSources = await combatSources('docs/generate-manual.mjs', 'docs/manual-content.js');
+if (JSON.stringify(MANUAL_BALANCE.sources) !== JSON.stringify(manualSources)) {
+  throw new Error('Manual data is stale. Run node shooter/docs/generate-manual.mjs.');
+}
+
 // 1. Reuse the committed WebP cache when source images and processor logic match.
 const assetReport = await prepareAssets({ outputDirectory: generatedAssets, writeReport: false });
 
-// 2. Build-time integrity & self-checks (Requirement 11).
+// 2. Check the manifest against the preprocessed images.
 const manifest = createArtUrls('assets');
 const requiredUrls = new Set();
 for (const [key, val] of Object.entries(manifest)) {
@@ -23,9 +31,6 @@ for (const [key, val] of Object.entries(manifest)) {
   }
 }
 
-if (assetReport.output.files.length !== 133) {
-  throw new Error(`Asset preprocessing mismatch: expected 133 files, got ${assetReport.output.files.length}`);
-}
 if (requiredUrls.size !== 133) {
   throw new Error(`Manifest mismatch: expected 133 unique URLs, got ${requiredUrls.size}`);
 }
@@ -47,7 +52,7 @@ for (const fileInfo of assetReport.output.files) {
 
   const b64 = data.toString('base64');
   const dataUrl = `data:image/webp;base64,${b64}`;
-  // Store each asset exactly once to avoid redundant payload duplication (Requirement 11).
+  // Store each asset exactly once.
   embeddedMap[logicalPath] = dataUrl;
 }
 
@@ -64,37 +69,15 @@ for (const url of requiredUrls) {
 // 3. Serialize embedded asset map.
 const embeddedAssetsScript = `globalThis.ASTRAL_EMBEDDED_ASSETS=${JSON.stringify(embeddedMap)};\n`;
 
-// 4. Bundle JavaScript modules.
-const modules = [
-  ['content.js', ['HEROES', 'STAGES', 'DUNGEONS', 'EVENT_DUNGEONS', 'LIMITS', 'clamp']],
-  ['meta.js', ['ARTIFACTS','COLLECTIBLE_ARTIFACTS','artifactText','DIFFICULTIES','BASE_HEROES','COSTUMES','COSTUME_TIERS','ACHIEVEMENTS','normalizeDifficulty','RANDOM_DAILY_LIMIT','randomHero','consumeRandom','randomRemaining','dayKey','weekKey','weeklyEvent','dailyHeroes','createProfile','recordDungeonClear','achievementProgress','costumeForHero','equipCostume','drawCostumeTicket','purchaseCostume','heroAvailable','unlockHero','claimDungeon','drawArtifact','purchaseShopItem','useRandomResetTicket','loadoutStats']],
-  ['art-manifest.js', ['createArtUrls']],
-  ['learning/data.js',['LEARNING_DATA']], ['learning.js',['LIBRARY','makeQuestion','recordAnswer','reviewableMistakes','pickReviewMistake','claimReviewReward']],
-  ['tutoring.js',['TUTOR_MODELS','LumiTutorClient','offlineTutorLesson','tutorErrorMessage']],
-  ['tutoring-ui.js',['TutoringUI']],
-  ['menus.js',['CampaignUI']],
-  ['danmaku.js', ['TAU','BULLET_KINDS','aimAt','dense','cadence','shoot','ring','fan','stack','laser','zone','column','row','cell','every','stepBullet','laserHitWidth','laserSegment','pointSegmentDistance','stepLaser']],
-  ['arsenal.js', ['WEAPON_COEF','weaponDamageBase','near','cutBullets','fireWeapon','BOMB_SPECS','startHeroBomb','updateHeroBomb']],
-  ['traits.js', ['newTrait','traitRoom','traitKill','traitStrike','traitGraze','traitPickup','traitHurt','traitTick','traitMeter']],
-  ['waves.js', ['ENEMY_SCORE','roomPlan','spawnFormation','stepEnemy','enemyDeath']],
-  ['spells-event.js', ['EVENT_SPELLS']], ['spells.js', ['SPELL_TIME','bossCardHp','SPELLS','SENTINEL_SPELLS']],
-  ['engine.js', ['Game']], ['render.js', ['Renderer', 'loadArt', 'BOSS_PRESENTATION']],
-  ['music.js', ['SCORES']], ['audio.js', ['AudioDirector']], ['app.js', []]
-];
-let script = '(() => {\n"use strict";\n';
-for (const [file, names] of modules) {
-  const code = (await fs.readFile(path.join(root, file), 'utf8'))
-    .replace(/^import .+ from ['"].+['"];\r?\n/gm, '')
-    .replace(/^export /gm, '');
-  script += names.length ? `const {${names.join(',')}} = (() => {\n${code}\nreturn {${names.join(',')}};})();\n` : `(() => {\n${code}\n})();\n`;
-}
-script += '})();';
+// 4. Resolve imports exactly as the source game does, including transitive dependencies.
+// Keep multiline learning text escaped so checkout line endings cannot touch it.
+const script = await bundle('app.js', { supported: { 'template-literal': false } });
 
 // 5. Assemble single-file HTML document.
 let html = await fs.readFile(path.join(root, 'index.html'), 'utf8');
 const css = await fs.readFile(path.join(root, 'style.css'), 'utf8');
 html = html.replace('<link rel="stylesheet" href="style.css">', `<style>${css}</style>`)
-  .replace('<script type="module" src="app.js"></script>', `<script>${embeddedAssetsScript}globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>${script.replaceAll('</script', '<\\/script')}</script>`);
+  .replace('<script type="module" src="app.js"></script>', () => `<script>${embeddedAssetsScript}globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>${script}</script>`);
 
 // Verify no raw PNG images leaked into the distribution build.
 if (html.includes('data:image/png')) {
@@ -107,13 +90,11 @@ if (htmlBytes >= maxBytes) {
   throw new Error(`Distribution HTML (${(htmlBytes / 1024 / 1024).toFixed(2)} MiB) exceeds the 20 MiB limit!`);
 }
 
-// 6. Write final AstralBloom.html and clean up temporary / legacy assets.
+// 6. Produce all offline entry points.
 await fs.mkdir(dist, { recursive: true });
-const destination = path.join(dist, 'AstralBloom.html');
-await fs.writeFile(destination, html);
-
-// Ensure legacy dist/assets and dist/asset-report.json are cleaned up from the output directory.
-await fs.rm(path.join(dist, 'assets'), { recursive: true, force: true });
-await fs.rm(path.join(dist, 'asset-report.json'), { force: true });
-
-console.log(`Offline single-file game: ${destination} (${(htmlBytes / 1024 / 1024).toFixed(2)} MiB HTML, 133 WebP assets embedded; cache ${assetReport.cache.hit ? 'hit' : 'regenerated'})`);
+await publish('AstralBloom.html', html);
+const converter = await fs.readFile(path.join(root, 'tools/save-converter.html'), 'utf8');
+const standalone = await bundle('tools/save-converter.js');
+await publish('AstralBloomSaveMigrator.html', converter.replace('<!--SCRIPT-->', () => `<script>${standalone}</script>`));
+console.log(`Offline game and save converter built (${requiredUrls.size} assets, cache ${assetReport.cache.hit ? 'hit' : 'regenerated'})`);
+await import('./lab/build-lab.mjs');

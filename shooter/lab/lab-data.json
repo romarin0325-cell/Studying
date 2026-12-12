@@ -1,6 +1,18 @@
 {
- "version": 1,
- "quick": false,
+ "version": 2,
+ "sources": {
+  "engine.js": "784f726d14d44e2874a8dfc261126faaa9feab7b2102ae4777c944f8602d3ca3",
+  "arsenal.js": "668ceeedcfe6f8d6d5abedc3e8e3e496dd551a8793b15294a3e4ff581559df1b",
+  "traits.js": "ec89181cd90f68706b670d3648c4af8b343d976c6fcd3f417c7eab9e64215b57",
+  "danmaku.js": "1886667f4bfc674c4b605509df3e07612e3d4676c87cdedff48b63a5f164092b",
+  "waves.js": "9e31cb701b09b5a787ca26d9f71b7f1dcd9a3bff64b3982380e5630b044716fe",
+  "spells.js": "6884bf996f4886a276e8933a19c501d05e381e2e1fe1a82ff609155ce4212697",
+  "spells-event.js": "1697fb35bc52da491eaba7b8ef9ae587f83ce947ffa86e341d93c8528044161b",
+  "content.js": "da155d1091a09b57f242c25f375525b136ee9336ccb2d50de6af9260b756cf92",
+  "meta.js": "3161405fa78f88b7c0f14ea6f2c87cf14ac2bd1ca4a456654acdd9e54bc8f8f3",
+  "lab/measure.mjs": "26c9d91a0c6837b32aa4f2cdd1a1c373b5bdd7bf101964128f13627cb3cc017f",
+  "sim/dodge-bot.mjs": "e4f0e09606c9d4632b44c1cfc57e3962d586797716e549939c2c29ce4222145b"
+ },
  "seeds": [
   41,
   97,

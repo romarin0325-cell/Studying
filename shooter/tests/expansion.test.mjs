@@ -1,3 +1,4 @@
+import { shoot } from '../danmaku.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Game} from '../engine.js';
@@ -48,10 +49,10 @@ test('all four special monsters produce their promised patterns',()=>{
 });
 test('revival is one attempt per whole dungeon and all heals respect loadout cap',()=>{const g=combat();g.player.lives=1;g.player.invincible=0;g.hitPlayer();assert.equal(g.phase,'defeat');assert.ok(g.revive(true));assert.equal(g.player.lives,2);g.player.lives=1;g.player.invincible=0;g.hitPlayer();assert.equal(g.revive(true),false);const low=combat({hero:3,artifacts:['nail']});low.bomb();low.collect('life');assert.equal(low.player.lives,2);const wrong=combat();wrong.player.lives=1;wrong.player.invincible=0;wrong.hitPlayer();assert.equal(wrong.revive(false),false);assert.equal(wrong.revive(true),false);});
 test('calendar rotation and off-day unlock expire at the next local day',()=>{const p=createProfile();for(let d=14;d<21;d++){const date=new Date(2026,8,d,12);assert.deepEqual(dailyHeroes(date),d<16?[0,1]:d<18?[2,3]:d<20?[4,6]:[0,1,2,3,4,6]);}const mon=new Date(2026,8,14,23,59);assert.equal(heroAvailable(p,4,mon),false);unlockHero(p,4,mon);assert.ok(heroAvailable(p,4,mon));assert.equal(heroAvailable(p,4,new Date(2026,8,15)),false);});
-test('legacy relaxed difficulty migrates to easy before invalid values fall back',()=>{assert.equal(normalizeDifficulty('relaxed'),'easy');assert.equal(normalizeDifficulty('easy'),'easy');assert.equal(normalizeDifficulty('normal'),'normal');assert.equal(normalizeDifficulty('hard'),'hard');assert.equal(normalizeDifficulty('unknown'),'normal');assert.equal(normalizeDifficulty(undefined),'normal');});
-test('six weekly claims across difficulties, hard awards two tickets, fixed odds',()=>{const p=createProfile(),sunday=new Date(2026,8,20,23,59),monday=new Date(2026,8,21);assert.notEqual(weekKey(sunday),weekKey(monday));for(let d=0;d<6;d++){assert.ok(claimDungeon(p,d,'hard',sunday));assert.equal(claimDungeon(p,d,'easy',sunday),null);}assert.equal(p.tickets.length,12);assert.ok(claimDungeon(p,0,'easy',monday));assert.equal(p.tickets.length,13);const reload=createProfile(JSON.parse(JSON.stringify(p)));assert.equal(claimDungeon(reload,0,'normal',monday),null);for(const mode of DIFFICULTIES){const profile=createProfile();profile.tickets=[{difficulty:mode.id,dungeon:0}];let calls=0;const result=drawArtifact(profile,()=>calls++===0?mode.rare-.001:0);assert.equal(result.artifact.rarity,'rare');assert.equal(profile.tickets.length,0);assert.equal(drawArtifact(profile),null);}});
+test('invalid difficulty falls back to normal',()=>{assert.equal(normalizeDifficulty('easy'),'easy');assert.equal(normalizeDifficulty('normal'),'normal');assert.equal(normalizeDifficulty('hard'),'hard');assert.equal(normalizeDifficulty('unknown'),'normal');assert.equal(normalizeDifficulty(undefined),'normal');});
+test('six weekly claims across difficulties, hard awards two tickets, fixed odds',()=>{const p=createProfile(),sunday=new Date(2026,8,20,23,59),monday=new Date(2026,8,21);assert.notEqual(weekKey(sunday),weekKey(monday));for(let d=0;d<6;d++){assert.ok(claimDungeon(p,d,'hard',sunday));assert.equal(claimDungeon(p,d,'easy',sunday),null);}assert.equal(p.tickets.length,12);assert.ok(claimDungeon(p,0,'easy',monday));assert.equal(p.tickets.length,13);const reload=createProfile(JSON.parse(JSON.stringify(p)));assert.equal(claimDungeon(reload,0,'normal',monday),null);for(const mode of DIFFICULTIES){const profile=createProfile();profile.tickets=[{difficulty:mode.id,dungeon:0}];let calls=0;const result=drawArtifact(profile,()=>calls++===0?.149:0);assert.equal(result.artifact.rarity,'rare');assert.equal(profile.tickets.length,0);assert.equal(drawArtifact(profile),null);}});
 test('library uses actual Card content, grammar lecture references and persistent mistakes',()=>{assert.equal(LIBRARY.grammar.length,35);assert.ok(LIBRARY.vocab.length>300);assert.ok(LIBRARY.collocation.length>=130);for(const kind of ['vocab','collocation','grammar'])for(const n of [0,.13,.53,.999]){const q=makeQuestion(kind,()=>n);assert.ok(q.options.includes(q.answer));assert.equal(new Set(q.options).size,q.options.length);if(kind==='grammar')assert.ok(q.lecture.content.length>100);const p=createProfile();recordAnswer(p,q,'wrong');assert.equal(p.learning.mistakes.length,1);recordAnswer(p,q,q.answer);assert.equal(p.learning.mistakes.length,0);assert.equal(p.learning.total,2);assert.equal(p.learning.correct,1);}});
-test('each difficulty changes actual health and projectile speed, later dungeons scale',()=>{const hp=[],speed=[];for(const mode of DIFFICULTIES){const g=combat({mode:mode.id}),e=target(g);hp.push(e.maxHp);g.enemyBullet(0,0,0,100);speed.push(g.bullets[0].vx);}assert.ok(hp[0]<hp[1]&&hp[1]<hp[2]);assert.ok(speed[0]<speed[1]&&speed[1]<speed[2]);});
+test('each difficulty changes actual health and projectile speed, later dungeons scale',()=>{const hp=[],speed=[];for(const mode of DIFFICULTIES){const g=combat({mode:mode.id}),e=target(g);hp.push(e.maxHp);shoot(g, 0,0,0,100);speed.push(g.bullets[0].vx);}assert.ok(hp[0]<hp[1]&&hp[1]<hp[2]);assert.ok(speed[0]<speed[1]&&speed[1]<speed[2]);});
 const sunBeam=g=>{const rects=[],c={createLinearGradient:()=>({addColorStop(){}}),fillRect:(...v)=>rects.push(v)};Renderer.prototype.drawSunBeam.call({c,glowAt(){}},g,0);return rects;};
 test('the sun beam follows the player on every frame and disappears with the weapon',()=>{const g=combat({weapon:1});target(g);g.fire(.01);const middle=r=>r[0]+r[2]/2;for(const x of [225,370]){g.player.x=x;const rects=sunBeam(g);assert.ok(rects.length>=3);assert.ok(rects.slice(0,2).every(r=>Math.abs(middle(r)-x)<1e-9));}g.ws.beam=null;assert.equal(sunBeam(g).length,0);});
 test('frost slows movement, snowflakes jump, and midnight marks explode on three hits',()=>{
@@ -86,7 +87,7 @@ test('combo countdown freezes between targets, during quizzes and between rooms'
 test('hidden heroes never unlock into normal rotation; random can draw every hidden hero',()=>{
   const p=createProfile(),date=new Date(2026,8,13,12);
   for(const h of [5,7,8]){unlockHero(p,h,date);p.unlocks[h]='2026-09-13';assert.equal(heroAvailable(p,h,date),false);}
-  for(let i=0;i<9;i++)assert.equal(randomHero(p,()=>(i+.5)/9,date),i);
+  for(let i=0;i<9;i++)assert.equal(randomHero(()=>(i+.5)/9),i);
 });
 test('new hitboxes, life caps and Zeke movement speed are reflected in the simulation',()=>{
   for(const h of [4,6])assert.equal(combat({hero:h}).player.radius,4);
@@ -110,7 +111,7 @@ test('golden magnet attracts items beyond ordinary range and respects pickup bou
 });
 test('Luna slashes every .6 s, leaving a window for incoming bullets',()=>{
   const g=combat({hero:1,weapon:1}),alive=()=>g.bullets.filter(b=>!b.dead).length;target(g,225,320);g.fire(.001);assert.equal(g.player.fire,.6);
-  g.enemyBullet(225,360,0,0);g.fire(.28);assert.equal(alive(),1);
+  shoot(g, 225,360,0,0);g.fire(.28);assert.equal(alive(),1);
   g.fire(.33);assert.equal(alive(),0);
 });
 test('laser reaches top of viewport in both damage and all rendered layers',()=>{

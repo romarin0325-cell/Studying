@@ -57,15 +57,12 @@ export function artifactText(artifact, challenge = false) {
   return challenge ? ({resurgence:'생명 전부 회복 · 파워 최대',miracle:'봄 5 획득 · 파워 최대',clover:'피격 1회를 막는 보호막 생성 · 중첩 불가',origin:'파워 1 증가'}[artifact.id] || artifact.text) : artifact.text;
 }
 export const DIFFICULTIES = [
-  { id: 'easy', name: '쉬움', hp: .836, speed: .78, interval: 1.2, lives: 4, maxLife:4, rare: .15, tickets: 1 },
-  { id: 'normal', name: '보통', hp: 1.15, speed: 1, interval: 1, lives: 3, maxLife:4, rare: .15, tickets: 1 },
-  { id: 'hard', name: '어려움', hp: 1.56, speed: 1.19, interval: .82, lives: 3, maxLife:3, rare: .15, tickets: 2 },
-  { id: 'abyss', name: '심연', hp: 1.56, speed: 1.27, interval: .74, lives: 3, maxLife:3, rare: .15, tickets: 2 }
+  { id: 'easy', name: '쉬움', hp: .836, speed: .78, interval: 1.2, lives: 4, maxLife:4, tickets: 1 },
+  { id: 'normal', name: '보통', hp: 1.15, speed: 1, interval: 1, lives: 3, maxLife:4, tickets: 1 },
+  { id: 'hard', name: '어려움', hp: 1.56, speed: 1.19, interval: .82, lives: 3, maxLife:3, tickets: 2 },
+  { id: 'abyss', name: '심연', hp: 1.56, speed: 1.27, interval: .74, lives: 3, maxLife:3, tickets: 2 }
 ];
-export const BASE_HEROES = Object.freeze([
-  { hero:0, name:'루미' }, { hero:1, name:'루나' }, { hero:2, name:'지크' },
-  { hero:3, name:'자스민' }, { hero:4, name:'눈토끼' }, { hero:6, name:'밤토끼' }
-]);
+const regularHeroes = HEROES.flatMap((hero, i) => hero.hidden ? [] : [i]);
 export const COSTUMES = Object.freeze([
   { id:'night-pajama', hero:6, name:'파자마', tier:'daily' },
   { id:'night-longcoat', hero:6, name:'롱패딩', tier:'daily' },
@@ -89,10 +86,10 @@ export const COSTUME_TIERS = Object.freeze([
 export const ACHIEVEMENTS = Object.freeze(DUNGEONS.map(dungeon=>({
   id:`abyss-${dungeon.id}`, dungeon:dungeon.id, name:`${dungeon.name} · 심연`, text:'심연 모드 클리어 · 꿈의결정 3개'
 })));
-export function normalizeDifficulty(mode) { return mode === 'relaxed' ? 'easy' : DIFFICULTIES.some(d => d.id === mode) ? mode : 'normal'; }
+export function normalizeDifficulty(mode) { return DIFFICULTIES.some(d => d.id === mode) ? mode : 'normal'; }
 export const RANDOM_DAILY_LIMIT = 3;
 const SHARD_AWARD = Object.freeze({ normal: 1, rare: 3, epic: 5 });
-const SHOP_COST = Object.freeze({ artifact: 5, reset: 1, daily:10, fantasy:10, special:10, miracle:30 });
+const SHOP_COST = Object.freeze({ artifact: 5, reset: 1, ...Object.fromEntries(COSTUME_TIERS.map(tier => [tier.id, tier.cost])) });
 const MAX_COUNT = Number.MAX_SAFE_INTEGER;
 function finiteCount(value) {
   const n = Number(value);
@@ -108,37 +105,31 @@ export function weeklyEvent(date = new Date()) {
   for(const char of `astral-weekly-event:${weekKey(date)}`)hash=Math.imul(hash^char.charCodeAt(0),16777619)>>>0;
   return EVENT_DUNGEONS[hash%EVENT_DUNGEONS.length];
 }
-export function dailyHeroes(date = new Date()) { const day = date.getDay(); return day === 0 ? [0,1,2,3,4,6] : day <= 2 ? [0,1] : day <= 4 ? [2,3] : [4,6]; }
+export function dailyHeroes(date = new Date()) { const day = date.getDay(); return day === 0 ? regularHeroes.slice() : day <= 2 ? [0,1] : day <= 4 ? [2,3] : [4,6]; }
+export const PROFILE_VERSION = 8;
+const artifactIds = new Set(COLLECTIBLE_ARTIFACTS.map(a => a.id));
+const costumeIds = new Set(COSTUMES.map(c => c.id));
 export function createProfile(raw = {}) {
   if(!raw || typeof raw !== 'object')raw={};
-  const valid = id => COLLECTIBLE_ARTIFACTS.some(a => a.id === id);
-  // Preserve old Chaos ownership when it moves from index 3 to index 5.
-  const migrate = !Number.isFinite(Number(raw.version)) || Number(raw.version) < 3;
-  const claims = Object.fromEntries(Object.entries(raw.claims && typeof raw.claims === 'object' ? raw.claims : {}).map(([key,value])=>[migrate ? key.replace(/:3$/,':5') : key,value]));
+  const valid = id => artifactIds.has(id);
+  const claims = typeof raw.claims === 'object' ? { ...raw.claims } : {};
   const uses=raw.randomDraws;
   const clears=Object.fromEntries(Object.entries(raw.clears && typeof raw.clears==='object' ? raw.clears : {}).filter(([key,value])=>value===true&&/^[0-8]:[01]:(easy|normal|hard|abyss):(0|[1-9]|1[01])$/.test(key)));
-  const costumeIds=new Set(COSTUMES.map(costume=>costume.id));
   const costumesOwned=[...new Set((Array.isArray(raw.costumesOwned)?raw.costumesOwned:[]).filter(id=>costumeIds.has(id)))];
   const costumesEquipped={};
   for(const [hero,id] of Object.entries(raw.costumesEquipped && typeof raw.costumesEquipped==='object'?raw.costumesEquipped:{}))
     if(costumesOwned.includes(id)&&COSTUMES.some(costume=>costume.id===id&&String(costume.hero)===hero))costumesEquipped[hero]=id;
   const costumeTickets=Object.fromEntries(COSTUME_TIERS.map(tier=>[tier.id,finiteCount(raw.costumeTickets?.[tier.id]) ]));
   const achievementClaims=[...new Set((Array.isArray(raw.achievementClaims)?raw.achievementClaims:[]).filter(id=>ACHIEVEMENTS.some(a=>a.id===id)))];
-  let dreamShards=finiteCount(raw.dreamShards);
-  if((Number(raw.version)||0)<8)for(const achievement of ACHIEVEMENTS) {
-    if(achievementClaims.includes(achievement.id))continue;
-    if(Object.keys(clears).some(key=>key.endsWith(`:abyss:${achievement.dungeon}`))) {
-      achievementClaims.push(achievement.id);dreamShards=Math.min(MAX_COUNT,dreamShards+3);
-    }
-  }
+  const dreamShards = finiteCount(raw.dreamShards);
   const tickets = [];
   if (Array.isArray(raw.tickets)) for (const ticket of raw.tickets) {
     if (isShopTicket(ticket)) { tickets.push({ source: 'shop', kind: 'artifact' }); continue; }
     if (!ticket || typeof ticket !== 'object' || ticket.source === 'shop') continue;
-    if (!DIFFICULTIES.some(d => d.id === ticket.difficulty) || !Number.isInteger(ticket.dungeon) || ticket.dungeon < 0 || ticket.dungeon >= (migrate ? 4 : 8)) continue;
-    tickets.push({ ...ticket, dungeon: migrate && ticket.dungeon === 3 ? 5 : ticket.dungeon });
+    if (!DIFFICULTIES.some(d => d.id === ticket.difficulty) || !Number.isInteger(ticket.dungeon) || ticket.dungeon < 0 || ticket.dungeon >= 8) continue;
+    tickets.push({ ...ticket });
   }
-  return { version: 8, dreamShards, randomResetTickets: finiteCount(raw.randomResetTickets), randomDraws: uses && typeof uses.date==='string' ? {date:uses.date,count:Math.max(0,Math.min(RANDOM_DAILY_LIMIT,Math.floor(Number(uses.count)||0)))} : {date:'',count:0}, owned: [...new Set(['spellbook','frozen','crystal', ...(Array.isArray(raw.owned) ? raw.owned.filter(valid) : [])])],
+  return { version: PROFILE_VERSION, dreamShards, randomResetTickets: finiteCount(raw.randomResetTickets), randomDraws: uses && typeof uses.date==='string' ? {date:uses.date,count:Math.max(0,Math.min(RANDOM_DAILY_LIMIT,Math.floor(Number(uses.count)||0)))} : {date:'',count:0}, owned: [...new Set(['spellbook','frozen','crystal', ...(Array.isArray(raw.owned) ? raw.owned.filter(valid) : [])])],
     equipped: [...new Set((Array.isArray(raw.equipped) ? raw.equipped : ['spellbook','frozen','crystal']).filter(valid))].slice(0,3),
     claims,
     tickets,
@@ -148,14 +139,14 @@ export function createProfile(raw = {}) {
 }
 export function recordDungeonClear(profile,hero,weapon,dungeon,difficulty) {
   if(!HEROES[hero]||![0,1].includes(weapon)||!ACHIEVEMENTS.some(a=>a.dungeon===dungeon)||!DIFFICULTIES.some(mode=>mode.id===difficulty))return false;
-  if(!profile.clears||typeof profile.clears!=='object')profile.clears={};
   profile.clears[`${hero}:${weapon}:${difficulty}:${dungeon}`]=true;
-  const claim=`abyss-${dungeon}`;
-  if(difficulty==='abyss'&&!profile.achievementClaims.includes(claim)) {
-    profile.achievementClaims.push(claim);
-    profile.dreamShards=Math.min(MAX_COUNT,finiteCount(profile.dreamShards)+3);
-  }
+  if (difficulty === 'abyss') grantAchievement(profile, `abyss-${dungeon}`);
   return true;
+}
+export function grantAchievement(profile, id) {
+  if (profile.achievementClaims.includes(id)) return;
+  profile.achievementClaims.push(id);
+  profile.dreamShards = Math.min(MAX_COUNT, profile.dreamShards + 3);
 }
 export function achievementProgress(profile) {
   const claimed=profile?.achievementClaims||[];
@@ -201,12 +192,12 @@ export function purchaseCostume(profile,tier,random=Math.random,choice=null) {
   equipCostume(profile,result.costume.hero,result.costume.id);
   return {...result,cost,payment:useTicket?'ticket':'crystals'};
 }
-export function heroAvailable(profile, hero, date = new Date()) { return [0,1,2,3,4,6].includes(hero) && (dailyHeroes(date).includes(hero) || profile.unlocks[hero] === dayKey(date)); }
-export function unlockHero(profile, hero, date = new Date()) { if ([0,1,2,3,4,6].includes(hero)) profile.unlocks[hero] = dayKey(date); }
+export function heroAvailable(profile, hero, date = new Date()) { return regularHeroes.includes(hero) && (dailyHeroes(date).includes(hero) || profile.unlocks[hero] === dayKey(date)); }
+export function unlockHero(profile, hero, date = new Date()) { if (regularHeroes.includes(hero)) profile.unlocks[hero] = dayKey(date); }
 // Random departures can discover hidden heroes; a retry rolls again.
-export function randomHero(profile, random = Math.random, date = new Date()) {
+export function randomHero(random = Math.random) {
   // Every playable hero has the same chance, including locked and hidden heroes.
-  return Math.min(8, Math.floor(Math.max(0,random()) * 9));
+  return Math.min(HEROES.length - 1, Math.floor(Math.max(0, random()) * HEROES.length));
 }
 export function randomRemaining(profile,date=new Date()) {
   return profile.randomDraws?.date===dayKey(date) ? Math.max(0,RANDOM_DAILY_LIMIT-profile.randomDraws.count) : RANDOM_DAILY_LIMIT;
@@ -215,17 +206,18 @@ export function consumeRandom(profile,random=Math.random,date=new Date()) {
   if(randomRemaining(profile,date)<=0)return null;
   const count=profile.randomDraws?.date===dayKey(date)?profile.randomDraws.count:0;
   profile.randomDraws={date:dayKey(date),count:count+1};
-  return randomHero(profile,random,date);
+  return randomHero(random);
 }
 export function claimDungeon(profile, dungeon, difficulty, date = new Date()) {
-  if (!Number.isInteger(dungeon) || dungeon < 0 || dungeon > 11 || !DIFFICULTIES.some(d => d.id === difficulty)) return null;
+  const mode = DIFFICULTIES.find(d => d.id === difficulty);
+  if (!Number.isInteger(dungeon) || !DUNGEONS[dungeon] || !mode) return null;
   if (dungeon>=7 && dungeon!==weeklyEvent(date).id) return null;
   // Six ordinary rewards, one challenge reward, one shared weekly event reward.
   const eventDungeon=dungeon>=7?dungeon:undefined;
   if(eventDungeon!==undefined)dungeon=7;
   const week = weekKey(date), key = `${week}:${dungeon}`;
   if (profile.claims[key]) return null;
-  const ticket = { dungeon, difficulty, week, ...(eventDungeon===undefined?{}:{eventDungeon}) }; profile.claims[key] = difficulty; const count=DIFFICULTIES.find(d=>d.id===difficulty).tickets; for(let i=0;i<count;i++)profile.tickets.push({...ticket}); return {...ticket,count};
+  const ticket = { dungeon, difficulty, week, ...(eventDungeon===undefined?{}:{eventDungeon}) }; profile.claims[key] = difficulty; const count=mode.tickets; for(let i=0;i<count;i++)profile.tickets.push({...ticket}); return {...ticket,count};
 }
 export function drawArtifact(profile, random = Math.random, quizCorrect = false) {
   const ticket = profile.tickets.shift(); if (!ticket) return null;
@@ -245,7 +237,7 @@ export function drawArtifact(profile, random = Math.random, quizCorrect = false)
 }
 export function purchaseShopItem(profile, item) {
   const cost = SHOP_COST[item];
-  if (cost == null) return { ok: false, reason: 'unknown' };
+  if (!Object.hasOwn(SHOP_COST, item)) return { ok: false, reason: 'unknown' };
   profile.dreamShards = finiteCount(profile.dreamShards);
   profile.randomResetTickets = finiteCount(profile.randomResetTickets);
   if (profile.dreamShards < cost) return { ok: false, reason: 'balance' };

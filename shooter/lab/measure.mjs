@@ -1,3 +1,4 @@
+import { labSources } from '../tools/combat-sources.mjs';
 // Measures every hero, weapon and ultimate with the real engine and writes
 // lab/lab-data.json for the balance lab page. Run: node lab/measure.mjs
 //   --quick  one seed and no battle runs (seconds instead of minutes)
@@ -79,7 +80,14 @@ else {
 const done = await Promise.all(HEROES.map((_, index) => new Promise((resolve, reject) => new Worker(new URL(import.meta.url), { workerData: index, argv: process.argv.slice(2) }).once('message', resolve).once('error', reject))));
 for (const { lines } of done) console.log(lines.join('\n'));
 const heroes = done.map(d => d.hero);
-const out = new URL('lab-data.json', import.meta.url);
-await fs.writeFile(out, JSON.stringify({ version: 1, quick, seeds: SEEDS, arenas: ARENAS, heroes }, null, 1) + '\n');
-console.log('wrote lab/lab-data.json');
+if (!quick) {
+  const out = new URL('lab-data.json', import.meta.url);
+  const text = JSON.stringify({ version: 2, sources: await labSources(), seeds: SEEDS, arenas: ARENAS, heroes }, null, 1) + '\n';
+  if (process.argv.includes('--check')) {
+    if ((await fs.readFile(out, 'utf8')).replace(/\r\n/g, '\n') !== text) throw new Error('Stale lab measurements');
+  } else {
+    await fs.writeFile(out, text);
+    console.log('wrote lab/lab-data.json');
+  }
+}
 }

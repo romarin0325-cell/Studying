@@ -1,3 +1,4 @@
+import { instrument } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +8,7 @@ import { makeQuestion } from '../learning.js';
 const root=new URL('../',import.meta.url),output=new URL('artifacts/tutoring/',root),file=new URL('flow.html',output);
 await fs.mkdir(output,{recursive:true});
 const original=await fs.readFile(new URL('dist/AstralBloom.html',root),'utf8');
-const harness=original.replace("Object.defineProperty(globalThis, 'astralDiagnostics'","globalThis.__tutorFlow={profile,save,get menus(){return menus}};\nObject.defineProperty(globalThis, 'astralDiagnostics'");
+const harness=instrument(original, "globalThis.__tutorFlow={profile,save,get menus(){return menus}};");
 assert.notEqual(harness,original);await fs.writeFile(file,harness);
 const grammar=makeQuestion('grammar',()=>0);grammar.lectureId=grammar.lecture.id;delete grammar.lecture;
 const vocab=makeQuestion('vocab',()=>.5);

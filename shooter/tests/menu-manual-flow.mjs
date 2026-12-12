@@ -1,3 +1,4 @@
+import { instrument } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -5,7 +6,7 @@ import { chromium } from 'playwright';
 import { COLLECTIBLE_ARTIFACTS as ARTIFACTS, COSTUMES } from '../meta.js';
 const root=new URL('../',import.meta.url),file=new URL('artifacts/menu-manual-flow.html',root);
 const original=await fs.readFile(new URL('dist/AstralBloom.html',root),'utf8');
-const html=original.replace("Object.defineProperty(globalThis, 'astralDiagnostics'","globalThis.__menuReview={get menus(){return menus},profile,save};\nObject.defineProperty(globalThis, 'astralDiagnostics'");
+const html=instrument(original, "globalThis.__menuReview={get menus(){return menus},profile,save};");
 await fs.mkdir(new URL('artifacts/menu-review/',root),{recursive:true});await fs.writeFile(file,html);
 const browser=await chromium.launch({headless:true});
 try {

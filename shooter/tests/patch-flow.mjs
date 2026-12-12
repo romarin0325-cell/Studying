@@ -1,3 +1,4 @@
+import { instrument } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -5,7 +6,7 @@ import {chromium} from 'playwright';
 import {HEROES} from '../content.js';
 import {LIBRARY} from '../learning.js';
 const root=new URL('../',import.meta.url),original=await fs.readFile(new URL('dist/AstralBloom.html',root),'utf8');
-const html=original.replace('<head>',`<head><base href="${new URL('dist/',root).href}">`).replace("Object.defineProperty(globalThis, 'astralDiagnostics'", "globalThis.__patch={get game(){return game},get profile(){return profile},get art(){return art},get renderer(){return renderer}};\nObject.defineProperty(globalThis, 'astralDiagnostics'");
+const html=instrument(original, "globalThis.__patch={get game(){return game},get profile(){return profile},get art(){return art},get renderer(){return renderer}};");
 assert.notEqual(html,original);await fs.mkdir(new URL('artifacts/',root),{recursive:true});
 const file=new URL('artifacts/patch-offline.html',root);await fs.writeFile(file,html);
 const browser=await chromium.launch({headless:true}),errors=[],checks=[];

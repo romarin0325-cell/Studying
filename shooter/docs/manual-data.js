@@ -2,17 +2,17 @@
 export const MANUAL_BALANCE = {
   "schema": 1,
   "sources": {
-    "engine.js": "1e7b997a7c9fed8056fe82ac7c3dc34f7f60e5bebe9149d2f90f3304947e3330",
-    "arsenal.js": "81619fc5d3b729bb146fcd8655a466c02767288f69d7a26f5997dea8b8e9d786",
-    "traits.js": "af1ca4873ccf5a85e9685a921c99527ee99eeda8b6e0e4f76ba02fde807d71ff",
-    "danmaku.js": "0c029f648efc3665654d386b7c32420c97d018f681179f9f8220a28bd71560f7",
+    "engine.js": "784f726d14d44e2874a8dfc261126faaa9feab7b2102ae4777c944f8602d3ca3",
+    "arsenal.js": "668ceeedcfe6f8d6d5abedc3e8e3e496dd551a8793b15294a3e4ff581559df1b",
+    "traits.js": "ec89181cd90f68706b670d3648c4af8b343d976c6fcd3f417c7eab9e64215b57",
+    "danmaku.js": "1886667f4bfc674c4b605509df3e07612e3d4676c87cdedff48b63a5f164092b",
     "waves.js": "9e31cb701b09b5a787ca26d9f71b7f1dcd9a3bff64b3982380e5630b044716fe",
-    "spells.js": "7b82ee4f497c580dd37be8cd400cba822ed8c3fa3582d8965551389898aede75",
+    "spells.js": "6884bf996f4886a276e8933a19c501d05e381e2e1fe1a82ff609155ce4212697",
     "spells-event.js": "1697fb35bc52da491eaba7b8ef9ae587f83ce947ffa86e341d93c8528044161b",
-    "content.js": "7c222fccc9703597d26c9c59b855158a6095e551881aa147eaa85db52ff6d47f",
-    "meta.js": "db32976eb6fc23eb80672e851440469ffe036174ff8c6f50fb254edf2b7c7e05",
-    "docs/generate-manual.mjs": "f0175a5904846c43cabf0dbf625de3f4b286d72dc1084fd9dd61c016a113d136",
-    "docs/manual-content.js": "faeb0ac7f0ff3ce84f648b44a06d8398a6d7a90a40a6a15876e25517a8739104"
+    "content.js": "da155d1091a09b57f242c25f375525b136ee9336ccb2d50de6af9260b756cf92",
+    "meta.js": "3161405fa78f88b7c0f14ea6f2c87cf14ac2bd1ca4a456654acdd9e54bc8f8f3",
+    "docs/generate-manual.mjs": "6fe8f341336d21ae653b42398b2ffd3faef1fe5dbae1098f1559b8d60ff545ed",
+    "docs/manual-content.js": "bc29e25aa3f78f1419ffb0826cdab84e8ee536911f4b18c7ee03a3d3529bbb53"
   },
   "fixture": {
     "hz": 60,

@@ -1,6 +1,7 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Astral Bloom render stress fixture</title>
 <style>html,body{margin:0;background:#080e1c;width:100%;height:100%}canvas{display:block;width:100%;height:100%}</style><canvas id="world"></canvas>
 <script type="module">
+import {shoot} from "../danmaku.js";
 import {Game} from '../engine.js';
 import {Renderer,loadArt} from '../render.js';
 import {LIMITS} from '../content.js';
@@ -15,12 +16,12 @@ const art=await loadArt(),renderer=new Renderer(document.getElementById('world')
 const params=new URLSearchParams(location.search),hero=Number(params.get('hero')||7);
 const g=new Game({hero,weapon:1,stage:5,artifacts:['leaf','mirror','core'],height:renderer.height});
 g.spawnBoss();g.phase='boss';g.boss.hp=900000;g.boss.maxHp=900000;g.boss.y=180;g.player.invincible=9000;g.power=5;
-for(let i=0;i<LIMITS.bullets;i++)g.enemyBullet(15+i*37%420,180+i*79%(g.height-300),Math.PI/2,40,{color:['#efa5ff','#ffb677','#a7e9ff'][i%3],shape:i%2?'diamond':'orb'});
+for(let i=0;i<LIMITS.bullets;i++)shoot(g,15+i*37%420,180+i*79%(g.height-300),Math.PI/2,40,{color:['#efa5ff','#ffb677','#a7e9ff'][i%3],kind:i%2?'crystal':'orb'});
 let last=performance.now(),samples=[],frames=0;
 function render(now){const elapsed=(now-last)/1000,dt=Math.min(.05,elapsed);last=now;g.update(dt);g.player.invincible=9000;renderer.observeFrame(elapsed);
   g.bombTime=hero===8?0:3.6;g.bombDuration=4;g.bombElapsed=.4;g.bombDamagePool=0;g.bombTicks=1;
   while(g.zones.length<8)g.zones.push({x:60+g.zones.length*45,y:250+g.zones.length%3*90,r:90,damage:1,kind:'haven',life:3,tick:0});
-  while(g.bullets.length<LIMITS.bullets)g.enemyBullet(20+Math.random()*410,140,Math.PI/2,50,{color:'#efb1ff'});
+  while(g.bullets.length<LIMITS.bullets)shoot(g,20+Math.random()*410,140,Math.PI/2,50,{color:'#efb1ff'});
   g.particlesAt(225,300,'#ffd6ae',8);renderer.render(g,dt);frames++;if(frames>180)samples.push(elapsed);
   globalThis.stressResult={frames,fps:samples.length/samples.reduce((a,b)=>a+b,0),p95:samples.length? [...samples].sort((a,b)=>a-b)[Math.floor(samples.length*.95)]*1000:0,bullets:g.bullets.length,particles:g.particles.length,quality:renderer.quality,width:innerWidth,height:innerHeight};
   requestAnimationFrame(render);

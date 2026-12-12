@@ -2,7 +2,7 @@
 // Built into dist/AstralBloomBalanceLab.html by lab/build-lab.mjs.
 import { Game } from '../engine.js';
 import { Renderer, loadArt } from '../render.js';
-import { DUNGEONS, STAGES } from '../content.js';
+import { DUNGEONS } from '../content.js';
 import { DIFFICULTIES } from '../meta.js';
 import { SPELLS, SPELL_TIME, bossCardHp } from '../spells.js';
 import { createDodgeBot } from '../sim/dodge-bot.mjs';
@@ -42,7 +42,7 @@ let art, oldArt, arenas = [], sound = null;
 // ---------------------------------------------------------------- live arena
 class Arena {
   constructor(canvas, group, side, old = false) {
-    Object.assign(this, { canvas, group, side, old, g: null, samples: [], token: 0, manual: 0, t: 0 });
+    Object.assign(this, { canvas, group, side, old, g: null, samples: new Float64Array(241), sampleCount: 0, token: 0, manual: 0, t: 0 });
     this.renderer = old ? new OldRenderer(canvas, oldArt) : new Renderer(canvas, art);
     for (const type of ['pointerdown', 'pointermove']) canvas.addEventListener(type, e => this.steer(e));
   }
@@ -52,7 +52,7 @@ class Arena {
     for (const arena of arenas) if (arena.g) { arena.manual = 1.5; arena.g.move(x, y); }
   }
   async start(options) {
-    const token = ++this.token; Object.assign(this, { options, g: null, samples: [], manual: 0, t: 0, bot: null });
+    const token = ++this.token; Object.assign(this, { options, g: null, samples: new Float64Array(241), sampleCount: 0, manual: 0, t: 0, bot: null });
     const { hero, weapon, scene, stage, card, mode, power, gap } = options;
     const old = this.old; await (old ? oldArt : art).ensureGameplay({ stage, hero, challenge: false }); if (token !== this.token) return;
     const r = this.renderer; r.resize(); r.cutin = r.declareCut = r.breakFx = null; r.warnBanner = 0;
@@ -74,20 +74,25 @@ class Arena {
   step(dt) {
     const g = this.g; if (!g) return; const { scene, power, stage } = this.options;
     this.t += dt; g.power = power; g.player.lives = 3; g.finished = false;
-    if (['clear', 'quiz', 'defeat', 'victory'].includes(g.phase)) { g.startStage(stage, 0); this.samples.length = 0; }
+    if (['clear', 'quiz', 'defeat', 'victory'].includes(g.phase)) { g.startStage(stage, 0); this.sampleCount = 0; }
     if (scene !== 'card' && scene !== 'wave') g.player.invincible = Math.max(g.player.invincible, .05);
     if (scene === 'sway' && g.boss) g.boss.x = 225 + Math.sin(this.t * 1.3) * 130;
     if (this.manual > 0) this.manual -= dt; else if (this.bot) this.bot(g); else g.move(225, this.home);
     if (g.boss && scene === 'card') {
       // Keep the fight on the chosen card (the old game chose its pattern by remaining health).
       if (this.old) g.boss.hp = g.boss.maxHp * [1, .6, .3][this.options.card];
-      else if (g.boss.cardTime > 36) { g.declareCard(this.options.card); g.boss.hp = g.boss.maxHp = 1e9; }
+      else if (g.boss.cardTime + dt >= (g.spell.time ?? SPELL_TIME)) { g.declareCard(this.options.card); g.boss.hp = g.boss.maxHp = 1e9; }
       else g.boss.hp = g.boss.maxHp;
     }
     g.update(dt);
-    this.samples.push([this.t, g.stats.damage]); while (this.samples.length && this.samples[0][0] < this.t - 4) this.samples.shift();
+    this.samples[this.sampleCount++ % this.samples.length] = g.stats.damage;
   }
-  get dps() { const s = this.samples; if (s.length < 30) return null; const a = s[0], b = s[s.length - 1]; return (b[1] - a[1]) / Math.max(.2, b[0] - a[0]); }
+  get dps() {
+    if (this.sampleCount < 30) return null;
+    const end = this.sampleCount - 1, start = Math.max(0, end - 240);
+    const samples = this.samples;
+    return (samples[end % samples.length] - samples[start % samples.length]) * 60 / (end - start);
+  }
   bomb() { if (!this.g) return; this.g.bombs = Math.max(1, this.g.bombs); this.g.bomb(); }
 }
 
@@ -157,13 +162,13 @@ function buildTable() {
 
 // ---------------------------------------------------------------- boss tab
 function buildBoss() {
-  $('boss').innerHTML = `<div class="controls"><label>보스<select id="b-stage">${options(DUNGEONS.map(d => [d.id, `${STAGES[d.id].boss} (${d.name})`]), state.stage)}</select></label><label>난이도<select id="b-mode">${options(DIFFICULTIES.map(d => [d.id, d.name]), state.mode)}</select></label><label>캐릭터<select id="b-hero">${weaponOptions(state.bossHero)}</select></label><label>빠르기<select id="b-speed">${speedOptions()}</select></label><button class="btn primary" id="b-ult">필살기 쓰기</button><button class="btn" id="b-restart">다시 시작</button></div>
+  $('boss').innerHTML = `<div class="controls"><label>보스<select id="b-stage">${options(DUNGEONS.map(d => [d.id, `${d.boss} (${d.name})`]), state.stage)}</select></label><label>난이도<select id="b-mode">${options(DIFFICULTIES.map(d => [d.id, d.name]), state.mode)}</select></label><label>캐릭터<select id="b-hero">${weaponOptions(state.bossHero)}</select></label><label>빠르기<select id="b-speed">${speedOptions()}</select></label><button class="btn primary" id="b-ult">필살기 쓰기</button><button class="btn" id="b-restart">다시 시작</button></div>
     <div class="boss"><div><canvas></canvas><p class="note">화면을 끌면 직접 피할 수 있고, 손을 떼면 봇이 피합니다.</p></div><div id="b-info"></div></div>`;
   const a = new Arena($('boss').querySelector('canvas'), 'boss', ''); arenas = [a];
   const start = () => {
     const w = byKey(state.bossHero);
     a.start({ hero: w.hero, weapon: w.weapon, power: state.power, scene: 'card', stage: state.stage, card: state.card, mode: state.mode });
-    $('b-info').innerHTML = `<section class="card" style="margin-top:0"><h3>${esc(STAGES[state.stage].boss)}의 스펠카드</h3><div class="controls" style="margin-top:8px">${SPELLS[state.stage].map((c, i) => `<button class="btn${i === state.card ? ' primary' : ''}" data-card="${i}">${i + 1}. ${esc(c.name)}</button>`).join('')}</div>${SPELLS[state.stage].map((c, i) => `<p style="margin:10px 0"><b>${esc(c.sign)} 「${esc(c.name)}」</b><br>“${esc(c.declare)}”<br>${esc(spellMotions[state.stage]?.[i])}<br><span style="color:var(--ink3)">제한 ${c.time ?? SPELL_TIME}초 · 보통 난이도 체력 ${num(bossCardHp(state.stage, i))}</span></p>`).join('')}</section>`;
+    $('b-info').innerHTML = `<section class="card" style="margin-top:0"><h3>${esc(DUNGEONS[state.stage].boss)}의 스펠카드</h3><div class="controls" style="margin-top:8px">${SPELLS[state.stage].map((c, i) => `<button class="btn${i === state.card ? ' primary' : ''}" data-card="${i}">${i + 1}. ${esc(c.name)}</button>`).join('')}</div>${SPELLS[state.stage].map((c, i) => `<p style="margin:10px 0"><b>${esc(c.sign)} 「${esc(c.name)}」</b><br>“${esc(c.declare)}”<br>${esc(spellMotions[state.stage]?.[i])}<br><span style="color:var(--ink3)">제한 ${c.time ?? SPELL_TIME}초 · 보통 난이도 체력 ${num(bossCardHp(state.stage, i))}</span></p>`).join('')}</section>`;
     $('b-info').querySelectorAll('[data-card]').forEach(b => { b.onclick = () => { state.card = Number(b.dataset.card); start(); }; });
   };
   $('b-stage').onchange = e => { state.stage = Number(e.target.value); state.card = 0; start(); };
@@ -184,7 +189,7 @@ const CHANGES = [
   ['음악', '여린 멜로디와 저음이 작은 소리로 이어졌어요.', '드럼·베이스·멜로디가 있는 곡이 스테이지와 보스마다 따로 나와요.']
 ];
 async function buildCompare() {
-  $('compare').innerHTML = `<div class="controls"><label>장면<select id="c-scene">${options([['card', '보스 탄막'], ['wave', '일반 구간'], ['still', '공격과 필살기']], state.cmpScene)}</select></label><label>던전<select id="c-stage">${options(DUNGEONS.map(d => [d.id, `${STAGES[d.id].boss} (${d.name})`]), state.cmpStage)}</select></label><label id="c-card-label">단계<select id="c-card">${options([0, 1, 2].map(i => [i, `${i + 1}단계`]), state.cmpCard)}</select></label><label>캐릭터<select id="c-hero">${weaponOptions(state.cmpHero)}</select></label><label>빠르기<select id="c-speed">${speedOptions()}</select></label><button class="btn primary" id="c-ult">필살기 쓰기</button><button class="btn" id="c-restart">다시 시작</button></div>
+  $('compare').innerHTML = `<div class="controls"><label>장면<select id="c-scene">${options([['card', '보스 탄막'], ['wave', '일반 구간'], ['still', '공격과 필살기']], state.cmpScene)}</select></label><label>던전<select id="c-stage">${options(DUNGEONS.map(d => [d.id, `${d.boss} (${d.name})`]), state.cmpStage)}</select></label><label id="c-card-label">단계<select id="c-card">${options([0, 1, 2].map(i => [i, `${i + 1}단계`]), state.cmpCard)}</select></label><label>캐릭터<select id="c-hero">${weaponOptions(state.cmpHero)}</select></label><label>빠르기<select id="c-speed">${speedOptions()}</select></label><button class="btn primary" id="c-ult">필살기 쓰기</button><button class="btn" id="c-restart">다시 시작</button></div>
     <div class="controls"><span style="color:var(--ink2);font-size:13px">소리</span><button class="btn" data-sound="old">이전 소리 듣기</button><button class="btn" data-sound="new">이후 소리 듣기</button><button class="btn" data-sound="">끄기</button></div>
     <div class="duel"><div class="side"><h2>이전</h2><canvas data-side="old"></canvas><div class="motion" id="c-old"></div></div><div class="side"><h2>이후</h2><canvas data-side="new"></canvas><div class="motion" id="c-new"></div></div></div>
     <section class="card"><h3>무엇이 달라졌나</h3><table class="plain"><thead><tr><th style="text-align:left"></th><th style="text-align:left">이전</th><th style="text-align:left">이후</th></tr></thead><tbody>${CHANGES.map(r => `<tr><td style="white-space:nowrap">${r[0]}</td><td style="text-align:left">${r[1]}</td><td style="text-align:left">${r[2]}</td></tr>`).join('')}</tbody></table></section>`;
@@ -235,7 +240,7 @@ function frame(now) {
   while (acc >= 1 / 60 && n++ < 8) { for (const a of arenas) a.step(1 / 60); acc -= 1 / 60; }
   if (n >= 8) acc = 0;
   for (const a of arenas) if (a.g) a.renderer.render(a.g, dt * state.speed);
-  if ((meter += dt) > .2) { meter = 0; for (const a of arenas) { const el = document.querySelector(`[data-dps="${a.side}"]`); if (el) el.textContent = a.dps === null ? '–' : Math.round(a.dps).toLocaleString(); } }
+  if ((meter += dt) > .2) { meter = 0; for (const a of arenas) { const el = document.querySelector(`[data-dps="${a.side}"]`); if (el) { const value = a.dps === null ? '–' : Math.round(a.dps).toLocaleString(); if (el.textContent !== value) el.textContent = value; } } }
   requestAnimationFrame(frame);
 }
 globalThis.lab = { state, show, get arenas() { return arenas; }, step: s => { for (let i = 0; i < s * 60; i++) for (const a of arenas) a.step(1 / 60); for (const a of arenas) if (a.g) a.renderer.render(a.g, 1 / 60); } };

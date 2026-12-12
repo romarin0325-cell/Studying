@@ -1,3 +1,4 @@
+import { readSave } from '../save.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ARTIFACTS, createProfile, drawArtifact, purchaseShopItem, useRandomResetTicket, randomRemaining, consumeRandom, claimDungeon, RANDOM_DAILY_LIMIT} from '../meta.js';
@@ -74,7 +75,7 @@ test('purchases and reset tickets are atomic and refuse waste', () => {
 
 test('old saves without abyss clears migrate without granting shards or a free random reset', () => {
   const old = { version: 5, owned: ['spellbook', 'frozen', 'crystal', 'dream'], equipped: ['dream'], tickets: [{ dungeon: 1, difficulty: 'hard', week: '2026-09-14' }], claims: { '2026-09-14:1': 'hard' }, randomDraws: { date: '2026-09-14', count: 1 }, clears: { '0:0:easy:0': true } };
-  const p = createProfile(old);
+  const p = readSave({ campaign: old }).campaign;
   assert.equal(p.version, 8);
   assert.equal(p.dreamShards, 0);
   assert.equal(p.randomResetTickets, 0);
@@ -83,7 +84,7 @@ test('old saves without abyss clears migrate without granting shards or a free r
   assert.equal(createProfile({ ...old, randomDraws: { date: '2026-09-14', count: 10 } }).randomDraws.count, 3);
   assert.equal(randomRemaining(createProfile({ randomDraws: { date: '2026-09-14', count: 2 } }), today), 1);
   assert.equal(randomRemaining(createProfile({ randomDraws: { date: '2026-09-13', count: 10 } }), today), 3);
-  const mixed = createProfile({ version: 2, tickets: [{ dungeon: 3, difficulty: 'hard' }, { source: 'shop', kind: 'artifact', dungeon: 0, difficulty: 'easy' }], claims: { '2026-09-14:3': 'hard' } });
+  const mixed = readSave({ campaign: { version: 2, tickets: [{ dungeon: 3, difficulty: 'hard' }, { source: 'shop', kind: 'artifact', dungeon: 0, difficulty: 'easy' }], claims: { '2026-09-14:3': 'hard' } } }).campaign;
   assert.equal(mixed.tickets[0].dungeon, 5);
   assert.deepEqual(mixed.tickets[1], { source: 'shop', kind: 'artifact' });
   assert.equal(mixed.claims['2026-09-14:5'], 'hard');

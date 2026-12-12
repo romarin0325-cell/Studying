@@ -30,11 +30,11 @@ function summarize(result) {
   return {
     fps: 1000 / mean(interval), p50: pct(interval, .5), p95: pct(interval, .95), p99: pct(interval, .99),
     over25: interval.filter(x => x > 25).length / interval.length, over34: interval.filter(x => x > 34).length / interval.length,
-    updateP95: pct(update, .95), drawP95: pct(draw, .95), drawMean: mean(draw), readbackP95: pct(readback, .95), workP95: pct(total, .95), workMean: mean(total),
+    updateP95: pct(update, .95), drawP95: pct(draw, .95), drawMean: mean(draw), readbackP95: pct(readback, .95), workP95: pct(total, .95), workP99: pct(total, .99), worst: interval.at(-1), workMean: mean(total),
     allocMBps: result.allocatedBytes / 1048576 / (result.frames / 60), collections: result.collections, bullets: Math.max(...result.rows.map(r => r[4])), faults: result.faults
   };
 }
-const median = list => { const s = [...list].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+const median = list => { const s = [...list].sort((a, b) => a - b); return (s[Math.floor((s.length - 1) / 2)] + s[Math.floor(s.length / 2)]) / 2; };
 
 const browser = await openBrowser({ gpu: args.includes('--gpu') }), out = [];
 try {
@@ -50,7 +50,7 @@ try {
       await wait(() => globalThis.benchResult || globalThis.benchError, { timeout: 600000, polling: 500 });
       const [result, benchError] = await page.evaluate(() => [globalThis.benchResult, globalThis.benchError]);
       await close();
-      if (errors.length || benchError || !result) throw new Error(`${scenario} ${v.name}: ${benchError || errors.join('; ')}`);
+      if (errors.length || benchError || !result || result.faults.length) throw new Error(`${scenario} ${v.name}: ${benchError || errors.join('; ') || result?.faults.join(', ')}`);
       runs[v.name].push(summarize(result));
     }
     const row = { scenario };
@@ -64,4 +64,4 @@ try {
     for (const v of versions) { const r = row[v.name]; console.log(`${scenario.padEnd(8)} ${v.name.padEnd(4)} fps ${f(r.fps)}  frame p50/p95/p99 ${f(r.p50)}/${f(r.p95)}/${f(r.p99)} ms  >25ms ${(r.over25 * 100).toFixed(0)}%  >34ms ${(r.over34 * 100).toFixed(0)}%  update p95 ${f(r.updateP95)}  draw p95 ${f(r.drawP95)}  readback p95 ${f(r.readbackP95)}  work p95 ${f(r.workP95)} ms  alloc ${f(r.allocMBps)} MB/s  gc ${r.collections}`); }
   }
 } finally { await browser.close(); stopServer(); }
-if (opt('json')) await fs.writeFile(opt('json'), JSON.stringify({ throttle, reps, frames, flush, results: out }, null, 2));
+if (opt('json')) await fs.writeFile(opt('json'), JSON.stringify({ throttle, reps, frames, flush, gpu: args.includes('--gpu'), results: out }, null, 2));

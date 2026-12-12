@@ -1,11 +1,13 @@
 import { clamp, EVENT_DUNGEONS } from './content.js';
 import { createArtUrls } from './art-manifest.js';
-import { BULLET_KINDS, laserSegment, laserHitWidth } from './danmaku.js';
+import { TAU, BULLET_KINDS, laserSegment, laserHitWidth } from './danmaku.js';
 import { traitMeter } from './traits.js';
 // Renderer (rewritten 2026-12-11, Claude). Draw order is chosen for readability first:
 // world → spell field → danger telegraphs → enemies → player shots → effects → player →
 // lasers → enemy bullets (always on top) → text and screen overlays.
-const TAU = Math.PI * 2;
+const UNDER = new Set(['rewind','pillar','blanket','phoenix','midnightclock','eclipse','constellation','infinity','detonation','ward']);
+const HAND_COLORS = { flying: '#bcd8ff', frozen: '#f6c2f2', released: '#ffffff' };
+const SPECIAL_MARKS = ['', 'Ⅲ', '', '✿', '↔', '◇'];
 // Head landmarks exclude horns, ears, trailing hair and halos. Larger bodies stay larger.
 export const BOSS_PRESENTATION = [
   {size:164,offsetY:0},{size:164,offsetY:0},{size:164,offsetY:0},
@@ -47,7 +49,17 @@ function rgb(color) {
   RGB.set(color, out); return out;
 }
 const rgba = (color, a) => { const [r, g, b] = rgb(color); return `rgba(${r},${g},${b},${a})`; };
-const mix = (color, other, t) => { const a = rgb(color), b = rgb(other); return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`; };
+// All lightened colours use white and one of four fixed blend amounts.
+const highlights = new Map();
+function lighten(color, amount) {
+  let palette = highlights.get(amount);
+  if (!palette) highlights.set(amount, palette = new Map());
+  if (!palette.has(color)) {
+    const parts = rgb(color).map(v => Math.round(v + (255 - v) * amount));
+    palette.set(color, 'rgb(' + parts.join(',') + ')');
+  }
+  return palette.get(color);
+}
 const warm = color => { const [r, g, b] = rgb(color); return r > 200 && b < r - 40 && g > 90; };
 function star(c, x, y, r, points = 4, rotation = 0, inner = .38) {
   c.beginPath();
@@ -61,17 +73,16 @@ export async function loadArt() {
   const urls = createArtUrls(globalThis.ASTRAL_ASSET_ROOT || 'dist/assets');
   const result = { ...urls };
   for (const key of ART_KEYS) result[key] = Array(urls[key].length);
-  result['bloom-fx'] = result.bloomFx;
   const pending = new Map();
   const imageFor = url => {
     if (!pending.has(url)) pending.set(url, new Promise((resolve, reject) => {
       const image = new Image(); image.decoding = 'async';
-      image.onload = () => resolve(image); image.onerror = () => reject(new Error(`그림을 불러올 수 없어요: ${url}`));
-      image.src = globalThis.ASTRAL_EMBEDDED_ASSETS?.[url] ?? globalThis.ASTRAL_EMBEDDED_ASSETS?.[url.startsWith('assets/') ? url.slice(7) : `assets/${url}`] ?? url;
+      image.onload = () => { assign(url, image); resolve(); };
+      image.onerror = () => { pending.delete(url); reject(new Error('그림을 불러올 수 없어요.')); };
+      image.src = url;
     }));
     return pending.get(url);
   };
-  result.getDecodedCount = () => pending.size;
   const assign = (url, image) => {
     for (const key of ART_KEYS) urls[key].forEach((value, index) => { if (value === url) result[key][index] = image; });
     if (urls.dark === url) result.dark = image;
@@ -81,7 +92,7 @@ export async function loadArt() {
   };
   const loadQueued = async paths => {
     const queue = [...new Set(paths.filter(Boolean))]; let cursor = 0;
-    const worker = async () => { while (cursor < queue.length) { const url = queue[cursor++]; assign(url, await imageFor(url)); } };
+    const worker = async () => { while (cursor < queue.length) { const url = queue[cursor++]; await imageFor(url); } };
     await Promise.all(Array.from({ length: Math.min(3, queue.length) }, worker));
   };
   result.ensureStage = async stage => {
@@ -92,7 +103,7 @@ export async function loadArt() {
   result.ensureGameplay = async ({ stage, hero, challenge, costumeIndex = -1 }) => {
     await loadQueued([urls.heroes[hero], urls.heroes[1], urls.costumes[costumeIndex], urls.dark, urls.sigil, urls.companions[3], urls.darkFairy, urls.holyFlame, ...urls.bloomFx, ...urls.combatFx, ...urls.spellFx, ...urls.spellBackdrops]);
     await result.ensureStage(stage);
-    if (challenge) void result.ensureStage(stage + 1);
+    if (challenge) void result.ensureStage(stage + 1).catch(() => {}); // retry on entry
   };
   // A transparent cached effect keeps the hitbox readable without per-frame filters.
   const barrier = canvas(192, 192), bc = barrier.getContext('2d');
@@ -110,12 +121,12 @@ export class Renderer {
   // pictures that only ever grow by name, colour and size. SETUP is the canvas and its scale.
   // A test checks every field is in exactly one list, so a new field cannot slip past prewarm.
   static LIVE = ['spellFade', 'spellKey', 'spellBaked', 'trail', 'trailClock', 'cutin', 'declareCut', 'breakFx', 'hurt', 'warnBanner', 'lightTrails', 'ox', 'oy', 'slowFrames'];
-  static CACHE = ['glows', 'bulletSprites', 'crops', 'fxBoxes', 'strip', 'tints', 'silhouettes', 'hatches', 'shotSprites', 'warmed', 'faults'];
+  static CACHE = ['glows', 'bulletSprites', 'crops', 'fxBoxes', 'strip', 'tints', 'silhouettes', 'hatches', 'stillWorld', 'warmed', 'faults'];
   static SETUP = ['canvas', 'c', 'art', 'width', 'height', 'quality', 'scaleX', 'scaleY', 'motes', 'streaks'];
   constructor(element, art) {
     this.canvas = element; this.c = element.getContext('2d', { alpha: false }); this.art = art;
     this.width = 450; this.height = 900; this.quality = 1; this.slowFrames = 0;
-    this.glows = new Map(); this.bulletSprites = new Map(); this.crops = new WeakMap(); this.fxBoxes = new Map(); this.warmed = new Set(); this.strip = null; this.ox = 0; this.oy = 0; this.tints = new Map(); this.silhouettes = new WeakMap(); this.hatches = new Map(); this.shotSprites = new Map();
+    this.glows = new Map(); this.bulletSprites = new Map(); this.crops = new WeakMap(); this.fxBoxes = new Map(); this.warmed = new Set(); this.strip = null; this.ox = 0; this.oy = 0; this.tints = new Map(); this.silhouettes = new WeakMap(); this.hatches = new Map(); this.stillWorld = null;
     this.spellFade = 0; this.spellKey = null; this.trail = []; this.trailClock = 0; this.cutin = null; this.declareCut = null; this.hurt = 0; this.warnBanner = 0; this.breakFx = null; this.lightTrails = [[], []];
     this.motes = Array.from({ length: 40 }, (_, i) => ({ x: hash(i) * 450, y: hash(i + 50) * 1100, r: .6 + hash(i + 9) * 1.6, speed: 14 + hash(i + 3) * 30 }));
     this.streaks = Array.from({ length: 22 }, (_, i) => ({ x: hash(i + 200) * 450, y: hash(i + 300) * 1300, len: 50 + hash(i + 400) * 120, speed: 700 + hash(i + 500) * 900, w: .6 + hash(i + 600) * 1.3 }));
@@ -126,7 +137,9 @@ export class Renderer {
     const box = this.canvas.getBoundingClientRect();
     this.height = clamp(450 * box.height / Math.max(1, box.width), 650, 1100);
     const ratio = Math.min(globalThis.devicePixelRatio || 1, this.quality ? 1.75 : 1);
-    this.canvas.width = Math.round(box.width * ratio); this.canvas.height = Math.round(box.height * ratio);
+    const w = Math.round(box.width * ratio), h = Math.round(box.height * ratio);
+    if (this.canvas.width !== w) this.canvas.width = w;
+    if (this.canvas.height !== h) this.canvas.height = h;
     this.scaleX = this.canvas.width / 450; this.scaleY = this.canvas.height / this.height;
   }
   // Called for every game event (app.js passes the event object too).
@@ -154,6 +167,8 @@ export class Renderer {
       // dropping it unseen, so pictures are decoded and scaled now. No pixels are read back.
       const flush = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
       const g = makeGame(event => { if (event.type === 'bomb') this.feedback('bomb', event); });
+      // Sparse warm-up frames can miss a hand's short flight before it freezes.
+      if (g.weapon === 'stillhand') for (const color of Object.values(HAND_COLORS)) this.glow(color);
       const busy = () => g.bombTime > 0 || this.cutin || g.timers.some(timer => timer.bomb);
       // Into the first wave for a few seconds, so the bomb has enemies and bullets to hit.
       for (let i = 0, wave = 0; i < 600 && wave < 240; i++) { g.player.invincible = 9; g.update(1 / 60); if (g.phase !== 'intro') wave++; }
@@ -165,7 +180,11 @@ export class Renderer {
       }
     } catch { /* a warm-up that fails only means the first bomb pays the cost, as before */ }
     Object.assign(this, live); this.faults.clear(); for (const [name, error] of faults) this.faults.set(name, error);
-    if (key !== null && drawn) this.warmed.add(key);
+    if (key !== null && drawn) {
+      // The key includes viewport height and loadout. Keep recent retries bounded.
+      if (this.warmed.size >= 64) this.warmed.delete(this.warmed.values().next().value);
+      this.warmed.add(key);
+    }
     return drawn;
   }
   observeFrame(dt) {
@@ -268,7 +287,7 @@ export class Renderer {
     let cached = byKind.get(color); if (cached) return cached;
     const spec = BULLET_KINDS[kind] || BULLET_KINDS.orb, size = spec.size, box = Math.ceil(size * 1.7), im = canvas(box * 2, box * 2), c = im.getContext('2d');
     c.scale(2, 2); c.translate(box / 2, box / 2);
-    const light = mix(color, '#ffffff', .55), dark = 'rgba(10,6,24,.72)', s = size / 2;
+    const light = lighten(color, .55), dark = 'rgba(10,6,24,.72)', s = size / 2;
     const halo = c.createRadialGradient(0, 0, 0, 0, 0, box / 2); halo.addColorStop(0, rgba(color, .6)); halo.addColorStop(.45, rgba(color, .22)); halo.addColorStop(1, rgba(color, 0));
     c.fillStyle = halo; c.save(); if (spec.long) c.scale(1, .55); c.beginPath(); c.arc(0, 0, box / 2, 0, TAU); c.fill(); c.restore();
     const body = shape => { c.lineJoin = 'round'; shape(); c.strokeStyle = dark; c.lineWidth = 2.4; c.stroke(); c.fillStyle = color; c.fill(); };
@@ -334,7 +353,7 @@ export class Renderer {
     layer('enemies', () => this.drawEnemies(g, t), true);
     layer('pickups', () => this.drawPickups(g, t));
     layer('shots', () => this.drawShots(g, t));
-    const effects = back => { for (const f of g.effects) layer(`effect ${f.type}`, () => this.drawEffect(f, g, t, back), f.type === 'detonation'); }; // only a detonation hurts
+    const effects = back => { for (const f of g.effects) if (UNDER.has(f.type) === back) layer(`effect ${f.type}`, () => this.drawEffect(f, g, t), f.type === 'detonation'); }; // only a detonation hurts
     effects(true);
     layer('blasts', () => this.drawBlasts(g, t));
     layer('stars', () => this.drawCancels(g, t));
@@ -364,12 +383,31 @@ export class Renderer {
     const c = this.c, h = this.height, background = this.art.worlds[g.stageIndex];
     // Each chapter is a single painted journey: travel through the painting toward its skyline.
     const worldHeight = Math.max(h + 360, 1320), journey = clamp(g.time / g.stage.duration, 0, 1);
-    if (background) c.drawImage(background, 0, -(worldHeight - h) * (1 - journey), 450, worldHeight);
+
     // Darkening tint, vignette and (once a spell card is fully up) the card's dark base are
     // one picture drawn in one pass. Streaks and motes then go on top at the strength they
     // would have kept under the card's base, so the frame looks the same.
     const base = this.spellBaked ? (BACKDROPS[this.spellKey] || BACKDROPS.prism).base : '';
-    c.drawImage(this.overlay(base), 0, 0, 450, h);
+    const y = -(worldHeight - h) * (1 - journey);
+    // The camera stops scrolling at the boss. Cache one native-resolution frame
+    // below moving lights. Shake must still resample the original painting.
+    if (background && g.phase === 'boss' && !this.ox && !this.oy) {
+      const { width, height } = this.canvas;
+      let still = this.stillWorld;
+      if (!still || still.image.width !== width || still.image.height !== height ||
+          still.h !== h || still.y !== y || still.base !== base || still.background !== background) {
+        const image = canvas(width, height), ctx = image.getContext('2d', { alpha: false });
+        ctx.setTransform(this.scaleX, 0, 0, this.scaleY, 0, 0);
+        ctx.fillStyle = '#070d1b'; ctx.fillRect(0, 0, 450, h);
+        ctx.drawImage(background, 0, y, 450, worldHeight);
+        ctx.drawImage(this.overlay(base), 0, 0, 450, h);
+        this.stillWorld = still = { image, background, y, h, base };
+      }
+      c.resetTransform(); c.drawImage(still.image, 0, 0); this.place(0, 0);
+    } else {
+      if (background) c.drawImage(background, 0, y, 450, worldHeight);
+      c.drawImage(this.overlay(base), 0, 0, 450, h);
+    }
     const keep = base ? 1 - .66 : 1;
     // Speed: thin streaks rush past while flying, slow down for the boss.
     const speed = g.phase === 'wave' || g.phase === 'intro' ? 1 : g.phase === 'boss' ? .4 : .7;
@@ -447,7 +485,7 @@ export class Renderer {
         if (!live && !after) {
           c.globalAlpha = .2 + .16 * q; c.fillStyle = this.hatch(color); c.beginPath(); c.arc(0, 0, R, 0, TAU); c.fill();
           c.globalAlpha = .18 + .22 * q; c.fillStyle = color; c.beginPath(); c.arc(0, 0, R * ease(q), 0, TAU); c.fill();
-          const sigil = this.tint('dangersigil', mix(color, '#ffffff', .2));
+          const sigil = this.tint('dangersigil', lighten(color, .2));
           if (sigil) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .55 + .4 * blink; c.rotate(t * .7); this.fxDraw('dangersigil', sigil, -R * 1.1, -R * 1.1, R * 2.2, R * 2.2); c.rotate(-t * .7); c.globalCompositeOperation = 'source-over'; }
           if (z.style === 'slam') for (let k = 0; k < 3; k++) { const p = (q * 1.6 + k / 3) % 1; c.globalAlpha = p * .8; c.strokeStyle = color; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, R * (2.1 - p * 1.1), 0, TAU); c.stroke(); }
           c.globalAlpha = .75 + .25 * blink; c.strokeStyle = hot ? '#ffffff' : color; c.lineWidth = 2.5 + q * 2.5; c.beginPath(); c.arc(0, 0, R, 0, TAU); c.stroke();
@@ -477,7 +515,7 @@ export class Renderer {
           c.globalAlpha = .7 + .3 * blink; c.strokeStyle = hot ? '#ffffff' : color; c.lineWidth = 2 + q * 2; c.setLineDash([14, 10]); c.lineDashOffset = -t * 70;
           c.beginPath(); c.moveTo(-W / 2, 0); c.lineTo(-W / 2, L); c.moveTo(W / 2, 0); c.lineTo(W / 2, L); c.stroke(); c.setLineDash([]);
           if (z.style === 'crack') {
-            c.strokeStyle = hot ? '#ffffff' : mix(color, '#ffffff', .4); c.lineWidth = 3; c.beginPath(); let u = 0; c.moveTo(0, 0);
+            c.strokeStyle = hot ? '#ffffff' : lighten(color, .4); c.lineWidth = 3; c.beginPath(); let u = 0; c.moveTo(0, 0);
             for (let v = 30; v <= L * ease(q); v += 30) { u = (hash(z.x * .37 + v) - .5) * W * .55; c.lineTo(u, v); } c.stroke();
           } else for (let v = 60 + (t * 90) % 110; v < L; v += 110) { c.globalAlpha = .5 + .4 * blink; c.strokeStyle = color; c.lineWidth = 3; c.beginPath(); c.moveTo(-W * .22, v - 9); c.lineTo(0, v + 4); c.lineTo(W * .22, v - 9); c.stroke(); }
         } else if (live) {
@@ -495,13 +533,20 @@ export class Renderer {
     c.beginPath(); c.moveTo(0, -r); c.lineTo(r * .95, r * .7); c.lineTo(-r * .95, r * .7); c.closePath(); c.fillStyle = 'rgba(12,6,20,.65)'; c.fill(); c.strokeStyle = color; c.lineWidth = 2.2; c.stroke();
     c.fillStyle = color; c.fillRect(-1.3, -r * .45, 2.6, r * .62); c.fillRect(-1.3, r * .3, 2.6, 2.6); c.restore();
   }
+  // World-space bounds include maximum camera shake and antialiasing.
+  outside(x, y, radius) {
+    const margin = radius + 21;
+    return x < -margin || x > 450 + margin || y < -margin || y > this.height + margin;
+  }
   drawZones(g, t) {
     const c = this.c;
     for (const z of g.zones) {
+      if (this.outside(z.x, z.y, z.r * 1.1 + 6)) continue;
       const color = z.kind === 'haven' ? '#f8d8ec' : '#c496ff', a = Math.min(1, z.life * 1.5);
       c.globalCompositeOperation = 'lighter'; this.glowAt(color, z.x, z.y, z.r * 2.2, .28 * a); c.globalCompositeOperation = 'source-over';
       c.globalAlpha = .6 * a; c.strokeStyle = color; c.lineWidth = 2; c.setLineDash([6, 6]); c.lineDashOffset = t * 20; c.beginPath(); c.arc(z.x, z.y, z.r, 0, TAU); c.stroke(); c.setLineDash([]);
-      for (let i = 0; i < 5; i++) { const ang = t * .7 + i * TAU / 5; c.fillStyle = color; star(c, z.x + Math.cos(ang) * z.r * .7, z.y + Math.sin(ang) * z.r * .7, 5); c.fill(); }
+      c.fillStyle = color;
+      for (let i = 0; i < 5; i++) { const ang = t * .7 + i * TAU / 5; star(c, z.x + Math.cos(ang) * z.r * .7, z.y + Math.sin(ang) * z.r * .7, 5); c.fill(); }
       c.globalAlpha = 1;
     }
   }
@@ -523,6 +568,7 @@ export class Renderer {
     const c = this.c, b = g.boss;
     for (const e of g.enemies) {
       if (e.hp <= 0) continue;
+      if (!e.boss && this.outside(e.x, e.y, Math.max(120, e.r * 2 + 45))) continue;
       const push = e.hitPush || 0, bob = Math.sin(e.age * (e.boss ? 2 : 5)) * (e.boss ? 6 : 3);
       const presentation = e.boss ? BOSS_PRESENTATION[e.image] || BOSS_PRESENTATION[0] : null;
       const image = e.boss ? this.art.bosses[e.image] : e.miniboss ? this.art.sentinels[e.image] : this.art.enemies[e.image];
@@ -537,7 +583,7 @@ export class Renderer {
       if (e.sleep > 0) { c.globalAlpha = .85; c.fillStyle = '#efdcff'; c.font = 'bold 13px sans-serif'; c.textAlign = 'center'; for (let i = 0; i < 2; i++) { const k = (t * .8 + i * .5) % 1; c.globalAlpha = 1 - k; c.fillText('z', x + 10 + k * 14, y - e.r - k * 22); } c.globalAlpha = 1; }
       if (e.halt > 0) { c.globalAlpha = Math.min(1, e.halt * 3); c.strokeStyle = '#f6c2f2'; c.lineWidth = 2; c.beginPath(); c.arc(e.x, e.y, e.r + 6, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, e.halt / .6)); c.stroke(); c.globalAlpha = 1; }
       if (e.spawnInvincible > 0) { c.strokeStyle = '#fff4d5'; c.lineWidth = 2; c.beginPath(); c.arc(e.x, e.y, e.r + 5, 0, TAU); c.stroke(); }
-      if (e.special !== undefined) { c.strokeStyle = g.stage.color; c.lineWidth = 2; c.beginPath(); c.arc(e.x, e.y, 31, 0, TAU); c.stroke(); c.fillStyle = '#fff'; c.font = 'bold 12px sans-serif'; c.textAlign = 'center'; c.fillText(e.special === 2 ? Math.ceil(e.countdown || 0) : ['', 'Ⅲ', '', '✿', '↔', '◇'][e.special] || '', e.x, e.y - 37); }
+      if (e.special !== undefined) { c.strokeStyle = g.stage.color; c.lineWidth = 2; c.beginPath(); c.arc(e.x, e.y, 31, 0, TAU); c.stroke(); c.fillStyle = '#fff'; c.font = 'bold 12px sans-serif'; c.textAlign = 'center'; c.fillText(e.special === 2 ? Math.ceil(e.countdown || 0) : SPECIAL_MARKS[e.special] || '', e.x, e.y - 37); }
       if (e.marks) { c.fillStyle = '#ffbedf'; for (let i = 0; i < e.marks; i++) { star(c, e.x - 6 + i * 12, e.y - 30, 4); c.fill(); } }
       if (e.elite && !e.boss) { c.fillStyle = '#1c102b'; c.fillRect(e.x - 26, e.y - size * .45 - 6, 52, 3); c.fillStyle = g.stage.color; c.fillRect(e.x - 26, e.y - size * .45 - 6, 52 * Math.max(0, e.hp / e.maxHp), 3); }
     }
@@ -546,7 +592,7 @@ export class Renderer {
   drawBossAura(g, b, t) {
     const c = this.c, color = g.stage.color, declared = b.card >= 0, started = !!b.started;
     const declareQ = declared && !started ? clamp(1 - ((b.startAt ?? 0) - (g.bossClock ?? 0)) / 1.5, 0, 1) : 1;
-    const circle = this.tint('spellcircle', mix(color, '#ffffff', .35), 512);
+    const circle = declared && this.tint('spellcircle', lighten(color, .35), 512);
     c.save(); c.globalCompositeOperation = 'lighter'; c.translate(b.x, b.y);
     if (circle && declared) {
       const size = 270 * (started ? 1 : 1 + (1 - ease(declareQ)) * 1.4), alpha = (started ? .38 : .85) * this.spellFade + (started ? 0 : .2);
@@ -567,7 +613,7 @@ export class Renderer {
     c.strokeStyle = 'rgba(10,6,24,.55)'; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, R, 0, TAU); c.stroke();
     c.globalCompositeOperation = 'lighter'; c.strokeStyle = rgba(color, .5); c.lineWidth = 8; c.beginPath(); c.arc(0, 0, R, -Math.PI / 2, -Math.PI / 2 + TAU * q); c.stroke();
     c.strokeStyle = '#ffffff'; c.lineWidth = 2.5; c.stroke(); c.globalCompositeOperation = 'source-over';
-    const left = Math.max(0, (g.stageSpells?.length || 3) - b.card - 1);
+    const left = Math.max(0, g.stageSpells.length - b.card - 1);
     for (let i = 0; i < left; i++) { c.fillStyle = color; star(c, (i - (left - 1) / 2) * 15, -R - 14, 5.5, 4, t); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1; c.stroke(); }
     c.restore();
     // Enemy marker on the bottom edge, so the boss can be found without looking up.
@@ -593,6 +639,7 @@ export class Renderer {
     if (!g.cancels.length) return;
     const c = this.c; c.globalCompositeOperation = 'lighter';
     for (const s of g.cancels) {
+      if (this.outside(s.x, s.y, 9)) continue;
       const size = s.age < .28 ? 18 : 12; c.globalAlpha = .9; c.drawImage(this.glow(s.value ? '#ffd86b' : '#6d7690'), s.x - size / 2, s.y - size / 2, size, size);
       // Grey: the card's time was up when this star was born, so it pays nothing.
       c.fillStyle = s.value ? '#fff6cf' : '#8d95ab'; star(c, s.x, s.y, 4, 4, s.age * 6); c.fill();
@@ -658,7 +705,7 @@ export class Renderer {
     if (p.barrier) this.sprite(this.art.barrier, p.x, p.y, 118 + Math.sin(t * 3) * 3, t * .12, 1, .9);
     if (p.invincible > 0) { c.strokeStyle = rgba(color, .6); c.lineWidth = 1; c.beginPath(); c.arc(p.x, p.y, 36 + Math.sin(t * 5) * 2, 0, TAU); c.stroke(); }
     // The tiny luminous core is the actual hitbox. A ring shows up when bullets are close.
-    let near = Infinity; for (const b of g.bullets) { const d = Math.abs(b.x - p.x) + Math.abs(b.y - p.y); if (d < near) near = d; }
+    let near = Infinity; for (const b of g.bullets) { const d = Math.abs(b.x - p.x) + Math.abs(b.y - p.y); if (d < near) { near = d; if (near <= 24) break; } }
     const danger = clamp(1 - (near - 24) / 80, 0, 1);
     if (danger > 0) { c.save(); c.translate(p.x, p.y); c.rotate(t * 4); c.globalAlpha = danger * .9; c.strokeStyle = '#ffffff'; c.lineWidth = 1.5; c.setLineDash([5, 4]); c.beginPath(); c.arc(0, 0, p.radius + 9, 0, TAU); c.stroke(); c.restore(); c.setLineDash([]); }
     c.fillStyle = '#11162a'; c.beginPath(); c.arc(p.x, p.y, p.radius + .5, 0, TAU); c.fill();
@@ -693,7 +740,7 @@ export class Renderer {
       case 'glass': { const run = (s.age || 0) * 700, focus = run > 150 && run < 270; glow(focus ? '#ffffff' : '#ffbce9', focus ? 46 : 28, focus ? 60 : 42); c.fillStyle = focus ? '#ffffff' : '#ffd8f0'; c.beginPath(); c.moveTo(0, -18); c.lineTo(6, 0); c.lineTo(0, 12); c.lineTo(-6, 0); c.closePath(); c.fill(); break; }
       case 'darkglass': glow('#c56cff', 40, 52); c.fillStyle = '#2a0d3a'; c.strokeStyle = '#f2b6ff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, -22); c.lineTo(9, 0); c.lineTo(0, 15); c.lineTo(-9, 0); c.closePath(); c.fill(); c.stroke(); break;
       case 'clock': glow('#ffc4e3', 28); c.strokeStyle = '#ffffff'; c.lineWidth = 1.6; c.beginPath(); c.arc(0, 0, 7, 0, TAU); c.stroke(); c.rotate(t * 8); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -5); c.stroke(); break;
-      case 'timehand': { const run = s.released, held = s.frozen; if (held) c.globalAlpha = .55 + .4 * Math.max(0, 1 - (g.ws.beat ?? 3) / 3); glow(run ? '#ffffff' : held ? '#f6c2f2' : '#bcd8ff', run ? 30 : 22, 56); c.fillStyle = '#f2f6ff'; c.beginPath(); c.moveTo(0, -24); c.lineTo(3, -12); c.lineTo(1.4, 14); c.lineTo(-1.4, 14); c.lineTo(-3, -12); c.closePath(); c.fill(); break; }
+      case 'timehand': { const run = s.released, held = s.frozen; if (held) c.globalAlpha = .55 + .4 * Math.max(0, 1 - (g.ws.beat ?? 3) / 3); glow(run ? HAND_COLORS.released : held ? HAND_COLORS.frozen : HAND_COLORS.flying, run ? 30 : 22, 56); c.fillStyle = '#f2f6ff'; c.beginPath(); c.moveTo(0, -24); c.lineTo(3, -12); c.lineTo(1.4, 14); c.lineTo(-1.4, 14); c.lineTo(-3, -12); c.closePath(); c.fill(); break; }
       case 'nightmoon': { const r = s.r || 29; glow('#a87dff', r * 3.6); c.fillStyle = '#8f6ad6'; c.beginPath(); c.arc(0, 0, r * .8, 0, TAU); c.fill(); c.fillStyle = '#f2e6ff'; c.beginPath(); c.arc(-r * .18, -r * .1, r * .62, 0, TAU); c.fill(); c.fillStyle = '#8f6ad6'; c.beginPath(); c.arc(r * .12, -r * .22, r * .5, 0, TAU); c.fill(); break; }
       case 'nightstar': glow('#dcadff', 20); c.fillStyle = '#fff4ff'; star(c, 0, 0, 5, 5, t * 4); c.fill(); break;
       case 'seed': glow('#b9f5a0', 34); c.fillStyle = '#f4ffe6'; c.beginPath(); c.ellipse(0, 0, 4.5, 7, 0, 0, TAU); c.fill(); break;
@@ -707,13 +754,13 @@ export class Renderer {
   drawBlasts(g, t) {
     const c = this.c, explosion = this.fxImage('explosion'); c.globalCompositeOperation = 'lighter';
     for (const b of g.fx.blasts) {
-      if (b.age < 0) continue;
+      if (b.age < 0 || this.outside(b.x, b.y, b.size * 2.2)) continue;
       const q = b.age / b.life, size = b.size * (.5 + .9 * ease(q / .5)), alpha = q < .3 ? 1 : 1 - (q - .3) / .7;
       if (b.age < .07) this.glowAt('#ffffff', b.x, b.y, b.size * 1.3, 1 - b.age / .07);
       const image = !explosion ? null : warm(b.color) ? explosion : this.tint('explosion', b.color);
       if (image) { this.place(b.x, b.y, b.rot + q * .5); c.globalAlpha = alpha; this.fxDraw('explosion', image, -size * .6, -size * .6, size * 1.2, size * 1.2); this.place(0, 0); }
       else this.glowAt(b.color, b.x, b.y, size * 1.4, alpha);
-      const ring = this.tint('shockwave', mix(b.color, '#ffffff', .4));
+      const ring = this.tint('shockwave', lighten(b.color, .4));
       if (ring) { const rs = b.size * (.6 + 1.6 * ease(q)); c.globalAlpha = (1 - q) * .8; this.fxDraw('shockwave', ring, b.x - rs, b.y - rs, rs * 2, rs * 2); }
     }
     c.globalAlpha = 1;
@@ -723,26 +770,29 @@ export class Renderer {
     }
     for (const b of g.fx.beams) {
       const q = b.life / b.max; c.globalAlpha = q; c.lineJoin = 'round';
-      const pts = [[b.x, b.y]], n = 7, dx = b.tx - b.x, dy = b.ty - b.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
-      for (let i = 1; i < n; i++) { const off = (hash(b.seed + i + Math.floor(t * 30)) - .5) * Math.min(28, len * .18); pts.push([b.x + dx * i / n + nx * off, b.y + dy * i / n + ny * off]); }
-      pts.push([b.tx, b.ty]);
-      for (const [w, col] of [[b.width * 1.8, b.color], [Math.max(1.2, b.width * .4), '#ffffff']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); }
+      c.beginPath(); c.moveTo(b.x, b.y);
+      const n = 7, dx = b.tx - b.x, dy = b.ty - b.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
+      for (let i = 1; i < n; i++) { const off = (hash(b.seed + i + Math.floor(t * 30)) - .5) * Math.min(28, len * .18); c.lineTo(b.x + dx * i / n + nx * off, b.y + dy * i / n + ny * off); }
+      c.lineTo(b.tx, b.ty);
+      c.strokeStyle = b.color; c.lineWidth = b.width * 1.8; c.stroke();
+      c.strokeStyle = '#ffffff'; c.lineWidth = Math.max(1.2, b.width * .4); c.stroke();
       this.glowAt(b.color, b.tx, b.ty, 50, q);
     }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-    for (const d of g.fx.debris) { this.place(d.x, d.y, d.rot); c.globalAlpha = clamp(d.life / d.max * 1.5, 0, 1); c.fillStyle = d.color; c.beginPath(); c.moveTo(0, -d.size); c.lineTo(d.size, d.size); c.lineTo(-d.size, d.size * .6); c.closePath(); c.fill(); }
+    for (const d of g.fx.debris) { if (this.outside(d.x, d.y, d.size * 2)) continue; this.place(d.x, d.y, d.rot); c.globalAlpha = clamp(d.life / d.max * 1.5, 0, 1); c.fillStyle = d.color; c.beginPath(); c.moveTo(0, -d.size); c.lineTo(d.size, d.size); c.lineTo(-d.size, d.size * .6); c.closePath(); c.fill(); }
     this.place(0, 0);
-    for (const q of g.fx.ghosts) { if (q.image === 'boss') q.image = this.art.bosses[g.stageIndex]; if (q.image) this.sprite(q.tint ? this.silhouette(q.image, q.tint) : q.image, q.x, q.y, q.size, 0, 1, q.alpha * q.life / q.max); }
+    for (const q of g.fx.ghosts) { const image = q.image === 'boss' ? this.art.bosses[g.stageIndex] : q.image; if (image) this.sprite(q.tint ? this.silhouette(image, q.tint) : image, q.x, q.y, q.size, 0, 1, q.alpha * q.life / q.max); }
     c.globalAlpha = 1;
   }
   drawSparks(g) {
     const c = this.c; c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
     for (const s of g.fx.sparks) {
+      if (this.outside(s.x, s.y, s.w + .032 * Math.max(Math.abs(s.vx), Math.abs(s.vy)))) continue;
       const a = clamp(s.life / s.max, 0, 1), len = .032; c.globalAlpha = a; c.strokeStyle = s.color; c.lineWidth = s.w * 1.6;
       c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(s.x - s.vx * len, s.y - s.vy * len); c.stroke();
       c.strokeStyle = '#ffffff'; c.lineWidth = s.w * .6; c.stroke();
     }
-    for (let i = 0; i < g.particles.length; i += this.quality ? 1 : 2) { const q = g.particles[i]; c.globalAlpha = clamp(q.life / .4, 0, 1); c.fillStyle = q.color; star(c, q.x, q.y, q.r, 4, q.life * 2); c.fill(); }
+    for (let i = 0; i < g.particles.length; i += this.quality ? 1 : 2) { const q = g.particles[i]; if (this.outside(q.x, q.y, q.r)) continue; c.globalAlpha = clamp(q.life / .4, 0, 1); c.fillStyle = q.color; star(c, q.x, q.y, q.r, 4, q.life * 2); c.fill(); }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.lineCap = 'butt';
   }
   drawPopups(g) {
@@ -754,10 +804,7 @@ export class Renderer {
     }
     c.globalAlpha = 1; c.textBaseline = 'alphabetic';
   }
-  // `under` draws effects that belong below the player (fields and pillars), the rest above.
-  drawEffect(f, g, t, under) {
-    const UNDER = { rewind: 1, pillar: 1, blanket: 1, phoenix: 1, midnightclock: 1, eclipse: 1, constellation: 1, infinity: 1, detonation: 1, ward: 1 };
-    if (!!UNDER[f.type] !== under) return;
+  drawEffect(f, g, t) {
     const c = this.c, q = clamp(f.age / f.life, 0, 1), x = f.follow ? f.follow.x : f.x, y = f.follow ? f.follow.y : f.y, h = this.height, col = f.color || '#ffffff';
     const fade = Math.min(1, f.age / .2) * Math.min(1, (f.life - f.age) / .3);
     c.save();
@@ -818,7 +865,7 @@ export class Renderer {
         else { c.globalCompositeOperation = 'lighter'; this.glowAt('#ffe6bc', x, y, f.radius * 2.6, 1 - (f.age - wait) / Math.max(.01, f.life - wait)); }
         break;
       }
-      case 'teleport': c.strokeStyle = col; c.globalAlpha = .5 + q * .5; c.lineWidth = 2; c.beginPath(); c.arc(x, y, f.radius * (1.4 - q * .4), 0, TAU); c.stroke(); this.sprite(this.art['bloom-fx']?.[3], x, y, 60, 0, 1, .5); break;
+      case 'teleport': c.strokeStyle = col; c.globalAlpha = .5 + q * .5; c.lineWidth = 2; c.beginPath(); c.arc(x, y, f.radius * (1.4 - q * .4), 0, TAU); c.stroke(); this.sprite(this.art.bloomFx?.[3], x, y, 60, 0, 1, .5); break;
       case 'barrierBreak': c.strokeStyle = '#b8f8ff'; c.globalAlpha = 1 - q; c.lineWidth = 2; for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + q * .3; c.beginPath(); c.arc(x, y, f.radius * (1 + q * .7), a, a + .55); c.stroke(); } break;
       // ---- hero bombs
       case 'constellation': {
@@ -928,7 +975,7 @@ export class Renderer {
       c.save(); c.globalCompositeOperation = 'lighter'; c.translate(225, this.height * .4); c.rotate(t * .3);
       if (rays) { const s = 300 + q * 500; c.globalAlpha = Math.sin(Math.PI * Math.min(.99, q)) * .8; this.fxDraw('godrays', rays, -s / 2, -s / 2, s, s); }
       c.restore();
-      this.sprite(this.art['bloom-fx']?.[1], 225, this.height * .4, 220 + q * 400, q * .2, 1, Math.sin(Math.PI * Math.min(.99, q)) * .9);
+      this.sprite(this.art.bloomFx?.[1], 225, this.height * .4, 220 + q * 400, q * .2, 1, Math.sin(Math.PI * Math.min(.99, q)) * .9);
     }
   }
 
@@ -972,6 +1019,7 @@ export class Renderer {
       else if (b.kind === 'coin') sx = Math.max(.3, Math.abs(Math.cos(b.age * 7)));
       else if (spec.spin) angle = b.age * spec.spin;
       const size = sprite.box * scale;
+      if (this.outside(b.x, b.y, Math.max(size * .71, b.split ? b.r + 13 : 0))) continue;
       c.globalAlpha = alpha;
       if (angle || sx !== 1) { this.place(b.x, b.y, angle); c.drawImage(sprite.image, -size * sx / 2, -size / 2, size * sx, size); this.place(0, 0); }
       else c.drawImage(sprite.image, b.x - size / 2, b.y - size / 2, size, size);
