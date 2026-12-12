@@ -3,31 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101d39">
+  <meta name="theme-color" content="#0b1430">
   <title>DREAMWEAVER — 별을 잇는 여행</title>
   {{STYLES}}
 </head>
 <body class="astra" data-screen="title">
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="m12 7 2 5-2 5-2-5Z"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></symbol>
-    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="8" y="3" width="12" height="18" rx="2"/><path d="M5 6H3v15M12 8h4m-4 4h4m-4 4h2"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-4-2-7-1-10 1Zm0 0v15M5 8l4 1m6 0 4-1"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
-    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="3"/><ellipse cx="17" cy="16" rx="3" ry="3"/></symbol>
-    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></symbol>
-    <symbol id="i-mission" viewBox="0 0 24 24"><path d="M7 3h10v4H7zM7 5H4v16h16V5h-3M8 12l2 2 6-4m-8 8h8"/></symbol>
-    <symbol id="i-sword" viewBox="0 0 24 24"><path d="m5 19 3-3M3 17l4 4M7 13l4 4M9 15 20 4V1h-3L6 12"/></symbol>
-
-    <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a4 4 0 0 0 5 5 4 4 0 0 0 5 5Z"/><path d="M8 9h.3M12 16h.3M7 14h.3M14 12h.3" stroke-width="3"/></symbol>
-    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 18C-2 7 8 1 16 4c9 3 7 17-6 16l-7 2Z"/><path d="m12 7 1.3 3.4L17 12l-3.7 1.2L12 17l-1.4-3.8L7 12l3.6-1.6Z"/></symbol>
-    <symbol id="i-map" viewBox="0 0 24 24"><path d="m2 5 7-2 6 3 7-2v15l-7 2-6-3-7 2ZM9 3v15m6-12v15"/></symbol>
-    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM16 5v2m0 4v2m0 4v2M9 9l1 2 2 1-2 1-1 2-1-2-2-1 2-1Z"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 9 4-1 9-8 7-8-7-1-9ZM12 7v9M8 11h8"/></symbol>
-    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M3 21 15 9m-4-3 3-1 2-4 2 4 4 1-4 2-2 4-2-4ZM4 3v6M1 6h6m11 9v6m-3-3h6"/></symbol>
-    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <!-- Interface icons: Phosphor Icons 2.1.1, MIT License. -->
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.2c.5 4.9 2.6 8.3 10.8 10.8-8.2 2.5-10.3 5.9-10.8 10.8-.5-4.9-2.6-8.3-10.8-10.8C9.4 9.5 11.5 6.1 12 1.2Z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 256 256"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 256 256"><path d="M200,88V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V88A16,16,0,0,1,40,72H184A16,16,0,0,1,200,88Zm16-48H64a8,8,0,0,0,0,16H216V176a8,8,0,0,0,16,0V56A16,16,0,0,0,216,40Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 256 256"><path d="M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm80-16H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm-96,96H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96,0H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 256 256"><path d="M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 256 256"><path d="M212.92,17.71a7.89,7.89,0,0,0-6.86-1.46l-128,32A8,8,0,0,0,72,56V166.1A36,36,0,1,0,88,196V102.25l112-28V134.1A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.71Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 256 256"><path d="M237.94,107.21a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A111.92,111.92,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.63a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"/></symbol>
+    <symbol id="i-mission" viewBox="0 0 256 256"><path d="M200,32H163.74a47.92,47.92,0,0,0-71.48,0H56A16,16,0,0,0,40,48V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm-72,0a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32Zm32,128H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h64a8,8,0,0,1,0,16Z"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 256 256"><path d="M216,32H152a8,8,0,0,0-6.34,3.12l-64,83.21L72,108.69a16,16,0,0,0-22.64,0l-8.69,8.7a16,16,0,0,0,0,22.63l22,22-32,32a16,16,0,0,0,0,22.63l8.69,8.68a16,16,0,0,0,22.62,0l32-32,22,22a16,16,0,0,0,22.64,0l8.69-8.7a16,16,0,0,0,0-22.63l-9.64-9.64,83.21-64A8,8,0,0,0,224,104V40A8,8,0,0,0,216,32Zm-8,68.06-81.74,62.88L115.32,152l50.34-50.34a8,8,0,0,0-11.32-11.31L104,140.68,93.07,129.74,155.94,48H208Z"/></symbol>
+    <symbol id="i-cookie" viewBox="0 0 256 256"><path d="M224,120a40,40,0,0,1-40-40,8,8,0,0,0-8-8,40,40,0,0,1-40-40,8,8,0,0,0-8-8A104,104,0,1,0,232,128,8,8,0,0,0,224,120ZM75.51,99.51a12,12,0,1,1,0,17A12,12,0,0,1,75.51,99.51Zm25,73a12,12,0,1,1,0-17A12,12,0,0,1,100.49,172.49Zm23-40a12,12,0,1,1,17,0A12,12,0,0,1,123.51,132.49Zm41,48a12,12,0,1,1,0-17A12,12,0,0,1,164.49,180.49Z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 256 256"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24ZM84,140a12,12,0,1,1,12-12A12,12,0,0,1,84,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,172,140Z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 256 256"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM96,176a8,8,0,0,0-1.94.24L40,189.75V62.25L95.07,48.48l.93.46Zm120,17.75-55.07,13.77-.93-.46V80a8,8,0,0,0,1.94-.23L216,66.25Z"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 256 256"><path d="M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.27,47,25.53a8,8,0,0,0,4.2,0c1-.26,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm-48,96H136v24a8,8,0,0,1-16,0V136H96a8,8,0,0,1,0-16h24V96a8,8,0,0,1,16,0v24h24a8,8,0,0,1,0,16Z"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 256 256"><path d="M248,152a8,8,0,0,1-8,8H224v16a8,8,0,0,1-16,0V160H192a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,248,152ZM56,72H72V88a8,8,0,0,0,16,0V72h16a8,8,0,0,0,0-16H88V40a8,8,0,0,0-16,0V56H56a8,8,0,0,0,0,16ZM184,192h-8v-8a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM219.31,80,80,219.31a16,16,0,0,1-22.62,0L36.68,198.63a16,16,0,0,1,0-22.63L176,36.69a16,16,0,0,1,22.63,0l20.68,20.68A16,16,0,0,1,219.31,80ZM208,68.69,187.31,48l-32,32L176,100.69Z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 256 256"><path d="M219.31,72,184,36.69A15.86,15.86,0,0,0,172.69,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V83.31A15.86,15.86,0,0,0,219.31,72ZM208,208H184V152a16,16,0,0,0-16-16H88a16,16,0,0,0-16,16v56H48V48H172.69L208,83.31ZM160,72a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h56A8,8,0,0,1,160,72Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 256 256"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 256 256"><path d="M220,48V96a12,12,0,0,1-24,0V77l-39.51,39.52a12,12,0,0,1-17-17L179,60H160a12,12,0,0,1,0-24h48A12,12,0,0,1,220,48ZM99.51,139.51,60,179V160a12,12,0,0,0-24,0v48a12,12,0,0,0,12,12H96a12,12,0,0,0,0-24H77l39.52-39.51a12,12,0,0,0-17-17Z"/></symbol>
+    <symbol id="i-log" viewBox="0 0 256 256"><path d="M76,64A12,12,0,0,1,88,52H216a12,12,0,0,1,0,24H88A12,12,0,0,1,76,64Zm140,52H88a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Zm0,64H88a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24ZM44,112a16,16,0,1,0,16,16A16,16,0,0,0,44,112Zm0-64A16,16,0,1,0,60,64,16,16,0,0,0,44,48Zm0,128a16,16,0,1,0,16,16A16,16,0,0,0,44,176Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 256 256"><path d="M239.75,90.81c0,.11,0,.21-.07.32L217,195a16,16,0,0,1-15.72,13H54.71A16,16,0,0,1,39,195L16.32,91.13c0-.11-.05-.21-.07-.32A16,16,0,0,1,44,77.39l33.67,36.29,35.8-80.29a1,1,0,0,0,0-.1,16,16,0,0,1,29.06,0,1,1,0,0,0,0,.1l35.8,80.29L212,77.39a16,16,0,0,1,27.71,13.42Z"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 256 256"><path d="M211.31,196.69A16,16,0,0,1,200,224H56a16,16,0,0,1-11.32-27.31,1.59,1.59,0,0,0,.13-.13L116.43,128,44.82,59.44a1.59,1.59,0,0,0-.13-.13A16,16,0,0,1,56,32H200a16,16,0,0,1,11.32,27.31,1.59,1.59,0,0,0-.13.13L139.57,128l71.61,68.56A1.59,1.59,0,0,0,211.31,196.69Z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 256 256"><path d="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 256 256"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 256 256"><path d="M64.12,147.8a4,4,0,0,1-4,4.2H16a8,8,0,0,1-7.8-6.17,8.35,8.35,0,0,1,1.62-6.93A67.79,67.79,0,0,1,37,117.51a40,40,0,1,1,66.46-35.8,3.94,3.94,0,0,1-2.27,4.18A64.08,64.08,0,0,0,64,144C64,145.28,64,146.54,64.12,147.8Zm182-8.91A67.76,67.76,0,0,0,219,117.51a40,40,0,1,0-66.46-35.8,3.94,3.94,0,0,0,2.27,4.18A64.08,64.08,0,0,1,192,144c0,1.28,0,2.54-.12,3.8a4,4,0,0,0,4,4.2H240a8,8,0,0,0,7.8-6.17A8.33,8.33,0,0,0,246.17,138.89Zm-89,43.18a48,48,0,1,0-58.37,0A72.13,72.13,0,0,0,65.07,212,8,8,0,0,0,72,224H184a8,8,0,0,0,6.93-12A72.15,72.15,0,0,0,157.19,182.07Z"/></symbol>
+    <symbol id="i-caret" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 256 256"><path d="M239.22,59.44l-45.63,95.82a3.54,3.54,0,0,1-.16.34l-34.21,71.84a8,8,0,1,1-14.44-6.88L173.62,160H40a8,8,0,0,1-5.66-13.66L76.69,104,34.34,61.66A8,8,0,0,1,40,48H232a8,8,0,0,1,7.22,11.44Z"/></symbol>
+    <symbol id="i-lightning" viewBox="0 0 256 256"><path d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 256 256"><path d="M216.49,184.49l-32,32a12,12,0,0,1-17-17L179,188H48a12,12,0,0,1,0-24H179l-11.52-11.51a12,12,0,0,1,17-17l32,32A12,12,0,0,1,216.49,184.49Zm-145-64a12,12,0,0,0,17-17L77,92H208a12,12,0,0,0,0-24H77L88.49,56.49a12,12,0,0,0-17-17l-32,32a12,12,0,0,0,0,17Z"/></symbol>
   </defs></svg>
   <header class="astra-header">
     <a class="brand" href="#" onclick="Astra.home();return false" aria-label="DREAMWEAVER 홈"><svg><use href="#i-star"/></svg>Dreamweaver</a>
@@ -35,9 +48,9 @@
     <div class="header-tools">
       <button onclick="MusicPlayer.open()" aria-label="음악 재생"><svg><use href="#i-music"/></svg></button>
       <button id="pace" onclick="Combat.pace()" aria-label="전투 속도 변경">1×</button>
-      <button id="quick-save" onclick="RPG.saveGame()" aria-label="여정 저장"><svg><use href="#i-save"/></svg>저장</button>
+      <button id="quick-save" onclick="RPG.saveGame()" aria-label="여정 저장"><svg><use href="#i-save"/></svg></button>
       <button onclick="Astra.settings()" aria-label="설정"><svg><use href="#i-settings"/></svg></button>
-      <button id="btn-game-fullscreen" onclick="RPG.toggleGameFullscreen()" aria-label="전체화면">⛶</button>
+      <button id="btn-game-fullscreen" onclick="RPG.toggleGameFullscreen()" aria-label="전체화면"><svg><use href="#i-expand"/></svg></button>
     </div>
   </header>
   <main class="container" id="main-content">
@@ -63,27 +76,25 @@
       </div>
     </section>
     <section id="screen-menu" class="screen" aria-label="로비">
-      <div class="panorama">
-        <div class="mode-strip"><span id="astra-mode"></span><button onclick="Voyage.route()"><svg><use href="#i-map"/></svg>여정 지도</button></div>
-        <button id="next-enemy-preview" onclick="Voyage.scout()">
-          <span><small>STAGE</small><b id="astra-stage"></b><strong id="next-enemy-text"></strong><em id="enemy-hint"></em></span>
-          <span class="portrait"><img id="next-enemy-img" alt="다음 상대"></span>
-        </button>
-        <div class="trail"></div>
+      <div class="lobby-bar mode-strip">
+        <span id="astra-mode" class="chip"></span>
+        <button class="chip ghost" onclick="Voyage.route()"><svg><use href="#i-map"/></svg>여정 지도</button>
+        <span class="wallet" title="보유 티켓"><svg><use href="#i-ticket"/></svg><span id="ui-tickets"></span></span>
       </div>
+      <button id="next-enemy-preview" onclick="Voyage.scout()">
+        <span class="foe-text"><small>STAGE</small><b id="astra-stage"></b><strong id="next-enemy-text"></strong><em id="enemy-hint"></em></span>
+        <span class="portrait"><img id="next-enemy-img" alt="다음 상대"></span>
+      </button>
+      <div class="trail" aria-hidden="true"></div>
       <div class="dock">
-        <div class="row party-head"><h2>출전 파티</h2><button id="suggest" onclick="Voyage.suggest()"></button></div>
+        <div class="party-head"><h2>출전 파티</h2><button id="suggest" onclick="Voyage.suggest()"></button></div>
         <div id="astra-party"></div>
         <div id="astra-party-note"></div>
-        <div class="row tickets"><h2>동료 모집</h2><div><svg><use href="#i-ticket"/></svg><span id="ui-tickets"></span>장</div></div>
-        <div id="menu-gacha-area">
-          <button id="btn-normal-gacha" onclick="RPG.openGacha()"></button>
-          <button id="pack" onclick="Voyage.drawPack()">3장 뽑기</button>
-          <button id="btn-challenge-gacha" onclick="RPG.openChallengeGacha()"></button>
+        <div class="launch">
+          <button id="recruit" class="plate" onclick="Stage.recruit()" aria-haspopup="dialog"><svg><use href="#i-sparkle"/></svg><span>모집</span></button>
+          <button id="bless" class="plate" onclick="RPG.openChaosBlessing()"><svg><use href="#i-wand"/></svg><span>축복</span></button>
+          <button id="astra-depart" class="primary" onclick="Voyage.depart()"></button>
         </div>
-        <div id="menu-draft-area" style="display:none"><button onclick="RPG.startDraft()">드래프트 시작</button></div>
-        <div id="menu-chaos-area" style="display:none"><button id="btn-menu-artifact-check" onclick="RPG.openArtifactCheck()">아티팩트 확인</button><button onclick="RPG.reshuffleChaosPool()">카오스 셔플</button></div>
-        <div class="launch"><button onclick="RPG.openChaosBlessing()"><svg><use href="#i-wand"/></svg>축복</button><button id="astra-depart" class="primary" onclick="Voyage.depart()"></button></div>
         <p id="astra-depart-help"></p><span id="astra-study-note" hidden></span>
       </div>
     </section>
@@ -111,12 +122,31 @@
       </div>
     </section>
     <section id="screen-battle" class="screen" aria-label="전투">
-      <div class="battle-header"><div class="battle-header-left"><span class="eyebrow"><b>TURN <span id="bt-turn">1</span></b></span><button id="btn-battle-artifact-check" class="battle-artifact-btn" onclick="RPG.openArtifactCheck()">아티팩트</button></div><div id="field-buff-box" class="field-buffs" onclick="RPG.showFieldBuffInfo()"></div></div>
-      <div class="visual-stage"><button id="player-actor-box" class="battle-actor player" onclick="RPG.showBattleStat('player', RPG.battle.currentPlayerIdx)"><small>ALLY</small><strong id="p-name">Player</strong><div class="portrait"><img id="p-img" alt="출전 카드"></div><div class="actor-hp-bar"><div id="p-hp-bar" class="actor-hp-fill"></div></div><div class="actor-mp-bar"><div id="p-mp-bar" class="actor-mp-fill"></div></div><div id="p-buffs" class="actor-buffs"></div></button><div class="battle-versus" aria-hidden="true"><svg><use href="#i-star"/></svg><span>VS</span></div><button id="enemy-actor-box" class="battle-actor enemy" onclick="RPG.showBattleStat('enemy', 0)"><small>ENEMY</small><strong id="e-name">Enemy</strong><div class="portrait"><img id="e-img" alt="상대"></div><div class="actor-hp-bar"><div id="e-hp-bar" class="actor-hp-fill"></div></div><div id="e-buffs" class="actor-buffs"></div></button></div>
-      <div class="row tactical"><button id="team" onclick="Combat.team()"></button><button id="intent" onclick="Combat.intent()"></button></div><div id="battle-log" class="log-container" role="log" aria-label="전투 기록"></div><div class="row orders"><button onclick="Combat.history()">전투 기록</button><small>길게 눌러 미리보기</small><button onclick="Combat.guide()">스킬 설명</button></div><div id="battle-controls" class="control-panel"></div>
+      <div class="battle-header"><span class="turn"><small>TURN</small><b id="bt-turn">1</b></span><div id="field-buff-box" class="field-buffs" onclick="RPG.showFieldBuffInfo()"></div><button id="btn-battle-artifact-check" class="battle-artifact-btn" onclick="RPG.openArtifactCheck()">아티팩트</button></div>
+      <div class="visual-stage">
+        <button id="enemy-actor-box" class="battle-actor enemy" onclick="RPG.showBattleStat('enemy', 0)"><span class="portrait"><img id="e-img" alt="상대"></span><span class="plate-info"><small>ENEMY</small><strong id="e-name">Enemy</strong><span class="actor-hp-bar"><span id="e-hp-bar" class="actor-hp-fill"></span></span><span id="e-buffs" class="actor-buffs"></span></span></button>
+        <button id="player-actor-box" class="battle-actor player" onclick="RPG.showBattleStat('player', RPG.battle.currentPlayerIdx)"><span class="portrait"><img id="p-img" alt="출전 카드"></span><span class="plate-info"><small>ALLY</small><strong id="p-name">Player</strong><span class="actor-hp-bar"><span id="p-hp-bar" class="actor-hp-fill"></span></span><span class="actor-mp-bar"><span id="p-mp-bar" class="actor-mp-fill"></span></span><span id="p-buffs" class="actor-buffs"></span></span></button>
+      </div>
+      <div class="tactical"><button id="team" onclick="Combat.team()"></button><button id="intent" onclick="Combat.intent()"></button></div>
+      <div class="orders"><div id="battle-log" class="log-container" role="log" aria-label="전투 기록"></div><button onclick="Combat.history()" aria-label="전투 기록 전체 보기"><svg><use href="#i-log"/></svg></button><button onclick="Combat.guide()" aria-label="스킬 설명"><svg><use href="#i-info"/></svg></button></div>
+      <div id="battle-controls" class="control-panel"></div>
     </section>
     {{OTHER_SCREENS}}
   </main>
+  <div id="recruit-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="recruit-title" hidden>
+    <div class="sheet-scrim" onclick="Stage.recruit(false)"></div>
+    <div class="sheet-panel">
+      <div class="sheet-head"><div><p class="eyebrow">RECRUIT</p><h2 id="recruit-title">동료 모집</h2></div><span class="wallet"><svg><use href="#i-ticket"/></svg><b id="recruit-tickets"></b></span><button class="close" onclick="Stage.recruit(false)" aria-label="닫기"><svg><use href="#i-x"/></svg></button></div>
+      <div id="menu-gacha-area">
+        <button id="btn-normal-gacha" onclick="RPG.openGacha()"></button>
+        <button id="pack" onclick="Voyage.drawPack()">3장 뽑기</button>
+        <button id="btn-challenge-gacha" onclick="RPG.openChallengeGacha()"></button>
+      </div>
+      <div id="menu-draft-area" style="display:none"><button onclick="RPG.startDraft()">드래프트 시작<small>후보 중 세 명 선택</small></button></div>
+      <div id="menu-chaos-area" style="display:none"><button id="btn-menu-artifact-check" onclick="RPG.openArtifactCheck()">아티팩트 확인<small>보유 아티팩트</small></button><button onclick="RPG.reshuffleChaosPool()">카오스 셔플<small>후보 다시 섞기</small></button></div>
+      <p class="sheet-note">모집한 동료는 바로 파티 편성에 쓸 수 있어요.</p>
+    </div>
+  </div>
   <nav class="astra-nav" aria-label="주 메뉴"><button data-nav="menu" onclick="RPG.toMenu()"><svg><use href="#i-home"/></svg><span>로비</span></button><button data-nav="deck" onclick="RPG.openDeck()"><svg><use href="#i-cards"/></svg><span>편성</span></button><button data-nav="collection" onclick="RPG.openCollection()"><svg><use href="#i-grid"/></svg><span>도감</span></button><button data-nav="study" onclick="Astra.learn()"><svg><use href="#i-book"/></svg><span>학습</span></button><button data-nav="mission" onclick="RPG.openMissionHub()"><svg><use href="#i-mission"/></svg><span>미션</span></button></nav>
   {{MODALS}}
   <div id="modal-expedition" class="modal" aria-label="오늘의 원정"><div class="modal-content"><div class="landscape"><p class="eyebrow" id="exp-date"></p><h2 id="exp-title"></h2><p id="exp-best"></p></div><div id="exp-body"></div><button onclick="Expedition.close()">타이틀로</button></div></div>
