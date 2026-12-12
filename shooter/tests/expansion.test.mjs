@@ -53,8 +53,9 @@ test('invalid difficulty falls back to normal',()=>{assert.equal(normalizeDiffic
 test('six weekly claims across difficulties, hard awards two tickets, fixed odds',()=>{const p=createProfile(),sunday=new Date(2026,8,20,23,59),monday=new Date(2026,8,21);assert.notEqual(weekKey(sunday),weekKey(monday));for(let d=0;d<6;d++){assert.ok(claimDungeon(p,d,'hard',sunday));assert.equal(claimDungeon(p,d,'easy',sunday),null);}assert.equal(p.tickets.length,12);assert.ok(claimDungeon(p,0,'easy',monday));assert.equal(p.tickets.length,13);const reload=createProfile(JSON.parse(JSON.stringify(p)));assert.equal(claimDungeon(reload,0,'normal',monday),null);for(const mode of DIFFICULTIES){const profile=createProfile();profile.tickets=[{difficulty:mode.id,dungeon:0}];let calls=0;const result=drawArtifact(profile,()=>calls++===0?.149:0);assert.equal(result.artifact.rarity,'rare');assert.equal(profile.tickets.length,0);assert.equal(drawArtifact(profile),null);}});
 test('library uses actual Card content, grammar lecture references and persistent mistakes',()=>{assert.equal(LIBRARY.grammar.length,35);assert.ok(LIBRARY.vocab.length>300);assert.ok(LIBRARY.collocation.length>=130);for(const kind of ['vocab','collocation','grammar'])for(const n of [0,.13,.53,.999]){const q=makeQuestion(kind,()=>n);assert.ok(q.options.includes(q.answer));assert.equal(new Set(q.options).size,q.options.length);if(kind==='grammar')assert.ok(q.lecture.content.length>100);const p=createProfile();recordAnswer(p,q,'wrong');assert.equal(p.learning.mistakes.length,1);recordAnswer(p,q,q.answer);assert.equal(p.learning.mistakes.length,0);assert.equal(p.learning.total,2);assert.equal(p.learning.correct,1);}});
 test('each difficulty changes actual health and projectile speed, later dungeons scale',()=>{const hp=[],speed=[];for(const mode of DIFFICULTIES){const g=combat({mode:mode.id}),e=target(g);hp.push(e.maxHp);shoot(g, 0,0,0,100);speed.push(g.bullets[0].vx);}assert.ok(hp[0]<hp[1]&&hp[1]<hp[2]);assert.ok(speed[0]<speed[1]&&speed[1]<speed[2]);});
-const sunBeam=g=>{const rects=[],c={createLinearGradient:()=>({addColorStop(){}}),fillRect:(...v)=>rects.push(v)};Renderer.prototype.drawSunBeam.call({c,glowAt(){}},g,0);return rects;};
-test('the sun beam follows the player on every frame and disappears with the weapon',()=>{const g=combat({weapon:1});target(g);g.fire(.01);const middle=r=>r[0]+r[2]/2;for(const x of [225,370]){g.player.x=x;const rects=sunBeam(g);assert.ok(rects.length>=3);assert.ok(rects.slice(0,2).every(r=>Math.abs(middle(r)-x)<1e-9));}g.ws.beam=null;assert.equal(sunBeam(g).length,0);});
+// Every piece of beam light drawn, as [x, y, width, height]: body and narrowing foot of the halo, then of the core.
+const sunBeam=g=>{const rects=[],c={fillRect(){},drawImage:(...v)=>rects.push(v.slice(-4))};Renderer.prototype.drawSunBeam.call({c,glowAt(){},beamArt:()=>({}),art2d:()=>null},g,0);return rects;};
+test('the sun beam follows the player on every frame and disappears with the weapon',()=>{const g=combat({weapon:1});target(g);g.fire(.01);const middle=r=>r[0]+r[2]/2;for(const x of [225,370]){g.player.x=x;const rects=sunBeam(g);assert.equal(rects.length,4);assert.ok(rects.every(r=>Math.abs(middle(r)-x)<1e-9));}g.ws.beam=null;assert.equal(sunBeam(g).length,0);});
 test('frost slows movement, snowflakes jump, and midnight marks explode on three hits',()=>{
  const frost=combat({hero:4});const e=target(frost,225,260);e.speed=100;tick(frost,.4);assert.ok(e.slow>0);const old=e.y;tick(frost,.3);assert.ok(e.y-old<30);
  const snow=combat({hero:4,weapon:1});const a=target(snow,225,260),b=target(snow,320,250);tick(snow,2);assert.ok(a.hp<a.maxHp&&b.hp<b.maxHp);
@@ -116,7 +117,11 @@ test('Luna slashes every .6 s, leaving a window for incoming bullets',()=>{
 });
 test('laser reaches top of viewport in both damage and all rendered layers',()=>{
   const g=combat({weapon:1}),e=target(g,225,2);g.fire(.01);assert.ok(e.hp<e.maxHp);
-  const rects=sunBeam(g);assert.ok(rects.slice(0,2).every(rect=>rect[1]===0&&rect[3]===g.player.y-26));
+  const rects=sunBeam(g);assert.equal(rects.length,4);
+  for(const [body,foot] of [rects.slice(0,2),rects.slice(2)]){
+    assert.equal(body[1],0);assert.equal(foot[1],body[3],'no gap between the body and its foot');assert.deepEqual([foot[0],foot[2]],[body[0],body[2]]);
+    assert.ok(Math.abs(foot[1]+foot[3]-(g.player.y-8))<1e-9,'the foot ends behind her');
+  }
 });
 test('Rumi and Sisters use their table coefficients with a fixed cadence',()=>{
   const rumi=combat({hero:0});rumi.power=1;rumi.player.fire=0;rumi.fire(.001);assert.ok(Math.abs(rumi.shots[0].damage-12.5*C.homing)<1e-9);assert.ok(rumi.player.fire>0&&rumi.player.fire<.4);

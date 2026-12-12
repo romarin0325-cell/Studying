@@ -31,6 +31,6 @@ npm run verify
 ```
 
 - 전투 규칙이나 측정 코드가 바뀌면 `measure`로 매뉴얼과 밸런스랩 데이터를 갱신합니다. `node shooter/lab/measure.mjs --quick`은 콘솔 확인용입니다. 전체 수치 재현은 `--check`로 검사합니다.
-- 빌드는 원본 이미지와 전처리 해시를 확인하고 `generated-assets/`의 WebP 133개를 재사용합니다. 게임·변환기·밸런스랩 HTML을 함께 만듭니다. CI와 `check:dist`는 기존 파일과 비교합니다.
+- 빌드는 원본 이미지와 전처리 해시를 확인하고 `generated-assets/`의 WebP 141개를 재사용합니다. 게임·변환기·밸런스랩 HTML을 함께 만듭니다. CI와 `check:dist`는 기존 파일과 비교합니다.
 - 학습 원본은 `card/game/`입니다. 내용이 바뀌면 `node shooter/sync-learning.mjs`로 스냅샷과 해시를 갱신합니다.
 - [소스 지도와 검증 자료](doc/README.md)에서 전투 구성, 성능 측정 방법, 과거 기록을 찾을 수 있습니다.

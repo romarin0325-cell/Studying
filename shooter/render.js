@@ -35,8 +35,14 @@ const BACKDROPS = {
 const FX_INDEX = {
   explosion: ['combatFx', 0], hitspark: ['combatFx', 1], shockwave: ['combatFx', 2], stardust: ['combatFx', 3],
   spellcircle: ['spellFx', 0], dangersigil: ['spellFx', 1], godrays: ['spellFx', 2], beam: ['spellFx', 3],
-  prism: ['spellBackdrops', 0], petals: ['spellBackdrops', 1], nebula: ['spellBackdrops', 2], clockwork: ['spellBackdrops', 3]
+  prism: ['spellBackdrops', 0], petals: ['spellBackdrops', 1], nebula: ['spellBackdrops', 2], clockwork: ['spellBackdrops', 3],
+  slash: ['lunaFx', 0], streak: ['lunaFx', 1], moon: ['lunaFx', 2], shatter: ['lunaFx', 3],
+  knife: ['heroFx', 0], sunflare: ['heroFx', 1], shadowburst: ['heroFx', 2], eclipse: ['heroFx', 3]
 };
+// Luna's pictures, each at the one size it is kept at, and the violet-black laid under them:
+// light alone turns plain white over a pale enemy, so every cut brings its own shadow.
+const LUNA_ART = { slash: 512, streak: 512, moon: 128, shatter: 256, knife: 128, shadowburst: 256, eclipse: 512 };
+const LUNA_SHADE = '#1a0838', SHADED = ['slash', 'streak', 'shatter'], SWEEPS = 5;
 const ease = q => 1 - Math.pow(1 - clamp(q, 0, 1), 3);
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 // Parsed once per colour: these run for several things every frame.
@@ -67,7 +73,7 @@ function star(c, x, y, r, points = 4, rotation = 0, inner = .38) {
   c.closePath();
 }
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-const ART_KEYS = ['heroes', 'bosses', 'enemies', 'worlds', 'companions', 'secrets', 'sentinels', 'relics', 'tides', 'astea', 'bloomFx', 'costumes', 'combatFx', 'spellFx', 'spellBackdrops'];
+const ART_KEYS = ['heroes', 'bosses', 'enemies', 'worlds', 'companions', 'secrets', 'sentinels', 'relics', 'tides', 'astea', 'bloomFx', 'costumes', 'combatFx', 'spellFx', 'spellBackdrops', 'lunaFx', 'heroFx'];
 
 export async function loadArt() {
   const urls = createArtUrls(globalThis.ASTRAL_ASSET_ROOT || 'dist/assets');
@@ -101,7 +107,8 @@ export async function loadArt() {
     await loadQueued([urls.worlds[stage], urls.bosses[stage], urls.enemies[enemyIndex], urls.sentinels[enemyIndex]]);
   };
   result.ensureGameplay = async ({ stage, hero, challenge, costumeIndex = -1 }) => {
-    await loadQueued([urls.heroes[hero], urls.heroes[1], urls.costumes[costumeIndex], urls.dark, urls.sigil, urls.companions[3], urls.darkFairy, urls.holyFlame, ...urls.bloomFx, ...urls.combatFx, ...urls.spellFx, ...urls.spellBackdrops]);
+    await loadQueued([urls.heroes[hero], urls.heroes[1], urls.costumes[costumeIndex], urls.dark, urls.sigil, urls.companions[3], urls.darkFairy, urls.holyFlame, ...urls.bloomFx, ...urls.combatFx, ...urls.spellFx, ...urls.spellBackdrops,
+      ...(hero === 0 ? [urls.heroFx[1]] : hero === 1 ? [...urls.lunaFx, urls.heroFx[0], urls.heroFx[2], urls.heroFx[3]] : [])]);
     await result.ensureStage(stage);
     if (challenge) void result.ensureStage(stage + 1).catch(() => {}); // retry on entry
   };
@@ -169,6 +176,9 @@ export class Renderer {
       const g = makeGame(event => { if (event.type === 'bomb') this.feedback('bomb', event); });
       // Sparse warm-up frames can miss a hand's short flight before it freezes.
       if (g.weapon === 'stillhand') for (const color of Object.values(HAND_COLORS)) this.glow(color);
+      if (g.weapon === 'laser') { this.beamArt('halo'); this.beamArt('core'); this.art2d('sunflare', 256); }
+      if (g.heroIndex === 1) for (const name of Object.keys(LUNA_ART)) { this.art2d(name, LUNA_ART[name]); if (SHADED.includes(name)) this.art2d(name, 256, LUNA_SHADE); }
+      if (g.weapon === 'melee') for (let i = 0; i < SWEEPS; i++) { this.slashSweep(i); this.slashSweep(i, LUNA_SHADE); }
       const busy = () => g.bombTime > 0 || this.cutin || g.timers.some(timer => timer.bomb);
       // Into the first wave for a few seconds, so the bomb has enemies and bullets to hit.
       for (let i = 0, wave = 0; i < 600 && wave < 240; i++) { g.player.invincible = 9; g.update(1 / 60); if (g.phase !== 'intro') wave++; }
@@ -214,6 +224,46 @@ export class Renderer {
     c.globalCompositeOperation = 'multiply'; c.fillStyle = color; c.fillRect(0, 0, size, size);
     c.globalCompositeOperation = 'lighter'; c.globalAlpha = .32; c.drawImage(grey, 0, 0);
     bySize.set(size, out); return out;
+  }
+  // Attack art kept in its own colours at one size, or filled with one colour as a shade.
+  art2d(name, size, shade = null) {
+    const image = this.fxImage(name); if (!image) return null;
+    let byName = this.tints.get(name); if (!byName) this.tints.set(name, byName = new Map());
+    const key = shade || 'own'; let bySize = byName.get(key); if (!bySize) byName.set(key, bySize = new Map());
+    let out = bySize.get(size); if (out) return out;
+    out = canvas(size, size); const c = out.getContext('2d'); c.imageSmoothingQuality = 'high';
+    for (let i = shade ? 3 : 1; i > 0; i--) c.drawImage(image, 0, 0, size, size); // a shade is laid thick, so it holds on white
+    if (shade) { c.globalCompositeOperation = 'source-atop'; c.fillStyle = shade; c.fillRect(0, 0, size, size); }
+    bySize.set(size, out); return out;
+  }
+  // The slash while it is still opening, in SWEEPS steps from left to right. The leading end
+  // fades out along the arc, so a half-drawn blade never ends in a blunt edge.
+  slashSweep(step, shade = null) {
+    const whole = this.art2d('slash', 256, shade), key = `sweep ${step} ${shade || 'own'}`; if (!whole || !whole.getContext('2d').createConicGradient) return whole;
+    let byName = this.tints.get('slash'), bySize = byName.get(key); if (bySize) return bySize.get(256);
+    const out = canvas(256, 256), c = out.getContext('2d'), from = Math.PI * .8, lead = (step + 1) / (SWEEPS + 1) * .7;
+    c.drawImage(whole, 0, 0); const mask = c.createConicGradient(from, 128, 182);
+    mask.addColorStop(0, '#000'); mask.addColorStop(Math.max(0, lead - .2), '#000'); mask.addColorStop(lead, 'rgba(0,0,0,0)'); mask.addColorStop(1, 'rgba(0,0,0,0)');
+    c.globalCompositeOperation = 'destination-in'; c.fillStyle = mask; c.fillRect(0, 0, 256, 256);
+    byName.set(key, new Map([[256, out]])); return out;
+  }
+  // One of Luna's pictures centred on the current origin: its shade first, then its light.
+  lunaArt(name, w, h, alpha, shade = 0) {
+    if (alpha <= 0) return;
+    const c = this.c, dark = shade > 0 && this.art2d(name, 256, LUNA_SHADE), light = this.art2d(name, LUNA_ART[name]);
+    if (dark) { c.globalCompositeOperation = 'source-over'; c.globalAlpha = Math.min(1, alpha * shade); c.drawImage(dark, -w / 2, -h / 2, w, h); }
+    c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.min(1, alpha);
+    if (light) this.fxDraw(name, light, -w / 2, -h / 2, w, h); else this.glowAt('#c7a4ff', 0, 0, Math.min(w, h), alpha * .5);
+  }
+  // The streak picture stretched from one point to another. Its light fills 90% of the
+  // picture's width and about an eighth of its height, so width is the light's own thickness.
+  lunaStreak(x1, y1, x2, y2, width, alpha, shade = .6) {
+    const c = this.c, length = Math.hypot(x2 - x1, y2 - y1); if (length < 2 || width <= 0) return;
+    c.save(); c.translate((x1 + x2) / 2, (y1 + y2) / 2); c.rotate(Math.atan2(y2 - y1, x2 - x1));
+    // Only the lit band across the middle fifth is drawn; the empty rest would cost fill time.
+    const w = length / .9, h = width * 1.6, band = (image, a) => { if (!image) return; const n = image.width; c.globalAlpha = Math.min(1, a); c.drawImage(image, 0, n * .4, n, n * .2, -w / 2, -h / 2, w, h); };
+    if (alpha > 0) { if (shade) { c.globalCompositeOperation = 'source-over'; band(this.art2d('streak', 256, LUNA_SHADE), alpha * shade); } c.globalCompositeOperation = 'lighter'; band(this.art2d('streak', 512), alpha); }
+    c.restore();
   }
   // The effect art is painted on black and only ever drawn with 'lighter', where black adds
   // nothing. So the black margin can be left out of the draw: same picture, less to fill.
@@ -711,15 +761,36 @@ export class Renderer {
     c.fillStyle = '#11162a'; c.beginPath(); c.arc(p.x, p.y, p.radius + .5, 0, TAU); c.fill();
     c.strokeStyle = '#fff8dc'; c.lineWidth = 1.8; c.stroke(); c.fillStyle = '#b6f9ff'; c.beginPath(); c.arc(p.x, p.y, 2.5, 0, TAU); c.fill();
   }
+  // The sun beam's light across its width: a wide honey halo or a narrow white core. The lower
+  // part narrows to a rounded, faded point, so the beam grows out of her light, never a flat edge.
+  beamArt(part) {
+    const key = `sunbeam ${part}`; let cached = this.tints.get(key); if (cached) return cached.get('own').get(128);
+    const size = 128, im = canvas(size, size), c = im.getContext('2d'), px = c.createImageData(size, size), [r, g, b] = part === 'halo' ? [255, 196, 104] : [255, 251, 236];
+    for (let y = 0, i = 0; y < size; y++) {
+      const v = y / (size - 1), narrow = Math.max(.02, Math.sqrt(1 - v * v)), fade = 1 - Math.pow(v, 3);
+      for (let x = 0; x < size; x++, i += 4) {
+        const u = Math.abs((x + .5) / size * 2 - 1) / narrow, edge = u >= 1 ? 0 : 1 - u * u;
+        px.data[i] = r; px.data[i + 1] = g; px.data[i + 2] = b;
+        px.data[i + 3] = Math.round(255 * fade * (part === 'halo' ? edge * edge : Math.pow(edge, 3)));
+      }
+    }
+    c.putImageData(px, 0, 0); this.tints.set(key, new Map([['own', new Map([[size, im]])]])); return im;
+  }
   drawSunBeam(g, t) {
     const beam = g.ws?.beam; if (!beam || g.weapon !== 'laser') return;
-    const c = this.c, p = g.player, heat = beam.heat || 0, w = beam.width * (1 + heat * .35) * (1 + Math.sin(t * 70) * .05), y = p.y - 26;
-    const grad = c.createLinearGradient(p.x - w * 1.3, 0, p.x + w * 1.3, 0);
-    grad.addColorStop(0, 'rgba(255,190,90,0)'); grad.addColorStop(.3, `rgba(255,200,110,${.35 + heat * .25})`); grad.addColorStop(.5, '#ffffff'); grad.addColorStop(.7, `rgba(255,200,110,${.35 + heat * .25})`); grad.addColorStop(1, 'rgba(255,190,90,0)');
-    c.globalAlpha = .9; c.fillStyle = grad; c.fillRect(p.x - w * 1.3, 0, w * 2.6, y);
-    c.globalAlpha = .6 + heat * .4; c.fillStyle = '#fff8e0'; c.fillRect(p.x - w * .16, 0, w * .32, y);
-    this.glowAt(heat > .9 ? '#ffffff' : '#ffd36b', p.x, y, w * 3.2, .9);
-    for (let i = 0; i < 5; i++) { const yy = (y - (t * 900 + i * 170) % y); c.globalAlpha = .7; c.fillStyle = '#fffbe8'; c.fillRect(p.x + Math.sin(t * 40 + i) * w * .4, yy, 2, 9); }
+    const c = this.c, p = g.player, heat = beam.heat || 0, w = beam.width * (1 + heat * .35) * (1 + Math.sin(t * 70) * .05);
+    // The point sits behind her body (she is drawn later); the narrowing part grows with the width.
+    const foot = p.y - 8, cap = Math.min(foot, 46 + w * 1.7), y = foot - cap;
+    for (const [part, half, alpha] of [['halo', w * 1.5, .55 + heat * .3], ['core', w * .52, .85 + heat * .15]]) {
+      const image = this.beamArt(part); c.globalAlpha = alpha;
+      if (y > 0) c.drawImage(image, 0, 0, 128, 1, p.x - half, 0, half * 2, y);
+      c.drawImage(image, 0, 0, 128, 128, p.x - half, y, half * 2, cap);
+    }
+    // Sun blossom at the hands, breathing with the beam.
+    const bloom = this.art2d('sunflare', 256), s = (72 + w * 1.5) * (1 + Math.sin(t * 13) * .04);
+    if (bloom) { c.globalAlpha = .62 + heat * .2; this.fxDraw('sunflare', bloom, p.x - s / 2, p.y - 30 - s / 2, s, s); }
+    else this.glowAt('#ffd36b', p.x, p.y - 30, w * 3.2, .9);
+    for (let i = 0; i < 5; i++) { const yy = (y - (t * 900 + i * 170) % Math.max(1, y)); c.globalAlpha = .7; c.fillStyle = '#fffbe8'; c.fillRect(p.x + Math.sin(t * 40 + i) * w * .4, yy, 2, 9); }
     c.globalAlpha = 1;
   }
   drawShot(s, g, t) {
@@ -728,9 +799,9 @@ export class Renderer {
     const glow = (col, w, h = w) => c.drawImage(this.glow(col), -w / 2, -h / 2, w, h);
     switch (s.type) {
       case 'star': { const hang = s.launch && s.age < s.launch; glow(color, hang ? 34 : 26); c.fillStyle = '#fff6c8'; star(c, 0, 0, hang ? 9 : 7.5, 5, t * 6, .45); c.fill(); break; }
-      case 'dagger': case 'shadowknife': { const shade = s.type === 'dagger' ? '#d9c7ff' : '#7a4fd0'; glow(shade, 12, 40); c.fillStyle = s.type === 'dagger' ? '#ffffff' : '#c9a8ff'; c.beginPath(); c.moveTo(0, -15); c.lineTo(3.2, 4); c.lineTo(0, 9); c.lineTo(-3.2, 4); c.closePath(); c.fill(); break; }
-      case 'crescent': glow('#c7a4ff', 34); c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.beginPath(); c.arc(0, 6, 12, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); break;
-      case 'moon': glow('#c7a4ff', 52, 30); c.strokeStyle = '#efe4ff'; c.lineWidth = 4.5; c.beginPath(); c.arc(0, 8, 19, Math.PI * 1.12, Math.PI * 1.88); c.stroke(); break;
+      case 'dagger': case 'shadowknife': { const shade = s.type === 'dagger' ? '#d9c7ff' : '#7a4fd0'; c.globalAlpha = .4; glow(shade, 18, 46); this.lunaArt('knife', 50, 50, s.type === 'dagger' ? 1 : .8); break; }
+      case 'crescent': this.lunaArt('moon', 42, 42, 1); this.lunaArt('moon', 42, 42, .6); break;
+      case 'moon': { const grow = Math.min(1, .55 + (s.age || 0) * 4); this.lunaArt('moon', 78 * grow, 78 * grow, 1); this.lunaArt('moon', 78 * grow, 78 * grow, .6); break; }
       case 'fire': case 'wing': { const len = 9 + Math.min(18, speed * .016), col = s.type === 'fire' ? '#ff9a4d' : '#ff86a8'; glow(col, 26, len * 3.4); c.fillStyle = '#fff2b8'; c.beginPath(); c.ellipse(0, 0, 4, len, 0, 0, TAU); c.fill(); break; }
       case 'lance': glow('#ff8a4a', 46, 130); { const grad = c.createLinearGradient(0, -46, 0, 30); grad.addColorStop(0, '#ffffff'); grad.addColorStop(.5, '#ffc08a'); grad.addColorStop(1, 'rgba(255,120,60,0)'); c.fillStyle = grad; c.beginPath(); c.moveTo(0, -48); c.lineTo(9, -8); c.lineTo(5, 30); c.lineTo(-5, 30); c.lineTo(-9, -8); c.closePath(); c.fill(); } break;
       case 'bud': glow('#ffd27a', 30); c.fillStyle = '#ffe9f2'; c.beginPath(); c.arc(0, 0, 6, 0, TAU); c.fill(); c.fillStyle = '#ff9cc8'; star(c, 0, 0, 5, 5, t * 3); c.fill(); break;
@@ -829,17 +900,47 @@ export class Renderer {
         break;
       }
       case 'lunge': {
-        c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 - q; c.strokeStyle = col; c.lineWidth = 10 * (1 - q) + 2; c.lineCap = 'round'; c.beginPath(); c.moveTo(f.x, f.y); c.lineTo(f.tx, f.ty); c.stroke();
-        c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.stroke();
-        const image = this.silhouette(this.art.costumes[g.costumeIndex] || this.art.heroes[g.heroIndex], '#6b45c4');
-        for (let i = 1; i <= 3; i++) this.sprite(image, f.x + (f.tx - f.x) * i / 3.4, f.y + (f.ty - f.y) * i / 3.4, 70, 0, 1, (1 - q) * .35);
+        // A shadow step: she dissolves here, her shadows run the path, a thin blade light follows.
+        const head = ease(q * 3.2), tail = ease((q - .22) / .78), dx = f.tx - f.x, dy = f.ty - f.y, gone = 1 - q;
+        c.save(); c.translate(f.x, f.y); c.rotate(q * 1.1); const puff = 74 + 46 * ease(q); this.lunaArt('shadowburst', puff, puff, gone * .75); c.restore();
+        this.lunaStreak(f.x + dx * tail, f.y + dy * tail, f.x + dx * head, f.y + dy * head, 17 * gone + 3, Math.min(1, gone * 1.8), .9);
+        const body = this.art.costumes[g.costumeIndex] || this.art.heroes[g.heroIndex], rim = this.silhouette(body, '#7a3df0'), lean = clamp(dx / 260, -.5, .5);
+        for (let i = 1; i <= 3; i++) { // herself, more see-through the further back, in a violet light
+          const k = i / 3.5, a = clamp((head - k) * 6, 0, 1) * clamp(1 - (q - k * .3) / .5, 0, 1) * (.35 + i * .13); if (a <= 0) continue;
+          const sx = f.x + dx * k, sy = f.y + dy * k;
+          c.globalCompositeOperation = 'source-over'; this.sprite(body, sx, sy, 80, lean, 1, a);
+          c.globalCompositeOperation = 'lighter'; this.sprite(rim, sx, sy, 80, lean, 1, a * .3);
+        }
         break;
       }
       case 'slash': {
-        c.translate(x, y); c.scale(f.alternate ? -1 : 1, 1); c.globalCompositeOperation = 'lighter'; c.globalAlpha = (1 - q) * .95;
-        const r = f.radius * (.55 + q * .5), sweep = Math.PI * (.35 + .75 * ease(q * 2));
-        c.lineCap = 'round'; c.strokeStyle = col; c.lineWidth = (1 - q) * 20 + 2; c.beginPath(); c.ellipse(0, -r * .3, r, r * .62, -.3, Math.PI * .95, Math.PI * .95 + sweep); c.stroke();
-        c.strokeStyle = '#ffffff'; c.lineWidth = (1 - q) * 6 + 1; c.stroke(); break;
+        // The arc opens like a drawn blade, then thins out; a cut on a target also leaves
+        // glass-like shards and a fading wound of light.
+        const side = f.alternate ? -1 : 1, sweep = clamp(f.age / .11, 0, 1), gone = clamp(1 - (f.age - .08) / (f.cut ? .2 : .26), 0, 1);
+        c.translate(x, y); c.rotate(f.angle || 0);
+        if (gone > 0) {
+          const r = f.radius * (f.cut ? 1.12 : 1), size = r * 2.2 * (.86 + .2 * ease(f.age / .3));
+          c.save(); c.scale(side, 1); c.rotate(-.5 + .5 * ease(f.age / .16)); c.translate(0, f.cut ? r * .1 : 0);
+          const tall = size * (f.cut ? .9 : .8);
+          if (sweep < 1) {
+            const step = Math.floor(sweep * SWEEPS), dark = this.slashSweep(step, LUNA_SHADE), light = this.slashSweep(step);
+            c.globalAlpha = .75; if (dark) c.drawImage(dark, -size / 2, -tall / 2, size, tall);
+            c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1; if (light) for (let i = 0; i < 2; i++) c.drawImage(light, -size / 2, -tall / 2, size, tall);
+          } else {
+            this.lunaArt('slash', size, tall, gone, .75);
+            this.lunaArt('slash', size * 1.015, tall * 1.015, gone * .6); // a second pass lights the edge
+          }
+          c.restore();
+        }
+        if (f.cut) {
+          const w = clamp((f.age - .04) / .4, 0, 1), reach = f.radius * .95;
+          if (w > 0 && w < 1) {
+            const tilt = side * (.42 + (f.radius % 7) * .03), ux = Math.cos(tilt) * reach, uy = Math.sin(tilt) * reach, open = ease(w * 5);
+            this.lunaStreak(-ux, -uy, -ux + ux * 2 * open, -uy + uy * 2 * open, 15 * (1 - w) + 2, 1 - w * w, 1);
+            c.rotate(tilt + w * .3 * side); const s = f.radius * (.9 + 1.1 * ease(w)); this.lunaArt('shatter', s, s, 1 - w * w, .8);
+          }
+        }
+        break;
       }
       case 'windup': { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .9; c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.arc(x, y, f.radius * (1.3 - q), 0, TAU); c.stroke(); this.glowAt(col, x, y, 18 + q * 44, 1); break; }
       case 'scar': { c.translate(x, y); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .9 * (1 - q * .5); c.strokeStyle = col; c.lineWidth = 6; c.lineCap = 'round'; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(-14 * s, -16); c.lineTo(14 * s, 16); c.stroke(); } c.strokeStyle = '#fff2d8'; c.lineWidth = 2; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(-14 * s, -16); c.lineTo(14 * s, 16); c.stroke(); } break; }
@@ -885,21 +986,22 @@ export class Renderer {
       case 'eclipse': {
         const dark = g.timeStop > 0 ? 1 : fade; c.fillStyle = `rgba(16,8,32,${.45 * dark})`; c.fillRect(-20, -20, 490, h + 40);
         c.globalCompositeOperation = 'lighter'; c.translate(g.player.x, g.player.y); c.globalAlpha = dark;
-        c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 70, 0, TAU); c.stroke(); this.glowAt(col, 0, 0, 200, .4 * dark);
-        c.rotate(t * .2); for (let i = 0; i < 12; i++) { c.rotate(TAU / 12); c.fillRect(-1, -82, 2, 9); } break;
+        this.glowAt(col, 0, 0, 220, .35 * dark);
+        c.rotate(t * .2); const wide = 236 * (.8 + .2 * ease(f.age / .35)); this.lunaArt('eclipse', wide, wide, dark); break;
       }
       case 'slashline': {
-        const k = ease(clamp(f.age / .18, 0, 1)), ex = f.x1 + (f.x2 - f.x1) * k, ey = f.y1 + (f.y2 - f.y1) * k;
-        // A cut drawn in the stopped moment: violet blade light around a thin white edge.
-        c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; c.beginPath(); c.moveTo(f.x1, f.y1); c.lineTo(ex, ey);
-        c.globalAlpha = .35; c.strokeStyle = '#9a6bff'; c.lineWidth = 9; c.stroke();
-        c.globalAlpha = .95; c.strokeStyle = col; c.lineWidth = 2.4; c.stroke();
-        this.glowAt('#c7a4ff', ex, ey, 34, 1); this.glowAt('#ffffff', ex, ey, 12, 1); break;
+        // A cut drawn in the stopped moment: a blade light that stays in the air, waiting.
+        const k = ease(clamp(f.age / .18, 0, 1)), ex = f.x1 + (f.x2 - f.x1) * k, ey = f.y1 + (f.y2 - f.y1) * k, drawn = clamp(1 - (f.age - .18) / .25, 0, 1);
+        this.lunaStreak(f.x1, f.y1, ex, ey, 10 + drawn * 7, 1, .8);
+        if (drawn > 0) { c.globalCompositeOperation = 'lighter'; this.glowAt('#c7a4ff', ex, ey, 40, drawn); this.glowAt('#ffffff', ex, ey, 14, drawn); }
+        break;
       }
       case 'slashcut': {
-        const dx = f.x2 - f.x1, dy = f.y2 - f.y1, k = .15 * q; c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
-        c.globalAlpha = 1 - q; c.strokeStyle = '#c7a4ff'; c.lineWidth = 22 * (1 - q) + 2; c.beginPath(); c.moveTo(f.x1 - dx * k, f.y1 - dy * k); c.lineTo(f.x2 + dx * k, f.y2 + dy * k); c.stroke();
-        c.strokeStyle = '#ffffff'; c.lineWidth = 7 * (1 - q) + 1; c.stroke(); break;
+        // Time runs again: every waiting cut opens at once, then closes to a hair.
+        const dx = f.x2 - f.x1, dy = f.y2 - f.y1, k = .1 + .12 * ease(q), gone = 1 - q * q;
+        this.lunaStreak(f.x1 - dx * k, f.y1 - dy * k, f.x2 + dx * k, f.y2 + dy * k, 36 * (1 - ease(q)) + 4, gone, .9);
+        if (Math.round(f.x1) % 2) break; // about half the cuts throw shards: the rest would only pile up on the same spot
+        c.translate((f.x1 + f.x2) / 2, (f.y1 + f.y2) / 2); c.rotate(Math.atan2(dy, dx)); const s = 110 + 150 * ease(q); this.lunaArt('shatter', s, s, gone * .6); break;
       }
       case 'phoenix': {
         const band = g.bombState?.bandY ?? (f.y - q * (h + 200)), a = Math.min(1, (1 - q) * 3);

@@ -91,16 +91,16 @@ const WEAPONS = {
     const target = g.nearest(p.x, p.y - 60, 270);
     if (target && target.y < p.y + 30) {
       const tx = target.x, ty = target.y, close = Math.hypot(tx - p.x, ty - p.y) < 135;
-      g.effect('lunge', { x: p.x, y: p.y - 12, tx, ty, life: .24, color: '#c7a4ff' });
+      g.effect('lunge', { x: p.x, y: p.y - 12, tx, ty, life: .32, color: '#c7a4ff' });
       g.later(.06, () => {
         if (!live(g)) return;
         const cx = target.hp > 0 ? target.x : tx, cy = target.hp > 0 ? target.y : ty;
-        g.effect('slash', { x: cx, y: cy, radius: 62 + target.r, life: .26, color: '#d9c4ff', alternate: (ws.cut = (ws.cut || 0) + 1) % 2 });
+        g.effect('slash', { x: cx, y: cy, radius: 62 + target.r, life: .44, color: '#d9c4ff', cut: true, angle: Math.atan2(cx - p.x, p.y - cy), alternate: (ws.cut = (ws.cut || 0) + 1) % 2 });
         near(g, cx, cy, 62, e => g.damage(e, d * C.melee * (close ? 1.35 : 1), e.x, e.y, 'attack', { heavy: e === target, spark: '#e8dcff', push: 2 }));
         cutBullets(g, cx, cy, 80, '#cdb5ff'); g.hitStop(.025); g.shake(2.5); g.sfx('slash');
       });
     } else {
-      g.effect('slash', { x: p.x, y: p.y, radius: reach, life: .3, color: g.hero.color, alternate: (ws.cut = (ws.cut || 0) + 1) % 2 });
+      g.effect('slash', { x: p.x, y: p.y, radius: reach, life: .34, color: g.hero.color, alternate: (ws.cut = (ws.cut || 0) + 1) % 2 });
       for (const e of [...g.enemies]) if (e.hp > 0 && e.y < p.y + 20 && Math.hypot(e.x - p.x, e.y - p.y) < reach + e.r) g.damage(e, d * C.meleeGuard, e.x, e.y, 'attack', { heavy: true, spark: '#e8dcff' });
       g.sfx('slash');
     }
@@ -308,7 +308,7 @@ export function startHeroBomb(g, { paidWithLife = false } = {}) {
       bombTimer(g, 1.32, () => {
         g.hitStop(.12); g.shake(14); g.flashScreen('#ffffff', .7); g.sfx('slash', { big: true }); g.cancelBullets(true);
         for (const line of lines) {
-          g.effect('slashcut', { ...line, life: .3, color: '#ffffff' });
+          g.effect('slashcut', { ...line, life: .46, color: '#ffffff' });
           for (const e of everyone(g)) { const dx = line.x2 - line.x1, dy = line.y2 - line.y1, q = Math.max(0, Math.min(1, ((e.x - line.x1) * dx + (e.y - line.y1) * dy) / (dx * dx + dy * dy))); if (Math.hypot(e.x - line.x1 - dx * q, e.y - line.y1 - dy * q) < 26 + e.r) bombHit(g, e, spec.cut, '#e8dcff'); }
         }
       });

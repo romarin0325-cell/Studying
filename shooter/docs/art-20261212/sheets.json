@@ -1,0 +1,92 @@
+{
+  "slash": {
+    "sheet": "luna-fx",
+    "cell": 0,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 346887,
+      "sha256": "846ccacfd20802f123a92cba9d0d56cdad1c8b0cf0cfa449f2104a1ba0c6fae9"
+    }
+  },
+  "streak": {
+    "sheet": "luna-fx",
+    "cell": 1,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 141881,
+      "sha256": "65b8b0d6dedde1119f9dc0e24e9106247c8e89591271261f73091298444e5c9b"
+    }
+  },
+  "moon": {
+    "sheet": "luna-fx",
+    "cell": 2,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 276650,
+      "sha256": "083ffe9308da8693955f2004588d09dfa89bec2e0c7f58daf0b691407909bee5"
+    }
+  },
+  "shatter": {
+    "sheet": "luna-fx",
+    "cell": 3,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 156185,
+      "sha256": "9641eca99056fe03eb9808cfaa6457429bcea77b7e4fb4bb2be2807e120fc203"
+    }
+  },
+  "luna-fx": {
+    "file": "assets/luna-fx.png",
+    "bytes": 1057301,
+    "sha256": "646dd1050ccaaa582bfa33bdae0eddd4cd93cde7988279cb7bf7b1672eeb1a02"
+  },
+  "knife": {
+    "sheet": "hero-fx",
+    "cell": 0,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 172272,
+      "sha256": "d970c33eed9cf198e859fb74ea9a66feeaa42cf76724144fa57ab903c4455472"
+    }
+  },
+  "sunflare": {
+    "sheet": "hero-fx",
+    "cell": 1,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 918432,
+      "sha256": "a4fa1b12283916516bb754d3634a212daef9ffcb157590faf7f9a18a5e05f946"
+    }
+  },
+  "shadowburst": {
+    "sheet": "hero-fx",
+    "cell": 2,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 514050,
+      "sha256": "5960591b8474ba07aa2163d5dff4db3413343b92828f250c8fa075ac3afb4950"
+    }
+  },
+  "eclipse": {
+    "sheet": "hero-fx",
+    "cell": 3,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 853335,
+      "sha256": "cae0cad594a9e7cf97aab29ffd64b6b4fb37e8b81b1bbc7d83b020b3e9b79f92"
+    }
+  },
+  "hero-fx": {
+    "file": "assets/hero-fx.png",
+    "bytes": 2732862,
+    "sha256": "2ec1843d386f3cfed34d9c1d421959cc8170bab350295e3f7777b205426180f3"
+  }
+}
