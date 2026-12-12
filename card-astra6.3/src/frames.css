@@ -1,0 +1,89 @@
+:root{--foil:url(@frame.svg);--impact:url(@impact.webp)}
+#cover-deck{position:relative;flex:1;width:100%;display:grid;place-items:center;isolation:isolate;min-height:0;margin:calc(68px + env(safe-area-inset-top)) 0 8dvh;container-type:size}
+.orrery{position:absolute;aspect-ratio:1;width:112%;border:1px solid #fff6;border-radius:50%;outline:1px dashed #ffe380a8;outline-offset:-14px;box-shadow:0 0 40px #aadfff4f,inset 0 0 26px #fff3;animation:orbit 80s infinite linear}
+.orrery:before,.orrery:after{position:absolute;content:"";inset:14%;transform:rotate(45deg);border:1px solid #ffe6a0a3;box-shadow:0 0 9px #fff4}
+.orrery:after{transform:rotate(75deg)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.cover-card{width:min(52cqw,54cqh);aspect-ratio:3/5;position:absolute;transform-origin:center bottom;animation:arrive-card .46s ease-out;box-shadow:0 12px 22px #00103891;border-radius:6% / 4%}
+.cover-card:nth-of-type(1){transform:translate(-34%,1%) rotate(-17deg) scale(.84)}
+.cover-card:nth-of-type(3){transform:translate(34%,1%) rotate(17deg) scale(.84)}
+.cover-card:nth-of-type(2){z-index:1;animation:arrive-card .4s ease-out,hover-card 5s .5s ease-in-out infinite}
+.cover-card .portrait{width:100%;height:100%;background:#132657;border-radius:5.5% / 3.4%;box-shadow:0 0 2px 1px #ffeab5}
+.cover-card img[data-fallback=true]{background:radial-gradient(ellipse,#28458080,#0d2049),var(--lake) center/cover;filter:brightness(1.25)}
+@keyframes arrive-card{from{opacity:0;translate:0 18px}}
+@keyframes hover-card{50%{translate:0 -5px}}
+.title-lockup{z-index:1}
+.fx-canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;z-index:5}
+.visual-stage,.pulls{isolation:isolate;position:relative;overflow:hidden}
+.astra .damage{z-index:6}
+.astra .portrait img{object-fit:contain;display:block}
+.astra :is(.battle-actor,.cover-card,#modal-card,#gacha-result,.party-card,.card-item,.reward-card-preview) .portrait:after{
+  content:"";position:absolute;inset:0;background:var(--foil) center/contain no-repeat;pointer-events:none
+}
+.astra :is(.card-item,.party-card):not(.empty) .portrait{background:linear-gradient(135deg,#0f1d34,#1d2a49);width:100%}
+.astra #modal-card .modal-scroll>.portrait{border:none;width:min(42vw,142px)!important;height:auto!important;aspect-ratio:3/5}
+.pin{display:block;margin:8px auto;color:var(--bright);font-size:14px;min-height:36px;border:1px solid var(--line);padding:0 16px;border-radius:20px}
+#next-enemy-preview .portrait{position:relative}
+#next-enemy-preview .portrait:after{content:"";position:absolute;inset:0;background:var(--foil) center/contain no-repeat}
+#next-enemy-preview img[data-fallback=true]{animation:none;background:none}
+#next-enemy-preview .portrait:has(img[data-fallback=true]){background:linear-gradient(90deg,transparent 20%,#102649 20% 80%,transparent);border-radius:8px}
+#next-enemy-preview .portrait{width:auto;aspect-ratio:3/5;margin-right:7%;background:#132353}
+.astra .battle-actor .portrait img[data-fallback=true]{animation:none;background:linear-gradient(90deg,#1326508c,#122654d1);border-radius:8px}
+#mode-list img{object-fit:contain}
+.astra .battle-actor .portrait{align-self:center;max-width:100%}
+.astra .battle-actor .portrait img:not([data-fallback]){border-radius:0}
+.astra .battle-actor .portrait img{object-fit:contain}
+.astra .battle-actor .portrait:after{filter:drop-shadow(0 1px 3px #081431)}
+#battle-controls .estimate{font:700 16px BC;letter-spacing:0;color:var(--type)}
+#battle-controls .effect{min-width:0}
+#battle-controls .effect.finish{color:var(--gold);font-weight:750}
+#battle-controls .skill-btn .power{white-space:nowrap}
+@media(max-height:680px){#cover-deck{margin-bottom:6dvh}}
+@media(max-height:470px){#cover-deck{margin:48px auto 14px}.title-utilities button{gap:2px}}
+
+body:not([data-screen=menu]) #quick-save{display:none}
+#quick-save{width:55px;gap:4px;color:var(--gold);font-size:13px}
+#quick-save svg{width:17px}
+@media(max-width:355px){.header-tools button{width:36px}.brand{font-size:14px}}
+.astra .deck-slot .portrait:after{content:"";position:absolute;inset:0;background:var(--foil) center/contain no-repeat;pointer-events:none}
+.deck-slot .portrait{position:relative}
+.astra .damage{color:#fff9ec;paint-order:stroke fill;-webkit-text-stroke:4px #201935;text-shadow:0 3px 4px #23152e}
+.astra .damage.critical{color:#ffdb76}
+#battle-controls .skill-btn .estimate{font-size:clamp(13px,3.8vw,17px)}
+@media(max-width:365px){#battle-controls .skill-btn{padding-inline:6px}#battle-controls .power{gap:3px}#battle-controls .power svg{width:12px}}
+body:not([data-screen=battle]) #pace{display:none}
+#pace{border:1px solid var(--line);border-radius:7px;height:32px;color:var(--gold);font-size:16px;margin-right:4px}
+#pace[aria-pressed=true]{background:var(--gold);color:var(--night)}
+#screen-battle{position:relative}
+#projection{position:absolute;pointer-events:none;left:var(--edge);right:var(--edge);bottom:calc(clamp(150px,22.6dvh,235px) + max(21px,env(safe-area-inset-bottom)));background:#0e1e3bf7;box-shadow:0 6px 22px #05102399;border:1px solid #95d4ff9a;border-radius:10px;z-index:7;padding:14px;font-size:14px}
+#projection b{display:block;color:var(--gold);margin-bottom:5px}
+#team .swap-label{color:var(--gold);font-size:12px;font-weight:700}
+.route .secondary.compact{padding:0 10px;min-width:48px}
+.orders small,.deck-help{font-size:12px;color:var(--sub)}
+.deck-help{display:flex;justify-content:space-between;padding-bottom:8px}
+.astra .advantage{color:#85f7d7;font-weight:700}
+.skill-btn,.card-item,.card-item *{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+@media(max-width:359px){.orders small{font-size:11px}.route>div{gap:7px}#team img{width:27px;height:27px}}
+.astra .survivors{display:flex;justify-content:center;align-items:center;gap:8px;isolation:isolate;position:relative;overflow:hidden;padding:10px 0}
+.astra .survivors .portrait{width:auto;height:clamp(100px,18dvh,186px);aspect-ratio:3/5;border-radius:6px;animation:arrive-card .55s ease-out}
+.survivors .portrait:after{content:"";position:absolute;inset:0;background:var(--foil) center/contain no-repeat;pointer-events:none}
+.survivors .lost{filter:grayscale(1) brightness(.67)}
+.astra #modal-info[data-outcome] .modal-content{background:linear-gradient(#06153561,var(--night) 55%),var(--lake) center top/cover}
+.astra #modal-info[data-outcome] h3{margin-bottom:0;padding-top:6px}
+.bonus-choice{width:100%;margin-top:14px;min-height:60px;flex-direction:column;gap:0}
+.bonus-choice small{font-size:13px;font-weight:600}
+.astra #modal-info[data-outcome] .modal-content:has(.bonus-choice)>button{color:var(--paper)!important;background:var(--panel)!important}
+.signature{position:absolute;z-index:4;left:0;right:0;bottom:calc(clamp(150px,22.6dvh,235px) + 55px + env(safe-area-inset-bottom));height:clamp(64px,12dvh,120px);pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;isolation:isolate;border-block:1px solid #ffdd954f;background:linear-gradient(102deg,#192b4a,#1d6392 38%,#12284c 38%,#112448);animation:rush .61s ease both}
+.signature img{width:47%;height:100%;object-fit:cover;object-position:center 21%;position:absolute;left:0;z-index:-1;mask-image:linear-gradient(110deg,black 65%,transparent 93%);animation:close-in .65s ease-out both}
+.signature b{font-size:clamp(18px,5.3vw,24px);font-style:italic;color:#fff0b7;padding-right:6%;text-shadow:0 2px 9px #000;max-width:65%;line-height:1.1}
+@keyframes rush{0%{clip-path:inset(0 100% 0 0)}20%,77%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes close-in{from{transform:translateX(-30%) scale(1.25)}to{transform:none}}
+[data-grade=normal] .portrait:after{filter:grayscale(.98)}
+[data-grade=rare] .portrait:after{filter:hue-rotate(163deg)}
+[data-grade=epic] .portrait:after{filter:hue-rotate(228deg)}
+[data-grade=transcendence] .portrait:after{filter:hue-rotate(99deg) brightness(1.16)}
+.astra :is(#music-previous,#music-next,#music-play-toggle){font-size:0!important}
+.astra :is(#music-previous,#music-next,#music-play-toggle):before{content:"";width:16px;height:17px;background:currentColor;display:block;margin:auto;clip-path:polygon(6% 0,94% 50%,6% 100%)}
+.astra #music-play-toggle[aria-label="일시정지"]:before{clip-path:polygon(8% 0,38% 0,38% 100%,62% 100%,62% 0,92% 0,92% 100%,8% 100%)}
+.astra :is(#music-previous,#music-next):before{clip-path:polygon(0 0,80% 48%,80% 0,100% 0,100% 100%,80% 100%,80% 52%,0 100%)}
+.astra #music-previous:before{transform:scaleX(-1)}

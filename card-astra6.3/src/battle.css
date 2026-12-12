@@ -1,0 +1,78 @@
+#screen-battle{--field:var(--lake);padding:0 0 max(11px,env(safe-area-inset-bottom));gap:0}
+#screen-battle[data-area="1"]{--field:var(--study)}
+#screen-battle[data-area="2"]{--field:var(--day)}
+.battle-header{border-radius:0;background:#040d231f;flex:none;min-height:40px;padding:0 var(--edge)}
+.battle-header .eyebrow{font-size:17px;letter-spacing:.06em}
+.field-buffs{height:36px;line-height:36px;color:var(--sub);font-size:13px}
+.battle-artifact-btn{border:1px solid var(--line);color:var(--bright);background:var(--panel);font-size:13px;min-height:34px}
+.astra .visual-stage{
+  min-height:222px;flex:1 1 auto;max-height:none;margin:0;border:none;border-radius:0;overflow:visible;
+  background:linear-gradient(0deg,var(--night) 0%,#0a1532dd 23%,transparent 52%,#0c153324 69%,#0b1739b8),var(--field) center/cover;
+  align-items:stretch;padding:10px var(--edge) 0;justify-content:space-between;gap:6px
+}
+.astra .battle-actor{min-width:0;width:43%;justify-content:flex-start;align-items:stretch;color:white;--health:#6ff1be}
+.battle-actor.enemy{--health:#ff9a9c}
+.battle-actor small{font:700 13px BC;letter-spacing:.16em;color:var(--health)}
+.battle-actor strong{font-weight:780;font-size:clamp(15px,4.25vw,21px);line-height:1.2;text-shadow:0 2px 6px #070e2d}
+.astra .battle-actor .portrait{min-height:50px;height:0;flex:1;width:100%;aspect-ratio:auto;overflow:visible;border:0;background:transparent;box-shadow:none;margin:5px 0}
+.astra .battle-actor .portrait img{filter:drop-shadow(0 5px 6px #101633b3);padding:0}
+.astra .battle-actor .portrait img[data-fallback=true]{animation:breathe 3.3s ease-in-out infinite}
+.astra .battle-actor .portrait img:not([data-fallback]){border-radius:10px}
+@keyframes breathe{50%{transform:translateY(-4px)}}
+.battle-versus{display:grid;align-self:center;place-items:center;margin-bottom:14%;font:italic 700 24px BC;color:#ffe7ad;text-shadow:0 1px 4px #10204f}
+.battle-versus svg{position:absolute;width:45px;height:53px;opacity:.46;stroke-width:.9}
+.vitals,.mana{color:var(--paper);font:700 16px/1.2 BC;letter-spacing:.03em;margin-top:3px}
+.mana{font-size:14px;color:var(--bright)}
+.actor-hp-bar,.actor-mp-bar{height:7px;margin-top:3px;border-radius:2px;background:#ceddff38}
+.actor-mp-bar{height:4px}
+.actor-hp-fill{background:var(--health);transition:width .26s}
+.actor-mp-fill{background:#79ceff}
+.enemy .actor-hp-bar{margin-bottom:27px}
+.astra .actor-buffs{font-size:11px;line-height:17px;height:36px;margin-top:5px;display:flex;justify-content:center;align-content:flex-start;overflow:auto;flex-wrap:wrap;gap:2px}
+.status-badge{color:#a4ffdf;background:#174c54;border-radius:4px;padding:0 4px}
+.status-negative{color:#ffb8bf;background:#562742}
+.tactical,.orders{margin:0 var(--edge);flex:none}
+.tactical{height:48px;border-top:1px solid var(--line)}
+#team{display:flex;gap:5px;align-items:center;height:100%}
+#team img{width:34px;height:34px;object-fit:cover;object-position:center 22%;background:var(--panel);border-radius:50%;border:1px solid var(--line);padding:2px}
+#team img.lead{border-color:var(--gold);background:#a77435}
+#team img.fallen{filter:grayscale(1);opacity:.5}
+#intent{font-size:13px;color:var(--gold);height:100%;line-height:1.1}
+#intent.soon{color:#ff9797}
+#battle-log{flex:none;height:clamp(68px,12dvh,135px);background:#020a213b;border:1px solid var(--line);border-radius:8px;margin:0 var(--edge);padding:8px 12px;overflow:auto;font-size:13px;line-height:1.5;user-select:text}
+.log-line{border:0;margin:0;color:var(--sub)}
+.log-line:last-child{color:var(--paper)}
+.log-dmg{color:#ffa4ae;font-weight:750}.log-heal{color:#88f7ca}
+.orders button{min-height:42px;color:var(--bright);font-size:13px}
+.orders button:after{content:'  〉';font-size:11px}
+#battle-controls{height:clamp(150px,22.6dvh,235px);flex:none;margin:0 var(--edge);gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr}
+#battle-controls .skill-btn{
+  --type:#ffbb94;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:4px;overflow:hidden;position:relative;text-align:left;
+  padding:6px 11px;color:var(--paper);background:linear-gradient(125deg,color-mix(in srgb,var(--type) 11%,var(--panel)),var(--panel) 90%);
+  border:1px solid var(--line);border-left:3px solid var(--type);border-radius:9px
+}
+#battle-controls .skill-btn.mag{--type:#95d4ff}
+#battle-controls .skill-btn.sup{--type:#80f1c9}
+.skill-btn .power,.skill-cost{font-size:12px;color:var(--type);display:flex;align-items:center;gap:5px}
+.skill-btn .power svg{width:16px;height:16px;stroke-width:2}
+.skill-btn .skill-name,.skill-btn .effect{grid-column:1/-1;line-height:1.16}
+.skill-btn .skill-name{font-size:clamp(14px,4.3vw,19px);font-weight:800;letter-spacing:-.04em}
+.skill-btn .effect{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.skill-btn .skill-cost{grid-area:1/2;color:var(--paper);font-weight:700}
+.damage{position:absolute;left:0;right:0;top:27%;z-index:1;text-shadow:0 3px 4px #25181f,0 0 1px black;color:#fff;font:italic 700 37px BC;animation:pop .68s forwards;pointer-events:none}
+.damage.critical{color:var(--gold);font-size:42px}
+@keyframes pop{0%{transform:scale(1.6);opacity:.3}18%{transform:translateY(-8px)}65%{opacity:1}100%{transform:translateY(-56px);opacity:0}}
+#modal-info[data-outcome] .modal-content{background:linear-gradient(#08163173,var(--night) 70%),var(--lake) center/cover}
+#modal-info[data-outcome] h3{font-size:28px;color:var(--gold)!important;padding:22px 0 10px}
+.result-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-around;padding:12px 6px;background:#091534a8;border-radius:8px;margin:6px 0 12px;font-size:14px}
+.result-stats :last-child{color:var(--gold)}
+@media(max-height:725px){
+  .battle-header{min-height:34px}.astra .visual-stage{min-height:206px;padding-top:5px}
+  .astra .battle-actor .portrait{margin:2px 0}.astra .battle-actor small{display:none}.vitals{font-size:14px}
+  .tactical{height:40px}.orders button{min-height:36px}#battle-log{height:64px;padding:4px 8px}
+  #battle-controls .skill-btn{padding:5px 8px;gap:3px}
+}
+@media(max-height:590px){
+  body[data-screen=battle] .astra-header{display:none}
+  #battle-log{height:48px}#battle-controls{height:140px}
+}

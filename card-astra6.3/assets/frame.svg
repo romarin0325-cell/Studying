@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 300" fill="none">
+ <defs>
+  <linearGradient id="foil" x2=".42" y2="1">
+    <stop stop-color="#fff3bd"/><stop offset=".14" stop-color="#dbac59"/><stop offset=".27" stop-color="#fff7d9"/><stop offset=".45" stop-color="#946537"/><stop offset=".69" stop-color="#ffe2a5"/><stop offset=".82" stop-color="#ba813e"/><stop offset="1" stop-color="#fff4ca"/>
+  </linearGradient>
+  <g id="edge" stroke="url(#foil)" stroke-linejoin="round">
+   <path fill="#172345" stroke-width="1.6" d="M1 55V10Q1 1 10 1H60C34 4 30 12 17 12L12 17C12 30 4 34 1 55Z"/>
+   <path fill="url(#foil)" stroke="none" d="M3 34Q11 19 8 14L3 11Q15 11 11 3L15 8Q22 10 34 3L16 15 3 34Z"/>
+   <path d="M6 42V29L29 6H57M1 78l2-12 2 12-2 11Z"/>
+   <path fill="#fff" d="m12 5 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+  </g>
+  <g id="crown">
+   <path fill="#162347" stroke="url(#foil)" stroke-width="1.3" d="M48 1h84Q99 4 90 16Q81 4 48 1Z"/>
+   <path fill="#91dcff" stroke="#ffedc6" stroke-width="1" d="M90 2l4 4-4 6-4-6Z"/>
+   <path fill="#ffeec5" d="m80 4 2 2-2 2-2-2zm20 0 2 2-2 2-2-2z"/>
+  </g>
+ </defs>
+ <rect x="1.5" y="1.5" width="177" height="297" rx="9" stroke="#101b3a" stroke-width="3"/>
+ <rect x="1.5" y="1.5" width="177" height="297" rx="9" stroke="url(#foil)" stroke-width="2"/>
+ <path stroke="url(#foil)" d="M5 26 26 5h128l21 21v248l-21 21H26L5 274Z"/>
+ <use href="#edge"/><use href="#edge" transform="translate(180) scale(-1 1)"/>
+ <use href="#edge" transform="translate(0 300) scale(1 -1)"/><use href="#edge" transform="translate(180 300) scale(-1)"/>
+ <use href="#crown"/><use href="#crown" transform="translate(0 300) scale(1 -1)"/>
+</svg>
