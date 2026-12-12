@@ -1,0 +1,34 @@
+#today{position:absolute;left:15px;top:calc(16px + env(safe-area-inset-top));border:1px solid #ffe9ad99;border-radius:30px;color:#ffe7aa;background:#0c214bbc;backdrop-filter:blur(6px);padding:0 14px;display:flex;align-items:center;gap:7px;height:40px;font-size:14px;z-index:3}
+#today svg{width:18px}
+body[data-screen=title] .astra-header{pointer-events:none}
+body[data-screen=title] .header-tools button{pointer-events:auto}
+#modal-expedition .modal-content{padding:0 0 12px;overflow:hidden}
+.landscape{height:clamp(120px,22dvh,230px);background:linear-gradient(0deg,var(--night),transparent 40%),linear-gradient(90deg,#122e64dd,transparent),var(--day) 61% center/cover;text-align:left;padding:18px;display:flex;flex-direction:column;justify-content:center;flex-shrink:0}
+.landscape h2{font-size:26px;margin:6px 0;text-shadow:0 2px 10px #121e38}
+#exp-best{font-size:13px;text-shadow:1px 2px 5px black}
+#exp-body{overflow:auto;padding:0 15px;min-height:0}
+#exp-body h3{font-size:19px}
+#exp-body p{color:var(--sub);font-size:13px;margin:6px 0 12px}
+#exp-body .primary{width:100%;font-size:17px}
+#exp-body .gift{display:grid;grid-template-columns:28px auto;align-items:center;width:100%;margin:8px 0;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:14px 11px;gap:4px;text-align:left}
+.gift small{font-size:13px;color:var(--sub);font-weight:500}
+.gift svg{color:var(--gold);grid-row:1/3}
+.perks{font-size:14px;color:var(--gold);min-height:36px}
+#modal-expedition .modal-content>button{margin:8px 15px 0}
+.exp-trail{display:flex;justify-content:space-between;align-items:center;margin:6px 0 18px;background:linear-gradient(var(--line),var(--line)) center/98% 1px no-repeat}
+.exp-trail span{display:grid;place-items:center;background:var(--night);border:1px solid var(--line);width:30px;height:30px;border-radius:50%;font:700 16px BC;color:var(--sub)}
+.exp-trail .now,.exp-trail .done{color:var(--gold);border-color:currentColor}
+.exp-trail .now{background:var(--gold);color:#182443}
+.exp-trail svg{width:18px;fill:currentColor}
+@media(max-height:700px){.landscape{height:114px}#exp-body .gift{padding:9px}#exp-body .card-item .portrait{height:100px}}
+body[data-expedition] .brand:after{content:"원정";font:700 13px DW;color:var(--gold);letter-spacing:0;margin-left:4px}
+#mode-desc{white-space:pre-line}
+#astra-party.waiting .party-card{border-style:solid;border-color:#ead8a969;background:linear-gradient(155deg,#1f4072,#14284d 50%,#2f5280);box-shadow:inset 0 0 0 4px #11264a,inset 0 0 0 5px #ffde893f}
+#astra-party.waiting .party-card:before,#astra-party.waiting .party-card:after{content:"";position:absolute;left:19%;right:19%;aspect-ratio:1;top:50%;transform:translateY(-50%) rotate(45deg);border:1px solid #f5d79a9c}
+#astra-party.waiting .party-card:after{border-radius:50%;transform:translateY(-50%) scale(.9);outline:1px solid #f5d79a6e;outline-offset:6px}
+#astra-party.waiting .party-card>strong,#astra-party.waiting .party-card>small{display:none}
+#astra-party.waiting .party-position{background:none;color:#ffeba4;top:auto;bottom:8%;left:0;width:100%;letter-spacing:.18em;padding:0}
+#astra-party.waiting .portrait svg{color:#ffe5a3;width:32%;height:auto;fill:#ffde8f;opacity:.95;transform:none}
+#astra-party.waiting .portrait{position:static}
+#astra-party.waiting .portrait:after{content:"✦";font-size:12px;color:#ffe7b3;position:absolute;top:7%}
+@media(max-height:700px){#astra-party.waiting .party-position{bottom:6%}#astra-party.waiting .portrait:after{top:5%}}

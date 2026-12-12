@@ -1,0 +1,113 @@
+/* The top panorama grows with spare vertical room. Controls stay together. */
+#screen-menu{padding:0;--gap:clamp(8px,1.6dvh,18px)}
+.panorama{flex:1 0 146px;display:flex;flex-direction:column;position:relative;padding:10px var(--edge) 15px;background:linear-gradient(0deg,var(--night),transparent 32%),linear-gradient(90deg,#0b255ecc,transparent 83%),var(--day) 62% center/cover}
+.mode-strip{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;letter-spacing:.04em}
+.mode-strip button{border:1px solid #fffa;background:#10213f96;display:flex;gap:6px;align-items:center;padding:0 10px;height:34px;border-radius:6px;font-size:13px}
+.mode-strip svg,.tickets svg,.launch button:first-child svg{width:18px}
+#next-enemy-preview{display:flex;align-items:center;justify-content:space-between;text-align:left;flex:1;min-height:0;text-shadow:0 2px 10px #030d31}
+#next-enemy-preview>span:first-child{width:57%}
+#next-enemy-preview small,#astra-stage{font:700 clamp(22px,3.8dvh,42px)/1 BC;letter-spacing:.025em}
+#astra-stage{margin-left:7px;color:var(--gold)}
+#next-enemy-text{display:block;font-size:clamp(21px,3.35dvh,32px);letter-spacing:-.045em;line-height:1.13;margin:5px 0}
+#enemy-hint{font-style:normal;font-size:14px;color:#e0f4ff}
+#next-enemy-preview .portrait{width:40%;height:clamp(88px,16dvh,180px);border:0;background:none;box-shadow:none;overflow:visible}
+#next-enemy-preview img[data-fallback=true]{animation:float 3.8s ease-in-out infinite;filter:drop-shadow(0 5px 4px #122043b5)}
+@keyframes float{50%{transform:translateY(-6px)}}
+.trail{display:flex;gap:6px;margin:8px 0 0}
+.trail i{flex:1;height:3px;border-radius:3px;background:#ebf5ff50}
+.trail .behind{background:var(--bright)}
+.trail .now{background:var(--gold);box-shadow:0 0 10px #ffc364;position:relative}
+.trail .now:after{content:"";position:absolute;width:9px;height:9px;transform:rotate(45deg);top:-3px;left:40%;background:var(--gold)}
+.dock{padding:0 var(--edge) var(--gap);flex:none}
+.dock h2{font-size:18px}
+.party-head,.tickets{min-height:38px;margin-bottom:4px}
+.party-head button{height:38px;font-size:14px;color:var(--bright)}
+#astra-party,.deck-formation,.pulls{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.portrait{position:relative;border:0;box-shadow:none;margin:0;background:#122141}
+[data-grade]{--rarity:#c2d2f0}
+[data-grade=legend]{--rarity:#ffc65d}
+[data-grade=rare]{--rarity:#78d4ff}
+[data-grade=epic]{--rarity:#deb0ff}
+[data-grade=event],[data-grade=special]{--rarity:#ffb4c7}
+[data-grade=transcendence]{--rarity:#8dffe6}
+.party-card,.astra button.card-item,.deck-slot{
+  min-width:0;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;background:var(--panel);color:var(--paper);
+  border:1px solid color-mix(in srgb,var(--rarity,var(--sub)) 65%,var(--night));border-radius:10px;padding:0;box-shadow:0 3px 10px #050b242b;animation:none;
+}
+.party-card{height:clamp(156px,25.5dvh,285px)}
+.party-card.empty{border:1px dashed #d1dcff66;background:linear-gradient(165deg,var(--panel),#97beff08)}
+.party-card .portrait,.deck-slot .portrait,.card-item .portrait{border-radius:0;min-height:0;flex:1;aspect-ratio:auto;width:100%;border:0}
+.empty .portrait{color:var(--sub);background:none}
+.empty .portrait svg{width:32px;height:32px;opacity:.74;transform:rotate(12deg)}
+.party-position,.rarity{position:absolute;top:0;left:0;border-radius:0 0 7px 0;padding:2px 7px;font-size:11px;z-index:1;background:var(--rarity,#2c456b);color:var(--night);font-weight:800}
+.empty .party-position{color:var(--sub)}
+.party-card strong,.card-name,.deck-slot strong{font-size:clamp(12px,3.55vw,16px);line-height:1.12;margin-top:8px;padding:0 2px;font-weight:750;letter-spacing:-.045em}
+.party-card small,.card-meta{font-size:12px;color:var(--sub);font-weight:500;margin:3px 0 7px}
+#astra-party-note{display:none}
+.tickets{margin-top:var(--gap)}
+.tickets div{display:flex;align-items:center;gap:4px;color:var(--gold);font-size:14px}
+#ui-tickets{font:700 22px BC}
+#menu-gacha-area,#menu-chaos-area,.launch{gap:8px}
+.dock :is(#menu-gacha-area,#menu-draft-area,#menu-chaos-area) button,.launch button:first-child{flex:1;width:100%;border:1px solid var(--line);background:var(--panel);border-radius:9px;min-height:clamp(49px,7dvh,68px);font-size:15px}
+.dock #menu-gacha-area #pack{border-color:var(--bright);color:var(--bright)}
+#menu-gacha-area small{display:block;color:var(--sub);font-size:11px;font-weight:500}
+.launch{margin-top:calc(var(--gap) + 4px);display:flex}
+.launch button:first-child{display:flex;gap:5px;justify-content:center;align-items:center;max-width:27%;color:var(--bright)}
+#astra-depart{flex:1;min-width:0;font-size:19px;gap:8px;padding:0 14px}
+#astra-depart svg:last-child{margin-left:auto}
+#astra-depart svg:first-child{margin-left:auto}
+#astra-depart-help{margin:9px 0 0;color:var(--sub);text-align:center;font-size:12px}
+@media(max-height:720px){
+  #screen-menu{--gap:6px}.panorama{padding-top:4px;padding-bottom:9px;flex-basis:132px}
+  #next-enemy-preview .portrait{height:84px}.party-card{height:23dvh}.party-head,.tickets{min-height:30px;margin-bottom:2px}
+  #astra-depart-help{margin:6px 0 0}.dock h2{font-size:16px}.party-head button{height:32px}
+}
+@media(max-height:610px){.party-card{height:126px}#astra-depart-help{display:none}.panorama{flex-basis:112px}}
+/* Card library and formation */
+.page-heading{min-height:clamp(64px,9dvh,84px);flex:none}
+.page-heading h1{font-size:22px}
+.page-heading small{font-size:13px;color:var(--sub);letter-spacing:0}
+.collection-toolbar{display:flex;gap:6px;margin:4px 0 14px}
+.collection-toolbar button{flex:none;font-size:13px;padding:0 8px}
+.search-field{display:flex;background:#0003;min-width:0;border:1px solid var(--line);border-radius:9px;align-items:center;gap:5px;padding:0 7px;color:var(--sub)}
+.search-field svg{width:17px}
+.search-field input{min-width:0;width:100%;font-size:16px;background:none;border:none;color:var(--paper);height:40px}
+.search-field input::placeholder{font-size:13px;color:var(--sub)}
+.astra :is(#deck-card-list,#collection-grid,#card-pool-grid,.pulls){grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0 1px 12px;grid-auto-rows:max-content;min-height:0}
+:is(#deck-card-list,#collection-grid,#card-pool-grid,.pulls) .card-item .portrait{width:100%;height:clamp(92px,18dvh,202px);flex:none}
+.card-item .card-name{color:var(--paper)}
+.card-meta{display:flex;justify-content:space-around;align-items:center;margin-top:auto;padding-top:4px}
+.card-item.unowned .card-meta{color:var(--sub)}
+.card-item[data-used=yes]{border-color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+.card-item[data-used=yes] .card-meta{color:var(--gold)}
+.empty-message{margin:auto 0;text-align:center;color:var(--sub);padding:16px}
+.empty-action{grid-column:1/-1}
+.deck-slot{height:clamp(92px,17.8dvh,180px);margin:0;border:1px solid var(--line)!important}
+.deck-slot[aria-pressed=true]{border-color:var(--gold)!important;outline:2px solid var(--gold);outline-offset:1px}
+.deck-slot[aria-pressed=true] .slot-text{background:var(--gold);color:var(--night)}
+.deck-slot .portrait{background-color:var(--panel)}
+.slot-text{display:grid;padding:4px 0 6px}
+.slot-text small{font-size:11px}
+.slot-text strong{margin:1px 0 0}
+.tools{min-height:48px;flex:none;font-size:13px;color:var(--sub)}
+.tools button{font-size:14px;color:var(--bright);min-height:40px}
+@media(max-height:705px){
+  .deck-heading{min-height:55px}.deck-slot{height:14.5dvh}
+  .tools{min-height:41px}
+  #deck-card-list .card-item .portrait{height:calc(26dvh - 70px)}
+}
+#screen-study{padding:0}
+.study-banner{background:linear-gradient(0deg,var(--night),transparent 52%),linear-gradient(70deg,#111c39c4,transparent),var(--study) center/cover;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--edge);min-height:145px}
+.study-banner h1{font-size:34px;margin:3px 0}
+.study-banner p:last-child{color:var(--sub)}
+.study-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:var(--edge);margin-top:4px}
+.study-grid button{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:space-between;background:var(--panel);border:1px solid var(--line);gap:10px;border-radius:12px;padding:clamp(12px,2.25dvh,24px) 14px;min-height:clamp(100px,16.6dvh,170px);font-size:18px}
+.study-grid button svg{color:var(--gold);width:26px;height:26px}
+.study-grid button small{display:block;font-size:13px;margin-top:4px;font-weight:500;color:var(--sub)}
+.study-grid button.study-main{flex-direction:row;grid-column:1/-1;align-items:center;min-height:70px;background:linear-gradient(95deg,#f5edcd,#ffe5b5);color:#182843}
+.study-main span{margin-right:auto}.study-grid .study-main :is(svg,small){color:#415272}
+@media(max-width:360px){.deck-heading .compact{padding:0 9px}.study-grid button{padding:12px}.page-heading h1{font-size:19px}.study-grid button small{font-size:12px}}
+.dock #menu-gacha-area #cc-chain-gacha{margin:0;padding:0;font-size:15px}
+.dock #menu-gacha-area button{padding:0 2px}
+.deck-slot.filled{background:var(--panel)}
+@media(max-width:375px){.dock #menu-gacha-area button,.dock #menu-gacha-area #cc-chain-gacha{font-size:14px}}

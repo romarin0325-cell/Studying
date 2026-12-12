@@ -1,0 +1,8 @@
+{
+  "name": "dreamweaver-astra63",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/catalog.mjs && node tests/play.mjs && node tests/transfer.mjs && node tests/shared.mjs"
+  }
+}
