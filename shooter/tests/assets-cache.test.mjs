@@ -10,8 +10,8 @@ import { prepareAssets } from '../prepare-assets.mjs';
 test('committed WebP cache matches its sources and processor without invoking image preprocessing', async () => {
   const report = await prepareAssets({ requireCache: true });
   assert.equal(report.cache.hit, true, 'run npm run build --prefix shooter and commit generated-assets after changing source art or preprocessing');
-  assert.equal(report.output.fileCount, 133);
-  assert.equal(report.output.files.length, 133);
+  assert.equal(report.output.fileCount, 141);
+  assert.equal(report.output.files.length, 141);
   assert.ok(report.output.files.every(file => file.file.endsWith('.webp') && typeof file.sha256 === 'string'));
 });
 
@@ -41,7 +41,7 @@ test('fresh LF and CRLF SVG checkouts reuse the committed cache without image pr
       await fs.writeFile(svg,text);
       const checked=await prepareCheckout({requireCache:true});
       assert.equal(checked.cache.hit,true,`${format} checkout must reuse the cache`);
-      assert.equal(checked.output.fileCount,133);
+      assert.equal(checked.output.fileCount,141);
       assert.deepEqual(await fs.readFile(path.join(sandbox,'generated-assets','manifest.json')),manifestBefore,'cache assertions must not regenerate output');
     }
   } finally {

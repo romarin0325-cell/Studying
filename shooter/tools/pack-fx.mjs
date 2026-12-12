@@ -1,5 +1,6 @@
 // Packs GPT effect images (one 1024x1024 PNG per effect, pure black ground) into the
-// three 2x2 source sheets that prepare-assets.mjs cuts back into 512px WebP cells.
+// 2x2 source sheets that prepare-assets.mjs cuts back into 512px WebP cells. Sheets with no
+// picture in the folder are left alone.
 // Usage: node tools/pack-fx.mjs <folder with <id>/fx.png> [--record docs/art-20261211/sheets.json]
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -11,13 +12,17 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 export const FX_SHEETS = {
   'combat-fx': ['explosion', 'hitspark', 'shockwave', 'stardust'],
   'spell-fx': ['spellcircle', 'dangersigil', 'godrays', 'beam'],
-  'spell-backdrops': ['prism', 'petals', 'nebula', 'clockwork']
+  'spell-backdrops': ['prism', 'petals', 'nebula', 'clockwork'],
+  'luna-fx': ['slash', 'streak', 'moon', 'shatter'],
+  'hero-fx': ['knife', 'sunflare', 'shadowburst', 'eclipse']
 };
 
 const [source, flag, recordPath] = process.argv.slice(2);
 if (!source) throw new Error('usage: node tools/pack-fx.mjs <raw folder> [--record file]');
 const record = {};
 for (const [sheet, ids] of Object.entries(FX_SHEETS)) {
+  const present = await Promise.all(ids.map(id => fs.access(path.join(source, id, 'fx.png')).then(() => true, () => false)));
+  if (!present.some(Boolean)) continue;
   const cells = [];
   for (const [index, id] of ids.entries()) {
     const file = path.join(source, id, 'fx.png'), raw = await fs.readFile(file), meta = await sharp(raw).metadata();

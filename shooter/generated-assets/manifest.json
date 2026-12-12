@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "sourceHash": "dcb7d62991f3e274770e8d35fec8e2499dfedb3dfedd295dba9065208d7d85c7",
-  "processorHash": "4857ab28cc9e77b353a8cb0c44c46f3a6cca8524128048d133b2618ba57bb90b",
+  "sourceHash": "d17836e3c05639c02783974f73f315b21985d8e4bb54dfe631d22f065a2779a1",
+  "processorHash": "969a620bb1dc1801f3173924f383e2a614a156ce0bb9d0ebc1e97bfb56dd7c55",
   "report": {
     "source": {
-      "fileCount": 48,
-      "bytes": 85859628,
+      "fileCount": 50,
+      "bytes": 89649791,
       "files": [
         {
           "file": "combat-fx.png",
@@ -21,6 +21,16 @@
           "file": "spell-backdrops.png",
           "bytes": 2058927,
           "sha256": "4fefcbec150474f02434e68a6db8bd60e9cff45008243216dd06c3c731b8256a"
+        },
+        {
+          "file": "luna-fx.png",
+          "bytes": 1057301,
+          "sha256": "646dd1050ccaaa582bfa33bdae0eddd4cd93cde7988279cb7bf7b1672eeb1a02"
+        },
+        {
+          "file": "hero-fx.png",
+          "bytes": 2732862,
+          "sha256": "2ec1843d386f3cfed34d9c1d421959cc8170bab350295e3f7777b205426180f3"
         },
         {
           "file": "heroes.png",
@@ -250,8 +260,8 @@
       ]
     },
     "output": {
-      "fileCount": 133,
-      "bytes": 6970636,
+      "fileCount": 141,
+      "bytes": 7305378,
       "format": "webp",
       "files": [
         {
@@ -1436,12 +1446,68 @@
           "width": 512,
           "height": 512,
           "sha256": "a9cdcb2164dfc4302628fec40eaaee54a95e3ff28892ed001744ff6fc2c7fec6"
+        },
+        {
+          "file": "luna-fx/0.webp",
+          "bytes": 36930,
+          "width": 512,
+          "height": 512,
+          "sha256": "8c58f8199bee5908eef6b5b02969c2ad48e2c85f438bc71e3b23df92d8630983"
+        },
+        {
+          "file": "luna-fx/1.webp",
+          "bytes": 15950,
+          "width": 512,
+          "height": 512,
+          "sha256": "3e0f8973b3b8bb7f1363525d6b58d684c4bba6d7bbeb2da6389373528f1693b2"
+        },
+        {
+          "file": "luna-fx/2.webp",
+          "bytes": 29428,
+          "width": 512,
+          "height": 512,
+          "sha256": "74b817860a7cb4a1b9a95fd80e0d1237174e0063f8987e771b15f39c50d30a29"
+        },
+        {
+          "file": "luna-fx/3.webp",
+          "bytes": 26294,
+          "width": 512,
+          "height": 512,
+          "sha256": "7843bde69fd0e63d36e83582aa8c7971842207651b3e390090f25d0ba0e42bc3"
+        },
+        {
+          "file": "hero-fx/0.webp",
+          "bytes": 17634,
+          "width": 512,
+          "height": 512,
+          "sha256": "8eb79e33c5d836af5961ab0c3a5f27b34912db23762282188ae038236c868218"
+        },
+        {
+          "file": "hero-fx/1.webp",
+          "bytes": 62892,
+          "width": 512,
+          "height": 512,
+          "sha256": "d446b72866dfecde63720a59fa3bf077eb3faf68ae67c36fd98c870b9fdd36f5"
+        },
+        {
+          "file": "hero-fx/2.webp",
+          "bytes": 68802,
+          "width": 512,
+          "height": 512,
+          "sha256": "29880c8e1f0cd1ba9d77bfd5de05b03179daf5796859e54574836fed67ea00bd"
+        },
+        {
+          "file": "hero-fx/3.webp",
+          "bytes": 76812,
+          "width": 512,
+          "height": 512,
+          "sha256": "938cfde074c427bdd5c30a00f4d12438f20d3ae991a5f9865b12f5c0f0541987"
         }
       ]
     },
     "reduction": {
-      "bytes": 78888992,
-      "percent": 91.88
+      "bytes": 82344413,
+      "percent": 91.85
     },
     "qualityProbes": [
       {

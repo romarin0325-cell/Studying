@@ -94,6 +94,25 @@ try {
     renderer.drawCancels({ cancels: [{ x: 100, y: 200, age: .1, value: 10 }, { x: 200, y: 200, age: .1, value: 0 }] }, 0); delete c.fill; return fills;
   });
   assert.deepEqual(stars, ['#fff6cf', '#8d95ab']);
+  // Rumi's sun beam grows out of a faded point: at no power may its foot end in a flat bright edge.
+  const foot = await page.evaluate(async () => {
+    const { Game, renderer, art } = __combat, own = renderer.c, out = [];
+    await art.ensureGameplay({ stage: 1, hero: 0, challenge: false });
+    const g = new Game({ hero: 0, weapon: 1, height: renderer.height }), p = g.player;
+    const c = renderer.c = Object.assign(document.createElement('canvas'), { width: 450, height: 900 }).getContext('2d', { alpha: false, willReadFrequently: true });
+    const bloom = renderer.fxDraw; renderer.fxDraw = () => {}; // the beam itself, without the blossom over it
+    try {
+      for (const width of [16, 22, 28]) for (const heat of [0, 1]) {
+        g.ws.beam = { on: 1, width, heat }; c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = '#000'; c.fillRect(0, 0, 450, 900);
+        c.globalCompositeOperation = 'lighter'; renderer.drawSunBeam(g, 0);
+        const { data } = c.getImageData(0, 0, 450, 900), x0 = Math.round(p.x); let step = 0, lit = 0;
+        for (let x = x0 - 60; x <= x0 + 60; x++) for (let y = Math.round(p.y) - 70; y < Math.round(p.y) + 20; y++) { const a = data[(y * 450 + x) * 4], b = data[((y + 1) * 450 + x) * 4]; lit = Math.max(lit, a); if (Math.abs(x - x0) > 12) step = Math.max(step, a - b); }
+        out.push({ width, heat, step, lit });
+      }
+    } finally { renderer.c = own; renderer.fxDraw = bloom; delete renderer.fxDraw; }
+    return out;
+  });
+  for (const f of foot) { assert.ok(f.lit > 200, JSON.stringify(f)); assert.ok(f.step < 70, `the beam is cut off flat at its foot: ${JSON.stringify(f)}`); }
   // Speed-ups in the renderer must not change the picture. Effect art is drawn without its black
   // margin (it is added with 'lighter', where black adds nothing), and the world tint, vignette and
   // a spell card's dark base are one stretched strip. Both are compared with the plain way here.
@@ -160,7 +179,7 @@ try {
     };
     // 1. Every hero, the two relics that replace the hero's bomb, and a costume, on a cold cache.
     renderer.tints.clear(); renderer.fxBoxes.clear(); renderer.glows.clear(); renderer.warmed.clear();
-    const setups = [...HEROES.map((_, hero) => ({ hero, stage: hero % 6 })), { hero: 0, stage: 2, artifacts: ['holyflame'] }, { hero: 4, stage: 3, artifacts: ['sun'] }];
+    const setups = [...HEROES.map((_, hero) => ({ hero, stage: hero % 6 })), { hero: 0, stage: 2, artifacts: ['holyflame'] }, { hero: 4, stage: 3, artifacts: ['sun'] }, { hero: 0, stage: 1, weapon: 1 }, { hero: 1, stage: 1, weapon: 1 }];
     const costume = COSTUMES.findIndex(c => c.hero === 0), withCostume = { hero: 0, stage: 1, costume };
     for (const { costume: dress = -1, ...setup } of [...setups, withCostume]) {
       await art.ensureGameplay({ stage: setup.stage, hero: setup.hero, challenge: false, costumeIndex: dress });

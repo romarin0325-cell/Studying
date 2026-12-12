@@ -31,8 +31,8 @@ for (const [key, val] of Object.entries(manifest)) {
   }
 }
 
-if (requiredUrls.size !== 133) {
-  throw new Error(`Manifest mismatch: expected 133 unique URLs, got ${requiredUrls.size}`);
+if (requiredUrls.size !== 141) {
+  throw new Error(`Manifest mismatch: expected 141 unique URLs, got ${requiredUrls.size}`);
 }
 
 const embeddedMap = {};
@@ -56,8 +56,8 @@ for (const fileInfo of assetReport.output.files) {
   embeddedMap[logicalPath] = dataUrl;
 }
 
-if (Object.keys(embeddedMap).length !== 133) {
-  throw new Error(`Expected exactly 133 embedded assets, but got ${Object.keys(embeddedMap).length}`);
+if (Object.keys(embeddedMap).length !== 141) {
+  throw new Error(`Expected exactly 141 embedded assets, but got ${Object.keys(embeddedMap).length}`);
 }
 
 for (const url of requiredUrls) {
