@@ -265,6 +265,8 @@ const HARMONY = [
         if (k === 0) { ring(g, b.x, b.y, dense(g, 18), 120, n * .1, { kind: 'heart', color: '#ff8fc0' }); g.sfx('chime'); g.fxRing(b.x, b.y, '#ffd6ea', 60, .3, 3); }
         else ring(g, b.x, b.y, dense(g, 9), 90 + k * 15, n * .1 + k * .35, { kind: 'small', color: k === 1 ? '#fff0a8' : '#a8e6ff', turn: k === 1 ? .4 : -.4 }); }, .4);
       every(s, 'twirl', t, cadence(g, 3.3), n => g.bossMove(n % 2 ? 130 : 320, 140 + (n % 3) * 20, 1.1), 1);
+      // Claude, 2026-12-12: on every fourth bar the dancer points a three-heart step at the player.
+      every(s, 'step', t, cadence(g, 2.2), () => fan(g, b.x, b.y, 3, 150, .2, aimAt(g, b.x, b.y), { kind: 'heart', color: '#ff8fc0' }), 1.6);
     } },
   { name: '마카롱 리본', sign: '물결의 장', declare: '꼬아 묶으면 달콤한 매듭!', time: 42, backdrop: 'candy',
     tick(g, b, s, t) {
@@ -275,6 +277,8 @@ const HARMONY = [
     tick(g, b, s, t) {
       every(s, 'fount', t, cadence(g, .1), n => shoot(g, b.x, b.y, -Math.PI / 2 + Math.sin(n * .31) * 1.1, 190 + (n * 37) % 60, { kind: n % 2 ? 'star' : 'small', color: CANDY[n % 4], gravity: 110, life: 9 }), .5);
       every(s, 'rings', t, cadence(g, 1.6), n => ring(g, b.x, b.y, dense(g, 12), 100, n * .3, { kind: 'heart', color: '#ffb8d6' }), 1);
+      // Claude, 2026-12-12: a candy-star skewer at the player, so standing still is never safe.
+      every(s, 'skewer', t, cadence(g, 3.6), () => stack(g, b.x, b.y, 3, aimAt(g, b.x, b.y), 150, 30, { kind: 'star', color: '#fff0a8' }), 1.8);
       every(s, 'cake', t, cadence(g, 5.5), () => { big(g, b, '#fff0a8', .8, 110); g.later(.8, () => { shoot(g, b.x, b.y, Math.PI / 2, 80, { kind: 'giant', color: '#ffd6ea', split: { at: 1.3, count: dense(g, 24), speed: 125, kind: 'heart', color: '#ff8fc0' } }); impact(g, '#fff0f8', 6, .18); }); }, 3);
     } }
 ];

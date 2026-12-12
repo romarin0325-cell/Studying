@@ -2203,6 +2203,9 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
                 }
               });
             }
+            g.later(period * 0.38, () => {
+              column(g, Math.max(30, Math.min(g.width - 30, g.player.x)), 50, { warn: 1.1, active: 0.45, color: "#ffb05a", style: "crack" });
+            });
             g.later(period * 0.73, () => {
               for (const side of [-1, 1]) {
                 shoot(g, b.x, b.y, gapAngle + side * (gapWidth / 2 + 0.23), 129, {
@@ -2259,6 +2262,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
               g.shake(5);
               g.flashScreen("#f3ffd0", 0.18);
               g.sfx("slash");
+              for (let k = 0; k < 2; k++) g.later(k * 0.3, () => fan(g, b.x, b.y + 14, 3, 165, 0.16, aimAt(g, b.x, b.y + 14), { kind: "orb", color: "#dcf591" }));
             });
             g.later(period * 0.65, () => {
               g.fxBurst(b.x, b.y, "#df9b62", 45);
@@ -2432,6 +2436,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
             g.later(windup + releaseAt, () => {
               g.fxBurst(b.x, b.y, "#dccaff", 78);
               g.sfx("whoosh");
+              stack(g, b.x, b.y + 12, 3, aimAt(g, b.x, b.y + 12), 160, 28, { kind: "needle", color: "#edecff" });
             });
             g.later(period * 0.79, () => {
               const count = dense(g, 5);
@@ -3220,6 +3225,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
           } else ring(g, b.x, b.y, dense(g, 9), 90 + k * 15, n * 0.1 + k * 0.35, { kind: "small", color: k === 1 ? "#fff0a8" : "#a8e6ff", turn: k === 1 ? 0.4 : -0.4 });
         }, 0.4);
         every(s, "twirl", t, cadence(g, 3.3), (n) => g.bossMove(n % 2 ? 130 : 320, 140 + n % 3 * 20, 1.1), 1);
+        every(s, "step", t, cadence(g, 2.2), () => fan(g, b.x, b.y, 3, 150, 0.2, aimAt(g, b.x, b.y), { kind: "heart", color: "#ff8fc0" }), 1.6);
       }
     },
     {
@@ -3244,6 +3250,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
       tick(g, b, s, t) {
         every(s, "fount", t, cadence(g, 0.1), (n) => shoot(g, b.x, b.y, -Math.PI / 2 + Math.sin(n * 0.31) * 1.1, 190 + n * 37 % 60, { kind: n % 2 ? "star" : "small", color: CANDY[n % 4], gravity: 110, life: 9 }), 0.5);
         every(s, "rings", t, cadence(g, 1.6), (n) => ring(g, b.x, b.y, dense(g, 12), 100, n * 0.3, { kind: "heart", color: "#ffb8d6" }), 1);
+        every(s, "skewer", t, cadence(g, 3.6), () => stack(g, b.x, b.y, 3, aimAt(g, b.x, b.y), 150, 30, { kind: "star", color: "#fff0a8" }), 1.8);
         every(s, "cake", t, cadence(g, 5.5), () => {
           big(g, b, "#fff0a8", 0.8, 110);
           g.later(0.8, () => {

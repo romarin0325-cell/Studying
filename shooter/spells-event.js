@@ -257,6 +257,12 @@ export const EVENT_SPELLS = {
             });
           }
 
+          // Claude, 2026-12-12: a player who stood still was never touched (0 hits/min).
+          // An aftershock now splits the ground under wherever the player is standing.
+          g.later(period * .38, () => {
+            column(g, Math.max(30, Math.min(g.width - 30, g.player.x)), 50, { warn: 1.1, active: .45, color: '#ffb05a', style: 'crack' });
+          });
+
           g.later(period * .73, () => {
             for (const side of [-1, 1]) {
               shoot(g, b.x, b.y, gapAngle + side * (gapWidth / 2 + .23), 129, {
@@ -310,6 +316,8 @@ export const EVENT_SPELLS = {
             g.shake(5);
             g.flashScreen('#f3ffd0', .18);
             g.sfx('slash');
+            // Claude, 2026-12-12: the snap also whips three links straight at the player.
+            for (let k = 0; k < 2; k++) g.later(k * .3, () => fan(g, b.x, b.y + 14, 3, 165, .16, aimAt(g, b.x, b.y + 14), { kind: 'orb', color: '#dcf591' }));
           });
 
           g.later(period * .65, () => {
@@ -456,6 +464,8 @@ export const EVENT_SPELLS = {
           g.later(windup + releaseAt, () => {
             g.fxBurst(b.x, b.y, '#dccaff', 78);
             g.sfx('whoosh');
+            // Claude, 2026-12-12: when the hands turn, the clock points one at the player.
+            stack(g, b.x, b.y + 12, 3, aimAt(g, b.x, b.y + 12), 160, 28, { kind: 'needle', color: '#edecff' });
           });
 
           g.later(period * .79, () => {
