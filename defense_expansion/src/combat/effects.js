@@ -8,6 +8,8 @@ import {drawGoldAttack,drawGoldPersistent,goldEvent,drawGoldGround,drawGoldImpac
 import {drawRagnarok,drawMoonShot,drawMoonCut,MOON_CUT_LIFE} from './blade-vfx.js';
 import {UR_SPECS,urSpec,urReady,contactEffect,drawContact,drawTimeStop,DREAM,dreamReady,drawMidnightBell} from './ur-vfx.js';
 // Effects drawn under the units (attack circles and ultimate ground marks); draw() only ages them.
+// UR_SPECS is frozen, so its entry list is built once (on first use, after the modules have loaded) instead of every frame.
+let urEntryList=null;const urEntries=()=>urEntryList||(urEntryList=Object.entries(UR_SPECS));
 const GROUND_TYPES=new Set(['attackShape','deathhandGround','ecloseGround','goldBreathGround','foxShot','expansionGale','expansionSunBless']);
 export const ULTIMATE_FRAMES=Object.freeze({cinderella:0,galaxy_whale:1,time_ruler:2,doom:3,santa:4,jasmine:5,frost_witch:6,harmonious:7,zeke:8,rumi:9,luna:10,cherry_prince:11,siren:12,silver_rabbit:13,ancient_dragon:14,time_magician:15});
 // Emblems added in pass 15 for companions whose ultimate only had the shared cast flash, and for the Queen, who borrowed
@@ -576,7 +578,7 @@ export class CombatFX{
       if(!active||PARTIAL_AURAS.includes(active.key))continue;
       this.ultimate(owner,p.x,p.y+22,70,26,0,.16+Math.sin(this.clock*4+u.uid)*.05);
     }
-    for(const [id,spec] of Object.entries(UR_SPECS))if(spec.persistent&&urReady(this,id))spec.persistent(this,s);
+    for(const [id,spec] of urEntries())if(spec.persistent&&urReady(this,id))spec.persistent(this,s);
   }
   drawZones(s){
     const ctx=this.ctx;for(const z of s.zones){ctx.save();const fade=Math.min(1,z.life*2),pulse=.65+Math.sin(this.clock*4+z.uid)*.1;ctx.globalAlpha=fade;
@@ -837,7 +839,7 @@ export class CombatFX{
       if(!skill.ur){if(EXPANSION_VFX[skill.hero])drawExpansionSkillOver(this,skill);continue;}
       const ur=urSpec(this,skill);if(ur?.over)ur.over(this,skill,skill.total-skill.life);
     }
-    for(const [id,spec] of Object.entries(UR_SPECS))if(spec.persistentOver&&urReady(this,id))spec.persistentOver(this,s,skills);
+    for(const [id,spec] of urEntries())if(spec.persistentOver&&urReady(this,id))spec.persistentOver(this,s,skills);
   }
   drawFinisherLocks(s){
     for(const f of s.finishers){const target=s.enemies.find(e=>e.uid===f.target&&e.hp>0);if(!target)continue;if((f.kind==='royal'||UR_SPECS[f.hero]?.impact)&&urReady(this,f.hero))continue;const p=pathPoint(target.progress),row=f.kind==='royal'?0:4;
