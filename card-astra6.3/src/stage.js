@@ -70,12 +70,9 @@ const Stage=(()=>{
   function sync(){
     const tickets=RPG.state?.tickets??0;
     $('recruit-tickets').textContent=tickets;
-    const mode=RPG.state?.mode;
-    const label=mode==='draft'?'드래프트':['chaos','artifact_chaos'].includes(mode)?'카오스':mode==='puzzle'?'퍼즐':'모집';
-    $('recruit').querySelector('span').textContent=label;
     const gacha=getComputedStyle($('menu-gacha-area')).display!=='none';
+    $('recruit').hidden=!gacha;
     $('recruit').toggleAttribute('data-ready',gacha&&tickets>=1);
-    $('recruit-title').textContent=label==='모집'?'동료 모집':label;
   }
   let closing;
   function recruit(open=true){
@@ -155,7 +152,7 @@ const Stage=(()=>{
   document.addEventListener('DOMContentLoaded',()=>{
     const sheet=$('recruit-sheet');
     sheet.addEventListener('click',e=>{
-      if(e.target.closest('#menu-gacha-area button,#menu-draft-area button,#menu-chaos-area button')) setTimeout(()=>recruit(false));
+      if(e.target.closest('#menu-gacha-area button')) setTimeout(()=>recruit(false));
     });
     document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!sheet.hidden) recruit(false); });
     new MutationObserver(()=>{ if(document.body.dataset.screen==='menu') sync(); }).observe($('ui-tickets'),{childList:true,subtree:true,characterData:true});

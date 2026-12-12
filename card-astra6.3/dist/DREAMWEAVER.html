@@ -1675,7 +1675,7 @@ svg:has(>use){fill:currentColor;stroke:none}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 
 /* ---------- Plates, buttons, chips ---------- */
-.plate,.primary,.secondary,#menu-gacha-area>button,#menu-draft-area>button,#menu-chaos-area>button{
+.plate,.primary,.secondary,#menu-gacha-area>button{
   --c:var(--cut);clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))
 }
 .primary,.secondary,.plate{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;font-size:16px;position:relative}
@@ -1849,6 +1849,16 @@ body[data-screen=menu][data-theme=dreamsky]{background:linear-gradient(180deg,#0
 .launch .plate{flex-direction:column;gap:2px;min-height:58px;padding:0;font-size:12px;font-weight:750}
 .launch .plate svg{width:22px;height:22px;color:var(--gold)}
 #recruit{position:relative}
+#recruit[hidden]{display:none}
+.launch:has(#recruit[hidden]){grid-template-columns:62px minmax(0,1fr)}
+/* Mode-only actions (draft start, chaos tools) stay on the lobby, one tap away. */
+.mode-actions{display:flex;gap:8px;margin-top:var(--gap)}
+.mode-actions:not(:has(>div:not([style*="none"]))){display:none}
+#menu-draft-area,#menu-chaos-area,#menu-draft-area:not([style*="none"]),#menu-chaos-area:not([style*="none"]){display:contents!important}
+#menu-draft-area[style*="none"],#menu-chaos-area[style*="none"]{display:none!important}
+.mode-actions button{--c:10px;flex:1;min-height:44px;padding:0 12px;font-size:14px;font-weight:800;color:var(--text);clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));
+  background:linear-gradient(150deg,#ffffff1f,#ffffff0a);box-shadow:inset 0 1px #ffffff2e,inset 0 0 0 1px #86dcff33;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mode-actions button:active{transform:translateY(1px);filter:brightness(1.15)}
 #recruit[data-ready]:after{content:"";position:absolute;top:9px;right:12px;width:7px;height:7px;border-radius:50%;background:var(--foe);box-shadow:0 0 8px var(--foe)}
 #astra-depart{--c:14px;min-height:58px;font-size:19px;gap:10px;padding:0 18px}
 #astra-depart span{flex:1;text-align:left}
@@ -1874,20 +1884,19 @@ body[data-screen=menu][data-theme=dreamsky]{background:linear-gradient(180deg,#0
 .sheet-head h2{font-size:22px;font-weight:850;margin-top:6px}
 .sheet-head .close{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffffff12;color:var(--text-2)}
 .sheet-head .close svg{width:18px;height:18px}
-#menu-gacha-area,#menu-chaos-area{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#menu-gacha-area:not([style*="none"]),#menu-chaos-area:not([style*="none"]){display:grid!important}
-#menu-gacha-area>button,#menu-draft-area>button,#menu-chaos-area>button{
+#menu-gacha-area{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#menu-gacha-area:not([style*="none"]){display:grid!important}
+#menu-gacha-area>button{
   --c:12px;display:grid;align-content:end;justify-items:start;gap:4px;width:100%;min-height:96px;padding:14px;text-align:left;font-size:17px;font-weight:800;position:relative;overflow:hidden;
   background:linear-gradient(150deg,var(--ink-3),var(--ink-2));box-shadow:inset 0 1px #ffffff26
 }
-#menu-gacha-area>button:before,#menu-draft-area>button:before,#menu-chaos-area>button:before{content:"";position:absolute;right:-18px;top:-22px;width:90px;height:90px;border-radius:50%;background:radial-gradient(closest-side,#86dcff40,transparent);pointer-events:none}
-#menu-gacha-area small,#menu-draft-area small,#menu-chaos-area small{display:block;font-size:12px;font-weight:600;color:var(--text-2)}
+#menu-gacha-area>button:before{content:"";position:absolute;right:-18px;top:-22px;width:90px;height:90px;border-radius:50%;background:radial-gradient(closest-side,#86dcff40,transparent);pointer-events:none}
+#menu-gacha-area small{display:block;font-size:12px;font-weight:600;color:var(--text-2)}
 #menu-gacha-area #pack{grid-row:span 2;align-content:space-between;background:radial-gradient(90% 70% at 80% 10%,#ffd36e55,transparent 70%),linear-gradient(150deg,#3b3a6e,#1f2a5c);box-shadow:inset 0 1px #ffffff40,inset 0 0 0 1px #ffd36e55}
 #menu-gacha-area #pack:before{content:"✦";width:auto;height:auto;right:14px;top:10px;background:none;font-size:30px;color:var(--gold);text-shadow:0 0 16px var(--gold)}
 #menu-gacha-area #pack[hidden]+#btn-challenge-gacha{grid-column:span 1}
 #menu-gacha-area #cc-chain-gacha{grid-column:1/-1;min-height:60px;align-content:center;margin:0;border:0;border-radius:0;color:var(--text)}
 #menu-gacha-area #cc-chain-gacha small{font-size:12px;margin:0;opacity:1}
-#menu-draft-area>button{min-height:72px}
 .sheet-note{margin-top:14px;font-size:12px;color:var(--text-3);text-align:center}
 
 /* ---------- Page headings shared by formation, library and study ---------- */
@@ -2831,6 +2840,7 @@ SOFTWARE.
         <div class="party-head"><h2>출전 파티</h2><button id="suggest" onclick="Voyage.suggest()"></button></div>
         <div id="astra-party"></div>
         <div id="astra-party-note"></div>
+        <div class="mode-actions"><div id="menu-draft-area" style="display:none"><button onclick="RPG.startDraft()">드래프트 시작</button></div><div id="menu-chaos-area" style="display:none"><button id="btn-menu-artifact-check" onclick="RPG.openArtifactCheck()">아티팩트 확인</button><button onclick="RPG.reshuffleChaosPool()">카오스 셔플</button></div></div>
         <div class="launch">
           <button id="recruit" class="plate" onclick="Stage.recruit()" aria-haspopup="dialog"><svg><use href="#i-sparkle"/></svg><span>모집</span></button>
           <button id="bless" class="plate" onclick="RPG.openChaosBlessing()"><svg><use href="#i-wand"/></svg><span>축복</span></button>
@@ -2988,8 +2998,6 @@ SOFTWARE.
         <button id="pack" onclick="Voyage.drawPack()">3장 뽑기</button>
         <button id="btn-challenge-gacha" onclick="RPG.openChallengeGacha()"></button>
       </div>
-      <div id="menu-draft-area" style="display:none"><button onclick="RPG.startDraft()">드래프트 시작<small>후보 중 세 명 선택</small></button></div>
-      <div id="menu-chaos-area" style="display:none"><button id="btn-menu-artifact-check" onclick="RPG.openArtifactCheck()">아티팩트 확인<small>보유 아티팩트</small></button><button onclick="RPG.reshuffleChaosPool()">카오스 셔플<small>후보 다시 섞기</small></button></div>
       <p class="sheet-note">모집한 동료는 바로 파티 편성에 쓸 수 있어요.</p>
     </div>
   </div>
@@ -39197,12 +39205,9 @@ const Stage=(()=>{
   function sync(){
     const tickets=RPG.state?.tickets??0;
     $('recruit-tickets').textContent=tickets;
-    const mode=RPG.state?.mode;
-    const label=mode==='draft'?'드래프트':['chaos','artifact_chaos'].includes(mode)?'카오스':mode==='puzzle'?'퍼즐':'모집';
-    $('recruit').querySelector('span').textContent=label;
     const gacha=getComputedStyle($('menu-gacha-area')).display!=='none';
+    $('recruit').hidden=!gacha;
     $('recruit').toggleAttribute('data-ready',gacha&&tickets>=1);
-    $('recruit-title').textContent=label==='모집'?'동료 모집':label;
   }
   let closing;
   function recruit(open=true){
@@ -39282,7 +39287,7 @@ const Stage=(()=>{
   document.addEventListener('DOMContentLoaded',()=>{
     const sheet=$('recruit-sheet');
     sheet.addEventListener('click',e=>{
-      if(e.target.closest('#menu-gacha-area button,#menu-draft-area button,#menu-chaos-area button')) setTimeout(()=>recruit(false));
+      if(e.target.closest('#menu-gacha-area button')) setTimeout(()=>recruit(false));
     });
     document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!sheet.hidden) recruit(false); });
     new MutationObserver(()=>{ if(document.body.dataset.screen==='menu') sync(); }).observe($('ui-tickets'),{childList:true,subtree:true,characterData:true});

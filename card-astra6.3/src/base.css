@@ -69,7 +69,7 @@ svg:has(>use){fill:currentColor;stroke:none}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 
 /* ---------- Plates, buttons, chips ---------- */
-.plate,.primary,.secondary,#menu-gacha-area>button,#menu-draft-area>button,#menu-chaos-area>button{
+.plate,.primary,.secondary,#menu-gacha-area>button{
   --c:var(--cut);clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))
 }
 .primary,.secondary,.plate{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;font-size:16px;position:relative}

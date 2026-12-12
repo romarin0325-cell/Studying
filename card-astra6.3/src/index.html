@@ -90,6 +90,7 @@
         <div class="party-head"><h2>출전 파티</h2><button id="suggest" onclick="Voyage.suggest()"></button></div>
         <div id="astra-party"></div>
         <div id="astra-party-note"></div>
+        <div class="mode-actions"><div id="menu-draft-area" style="display:none"><button onclick="RPG.startDraft()">드래프트 시작</button></div><div id="menu-chaos-area" style="display:none"><button id="btn-menu-artifact-check" onclick="RPG.openArtifactCheck()">아티팩트 확인</button><button onclick="RPG.reshuffleChaosPool()">카오스 셔플</button></div></div>
         <div class="launch">
           <button id="recruit" class="plate" onclick="Stage.recruit()" aria-haspopup="dialog"><svg><use href="#i-sparkle"/></svg><span>모집</span></button>
           <button id="bless" class="plate" onclick="RPG.openChaosBlessing()"><svg><use href="#i-wand"/></svg><span>축복</span></button>
@@ -142,8 +143,6 @@
         <button id="pack" onclick="Voyage.drawPack()">3장 뽑기</button>
         <button id="btn-challenge-gacha" onclick="RPG.openChallengeGacha()"></button>
       </div>
-      <div id="menu-draft-area" style="display:none"><button onclick="RPG.startDraft()">드래프트 시작<small>후보 중 세 명 선택</small></button></div>
-      <div id="menu-chaos-area" style="display:none"><button id="btn-menu-artifact-check" onclick="RPG.openArtifactCheck()">아티팩트 확인<small>보유 아티팩트</small></button><button onclick="RPG.reshuffleChaosPool()">카오스 셔플<small>후보 다시 섞기</small></button></div>
       <p class="sheet-note">모집한 동료는 바로 파티 편성에 쓸 수 있어요.</p>
     </div>
   </div>
