@@ -7,16 +7,16 @@ body[data-screen=battle]:has(#screen-battle[data-area="1"]){--field:var(--study)
 body[data-screen=battle]:has(#screen-battle[data-area="2"]){--field:var(--day)}
 #screen-battle{--cmd:clamp(150px,24dvh,222px);position:relative;padding:0 0 max(10px,env(safe-area-inset-bottom));gap:0;overflow:hidden}
 
-.battle-header{display:flex;align-items:center;gap:8px;flex:none;height:36px;padding:0 var(--edge)}
+.astra .battle-header{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:none;height:36px;min-height:0;padding:0 var(--edge);background:none;border-radius:0;font-size:inherit}
 .turn{display:flex;align-items:baseline;gap:5px;height:28px;padding:0 12px 0 10px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .turn small{font:700 11px/28px BC;letter-spacing:.2em;color:var(--text-2)}
 .turn b{font:700 20px/28px BC;color:var(--gold)}
 .field-buffs{flex:1;min-width:0;height:28px;line-height:28px;font-size:12px;font-weight:650;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:right;text-shadow:0 1px 4px #000}
 .battle-artifact-btn{flex:none;height:28px;padding:0 12px;border-radius:99px;font-size:12px;color:var(--cyan);background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
 
-.astra .visual-stage{position:relative;flex:1 1 auto;min-height:206px;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:visible;display:block}
-.astra .battle-actor{position:absolute;left:var(--edge);right:var(--edge);display:flex;gap:10px;color:var(--text);text-align:left;transition:opacity .4s}
-.astra .battle-actor:active{transform:none}
+.astra .visual-stage{position:relative;flex:1 1 0;min-height:206px;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:visible;display:block}
+.astra .battle-actor{position:absolute;left:var(--edge);right:var(--edge);width:auto;flex-direction:row;cursor:pointer;display:flex;gap:10px;color:var(--text);text-align:left;transition:opacity .4s}
+.astra .battle-actor:active,.astra .battle-actor.turn{transform:none}
 .battle-actor.enemy{top:4px;height:56%;justify-content:space-between;align-items:stretch;--health:var(--foe)}
 .battle-actor.player{bottom:2px;height:52%;align-items:flex-end;--health:var(--hp)}
 .astra .battle-actor .portrait{position:relative;flex:none;height:100%;width:auto;aspect-ratio:3/5;margin:0;border:0;background:none;box-shadow:none;overflow:visible;align-self:auto;max-width:46%}
@@ -34,13 +34,13 @@ body[data-screen=battle]:has(#screen-battle[data-area="2"]){--field:var(--day)}
 .plate-info strong{font-size:clamp(17px,4.8vw,22px);font-weight:850;line-height:1.15;margin:4px 0 6px;letter-spacing:-.05em}
 .vitals{font:700 15px/1 BC;letter-spacing:.03em;color:var(--text);margin-bottom:4px}
 .mana{font:700 12px/1 BC;letter-spacing:.05em;color:var(--mp);margin:6px 0 3px}
-.actor-hp-bar,.actor-mp-bar{position:relative;display:block;height:9px;overflow:hidden;background:#04081899;box-shadow:inset 0 0 0 1px #ffffff2a;transform:skewX(-18deg);margin-left:4px}
+.actor-hp-bar,.actor-mp-bar{position:relative;display:block;width:auto;height:9px;margin-top:0;border-radius:0;overflow:hidden;background:#04081899;box-shadow:inset 0 0 0 1px #ffffff2a;transform:skewX(-18deg);margin-left:4px}
 .actor-mp-bar{height:5px}
-.actor-hp-fill,.actor-mp-fill{position:absolute;inset:0 auto 0 0;display:block;z-index:1;transition:width .32s var(--ease)}
+.actor-hp-fill,.actor-mp-fill{position:absolute;inset:0 auto 0 0;height:auto;display:block;z-index:1;transition:width .32s var(--ease)}
 .actor-hp-fill{background:linear-gradient(180deg,#ffffffb0,transparent 50%),var(--health)}
 .actor-mp-fill{background:linear-gradient(90deg,#4c8dff,var(--mp))}
 .hp-ghost{position:absolute;inset:0 auto 0 0;display:block;background:#fff;opacity:.6;transition:width .5s .35s var(--ease)}
-.astra .actor-buffs{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;max-height:42px;overflow:hidden;font-size:11px;line-height:17px;justify-content:flex-start}
+.astra .actor-buffs{height:auto;color:var(--text-2);display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;max-height:42px;overflow:hidden;font-size:11px;line-height:17px;justify-content:flex-start}
 .status-badge{padding:0 6px;border-radius:4px;font-weight:700;color:#bfffe9;background:#12524acc}
 .status-negative{color:#ffc4cb;background:#6a2440cc}
 .astra .damage{position:absolute;top:24%;z-index:6;text-align:center;pointer-events:none;font:italic 700 40px/1 BC;color:#fff9ec;paint-order:stroke fill;-webkit-text-stroke:5px #1d1430;text-shadow:0 4px 6px #0009;animation:pop .7s var(--ease) forwards}
