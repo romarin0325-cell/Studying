@@ -39143,14 +39143,21 @@ const Stage=(()=>{
   const cache=new Map();
 
   // A 3:5 painting drawn from the card's element and name, used when no PNG is beside the HTML.
+  const elementOf=entity=>{
+    if(!entity||typeof entity!=='object') return '';
+    if(entity.element) return entity.element;
+    if(entity.proto?.element) return entity.proto.element;
+    try { return RPG.getCardData(entity.baseCardId||entity.id)?.element||''; } catch { return ''; }
+  };
   function paint(entity){
-    const element=entity?.element in tones?entity.element:'light';
+    const known=elementOf(entity);
+    const element=known in tones?known:'light';
     const key=element+'|'+String(entity?.id||entity?.name||entity||'');
     if(cache.has(key)) return cache.get(key);
     let h=2166136261;
     for(const ch of key) h=Math.imul(h^ch.charCodeAt(0),16777619);
     const rnd=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296;};
-    const [c,deep]=entity?.element in tones?tones[element]:['#86dcff','#13204a'];
+    const [c,deep]=known in tones?tones[element]:['#86dcff','#13204a'];
     const f=n=>n.toFixed(1);
     let stars='';
     for(let i=0;i<34;i++) stars+=`<circle cx="${f(rnd()*300)}" cy="${f(rnd()*330)}" r="${f(.5+rnd()*1.5)}" opacity="${f(.25+rnd()*.7)}"/>`;
@@ -39226,6 +39233,7 @@ const Stage=(()=>{
     const inner=Astra.text('div','');
     inner.append(Astra.text('small',document.body.dataset.expedition?'EXPEDITION':'STAGE'),Astra.text('b',String((RPG.state?.enemyScale??0)+1).padStart(2,'0')),Astra.text('span',foe?.name||''));
     band.append(Astra.text('i',''),inner,Astra.text('i',''));
+    setTimeout(()=>{ const name=inner.querySelector('span'); if(!name.textContent) name.textContent=RPG.battle?.enemy?.name||$('e-name').textContent; });
     screen.append(band);
     const wipe=Astra.text('div','','wipe');
     wipe.append(Astra.text('i',''),Astra.text('i',''));
@@ -39235,8 +39243,8 @@ const Stage=(()=>{
   function actors(){
     const b=RPG.battle;
     const p=b?.players?.[b.currentPlayerIdx];
-    if(p) $('player-actor-box').dataset.element=p.element;
-    if(b?.enemy) $('enemy-actor-box').dataset.element=b.enemy.element;
+    if(p) $('player-actor-box').dataset.element=elementOf(p);
+    if(b?.enemy) $('enemy-actor-box').dataset.element=elementOf(b.enemy);
   }
   function trails(){
     for(const fill of document.querySelectorAll('.actor-hp-fill')){
@@ -39266,7 +39274,7 @@ const Stage=(()=>{
     party();
     [...$('astra-party').children].forEach((button,i)=>{
       const card=RPG.state.deck[i]&&RPG.getCardData(RPG.state.deck[i]);
-      if(card) button.dataset.element=card.element;
+      if(card) button.dataset.element=card.element; else delete button.dataset.element;
     });
     if(document.body.dataset.screen==='menu') sync();
   };
