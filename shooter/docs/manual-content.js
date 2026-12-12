@@ -1,8 +1,8 @@
-import { HEROES, DUNGEONS, STAGES } from '../content.js';
+import { HEROES, DUNGEONS } from '../content.js';
 import { COLLECTIBLE_ARTIFACTS as ARTIFACTS, DIFFICULTIES, COSTUME_TIERS, COSTUMES, artifactText } from '../meta.js';
 import { LIBRARY } from '../learning.js';
 import { MANUAL_BALANCE } from './manual-data.js';
-import { SPELLS, SENTINEL_SPELLS, bossCardHp } from '../spells.js';
+import { SPELLS, SENTINEL_SPELLS, SPELL_TIME, bossCardHp } from '../spells.js';
 
 export const MANUAL_TABS=[['guide','진행'],['heroes','캐릭터'],['stages','스테이지'],['artifacts','유물'],['content','콘텐츠']];
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -78,7 +78,7 @@ function stages() {
     DUNGEONS.map(d=>{
       const rows=MANUAL_BALANCE.stages.filter(s=>s.dungeon===d.id);
       return '<details class="manual-detail" data-manual-dungeon="'+d.id+'"'+(d.id===0?' open':'')+'><summary>'+escape(d.name)+(d.challengeOnly?' · 챌린지 전용':d.event?' · 주간 이벤트':'')+'</summary>'+block('각 스테이지 점수',table(['구간','쉬움','보통','어려움','심연'],rows.map(s=>[`${s.room+1} ${s.name}`,...DIFFICULTIES.map(m=>s.modes[m.id].score)]))+table(['보통 기준','웨이브 초','일반 적 HP','관문 HP'],rows.map(s=>[`${s.room+1}스테이지`,s.modes.normal.waveSeconds,number(s.modes.normal.enemyHp),s.modes.normal.gateHp?number(s.modes.normal.gateHp):'없음'])))+
-        block('주요 기믹','<p><b>1. '+escape(d.special)+'</b> · '+escape(d.mechanic)+'</p><p><b>2. '+escape(d.sentinel)+'</b> · 일반 기믹과 중간보스를 격파해야 종료된다.</p><p><b>3. '+escape(STAGES[d.id].boss)+'</b> · 일반 구간 뒤 최종보스. 스펠카드 세 장을 차례로 쓴다. 카드 선언 중에는 보스가 피해를 받지 않는다. 중간보스의 카드는 ‘'+escape(SENTINEL_SPELLS[d.id].name)+'’.</p>'+table(['스펠카드','제한 시간','보통 HP','모양과 대처'],SPELLS[d.id].map((card,i)=>[card.name,(card.time??40)+'초',number(bossCardHp(d.id,i)),spellMotions[d.id][i]]))+'<p>예고: 광선은 0.75초 이상, 바닥은 0.9초 이상. 빗금과 줄어드는 테두리가 다 차면 터진다. 기믹 가중치 '+rows[0].mechanicWeight+'.</p>')+'</details>';
+        block('주요 기믹','<p><b>1. '+escape(d.special)+'</b> · '+escape(d.mechanic)+'</p><p><b>2. '+escape(d.sentinel)+'</b> · 일반 기믹과 중간보스를 격파해야 종료된다.</p><p><b>3. '+escape(d.boss)+'</b> · 일반 구간 뒤 최종보스. 스펠카드 세 장을 차례로 쓴다. 카드 선언 중에는 보스가 피해를 받지 않는다. 중간보스의 카드는 ‘'+escape(SENTINEL_SPELLS[d.id].name)+'’.</p>'+table(['스펠카드','제한 시간','보통 HP','모양과 대처'],SPELLS[d.id].map((card,i)=>[card.name,(card.time??SPELL_TIME)+'초',number(bossCardHp(d.id,i)),spellMotions[d.id][i]]))+'<p>예고: 광선은 0.75초 이상, 바닥은 0.9초 이상. 빗금과 줄어드는 테두리가 다 차면 터진다. 기믹 가중치 '+rows[0].mechanicWeight+'.</p>')+'</details>';
     }).join('')+block('재현 가능한 계산식','<p>R = 12·log₂(1+일반 적 HP/40) + 9·log₂(1+관문 HP/1000) + 웨이브 초/4 + 일반탄 속도/12 + 10/일반탄 발사 간격 + 기믹 가중치. 보스 관문 HP는 스펠카드 세 장의 합이다.</p><p>점수 = 1 + round(99·(R−최솟값)/(최댓값−최솟값)). 현재 R 범위 '+number(MANUAL_BALANCE.scoreRange.min)+'~'+number(MANUAL_BALANCE.scoreRange.max)+'. 기믹 가중치는 개발자가 정한 비교용 값이고 나머지는 엔진에서 계산했다. 체력은 캐릭터·유물이 없는 적의 값이다. 밸런스 패치 후에는 같은 기준으로 다시 생성한다.</p>');
 }
 function abyssPatterns() {

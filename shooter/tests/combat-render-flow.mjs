@@ -1,3 +1,4 @@
+import { instrument } from './helpers.mjs';
 // Draws every fight for real. Unit tests run the rules without a screen, so a
 // wrong effect name or a missing picture only shows up here. The release HTML
 // is stepped by hand: any error while updating or drawing fails the run.
@@ -8,16 +9,24 @@ import { chromium } from 'playwright';
 const root = new URL('../', import.meta.url);
 await fs.mkdir(new URL('artifacts/', root), { recursive: true });
 const original = await fs.readFile(new URL('dist/AstralBloom.html', root), 'utf8');
-const marker = "Object.defineProperty(globalThis, 'astralDiagnostics'";
-assert.ok(original.includes(marker));
 const file = new URL('artifacts/combat-render.html', root);
-await fs.writeFile(file, original.replace(marker, `globalThis.__combat={Game,HEROES,DUNGEONS,COSTUMES,get renderer(){return renderer},get art(){return art},get game(){return game},get paused(){return paused},startGame,resumeGame,stop(){cancelAnimationFrame(raf)}};\n${marker}`));
+await fs.writeFile(file, instrument(original, `globalThis.__combat={Game,HEROES,DUNGEONS,COSTUMES,get renderer(){return renderer},get art(){return art},get game(){return game},get paused(){return paused},startGame,resumeGame,stop(){cancelAnimationFrame(raf)}};`));
 const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } }), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(file.href); await page.waitForFunction(() => astralDiagnostics?.ready);
   await page.evaluate(async () => { await __combat.startGame(0, true); __combat.stop(); });
+  // A missing transitive import once broke every hit only in the offline build.
+  assert.deepEqual(await page.evaluate(() => {
+    const g = new __combat.Game({ hero: 8 });
+    g.phase = 'wave';
+    g.update(1 / 60);
+    const lives = g.player.lives;
+    g.player.invincible = 0;
+    g.hitPlayer();
+    return [g.trait.rewindUsed, g.player.lives === lives];
+  }), [true, true]);
   const result = await page.evaluate(async () => {
     const { Game, HEROES, DUNGEONS, renderer, art } = __combat, failures = [], count = { cards: 0, sentinels: 0, rooms: 0, weapons: 0, ultimates: 0, draws: 0 };
     const run = (label, g, seconds, each, every = 4) => {

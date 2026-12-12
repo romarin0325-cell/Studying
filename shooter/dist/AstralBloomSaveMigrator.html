@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>별의 잔향 · 저장 데이터 변환</title>
+<style>
+body{max-width:42rem;margin:8vh auto;padding:1rem;background:#101727;color:#edf3ff;font:1rem/1.6 system-ui}
+h1{font-size:1.6rem}small{color:#91dbff}textarea,button{font:inherit;border-radius:.6rem;padding:.75rem}
+textarea{display:block;width:100%;box-sizing:border-box;background:#18233c;color:inherit;border:1px solid #829ac5;margin:.5rem 0 1rem}
+button{background:#9fe6ff;color:#101727;border:0;font-weight:bold;cursor:pointer}output{display:block;margin-top:1rem}
+</style>
+<main>
+<small>ASTRAL BLOOM</small>
+<h1>저장 데이터 변환</h1>
+<p>게임의 로컬 저장소에서 <code>astral-bloom-v1</code> 값 전체를 복사해 붙여 넣으세요. 이 도구는 기기 안에서만 실행되며 게임의 저장소를 수정하지 않습니다.</p>
+<label>원본 JSON<textarea rows="10" spellcheck="false" autocomplete="off"></textarea></label>
+<button>변환한 JSON 다운로드</button>
+<output aria-live="polite"></output>
+</main>
+<script>(() => {
+  // content.js
+  var HEROES = [
+    { id: "rumi", name: "루미", title: "별을 엮는 대현자", en: "RUMI", color: "#84ebf4", quote: "가장 어두운 밤에도, 별은 네 곁에.", description: "별을 엮는 마법으로 유도탄과 집중 레이저를 펼치는 수호자.", bomb: "꿈의형태", bombInfo: "별자리를 그린 뒤 유성 8개가 차례로 떨어지고 마지막에 별빛이 한꺼번에 터져요. 4초간 무적이에요.", weapons: [
+      { id: "homing", name: "별의 편지", tag: "유도 · 안정형", description: "별 편지를 양옆으로 띄웠다가, 한 박자 멈춘 뒤 적에게 꽂아요." },
+      { id: "laser", name: "한낮의 태양", tag: "레이저 · 집중형", description: "햇빛 기둥을 계속 비춰요. 한 적을 오래 비출수록 하얗게 달아올라 섬광이 터져요." }
+    ] },
+    { id: "luna", name: "루나", title: "달그림자의 암살자", en: "LUNA", color: "#c7a4ff", quote: "눈을 감아. 그림자는 내가 벨 테니까.", description: "달빛을 삼킨 칼날로 관통 공격과 근접전을 펼치는 수호자.", bomb: "이클립스", bombInfo: "시간이 멈춘 사이 베기 선을 긋고, 다시 흐르는 순간 한꺼번에 베어요. 2.6초간 무적이에요.", weapons: [
+      { id: "dagger", name: "루나틱 위치", tag: "관통 · 고속형", description: "쌍둥이 칼날이 대열을 꿰뚫고 다섯 번째마다 초승달이 날아요. 탄을 스칠수록 손이 빨라져요." },
+      { id: "melee", name: "어쌔신", tag: "근접 · 고위험", description: "그림자가 가장 가까운 적에게 뛰어들어 베어요. 가까울수록 깊게 베고, 앞의 탄도 별로 잘라내요." }
+    ] },
+    { id: "zeke", radius: 6, speed: 1100, name: "지크", title: "새벽을 여는 화염검사", en: "ZEKE", color: "#ffb27e", quote: "길이 없다면, 내가 먼저 열겠어.", description: "불꽃을 두른 대검으로 넓은 화염과 관통 공격을 펼치는 수호자.", bomb: "샤이닝플레임", bombInfo: "불사조가 아래에서 위로 전장을 휩쓸며 적을 태우고 탄을 지워요. 3초간 화력이 올라가요.", weapons: [
+      { id: "spread", name: "프레임 윙", tag: "3웨이 · 광역형", description: "불꽃이 천천히 떠났다가 거세게 앞으로 치솟아요. 파워 3부터 양 날개 불꽃이 휘어 들어와요." },
+      { id: "lance", name: "프로미넌스", tag: "관통 · 폭발형", description: "잠깐 숨을 모은 뒤 불의 검을 내질러요. 꿰뚫린 적에게 남은 화상 자국이 곧 터져요." }
+    ] },
+    { id: "jasmine", name: "자스민", title: "꽃과 원소의 성녀", en: "JASMINE", color: "#f5dba2", quote: "상처 난 하늘에도, 다시 꽃은 피어나요.", description: "꽃과 원소의 기도로 연쇄 번개와 수호 꽃잎을 펼치는 수호자.", bomb: "더홀리", bombInfo: "생명 1개를 회복하고, 3초간 내 위로 빛기둥이 내려와 그 안의 적과 탄을 정화해요.", weapons: [
+      { id: "chain", name: "라이트닝 체인", tag: "체인 · 연쇄형", description: "번개가 하늘에서 적에게 내리꽂힌 뒤 가까운 적으로 차례차례 옮겨붙어요." },
+      { id: "petal", name: "홀리 플라워", tag: "꽃탄 · 방어형", description: "꽃봉오리가 날아가다 다섯 꽃잎으로 피어나요. 2초마다 몸 주변의 탄을 별로 바꿔요." }
+    ] },
+    { id: "snow", radius: 4, name: "눈토끼", title: "겨울을 깨우는 설원 마법사", en: "SNOW RABBIT", color: "#a5eaff", quote: "차가운 바람도, 우리 편으로 만들면 돼.", description: "얼음 결정으로 적을 늦추고 튕기는 눈꽃을 펼치는 수호자.", bomb: "프로즌 월드", bombInfo: "3초간 눈보라로 공격하고 마지막에 얼음이 깨져요. 그 뒤로도 5초간 적과 적탄이 느려져요.", weapons: [
+      { id: "frost", name: "프로즌 샤드", tag: "빙결 · 제어형", description: "쌍얼음창이 적을 꿰뚫고 느리게 해요. 처음 맞은 적에게서 얼음 조각이 양옆으로 튀어요." },
+      { id: "snowflake", name: "스노우 바운드", tag: "도약 · 추적형", description: "눈꽃이 적을 따라가 맞힌 뒤 다른 적에게 연속으로 튕겨요." }
+    ] },
+    { id: "cinderella", hidden: true, lifeBonus: 1, name: "신데렐라", title: "자정을 거스르는 유리 마법사", en: "CINDERELLA", color: "#ffc4e3", quote: "열두 시가 지나도, 우리의 마법은 계속돼.", description: "자정을 거스르는 유리 마법으로 관통창과 폭발 표식을 펼치는 수호자.", bomb: "미드나잇 · 미라클", bombInfo: "열두 번 종이 울릴 때마다 유리가 터지고, 자정에 크게 폭발해요. 3.6초간 무적이에요.", weapons: [
+      { id: "glass", name: "크리스탈 킥", tag: "유리창 · 관통형", description: "두 유리창이 앞에서 엇갈려요. 엇갈리는 거리에서 맞히면 크게 깨져요." },
+      { id: "midnight", name: "미드나잇 스펠", tag: "표식 · 폭발형", description: "시계 탄이 적을 따라가요. 세 번 맞힌 적의 표식이 폭발해요." }
+    ] },
+    { id: "night", bombBonus: 1, name: "밤토끼", title: "잠들지 못한 밤의 친구", en: "NIGHT RABBIT", radius: 4, color: "#dcadff", quote: "잠이 오지 않으면, 나랑 조금만 더 있자.", description: "밤의 마법으로 묵직한 달과 오래 머무는 꿈의 영역을 펼치는 수호자.", bomb: "굿나잇 허그", bombInfo: "별 담요가 덮여 일반 적이 잠들고 보스는 공격을 멈춰요. 3초간 피해를 줘요. 파워가 1단계 내려가요.", weapons: [
+      { id: "nightfall", name: "문 드롭", tag: "대형탄 · 일격형", description: "달이 천천히 떠올랐다가 앞으로 세게 떨어져요. 맞은 자리 주변까지 함께 부서져요." },
+      { id: "dreamfield", name: "슬립리스 나이트", tag: "장판 · 지속형", description: "별탄을 쏘면서, 꿈의 씨앗이 적 곁에 내려앉아 잠시 뒤 장판으로 피어나요." }
+    ] },
+    { id: "sisters", bombBonus: 1, name: "루나&자스민", hidden: true, lifeBonus: 1, radius: 6, title: "이야기 속에서만 만난 내일", en: "AN UNWRITTEN TOMORROW", color: "#e3c4fa", quote: "이 이야기에서만큼은, 끝까지 손을 놓지 말자.", description: "서로의 진심을 이해한 미래를 그리며 두 사람의 빛을 함께 펼치는 수호자.", bomb: "끝나지 않는 이야기", bombInfo: "두 빛이 ∞ 모양으로 돌며 지나가는 적을 맞히고 마지막에 함께 터져요. 4초간 무적이에요.", weapons: [
+      { id: "promise", name: "이어 쓴 내일", tag: "약속 · 추적형", description: "두 빛이 서로 감기며 적을 따라가요. 맞힌 자리에 반향이 한 번 더 울려요." },
+      { id: "haven", name: "우리의 작은 집", tag: "영역 · 집중형", description: "빛이 적에게 날아가 닿은 곳에 작은 안식처를 세워 계속 피해를 줘요." }
+    ] },
+    { id: "time", name: "시간의마술사", hidden: true, lifeBonus: 1, title: "열두 시에 남겨진 소망", en: "THE TIME MAGICIAN", color: "#efa5ed", quote: "이번에는… 다른 결말일 수 있을까.", description: "멈춰 세운 시간의 바늘과 멈춘 궤도로 전장을 다시 쓰는 수호자.", bomb: "다크신데렐라", bombInfo: "약한 전체 공격 뒤 10초간 검은 유리탄을 쏘는 모습으로 변해요. 무적은 처음 2초예요.", weapons: [
+      { id: "stillhand", name: "멈춘 초침", tag: "시계침 · 지연형", description: "쏜 초침이 공중에 멈춰 쌓이다가, 3초마다 째깍 하고 한꺼번에 날아가요. 멈춘 초침에 닿은 적은 잠깐 멈춰요." },
+      { id: "orbit", name: "멈춰 버린 내일", tag: "회전 · 근접형", description: "전방을 넓게 도는 두 시계가 큰 피해를 주고, 초침이 움직일 때마다 닿은 탄을 지워요." }
+    ] }
+  ];
+  var DUNGEONS = [
+    { id: 0, name: "마도제국", en: "ARCANE EMPIRE", sentinel: "프리즘 집행관", special: "폭주 마력핵", mechanic: "격파 후 경고 원이 터져요. 자폭 범위를 벗어나세요.", rooms: ["제국의 외곽", "프리즘 관문", "인조 신의 실험실"], boss: "인조마신", subtitle: "별을 모방한 마음", color: "#7de4f5", intro: "나는… 누구의 소원을 위해 태어났지?", outro: "따뜻해… 이게 진짜 별빛이구나." },
+    { id: 1, name: "빛의 신전", en: "TEMPLE OF LIGHT", sentinel: "장미의 성전기사", special: "분열의 세라핌", mechanic: "격파하면 작은 고속 적 세 마리로 분열해요.", rooms: ["장미의 회랑", "서약의 관문", "영원한 사랑의 제단"], boss: "사랑의 여신 아이리스", subtitle: "놓아주지 못한 사랑", color: "#ffb4da", intro: "여기 머물러요. 영원히 사랑받을 수 있도록.", outro: "사랑은… 붙잡는 것만은 아니었군요." },
+    { id: 2, name: "어둠의 신전", en: "TEMPLE OF SHADOW", sentinel: "황혼의 심판관", special: "저주 시계", mechanic: "시계가 차기 전에 격파하세요. 늦으면 탄막이 터져요.", rooms: ["그림자 회랑", "저주의 관문", "일곱 빛의 파멸"], boss: "저주의 여신 아이리스", subtitle: "일곱 빛깔의 저주", color: "#cea1ff", intro: "예쁜 빛일수록, 부서질 때 더 반짝이거든.", outro: "이런 결말도… 나쁘지는 않네." },
+    { id: 3, name: "요정의 숲", en: "FOREST OF FAIRIES", sentinel: "꽃숲의 파수꾼", special: "공간의 요정", mechanic: "강인한 요정이 꽃무늬 예고 지점으로 순간이동해요.", rooms: ["꽃빛의 오솔길", "수호목의 관문", "만개하는 성소"], boss: "꽃의 여신 플로라", subtitle: "다시 피어나는 소원", color: "#ffb4de", intro: "작은 꽃도 자신의 계절을 기다려요.", outro: "당신의 소원도… 피어나기를." },
+    { id: 4, name: "해저신전", en: "THE SUNKEN TEMPLE", sentinel: "해저의 성기사", special: "반향의 해령", mechanic: "해령의 탄은 5초 동안 화면 가장자리에서 반사돼요.", rooms: ["가라앉은 회랑", "해류의 관문", "해신의 왕좌"], boss: "해신 포세이돈", subtitle: "깊은 바다의 심판", color: "#77e6ff", intro: "심연을 건넌 자여, 파도를 견뎌라.", outro: "너희의 의지… 바다에도 새겨 두마." },
+    { id: 5, name: "혼돈의 틈", en: "RIFT OF CHAOS", sentinel: "심연의 문지기", special: "혼돈의 배아", mechanic: "최종 도전 · 높은 체력과 빠른 탄막, 분열탄과 심연의 레이저가 겹쳐요. 유물을 준비하세요.", rooms: ["균열의 가장자리", "심연의 관문", "검은 태양의 왕좌"], boss: "마신 벨제뷔트", subtitle: "마지막 밤의 군주", color: "#ed9bff", intro: "별은 꺼진다. 너희의 작은 소원도.", outro: "이 작은 빛들이… 밤을 끝내는가." },
+    { id: 6, challengeOnly: true, name: "천계의 계단", en: "STAIRWAY TO ETERNITY", sentinel: "빛의 문지기", special: "천계의 수호자", mechanic: "공간을 넘는 수호자와 분열하는 빛 너머, 창조신이 기다려요.", rooms: ["여명의 계단", "갈라지는 빛의 관문", "창조의 옥좌"], boss: "창조신 아스테아", subtitle: "모든 하늘의 시작", color: "#ffe1a3", intro: "이곳까지 닿은 너희의 소망을 보여 주렴.", outro: "너희가 걸어갈 하늘은, 이제 너희의 것이란다." },
+    { id: 7, event: true, asset: "harmonious", name: "디저트킹덤", en: "DESSERT KINGDOM", boss: "하모니어스", specialType: 1, color: "#ffb8d6", sentinel: "슈가 크라운", special: "분열하는 마카롱", mechanic: "분열한 작은 적은 0.5초 동안 피해를 받지 않아요.", rooms: ["설탕빛 거리", "마카롱 관문", "하모니어스의 무대"], intro: "달콤한 별빛에 맞춰 함께 춤춰요!", outro: "우리의 다음 무대에도 놀러 와요.", subtitle: "이번 주의 특별한 하늘" },
+    { id: 8, event: true, asset: "gold-dragon", name: "용의둥지", en: "GOLDEN NEST", boss: "골드드래곤", specialType: 4, color: "#ffdc7d", sentinel: "황금 비늘의 파수꾼", special: "반향의 용린", mechanic: "용린의 탄은 해저신전처럼 5초 동안 가장자리에서 반사돼요.", rooms: ["황금빛 절벽", "비늘의 관문", "보물의 둥지"], intro: "내 보물보다 빛나는 별이 있구나.", outro: "그 빛은 너희가 가져도 좋겠지.", subtitle: "이번 주의 특별한 하늘" },
+    { id: 9, event: true, asset: "ancient-soul", name: "속삭임의동굴", en: "WHISPERING CAVERN", boss: "에인션트소울", specialType: 3, color: "#ffc184", sentinel: "고대 불꽃의 문지기", special: "공간을 건너는 혼령", mechanic: "혼령이 빛나는 예고 지점으로 순간이동해요.", rooms: ["메아리의 입구", "혼령의 관문", "고대 불꽃의 방"], intro: "오래된 불꽃도 너희의 발소리를 기억해.", outro: "이 동굴에 새로운 이야기가 남겠구나.", subtitle: "이번 주의 특별한 하늘" },
+    { id: 10, event: true, asset: "behemoth", name: "봉인된대지", en: "SEALED EARTH", boss: "베히모스", specialType: 0, color: "#c6ed8b", sentinel: "사슬의 집행자", special: "붕괴하는 봉인핵", mechanic: "격파 후 큰 경고 원이 터져요. 마도제국보다 넓은 범위를 벗어나세요.", rooms: ["균열의 황야", "사슬의 관문", "봉인의 심장"], intro: "이 사슬 너머까지 버틸 수 있겠어?", outro: "좋아, 너희가 내 봉인을 넘어섰다.", subtitle: "이번 주의 특별한 하늘" },
+    { id: 11, event: true, asset: "time-ruler", name: "시간의도서관", en: "LIBRARY OF TIME", boss: "시간의지배자", specialType: 2, color: "#b9d4ff", sentinel: "시계탑의 기록자", special: "멈추지 않는 시계", mechanic: "시계가 차기 전에 격파하세요. 3초마다 많은 탄을 발사해요.", rooms: ["기억의 서가", "시계의 관문", "열두 시의 기록실"], intro: "아직 쓰이지 않은 순간을 보여줄래?", outro: "다음 장의 시간은 너희에게 맡길게.", subtitle: "이번 주의 특별한 하늘" }
+  ];
+  var EVENT_DUNGEONS = DUNGEONS.filter((dungeon) => dungeon.event);
+  var heroTraits = [
+    ["별자리", "적을 쓰러뜨리거나 탄을 스치면 별이 남아요. 다섯 개가 이어지면 별자리 선이 적을 때리고 탄을 지워요."],
+    ["달그림자 걸음", "탄을 스칠 때마다 걸음이 쌓여 손이 빨라지고, 다섯 걸음이면 그림자 칼날이 함께 날아요."],
+    ["역경의 불꽃", "맞으면 불길이 터져 주변 적을 태워요. 생명이 하나 남으면 화력이 20% 올라가요."],
+    ["꽃의 기도", "보물 40개를 모으면 보호막이 피어나요."],
+    ["고요한 설원", "천천히 움직이면 서리 원이 펼쳐져, 그 안의 탄이 느려져요."],
+    ["열두 번의 종", "탄을 열두 번 스치면 종이 울려요. 주변 탄이 별로 바뀌고 유리 조각이 사방으로 튀어요."],
+    ["졸음 가루", "맞은 적은 졸려서 느려져요. 쓰러뜨리면 그 주변 탄도 별로 바뀌어요."],
+    ["놓지 않는 손", "보스를 만나기 전에 두 사람의 보호막이 생겨요."],
+    ["되감기", "맞는 순간 2초 전 자리로 되돌아가 생명을 지켜요. 방마다 한 번, 돌아갈 자리는 분홍 잔상으로 보여요."]
+  ];
+  HEROES.forEach((hero, i) => {
+    hero.trait = { name: heroTraits[i][0], text: heroTraits[i][1] };
+  });
+  var LIMITS = Object.freeze({ enemies: 40, bullets: 500, shots: 170, particles: 180, pickups: 55, effects: 40 });
+
+  // meta.js
+  var ARTIFACTS = [
+    { id: "spellbook", name: "마도서", icon: "▤", rarity: "normal", text: "봄 공격력 20% 증가", bomb: 0.2 },
+    { id: "nail", name: "어쌔신네일", icon: "†", rarity: "normal", text: "공격력 25% 증가 · 최대 생명 2 감소", attack: 0.25, life: -2 },
+    { id: "frozen", name: "프로즌하트", icon: "♡", rarity: "normal", text: "최대 생명 1 증가", life: 1 },
+    { id: "crystal", name: "마나수정", icon: "◇", rarity: "normal", text: "공격력 5% 증가", attack: 0.05 },
+    { id: "holy", name: "홀리밤", icon: "❖", rarity: "normal", text: "소지 봄과 최대 봄 1 증가", bombs: 1 },
+    { id: "cloak", name: "투명망토", icon: "☾", rarity: "normal", text: "피격 후 4초 무적" },
+    { id: "crown", name: "로열크라운", icon: "♕", rarity: "normal", text: "봄 공격력 30% 증가", bomb: 0.3 },
+    { id: "shield", name: "수호방패", icon: "◈", rarity: "normal", text: "피격 시 생명 대신 봄을 먼저 소모" },
+    { id: "mask", name: "광기의가면", icon: "◐", rarity: "normal", text: "봄이 없으면 생명 1로 발동 · 런당 3회" },
+    { id: "pendant", name: "검은펜던트", icon: "♦", rarity: "rare", text: "파워가 최대일 때 공격력 20% 증가" },
+    { id: "chocolate", name: "드림초콜릿", icon: "▦", rarity: "epic", text: "보스에게 주는 피해 50% 증가" },
+    { id: "dragon", name: "드래곤하트", icon: "♥", rarity: "rare", text: "생명이 1일 때 공격력 50% 증가" },
+    { id: "core", name: "마나코어", icon: "✺", rarity: "rare", text: "봄 공격력 50% 증가", bomb: 0.5 },
+    { id: "leaf", name: "세계수의잎", icon: "❧", rarity: "rare", text: "곁에서 자동 공격하는 페어리 소환" },
+    { id: "dream", name: "꿈의조각", icon: "✧", rarity: "rare", text: "최대 생명 2 증가", life: 2 },
+    { id: "magnet", name: "황금자석", icon: "⊂", rarity: "normal", text: "아이템 흡인 범위 300 증가", attraction: 300 },
+    { id: "mirror", name: "악마의거울", icon: "◐", rarity: "normal", text: "이동속도 300 감소 · 다크페어리 소환", speed: -300 },
+    { id: "will", name: "수호의의지", icon: "♡", rarity: "normal", text: "스테이지 클리어마다 생명 1 추가 회복" },
+    { id: "origin", name: "시작의보석", icon: "◆", rarity: "normal", text: "시작 파워 1 증가" },
+    { id: "boots", name: "바람의장화", icon: "➶", rarity: "normal", text: "이동속도 200 증가", speed: 200 },
+    { id: "moonlight", name: "월광의목걸이", icon: "☽", rarity: "rare", text: "스테이지 클리어마다 봄 1 추가 회복" },
+    { id: "sun", name: "황금의태양", icon: "☀", rarity: "rare", text: "필살기를 피해 7000의 코로나로 교체 · 지속과 무적 1초" },
+    { id: "hourglass", name: "모래시계", rarity: "normal", text: "콤보 유지 시간 2초 증가" },
+    { id: "clover", name: "네잎클로버", rarity: "normal", text: "시작 시 피격 1회를 막는 보호막 생성" },
+    { id: "witch", name: "마녀의계약서", rarity: "normal", text: "일반 몬스터에게 주는 피해 20% 증가" },
+    { id: "silver", name: "은탄", rarity: "normal", text: "엘리트와 중간 보스에게 주는 피해 30% 증가" },
+    { id: "eye", name: "마안", rarity: "normal", text: "봄이 없을 때 공격력 30% 증가" },
+    { id: "startboost", name: "스타트부스트", rarity: "normal", text: "파워가 1일 때 공격력 50% 증가" },
+    { id: "slipper", name: "유리구두", rarity: "rare", text: "그레이즈 20회마다 보호막 생성 · 중첩 불가" },
+    { id: "dew", name: "신록의이슬", rarity: "rare", text: "파워업에 필요한 P 1 감소 · 공격력 5% 증가", attack: 0.05 },
+    { id: "bigbang", name: "빅뱅", rarity: "rare", text: "일반 공격력 10% 감소 · 봄 공격력 60% 증가", normalAttack: -0.1, bomb: 0.6 },
+    { id: "kaleidoscope", name: "만화경", rarity: "rare", text: "봄 공격력 20% 감소 · 일반 공격력 30% 증가", normalAttack: 0.3, bomb: -0.2 },
+    { id: "fairycloak", name: "요정의망토", rarity: "epic", text: "피격 반경 2 감소 · 최대 생명 1 증가", radius: -2, life: 1 },
+    { id: "resurgence", name: "기사회생", rarity: "rare", text: "부활 시 생명 전부 회복 · 파워 최대" },
+    { id: "miracle", name: "기적의증명", rarity: "epic", text: "부활 시 봄 5 획득 · 파워 최대" },
+    { id: "blessing", name: "여신의가호", rarity: "epic", text: "매 스테이지 시작 시 보호막 생성 · 중첩 불가" },
+    { id: "steelshield", name: "강철방패", rarity: "normal", text: "피격 시 파워 감소 방지" },
+    { id: "cursedsword", name: "저주의검", rarity: "rare", text: "공격력 15% 증가 · 회복 아이템 드랍 제거", attack: 0.15 },
+    { id: "burningcore", name: "버닝코어", rarity: "rare", text: "일반 공격력 30% 증가 · 피격 시 파워 초기화", normalAttack: 0.3 },
+    { id: "rainbowring", name: "레인보우링", rarity: "rare", text: "일반 공격력 20% 증가 · 최대 봄 3 감소", normalAttack: 0.2, bombCapacity: -3 },
+    { id: "starpowder", name: "스타파우더", rarity: "normal", text: "보호막이 있을 때 공격력 20% 증가" },
+    { id: "chaoscarnival", name: "카오스카니발", rarity: "rare", text: "아이템 흡인 범위 300 감소 · 소지 봄과 최대 봄 2 증가", attraction: -300, bombs: 2 },
+    { id: "goldcoin", name: "황금동전", rarity: "normal", text: "점수 아이템 획득 점수 100% 증가" },
+    { id: "forgetmenot", name: "물망초", rarity: "normal", text: "페어리와 다크페어리 공격력 100% 증가" },
+    { id: "phoenixfeather", name: "불사조의깃털", rarity: "rare", text: "공격력 20% 감소 · 부활 기회 1회 증가", attack: -0.2, revives: 1 },
+    { id: "supernova", name: "초신성", rarity: "rare", text: "봄 공격력 60% 증가 · 피격 시 봄 1 추가 소모", bomb: 0.6 },
+    { id: "holysword", name: "성검", rarity: "epic", text: "적과 가까울수록 공격력 증가 · 최대 50%" },
+    { id: "holyflame", name: "홀리플레임", rarity: "epic", text: "필살기를 피해 20000의 홀리플레임으로 교체 · 무적 2초 · 남은 봄과 파워 전부 소모" },
+    { id: "divineiris", name: "신기 아이리스", appearance: "무지갯빛 왕관", rarity: "legendary", hidden: true, text: "소지 봄과 최대 봄 3 증가", bombs: 3 },
+    { id: "demonicbelzebuth", name: "마신기 벨제뷔트", appearance: "어둠의 단검", rarity: "legendary", hidden: true, text: "공격력 50% 증가 · 최대 생명 2 감소", attack: 0.5, life: -2 }
+  ];
+  var COLLECTIBLE_ARTIFACTS = ARTIFACTS.filter((artifact) => !artifact.hidden);
+  var DIFFICULTIES = [
+    { id: "easy", name: "쉬움", hp: 0.836, speed: 0.78, interval: 1.2, lives: 4, maxLife: 4, tickets: 1 },
+    { id: "normal", name: "보통", hp: 1.15, speed: 1, interval: 1, lives: 3, maxLife: 4, tickets: 1 },
+    { id: "hard", name: "어려움", hp: 1.56, speed: 1.19, interval: 0.82, lives: 3, maxLife: 3, tickets: 2 },
+    { id: "abyss", name: "심연", hp: 1.56, speed: 1.27, interval: 0.74, lives: 3, maxLife: 3, tickets: 2 }
+  ];
+  var regularHeroes = HEROES.flatMap((hero, i) => hero.hidden ? [] : [i]);
+  var COSTUMES = Object.freeze([
+    { id: "night-pajama", hero: 6, name: "파자마", tier: "daily" },
+    { id: "night-longcoat", hero: 6, name: "롱패딩", tier: "daily" },
+    { id: "rumi-school", hero: 0, name: "교복", tier: "daily" },
+    { id: "rumi-sailor", hero: 0, name: "세일러복", tier: "daily" },
+    { id: "zeke-paladin", hero: 2, name: "성기사", tier: "fantasy" },
+    { id: "luna-gothic", hero: 1, name: "고딕로리타", tier: "fantasy" },
+    { id: "luna-shadowcat", hero: 1, name: "섀도우캣", tier: "fantasy" },
+    { id: "snow-snowmaid", hero: 4, name: "눈꽃메이드", tier: "fantasy" },
+    { id: "jasmine-idol", hero: 3, name: "아이돌", tier: "special" },
+    { id: "jasmine-wedding", hero: 3, name: "웨딩", tier: "special" },
+    { id: "zeke-yukata", hero: 2, name: "유카타", tier: "special" },
+    { id: "snow-sakurabunny", hero: 4, name: "사쿠라바니", tier: "special" }
+  ]);
+  var COSTUME_TIERS = Object.freeze([
+    { id: "daily", name: "일상", cost: 10, lineup: COSTUMES.filter((c) => c.tier === "daily") },
+    { id: "fantasy", name: "판타지", cost: 10, lineup: COSTUMES.filter((c) => c.tier === "fantasy") },
+    { id: "special", name: "스페셜", cost: 10, lineup: COSTUMES.filter((c) => c.tier === "special") },
+    { id: "miracle", name: "미라클", cost: 30, lineup: COSTUMES }
+  ]);
+  var ACHIEVEMENTS = Object.freeze(DUNGEONS.map((dungeon) => ({
+    id: `abyss-${dungeon.id}`,
+    dungeon: dungeon.id,
+    name: `${dungeon.name} · 심연`,
+    text: "심연 모드 클리어 · 꿈의결정 3개"
+  })));
+  var RANDOM_DAILY_LIMIT = 3;
+  var SHARD_AWARD = Object.freeze({ normal: 1, rare: 3, epic: 5 });
+  var SHOP_COST = Object.freeze({ artifact: 5, reset: 1, ...Object.fromEntries(COSTUME_TIERS.map((tier) => [tier.id, tier.cost])) });
+  var MAX_COUNT = Number.MAX_SAFE_INTEGER;
+  function finiteCount(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n < 0) return 0;
+    return Math.min(Math.floor(n), MAX_COUNT);
+  }
+  function isShopTicket(ticket) {
+    return !!ticket && ticket.source === "shop" && ticket.kind === "artifact";
+  }
+  var PROFILE_VERSION = 8;
+  var artifactIds = new Set(COLLECTIBLE_ARTIFACTS.map((a) => a.id));
+  var costumeIds = new Set(COSTUMES.map((c) => c.id));
+  function createProfile(raw = {}) {
+    if (!raw || typeof raw !== "object") raw = {};
+    const valid = (id) => artifactIds.has(id);
+    const claims = typeof raw.claims === "object" ? { ...raw.claims } : {};
+    const uses = raw.randomDraws;
+    const clears = Object.fromEntries(Object.entries(raw.clears && typeof raw.clears === "object" ? raw.clears : {}).filter(([key, value]) => value === true && /^[0-8]:[01]:(easy|normal|hard|abyss):(0|[1-9]|1[01])$/.test(key)));
+    const costumesOwned = [...new Set((Array.isArray(raw.costumesOwned) ? raw.costumesOwned : []).filter((id) => costumeIds.has(id)))];
+    const costumesEquipped = {};
+    for (const [hero, id] of Object.entries(raw.costumesEquipped && typeof raw.costumesEquipped === "object" ? raw.costumesEquipped : {}))
+      if (costumesOwned.includes(id) && COSTUMES.some((costume) => costume.id === id && String(costume.hero) === hero)) costumesEquipped[hero] = id;
+    const costumeTickets = Object.fromEntries(COSTUME_TIERS.map((tier) => [tier.id, finiteCount(raw.costumeTickets?.[tier.id])]));
+    const achievementClaims = [...new Set((Array.isArray(raw.achievementClaims) ? raw.achievementClaims : []).filter((id) => ACHIEVEMENTS.some((a) => a.id === id)))];
+    const dreamShards = finiteCount(raw.dreamShards);
+    const tickets = [];
+    if (Array.isArray(raw.tickets)) for (const ticket of raw.tickets) {
+      if (isShopTicket(ticket)) {
+        tickets.push({ source: "shop", kind: "artifact" });
+        continue;
+      }
+      if (!ticket || typeof ticket !== "object" || ticket.source === "shop") continue;
+      if (!DIFFICULTIES.some((d) => d.id === ticket.difficulty) || !Number.isInteger(ticket.dungeon) || ticket.dungeon < 0 || ticket.dungeon >= 8) continue;
+      tickets.push({ ...ticket });
+    }
+    return {
+      version: PROFILE_VERSION,
+      dreamShards,
+      randomResetTickets: finiteCount(raw.randomResetTickets),
+      randomDraws: uses && typeof uses.date === "string" ? { date: uses.date, count: Math.max(0, Math.min(RANDOM_DAILY_LIMIT, Math.floor(Number(uses.count) || 0))) } : { date: "", count: 0 },
+      owned: [.../* @__PURE__ */ new Set(["spellbook", "frozen", "crystal", ...Array.isArray(raw.owned) ? raw.owned.filter(valid) : []])],
+      equipped: [...new Set((Array.isArray(raw.equipped) ? raw.equipped : ["spellbook", "frozen", "crystal"]).filter(valid))].slice(0, 3),
+      claims,
+      tickets,
+      unlocks: raw.unlocks && typeof raw.unlocks === "object" ? raw.unlocks : {},
+      clears,
+      achievementClaims,
+      costumesOwned,
+      costumesEquipped,
+      costumeTickets,
+      learning: raw.learning && typeof raw.learning === "object" ? raw.learning : { correct: 0, total: 0, mistakes: [], read: [] }
+    };
+  }
+  function grantAchievement(profile, id) {
+    if (profile.achievementClaims.includes(id)) return;
+    profile.achievementClaims.push(id);
+    profile.dreamShards = Math.min(MAX_COUNT, profile.dreamShards + 3);
+  }
+
+  // save.js
+  var record = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+  function moveChaos(save, campaign) {
+    if (record(save.best)) {
+      save.best = { ...save.best };
+      for (const mode of ["easy", "normal", "hard"]) {
+        const key = mode + "-3";
+        if (Object.hasOwn(save.best, key)) {
+          save.best[mode + "-5"] = save.best[key];
+          delete save.best[key];
+        }
+      }
+    }
+    if (record(campaign.claims)) {
+      campaign.claims = Object.fromEntries(Object.entries(campaign.claims).map(([key, value]) => [key.replace(/:3$/, ":5"), value]));
+    }
+    if (Array.isArray(campaign.tickets)) {
+      campaign.tickets = campaign.tickets.filter((t) => t?.source === "shop" || t?.dungeon < 4).map((t) => t.dungeon === 3 ? { ...t, dungeon: 5 } : t);
+    }
+  }
+  function readSave(raw) {
+    if (!record(raw) || "campaign" in raw && !record(raw.campaign)) throw new TypeError("Expected a save object");
+    const version = Number(raw.campaign?.version ?? 0);
+    if (!Number.isInteger(version) || version < 0 || version > PROFILE_VERSION) {
+      throw new RangeError("Unsupported campaign version");
+    }
+    if (version === PROFILE_VERSION || !Object.keys(raw).length) {
+      return { ...raw, campaign: createProfile(raw.campaign) };
+    }
+    const save = { ...raw }, campaign = { ...raw.campaign };
+    if (save.settings?.mode === "relaxed") save.settings = { ...save.settings, mode: "easy" };
+    if (version < 3) moveChaos(save, campaign);
+    const profile = createProfile(campaign);
+    if (version < 8) {
+      const clears = Object.keys(profile.clears);
+      for (const { id, dungeon } of ACHIEVEMENTS) {
+        if (clears.some((key) => key.endsWith(`:abyss:${dungeon}`))) grantAchievement(profile, id);
+      }
+    }
+    return { ...save, campaign: profile };
+  }
+  function convertSave(raw) {
+    if (!record(raw) || !["campaign", "settings", "best", "tutorial"].some((key) => Object.hasOwn(raw, key))) {
+      throw new TypeError("Expected astral-bloom-v1 JSON");
+    }
+    if (raw.campaign?.version === PROFILE_VERSION && record(raw.campaign)) return raw;
+    const save = readSave(raw);
+    return { ...save, campaign: { ...raw.campaign, ...save.campaign } };
+  }
+
+  // tools/save-converter.js
+  var input = document.querySelector("textarea");
+  var message = document.querySelector("output");
+  document.querySelector("button").onclick = () => {
+    try {
+      const result = convertSave(JSON.parse(input.value));
+      const blob = new Blob([JSON.stringify(result, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "AstralBloom-v" + result.campaign.version + ".json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1e3);
+      message.textContent = "변환한 파일을 다운로드했습니다. 원본은 그대로 보관하세요.";
+    } catch {
+      message.textContent = "저장 데이터 형식과 버전을 확인하세요. 지원하지 않는 데이터는 변환하지 않습니다.";
+    }
+  };
+})();
+</script>
+</html>

@@ -7,7 +7,8 @@ const root = path.dirname(fileURLToPath(import.meta.url)), file = path.join(root
 const html = await fs.readFile(file, 'utf8');
 assert.ok(!/<script[^>]+src=|<link[^>]+href=/i.test(html), 'Offline HTML must not fetch code or external assets');
 const remoteUrls=html.match(/https?:\/\/[^\s'"`<]+/g)||[];
-assert.deepEqual(remoteUrls,['https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent'], 'Only the opt-in Gemini lesson endpoint may be remote');
+assert.deepEqual(remoteUrls,['https://generativelanguage.googleapis.com/v1beta/models/'], 'Only the opt-in Gemini lesson endpoint may be remote');
+assert.ok(html.includes('"https://generativelanguage.googleapis.com/v1beta/models/".concat(encodeURIComponent(model), ":generateContent")'));
 assert.ok(html.includes('globalThis.ASTRAL_EMBEDDED_ASSETS'), 'Offline HTML must embed asset map');
 assert.ok(html.includes('data:image/webp;base64,'), 'The single-file HTML must embed preprocessed WebP data URLs');
 assert.ok(!html.includes('data:image/png'), 'Must not embed raw PNG images');

@@ -1,16 +1,18 @@
+import { shoot, column, row } from '../danmaku.js';
+import { readSave } from '../save.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Game,CORONA_DAMAGE} from '../engine.js';
 import {BOMB_SPECS,WEAPON_COEF} from '../arsenal.js';
 import {bossCardHp} from '../spells.js';
 import {finishBoss,startCard} from './helpers.mjs';
-import {STAGES,DUNGEONS} from '../content.js';
+import {DUNGEONS} from '../content.js';
 import {createProfile,consumeRandom,randomRemaining,randomHero,RANDOM_DAILY_LIMIT,claimDungeon,drawArtifact,loadoutStats,recordDungeonClear,achievementProgress} from '../meta.js';
 const tick=(g,t,dt=1/60)=>{for(let elapsed=0;elapsed<t-1e-9;elapsed+=dt)g.update(Math.min(dt,t-elapsed));};
 function combat(options={}){const g=new Game(options);g.phase='boss';g.player.x=g.player.targetX=225;g.player.y=g.player.targetY=500;g.player.invincible=0;return g;}
 function target(g,x=225,y=150,r=25){g.spawnEnemy(x,y,{hp:1e7,r,speed:0,fire:999,image:0});return g.enemies.at(-1);}
 test('random is uniform over all nine heroes and limited to three persisted reveals per local day',()=>{
- for(let i=0;i<9;i++)assert.equal(randomHero(createProfile(),()=>(i+.5)/9),i);
+ for(let i=0;i<9;i++)assert.equal(randomHero(()=>(i+.5)/9),i);
  let p=createProfile();const today=new Date(2026,8,14,23,59),tomorrow=new Date(2026,8,15);
  for(let i=0;i<RANDOM_DAILY_LIMIT;i++){assert.equal(consumeRandom(p,()=>(i+.5)/9,today),i);p=createProfile(JSON.parse(JSON.stringify(p)));}
  assert.equal(randomRemaining(p,today),0);
@@ -19,7 +21,7 @@ test('random is uniform over all nine heroes and limited to three persisted reve
 });
 test('old Chaos claims and tickets migrate once and all ticket rarities use the same 15 percent base boundary',()=>{
  const date=new Date(2026,8,14),old={version:2,claims:{'2026-09-14:3':'hard'},tickets:[{dungeon:3,difficulty:'hard'}]};
- const p=createProfile(old);assert.equal(p.claims['2026-09-14:5'],'hard');assert.equal(p.claims['2026-09-14:3'],undefined);assert.equal(p.tickets[0].dungeon,5);
+ const p=readSave({ campaign: old }).campaign;assert.equal(p.claims['2026-09-14:5'],'hard');assert.equal(p.claims['2026-09-14:3'],undefined);assert.equal(p.tickets[0].dungeon,5);
  assert.equal(claimDungeon(p,5,'hard',date),null);assert.equal(claimDungeon(p,3,'hard',date).count,2);assert.equal(p.tickets.length,3);
  assert.deepEqual(createProfile(JSON.parse(JSON.stringify(p))),p);
  for(const difficulty of ['easy','normal','hard'])for(const [chance,rarity] of [[.1499,'rare'],[.15,'epic'],[.16,'normal']]){
@@ -69,7 +71,7 @@ test('Corona replaces every hero ultimate including healing, power cost, freeze 
 });
 test('Snow slow remains useful for five seconds after bomb immunity ends',()=>{
   const g=combat({hero:4});g.player.fire=999;g.bomb();g.hitstop=0;tick(g,3);assert.ok(g.frostTime>4.99);assert.ok(g.player.invincible<1e-8);
- g.enemyBullet(20,200,Math.PI/2,100);tick(g,1);assert.ok(Math.abs(g.bullets[0].y-235)<1e-7);tick(g,4.1);assert.equal(g.frostTime,0);
+ shoot(g, 20,200,Math.PI/2,100);tick(g,1);assert.ok(Math.abs(g.bullets[0].y-235)<1e-7);tick(g,4.1);assert.equal(g.frostTime,0);
 });
 test('Night large shot retains its size, gains damage and does not track an off-axis enemy',()=>{
  const g=combat({hero:6});target(g,400,150);g.fire(.01);const shot=g.shots[0];assert.equal(shot.r,28.8);assert.ok(Math.abs(shot.damage-12.5*WEAPON_COEF.nightmoon)<1e-8);assert.ok(!shot.homing);tick(g,.2);assert.equal(shot.x,225);
@@ -95,7 +97,7 @@ test('orbit sweeps fast movement and each enemy and each orb has its own damage 
 });
 test('forest teleports after a visible warning and sea projectiles reflect only for their lifetime',()=>{
  const g=combat({stage:3});g.player.fire=999;const e=target(g,60,130);e.special=3;e.move='sentry';tick(g,2.4);assert.ok(e.teleportTarget);assert.ok(g.effects.some(f=>f.type==='teleport'));const old=e.x;tick(g,.7);assert.notEqual(e.x,old);
- const sea=combat({stage:4});sea.player.fire=999;sea.enemyBullet(443,200,0,200,{r:6,ricochet:5});tick(sea,.05);assert.ok(sea.bullets[0].vx<0);
+ const sea=combat({stage:4});sea.player.fire=999;shoot(sea, 443,200,0,200,{r:6,ricochet:5});tick(sea,.05);assert.ok(sea.bullets[0].vx<0);
  const bullet=sea.bullets[0];bullet.age=5.01;bullet.x=443;bullet.vx=200;tick(sea,.05);assert.ok(bullet.vx>0);
 });
 test('only Poseidon aims a warned horizontal and vertical cross at once, and both axes can hit',()=>{
@@ -106,12 +108,12 @@ test('only Poseidon aims a warned horizontal and vertical cross at once, and bot
   assert.equal(cross,stage===4,`stage ${stage}`);
  }
  for(const axis of ['horizontal','vertical']){
-  const g=combat({stage:4});g.addHazard(axis==='horizontal'?g.player.y:g.player.x,30,axis);g.hazards[0].age=1.3;g.player.fire=999;
+  const g=combat({stage:4});(axis==='horizontal'?row:column)(g,axis==='horizontal'?g.player.y:g.player.x,30,{warn:1.4});g.hazards[0].age=1.3;g.player.fire=999;
   g.update(.05);assert.equal(g.player.lives,3);tick(g,.1);assert.equal(g.player.lives,2);
  }
 });
 test('boss health rises in steps from dungeon to dungeon',()=>{
- assert.equal(DUNGEONS.filter(d=>!d.challengeOnly&&!d.event).length,6);const totals=STAGES.slice(0,6).map((_,stage)=>[0,1,2].reduce((sum,card)=>sum+bossCardHp(stage,card),0));
+ assert.equal(DUNGEONS.filter(d=>!d.challengeOnly&&!d.event).length,6);const totals=DUNGEONS.slice(0,6).map((_,stage)=>[0,1,2].reduce((sum,card)=>sum+bossCardHp(stage,card),0));
  assert.ok(totals.every((hp,i)=>i===0||hp>totals[i-1]));assert.equal(totals[5],25000);
  const g=combat({stage:2});g.player.fire=999;const e=target(g);e.special=2;e.countdown=3;tick(g,2.9);assert.equal(g.bullets.length,0);tick(g,.15);assert.equal(g.bullets.length,20);
 });

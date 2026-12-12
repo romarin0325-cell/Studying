@@ -1,3 +1,4 @@
+import { instrument } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -6,8 +7,7 @@ import { COSTUMES } from '../meta.js';
 
 const root=new URL('../',import.meta.url);
 const original=await fs.readFile(new URL('dist/AstralBloom.html',root),'utf8');
-const html=original.replace('<head>',`<head><base href="${new URL('dist/',root).href}">`)
-  .replace("Object.defineProperty(globalThis, 'astralDiagnostics'", "globalThis.__costumes={get game(){return game},get profile(){return profile},get art(){return art},get renderer(){return renderer},save,finish,costumes:COSTUMES};\nObject.defineProperty(globalThis, 'astralDiagnostics'");
+const html=instrument(original, "globalThis.__costumes={get game(){return game},get profile(){return profile},get art(){return art},get renderer(){return renderer},save,finish,costumes:COSTUMES};");
 const file=new URL('artifacts/costumes-flow.html',root);
 await fs.mkdir(new URL('artifacts/',root),{recursive:true});await fs.writeFile(file,html);
 const browser=await chromium.launch({headless:true}),checks=[];

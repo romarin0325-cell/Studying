@@ -1,8 +1,7 @@
 # Shooter 진행 방식과 기능 의도
 
-[문서 시작점](README.md) · [정량 매뉴얼](../docs/MANUAL.md) · [수호자 능력](CHARACTERS.md)
+[문서 시작점](README.md) · [정량 매뉴얼](../docs/MANUAL.md) · [수호자 능력](../docs/MANUAL.md#캐릭터)
 
-기준: `7635238`의 `content.js`, `engine.js`, `meta.js`, `app.js`, `menus.js`, `learning.js`, `tutoring.js`, `tutoring-ui.js`. 아래 의도는 현재 구현과 기존 문서를 연결한 설계 해석이다.
 
 ## 한 출격의 흐름
 

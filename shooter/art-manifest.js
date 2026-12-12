@@ -1,4 +1,6 @@
-const EVENT_ASSETS = ['harmonious', 'gold-dragon', 'ancient-soul', 'behemoth', 'time-ruler'];
+import { EVENT_DUNGEONS } from './content.js';
+const EVENT_ASSETS = EVENT_DUNGEONS.map(d => d.asset);
+
 
 const resolveAsset = path => (globalThis.ASTRAL_EMBEDDED_ASSETS?.[path] ?? globalThis.ASTRAL_EMBEDDED_ASSETS?.[path.startsWith('assets/') ? path.slice(7) : `assets/${path}`] ?? path);
 const numbered = (root, group, count) => Array.from({ length: count }, (_, index) => resolveAsset(`${root}/${group}/${index}.webp`));

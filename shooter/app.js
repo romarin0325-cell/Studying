@@ -1,7 +1,9 @@
-import { HEROES, STAGES, DUNGEONS, clamp } from './content.js';
-import { COSTUMES, costumeForHero, createProfile, heroAvailable, dailyHeroes, claimDungeon, DIFFICULTIES, normalizeDifficulty, RANDOM_DAILY_LIMIT, randomHero, consumeRandom, randomRemaining, recordDungeonClear, weeklyEvent } from './meta.js';
+import { readSave } from './save.js';
+import { HEROES, DUNGEONS, clamp } from './content.js';
+import { COSTUMES, costumeForHero, heroAvailable, dailyHeroes, claimDungeon, DIFFICULTIES, normalizeDifficulty, RANDOM_DAILY_LIMIT, consumeRandom, randomRemaining, recordDungeonClear, weeklyEvent } from './meta.js';
 import { CampaignUI } from './menus.js';
-import { Game } from './engine.js';
+import { SPELL_TIME } from './spells.js';
+import { Game, powerNeeded, spellBonus } from './engine.js';
 import { Renderer, loadArt } from './render.js';
 import { AudioDirector } from './audio.js';
 
@@ -9,19 +11,17 @@ const $ = id => document.getElementById(id);
 const app = $('app'), screen = $('screen'), modal = $('modal'), hud = $('hud'), world = $('world');
 const audio = new AudioDirector();
 const storeKey = 'astral-bloom-v1';
-let saved = {}, storageAvailable = true;
-try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch { storageAvailable = false; }
-const preferences = saved.settings && typeof saved.settings === 'object' ? saved.settings : {};
-const profile = createProfile(saved.campaign);
-if((Number(saved.campaign?.version)||0)<3 && saved.best) {
-  for(const mode of ['easy','normal','hard'])if(saved.best[`${mode}-3`]!==undefined){saved.best[`${mode}-5`]=saved.best[`${mode}-3`];delete saved.best[`${mode}-3`];}
-}
+let saved, storageAvailable = true;
+try { saved = readSave(JSON.parse(localStorage.getItem(storeKey) || '{}')); }
+catch { saved = readSave({}); storageAvailable = false; }
+const preferences = saved.settings ?? {};
+const profile = saved.campaign;
 let chosenHero = clamp(Number(preferences.hero) || 0, 0, HEROES.length-1), chosenWeapon = 0, chosenStage = 0;
 if(!heroAvailable(profile,chosenHero)) chosenHero=dailyHeroes()[0];
 let difficulty = normalizeDifficulty(preferences.mode);
 audio.enabled = preferences.sound !== false;
 let art, renderer, game = null, paused = false, raf = 0, last = 0, accumulator = 0, hudTimer = 0, assetLoadPending = false;
-let announcementTimer = 0, toastTimer = 0, pointer = null, keys = new Set(), frameSamples = [], startingStage = 0;
+let announcementTimer = 0, toastTimer = 0, pointer = null, keys = new Set(), frameSamples = [], sampleIndex = 0, startingStage = 0;
 let runCount = 0;
 let menus;
 let chosenChallenge = false;
@@ -36,9 +36,7 @@ function bombDetails(index,active=false) {
   if(has('holyflame'))return {bomb:'홀리플레임',bombInfo:'모든 적에게 기본 피해 20000 · 무적 2초. 남은 봄을 모두 소모하고 파워와 누적 P를 초기화해요.'};
   return has('sun') ? {bomb:'코로나',bombInfo:'황금의 태양이 모든 적에게 피해를 줘요. 지속시간과 무적시간은 1초예요.'} : HEROES[index];
 }
-function powerRequirement(index=chosenHero) { return ([0,7].includes(index)?4:3)-(profile.equipped.includes('dew')?1:0); }
 function save() {
-  saved.campaign = profile;
   saved.settings = { hero: chosenHero, random: chosenRandom, mode: difficulty, sound: audio.enabled };
   if (!storageAvailable) return false;
   try { localStorage.setItem(storeKey, JSON.stringify(saved)); return true; } catch { storageAvailable = false; return false; }
@@ -97,7 +95,7 @@ function showSortie() {
   cancelAnimationFrame(raf); game = null; paused = false; keys.clear(); pointer = null; bombPointerId = null; audio.boss = false;
   hideAnnouncement(); closeModal(); hud.hidden = true; world.style.display = 'none'; screen.hidden = false;
   if (!chosenRandom && HEROES[chosenHero].hidden) chosenHero=dailyHeroes()[0];
-  const hero = HEROES[chosenHero], stage = STAGES[chosenStage];
+  const hero = HEROES[chosenHero], stage = DUNGEONS[chosenStage];
   app.style.setProperty('--accent', hero.color); app.style.setProperty('--scene', `url("${art.urls.worlds[chosenStage]}")`);
   $('ambient').style.backgroundImage = `url("${art.urls.worlds[chosenStage]}")`;
   // Picking another hero or weapon redraws this screen. Pictures that were already shown are kept as the
@@ -135,7 +133,7 @@ function showHelp(launchAfter) {
   const bombTitle = chosenRandom ? '랜덤으로 만나는 수호자' : hero.bomb;
   const bombInfo = chosenRandom ? `수호자를 만난 뒤 두 공격 형태 중 하나를 선택해요. 하루 기본 ${RANDOM_DAILY_LIMIT}회, 리셋권 사용 시 추가 가능. 모든 수호자는 같은 확률이에요. 필살기는 캐릭터와 유물에 따라 달라지며, 출격 전에 효과를 확인할 수 있어요.` : hero.bombInfo;
   setModal(`<span class="small-caps">YOUR FIRST FLIGHT</span><h2>별의 잔향</h2><p class="intro-copy">익숙한 하늘과 매주 새로운 만남.<br>손끝으로 작은 빛을 지켜주세요.</p>
-    <div class="help-list"><div><em>↔</em><span><b>손가락을 편하게 드래그</b>누른 위치에서 움직인 만큼 이동해요. 공격은 자동이에요.</span></div><div><em><i class="core-dot"></i></em><span><b>중앙의 작은 코어만 조심</b>머리와 망토에는 맞아도 괜찮아요. 가까이 피하면 점수 보너스!</span></div><div><em>❖</em><span><b>${bombTitle}</b>${bombInfo}</span></div>${chosenRandom?'':`<div><em>✧</em><span><b>고유 특성 · ${HEROES[chosenHero].trait.name}</b>${HEROES[chosenHero].trait.text}</span></div>`}<div><em>✦</em><span><b>파워업과 보물 수집</b>P ${['','한','두','세','네'][powerRequirement()]} 개마다 화력이 올라요. 화면 위쪽으로 가면 보물이 모여요.</span></div></div>
+    <div class="help-list"><div><em>↔</em><span><b>손가락을 편하게 드래그</b>누른 위치에서 움직인 만큼 이동해요. 공격은 자동이에요.</span></div><div><em><i class="core-dot"></i></em><span><b>중앙의 작은 코어만 조심</b>머리와 망토에는 맞아도 괜찮아요. 가까이 피하면 점수 보너스!</span></div><div><em>❖</em><span><b>${bombTitle}</b>${bombInfo}</span></div>${chosenRandom?'':`<div><em>✧</em><span><b>고유 특성 · ${HEROES[chosenHero].trait.name}</b>${HEROES[chosenHero].trait.text}</span></div>`}<div><em>✦</em><span><b>파워업과 보물 수집</b>P ${['','한','두','세','네'][powerNeeded(chosenHero, profile.equipped.includes('dew'))]} 개마다 화력이 올라요. 화면 위쪽으로 가면 보물이 모여요.</span></div></div>
     <p class="tiny-note">키보드: 방향키 / WASD 이동 · Shift 정밀 이동 · Space 봄 · Esc 일시정지<br>던전당 3스테이지. 1·2스테이지 뒤 퀴즈는 생명이나 봄 회복, 마지막 퀴즈는 최종 점수 +10%. 퀴즈 도전은 선택이에요. 주간 첫 클리어로 유물 뽑기권을 모아보세요.</p>
     <button class="primary" id="help-done">${launchAfter ? (chosenRandom ? '수호자 만나기' : '준비됐어요 · 출격') : '알겠어요'}</button>`);
   $('help-done').onclick = () => { saved.tutorial = true; save(); closeModal(); if (launchAfter) startGame(); };
@@ -164,12 +162,12 @@ async function startGame(stage = chosenStage, randomResolved = false) {
   loading.hidden=true;assetLoadPending=false;
   cancelAnimationFrame(raf); closeModal(); hideAnnouncement(); audio.start();
   screen.hidden = true; hud.hidden = false; world.style.display = 'block'; renderer.resize();
-  paused = false; keys.clear(); pointer = null; accumulator = 0; last = 0; frameSamples = []; startingStage = stage;
+  paused = false; keys.clear(); pointer = null; accumulator = 0; last = 0; frameSamples = []; sampleIndex = 0; startingStage = stage;
   const setup = { hero: chosenHero, weapon: chosenWeapon, stage, challenge:chosenChallenge, artifacts:profile.equipped.filter(id=>profile.owned.includes(id)), height: renderer.height, mode: difficulty };
   const costume = costumeIndex(chosenHero); // the same setup again (a retry) is already warm
   renderer.prewarm(onEvent => { const g = new Game({ ...setup, seed: 7, onEvent }); g.costumeIndex = costume; return g; }, JSON.stringify([setup, costume]));
   game = new Game({ ...setup, seed: 1471 + ++runCount, onEvent: handleEvent });
-  game.costumeIndex=costumeIndex(chosenHero);
+  game.costumeIndex = costume;
   $('run-artifacts').hidden=!game.challenge;
   $('weapon-label').textContent = HEROES[chosenHero].weapons[chosenWeapon].name;
   $('bomb-label').textContent = bombDetails(chosenHero).bomb;
@@ -184,7 +182,7 @@ function handleEvent(event) {
     $('ambient').style.backgroundImage = `url("${art.urls.worlds[event.stage]}")`;
     announce(`STAGE ${event.room+1} / 3`, DUNGEONS[event.stage].rooms[event.room], '');
   }
-  if (event.type === 'warning') { audio.boss = true; announce('GUARDIAN APPROACHING', STAGES[game.stageIndex].boss, `“${game.stage.intro}”`, 2900); }
+  if (event.type === 'warning') { audio.boss = true; announce('GUARDIAN APPROACHING', DUNGEONS[game.stageIndex].boss, `“${game.stage.intro}”`, 2900); }
   if (event.type === 'spellDeclare') declareSpell(event);
   if (event.type === 'bomb') announce('ASTRAL BLOOM', event.holyflame?'홀리플레임':event.corona?'코로나':HEROES[event.hero].bomb, '', 1150, true);
   buzz(event);
@@ -213,6 +211,7 @@ function buzz(event) {
 }
 // The HUD is refreshed about 12 times a second. Writing a value that has not changed still makes
 // the browser redo style and layout, so each write first checks the value on the page.
+const scoreFormat = new Intl.NumberFormat();
 const setText = (id, value) => { const el = $(id); if (el.textContent !== value) el.textContent = value; return el; };
 const setProp = (id, key, value) => { const el = $(id); if (el[key] !== value) el[key] = value; return el; };
 const setStyle = (id, key, value) => { const style = $(id).style; if (style[key] !== value) style[key] = value; };
@@ -231,27 +230,27 @@ function renderHud() {
   setStyle('combo-hud', 'opacity', game.combo > 1 ? '1' : '0'); setText('combo', `${game.combo} COMBO`); setText('multiplier', `SCORE ×${game.multiplier}`);
   setStyle('combo-meter', 'transform', `scaleX(${Math.max(0, game.comboTime / game.comboDuration)})`);
   const bossVisible = ['warning', 'boss'].includes(game.phase) && game.boss;
-  const card = bossVisible ? game.stageSpells?.[Math.max(0, game.bossPattern)] : null;
-  setText('pattern-name', bossVisible ? (card?.name || game.stage.pattern[Math.max(0, game.bossPattern)]) : '');
+  const card = bossVisible ? game.stageSpells[Math.max(0, game.bossPattern)] : null;
+  setText('pattern-name', card?.name || '');
   setText('spell-sign', card?.sign || '');
   setProp('boss-hud', 'hidden', !bossVisible);
   if (bossVisible) {
-    const b = game.boss, total = game.stageSpells?.length || 3, left = Math.max(0, total - Math.max(0, game.bossPattern) - 1);
-    const limit = card?.time ?? 40, remaining = b.card >= 0 ? Math.max(0, limit - (b.started ? b.cardTime : 0)) : limit;
+    const b = game.boss, total = game.stageSpells.length, left = Math.max(0, total - Math.max(0, game.bossPattern) - 1);
+    const limit = card.time ?? SPELL_TIME, remaining = b.card >= 0 ? Math.max(0, limit - (b.started ? b.cardTime : 0)) : limit;
     setText('boss-name', game.stage.boss); setText('boss-stars', '★'.repeat(left));
     const timer = setText('boss-phase', remaining.toFixed(remaining < 10 ? 1 : 0).padStart(2, '0')); setClass(timer, 'urgent', b.card >= 0 && remaining < 10);
     setStyle('boss-health', 'width', `${Math.max(0, b.hp / b.maxHp) * 100}%`);
     const bonus = $('spell-bonus');
     if (b.card < 0) setText('spell-bonus', '');
     else if (b.spellFailed) { setText('spell-bonus', 'BONUS FAILED'); setClass(bonus, 'failed', true); }
-    else { setText('spell-bonus', `BONUS ${(Math.round((4000 + game.stageIndex * 700 + remaining * 160) / 10) * 10).toLocaleString()}`); setClass(bonus, 'failed', false); }
+    else { setText('spell-bonus', `BONUS ${scoreFormat.format(spellBonus(game.stageIndex, remaining))}`); setClass(bonus, 'failed', false); }
   }
 }
 const BLIND_LIMIT = 3;
 function frame(now) {
   if (!game || paused) return;
   const delta = last ? Math.min((now - last) / 1000, .1) : 1 / 60; last = now;
-  if (delta > 0) { frameSamples.push(delta); if (frameSamples.length > 120) frameSamples.shift(); }
+  if (delta > 0) { frameSamples[sampleIndex] = delta; sampleIndex = (sampleIndex + 1) % 120; }
   if (keys.size && !game.finished && game.phase !== 'quiz') {
     const x = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a'));
     const y = Number(keys.has('ArrowDown') || keys.has('s')) - Number(keys.has('ArrowUp') || keys.has('w'));
@@ -377,7 +376,7 @@ window.addEventListener('blur', () => { keys.clear(); pointer = null; bombPointe
 window.addEventListener('resize', () => {
   if (!renderer || world.style.display === 'none') return;
   const previousHeight = renderer.height; renderer.resize();
-  if (game) { const ratio = renderer.height / previousHeight; game.height = renderer.height; game.player.y *= ratio; game.player.targetY = game.player.y; game.move(game.player.x, game.player.y); game.dropEventSubpatterns(true); }
+  if (game) { const ratio = renderer.height / previousHeight; game.height = renderer.height; game.player.y *= ratio; game.player.targetY = game.player.y; game.move(game.player.x, game.player.y); }
 });
 // Read-only telemetry for diagnostics, including offline/browser regression checks.
 Object.defineProperty(globalThis, 'astralDiagnostics', { get() { return {

@@ -1,9 +1,10 @@
+import { instrument } from './helpers.mjs';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 const root=new URL('../',import.meta.url),original=await fs.readFile(new URL('dist/AstralBloom.html',root),'utf8');
-const html=original.replace('<head>',`<head><base href="${new URL('dist/',root).href}">`).replace("Object.defineProperty(globalThis, 'astralDiagnostics'","globalThis.__end={get game(){return game},get profile(){return profile},get art(){return art},Game,save};\nObject.defineProperty(globalThis, 'astralDiagnostics'");
+const html=instrument(original, "globalThis.__end={get game(){return game},get profile(){return profile},get art(){return art},Game,save};");
 assert.notEqual(html,original);const file=new URL('artifacts/endgame-offline.html',root);await fs.writeFile(file,html);
 const browser=await chromium.launch({headless:true}),errors=[],network=[],checks=[];
 try{

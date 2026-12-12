@@ -1,3 +1,4 @@
+import { shoot } from '../danmaku.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Game} from '../engine.js';
@@ -9,7 +10,7 @@ const tick=(g,seconds,dt=1/60)=>{for(let t=0;t<seconds-1e-9;t+=dt)g.update(Math.
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-6,`${actual} != ${expected}`);
 function game(options={}){const g=new Game(options);g.phase='boss';g.player.x=g.player.targetX=225;g.player.y=g.player.targetY=600;g.player.invincible=0;g.player.fire=999;return g;}
 function target(g,tags={},x=225,y=200){g.spawnEnemy(x,y,{hp:1e7,r:1,speed:0,fire:999,image:0,...tags});return g.enemies.at(-1);}
-function graze(g,n){for(let i=0;i<n;i++){g.hitstop=0;g.bullets=[];g.enemyBullet(g.player.x+18,g.player.y,0,0);g.update(.001);}}
+function graze(g,n){for(let i=0;i<n;i++){g.hitstop=0;g.bullets=[];shoot(g, g.player.x+18,g.player.y,0,0);g.update(.001);}}
 
 test('ten new artifacts enter their rarity pools and survive save/load',()=>{
  const added=ARTIFACTS.slice(22,32);assert.equal(added.length,10);assert.equal(added.filter(a=>a.rarity==='normal').length,6);
@@ -33,7 +34,7 @@ test('draw uses 15 percent rare normally and 30 percent only on a correct option
 test('starting barrier absorbs a hit before shield artifact, sweeps only nearby bullets and loses no resources',()=>{
  for(const cloak of [false,true]){
   const g=game({artifacts:['clover','shield',...(cloak?['cloak']:[])]});g.power=4;g.combo=20;g.comboTime=2;
-  const resources=[g.player.lives,g.bombs,g.power,g.combo,g.stats.deaths];g.enemyBullet(225,600,0,0);g.enemyBullet(20,20,0,0);
+  const resources=[g.player.lives,g.bombs,g.power,g.combo,g.stats.deaths];shoot(g, 225,600,0,0);shoot(g, 20,20,0,0);
   g.update(.001);assert.equal(g.player.barrier,false);
   // 2026-12-11: the breaking barrier pushes away bullets within 120 px; distant ones fly on.
   assert.deepEqual(g.bullets.map(b=>[Math.round(b.x),Math.round(b.y)]),[[20,20]]);near(g.player.invincible,cloak?4:2.5);

@@ -1,8 +1,9 @@
+import { shoot } from '../danmaku.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Game} from '../engine.js';
 import {ARTIFACTS, artifactText, createProfile, drawArtifact} from '../meta.js';
-import {DUNGEONS, STAGES, LIMITS, HEROES} from '../content.js';
+import {DUNGEONS, LIMITS, HEROES} from '../content.js';
 import {spawnFormation} from '../waves.js';
 import {finishBoss,startCard} from './helpers.mjs';
 const tick=(g,t)=>{for(let elapsed=0;elapsed<t;elapsed+=1/60)g.update(1/60);};
@@ -36,7 +37,7 @@ test('blessing refreshes a single barrier every stage and keeps normal hit immun
   const g=new Game({artifacts:['blessing','clover','cloak']});
   for(const [stage,room] of [[0,0],[0,1],[5,2],[6,0]]) {
     g.startStage(stage,room);assert.equal(g.player.barrier,true);g.phase='wave';g.player.invincible=0;
-    const life=g.player.lives;g.enemyBullet(10,10,0,0);g.hitPlayer();
+    const life=g.player.lives;shoot(g, 10,10,0,0);g.hitPlayer();
     assert.equal(g.player.barrier,false);assert.equal(g.player.lives,life);assert.equal(g.player.invincible,4);assert.equal(g.bullets.length,1);
   }
 });
@@ -130,7 +131,7 @@ test('new relic effects, epic promotions, descriptions and gender-free cast data
   const origin=new Game({challenge:true});origin.power=3;offer(origin,'origin');assert.equal(origin.power,4);assert.equal(artifactText(ARTIFACTS.find(a=>a.id==='origin'),true),'파워 1 증가');
 });
 test('celestial elites combine the requested pairs and all boss phases remain bounded',()=>{
-  assert.equal(DUNGEONS.filter(d=>!d.challengeOnly&&!d.event).length,6);assert.equal(STAGES[6].boss,'창조신 아스테아');
+  assert.equal(DUNGEONS.filter(d=>!d.challengeOnly&&!d.event).length,6);assert.equal(DUNGEONS[6].boss,'창조신 아스테아');
   for(const [room,expected] of [[0,[3,0]],[1,[1,5]]]) {
     const g=new Game({challenge:true});g.startStage(6,room);g.phase='wave';
     for(let i=0;i<2;i++)spawnFormation(g,{kind:'special'});

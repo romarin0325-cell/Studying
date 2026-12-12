@@ -2,7 +2,7 @@
 
 [문서 시작점](README.md) · [진행](GAMEPLAY.md) · [밸런스](BALANCE.md)
 
-기준: `7635238`. `shooter/`의 ES module들이 원본이며 `dist/AstralBloom.html`과 `assets/prepared/`, `learning/data.js`, `docs/manual-data.js`는 생성 결과다.
+`shooter/`의 ES module들이 원본이며 `dist/*.html`, `generated-assets/`, `lab/lab-data.json`, `learning/data.js`, `docs/manual-data.js`는 생성 결과다.
 
 ## 실행 경로
 
@@ -15,9 +15,12 @@
 | 수정 내용 | 첫 파일과 심볼 | 함께 확인할 계약/자료 |
 | --- | --- | --- |
 | 수호자·두 무기·봄 이름/컨셉 | [content.js](../content.js): `HEROES` | `engine.js` 실제 분기, `docs/manual-content.js` 설명 |
-| 일반/챌린지/주간 던전 | [content.js](../content.js): `DUNGEONS`, `STAGES`, `EVENT_DUNGEONS` | `engine.js`의 구간·생성·보스, [매뉴얼](../docs/MANUAL.md) |
-| 무기 발사·관통·근접·연쇄·장판 | [engine.js](../engine.js): `Game`의 공격/충돌 분기 | [combat 회귀](../tests/patch-combat.test.mjs), `manual.test.mjs` |
+| 일반/챌린지/주간 던전 | [content.js](../content.js): `DUNGEONS`, `EVENT_DUNGEONS` | `engine.js`의 구간·생성·보스, [매뉴얼](../docs/MANUAL.md) |
+| 무기 발사·관통·근접·연쇄·장판 | [arsenal.js](../arsenal.js), [traits.js](../traits.js), `Game.updateShots` | [combat 회귀](../tests/patch-combat.test.mjs), `manual.test.mjs` |
 | 봄·홀리플레임·부활·보호막·피격 | [engine.js](../engine.js): 봄/피격/부활 및 유물 조건 | [유물 회귀](../tests/relics-patch.test.mjs), [실측](../docs/manual-data.js) |
+| 웨이브·탄막·카드 | [waves.js](../waves.js), [danmaku.js](../danmaku.js), [spells.js](../spells.js), [spells-event.js](../spells-event.js) | 보스 표기와 체력, 예고·피격·스침 |
+| 과거 저장 변환 | [save.js](../save.js), [CLI](../tools/migrate-save.mjs), [HTML](../tools/save-converter.js) | [저장 회귀](../tests/save.test.mjs) |
+| 밸런스랩 | [측정](../lab/measure.mjs), [화면](../lab/lab.js), [빌드](../lab/build-lab.mjs) | [측정 입력 해시](../tools/combat-sources.mjs) |
 | 심연 HP·탄막·보스 주기 | [engine.js](../engine.js): `ABYSS_*` 배열과 `isAbyss` 분기 | [abyss.test.mjs](../tests/abyss.test.mjs), [abyss-buffs](../tests/abyss-buffs.test.mjs) |
 | 유물 데이터·조건·능력 조립 | [meta.js](../meta.js): `ARTIFACTS`, `COLLECTIBLE_ARTIFACTS`, `loadoutStats` | 실제 상황에 따른 `Game` 적용, `artifactText` 설명 |
 | 뽑기·환급·상점·주간·요일 | [meta.js](../meta.js): `drawArtifact`, `claimDungeon`, `weekKey`, `consumeRandom`, 구매 함수 | [경제 회귀](../tests/patch-economy.test.mjs), 프로필 정규화 |
@@ -37,12 +40,10 @@
 
 ## 바꾸면 같이 봐야 하는 경계
 
-새 무기는 콘텐츠 문구·엔진 발사/명중·렌더·유물 공통 배율·봄과 지원체의 피해 경로·매뉴얼을 함께 대조한다. `power/reach` UI 지표는 DPS가 아니다. 생명·봄·피격 반경의 기본값은 난이도와 수호자 보너스, 유물에서 조립되므로 한 파일의 숫자만 고치면 설명과 실제 출격이 달라질 수 있다.
+새 무기는 콘텐츠 문구·엔진 발사/명중·렌더·유물 공통 배율·봄과 지원체의 피해 경로·매뉴얼을 함께 대조한다. 생명·봄·피격 반경의 기본값은 난이도와 수호자 보너스, 유물에서 조립되므로 한 파일의 숫자만 고치면 설명과 실제 출격이 달라질 수 있다.
 
-프로필 변경은 `createProfile`에서 옛 저장을 정규화한다. 예약 전설 유물 2개는 `COLLECTIBLE_ARTIFACTS`에 포함하지 않는다. 전투 UI의 상점/의상 결제는 실패 시 복구와 결과 공개/티켓 소모 시점을 보존한다. 과외 키 `astral-bloom-tutor-key`·모델 설정은 캠페인 저장과 별도이며, 요청 취소 후 오래된 응답을 반영하지 않는다.
+저장 입력은 `save.js`의 `readSave`를 거친다. `meta.js`의 `createProfile`은 현행 스키마만 정규화한다. 예약 전설 유물 2개는 `COLLECTIBLE_ARTIFACTS`에 포함하지 않는다. 전투 UI의 상점/의상 결제는 실패 시 복구와 결과 공개/티켓 소모 시점을 보존한다. 과외 키 `astral-bloom-tutor-key`·모델 설정은 캠페인 저장과 별도이며, 요청 취소 후 오래된 응답을 반영하지 않는다.
 
 캐릭터 전환은 즉시 반영하고 기존 전환을 취소하며 `aria-busy`를 해제한다. 같은 캐릭터의 의상 변경에만 로컬 1600ms 연출을 남긴다. 이 둘은 별도 사용자 행동이다.
 
-## 검증과 배포
-
-루트에서 `npm run verify:plan`, 필수 `npm run verify`로 변경에 대응하는 최소 검사를 사용한다. 이 PR과 같은 문서 변경은 게임 빌드/실측/브라우저 실행 대상이 아니다. 전투 숫자를 바꾸는 작업에서는 `node shooter/docs/generate-manual.mjs` 및 `--check`로 실측 문서를 갱신하고, 선택된 출시 입력 검증이 단일 HTML을 한 번 빌드·부팅한다. 다른 게임의 테스트를 추가하지 않는다.
+검증과 배포 명령은 [실행 안내](../README.md#개발과-검증)를 따른다.

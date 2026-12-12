@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Game} from '../engine.js';
-import {EVENT_DUNGEONS,STAGES,LIMITS} from '../content.js';
+import {EVENT_DUNGEONS,LIMITS} from '../content.js';
 import {spawnFormation} from '../waves.js';
 import {bossCardHp} from '../spells.js';
 import {startCard} from './helpers.mjs';
@@ -31,9 +31,9 @@ test('eight independent weekly rewards persist, exclude inactive events, and can
   assert.equal(recordDungeonClear(p,0,0,event.id,'normal'),true);
 });
 test('event stages share one mildly harder tier, celestial health rises and base-six health stays fixed',()=>{
-  const chaos=combat(5);chaos.spawnWave();const hp=chaos.enemies[0].hp;
+  const chaos=combat(5);spawnFormation(chaos,{kind:'snake',side:1});const hp=chaos.enemies[0].hp;
   const health=[];
-  for(const d of EVENT_DUNGEONS){const g=combat(d.id);g.spawnWave();health.push(g.enemies[0].hp);assert.ok(g.enemies[0].hp>hp&&g.enemies[0].hp<hp*1.12);assert.equal(g.stage.duration,chaos.stage.duration);
+  for(const d of EVENT_DUNGEONS){const g=combat(d.id);spawnFormation(g,{kind:'snake',side:1});health.push(g.enemies[0].hp);assert.ok(g.enemies[0].hp>hp&&g.enemies[0].hp<hp*1.12);assert.equal(g.stage.duration,chaos.stage.duration);
     assert.equal([0,1,2].reduce((sum,i)=>sum+bossCardHp(d.id,i),0),23000);}
   assert.equal(new Set(health).size,1);
   const totals=Array.from({length:7},(_,stage)=>[0,1,2].reduce((sum,i)=>sum+bossCardHp(stage,i),0));

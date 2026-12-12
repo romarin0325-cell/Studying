@@ -1,3 +1,4 @@
+import { instrument } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -5,8 +6,7 @@ import { chromium } from 'playwright';
 
 const root = new URL('../', import.meta.url);
 const original = await fs.readFile(new URL('dist/AstralBloom.html', root), 'utf8');
-const html = original.replace('<head>', `<head><base href="${new URL('dist/', root).href}">`)
-  .replace("Object.defineProperty(globalThis, 'astralDiagnostics'", "globalThis.__abyss={get game(){return game},get profile(){return profile},finish};\nObject.defineProperty(globalThis, 'astralDiagnostics'");
+const html = instrument(original, "globalThis.__abyss={get game(){return game},get profile(){return profile},finish};");
 const file = new URL('artifacts/abyss-shop.html', root);
 await fs.mkdir(new URL('artifacts/', root), { recursive: true });
 await fs.writeFile(file, html);
