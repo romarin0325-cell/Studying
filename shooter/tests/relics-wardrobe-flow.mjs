@@ -1,3 +1,4 @@
+import { instrument } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +9,7 @@ const root=new URL('../',import.meta.url),review=new URL('artifacts/relics-wardr
 await fs.mkdir(review,{recursive:true});
 const original=await fs.readFile(new URL('dist/AstralBloom.html',root),'utf8');
 assert.ok(!original.includes('MANUAL_BALANCE'),'manual payload must stay out of the game');
-const html=original.replace("Object.defineProperty(globalThis, 'astralDiagnostics'","globalThis.__patch={get menus(){return menus},profile,get art(){return art},get renderer(){return renderer},get game(){return game},setGame(g){game=g},Game,renderHud};\nObject.defineProperty(globalThis, 'astralDiagnostics'");
+const html=instrument(original, "globalThis.__patch={get menus(){return menus},profile,get art(){return art},get renderer(){return renderer},get game(){return game},setGame(g){game=g},Game,renderHud};");
 const file=new URL('flow.html',review);await fs.writeFile(file,html);
 const browser=await chromium.launch({headless:true}),results=[];
 try {

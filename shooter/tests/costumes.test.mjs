@@ -1,3 +1,4 @@
+import { readSave } from '../save.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
@@ -116,7 +117,7 @@ test('miracle selection and wardrobe equipment stay tied to the correct hero',()
 });
 
 test('old abyss clears migrate to twelve dungeon achievements with one retroactive reward each',()=>{
-  const old=createProfile({version:7,dreamShards:5,clears:{'0:0:abyss:0':true,'1:1:abyss:0':true,'2:0:hard:1':true,'4:0:abyss:5':true}});
+  const old=readSave({ campaign: {version:7,dreamShards:5,clears:{'0:0:abyss:0':true,'1:1:abyss:0':true,'2:0:hard:1':true,'4:0:abyss:5':true}} }).campaign;
   assert.equal(old.dreamShards,11);
   assert.deepEqual(old.achievementClaims,['abyss-0','abyss-5']);
   assert.equal(achievementProgress(old).filter(row=>row.complete).length,2);

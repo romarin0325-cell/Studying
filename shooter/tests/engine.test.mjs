@@ -1,7 +1,8 @@
+import { shoot } from '../danmaku.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../engine.js';
-import { HEROES, STAGES, LIMITS } from '../content.js';
+import { HEROES, DUNGEONS, LIMITS } from '../content.js';
 import { BOMB_SPECS } from '../arsenal.js';
 import { defeatBoss, breakCurrentCard, waitForCard, liveBullets, endWave, untilPhase } from './helpers.mjs';
 function tick(g, seconds) { for (let n = 0; n < Math.ceil(seconds * 60); n++) g.update(1 / 60); }
@@ -29,7 +30,7 @@ test('piercing blades hit a column; chain reaches a second target', () => {
 });
 test('melee clears nearby projectiles and has much stronger close damage', () => {
   // 2026-12-11: the shadow lunges to the target and cuts a beat later (.06 s).
-  const g = fixture(1, 1); g.enemyBullet(225, 320, Math.PI / 2, 0); g.fire(1 / 60);
+  const g = fixture(1, 1); shoot(g, 225, 320, Math.PI / 2, 0); g.fire(1 / 60);
   assert.equal(liveBullets(g).length, 0); assert.ok(g.stats.cancelled >= 1);
   tick(g, .1); assert.ok(g.stats.damage > 35);
   const far = fixture(1, 1); far.enemies[0].y = 125; far.player.fire = 0; far.fire(1 / 60); tick(far, .1);
@@ -37,15 +38,15 @@ test('melee clears nearby projectiles and has much stronger close damage', () =>
 });
 test('player hitbox is five logical pixels, with a real invulnerability window', () => {
   const g = fixture(); g.enemies.length = 0; g.player.invincible = 0;
-  g.enemyBullet(240, 370, 0, 0, { r: 5 }); tick(g, .02); assert.equal(g.player.lives, 3); assert.equal(g.graze, 1);
-  g.enemyBullet(225, 370, 0, 0, { r: 5 }); tick(g, .02); assert.equal(g.player.lives, 2);
-  g.enemyBullet(225, 370, 0, 0, { r: 5 }); tick(g, .2); assert.equal(g.player.lives, 2);
+  shoot(g, 240, 370, 0, 0, { r: 5 }); tick(g, .02); assert.equal(g.player.lives, 3); assert.equal(g.graze, 1);
+  shoot(g, 225, 370, 0, 0, { r: 5 }); tick(g, .02); assert.equal(g.player.lives, 2);
+  shoot(g, 225, 370, 0, 0, { r: 5 }); tick(g, .2); assert.equal(g.player.lives, 2);
 });
 test('bombs have distinct healing/buff durations and cannot be used in menus', () => {
   // 2026-12-11: ultimates differ by motion. Each clears the player's surroundings
   // at once; the rest of the screen is cleared by its own timeline before it ends.
   for (let h = 0; h < 9; h++) {
-    const g = fixture(h); g.player.lives = 2; g.enemyBullet(225, 300, 0, 0); g.enemyBullet(20, 20, 0, 0);
+    const g = fixture(h); g.player.lives = 2; shoot(g, 225, 300, 0, 0); shoot(g, 20, 20, 0, 0);
     const before = g.bombs; assert.equal(g.bomb(), true); assert.equal(g.bombs, before - 1);
     assert.ok(!liveBullets(g).some(b => b.y === 300), `hero ${h} keeps the player's surroundings clear`);
     assert.equal(g.player.lives, h === 3 ? 3 : 2); assert.equal(g.bombTime, BOMB_SPECS.heroes[h].duration);
@@ -60,7 +61,7 @@ test('power cap, score multiplier, recovery caps and quiz guard', () => {
   assert.equal(g.completeQuiz('life'), true); assert.equal(g.room, 1); assert.equal(g.attackBonus, 1);
 });
 test('six bosses have three phases, telegraphed hazards and bounded projectiles', () => {
-  for (let stage = 0; stage < STAGES.length; stage++) {
+  for (let stage = 0; stage < DUNGEONS.length; stage++) {
     const patterns = [];
     const g = new Game({ stage, onEvent: e => { if (e.type === 'pattern') patterns.push(e.phase); } });
     g.spawnBoss(); tick(g, 3.2); assert.equal(g.phase, 'boss');
@@ -76,7 +77,7 @@ test('six bosses have three phases, telegraphed hazards and bounded projectiles'
   }
 });
 test('each dungeon ends only after three rooms and its own final boss', () => {
-  for(let stage=0;stage<STAGES.length;stage++){
+  for(let stage=0;stage<DUNGEONS.length;stage++){
     const g=new Game({stage});g.player.invincible=999;
     for(let room=0;room<2;room++){
       assert.equal(g.room,room);g.phase='wave';endWave(g);

@@ -1,3 +1,4 @@
+import { instrument } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -7,12 +8,10 @@ import { COLLECTIBLE_ARTIFACTS } from '../meta.js';
 const root = new URL('../', import.meta.url), review = new URL('artifacts/boss-relics/', root);
 await fs.mkdir(review, { recursive: true });
 const original = await fs.readFile(new URL('dist/AstralBloom.html', root), 'utf8');
-const marker = "Object.defineProperty(globalThis, 'astralDiagnostics'";
-assert.ok(original.includes(marker));
-const html = original.replace(marker, `globalThis.__presentation = {
+const html = instrument(original, `globalThis.__presentation = {
   get game(){return game}, get menus(){return menus}, profile, startGame, renderHud,
   stop(){cancelAnimationFrame(raf)}, showSortie
-};\n${marker}`);
+};`);
 const fixture = new URL('flow.html', review);
 await fs.writeFile(fixture, html);
 const browser = await chromium.launch({ headless: true });
@@ -30,7 +29,7 @@ try {
     const hud = () => page.evaluate(() => ({
       hidden: document.querySelector('#boss-hud').hidden,
       name: document.querySelector('#pattern-name').textContent,
-      expected: __presentation.game.stage.pattern[Math.max(0, __presentation.game.bossPattern)]
+      expected: __presentation.game.stageSpells[Math.max(0, __presentation.game.bossPattern)].name
     }));
     await start(0);
     for (const stage of [0, 1, 6, 7]) {

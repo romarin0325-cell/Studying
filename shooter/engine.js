@@ -1,11 +1,27 @@
-import { HEROES, STAGES, DUNGEONS, LIMITS, clamp } from './content.js';
+import { HEROES, DUNGEONS, LIMITS, clamp } from './content.js';
 import { COLLECTIBLE_ARTIFACTS, DIFFICULTIES, loadoutStats } from './meta.js';
-import { TAU, shoot, aimAt, stepBullet, stepLaser, laserSegment, laserHitWidth, pointSegmentDistance } from './danmaku.js';
+import { TAU, fan, stepBullet, stepLaser, laserSegment, laserHitWidth, pointSegmentDistance } from './danmaku.js';
 import { fireWeapon, startHeroBomb, updateHeroBomb, BOMB_SPECS, weaponDamageBase, cutBullets } from './arsenal.js';
 import { newTrait, traitRoom, traitKill, traitStrike, traitGraze, traitPickup, traitHurt, traitTick, traitRewind } from './traits.js';
 import { roomPlan, spawnFormation, stepEnemy, enemyDeath, ENEMY_SCORE } from './waves.js';
 import { SPELLS, SENTINEL_SPELLS, bossCardHp, SPELL_TIME } from './spells.js';
 
+// Stable compaction keeps hit order, draw order and random draws unchanged.
+// Recycle only plain records that have no owners outside their active list.
+function retain(list, keep, pool) {
+  let write = 0;
+  for (let i = 0; i < list.length; i++) {
+    const item = list[i];
+    if (keep(item)) {
+      if (write !== i) list[write] = item;
+      write++;
+    } else if (pool) pool.push(item);
+  }
+  if (write !== list.length) list.length = write;
+}
+const alive = item => item.life > 0;
+const unexpired = item => item.age < item.life;
+const SUPPORT = [['leaf', 'fairyFire', 1], ['mirror', 'darkFairyFire', -1]];
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const DUNGEON_ENEMY_SCALE = [1.12,1.16,1.20,1.25,1.30,1.35,1.55];
 const ABYSS_ENEMY_HP_SCALE = [1.30,1.26,1.22,1.18,1.14,1.10];
@@ -20,20 +36,22 @@ const POWER_DROP_VALUE = 7;
 export const CORONA_DAMAGE = 7000;
 export const HOLYFLAME_DAMAGE = 20000;
 
+export const powerNeeded = (hero, dew) => (hero === 0 || hero === 7 ? 4 : 3) - Number(dew);
+export const spellBonus = (stage, remaining) => Math.round((4000 + stage * 700 + remaining * 160) / 10) * 10;
+
 export class Game {
   constructor({ hero = 0, weapon = 0, stage = 0, height = 900, seed = 41, mode = 'normal', artifacts = [], challenge = false, onEvent = () => {} } = {}) {
     this.challenge = challenge; this.pendingArtifacts = null; this.celestialWave = 0;
     this.hero = HEROES[hero]; this.heroIndex = hero; this.weaponIndex = weapon; this.weapon = this.hero.weapons[weapon].id;
     this.width = 450; this.height = height; this.seed = seed; this.fxSeed = (seed * 7919 + 17) >>> 0; this.mode = mode; this.onEvent = onEvent;
     this.difficulty = DIFFICULTIES.find(d => d.id === mode) || DIFFICULTIES[1];
-    this.limits = { ...LIMITS };
+    this.free = { sparks: [], particles: [], debris: [], stars: [] };
     this.loadout = loadoutStats(artifacts, this.difficulty.id); this.artifacts = new Set(this.loadout.ids);
     this.maxLife = this.loadout.maxLife + (this.hero.lifeBonus || 0); this.maxBombs = this.loadout.maxBombs + (this.hero.bombBonus || 0); this.room = 0; this.reviveUsed = false; this.reviveAttempts = 0; this.fairyFire = 0; this.darkFairyFire = 0; this.maskUses = 0;
     this.player = { x: 225, y: height * .78, targetX: 225, targetY: height * .78, radius: Math.max(1,(this.hero.radius || 5)+this.loadout.radius), lives: this.loadout.lives + (this.hero.lifeBonus || 0), barrier: this.artifacts.has('clover'), invincible: 2.5, fire: 0, tilt: 0, recoil: 0, muzzle: 0, vx: 0 };
     this.score = 0; this.bestCombo = 0; this.combo = 0; this.comboTime = 0; this.graze = 0; this.kills = 0; this.dropValue = 0;
-    this.power = this.artifacts.has('origin') ? 2 : 1; this.powerPoints = 0; this.bombs = Math.min(this.maxBombs,this.loadout.bombs + (this.hero.bombBonus || 0)); this.attackBonus = this.loadout.attack; this.bombTime = 0; this.bombPulse = 0;
-    this.comboDuration = this.artifacts.has('hourglass') ? 5.6 : 3.6;
-    this.powerRequirement = ([0,7].includes(this.heroIndex) ? 4 : 3) - (this.artifacts.has('dew') ? 1 : 0);
+    this.power = this.artifacts.has('origin') ? 2 : 1; this.powerPoints = 0; this.bombs = Math.min(this.maxBombs,this.loadout.bombs + (this.hero.bombBonus || 0)); this.attackBonus = this.loadout.attack; this.bombTime = 0;
+    this.refreshRequirements();
     this.time = 0; this.totalTime = 0; this.realTime = 0; this.phase = 'intro'; this.phaseTime = 0; this.finished = false;
     this.zones = []; this.areaFire = 0; this.scoreBonus = 0; this.rankBonus = 0; this.timeBonus = 0; this.spellBonusTotal = 0; this.bonusesFinalized = false;
     this.shots = []; this.bullets = []; this.enemies = []; this.particles = []; this.pickups = []; this.effects = []; this.hazards = []; this.lasers = []; this.cancels = []; this.timers = [];
@@ -52,6 +70,10 @@ export class Game {
   random() { this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0; return this.seed / 4294967296; }
   // Effects use their own stream so the amount of sparkle never changes the simulation.
   fxRandom() { this.fxSeed = (Math.imul(this.fxSeed, 22695477) + 1) >>> 0; return this.fxSeed / 4294967296; }
+  refreshRequirements() {
+    this.comboDuration = this.artifacts.has('hourglass') ? 5.6 : 3.6;
+    this.powerRequirement = powerNeeded(this.heroIndex, this.artifacts.has('dew'));
+  }
   get isAbyss() { return this.mode === 'abyss'; }
   get usesHeroBomb() { return !this.artifacts.has('sun') && !this.artifacts.has('holyflame'); }
   get reviveRemaining() { return Math.max(0, this.loadout.revives - Math.max(this.reviveAttempts, this.reviveUsed ? 1 : 0)); }
@@ -77,8 +99,14 @@ export class Game {
     const list = this.fx.sparks;
     for (let i = 0; i < count && list.length < 260; i++) {
       const a = dir === null ? this.fxRandom() * TAU : dir + (this.fxRandom() - .5) * 1.4, s = (90 + this.fxRandom() * 260) * speed;
-      list.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: .16 + this.fxRandom() * .22, max: .38, color, w: 1 + this.fxRandom() * 1.6 });
+      this.addSpark(x, y, Math.cos(a) * s, Math.sin(a) * s, .16 + this.fxRandom() * .22, .38, color, 1 + this.fxRandom() * 1.6);
     }
+  }
+  addSpark(x, y, vx, vy, life, max, color, w) {
+    const spark = this.free.sparks.pop() || {};
+    spark.x = x; spark.y = y; spark.vx = vx; spark.vy = vy;
+    spark.life = life; spark.max = max; spark.color = color; spark.w = w;
+    this.fx.sparks.push(spark);
   }
   fxRing(x, y, color, radius = 40, life = .35, width = 4) { if (this.fx.rings.length < 60) this.fx.rings.push({ x, y, color, radius, life, max: life, width }); }
   fxBurst(x, y, color, radius = 30) { this.fxRing(x, y, color, radius, .3, 3); this.fxSpark(x, y, color, 6, .8); }
@@ -88,7 +116,11 @@ export class Game {
       this.fxSpark(x, y, color, Math.min(14, 4 + size / 10), 1 + size / 140);
       for (let i = 0; i < Math.min(8, size / 18) && this.fx.debris.length < 90; i++) {
         const a = this.fxRandom() * TAU, s = 80 + this.fxRandom() * 200 * (size / 80);
-        this.fx.debris.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, life: .5 + this.fxRandom() * .5, max: 1, rot: this.fxRandom() * TAU, spin: (this.fxRandom() - .5) * 14, size: 2 + this.fxRandom() * 3.5, color });
+        const d = this.free.debris.pop() || {};
+        d.x = x; d.y = y; d.vx = Math.cos(a) * s; d.vy = Math.sin(a) * s - 60;
+        d.life = .5 + this.fxRandom() * .5; d.max = 1; d.rot = this.fxRandom() * TAU;
+        d.spin = (this.fxRandom() - .5) * 14; d.size = 2 + this.fxRandom() * 3.5; d.color = color;
+        this.fx.debris.push(d);
       }
     }
   }
@@ -103,10 +135,10 @@ export class Game {
     this.stageIndex = index; this.room = room; this.dungeon = DUNGEONS[index];
     this.level = this.dungeon.event ? 5.35 : index;
     const duration = [34, 30, 24][room] + Math.round(Math.min(6, this.level) * 1.2);
-    this.stage = { ...STAGES[index], name: this.dungeon.rooms[room], duration };
-    this.stageSpells = SPELLS[index] || SPELLS[0]; this.stage.pattern = this.stageSpells.map(card => card.name);
+    this.stage = { ...this.dungeon, name: this.dungeon.rooms[room], duration };
+    this.stageSpells = SPELLS[index];
     this.time = 0; this.phase = 'intro'; this.phaseTime = 0;
-    this.spawnTime = 0; this.wave = 0; this.boss = null; this.bossDefeated = false; this.bossPattern = -1; this.bossClock = 0; this.bossElapsed = 0; this.bossClearTime = Infinity;
+    this.wave = 0; this.boss = null; this.bossDefeated = false; this.bossPattern = -1; this.bossClock = 0; this.bossElapsed = 0; this.bossClearTime = Infinity;
     this.sentinelSpawned = false; this.plan = roomPlan(this); this.planIndex = 0; this.scriptClock = 0;
     this.enemies.length = this.bullets.length = this.shots.length = this.hazards.length = this.pickups.length = this.lasers.length = this.cancels.length = this.timers.length = 0;
     this.player.x = this.player.targetX = 225; this.player.y = this.player.targetY = this.height * .79;
@@ -114,7 +146,7 @@ export class Game {
     for (const list of Object.values(this.fx)) list.length = 0;
     this.pendingArtifacts = null; this.celestialWave = 0; this.timeStop = 0; this.lull = 0; this.bombState = null;
     if(this.artifacts.has('blessing'))this.player.barrier=true;
-    this.frostTime = 0; this.orbitHits = [new WeakMap(),new WeakMap()]; this.orbitPrevious = null; this.roomRecovered = false; this.ws = {}; traitRoom(this);
+    this.frostTime = 0; this.orbitHits = [new WeakMap(),new WeakMap()]; this.roomRecovered = false; this.ws = {}; traitRoom(this);
     this.player.invincible = 3; this.emit('stage', { stage: index, room });
   }
   nearest(x, y, range = 1000, exclude = null) {
@@ -122,7 +154,9 @@ export class Game {
     for (const enemy of this.enemies) {
       if (enemy.hp <= 0 || enemy === exclude || enemy.y < 15 || enemy.y > this.height - 75 || enemy.retreating) continue;
       if (enemy.boss && (this.phase !== 'boss' || enemy.invuln > 0)) continue;
-      const d = Math.hypot(enemy.x - x, enemy.y - y);
+      const dx = enemy.x - x, dy = enemy.y - y;
+      if (Math.abs(dx) >= bestD || Math.abs(dy) >= bestD) continue;
+      const d = Math.hypot(dx, dy);
       if (d < bestD) { bestD = d; best = enemy; }
     }
     return best;
@@ -131,13 +165,20 @@ export class Game {
   add(list, object, cap) { if (this[list].length < cap) this[list].push(object); }
   particlesAt(x, y, color, count = 10, force = 1) {
     for (let i = 0; i < count; i++) { const a = this.fxRandom() * TAU, s = (30 + this.fxRandom() * 100) * force;
-      this.add('particles', { x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, color, life: .25 + this.fxRandom() * .45, max: .7, r: 1 + this.fxRandom() * 3 }, LIMITS.particles); }
+      // Consume the same FX stream even at the cap.
+      const life = .25 + this.fxRandom() * .45, r = 1 + this.fxRandom() * 3;
+      if (this.particles.length >= LIMITS.particles) continue;
+      const q = this.free.particles.pop() || {};
+      q.x = x; q.y = y; q.vx = Math.cos(a) * s; q.vy = Math.sin(a) * s;
+      q.color = color; q.life = life; q.max = .7; q.r = r;
+      this.particles.push(q);
+    }
   }
   effect(type, data) { this.add('effects', { type, age: 0, life: .35, ...data }, LIMITS.effects); }
   shot(angle, damage, type, extra = {}) {
     const p = this.player, speed = extra.speed ?? 760;
     if (this.shots.length >= LIMITS.shots) return null;
-    const s = { x: p.x, y: p.y - 26, vx: Math.sin(angle) * speed, vy: -Math.cos(angle) * speed, damage, type, r: 8, life: 2.5, age: 0, hit: new Set(), ...extra };
+    const s = { x: p.x, y: p.y - 26, vx: Math.sin(angle) * speed, vy: -Math.cos(angle) * speed, damage, type, r: 8, life: 2.5, age: 0, hit: null, ...extra };
     this.shots.push(s); this.stats.shots++;
     return s;
   }
@@ -276,7 +317,10 @@ export class Game {
   // A bullet becomes one score star. What it is worth is settled here, not when it is collected.
   turnToStar(b, color = b.color, vx = (this.fxRandom() - .5) * 60, vy = -40 - this.fxRandom() * 60) {
     if (this.cancels.length >= 320) return false;
-    this.cancels.push({ x: b.x, y: b.y, vx, vy, age: 0, color, value: this.overtime ? 0 : 10 });
+    const star = this.free.stars.pop() || {};
+    star.x = b.x; star.y = b.y; star.vx = vx; star.vy = vy; star.age = 0;
+    star.color = color; star.value = this.overtime ? 0 : 10; star.dead = false;
+    this.cancels.push(star);
     return true;
   }
   // Bullets either vanish (player hit) or turn into score stars that fly home.
@@ -310,7 +354,6 @@ export class Game {
       this.bombElapsed = this.bombTicks = this.bombDamagePool = 0;
       this.bombInvincibility = 2; this.bombOrigin = {x:this.player.x,y:this.player.y};
       this.player.invincible = Math.max(this.player.invincible, 2); this.cancelBullets(true); this.hazards.length = 0; this.lasers.length = 0;
-      this.dropEventSubpatterns(true);
       this.shake(14); this.flashScreen('#ffb070', .6); this.hitStop(.08);
       for (const enemy of [...this.enemies]) { this.damage(enemy, HOLYFLAME_DAMAGE * this.loadout.bomb, enemy.x, enemy.y, 'bomb', { heavy: true, spark: '#ffb070' }); this.fxExplosion(enemy.x, enemy.y, 120, '#ffb070'); }
       this.emit('bomb', {hero:this.heroIndex,holyflame:true}); return true;
@@ -350,18 +393,12 @@ export class Game {
       this.power = this.artifacts.has('burningcore') ? 1 : Math.max(1, this.power - 1);
       if (this.artifacts.has('burningcore')) this.powerPoints = 0;
     }
-    this.cancelBullets(false); this.lasers = this.lasers.filter(l => l.age < l.warn);
+    this.cancelBullets(false); retain(this.lasers, l => l.age < l.warn);
     this.hitStop(.2); this.shake(16); this.flashScreen('#ff5a7a', .6);
     this.fxExplosion(p.x, p.y, 90, this.hero.color); this.fxRing(p.x, p.y, '#ffffff', 160, .6, 6); this.fxSpark(p.x, p.y, '#ffffff', 18, 1.6);
     this.emit('hurt', { lives: p.lives }); if (p.lives > 0) traitHurt(this);
-    if (p.lives <= 0) { this.dropEventSubpatterns(false); this.phase = 'defeat'; this.finished = true; this.emit('defeat'); } return true;
+    if (p.lives <= 0) { this.phase = 'defeat'; this.finished = true; this.emit('defeat'); } return true;
   }
-  // Legacy helpers kept for fixtures and relic tests.
-  enemyBullet(x, y, angle, speed, options = {}) { return shoot(this, x, y, angle, speed, { kind: options.shape === 'diamond' ? 'crystal' : options.shape || 'orb', ...options }); }
-  fan(x, y, count, speed, spread, aim = Math.PI / 2, opts = {}) {
-    for (let i = 0; i < count; i++) this.enemyBullet(x, y, aim + (i - (count - 1) / 2) * spread, speed, opts);
-  }
-  spawnWave() { spawnFormation(this, { kind: 'snake', side: this.wave++ % 2 ? -1 : 1 }); this.emit('wave', { wave: this.wave - 1 }); }
   spawnEnemy(x, y, data) {
     if(this.stageIndex===6 && !data.offspring && !data.miniboss && (data.elite || data.special!==undefined)) {
       const patterns=this.room===0?[3,0]:[1,5];
@@ -382,10 +419,9 @@ export class Game {
   spawnSentinel() {
     this.sentinelSpawned = true; this.cancelBullets(true);
     const e = this.spawnEnemy(225, -80, { miniboss: true, elite: true, hp: 2400 + this.level*380, r: 38, speed: 65, move: 'sentinel', fire: 1.8, kind: 'sentinel', image: this.dungeon.specialType ?? this.stageIndex });
-    e.card = SENTINEL_SPELLS[this.stageIndex] || SENTINEL_SPELLS[0]; e.cardState = {}; e.cardTime = -1.6;
+    e.card = SENTINEL_SPELLS[this.stageIndex]; e.cardState = {}; e.cardTime = -1.6;
     this.emit('sentinel', { name: this.dungeon.sentinel, attack: e.card.name, declare: e.card.declare });
   }
-  sentinelAttack(e) { const spell = e.card; if (spell) spell.tick(this, e, e.cardState, Math.max(0, e.cardTime), 1 / 60); }
   recoverRoom() {
     if(this.roomRecovered)return;
     this.roomRecovered=true;
@@ -410,19 +446,19 @@ export class Game {
   bossMove(x, y, seconds = 1.1) { const b = this.boss; if (!b) return; b.move = { fx: b.x, fy: b.y, tx: clamp(x, 60, 390), ty: clamp(y, 90, Math.min(330, this.height * .4)), t: 0, d: Math.max(.05, seconds) }; }
   declareCard(index) {
     const b = this.boss, spell = this.stageSpells[index];
-    b.card = index; b.maxHp = b.hp = b.cardHp[index]; b.cardTime = 0; b.cardState = {}; b.spellFailed = false; b.failedReason = null;
+    b.card = index; b.maxHp = b.hp = b.cardHp[index]; b.cardTime = 0; b.cardState = {}; b.spellFailed = false;
     b.invuln = 1.7; b.startAt = this.bossClock + 1.5; b.started = false;
     this.bossPattern = index; this.bossMove(225, 150, .9);
     this.emit('pattern', { phase: index, name: spell.name });
     this.emit('spellDeclare', { phase: index, name: spell.name, sign: spell.sign, declare: spell.declare, color: this.stage.color });
   }
-  failCard(reason) { const b = this.boss; if (!b || b.spellFailed || b.card < 0) return; b.spellFailed = true; b.failedReason = reason; this.emit('bonusFailed', { reason }); }
+  failCard(reason) { const b = this.boss; if (!b || b.spellFailed || b.card < 0) return; b.spellFailed = true; this.emit('bonusFailed', { reason }); }
   captureCard(b, reason) {
     const spell = this.stageSpells[b.card];
     if (!spell) return 0;
     const remaining = Math.max(0, (spell.time ?? SPELL_TIME) - b.cardTime);
     let bonus = 0;
-    if (reason === 'damage' && !b.spellFailed) { bonus = Math.round((4000 + this.stageIndex * 700 + remaining * 160) / 10) * 10; this.score += bonus; this.spellBonusTotal += bonus; this.stats.spellsCaptured++; }
+    if (reason === 'damage' && !b.spellFailed) { bonus = spellBonus(this.stageIndex, remaining); this.score += bonus; this.spellBonusTotal += bonus; this.stats.spellsCaptured++; }
     this.emit('spellBreak', { phase: b.card, name: spell.name, bonus, timeout: reason === 'timeout', failed: b.spellFailed });
     return bonus;
   }
@@ -467,12 +503,6 @@ export class Game {
     spell.tick(this, b, b.cardState, b.cardTime, dt);
     this.emit('enemyShot', { boss: true });
   }
-  addHazard(x, width, axis='vertical') { if (this.hazards.length < 14) this.hazards.push({ kind: 'line', x, width, axis, age: 0, warn: 1.4, activeDuration: .85, life: 2.25, color: '#ff5470' }); }
-  eventSubpatternKind() { return null; }
-  armEventSubpattern() {}
-  tickEventSubpattern() {}
-  spawnEventSubpattern() { return false; }
-  dropEventSubpatterns() { this.hazards = this.hazards.filter(h => h.source !== 'eventSubpattern'); }
   setMaxPower() {
     this.powerPoints = 0;
     if (this.power >= 5) return false;
@@ -509,8 +539,7 @@ export class Game {
     this.player.radius=Math.max(1,(this.hero.radius||5)+this.loadout.radius);
     this.bombs=clamp(this.bombs+this.loadout.bombs-old.bombs,0,this.maxBombs);
     this.attackBonus=this.loadout.attack;
-    this.comboDuration=this.artifacts.has('hourglass')?5.6:3.6;
-    this.powerRequirement=([0,7].includes(this.heroIndex)?4:3)-(this.artifacts.has('dew')?1:0);
+    this.refreshRequirements();
     if(id==='origin')this.power=Math.min(5,this.power+1);
     while(this.powerPoints>=this.powerRequirement && this.power<5){this.powerPoints-=this.powerRequirement;this.power++;}
     if(id==='resurgence'){this.player.lives=this.maxLife;this.setMaxPower();}
@@ -607,7 +636,7 @@ export class Game {
       if(this.finished)return;
     }
     this.updateOrbit(previousOrbit);
-    this.enemies = this.enemies.filter(e => e.hp > 0 && e.y < this.height + 90 && e.y > -260 && e.x > -160 && e.x < 610);
+    retain(this.enemies, e => e.hp > 0 && e.y < this.height + 90 && e.y > -260 && e.x > -160 && e.x < 610);
     this.updateShots(dt);
     for (const z of this.zones) {
       z.life-=dt; z.tick-=dt; z.age = (z.age || 0) + dt;
@@ -617,7 +646,7 @@ export class Game {
         for(const e of [...this.enemies]) if(distance(z,e)<z.r+e.r) this.damage(e,z.damage,e.x,e.y,'attack',{spark: z.kind === 'haven' ? '#ffe4f0' : '#c9a2ff', push: .3});
       }
     }
-    this.zones=this.zones.filter(z=>z.life>0);
+    retain(this.zones, alive);
     this.updateBullets(dt);
     if(this.finished)return;
     this.updateHazards(dt);
@@ -632,7 +661,7 @@ export class Game {
       const t = this.timers[i];
       if (t.at <= this.totalTime) { this.timers.splice(i--, 1); t.fn(); if (this.finished) return; }
     }
-    for(const [artifact,timer,side] of [['leaf','fairyFire',1],['mirror','darkFairyFire',-1]])if(this.artifacts.has(artifact)&&['wave','boss'].includes(this.phase)) {
+    for(const [artifact,timer,side] of SUPPORT)if(this.artifacts.has(artifact)&&['wave','boss'].includes(this.phase)) {
       this[timer]-=dt;if(this[timer]<=0){this[timer]=.3;this.shot(0,this.artifacts.has('forgetmenot')?30:15,side===1?'star':'nightstar',{x:p.x+side*44,y:p.y-20,homing:true,r:5});}
     }
     this.updateFx(dt);
@@ -640,11 +669,11 @@ export class Game {
       f.age += dt;
       if (f.follow) { f.x = f.follow.x; f.y = f.follow.y; }
       if(f.type==='detonation' && !f.fired && f.age>(f.wait??.75)) {
-        f.fired=true; this.fan(f.x,f.y,10,115,TAU/10); this.shake(f.radius > 100 ? 9 : 5); this.fxExplosion(f.x, f.y, f.radius * 1.4, f.color); this.fxRing(f.x, f.y, '#ffffff', f.radius * 1.3, .4, 6); this.emit('boom', { size: f.radius });
+        f.fired=true; fan(this,f.x,f.y,10,115,TAU/10); this.shake(f.radius > 100 ? 9 : 5); this.fxExplosion(f.x, f.y, f.radius * 1.4, f.color); this.fxRing(f.x, f.y, '#ffffff', f.radius * 1.3, .4, 6); this.emit('boom', { size: f.radius });
         if(distance(f,p)<f.radius)this.hitPlayer();
       }
     }
-    this.effects = this.effects.filter(f => f.age < f.life);
+    retain(this.effects, unexpired);
     if (this.phase === 'clear' && this.phaseTime > 3.4) {
       this.phase = 'quiz'; this.emit('quiz', { kind: ['vocab','collocation','grammar'][this.room] });
     }
@@ -664,12 +693,15 @@ export class Game {
       if (s.curve) { const a = s.curve * dt, cs = Math.cos(a), sn = Math.sin(a), vx = s.vx; s.vx = vx * cs - s.vy * sn; s.vy = vx * sn + s.vy * cs; }
       if (s.stopY !== undefined && !s.frozen && !s.released && s.y + s.vy * dt <= s.stopY) { s.y = s.stopY; s.vx = s.vy = 0; s.frozen = true; this.fxRing(s.x, s.y, '#f6c2f2', 16, .2, 2); }
       s.x += s.vx * dt; s.y += s.vy * dt; if (s.wave) s.x += Math.sin(s.life * 10) * s.wave;
-      if (s.trail && (s.trailCd = (s.trailCd || 0) - dt) <= 0) { s.trailCd = .03; if (this.fx.sparks.length < 240) this.fx.sparks.push({ x: s.x, y: s.y, vx: (this.fxRandom() - .5) * 30, vy: 40, life: .22, max: .22, color: s.trail, w: 1.4 }); }
+      if (s.trail && (s.trailCd = (s.trailCd || 0) - dt) <= 0) { s.trailCd = .03; if (this.fx.sparks.length < 240) this.addSpark(s.x, s.y, (this.fxRandom() - .5) * 30, 40, .22, .22, s.trail, 1.4); }
       if (s.stopY !== undefined && !s.released) continue; // a stopped hand only strikes once the clock ticks
       for (const e of this.enemies) {
-        if (e.hp <= 0 || e.spawnInvincible > 0 || s.hit.has(e) || (e.boss && this.phase !== 'boss')) continue;
-        if (distance(s, e) < e.r + s.r) {
-          s.hit.add(e); this.damage(e, s.damage, s.x, s.y, s.damageKind, { spark: s.spark, heavy: s.heavy, dir: Math.atan2(-s.vy, -s.vx) });
+        if (e.hp <= 0 || e.spawnInvincible > 0 || (e.boss && this.phase !== 'boss')) continue;
+        const reach = e.r + s.r;
+        if (Math.abs(s.y - e.y) >= reach || Math.abs(s.x - e.x) >= reach || s.hit?.has(e)) continue;
+        if (distance(s, e) < reach) {
+          if (s.pierce || s.bounce > 0) (s.hit ??= new Set()).add(e);
+          this.damage(e, s.damage, s.x, s.y, s.damageKind, { spark: s.spark, heavy: s.heavy, dir: Math.atan2(-s.vy, -s.vx) });
           s.onHit?.(this, s, e);
           if (s.zone) { s.anchor = e; this.plantZone(s); }
           if (s.echo) {
@@ -685,12 +717,12 @@ export class Game {
               this.later(.32, () => { const cx = target.x, cy = target.y; this.fxExplosion(cx, cy, radius * 1.1, '#ffc4e3'); this.fxRing(cx, cy, '#ffffff', radius, .35, 4); this.shake(3); for(const other of [...this.enemies]) if(Math.hypot(cx-other.x,cy-other.y)<radius) this.damage(other,amount,other.x,other.y,'attack',{heavy:other===target,spark:'#ffc4e3'}); });
             }
           }
-          if (s.bounce > 0) { const next=this.enemies.find(t=>t.hp>0&&!s.hit.has(t)&&distance(e,t)<300&&!(t.boss&&this.phase!=='boss')); if(next) {s.bounce--; const d=Math.max(1,distance(s,next));s.vx=(next.x-s.x)/d*620;s.vy=(next.y-s.y)/d*620;s.homing=false;s.hop=.22;this.fxRing(s.x,s.y,'#dff7ff',26,.25,2);this.emit('bounce');break;} }
+          if (s.bounce > 0) { const next=this.enemies.find(t=>t.hp>0&&!s.hit.has(t)&&distance(e,t)<300&&!(t.boss&&this.phase!=='boss')); if(next) {s.bounce--; const d=Math.max(1,distance(s,next));s.vx=(next.x-s.x)/d*620;s.vy=(next.y-s.y)/d*620;s.homing=false;this.fxRing(s.x,s.y,'#dff7ff',26,.25,2);this.emit('bounce');break;} }
           if (!s.pierce) { s.life = 0; break; }
         }
       }
     }
-    this.shots = this.shots.filter(s => s.life > 0 && s.y > -90 && s.y < this.height + 40 && s.x > -90 && s.x < 540);
+    retain(this.shots, s => s.life > 0 && s.y > -90 && s.y < this.height + 40 && s.x > -90 && s.x < 540);
   }
   // Refusing to finish a fight pays nothing: no points for bullets once its time is up,
   // not even for the ones the final blow clears away.
@@ -709,18 +741,22 @@ export class Game {
     for (const b of this.bullets) {
       const live = stepBullet(this, b, dt);
       if (b.dead || !live) continue;
+      // Invulnerability suppresses hits and grazes, but the petal ward still works.
+      const ward = this.weapon === 'petal' && this.ws.ward > 0 ? this.ws.wardRadius : 0;
+      const reach = p.invincible > 0 ? ward : Math.max(ward, Math.max(b.r, 22) + p.radius);
+      if (!reach || Math.abs(b.y - p.y) >= reach || Math.abs(b.x - p.x) >= reach) continue;
       const d = distance(b, p);
       if (d < b.r + p.radius && p.invincible <= 0) { b.dead = !p.barrier; this.hitPlayer(); }
       else if (d < 22 + p.radius && !b.grazed && p.invincible <= 0) {
         b.grazed = true; this.brush();
         this.fxSpark((b.x + p.x) / 2, (b.y + p.y) / 2, '#ffffff', 2, .7, Math.atan2(p.y - b.y, p.x - b.x));
-        traitGraze(this, b, d - b.r - p.radius);
+        traitGraze(this);
         this.emit('graze');
       }
       if(this.finished)return;
-      if (this.weapon === 'petal' && this.ws.ward > 0 && d < this.ws.wardRadius) { b.dead = true; this.turnToStar(b, '#f7dfaa', 0, -30); }
+      if (d < ward) { b.dead = true; this.turnToStar(b, '#f7dfaa', 0, -30); }
     }
-    this.bullets = this.bullets.filter(b => !b.dead && b.age < (b.life ?? 14) && b.y < this.height + 40 && b.y > -160 && b.x > -90 && b.x < 540);
+    retain(this.bullets, b => !b.dead && b.age < (b.life ?? 14) && b.y < this.height + 40 && b.y > -160 && b.x > -90 && b.x < 540);
     this.stats.maxBullets = Math.max(this.stats.maxBullets, this.bullets.length);
   }
   updateHazards(dt) {
@@ -740,7 +776,7 @@ export class Game {
       else if (Math.abs((h.axis==='horizontal'?p.y:p.x) - h.x) < h.width / 2 + p.radius) this.hitPlayer();
       if (this.finished) return;
     }
-    this.hazards = this.hazards.filter(h => h.age < h.life);
+    retain(this.hazards, unexpired);
     for (const l of this.lasers) {
       const active = stepLaser(this, l, dt);
       if (!active || p.invincible > 0 || l.harmless) continue;
@@ -750,7 +786,7 @@ export class Game {
       else if (d < w * .42 + p.radius + 18 && (l.grazeCd = (l.grazeCd || 0) - dt) <= 0) { l.grazeCd = .2; this.brush(); this.emit('graze'); }
       if (this.finished) return;
     }
-    this.lasers = this.lasers.filter(l => l.age < l.warn + l.active + .25);
+    retain(this.lasers, l => l.age < l.warn + l.active + .25);
   }
   updatePickups(dt) {
     const p = this.player;
@@ -760,7 +796,7 @@ export class Game {
       else { d.y += 52 * dt; d.x += d.vx * dt * Math.exp(-d.age); }
       if (distance(d, p) < 24) { d.dead = true; this.collect(d.type); }
     }
-    this.pickups = this.pickups.filter(d => !d.dead && d.y < this.height + 20);
+    retain(this.pickups, d => !d.dead && d.y < this.height + 20);
     // Cancelled bullets: a short float, then they stream to the player.
     let collected = 0;
     for (const s of this.cancels) {
@@ -770,21 +806,21 @@ export class Game {
       s.x += dx / d * Math.min(d, speed * dt); s.y += dy / d * Math.min(d, speed * dt);
       if (d < 18) { s.dead = true; collected++; this.score += s.value * this.multiplier * (this.artifacts.has('goldcoin') ? 2 : 1); }
     }
-    if (collected) { this.cancels = this.cancels.filter(s => !s.dead); this.emit('starCollect', { count: collected }); }
+    if (collected) { retain(this.cancels, s => !s.dead, this.free.stars); this.emit('starCollect', { count: collected }); }
   }
   updateFx(dt) {
-    const fx = this.fx;
-    for (const s of fx.sparks) { s.life -= dt; s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= Math.pow(.02, dt); s.vy *= Math.pow(.02, dt); }
+    const fx = this.fx, drag = Math.pow(.02, dt);
+    for (const s of fx.sparks) { s.life -= dt; s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= drag; s.vy *= drag; }
     for (const r of fx.rings) r.life -= dt;
     for (const d of fx.debris) { d.life -= dt; d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 420 * dt; d.rot += d.spin * dt; }
     for (const q of fx.popups) { q.life -= dt; q.y -= (q.big ? 22 : 42) * dt; }
     for (const b of fx.blasts) b.age += dt;
     for (const g of fx.ghosts) g.life -= dt;
     for (const b of fx.beams) b.life -= dt;
-    fx.sparks = fx.sparks.filter(s => s.life > 0); fx.rings = fx.rings.filter(r => r.life > 0); fx.debris = fx.debris.filter(d => d.life > 0);
-    fx.popups = fx.popups.filter(q => q.life > 0); fx.blasts = fx.blasts.filter(b => b.age < b.life); fx.ghosts = fx.ghosts.filter(g => g.life > 0); fx.beams = fx.beams.filter(b => b.life > 0);
+    retain(fx.sparks, alive, this.free.sparks); retain(fx.rings, alive); retain(fx.debris, alive, this.free.debris);
+    retain(fx.popups, alive); retain(fx.blasts, unexpired); retain(fx.ghosts, alive); retain(fx.beams, alive);
     for (const q of this.particles) { q.life -= dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= .97; q.vy *= .97; }
-    this.particles = this.particles.filter(q => q.life > 0);
+    retain(this.particles, alive, this.free.particles);
   }
   collect(type) {
     if (type === 'power') { if (this.power < 5 && ++this.powerPoints >= this.powerRequirement) { this.power++; this.powerPoints = 0; this.emit('powerup'); this.fxRing(this.player.x, this.player.y, this.hero.color, 90, .5, 5); this.fxPopup(this.player.x, this.player.y - 50, `POWER ${this.power}`, this.hero.color, true); } else if (this.power >= 5) this.score += 250; }

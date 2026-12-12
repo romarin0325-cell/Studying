@@ -6,12 +6,12 @@ import { weaponDamageBase, cutBullets, near } from './arsenal.js';
 
 const CONSTELLATION = 5, PRAYER = 40, CHIME = 12, STILL_SPEED = 95, STILL_SECONDS = .7, REWIND = 2, REWIND_SLIDE = .3;
 
-export const newTrait = () => ({ stars: [], starAt: -9, prayer: 0, chime: 0, still: 0, aura: 0, speed: 0, readyAt: 0, sleepAt: 0, trail: [], rewindUsed: false, slide: null });
+export const newTrait = () => ({ stars: [], starAt: -9, prayer: 0, chime: 0, still: 0, aura: 0, speed: 0, sleepAt: 0, trail: [], rewindUsed: false, slide: null });
 
 // A room begins: unfinished constellations fade, and the pair covers each other
 // before every boss.
 export function traitRoom(g) {
-  g.trait.stars.length = 0; g.trait.still = 0; g.trait.aura = 0; g.trait.speed = 0; g.trait.readyAt = 0;
+  g.trait.stars.length = 0; g.trait.still = 0; g.trait.aura = 0; g.trait.speed = 0;
   g.trait.trail.length = 0; g.trait.rewindUsed = false; g.trait.slide = null;
   if (g.heroIndex === 7 && g.room === 2) g.player.barrier = true;
 }
@@ -57,7 +57,7 @@ export function traitStrike(g, enemy, kind) {
   if (g.trait.sleepAt <= g.totalTime) { g.trait.sleepAt = g.totalTime + .45; g.fxPopup(enemy.x + 12, enemy.y - 16, 'z', '#e5c6ff'); }
 }
 
-export function traitGraze(g, bullet, gap) {
+export function traitGraze(g) {
   const t = g.trait, p = g.player;
   if (g.heroIndex === 0 && g.totalTime - t.starAt > .6) { t.starAt = g.totalTime; plantStar(g, p.x, p.y); }
   if (g.heroIndex === 1) { g.ws.step = Math.min(5, (g.ws.step || 0) + 1); g.ws.stepTime = 1.6; }

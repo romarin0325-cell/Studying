@@ -1,3 +1,4 @@
+import { shoot, column } from '../danmaku.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -96,7 +97,7 @@ test('holy flame replaces every hero ultimate, spends all bombs and power, deals
   for(let hero=0;hero<9;hero++) {
     const events=[],g=combat({hero,artifacts:['holyflame'],onEvent:event=>events.push(event)});
     g.bombs=5;g.power=5;g.powerPoints=2;g.player.lives=1;
-    g.enemyBullet(100,100,0,0);g.addHazard(225,28);
+    shoot(g, 100,100,0,0);column(g,225,28);
     assert.ok(g.bomb());assert.equal(g.bombKind,'holyflame');
     assert.deepEqual([g.bombs,g.power,g.powerPoints,g.bullets.length,g.hazards.length],[0,1,0,0,0]);
     // Zeke's grit: on the last life everything he does burns 20% hotter, this flame included.
@@ -122,9 +123,10 @@ test('recovery item drop acceptance is 70% in every difficulty and never bypasse
 });
 
 test('manual and its balance payload are documentation files excluded from the game bundle',async()=>{
-  const build=await fs.readFile(new URL('../build.mjs',import.meta.url),'utf8');
+  const release=await fs.readFile(new URL('../dist/AstralBloom.html',import.meta.url),'utf8');
   const app=await fs.readFile(new URL('../app.js',import.meta.url),'utf8');
-  assert.ok(!build.includes('MANUAL_BALANCE'));assert.ok(!app.includes('id="manual"'));
+  assert.doesNotMatch(release, /MANUAL_BALANCE|docs\/manual-(?:data|content)\.js/);
+  assert.ok(!app.includes('id="manual"'));
   const manual=await fs.readFile(new URL('../docs/MANUAL.md',import.meta.url),'utf8');
   for(const name of ['황금동전','물망초','불사조의깃털','초신성','성검','홀리플레임'])assert.ok(manual.includes(name));
   assert.ok(!manual.includes('신기 아이리스'));assert.ok(!manual.includes('마신기 벨제뷔트'));

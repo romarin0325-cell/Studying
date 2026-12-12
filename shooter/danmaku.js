@@ -1,9 +1,10 @@
+import { clamp, LIMITS } from './content.js';
 // Danmaku primitives. Every boss, sentinel and enemy pattern is built from these
 // pieces so that the engine owns one physics loop and one collision rule.
 // All functions take the Game as the first argument and never consume the
 // renderer: drawing reads the same objects later.
 export const TAU = Math.PI * 2;
-const clampN = (n, a, b) => Math.max(a, Math.min(b, n));
+
 
 // Visual bullet families. `r` is the real hit radius; the renderer draws a
 // larger glow around it, so a bullet always looks a little bigger than it hurts.
@@ -30,35 +31,28 @@ export function shoot(g, x, y, angle, speed, o = {}) {
   const scale = g.enemyProjectileSpeedScale();
   const b = {
     x, y, vx: Math.cos(angle) * speed * scale, vy: Math.sin(angle) * speed * scale, angle,
-    r: BULLET_KINDS[kind].r, age: 0, color: o.color || g.stage.color, shape: kind,
+    r: BULLET_KINDS[kind].r, age: 0, color: o.color || g.stage.color,
     ...o, kind, speedScale: scale
   };
-  if (o.r !== undefined) b.r = o.r;
   if (o.accel) { b.min = (o.min ?? 0) * scale; b.max = (o.max ?? 900) * scale; b.accel = o.accel * scale; }
   if (o.gravity) b.gravity = o.gravity * scale;
   if (o.fall) b.fall = o.fall * scale; // terminal falling speed for gravity bullets
-  if (g.bullets.length < g.limits.bullets) g.bullets.push(b);
+  if (g.bullets.length < LIMITS.bullets) g.bullets.push(b);
   return b;
 }
 export function ring(g, x, y, count, speed, rotation = 0, o = {}) {
-  const out = [];
   for (let i = 0; i < count; i++) {
     const a = rotation + i * TAU / count;
     if (o.gapAngle !== undefined && Math.abs(Math.atan2(Math.sin(a - o.gapAngle), Math.cos(a - o.gapAngle))) < (o.gapWidth ?? .3)) continue;
-    out.push(shoot(g, x, y, a, speed, o));
+    shoot(g, x, y, a, speed, o);
   }
-  return out;
 }
 export function fan(g, x, y, count, speed, spread, aim = Math.PI / 2, o = {}) {
-  const out = [];
-  for (let i = 0; i < count; i++) out.push(shoot(g, x, y, aim + (i - (count - 1) / 2) * spread, speed, o));
-  return out;
+  for (let i = 0; i < count; i++) shoot(g, x, y, aim + (i - (count - 1) / 2) * spread, speed, o);
 }
 // A straight line of bullets: a stream with increasing speed reads as one spear.
 export function stack(g, x, y, count, angle, base, step, o = {}) {
-  const out = [];
-  for (let i = 0; i < count; i++) out.push(shoot(g, x, y, angle, base + i * step, o));
-  return out;
+  for (let i = 0; i < count; i++) shoot(g, x, y, angle, base + i * step, o);
 }
 
 // Telegraphed laser. The warning line is harmless; the active beam hurts.
@@ -126,7 +120,7 @@ export function stepBullet(g, b, dt) {
   if (b.accel) {
     // A bullet that hangs still first needs a nudge along its own heading, or it would hang forever.
     if (!b.vx && !b.vy) { const a = b.angle ?? Math.PI / 2; b.vx = Math.cos(a); b.vy = Math.sin(a); }
-    const speed = Math.hypot(b.vx, b.vy) || 1, next = clampN(speed + b.accel * dt, b.min, b.max);
+    const speed = Math.hypot(b.vx, b.vy) || 1, next = clamp(speed + b.accel * dt, b.min, b.max);
     b.vx *= next / speed; b.vy *= next / speed;
   }
   if (b.gravity) { b.vy += b.gravity * dt; if (b.fall !== undefined && b.vy > b.fall) b.vy = b.fall; }
@@ -136,13 +130,15 @@ export function stepBullet(g, b, dt) {
     b.vx += dx / d * b.attract.force * dt; b.vy += dy / d * b.attract.force * dt;
     if (d < 34 && b.age > .6) b.dead = true;
   }
-  const calm = g.trait?.aura > 0 && Math.hypot(b.x - g.player.x, b.y - g.player.y) < g.trait.aura;
+  const aura = g.trait.aura;
+  const calm = aura > 0 && Math.abs(b.y - g.player.y) < aura && Math.abs(b.x - g.player.x) < aura
+    && Math.hypot(b.x - g.player.x, b.y - g.player.y) < aura;
   const slow = g.timeStop > 0 ? 0 : g.frostTime > 0 ? .35 : calm ? .55 : 1;
   b.x += b.vx * dt * slow; b.y += b.vy * dt * slow;
   if (b.wave) b.x += Math.cos(b.age * b.wave.freq) * b.wave.amp * dt * slow;
   if (b.ricochet && b.age < b.ricochet) {
-    if (b.x < b.r && b.vx < 0 || b.x > 450 - b.r && b.vx > 0) { b.vx = -b.vx; b.x = clampN(b.x, b.r, 450 - b.r); g.fxSpark(b.x, b.y, b.color, 3); }
-    if (b.y < b.r && b.vy < 0 || b.y > g.height - b.r && b.vy > 0) { b.vy = -b.vy; b.y = clampN(b.y, b.r, g.height - b.r); g.fxSpark(b.x, b.y, b.color, 3); }
+    if (b.x < b.r && b.vx < 0 || b.x > 450 - b.r && b.vx > 0) { b.vx = -b.vx; b.x = clamp(b.x, b.r, 450 - b.r); g.fxSpark(b.x, b.y, b.color, 3); }
+    if (b.y < b.r && b.vy < 0 || b.y > g.height - b.r && b.vy > 0) { b.vy = -b.vy; b.y = clamp(b.y, b.r, g.height - b.r); g.fxSpark(b.x, b.y, b.color, 3); }
   }
   if (b.emit && b.age >= (b.emitNext ?? b.emit.every)) { b.emitNext = b.age + b.emit.every; b.emit.fn(g, b); }
   if (b.split && (b.age >= (b.split.at ?? 99) || (b.split.near && Math.hypot(b.x - g.player.x, b.y - g.player.y) < b.split.near))) {
@@ -165,7 +161,7 @@ export function laserSegment(l) {
   return { x, y, tx: x + Math.cos(l.angle) * l.length, ty: y + Math.sin(l.angle) * l.length };
 }
 export function pointSegmentDistance(px, py, s) {
-  const dx = s.tx - s.x, dy = s.ty - s.y, q = clampN(((px - s.x) * dx + (py - s.y) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+  const dx = s.tx - s.x, dy = s.ty - s.y, q = clamp(((px - s.x) * dx + (py - s.y) * dy) / (dx * dx + dy * dy || 1), 0, 1);
   return Math.hypot(px - (s.x + dx * q), py - (s.y + dy * q));
 }
 export function stepLaser(g, l, dt) {

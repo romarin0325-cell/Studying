@@ -56,3 +56,10 @@ export function startCard(Game, options, index) {
 }
 
 export const liveBullets = g => g.bullets.filter(b => !b.dead);
+
+// Install accessors only in a test copy of the offline build.
+export function instrument(html, code) {
+  const marker = 'Object.defineProperty(globalThis, "astralDiagnostics"';
+  if (!html.includes(marker)) throw new Error('Missing diagnostics in the release bundle');
+  return html.replace(marker, () => code + '\n' + marker);
+}

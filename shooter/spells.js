@@ -308,7 +308,7 @@ const EVENT_TEXT = {
   11: [{ sign: '시계의 장', declare: '후아암… 열두 눈금이 잠들었네.' }, { sign: '정지의 장', declare: '쉼표 뒤엔 한꺼번에 읽어 줄게.' }, { sign: '회귀의 장', declare: '지나간 순간이 더 볼 만하겠어.' }]
 };
 
-// Order matches STAGES: 0-5 main, 6 creator, 7-11 weekly events.
+// Order matches DUNGEONS: 0-5 main, 6 creator, 7-11 weekly events.
 export const SPELLS = [MAJIN, LOVE, CURSE, FLORA, SEA, DEMON, CREATOR, HARMONY,
   withText(EVENT_SPELLS[8], EVENT_TEXT[8]), SOUL, withText(EVENT_SPELLS[10], EVENT_TEXT[10]), withText(EVENT_SPELLS[11], EVENT_TEXT[11])];
 

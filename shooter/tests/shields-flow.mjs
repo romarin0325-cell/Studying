@@ -1,10 +1,11 @@
+import { instrument } from './helpers.mjs';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {LIBRARY} from '../learning.js';
 const root=new URL('../',import.meta.url),original=await fs.readFile(new URL('dist/AstralBloom.html',root),'utf8');
-const html=original.replace('<head>',`<head><base href="${new URL('dist/',root).href}">`).replace("Object.defineProperty(globalThis, 'astralDiagnostics'","globalThis.__shields={get game(){return game},get profile(){return profile},get art(){return art},renderer,ARTIFACTS,save};\nObject.defineProperty(globalThis, 'astralDiagnostics'");
+const html=instrument(original, "globalThis.__shields={shoot,get game(){return game},get profile(){return profile},get art(){return art},renderer,ARTIFACTS,save};");
 assert.notEqual(html,original);await fs.mkdir(new URL('artifacts/',root),{recursive:true});
 const file=new URL('artifacts/shields-offline.html',root);await fs.writeFile(file,html);
 const browser=await chromium.launch({headless:true}),errors=[],network=[],checks=[];
@@ -35,12 +36,12 @@ try{
  await page.evaluate(()=>{const g=__shields.game;g.phase='boss';g.enemies=[];g.bullets=[];g.player.fire=999;g.player.invincible=0;});
  await page.clock.runFor(100);assert.ok(await page.locator('#barrier-status').isVisible());await shot('barrier-active');
  const before=await page.evaluate(()=>{const g=__shields.game;return [g.player.lives,g.bombs,g.power];});
- await page.evaluate(()=>{const g=__shields.game;g.enemyBullet(g.player.x,g.player.y,0,0);g.enemyBullet(100,300,0,0);});
+ await page.evaluate(()=>{const g=__shields.game;__shields.shoot(g,g.player.x,g.player.y,0,0);__shields.shoot(g,100,300,0,0);});
  await page.clock.runFor(100);assert.ok(!(await page.locator('#barrier-status').isVisible()));
  const after=await page.evaluate(()=>{const g=__shields.game;return {resources:[g.player.lives,g.bombs,g.power],bullets:g.bullets.length,immune:g.player.invincible};});
  // A breaking barrier sweeps the bullets around the player; the distant one stays.
  assert.deepEqual(after.resources,before);assert.equal(after.bullets,1);assert.ok(after.immune>2.3);await shot('barrier-break');
- await page.evaluate(()=>{const g=__shields.game;g.bullets=[];g.player.invincible=0;g.graze=19;g.enemyBullet(g.player.x+18,g.player.y,0,0);});
+ await page.evaluate(()=>{const g=__shields.game;g.bullets=[];g.player.invincible=0;g.graze=19;__shields.shoot(g,g.player.x+18,g.player.y,0,0);});
  await page.clock.runFor(100);assert.equal(await page.evaluate(()=>__shields.game.graze),20);assert.ok(await page.locator('#barrier-status').isVisible());
  await page.evaluate(()=>{const g=__shields.game;g.collect('power');g.collect('power');g.collect('power');});assert.equal(await page.evaluate(()=>__shields.game.power),2);
  checks.push('Offline gameplay: clover barrier, break immunity without bullet clear, slipper recharge and Rumi three-P dew powerup');

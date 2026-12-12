@@ -17,13 +17,13 @@ const embedded = release.match(/globalThis\.ASTRAL_EMBEDDED_ASSETS=(\{.*?\});\n/
 if (!embedded) throw new Error('Embedded asset map not found in release HTML');
 globalThis.ASTRAL_EMBEDDED_ASSETS = JSON.parse(embedded[1]); globalThis.ASTRAL_ASSET_ROOT = 'assets';
 
-const SETUPS = scenarios(LIMITS);
+const SETUPS = scenarios(LIMITS, (await import(`${src}/danmaku.js`)).shoot);
 const spec = SETUPS[scenario]; if (!spec) throw new Error(`unknown scenario ${scenario}`);
 const hero = Number(params.get('hero') ?? spec.hero), stage = spec.stage;
 const art = await loadArt(); await art.ensureGameplay({ stage, hero, challenge: false });
 const canvas = document.getElementById('world'), renderer = new Renderer(canvas, art);
 if (!quality) { renderer.quality = 0; renderer.resize(); }
-const g = new Game({ hero, weapon: 0, stage, height: renderer.height, seed: 41, artifacts: spec.artifacts || [] });
+const g = new Game({ onEvent: e => renderer.feedback(e.type, e), hero, weapon: 0, stage, height: renderer.height, seed: 41, artifacts: spec.artifacts || [] });
 spec.setup(g);
 // A fixed figure-eight flight instead of a dodging bot: identical for every version and cheap, so
 // its own work does not hide the game's. The hero is kept alive by invincibility.
@@ -53,5 +53,21 @@ function tick(now) {
   else globalThis.benchResult = { scenario, hero, stage, frames: rows.length, rows, allocatedBytes: allocated, collections, faults: [...renderer.faults.keys()],
     canvas: [canvas.width, canvas.height], cssHeight: innerHeight, quality: renderer.quality };
 }
-requestAnimationFrame(tick);
+if (params.has('soak')) {
+  // No growing timing log. Exercise the full simulation, drawing once per simulated second.
+  globalThis.advanceMinute = () => {
+    for (let i = 0; i < 3600; i++, frame++) {
+      if (frame % 3000 === 0) { g.startStage(stage, 2); spec.setup(g); }
+      if (g.finished || g.phase === "quiz") throw new Error("inactive soak");
+      fly(frame);
+      spec.each(g, frame);
+      g.update(DT);
+      if (i % 60 === 0) {
+        if (!renderer.render(g, DT) || renderer.faults.size) throw new Error('render fault');
+        ctx.getImageData(0, 0, 1, 1);
+      }
+    }
+  };
+  globalThis.sample = () => ({time:g.totalTime, bullets:g.bullets.length, phase:g.phase, sprites:renderer.bulletSprites.size, glows:renderer.glows.size});
+} else requestAnimationFrame(tick);
 </script>

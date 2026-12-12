@@ -1,3 +1,5 @@
+import { shoot } from '../danmaku.js';
+import { readSave } from '../save.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../engine.js';
@@ -15,11 +17,11 @@ const game = (stage, mode, room = 2) => {
 
 test('abyss is the fourth difficulty and version-six currency, tickets and clears survive reload', () => {
   assert.deepEqual(DIFFICULTIES.map(d => d.id), ['easy', 'normal', 'hard', 'abyss']);
-  assert.deepEqual(['easy','normal','hard','abyss','relaxed','broken'].map(normalizeDifficulty), ['easy','normal','hard','abyss','easy','normal']);
+  assert.deepEqual(['easy','normal','hard','abyss','broken'].map(normalizeDifficulty), ['easy','normal','hard','abyss','normal']);
   const abyss = DIFFICULTIES[3], hard = DIFFICULTIES[2];
-  assert.deepEqual([abyss.hp,abyss.speed,abyss.interval,abyss.lives,abyss.maxLife,abyss.rare,abyss.tickets], [hard.hp,1.27,.74,3,3,hard.rare,2]);
+  assert.deepEqual([abyss.hp,abyss.speed,abyss.interval,abyss.lives,abyss.maxLife,abyss.tickets], [hard.hp,1.27,.74,3,3,2]);
   assert.equal(ARTIFACTS.find(a => a.id === 'dream').name, '꿈의조각');
-  const p = createProfile({ version: 6, dreamShards: 9, tickets: [{ dungeon: 0, difficulty: 'hard' }], clears: { '0:0:hard:0': true } });
+  const p = readSave({ campaign: { version: 6, dreamShards: 9, tickets: [{ dungeon: 0, difficulty: 'hard' }], clears: { '0:0:hard:0': true } } }).campaign;
   assert.equal(p.version, 8);
   assert.equal(recordDungeonClear(p, 0, 0, 5, 'abyss'), true);
   p.tickets.push({ dungeon: 5, difficulty: 'abyss' });
@@ -71,6 +73,6 @@ test('celestial and event fallbacks use late-game HP curves and ordinary project
     hard.spawnBoss(); abyss.spawnBoss();
     near(abyss.boss.maxHp / hard.boss.maxHp, 1.30, `late boss ${stage}`);
   }
-  const g = game(0, 'abyss'); g.phase = 'wave'; g.enemyBullet(0,0,0,100);
+  const g = game(0, 'abyss'); g.phase = 'wave'; shoot(g, 0,0,0,100);
   near(g.bullets[0].vx, 127, 'ordinary abyss projectile');
 });

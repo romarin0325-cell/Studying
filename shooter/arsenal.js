@@ -38,14 +38,14 @@ export const near = (g, x, y, radius, fn) => { for (const e of [...g.enemies]) i
 export function cutBullets(g, x, y, radius, color = '#ffffff') {
   let n = 0;
   for (const b of g.bullets) {
-    if (b.dead || Math.hypot(b.x - x, b.y - y) > radius) continue;
+    if (b.dead || Math.abs(b.x - x) > radius || Math.abs(b.y - y) > radius || Math.hypot(b.x - x, b.y - y) > radius) continue;
     b.dead = true; n++;
     g.turnToStar(b, b.color || color, (g.fxRandom() - .5) * 50, -30 - g.fxRandom() * 40);
   }
   if (n) { g.stats.cancelled += n; g.emit('cancel', { count: n }); }
   return n;
 }
-const strongest = g => [...g.enemies].filter(e => e.hp > 0 && !(e.boss && g.phase !== 'boss') && e.y > -20).sort((a, b) => (b.boss ? 3 : b.miniboss ? 2 : b.elite ? 1 : 0) - (a.boss ? 3 : a.miniboss ? 2 : a.elite ? 1 : 0) || b.hp - a.hp);
+const strongest = g => g.enemies.filter(e => e.hp > 0 && !(e.boss && g.phase !== 'boss') && e.y > -20).sort((a, b) => (b.boss ? 3 : b.miniboss ? 2 : b.elite ? 1 : 0) - (a.boss ? 3 : a.miniboss ? 2 : a.elite ? 1 : 0) || b.hp - a.hp);
 
 // ---------------------------------------------------------------- weapons
 const WEAPONS = {
@@ -143,7 +143,14 @@ const WEAPONS = {
     const hops = 2 + Math.floor(g.power / 2), hit = new Set([target]); let from = target, broken = false;
     for (let i = 1; i <= hops; i++) g.later(.055 * i, () => {
       if (broken || !live(g)) return;
-      const next = g.enemies.filter(e => e.hp > 0 && !hit.has(e) && !(e.boss && g.phase !== 'boss') && Math.hypot(e.x - from.x, e.y - from.y) < 220).sort((a, b) => Math.hypot(a.x - from.x, a.y - from.y) - Math.hypot(b.x - from.x, b.y - from.y))[0];
+      // Chain hops may reach enemies entering the screen. Keep the earlier
+      // enemy on ties, just like the stable sort used for the original hops.
+      let next = null, best = 220;
+      for (const enemy of g.enemies) {
+        if (enemy.hp <= 0 || hit.has(enemy) || (enemy.boss && g.phase !== 'boss')) continue;
+        const distance = Math.hypot(enemy.x - from.x, enemy.y - from.y);
+        if (distance < best) { best = distance; next = enemy; }
+      }
       if (!next) { broken = true; return; }
       g.fxBeam(from.x, from.y, next.x, next.y, '#bff4ff', 6, .16, 'bolt'); g.damage(next, d * C.chainHop, next.x, next.y, 'attack', { spark: '#d3faff' });
       hit.add(next); from = next; g.sfx('zap');
@@ -220,7 +227,7 @@ function tickStillHands(g, ws, dt) {
   if (ws.beat > 0) return;
   ws.beat += STILL_BEAT;
   if (!held.length) return;
-  for (const s of held) { s.frozen = false; s.released = true; s.hit = new Set(); s.vx = 0; s.vy = -1350; s.life = 1.4; }
+  for (const s of held) { s.frozen = false; s.released = true; s.hit = null; s.vx = 0; s.vy = -1350; s.life = 1.4; }
   g.fxRing(g.player.x, g.player.y - 40, '#f6c2f2', 46, .3, 3); g.sfx('tick'); g.emit('shot', { weapon: 'stillhand' });
 }
 
@@ -266,7 +273,7 @@ export const BOMB_SPECS = {
 
 const bombTimer = (g, t, fn) => g.timers.push({ at: g.totalTime + t, fn, bomb: true });
 const bombHit = (g, e, amount, color, heavy = true) => g.damage(e, amount * g.loadout.bomb, e.x, e.y, 'bomb', { heavy, spark: color, push: 2 });
-const everyone = g => [...g.enemies].filter(e => e.hp > 0 && !(e.boss && g.phase !== 'boss'));
+const everyone = g => g.enemies.filter(e => e.hp > 0 && !(e.boss && g.phase !== 'boss'));
 
 export function startHeroBomb(g, { paidWithLife = false } = {}) {
   const spec = BOMB_SPECS.heroes[g.heroIndex] || BOMB_SPECS.heroes[0], p = g.player, color = g.hero.color;
