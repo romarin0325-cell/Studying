@@ -1292,7 +1292,8 @@ const KIT_BOTH=['ur-kit','ur-kit2'],KIT_ALL=['ur-kit','ur-kit2','ur-kit3'],KIT_O
 const NEEDS=Object.freeze({harmonious:['ur-kit','ur-sweets'],jasmine:KIT_BOTH,queen:KIT_BOTH,time_magician:KIT_BOTH,galaxy_whale:KIT_BOTH,time_ruler:KIT_BOTH,
   cinderella:KIT_ALL,venom:KIT_ONE_THREE,doom:KIT_ALL,rumi:KIT_ALL,red_dragon:KIT_ONE_THREE,aurora:KIT_ALL,star_boy:KIT_ONE_THREE,behemoth:['ur-kit','effects-behemoth']});
 // A sequence runs only with its art loaded; otherwise the previous visuals stay (same fallback rule as Ragnarok).
-export function urReady(fx,hero){const spec=UR_SPECS[hero];return !!spec&&(NEEDS[hero]||['ur-kit']).every(id=>fx.art?.images?.[id]);}
+// Asked for every UR hero on every frame, so it walks the sheet list without building a list or a callback.
+export function urReady(fx,hero){if(!UR_SPECS[hero])return false;const images=fx.art?.images,needs=NEEDS[hero];if(!needs)return !!images?.['ur-kit'];for(const id of needs)if(!images?.[id])return false;return true;}
 export function urSpec(fx,skill){return skill&&skill.kind!=='dream'&&urReady(fx,skill.hero)?UR_SPECS[skill.hero]:null;}
 // A unit's form changed between two frames (render.js): its hero's sequence may mark the moment (a transformation ending).
 export function formChange(fx,u,p,from,to){const spec=UR_SPECS[u.hero];if(spec?.formChange&&urReady(fx,u.hero))spec.formChange(fx,u,p,from,to);}
