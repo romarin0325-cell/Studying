@@ -4,6 +4,7 @@
 // the run fails on horizontal overflow or a key control outside the screen.
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const app=new URL('../dist/DREAMWEAVER.html',import.meta.url).href;
@@ -46,7 +47,7 @@ async function capture(name,controls){
       return {bad,clipped:[...new Set(clipped)].slice(0,6)};
     },controls);
     const file=name+'-'+width+'.png';
-    await page.screenshot({path:new URL(file,out)});
+    await page.screenshot({path:fileURLToPath(new URL(file,out))});
     for(const b of found.bad) issues.push(file+': '+b);
     if(found.clipped.length) notes.push(file+' clipped text: '+found.clipped.join(' | '));
   }
