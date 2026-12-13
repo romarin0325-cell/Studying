@@ -542,7 +542,7 @@ test('an Astra 6.3 presentation change builds it once before its browser scenari
     const plan = createPlan(changes(file));
     const build = plan.steps.findIndex(s => s.id === 'card:astra63:1-build');
     assert.ok(build >= 0, file);
-    for (const name of ['catalog', 'play', 'transfer', 'shared']) {
+    for (const name of ['catalog', 'play', 'transfer', 'shared', 'screens']) {
       assert.ok(plan.steps.findIndex(s => s.id === 'card:astra63:2-' + name) > build, file + ' ' + name);
     }
     assert.equal(plan.warnings.some(w => w.includes('No automated test mapped')), false, file);

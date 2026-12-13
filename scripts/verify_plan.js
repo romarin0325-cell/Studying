@@ -241,14 +241,14 @@ function planCardLegacy(plan, files, currentFiles) {
 }
 
 // Astra 6.3 is a standalone presentation over current card/game. Its build and
-// four browser scenarios run when the presentation itself changes.
+// five browser scenarios run when the presentation itself changes.
 function planCardAstra63(plan, files, currentFiles) {
   const isAstraSource = file => /^card-astra6\.3\/(?:(?:src|assets|tests)\/|(?:build\.mjs|package\.json)$)/.test(file) && !isDocumentation(file);
   for (const file of currentFiles.filter(file => isAstraSource(file) && /\.(?:js|mjs)$/.test(file))) addNodeCheck(plan, 'card', file);
   const touched = files.some(file => isAstraSource(file) || file.startsWith('card-astra6.3/dist/'));
   if (!touched) return;
   addStep(plan, makeStep('card:astra63:1-build', 'card', 'Build the Astra 6.3 presentation', 'node', ['card-astra6.3/build.mjs']));
-  for (const name of ['catalog', 'play', 'transfer', 'shared']) {
+  for (const name of ['catalog', 'play', 'transfer', 'shared', 'screens']) {
     addBrowserScript(plan, 'card', 'card:astra63:2-' + name, 'Run the Astra 6.3 browser scenario: ' + name, 'card-astra6.3/tests/' + name + '.mjs');
   }
 }
