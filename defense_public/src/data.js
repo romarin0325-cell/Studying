@@ -1811,27 +1811,27 @@ export const BOSSES = {
     "name": "인조마신",
     "color": "#8ee8ee",
     "pattern": "seal",
-    "warning": "기절 · 빛나는 한 행 2.4초",
+    "warning": "빛나는 한 행 2.4초 기절",
     "exposeScale": 2,
     "aura": 180,
     "auraImmuneControl": "stun",
-    "trait": "행 기절 · 보스 주변 기절 무효 · 노출 2배",
+    "trait": "한 행 기절 · 보스 주변 기절 무효 · 노출 효과 2배",
     "frame": 0
   },
   "love_iris": {
     "name": "아이리스",
     "color": "#f7b6d4",
     "pattern": "starlust",
-    "warning": "사랑의 시험 · 별빛이 가득 차 있으면 별빛 −60",
-    "trait": "가득 찬 별빛 강탈",
+    "warning": "사랑의 시험 · 별빛이 가득 차 있으면 60 강탈",
+    "trait": "별빛이 가득 차 있으면 60 강탈",
     "frame": 1
   },
   "curse_iris": {
     "name": "저주받은 아이리스",
     "color": "#bc8be0",
     "pattern": "curse",
-    "warning": "저주 · 동료 한 명이 해제될 때까지 행동하지 못합니다",
-    "trait": "예고 없는 저주 2회 · 합성·회수·자스민으로 해제",
+    "warning": "저주 · 무작위 동료 한 명",
+    "trait": "무작위 동료 한 명에게 저주",
     "frame": 2
   },
   "flora": {
@@ -1842,7 +1842,7 @@ export const BOSSES = {
     "immune": "poison",
     "dotScale": {"burn":2},
     "aura": 180,
-    "trait": "보스 주변 중독 무효 · 화상 피해 2배",
+    "trait": "한 칸 기절 · 보스 주변 중독 무효 · 화상 피해 2배",
     "frame": 3
   },
   "poseidon": {
@@ -1853,25 +1853,25 @@ export const BOSSES = {
     "immune": "burn",
     "dotScale": {"poison":2},
     "aura": 180,
-    "trait": "보스 주변 화상 무효 · 중독 피해 2배",
+    "trait": "한 칸 기절 · 보스 주변 화상 무효 · 중독 피해 2배",
     "frame": 4
   },
   "beelzebub": {
     "name": "벨제뷔트",
     "color": "#dfa590",
     "pattern": ["warp","seal"],
-    "warning": "공간 붕괴 · 감속·기절·빙결이 아닌 적이 앞으로 순간이동",
-    "warnings": {"warp":"공간 붕괴 · 감속·기절·빙결이 아닌 적이 앞으로 순간이동","seal":"붕괴의 문장 · 빛나는 한 행 2.4초 기절"},
-    "trait": "제어되지 않은 적을 앞당김 · 행 기절",
+    "warning": "공간 붕괴 · 적이 앞으로 순간이동 (감속·기절·빙결 중이면 제외)",
+    "warnings": {"warp":"공간 붕괴 · 적이 앞으로 순간이동 (감속·기절·빙결 중이면 제외)","seal":"붕괴의 문장 · 빛나는 한 행 2.4초 기절"},
+    "trait": "한 행 기절 · 적을 앞으로 순간이동 (감속·기절·빙결 중이면 제외)",
     "frame": 5
   },
   "thor": {
     "name": "토르",
     "color": "#a9dcff",
     "pattern": "storm",
-    "warning": "신벌의 낙뢰 · 빛나는 3칸에서 이동하세요",
-    "judgement": "천둥 기둥 · 빛나는 세로 3줄이 3초 기절합니다. 토르를 기절시키면 취소됩니다",
-    "trait": "낙뢰 3칸 · 길 중간에서 세로 3줄 기절 1회 · 기절로 취소",
+    "warning": "신벌의 낙뢰 · 빛나는 3칸 기절, 별빛 감소",
+    "judgement": "천둥 기둥 · 빛나는 세로 3줄 3초 기절 (토르를 기절시키면 취소)",
+    "trait": "3칸 기절, 별빛 감소 · 길 중간에서 세로 3줄 기절 (토르를 기절시키면 취소)",
     "atlas": "bosses-expansion",
     "frame": 0
   },
@@ -1879,8 +1879,8 @@ export const BOSSES = {
     "name": "아레스",
     "color": "#ffa88b",
     "pattern": "shuffle",
-    "warning": "투신의 난무 · 2.6초 뒤 모든 동료의 자리가 뒤섞입니다",
-    "trait": "전체 재배치",
+    "warning": "투신의 난무 · 모든 동료의 자리 뒤섞기",
+    "trait": "모든 동료의 자리 뒤섞기",
     "atlas": "bosses-expansion",
     "frame": 1
   },
@@ -1888,10 +1888,10 @@ export const BOSSES = {
     "name": "아스테아",
     "color": "#e8d3ff",
     "pattern": "judgement",
-    "warning": "천벌 · 빛나는 칸의 동료가 사라집니다. 옮기세요",
+    "warning": "천벌 · 빛나는 칸의 동료 소멸",
     "basicScale": 0.5,
     "deathWard": 180,
-    "trait": "일반 공격·장판 피해 절반 · 보스 주변 즉사 면역 · 예고된 칸에 천벌",
+    "trait": "한 칸의 동료 소멸 · 일반 공격·장판 피해 절반 · 보스 주변 즉사 무효",
     "atlas": "bosses-expansion",
     "frame": 2
   }

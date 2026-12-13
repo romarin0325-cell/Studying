@@ -600,8 +600,12 @@ try{
     assert.equal(await painting.locator('#sheet-title').innerText(),firstConstellation.title);
     assert.equal(await painting.locator('.art-frame img').getAttribute('alt'),firstConstellation.title);
     await shot(page,'library-painting',390,844);
-    await painting.getByRole('button',{name:'회랑에 걸기',exact:true}).click();
+    await painting.getByRole('button',{name:'닫기',exact:true}).last().click();
     await page.locator('#sheet[data-kind="result"]').waitFor();
+    // Seen from the result: the library has nothing new to announce, and the painting already hangs there.
+    await close(page);await nav(page,'홈');assert.equal(await page.locator('[data-action="library"] .dot').count(),0);
+    await page.locator('[data-action="library"]').click();await page.locator('.gal-card.open').waitFor();
+    assert.equal(await page.locator('.gal-card.fresh').count(),0);
     await t.context.close();
   }
   const gauge=createProfile(NOW);gauge.pity.normal=TUNING.pity.normal;const pity=await boot(390,844,gauge);await nav(pity.page,'소환');

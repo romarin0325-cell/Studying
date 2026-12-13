@@ -2,7 +2,7 @@ import {CHALLENGE_WAVES,TIERS,TIER_IDS,HERO,HEROES,HIDDEN,ARTIFACT,ARTIFACTS,RAR
 import {talkLines,greetLine,joinLine} from './lines.js';
 import {relicLevel,relicCost,relicPhase,relicScale,relicPoints,collectionPoints,collectionBonus,COLLECTION_WEIGHT,COLLECTION_OWN_BONUS,COLLECTION_POINTS_PER_PERCENT} from './economy.js';
 import {calendar,heroPool,lateOpen,duplicateCost,enhanceMultiplier,specialMultiplier,heroMultiplier,combatPower,draftHeroEntry,bedCost,bedOpen,GARDENS,critChance,critDamage,stardustRate,stardustBonus,dispatchDust,roseAttack,springGauge,seedGold,openDispatchSlots,DISPATCH_UNLOCK_STAGES,dispatchReward,relicTier,relicThreshold,relicTierRates,relicRatesAt,idleReward,stageReward,HOUR,PERFECT_REWARD} from './economy.js';
-import {TEMPO,periodOf,guardianSlots} from './tempo.js';
+import {TEMPO,periodOf} from './tempo.js';
 import {ProfileStore,createProfile,lateNoticeIds,available,away,teamPower,DAILY_MISSIONS,missionDone,weeklyStage,weeklyState,metBosses,basketState,PRESET_SLOTS} from './profile.js';
 import {featureOpen,UNLOCKS} from './beginner.js';
 import {autoDeck,autoRelics,autoTwin,oathDeck} from './auto-team.js';
@@ -68,12 +68,6 @@ const stageLabel=n=>String(n).padStart(2,'0');
 const kstTime=at=>new Date(at+9*HOUR).toISOString().slice(11,16);
 const remainingTime=ms=>{const m=Math.max(0,Math.ceil(ms/60000));return `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;};
 const countdown=(end,suffix='',at=now())=>`<span class="period-chip"><span data-countdown="${end}">${remainingTime(end-at)}</span> ${suffix}</span>`;
-function guardianNote(id){
-  const at=now(),c=calendar(at),active=c.guardian===id;
-  const next=guardianSlots(id,at,active?3:2).filter(slot=>slot.start>at);
-  const label=({start})=>{const day=calendar(start).day;return `${kstTime(start)}${day===c.day?'':` (${day.slice(5).replace('-','/')} KST)`}`;};
-  return `<span data-period-end="${c.periods.guardian.end}">${active?countdown(c.periods.guardian.end,'후 교대',at):'수호자 소환에서 차례가 오면 만날 수 있어요.'}<br>다음 등장 ${next.map(label).join(' · ')}</span>`;
-}
 const bossOf=stage=>BOSSES[CHAPTERS[stage-1].bosses[0]];
 const giftArt=(gift,cls='')=>`<i class="gift-art ${cls}" data-gift="${gift}" aria-hidden="true"></i>`;
 const heartsOf=bond=>Array.from({length:5},(_,i)=>`<i class="${bond>=(i+1)*2?'on':bond>=i*2+1?'half':''}"></i>`).join('');
@@ -417,7 +411,7 @@ function renderBattle(){
     <div class="hud"><span class="hud-item hp">${icon('heart')}<b id="health"></b></span><span class="hud-item">${icon('coin')}<b id="gold"></b></span><span class="hud-gauge">${icon('star')}<span class="gauge-bar"><i id="gauge-fill"></i></span><b id="gauge"></b><small>/${E.gaugeCap(run)}</small></span><span id="battle-time" class="hud-time"></span></div>
     <div class="battle-stage"><div class="arena-wrap"><div class="aura-chips" id="aura-chips" aria-label="지속 중인 필살기"></div><canvas id="arena" tabindex="0" aria-label="5행 5열 전장. 드래그로만 이동·합성합니다. 탭 또는 방향키와 Enter는 동료 정보 확인입니다."></canvas><p id="battle-notice" class="battle-notice" hidden></p></div></div>
     <div class="battle-dock">
-    <div class="battle-slot" id="battle-slot"><div class="wave-strip"><div class="wave-row"><span class="wave-pips" id="wave-pips"></span><span class="wave-left" id="wave-left"></span></div><div class="boss-line" id="boss-line" hidden><span class="boss-mark">${icon('crown')}</span><div class="boss-main"><div class="boss-head"><b id="boss-name"></b><em id="boss-state"></em></div><span class="boss-bar"><i id="boss-fill"></i></span><small id="boss-trait"></small></div></div>${p().cleared<3?'<p class="battle-hint">드래그: 이동·합성 · 탭: 동료 정보 · 필살기 길게: 설명</p>':''}</div><div id="unit-panel" class="unit-panel" hidden></div></div>
+    <div class="battle-slot" id="battle-slot"><div class="wave-strip"><div class="wave-row"><span class="wave-pips" id="wave-pips"></span><span class="wave-left" id="wave-left"></span></div><div class="boss-line" id="boss-line" hidden><span class="boss-mark">${icon('crown')}</span><div class="boss-main"><div class="boss-head"><b id="boss-name"></b><em id="boss-state"></em></div><span class="boss-bar"><i id="boss-fill"></i></span><small id="boss-trait"></small></div></div>${p().cleared<3?'<p class="battle-hint">드래그: 이동·합성 · 탭: 동료 정보 · 필살기 길게: 설명</p>':''}</div><p class="slot-empty">동료를 누르면 정보가 보여요</p><div id="unit-panel" class="unit-panel" hidden></div></div>
     <div class="skills" style="--team-size:${TEAM_SIZE}">${run.deck.map(id=>`<button class="skill-button" data-skill="${id}" aria-label="${HERO[id].name}의 ${E.skillName(run,id)}">${image(id)}<span class="skill-name"><b>${E.skillName(run,id)}</b><em>${HERO[id].name}</em></span><small>${icon('star')}${E.skillCost(run,id)}${HERO[id].skill.goldCost?` · ${HERO[id].skill.goldCost}G`:''}</small><span class="skill-duration" hidden></span><span class="skill-rank" hidden></span></button>`).join('')}</div>
     <div class="battle-controls"><button class="primary" data-action="summon-battle">${icon('plus')}<span>동료 소환</span><b id="summon-cost"></b></button><button class="secondary" data-action="training">${icon('up')}훈련</button><button class="secondary toggle-auto" data-action="auto" aria-pressed="${p().settings.auto}"><span>자동</span><b>${p().settings.auto?'ON':'OFF'}</b></button></div>
     </div></section>`;
@@ -432,13 +426,14 @@ function renderBattle(){
 }
 // Three arrangements, chosen by the space the window gives (not by the device), with one DOM:
 //  rail  – a wide window (desktop, tablet landscape): the arena fills the left, and the wave/unit slot, ultimates and
-//          controls stand in a column on the right. The unit card has its own room and never covers an ultimate.
+//          controls stand in a column on the right. The slot keeps one height whether a card is open or not, so the
+//          ultimates never move: roomy windows hold the strip and the card together, lower ones swap them in place.
 //  stack – a tall window (phone portrait): the slot under the arena keeps the card off the board and off the dock.
 //  short – a short, narrow window: the slot and the card shrink and the arena gives up the height. Nothing is laid
 //          over the ultimates in any arrangement.
 function fitBattle(){
   const el=hud?.battle;if(!el||!el.isConnected)return;const app=$('app'),rail=innerWidth>=760&&innerWidth>=innerHeight*1.05;
-  if(rail)app.dataset.layout='rail';else delete app.dataset.layout;el.classList.remove('short');el.classList.toggle('tight',rail&&innerHeight<640);if(rail)return;
+  if(rail)app.dataset.layout='rail';else delete app.dataset.layout;el.classList.remove('short');el.classList.toggle('roomy',rail&&innerHeight>=740);el.classList.toggle('tight',rail&&innerHeight<560);if(rail)return;
   const stage=el.querySelector('.battle-stage'),w=stage.clientWidth,h=stage.clientHeight;el.classList.toggle('short',h*720/780<w*.9);
 }
 let fitFrame=0;window.addEventListener('resize',()=>{if(screen!=='battle')return;cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(()=>{fitBattle();updateBattle();});});
@@ -523,18 +518,21 @@ function skillInfo(id){
   show(preview?.name||(run?E.skillName(run,id):h.skill.name),`${h.name} · 필살기`,`<div class="skill-sheet" data-rarity="${h.rarity}"><span class="portrait" data-rarity="${h.rarity}">${image(id)}</span><div><span class="ability-tag skill">별빛 ${h.skill.type==='starfall'?`${cost} 이상`:cost}${goldCost?` · 골드 ${goldCost}`:''}</span>${preview?'':`<p>${statusLinks(h.skill.text)}</p>`}<small>${id==='miracle_larva'?'전장의 라바·코쿤 전부에 적용됩니다.':caster?`가장 높은 ${caster.rank}성 ${h.name}이(가) 사용합니다.`:'전장에 이 동료가 없어 사용할 수 없습니다.'}</small></div></div>${preview?`<div class="skill-now"><div class="skill-now-head"><span class="ability-tag skill">지금 누르면 · ${icon('star')}${preview.rank}</span>${boostChip(preview.boost)}</div>${preview.lines.map(line=>`<p>${statusLinks(escapeText(line))}</p>`).join('')}${boostHint(preview.boost)}</div>`:''}`,
     `<div class="dialog-buttons"><button class="secondary" data-action="close">돌아가기</button><button class="primary" data-cast-now="${id}" ${ready?'':'disabled'}>바로 사용</button></div>`,'skill-info',id);
 }
-// Ultimate cut-in: a slanted band with the companion and the skill name over the top of the
-// board. UR casts get a gold frame, a longer hold and a short slow-motion beat (real time only;
+// Ultimate cut-in: a slanted band with the companion and the skill name, sweeping over the slot next to the board so
+// the roads and the effect stay in view. UR casts get a gold frame, a longer hold, a lit board rim and a short slow-motion beat (real time only;
 // the simulation itself is unchanged). Transform and opacity animations only.
 let cutinTimer=0,slowmo=0;
 function cutIn(e){
-  const wrap=document.querySelector('.arena-wrap'),h=HERO[e.hero];if(!p().settings.cutin){document.querySelector('.cutin')?.remove();clearTimeout(cutinTimer);return;}if(!wrap||!h)return;
+  const slot=hud?.['battle-slot'],h=HERO[e.hero];if(!p().settings.cutin){document.querySelector('.cutin')?.remove();clearTimeout(cutinTimer);return;}if(!slot||!h)return;
   const ur=h.hidden||h.rarity==='UR',reduced=p().settings.reduced;
-  wrap.querySelector('.cutin')?.remove();clearTimeout(cutinTimer);
+  slot.querySelector('.cutin')?.remove();clearTimeout(cutinTimer);
   const el=document.createElement('div');el.className='cutin';el.dataset.rarity=ur?'UR':h.rarity;el.dataset.reduced=String(reduced);el.style.setProperty('--c',h.color);el.setAttribute('aria-hidden','true');
   el.innerHTML=`<div class="cutin-band"><span class="cutin-lines"></span><span class="cutin-art">${image(e.hero,true)}</span><span class="cutin-text"><small>${ur?'ULTIMATE':'필살기'} · ${h.name}</small><b>${e.name||h.skill.name}</b></span></div>`;
-  wrap.appendChild(el);cutinTimer=setTimeout(()=>el.remove(),reduced?700:ur?1600:1100);
-  if(ur&&!reduced)slowmo=.5;
+  slot.appendChild(el);cutinTimer=setTimeout(()=>el.remove(),reduced?700:ur?1600:1100);
+  if(ur&&!reduced){
+    slowmo=.5;const board=qs('.arena-wrap');
+    if(board){board.style.setProperty('--c',h.color);board.classList.remove('flare');void board.offsetWidth;board.classList.add('flare');}
+  }
 }
 // Buff chips: every running ultimate aura with its companion and a countdown ring.
 function updateAuraChips(){
@@ -615,7 +613,7 @@ function showResult(r,animate=true){
   const w=r.weekly,split=crowned&&r.firstPerfect?`<small class="reward-split">${r.clearReward>0?`첫 클리어 +${r.clearReward} · 퍼펙트 +100`:'퍼펙트 +100'}</small>`:'';
   // The draft and the hunt read the same way: the period's best record, what this run added, and what the period has paid.
   const per=r.mode==='weekly'?w:r.mode==='monthly'?r.monthly:null,span=r.mode==='weekly'?'이번 회차':'이번 만월',best=r.mode==='monthly'?currentRecord(p(),r.at):null;
-  const periodLine=!per?'':`<p class="record-result">${r.mode==='weekly'?`${r.newBest?`${span} 최고 기록${w.paidBefore>0?' 갱신':''}`:`${span} 최고 ${w.best.won?'완주':`${w.best.round}웨이브`} 유지`} · 남은 입장 ${w.left}/${WEEKLY_ENTRIES}`:`${r.newBest?`${span} 최고 기록${per.paidBefore>0?' 갱신':''}`:`${span} 최고 ${best?`${tierName(best)} ${best.round}보스`:''} 유지`} · 이번 도전 ${r.round}보스`}</p>`;
+  const periodLine=!per?'':`<p class="record-result">${r.mode==='weekly'?`${r.newBest?`${span} 최고 기록${w.paidBefore>0?' 갱신':''}`:`${span} 최고 ${w.best.won?'완주':`${w.best.round}웨이브`} 유지`} · 입장 ${w.left}회 남음`:`${r.newBest?`${span} 최고 기록${per.paidBefore>0?' 갱신':''}`:`${span} 최고 ${best?`${tierName(best)} ${best.round}보스`:''} 유지`} · 이번 도전 ${r.round}보스`}</p>`;
   const periodBox=!per?'':r.reward>0?`<div class="reward-box"><span>획득 보상</span><span class="cost">${icon('gem')}<b class="count-up" data-to="${r.reward}">+${fmt(r.reward)}</b></span></div>${per.paidBefore>0?`<small class="reward-split">${span} 받은 보상 ${fmt(per.paidBefore)} → ${fmt(per.earned)}</small>`:''}`
     :`<div class="reward-box kept"><span>${span} 받은 보상</span><span class="cost">${icon('gem')}<b>${fmt(per.paidBefore)}</b></span></div><small class="reward-split">최고 기록을 넘으면 오른 만큼 더 받아요</small>`;
   show(r.won?(r.mode==='oath'?'서약 완수':r.mode==='twin'?'별길 돌파':'스테이지 클리어'):r.mode==='main'?'스테이지 실패':'도전 종료',label,`<div class="battle-result ${r.won?'win':'lose'}"><span class="result-rays" aria-hidden="true"></span><span class="result-mark">${icon(r.won?'check':'close')}</span><b>${r.won?(r.mode==='main'?'승리':'완주'):r.mode==='main'?'패배':r.mode==='monthly'?`보스 ${r.round}체 격파`:`${r.round}웨이브`}</b>${crowned?`<span class="result-perfect">${icon('crown')}퍼펙트</span>`:''}${!r.won&&r.mode==='monthly'?'<small>보스가 코어에 닿아 도전이 끝났습니다</small>':''}</div>
@@ -668,7 +666,7 @@ function resetConfirm(){
 }
 function showSettings(){
   telemetry?.view('settings');
-  show('설정','',`${[['sound','사운드','음악과 효과음'],['auto','자동 전투','소환·합성·훈련·필살기를 맡습니다. 자리 옮기기는 직접 합니다.'],['reduced','연출 줄이기','화면 흔들림과 배경 움직임을 줄입니다. 위험 예고는 유지됩니다.'],['cutin','필살기 컷인','필살기 이름 띠를 전장 위에 띄웁니다.']].map(([id,title,text])=>`<div class="settings-row"><div><strong>${title}</strong><small>${text}</small></div><button class="switch" data-setting="${id}" aria-pressed="${p().settings[id]}" aria-label="${title}"></button></div>`).join('')}
+  show('설정','',`${[['sound','사운드','음악과 효과음'],['auto','자동 전투','소환·합성·훈련·필살기를 맡습니다. 자리 옮기기는 직접 합니다.'],['reduced','연출 줄이기','화면 흔들림과 배경 움직임을 줄입니다. 위험 예고는 유지됩니다.'],['cutin','필살기 컷인','필살기를 쓸 때 이름 띠를 띄웁니다.']].map(([id,title,text])=>`<div class="settings-row"><div><strong>${title}</strong><small>${text}</small></div><button class="switch" data-setting="${id}" aria-pressed="${p().settings[id]}" aria-label="${title}"></button></div>`).join('')}
     <div class="settings-row"><div><strong>전장 화질</strong><small>기본은 선명도와 전력 사용의 균형을 맞춥니다.</small></div><select id="quality-select" aria-label="전장 화질">${[['standard','기본'],['high','고화질'],['low','절전']].map(([id,text])=>`<option value="${id}" ${p().settings.quality===id?'selected':''}>${text}</option>`).join('')}</select></div>
     ${tutorialLeft()?'<div class="settings-row"><div><strong>튜토리얼 건너뛰기</strong><small>루미의 전투 연습과 기능 둘러보기를 모두 끕니다. 새 기능이 열렸다는 소식은 계속 받아요.</small></div><button class="secondary" data-action="tutorial-skip-ask">건너뛰기</button></div>':''}
     ${!__GARDEN_PUBLIC_WEB__&&UNLOCKED?testToolsPanel():''}
@@ -692,7 +690,9 @@ const NAV=[['home','홈'],['collection','동료'],['adventure','모험'],['summo
 const TITLES={home:'별빛 정원',collection:'동료',adventure:'모험',summon:'소환',garden:'정원',library:'별의 서재',draft:'드래프트'};
 const greetOpen=()=>p().petDay!==calendar(now()).day;
 const gardenDot=()=>p().dispatches.some(d=>d.end<=now())||basketState(p(),now()).ready>0;
-const summonDot=()=>freeToday('normal')||freeToday('relic')||['normal','season'].some(b=>p().pity[b]>=T.pity[b]);
+// The normal and the guardian banner each open with one free ten-pull.
+const firstFree=b=>b==='normal'?!p().firstTen:b==='season'&&!p().guardianTen;
+const summonDot=()=>FW.featureOpen(p(),'season')&&firstFree('season')||freeToday('normal')||freeToday('relic')||['normal','season'].some(b=>p().pity[b]>=T.pity[b]);
 function nav(){
   const dots={home:dailyClaimable(todayDaily())||greetOpen()||libraryDot(),summon:summonDot(),garden:gardenDot()};
   const current=screen==='library'?'home':screen;
@@ -893,7 +893,7 @@ function heroDetail(id,opts={}){
   const h=HERO[id],e=p().heroes[id];if(!h)return;
   const beds=p().beds,mult=heroMultiplier(e,beds),need=duplicateCost(e.enhance),ready=e.owned&&e.copies>=need,isAway=away(p(),id),scaled=E.scaledTokens(id,e.owned?specialMultiplier(e.enhance):1),story=MEMORIAL_STORIES[id];
   show(h.name,h.title,`<div class="hd-stage" data-rarity="${h.rarity}"><span class="hd-rays" aria-hidden="true"></span><div class="hd-art">${image(id,true)}</div>
-      <div class="hd-meta">${badge(h.rarity)}<span class="hd-roles">${h.role.split(' · ').map(r=>`<i>${r}</i>`).join('')}</span>${e.owned?`<div class="hd-power"><small>전투력</small><b>${cpOf(id)}</b></div>`:`<p class="hd-get">${h.hidden?guardianNote(h.id):'일반 소환에서 만날 수 있어요'}</p>`}</div></div>
+      <div class="hd-meta">${badge(h.rarity)}<span class="hd-roles">${h.role.split(' · ').map(r=>`<i>${r}</i>`).join('')}</span>${e.owned?`<div class="hd-power"><small>전투력</small><b>${cpOf(id)}</b></div>`:`<p class="hd-get">${h.hidden?'수호자 소환에서만 만날 수 있어요':'일반 소환에서 만날 수 있어요'}</p>`}</div></div>
     ${e.owned&&!opts.draft?`<div class="hd-grow ${ready?'ready':''}"><div class="hd-grow-top"><b>강화 +${e.enhance}</b>${icon('chevron')}<b class="next">+${e.enhance+1}</b><small>중복 ${fmt(e.copies)}/${fmt(need)}</small></div><div class="progress"><span style="width:${Math.min(100,e.copies/need*100)}%"></span></div><button class="${ready?'primary shine':'secondary'}" data-enhance="${id}" ${ready?'':'disabled'}>강화</button></div>`:''}
     <div class="hd-skill"><span class="hd-tag">필살기 · 별빛 ${h.skill.type==='starfall'?`${h.skill.cost}+`:h.skill.cost}</span><h3>${h.skill.name}</h3><p>${statusLinks(liveText(h.skill.text,scaled.skill))}</p></div>
     <div class="hd-skill trait"><span class="hd-tag">특성</span><p>${statusLinks(liveText(h.trait.text,scaled.trait))}</p></div>
@@ -924,12 +924,12 @@ function relicDetail(id){
 const STATUS=[
   {id:'expose',name:'노출',side:'적',text:'받는 피해가 늘어나요.',rule:'노출이 여러 개 걸려도 가장 높은 하나만 적용돼요.'},
   {id:'slow',name:'감속',side:'적',text:'이동이 느려져요.',rule:'가장 강한 감속 하나만 적용되고, 최대 80%까지 느려져요. 보스에게도 그대로 걸려요.'},
-  {id:'stun',name:'기절',side:'적',text:'그 자리에 멈춰요.',rule:'보스는 절반 시간만 멈추고, 풀린 뒤 2초 동안은 일반 공격의 기절·빙결을 받지 않아요. 필살기는 이 2초도 뚫어요.'},
+  {id:'stun',name:'기절',side:'적과 동료',text:'잠시 움직이지 못해요.',rule:'보스는 절반 시간만 멈추고, 풀린 뒤 2초 동안은 일반 공격의 기절·빙결을 받지 않아요. 필살기는 이 2초도 뚫어요.'},
   {id:'freeze',name:'빙결',side:'적',text:'얼어붙어 멈춰요.',rule:'기절과 같은 규칙이에요. 기절·빙결된 적을 더 세게 치는 동료가 있어요.'},
   {id:'divine',name:'성광',side:'적',text:'빛의 표식이 최대 3중첩까지 쌓여요.',rule:'성광이 남은 채 쓰러진 적은 중첩마다 별빛을 더 줘요. 보스는 훨씬 많이 줘요.'},
   {id:'burn',name:'화상',side:'적',text:'매초 피해를 입어요.',rule:'화상이 여럿 걸려도 가장 센 하나만 들어가요.'},
   {id:'poison',name:'중독',side:'적',text:'매초 피해를 입어요.',rule:'중첩이 쌓일수록 세지고, 최대 40중첩까지 쌓여요.'},
-  {id:'curse',name:'저주',side:'동료',text:'보스에게 저주받은 동료는 특성이 꺼지고 필살기를 쓰지 못해요.',rule:'합성하거나 회수하면 풀려요. 저주를 푸는 필살기도 있어요.'},
+  {id:'curse',name:'저주',side:'동료',text:'공격과 필살기를 쓰지 못하고 특성도 꺼져요.',rule:'저절로 풀리지 않아요. 같은 동료와 합성하거나, 저주를 해제하는 필살기를 쓰면 풀려요.'},
   {id:'ward',name:'무적',side:'동료',text:'보스의 공격과 저주를 받지 않아요.',rule:''},
 ];
 const STATUS_OF=Object.fromEntries(STATUS.map(s=>[s.name,s])),STATUS_RE=new RegExp(STATUS.map(s=>s.name).join('|'),'g');
@@ -1119,14 +1119,14 @@ function modeCard(kind){if(kind==='oath')return oathCard();if(kind==='twin')retu
       <button class="primary wide shine" data-action="prepare-mode" ${!unlocked||profile.active?'disabled':''}>${!unlocked?`스테이지 ${TIERS.easy.unlock} 클리어 후 열려요`:`${t.name} 도전`}</button></div>`;
   }
   const end=periodOf('draft',at).end,week=weeklyState(profile,at),running=profile.active?.mode==='weekly'?profile.active:null,paid=week.best?.reward||0;
-  return `<div class="mode weekly" data-period-end="${end}"><div class="mode-top"><span class="mode-tag">${TEMPO.draftHours}시간마다 초기화</span><span class="mode-top-end">${countdown(end,'후 초기화',at)}${entryPass(week.left)}<button class="info-btn" data-action="mode-info" data-kind="weekly" aria-label="규칙">${icon('info')}</button></span></div>
+  return `<div class="mode weekly" data-period-end="${end}"><div class="mode-top"><span class="mode-tag">${TEMPO.draftHours}시간마다</span><span class="mode-top-end">${countdown(end,'후 초기화',at)}${entryPass(week.left)}<button class="info-btn" data-action="mode-info" data-kind="weekly" aria-label="규칙">${icon('info')}</button></span></div>
     <h2>유성 드래프트</h2><p>둘 중 한 명을 ${TEAM_SIZE}번 골라 편성을 꾸리고 ${CHALLENGE_WAVES}웨이브를 넘어요.</p>${tierPicker('weekly')}
     <div class="boss-route">${weeklyBosses().map((id,i)=>`<span><em>${(i+1)*3}</em>${BOSSES[id].name}</span>`).join('')}</div>
     ${recordRow('이번 회차 최고',week.best,running?rewardNote('진행 중 · 완주 시',Math.max(0,weeklyReward(running.tier||'easy',CHALLENGE_WAVES,true)-paid),'preview'):week.best?paidNote(paid,week.left>0?weeklyReward(challengeTier,CHALLENGE_WAVES,true):0):rewardNote('완주 시',weeklyReward(challengeTier,CHALLENGE_WAVES,true),'preview'))}
     <button class="primary wide shine" data-action="prepare-mode" ${!unlocked||week.left<=0||profile.active?'disabled':''}>${!unlocked?`스테이지 ${TIERS.easy.unlock} 클리어 후 열려요`:week.left<=0?'다음 회차에 열려요':`${t.name} 드래프트 시작`}</button></div>`;
 }
 // Draft entries as three gems: lit ones are left in this period.
-const entryPass=left=>`<span class="entry-pass" role="img" aria-label="남은 입장 ${left}/${WEEKLY_ENTRIES}">${Array.from({length:WEEKLY_ENTRIES},(_,i)=>`<i class="${i<left?'on':''}"></i>`).join('')}<b>${left}<em>/${WEEKLY_ENTRIES}</em></b></span>`;
+const entryPass=left=>`<span class="entry-pass" role="img" aria-label="남은 입장 ${left}/${WEEKLY_ENTRIES}">${Array.from({length:WEEKLY_ENTRIES},(_,i)=>`<i class="${i<left?'on':''}"></i>`).join('')}<b>${left}회 남음</b></span>`;
 function modeInfo(kind){if(kind==='oath'||kind==='twin'){previewInfo(kind);return;}
   const end=periodOf('draft',now()).end;
   const weekly=`<p class="fineprint" data-period-end="${end}">${countdown(end,'후 초기화')}</p><ul class="notes"><li>${TEMPO.draftHours}시간마다 ${WEEKLY_ENTRIES}번 입장해요. 보상은 이번 회차 최고 기록으로 정해지고, 기록을 올리면 오른 만큼 바로 더 받아요.</li><li>생명력이 0이 되면 끝나고, 넘긴 웨이브가 기록이 돼요.</li><li>3웨이브마다 이번 회차의 보스가 나와요.${metBosses(p())<9?` 메인 스테이지에서 만난 보스 ${metBosses(p())}종만 나와요.`:''}</li><li>어려움은 스테이지 ${TIERS.hard.unlock}, 심연은 스테이지 ${TIERS.abyss.unlock} 클리어 후 열려요.</li><li>중단해도 같은 입장으로 이어할 수 있어요. 미보유 동료도 후보로 등장하며, 파견 중인 동료는 참여할 수 없어요.</li><li>기간은 한국·일본 시간(UTC+9) 기준이에요.</li></ul>`;
@@ -1329,25 +1329,27 @@ function previewResult(r){
 // ───────── Summon ─────────
 // Banner art first; two buttons at the thumb. The daily free summon is the 1-pull itself; pity is an exchange gauge.
 const copula=name=>{const c=name.charCodeAt(name.length-1)-0xAC00;return name+(c>=0&&c<11172&&c%28?'이에요':'예요');};
-// Switching summon tabs: the old figure steps out, a slanted band with the banner's name sweeps across the stage and the
-// new figure steps in behind it. Two characters never stand on the same spot in the same frame, so a small difference in
-// their drawn proportions is never put side by side. Transform and opacity only; reduced motion swaps at once.
-const BANNER_ORDER=['normal','season','relic'],BANNER_WORD={normal:['일반 소환','STANDARD'],season:['수호자 소환','GUARDIAN'],relic:['유물 소환','RELIC']};
+// Changing the banner: nothing crosses in front of the companion. The old figure slips out, a ring and a hatched disc
+// burst open behind the new one, and it pops in as a white silhouette that finds its colours, with the text following
+// line by line. Two characters never stand on the same spot in the same frame, so a small difference in their drawn
+// proportions is never put side by side. Transform and opacity only; reduced motion swaps at once.
+const BANNER_ORDER=['normal','season','relic'];
 function switchBanner(next){
   if(next===banner)return;
   const stage=qs('.sm-stage'),old=stage?.querySelector('.sm-figure:not(.sm-ghost)'),dir=BANNER_ORDER.indexOf(next)>BANNER_ORDER.indexOf(banner)?1:-1;
   banner=next;
   if(!old||motionOff()){refreshBehind();return;}
-  // The old figure is kept as a still copy inside the stage, under the band, and leaves before the new one arrives.
-  const sr=stage.getBoundingClientRect(),r=old.getBoundingClientRect(),ghost=old.cloneNode(true);ghost.classList.add('sm-ghost');
-  Object.assign(ghost.style,{left:(r.left-sr.left)+'px',top:(r.top-sr.top)+'px',width:r.width+'px',height:r.height+'px',margin:'0',right:'auto',bottom:'auto'});
-  refreshBehind();const s=qs('.sm-stage');if(!s)return;s.querySelectorAll('.sm-ghost,.sm-wipe').forEach(n=>n.remove());s.prepend(ghost);
-  ghost.animate([{transform:'none',opacity:1},{transform:`translateX(${-dir*30}%) scale(.96)`,opacity:0}],{duration:240,easing:'cubic-bezier(.55,0,.9,.3)',fill:'forwards'}).onfinish=()=>ghost.remove();
-  const [word,en]=BANNER_WORD[next],wipe=document.createElement('div');wipe.className='sm-wipe';wipe.dataset.banner=next;wipe.setAttribute('aria-hidden','true');
-  wipe.innerHTML=`<span class="sm-wipe-band"><i class="sm-wipe-shine"></i><small>${en} SUMMON</small><b>${word}</b></span>`;s.append(wipe);
-  wipe.firstChild.animate([{transform:`translateX(${dir*125}%) skewX(-14deg)`,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'translateX(0) skewX(-14deg)',offset:.27},{transform:'translateX(0) skewX(-14deg)',offset:.58,easing:'cubic-bezier(.6,0,.85,.4)'},{transform:`translateX(${-dir*125}%) skewX(-14deg)`}],{duration:760}).onfinish=()=>wipe.remove();
-  s.querySelector('.sm-figure:not(.sm-ghost)')?.animate([{transform:`translateX(${dir*20}%) scale(.96)`,opacity:0},{transform:`translateX(${dir*20}%) scale(.96)`,opacity:0,offset:.5,easing:'cubic-bezier(.2,.8,.25,1)'},{transform:'none',opacity:1}],{duration:760});
-  for(const n of s.querySelectorAll('.sm-copy,.sm-halo'))n.animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:800,easing:'ease-out'});
+  const sr=stage.getBoundingClientRect();
+  const still=(node,cls)=>{const r=node.getBoundingClientRect(),copy=node.cloneNode(true);copy.classList.add('sm-ghost',cls);Object.assign(copy.style,{left:(r.left-sr.left)+'px',top:(r.top-sr.top)+'px',width:r.width+'px',height:r.height+'px',margin:'0',right:'auto',bottom:'auto'});return copy;};
+  const ghost=still(old,'out');refreshBehind();const s=qs('.sm-stage');if(!s)return;
+  s.prepend(ghost);ghost.animate([{transform:'none',opacity:1},{transform:`translateX(${-dir*16}%)`,opacity:0}],{duration:130,easing:'ease-in',fill:'forwards'}).onfinish=()=>ghost.remove();
+  const figure=s.querySelector('.sm-figure:not(.sm-ghost)'),burst=document.createElement('span');burst.className='sm-burst';burst.setAttribute('aria-hidden','true');
+  burst.innerHTML='<i class="disc"></i><i class="ring"></i><i class="ring late"></i>';
+  figure.before(burst);setTimeout(()=>burst.remove(),900);
+  const pop={duration:360,delay:90,easing:'cubic-bezier(.16,1.1,.3,1)',fill:'backwards'},arrive=[{transform:`translateX(${dir*9}%) scale(.94)`,opacity:0},{opacity:1,offset:.25},{transform:'none',opacity:1}];
+  const flash=still(figure,'flash');figure.after(flash);figure.animate(arrive,pop);
+  flash.animate([{...arrive[0]},{opacity:1,offset:.25},{opacity:.9,offset:.4},{transform:'none',opacity:0}],{...pop,fill:'both'}).onfinish=()=>flash.remove();
+  s.querySelectorAll('.sm-label,.sm-copy h2,.sm-copy p').forEach((n,i)=>n.animate([{transform:`translateX(${dir*26}px)`,opacity:0},{transform:'none',opacity:1}],{duration:280,delay:120+i*45,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
 }
 function renderSummon(){
   const tabs=[['normal','일반'],...(featureOpen(p(),'season')?[['season','수호자']]:[]),...(featureOpen(p(),'relic')?[['relic','유물']]:[])];if(!tabs.some(([id])=>id===banner))banner='normal';
@@ -1356,13 +1358,13 @@ function renderSummon(){
     season:{tag:'수호자 소환',title:HERO[c.guardian].name,desc:'지금 수호자는 이 소환에서만 만나요.',end:c.periods.guardian.end},
     relic:{tag:'유물',title:'유물 소환',desc:'많이 소환할수록 높은 등급이 잘 나와요.'}}[banner];
   return `<section class="sm" data-banner="${banner}"${copy.end?` data-period-end="${copy.end}"`:''}>
-    ${tabs.length>1?`<div class="tabbar sm-tabs">${tabs.map(([id,name])=>`<button data-banner="${id}" aria-pressed="${banner===id}"><b>${name}</b>${freeToday(id)?'<i class="dot"></i>':''}</button>`).join('')}</div>`:''}
+    ${tabs.length>1?`<div class="tabbar sm-tabs">${tabs.map(([id,name])=>`<button data-banner="${id}" aria-pressed="${banner===id}"><b>${name}</b>${freeToday(id)||id==='season'&&firstFree(id)?'<i class="dot"></i>':''}</button>`).join('')}</div>`:''}
     <div class="sm-stage"><span class="sm-halo" aria-hidden="true"></span>${image(featured,banner!=='relic','sm-figure')}
       <div class="sm-copy"><div class="sm-label"><span class="sm-tag">${copy.tag}</span>${copy.end?countdown(copy.end,'후 교대',at):''}</div><h2>${copy.title}</h2><p>${copy.desc}</p></div>
       <div class="sm-tools"><button class="sm-tool" data-action="rates">${icon('info')}<span>확률</span></button><button class="sm-tool" data-action="history">${icon('clock')}<span>기록</span></button></div>
       ${banner==='relic'?relicTierChip():pityChip()}</div>
     ${banner==='relic'?'':lateStrip()}
-    <div class="sm-actions"><button class="secondary sm-one" data-draw="1">${free?`<b>무료 소환</b><small>오늘 1회</small>`:`<b>1회 소환</b>${gem(cost,dreams<cost)}`}</button>${banner==='normal'&&!p().firstTen?`<button class="primary shine sm-ten sm-first" data-action="first-ten"><b>첫 만남 10회</b><span class="cost first-free">무료</span><small class="sm-perk">SR 이상 1명 확정</small></button>`:`<button class="primary shine sm-ten" data-draw="10"><b>10회 소환</b>${gem(cost*10,dreams<cost*10)}<small class="sm-perk">행운 보너스 10%</small></button>`}</div></section>`;
+    <div class="sm-actions"><button class="secondary sm-one" data-draw="1">${free?`<b>무료 소환</b><small>오늘 1회</small>`:`<b>1회 소환</b>${gem(cost,dreams<cost)}`}</button>${firstFree(banner)?`<button class="primary shine sm-ten sm-first" data-action="first-ten"><b>첫 만남 10회</b><span class="cost first-free">무료</span><small class="sm-perk">SR 이상 1명 확정</small></button>`:`<button class="primary shine sm-ten" data-draw="10"><b>10회 소환</b>${gem(cost*10,dreams<cost*10)}<small class="sm-perk">행운 보너스 10%</small></button>`}</div></section>`;
 }
 function pityChip(){
   const n=p().pity[banner],max=T.pity[banner],full=n>=max;
@@ -1537,21 +1539,23 @@ function skyMarkup(c,lit,{fit='meet',cls='sky'}={}){
     <defs><radialGradient id="sky-halo"><stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/><stop offset=".2" stop-color="#ffe08a" stop-opacity=".7"/><stop offset=".5" stop-color="#ffb04a" stop-opacity=".22"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient></defs>
     <g class="sky-dust">${SKY_DUST}</g>${c.lines.map(line).join('')}${c.stars.map(star).join('')}</svg>`;
 }
-// galleryAt: the card in view (null follows the constellation being earned). galleryStamp: a card just finished, whose seal
-// stamps in once when the reveal sheet closes.
-let galleryAt=null,galleryStamp=null,galleryTimer=0;
-const galleryFocus=()=>Math.min(p().study.library.index,CONSTELLATIONS.length-1);
+// galleryAt: the card in view (null follows the constellation being earned, or a painting finished since the last visit).
+// A finished painting hangs by itself. Walking into the gallery shows it once, in place: the stars dissolve into the
+// painting and the seal stamps in. That visit is the viewing, so nothing is left to press and the dots go out.
+let galleryAt=null;
+const freshPainting=id=>p().study.library.unlocked.includes(id)&&!seenPaintings.has(id);
+const galleryFocus=()=>{const i=CONSTELLATIONS.findLastIndex(k=>freshPainting(k.id));return i>=0?i:Math.min(p().study.library.index,CONSTELLATIONS.length-1);};
 function cardState(k,i){const l=p().study.library;return l.unlocked.includes(k.id)?'open':i===l.index?'current':'veiled';}
 function galleryCard(k,i,at){
-  const l=p().study.library,state=cardState(k,i),total=k.stars.length,src=state==='open'?libraryArt(k.id):'';
-  const stage=state==='open'?`<img class="gal-bg" src="${src}" alt="" aria-hidden="true" draggable="false"><span class="gal-art" style="--ratio:${k.ratio}"><img src="${src}" alt="" draggable="false"></span><span class="gal-seal ${galleryStamp===k.id?'stamp':''}" aria-hidden="true">${icon('check')}<small>완성</small></span>`
+  const l=p().study.library,state=cardState(k,i),total=k.stars.length,src=state==='open'?libraryArt(k.id):'',fresh=freshPainting(k.id);
+  const stage=state==='open'?`<img class="gal-bg" src="${src}" alt="" aria-hidden="true" draggable="false"><span class="gal-art" style="--ratio:${k.ratio}"><img src="${src}" alt="" draggable="false"></span>${fresh?skyMarkup(k,total,{cls:'sky art-sky'}):''}<span class="gal-seal" aria-hidden="true">${icon('check')}<small>완성</small></span>`
     :state==='current'?`${skyMarkup(k,l.stars,{cls:'sky gal-sky'})}<span class="gal-count-big" aria-hidden="true"><b>${l.stars}</b><em>/${total}</em></span>`
     :`<span class="gal-veil" aria-hidden="true">${icon('lock')}</span>`;
   const foot=state==='open'?`<p class="gal-line">“${escapeText(k.line)}”</p>`
     :state==='current'?`<span class="gal-pips" aria-hidden="true">${k.stars.map((_,j)=>`<i class="${j<l.stars?'on':''}"></i>`).join('')}</span><p class="gal-hint">스테이지를 이기면 별이 하나 켜져요</p>`
     :`<p class="gal-hint">앞의 별자리를 완성하면 열려요</p>`;
   const label=state==='open'?`${k.title} · 크게 보기`:state==='current'?`${k.name} · 별 ${l.stars}/${total}`:`${i+1}번째 그림 · 잠김`;
-  return `<button class="gal-card ${state} ${i===at?'on':''}" data-gallery-card="${i}" aria-label="${label}">
+  return `<button class="gal-card ${state} ${fresh?'fresh':''} ${i===at?'on':''}" data-gallery-card="${i}" aria-label="${label}">
     <span class="gal-stage">${stage}</span>
     <span class="gal-plate"><small class="gal-no">No.${i+1}${state==='open'?` · ${k.name}`:''}</small><b class="gal-title">${state==='open'?k.title:state==='current'?k.name:'???'}</b>${foot}</span></button>`;
 }
@@ -1568,7 +1572,7 @@ function artGrid(){
 }
 function renderLibrary(){
   const l=p().study.library,n=CONSTELLATIONS.length,at=galleryAt??galleryFocus();galleryAt=at;
-  const cards=CONSTELLATIONS.map((k,i)=>galleryCard(k,i,at)).join('');galleryStamp=null;
+  const cards=CONSTELLATIONS.map((k,i)=>galleryCard(k,i,at)).join('');
   return `<section class="lib gallery"><div class="lib-top"><button class="icon-button lib-back" data-nav="home" aria-label="홈으로">${icon('chevron')}</button><h2>별의 회랑</h2></div>
     <div class="gal-head"><span class="gal-tally"><b>${l.unlocked.length}</b><em>/${n}</em><small>그림</small></span><span class="gal-tally stars">${icon('star')}<b>${litStars()}</b><em>/${LIBRARY_STARS}</em></span></div>
     <div class="gal" data-at="${at}"><div class="gal-track">${cards}</div></div>${galleryPager(at)}</section>`;
@@ -1582,47 +1586,41 @@ function gallerySync(i){
 }
 function mountGallery(){
   const g=document.querySelector('.gal');if(!g)return;galleryCenter(g,Number(g.dataset.at),false);
+  const seal=g.querySelector('.gal-card.on.fresh .gal-seal');
+  if(seal&&!motionOff())setTimeout(()=>{if(!seal.isConnected)return;const c=centerOf(seal);burst(c.x,c.y,{count:16,spread:90,size:12,color:'#ffe08a'});},1750);
+  for(const k of CONSTELLATIONS)if(freshPainting(k.id))markPaintingSeen(k.id);
   let frame=0;g.addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
     const mid=g.scrollLeft+g.clientWidth/2,cards=[...g.querySelectorAll('.gal-card')];let best=0,gap=Infinity;
     cards.forEach((c,j)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<gap){gap=d;best=j;}});if(best!==galleryAt)gallerySync(best);});},{passive:true});
 }
 function galleryTap(i){
-  const g=document.querySelector('.gal');if(!g)return;clearTimeout(galleryTimer);
+  const g=document.querySelector('.gal');if(!g)return;
   if(i!==galleryAt){gallerySync(i);galleryCenter(g,i,true);return;}
   const k=CONSTELLATIONS[i],state=cardState(k,i);if(state==='open')artSheet(k.id);
 }
 // A finished constellation: its lit stars hold over the painting and dissolve into it, the seal stamps in and the
-// gallery tally gains its piece. Closing hangs it: the gallery lands on that card, stamps it, then turns to the next.
+// gallery tally gains its piece.
 function artSheet(id,fresh=!seenPaintings.has(id)){
   const i=CONSTELLATIONS.findIndex(k=>k.id===id),k=CONSTELLATIONS[i],next=CONSTELLATIONS[i+1];if(!k||!p().study.library.unlocked.includes(id))return;
   markPaintingSeen(id);
   const l=p().study.library,n=CONSTELLATIONS.length,count=l.unlocked.length;
   const tally=fresh?`<div class="art-tally" aria-label="그림 ${count}/${n}"><span class="art-seal" aria-hidden="true">${icon('check')}<small>완성</small></span><span class="art-bars">${CONSTELLATIONS.map(c=>`<i class="${c.id===id?'new':l.unlocked.includes(c.id)?'on':''}"></i>`).join('')}</span><b>${count}<em>/${n}</em></b></div>`:'';
   show(k.title,`No.${i+1} · ${k.name}${fresh?' 완성!':''}`,`<figure class="art-reveal ${fresh?'fresh':''}" style="--ratio:${k.ratio}"><span class="art-frame"><img src="${libraryArt(k.id)}" alt="${k.title}" draggable="false">${fresh?skyMarkup(k,k.stars.length,{cls:'sky art-sky'}):''}</span><figcaption>“${escapeText(k.line)}”<small>— 루미</small></figcaption></figure>${tally}${fresh?`<p class="art-next">${next?`다음은 <b>${next.name}</b>예요.`:'일곱 그림이 모두 걸렸어요. 고마워, 형아!'}</p>`:''}`,
-    `<button class="primary wide ${fresh?'shine':''}" data-action="${fresh?'library-back':'close'}">${fresh?'회랑에 걸기':'닫기'}</button>`,'library-art',id);
+    `<button class="primary wide" data-action="close">닫기</button>`,'library-art',id);
   if(fresh&&!motionOff()){const frame=document.querySelector('#sheet .art-frame');if(frame){const c=centerOf(frame);setTimeout(()=>burst(c.x,c.y,{count:30,spread:160,size:14,duration:1200,color:'#ffe08a'}),900);}
     const seal=document.querySelector('#sheet .art-seal');if(seal)setTimeout(()=>{if(!seal.isConnected)return;const c=centerOf(seal);burst(c.x,c.y,{count:12,spread:60,size:10,color:'#fff1c4'});},1750);}
-}
-function galleryReturn(){
-  if(resultDetail){close();return;}
-  const id=modal==='library-art'?modalInfo:null,i=CONSTELLATIONS.findIndex(k=>k.id===id);close();screen='library';
-  if(i>=0){galleryAt=i;galleryStamp=id;}render();if(i<0)return;
-  const seal=document.querySelector(`.gal-card[data-gallery-card="${i}"] .gal-seal`);
-  if(seal&&!motionOff())setTimeout(()=>{if(!seal.isConnected)return;const c=centerOf(seal);burst(c.x,c.y,{count:16,spread:90,size:12,color:'#ffe08a'});},420);
-  clearTimeout(galleryTimer);if(i+1<CONSTELLATIONS.length)galleryTimer=setTimeout(()=>{const g=document.querySelector('.gal');if(!g||modal||screen!=='library'||galleryAt!==i)return;gallerySync(i+1);galleryCenter(g,i+1,true);},1700);
 }
 
 // ───────── Tutorial coach, sprout steps, unlocks and event popup ─────────
 // Rumi guides the player over the real controls, even before he joins the roster.
 const GUIDE='rumi',coach=createCoach({onSkip:()=>skipAsk()});
+document.querySelector('.coach .coach-skip').textContent='튜토리얼 건너뛰기';
 let coachHold=false,tutorialRun=false,tutorialMark=null,castAt=0,dodgeDone=false,dodgeFrom=-1,dodgeTo=-1,movedOnce=false,holdTipDone=false,rewardTipDone=false,tipStep=null;
 const qs=s=>document.querySelector(s);
 const guideFace=()=>`<span class="coach-art">${image(GUIDE)}</span>`;
 function guide(id,target,line,opts={}){
   if(coach.id===id&&!opts.force)return;
-  coach.show({id,target,line,name:'대현자 '+HERO[GUIDE].name,face:guideFace(),skippable:opts.skippable??true,...opts});
-  // The pill says what it skips: a step with its own onSkip (a feature tour, the way-back tip) ends only itself.
-  const skip=qs('.coach .coach-skip');if(skip)skip.textContent=opts.onSkip?'건너뛰기':'튜토리얼 건너뛰기';
+  coach.show({id,target,line,name:'대현자 '+HERO[GUIDE].name,face:guideFace(),skippable:false,...opts});
   if(telemetry){
     const step=tutorialStepForGuide(id);
     if(step)telemetry.tutorial(step,'shown');
@@ -1755,23 +1753,23 @@ function coachTick(){
   if(!step){coachHold=false;tutorialRun=false;if(tourTick())return;
     if(returnTip){
       if(screen==='adventure'||screen==='battle'||screen==='draft')returnTip=false;
-      else if(!modal&&qs('.nav-item[data-nav="adventure"]')){guide('back',()=>qs('.nav-item[data-nav="adventure"]'),'다 둘러봤으면 다시 모험으로 가자! 다음 스테이지가 형아를 기다리고 있어.',{onSkip:()=>{returnTip=false;coach.hide();},next:{label:'조금 더 볼래',onNext:()=>{returnTip=false;coach.hide();}}});return;}
+      else if(!modal&&qs('.nav-item[data-nav="adventure"]')){guide('back',()=>qs('.nav-item[data-nav="adventure"]'),'다 둘러봤으면 다시 모험으로 가자! 다음 스테이지가 형아를 기다리고 있어.',{next:{label:'조금 더 볼래',onNext:()=>{returnTip=false;coach.hide();}}});return;}
     }
     if(coach.active)coach.hide();return;}
   if(step==='lobby'){
     if(modal==='prepare'){ftueDone('lobby');return coachTick();}
-    if(screen==='home'&&!modal&&!lobbyView&&!$('splash'))guide('lobby',()=>qs('.lb-depart'),'형아, 어서 와! 오늘부터 대현자 루미가 하나하나 알려 줄게. 먼저 출격부터! (윙크)');else coach.hide();return;
+    if(screen==='home'&&!modal&&!lobbyView&&!$('splash'))guide('lobby',()=>qs('.lb-depart'),'형아, 어서 와! 오늘부터 대현자 루미가 하나하나 알려 줄게. 먼저 출격부터! (윙크)',{skippable:true});else coach.hide();return;
   }
   if(step==='prepare'){
     if(modal==='prepare')guide('prepare',()=>qs('#sheet [data-begin]'),'이 다섯 명이 형아의 첫 동료야. 출격을 누르면 바로 시작!');
-    else if(screen==='home'&&!modal)guide('lobby',()=>qs('.lb-depart'),'형아, 어서 와! 오늘부터 대현자 루미가 하나하나 알려 줄게. 먼저 출격부터! (윙크)');else coach.hide();return;
+    else if(screen==='home'&&!modal)guide('lobby',()=>qs('.lb-depart'),'형아, 어서 와! 오늘부터 대현자 루미가 하나하나 알려 줄게. 먼저 출격부터! (윙크)',{skippable:true});else coach.hide();return;
   }
   if(['summon','merge','cast','auto'].includes(step)){
     if(screen==='battle')return battleCoach(step);
     if(screen==='home'&&!modal)guide('lobby',()=>qs('.lb-depart'),'같이 싸우러 가자, 형아! 출격!');else if(modal==='prepare')guide('prepare',()=>qs('#sheet [data-begin]'),'출격!');else coach.hide();return;
   }
   if(step==='firstTen'){
-    if(modal==='result')return guide('ten-go',()=>qs('#sheet [data-action="ftue-summon"]'),'첫 승리 축하해, 형아! 이제 새 동료를 만나러 가자!',{skippable:false});
+    if(modal==='result')return guide('ten-go',()=>qs('#sheet [data-action="ftue-summon"]'),'첫 승리 축하해, 형아! 이제 새 동료를 만나러 가자!');
     if(screen==='summon'&&!modal)return guide('ten',()=>qs('.sm-first'),'첫 만남 열 번은 루미가 쏠게! 한꺼번에 불러 봐. (헤헤)');
     if(screen==='home'&&!modal)return guide('ten-nav',()=>qs('[data-nav="summon"]'),'새 동료들이 기다리고 있어! 소환으로 가자.');
     coach.hide();return;
@@ -1798,8 +1796,8 @@ function tutorialStart(){
 }
 // The free first ten guarantees one SR or better, then leads to formation.
 function firstTen(){
-  const result=act('draw',{banner:'normal',count:10,first:true},false);if(!result.ok)return;banner='normal';render();bonusItems=null;
-  ftueDone('firstTen');reveal(result.items,{count:10,cost:0,label:`첫 만남 10회 · 신규 ${result.items.filter(i=>i.fresh).length}종`});
+  const result=act('draw',{banner,count:10,first:true},false);if(!result.ok)return;render();bonusItems=null;
+  if(banner==='normal')ftueDone('firstTen');reveal(result.items,{count:10,cost:0,label:`첫 만남 10회 · 신규 ${result.items.filter(i=>i.fresh).length}종`});
 }
 
 // ── 새싹 일곱 걸음: seven steps in a row. Each step is one task and one reward; finishing the task pays that step and
@@ -1854,11 +1852,11 @@ function confirmUr(){
 // Fork words for Rumi's lines (the public fork runs on hour cycles, src/tempo.js).
 const PACE={guardian:`${TEMPO.guardianHours}시간마다`,draft:`${TEMPO.draftHours}시간마다`,draftSpan:'이번 회차',rushSpan:'이번 만월',event:`${TEMPO.eventHours}시간마다`,basket:`${T.basketHours*60}분마다`,
   dispatchNews:`파견이 열렸어! 동료를 보내 두면 ${T.dispatchHours}시간 뒤에 별가루랑 꿈의결정을 챙겨 와. 파견 가 있어도 전투엔 그대로 나갈 수 있어!`,
-  dispatchTour:`동료를 파견 보내면 ${T.dispatchHours}시간 뒤에 별가루랑 꿈의결정을 가져와. 빈 칸을 눌러 골라 봐!`,dispatchBlocked:()=>false};
+  dispatchBlocked:()=>false};
 const LIBRARY_LINES={
   news:'형아한테만 보여 주는 루미의 비밀 서재야. 형아가 스테이지를 이길 때마다 루미가 별을 하나씩 켜 둘게. 별자리가 다 이어지면… 루미가 그린 그림을 한 장씩 걸어 줄게! (두근두근)',
   step:{id:'star',target:()=>qs('.gal-card.current')||qs('.gal-card.on'),start:()=>{const g=qs('.gal'),i=galleryFocus();if(g){gallerySync(i);galleryCenter(g,i,false);}},
-    line:'형아가 스테이지를 이길 때마다 여기 별이 하나씩 켜져. 별자리가 다 이어지면 루미 그림이 걸리니까, 꼭 보러 와야 해?',next:()=>'약속할게'},
+    line:'지금은 이 별자리를 잇는 중이야. 그림이 걸리면 꼭 보러 와야 해?',next:()=>'약속할게'},
 };
 const SPROUT_TIP='마지막으로 새싹 일곱 걸음! 할 일을 하나씩 마치면 일곱 번째 걸음에서 원하는 UR 동료를 데려올 수 있어. (초롱초롱)';
 const eventMode=()=>activeEvent(now(),eventFlip());
@@ -1870,7 +1868,7 @@ const UNLOCK_NEWS={
   relic:{name:'유물',ic:'crown',line:'유물 소환이 열렸어! 유물은 장착해 두면 편성한 동료 모두에게 힘을 보태 줘. 하루 한 번은 공짜로 뽑을 수 있어!',go:'유물 소환으로',to:()=>{screen='summon';banner='relic';render();}},
   draft:{name:'유성 드래프트',ic:'adventure',line:'유성 드래프트가 열렸어! 두 동료 중 하나씩 다섯 번 골라서, 그 자리에서 꾸린 편성으로 싸우는 거야. 아직 없는 동료도 후보로 나와!',go:'모험으로',to:()=>{screen='adventure';mode='weekly';render();}},
   dispatch:{name:'파견',ic:'garden',line:PACE.dispatchNews,go:'정원으로',to:()=>{screen='garden';render();}},
-  season:{name:'수호자 소환',ic:'summon',line:`수호자 소환이 열렸어! ${PACE.guardian} 다른 수호자가 찾아오는데, 그때만 데려올 수 있는 동료야. 지금 누가 와 있는지 보러 가자!`,go:'소환으로',to:()=>{screen='summon';banner='season';render();}},
+  season:{name:'수호자 소환',ic:'summon',line:`수호자 소환이 열렸어! ${PACE.guardian} 다른 수호자가 찾아오는데, 그때만 데려올 수 있는 동료야. 첫 10회는 공짜니까 바로 만나 보자!`,go:'소환으로',to:()=>{screen='summon';banner='season';render();}},
   monthly:{name:'만월 토벌전',ic:'crown',line:`만월 토벌전이 열렸어! 보스만 줄줄이 나오는 도전인데, ${PACE.rushSpan} 최고 기록만큼 보상을 받아. 기록을 올리면 오른 만큼 더 받고!`,go:'모험으로',to:()=>{screen='adventure';mode='monthly';render();}},
   request:{name:'동료의 부탁',ic:'heart',line:'이제 동료들이 가끔 부탁하러 정원에 찾아올 거야. 들어 주면 그 동료랑 훨씬 가까워져!',go:'확인',to:null},
   event:{name:'이벤트',ic:'adventure',line:`이벤트가 열렸어! 별빛 서약이랑 쌍성 원정이 ${PACE.event} 번갈아 열려. 지금 열린 쪽부터 같이 보자!`,go:'모험으로',to:()=>{screen='adventure';mode=eventMode();render();}},
@@ -1891,41 +1889,44 @@ function maybeUnlockNews(later=null){
 
 // ── Feature tours: the first time an opened feature's screen is shown, Rumi points at its main control on the real
 // screen (FW.tourOpen). A step either waits for the player to use the control (done) or explains with a button (next).
-// The skip button ends only that tour. A tour pauses under a sheet unless the step belongs to that sheet.
+// Tours are a few taps long, so they carry no skip button. A tour pauses under a sheet unless the step belongs to that
+// sheet. Using the control an explaining step points at (or leaving its screen) counts as having read it.
+// A challenge already played needs no explaining card.
+const played=mode=>p().results.some(r=>r.mode===mode);
 const TOURS={
   garden:{screen:'garden',steps:[
     {id:'water',target:()=>qs('[data-bed-grow="rose"]'),start:()=>{gardenTab='dream';bedFocus='rose';refreshGarden();},
-      line:()=>qs('[data-bed-grow="rose"]:disabled')?'별가루가 모이면 장미 화단에 물을 줘. 동료 모두의 공격력이 올라! 별가루는 전투랑 별똥별에서 모여.':'장미 화단에 물을 주면 동료 모두의 공격력이 올라. 별가루로 한 번 줘 봐!',
+      line:()=>qs('[data-bed-grow="rose"]:disabled')?'장미 화단은 동료 모두의 공격력을 올려 줘. 별가루는 전투랑 별똥별에서 모이니까, 모이면 물을 줘 봐!':'장미 화단은 동료 모두의 공격력을 올려 줘. 한번 물을 줘 봐!',
       done:t=>p().beds.rose>t.mark.rose,next:()=>qs('[data-bed-grow="rose"]:disabled')?'알겠어':null},
     {id:'basket',target:()=>qs('#basket-sec'),line:`선물 바구니엔 ${PACE.basket} 선물이 하나씩 생겨. 동료에게 주면 더 친해질 수 있어!`,next:()=>'좋아'},
   ]},
   library:{screen:'library',steps:[LIBRARY_LINES.step]},
   relic:{screen:'summon',steps:[
     {id:'tab',target:()=>qs('.sm-tabs [data-banner="relic"]'),line:'유물 탭을 눌러 봐!',done:()=>banner==='relic'},
-    {id:'free',target:()=>qs('[data-draw="1"]'),line:'유물도 하루 한 번은 공짜야. 뽑아 보자!',done:t=>p().relicDraws>t.mark.relicDraws,next:()=>freeToday('relic')?null:'다음'},
-    {id:'equip-go',target:()=>qs('.sm-tabs [data-banner="relic"]'),line:'유물은 장착한 것만 효과가 있어. 편성 창에서 끼워 보자!',next:()=>'장착하러 가기',onNext:()=>relicTeam()},
+    {id:'free',target:()=>qs('[data-draw="1"]'),line:()=>freeToday('relic')?'오늘 공짜로 한 번 뽑아 보자!':'유물은 여기서 뽑을 수 있어!',done:t=>p().relicDraws>t.mark.relicDraws,next:()=>freeToday('relic')?null:'다음'},
+    {id:'equip-go',target:()=>qs('.sm-tabs [data-banner="relic"]'),line:'이제 편성 창에서 유물을 끼워 보자!',next:()=>'장착하러 가기',onNext:()=>relicTeam()},
     {id:'auto',sheet:'team',target:()=>qs('#sheet [data-action="auto-relic-pick"]'),line:'자동 장착을 누르면 좋은 유물부터 알아서 끼워 줘.',
       done:()=>editingRelics.join()===AT.autoRelics(p()).join()},
     {id:'save',sheet:'team',target:()=>qs('#sheet [data-action="save-team"]'),line:'좋아, 이대로 확정!',done:()=>modal!=='team'},
   ]},
   draft:{screen:'adventure',steps:[
     {id:'tab',target:()=>qs('[data-mode="weekly"]'),line:'유성 드래프트는 여기 있어. 눌러 봐!',done:()=>mode==='weekly'},
-    {id:'card',target:()=>qs('.mode.weekly'),line:`${PACE.draft} 세 번 도전할 수 있어. ${PACE.draftSpan} 최고 기록만큼 보상이 나오고, 기록을 올리면 오른 만큼 더 받아!`,next:()=>'좋아'},
+    {id:'card',target:()=>qs('.mode.weekly'),line:`${PACE.draft} 세 번 도전할 수 있어. ${PACE.draftSpan} 최고 기록만큼 보상이 나오고, 기록을 올리면 오른 만큼 더 받아!`,done:()=>played('weekly'),next:()=>'좋아'},
   ]},
   monthly:{screen:'adventure',steps:[
     {id:'tab',target:()=>qs('[data-mode="monthly"]'),line:'만월 토벌전은 여기! 눌러 봐.',done:()=>mode==='monthly'},
-    {id:'card',target:()=>qs('.mode.monthly'),line:`보스 ${CHALLENGE_WAVES}마리와 차례로 싸워. 보스가 코어에 닿으면 끝이니까 최대한 많이 쓰러뜨려 줘! ${PACE.rushSpan} 최고 기록만큼 보상을 받아.`,next:()=>'좋아'},
+    {id:'card',target:()=>qs('.mode.monthly'),line:`보스 ${CHALLENGE_WAVES}마리와 차례로 싸워. 보스가 코어에 닿으면 끝이니까 최대한 많이 쓰러뜨려 줘!`,done:()=>played('monthly'),next:()=>'좋아'},
   ]},
   event:{screen:'adventure',steps:[
     {id:'tab',target:()=>qs('.adv .tabbar [data-event="1"]'),line:'이벤트는 여기 있어! 눌러 봐.',done:()=>mode==='oath'||mode==='twin'},
     {id:'card',target:()=>qs('.mode.oath')||qs('.mode.twin'),line:()=>mode==='oath'?'별빛 서약은 일부러 불리한 서약을 걸고 싸우는 거야. 서약을 많이 걸수록 점수가 오르고, 점수 구간마다 보상이 있어!':'쌍성 원정은 동료를 두 팀으로 나눠서 은빛·금빛 별길을 하나씩 넘는 거야. 같은 동료는 한쪽 팀에만 들어갈 수 있어!',next:()=>'좋아'},
   ]},
   dispatch:{screen:'garden',steps:[
-    {id:'slot',target:()=>qs('[data-dispatch-slot="0"]'),line:PACE.dispatchTour,
+    {id:'slot',target:()=>qs('[data-dispatch-slot="0"]'),line:'빈 칸을 눌러서 보낼 동료를 골라 봐!',
       done:()=>modal==='dispatch'||p().dispatches.length>0,next:()=>PACE.dispatchBlocked()?'알겠어':null},
   ]},
   season:{screen:'summon',steps:[
-    {id:'tab',target:()=>qs('.sm-tabs [data-banner="season"]'),line:'수호자 탭을 눌러 봐! 지금 찾아온 수호자는 여기서만 만날 수 있어.',done:()=>banner==='season'},
+    {id:'tab',target:()=>qs('.sm-tabs [data-banner="season"]'),line:'수호자 탭을 눌러 봐!',done:()=>banner==='season'},
   ]},
 };
 let tour=null;
@@ -1943,11 +1944,14 @@ function tourTick(){
   if(!st){endTour();return false;}
   // A sheet step whose sheet has been closed ends the tour (the player has left it); other steps wait for their screen.
   if(st.sheet&&modal!==st.sheet){endTour();return false;}
-  if(!st.sheet&&(modal||screen!==def.screen)){coach.hide();return false;}
+  if(!st.sheet&&(modal||screen!==def.screen)){
+    if(t.started===t.step&&st.next?.()&&!st.done?.(t))advanceTour();
+    coach.hide();return false;
+  }
   if(t.started!==t.step){t.started=t.step;st.start?.();const el=st.target();if(el)el.scrollIntoView({block:'center',behavior:'smooth'});}
   if(st.done?.(t)){advanceTour();return tourTick();}
   const next=st.next?.();
-  guide(`tour:${t.id}:${st.id}:${next?'n':'d'}`,st.target,typeof st.line==='function'?st.line():st.line,{hand:next?false:'tap',onSkip:endTour,
+  guide(`tour:${t.id}:${st.id}:${next?'n':'d'}`,st.target,typeof st.line==='function'?st.line():st.line,{hand:next?false:'tap',
     next:next?{label:next,onNext:()=>{const go=st.onNext;advanceTour();go?.();coachTick();}}:null});
   return true;
 }
@@ -2063,7 +2067,7 @@ document.addEventListener('click',e=>{
     'save-team':saveFormation,
     'go-summon':()=>{close();screen='summon';banner='normal';render();},'go-relic-summon':()=>{close();screen='summon';banner='relic';render();},
     'go-collection':()=>{close();screen='collection';collection='hero';render();},'go-relics':()=>{close();screen='collection';collection='relic';rarity='all';render();},
-    'late-close':()=>close(),'late-summon':()=>{close();screen='summon';banner='normal';render();},'late-info':()=>{if(stageForUnlocks(p())>=LATE_UNLOCK_STAGE)showLateNotice();else show('신규 동료',`스테이지 ${LATE_UNLOCK_STAGE} 클리어 후`,`<div class="late-notice closed"><p class="late-lede"><b>신규 동료 ${lateNew().length}명</b>이 기다리고 있어요</p><div class="late-grid">${byRarity(lateNew()).map((id,i)=>`<div class="late-card locked" data-rarity="${HERO[id].rarity}" style="--i:${i}"><span class="late-art">${image(id)}</span><span class="late-rar">${HERO[id].rarity}</span><b>???</b><small>${icon('lock')}</small></div>`).join('')}</div><ul class="late-notes"><li>스테이지 ${LATE_UNLOCK_STAGE}을(를) 처음 클리어하면 일반 소환과 수호자 소환, 도감에 한꺼번에 합류해요(${lateRarityLine()}).</li><li>그전에는 소환 풀과 확률이 지금과 같아요.</li></ul></div>`,`<button class="primary wide" data-action="close">확인</button>`,'late-locked');},
+    'late-close':()=>close(),'late-summon':()=>{close();screen='summon';banner='normal';render();},'late-info':()=>{if(stageForUnlocks(p())>=LATE_UNLOCK_STAGE)showLateNotice();else show('신규 동료',`스테이지 ${LATE_UNLOCK_STAGE} 클리어 후`,`<div class="late-notice closed"><p class="late-lede"><b>신규 동료 ${lateNew().length}명</b>이 기다리고 있어요</p><div class="late-grid">${byRarity(lateNew()).map((id,i)=>`<div class="late-card locked" data-rarity="${HERO[id].rarity}" style="--i:${i}"><span class="late-art">${image(id)}</span><span class="late-rar">${HERO[id].rarity}</span><b>???</b><small>${icon('lock')}</small></div>`).join('')}</div><ul class="late-notes"><li>스테이지 ${LATE_UNLOCK_STAGE}을(를) 처음 클리어하면 일반 소환과 수호자 소환, 도감에 한꺼번에 합류해요(${lateRarityLine()}).</li></ul></div>`,`<button class="primary wide" data-action="close">확인</button>`,'late-locked');},
     'go-garden':()=>{close();screen='garden';render();},'go-dawn':()=>{close();screen='garden';gardenTab='dawn';bedFocus='crit';render();},'go-home-gift':()=>{close();screen='home';giftTray=true;render();giftTray=true;const t=$('gift-tray');if(t){t.innerHTML=trayMarkup(p().partner);t.hidden=false;}},
     'monthly-claim':claimMonthlyDue,'twin-party':()=>twinFormation(),'save-twin':()=>{if(act('twinParty',twinDraft).ok){twinDraft=null;close();render();}},'oath-retry':()=>{close();oathPrepare();},'monthly-retry':()=>{close();prepare(Math.min(MAIN_STAGES,p().cleared+1),'monthly');},'weekly-retry':()=>{close();prepare(Math.min(MAIN_STAGES,p().cleared+1),'weekly');},
     speed:()=>{speed=speed===1?2:1;button.querySelector('b').textContent=speed+'×';},pause:()=>{if(paused)resumeCombat();else{paused=true;saves.mark();saves.flush();updateBattle();}},
@@ -2071,7 +2075,7 @@ document.addEventListener('click',e=>{
     target:()=>{E.cycleTarget(run,selected);battleCommand({ok:true});},deselect:()=>{selected=-1;updateUnit();},leave,
     retire:retireSheet,'confirm-retire':()=>settle(true),'return-battle':()=>{close();resumeCombat();},'save-leave':()=>{saves.mark();if(saves.flush()){saves.reset();close();screen='home';run=null;renderer=null;render();}},
     export:exportBackup,import:()=>{if(run&&p().active){toast('진행 중인 전투를 저장하고 홈에서 불러오세요.');return;}$('backup-input').click();},
-    library:()=>{close();screen='library';galleryAt=null;render();},'library-back':galleryReturn,'bonus-reveal':showBonus,
+    library:()=>{close();screen='library';galleryAt=null;render();},'bonus-reveal':showBonus,
     pity:pitySheet,'pity-claim':claimPity,basket:()=>claimBasket(button),'claim-all':()=>claimDispatches(p().dispatches.filter(x=>x.end<=now()).map(x=>x.slot)),
     'relic-info':relicInfo,'status-all':()=>statusSheet(d.st),'reset-ask':()=>{if(run&&p().active){toast('진행 중인 전투를 저장하고 홈에서 초기화하세요.');return;}resetAsk();},'reset-confirm':resetConfirm,'status-back':statusReturn,'draft-info':()=>heroDetail(d.id,{draft:true}),'mode-info':()=>modeInfo(d.kind),'dispatch-info':dispatchInfo,
     'auto-team-pick':()=>{editingDeck=autoDeck(p());formation('hero',true);},'preset-save':()=>{if(act('preset',{slot:presetSlot,deck:editingDeck,relics:featureOpen(p(),'relic')?editingRelics:[]}).ok)formation(formTab,true);},'auto-relic-pick':()=>{editingRelics=autoRelics(p());formation('relic',true);},
@@ -2125,7 +2129,6 @@ function tickPeriods(at){
   if(modal&&expired($('sheet-body'))){
     if(modal==='rates')rates();
     else if(modal==='pity')pitySheet();
-    else if(modal==='hero')heroDetail(modalInfo);
     else if(modal==='records')records();
     else if(modal==='info'){
       if(modalInfo==='oath'||modalInfo==='twin')modeInfo(activeEvent(at,eventFlip()));

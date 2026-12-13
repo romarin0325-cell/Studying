@@ -70,7 +70,7 @@ export function validateProfile(p){
   const unique=(a,valid)=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(valid),f=p?.ftue,b=p?.beginner;
   if(!f||typeof f!=='object'||Array.isArray(f)||typeof f.legacy!=='boolean'||typeof f.skipped!=='boolean'||!unique(f.done,id=>FTUE_STEPS.includes(id))||!unique(f.seen,id=>Object.hasOwn(UNLOCKS,id))||!unique(f.tours,id=>TOUR_IDS.includes(id)))return false;
   if(b!==null&&(!b||typeof b!=='object'||Array.isArray(b)||!Number.isInteger(b.count)||b.count<1||b.count>7||typeof b.last!=='string'||b.last.length>10||!unique(b.claimed,n=>Number.isInteger(n)&&n>=1&&n<=7)||!unique(b.tasks,n=>Number.isInteger(n)&&n>=1&&n<=7)||!unique(b.did,id=>['greet','water','gift','relic','draft'].includes(id))||!(b.choice===null||HERO[b.choice]?.rarity==='UR')||typeof b.closed!=='boolean'))return false;
-  if(typeof p.firstTen!=='boolean'||typeof p.eventSeen!=='string'||p.eventSeen.length>12||typeof p.eventFlip!=='boolean'||typeof p.trial!=='boolean'||!UNLOCKED&&(p.eventFlip||p.trial))return false;
+  if(typeof p.firstTen!=='boolean'||p.guardianTen!==undefined&&p.guardianTen!==true||typeof p.eventSeen!=='string'||p.eventSeen.length>12||typeof p.eventFlip!=='boolean'||typeof p.trial!=='boolean'||!UNLOCKED&&(p.eventFlip||p.trial))return false;
   if(!p||p.version!==1||p.schemaRevision!==PROFILE_REVISION||!integer(p.revision)||!integer(p.dreams)||!integer(p.dust)||!p.beds||typeof p.beds!=='object'||Object.keys(p.beds).sort().join()!==[...BED_IDS].sort().join()||!BED_IDS.every(id=>integer(p.beds[id]))||p.bedRev!==4||p.relicRev!==2||p.stageRev!==STAGE_REV||!integer(p.cleared,MAIN_STAGES)||!integer(p.rng,0xffffffff)||!p.rng||!integer(p.draws)||!integer(p.relicDraws))return false;
   if(p.stageLegacyCleared!==undefined&&(!integer(p.stageLegacyCleared,PREVIOUS_MAIN_STAGES)||migratedStage(p.stageLegacyCleared)>p.cleared))return false;
   if(!p.pity||!integer(p.pity.normal)||!integer(p.pity.season))return false;
@@ -330,6 +330,9 @@ function beginPreview(p,mode,args,now){
 }
 export const weeklyStage=(p,now)=>{const met=Math.max(1,metBosses(p));return (calendar(now).weekNo%met+met)%met+1;};
 function receive(table,id){const e=table[id],fresh=!e.owned;if(fresh)e.owned=true;else e.copies++;return fresh;}
+// Each companion banner opens with one free ten-pull. guardianTen is absent until it is used, so every save made before
+// it existed still has the gift waiting.
+const FIRST_TEN={normal:'firstTen',season:'guardianTen'};
 export function command(p,action,args={},now=Date.now()){
   now=safeNow(p,now);rollDay(p,now);
   const no=message=>({ok:false,message});
@@ -338,7 +341,7 @@ export function command(p,action,args={},now=Date.now()){
   if(action==='eventSeen'){if(typeof args.id!=='string'||args.id.length>12)return no('이벤트를 확인하세요.');p.eventSeen=args.id;return {ok:true};}
   if(action==='ftue'){
     if(args.done!==undefined&&!FTUE_STEPS.includes(args.done)||args.seen!==undefined&&!Object.hasOwn(UNLOCKS,args.seen)||args.tour!==undefined&&!TOUR_IDS.includes(args.tour)||args.reset&&!UNLOCKED)return no('튜토리얼 정보를 확인하세요.');
-    if(args.reset){p.ftue.done=[];p.ftue.seen=[];p.ftue.tours=[];p.ftue.skipped=false;p.firstTen=false;}
+    if(args.reset){p.ftue.done=[];p.ftue.seen=[];p.ftue.tours=[];p.ftue.skipped=false;p.firstTen=false;delete p.guardianTen;}
     if(args.tour!==undefined&&!p.ftue.tours.includes(args.tour))p.ftue.tours.push(args.tour);
     if(args.done!==undefined&&!p.ftue.done.includes(args.done))p.ftue.done.push(args.done);if(args.seen!==undefined&&!p.ftue.seen.includes(args.seen))p.ftue.seen.push(args.seen);if(args.skip===true){p.ftue.skipped=true;p.ftue.done=[...FTUE_STEPS];p.ftue.tours=[...TOUR_IDS];}return {ok:true};
   }
@@ -369,10 +372,10 @@ export function command(p,action,args={},now=Date.now()){
   if(action==='draw'){
     const banner=args.banner,count=args.count,free=args.free===true,first=args.first===true;
     if(!['normal','season','relic'].includes(banner)||![1,10].includes(count)||Object.keys(args).some(k=>!['banner','count','free','first'].includes(k))||[args.free,args.first].some(v=>v!==undefined&&typeof v!=='boolean'))return no('소환 정보를 확인하세요.');
-    if(first&&(banner!=='normal'||count!==10||p.firstTen||free))return no('첫 10회 소환을 확인하세요.');
+    if(first&&(!FIRST_TEN[banner]||count!==10||p[FIRST_TEN[banner]]||free))return no('첫 10회 소환을 확인하세요.');
     const freeKey=banner==='relic'?'relicFree':'free';
     if(free&&(banner==='season'||count!==1||p.daily[freeKey]))return no('오늘의 무료 소환은 이미 사용했습니다.');
-    const cost=free||first?0:(banner==='relic'?TUNING.relicDrawCost:TUNING.heroDrawCost)*count;if(p.dreams<cost)return no(`꿈의결정이 부족합니다. (${cost} 필요)`);if(free)p.daily[freeKey]=true;if(first)p.firstTen=true;
+    const cost=free||first?0:(banner==='relic'?TUNING.relicDrawCost:TUNING.heroDrawCost)*count;if(p.dreams<cost)return no(`꿈의결정이 부족합니다. (${cost} 필요)`);if(free)p.daily[freeKey]=true;if(first)p[FIRST_TEN[banner]]=true;
     p.dreams-=cost;const c=calendar(now),paidHero=banner!=='relic'&&cost>0;
     const pull=(bonus,minSR=false)=>{
       if(paidHero&&!bonus)p.pity[banner]=Math.min(9999,p.pity[banner]+1);

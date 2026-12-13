@@ -70,7 +70,7 @@ export function routeHp(position){
 // opens one system at a time); chapter two climbs to the auto wall, where enhancing, relics, the garden and a new
 // formation are what move the player on; the second part climbs slowly to the old position 62 and asks for hand play
 // (placement, ultimate timing, the team that answers each boss). The rest of the old curve is the abyss tier.
-export const ROUTE=Object.freeze([[0,0],[1,1],[4,6],[7,11],[8,14],[9,20],[12,22],[15,24.5],[18,28],[24,38],[30,49],[36,62]].map(Object.freeze));
+export const ROUTE=Object.freeze([[0,0],[1,1],[3,6],[5,12],[6,16.5],[9,21.5],[10,27],[12,31.5],[16,40],[18,43],[19,47],[24,55],[27,58.5],[30,63],[36,70]].map(Object.freeze));
 const interpolate=(table,x,from,to)=>{
   if(x<=table[0][from])return table[0][to];
   for(let i=1;i<table.length;i++){const a=table[i-1],b=table[i];if(x<=b[from])return a[to]+(b[to]-a[to])*(x-a[from])/(b[from]-a[from]);}
@@ -107,7 +107,7 @@ export const CLEAR_UNLOCKS=Object.freeze({});
 // has been cleared (before that the summon pool and the collection are exactly what they were). Every new
 // companion goes on this list.
 // The public build lets them join at the auto wall of the first part, so the wall arrives with new answers to it.
-export const LATE_UNLOCK_STAGE=14;
+export const LATE_UNLOCK_STAGE=9;
 export const LATE_COMPANIONS=Object.freeze(['behemoth','underdog','toffee_apple','joker','sunflower','antropy','cure_master','ash','venom','demon_king','miracle_larva','gold_dragon']);
 // All challenge modes sample these bands of the old curve (`from`/`to` are old-curve positions, see routeHp) from their
 // first wave to their last. One tier per phase: easy is the first part, hard opens with the second part and ends at the
@@ -117,8 +117,8 @@ export const TIERS=Object.freeze({
   // lateAt parks the late add-on on the last waves. weeklyLate (see wavePlan) raises every
   // weekly enemy the same way, so a full clear stays a stretch after the board has snowballed.
   // It is small enough that hard stays above easy without a weeklyLate of its own.
-  easy:{name:'쉬움',unlock:3,from:1,to:24,late:1,lateAt:6,boss:1.05,weeklyLate:.4,monthly:.363,reward:1.3},
-  hard:{name:'어려움',unlock:PART_STAGES,from:24,to:ROUTE_END,late:.9,boss:1.15,monthly:.363,reward:2.3},
+  easy:{name:'쉬움',unlock:3,from:1,to:30,late:1,lateAt:6,boss:1.05,weeklyLate:.4,monthly:.363,reward:1.3},
+  hard:{name:'어려움',unlock:PART_STAGES,from:30,to:ROUTE_END,late:.9,boss:1.15,monthly:.363,reward:2.3},
   abyss:{name:'심연',unlock:MAIN_STAGES,from:ROUTE_END,to:PREVIOUS_MAIN_STAGES,late:1,boss:1.25,monthly:.4235,reward:3.4},
 });
 export const TIER_IDS=Object.keys(TIERS);
@@ -141,13 +141,13 @@ export const TUNING=Object.freeze({
   // price of that stage's income and meet the earlier beds' prices in the soft cap. knee is the bloom (만개) stage.
   // Spring opens on the climb to the auto wall (more ultimates are the first answer to it) and seed in the second part.
   // The dawn crit beds open with part two and the stardust bed halfway through it.
-  beds:{rose:{unlock:0,base:120,growth:1.05,knee:25,steep:1.09,knee2:42,steep2:1.2},spring:{unlock:11,base:300,growth:1.06,knee:18,steep:1.09,knee2:28,steep2:1.2},seed:{unlock:22,base:700,growth:1.06,knee:12,steep:1.09,knee2:20,steep2:1.2},
+  beds:{rose:{unlock:0,base:120,growth:1.05,knee:25,steep:1.09,knee2:42,steep2:1.2},spring:{unlock:7,base:300,growth:1.06,knee:18,steep:1.09,knee2:28,steep2:1.2},seed:{unlock:13,base:700,growth:1.06,knee:12,steep:1.09,knee2:20,steep2:1.2},
     // Second garden (opens with part two): price grows by `growth` to `rise` (70% of the soft-cap level), by `steep`
     // from there to `knee2` (the soft-cap level), by `steep2` after; effects are linear and unbounded, so the soft cap
     // comes from price. See docs/archive/DAWN_GARDEN.md for the pacing model.
     crit:{unlock:PART_STAGES,base:400,growth:1.09,rise:21,knee:21,steep:1.15,knee2:30,steep2:1.2,resampleFrom:38,afterSoftCapPrice:.5,priceTransition:12},
     critDamage:{unlock:PART_STAGES,base:500,growth:1.13,rise:18,knee:18,steep:1.19,knee2:25,steep2:1.2},
-    stardust:{unlock:27,base:1200,growth:1.05,rise:34,knee:34,steep:1.11,knee2:49,steep2:1.2}},
+    stardust:{unlock:24,base:1200,growth:1.05,rise:34,knee:34,steep:1.11,knee2:49,steep2:1.2}},
   // Relic tiers (pass 17): steps at 10, 25, 48, 82, 132, 208, 322, 493 ... draws. The first step is one 10-pull, and the
   // early tiers raise the odds faster than before; from about 500 draws the UR rate stays within 0.1%p of the old curve.
   relicThresholdBase:10,relicThresholdGrowth:1.5,relicProbabilityHalf:5,

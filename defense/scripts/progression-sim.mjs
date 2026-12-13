@@ -45,6 +45,7 @@ function chores(p,now){
   }
   ok('pet');if(featureOpen(p,'garden'))ok('basket');ok('idle');
   if(!p.firstTen&&p.cleared>=1)ok('draw',{banner:'normal',count:10,first:true});
+  if(!p.guardianTen&&featureOpen(p,'season'))ok('draw',{banner:'season',count:10,first:true});
   ok('draw',{banner:'normal',count:1,free:true});
   if(featureOpen(p,'relic'))ok('draw',{banner:'relic',count:1,free:true});
   while(p.dreams>=1000&&ok('draw',{banner:'normal',count:10}));
