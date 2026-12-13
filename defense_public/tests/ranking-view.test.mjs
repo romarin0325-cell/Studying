@@ -9,11 +9,12 @@ import {createProfile,command,parseProfile,validateProfile} from '../src/profile
 import {CHALLENGE_WAVES,MAIN_STAGES} from '../src/content.js';
 
 const NOW=Date.UTC(2026,11,14,3),origin='https://garden.test';
-// The screen asks the server on its own; let every pending answer land.
-const settled=async()=>{for(let i=0;i<40;i++)await new Promise(r=>setImmediate(r));};
+// The screen asks the server on its own. Wait until no request is open and none follows; hashing takes longer on a busy machine.
+let open=0;
+const settled=async()=>{for(let quiet=0;quiet<25;quiet=open?0:quiet+1)await new Promise(r=>setImmediate(r));};
 function device(env,{fail=()=>false,wait=()=>null,memory=new Map()}={}){
   const calls=[],toasts=[],shown=[];let p=createProfile(NOW),modal=null;
-  const send=async(url,options)=>{calls.push(options.method);await wait(options.method);const answer=await worker.fetch(new Request(origin+url,{...options,headers:{...options.headers,origin}}),env);if(fail())throw Error('lost');return answer;};
+  const send=async(url,options)=>{calls.push(options.method);open++;try{await wait(options.method);const answer=await worker.fetch(new Request(origin+url,{...options,headers:{...options.headers,origin}}),env);if(fail())throw Error('lost');return answer;}finally{open--;}};
   const view=rankingView({ranking:createRanking({enabled:true,send}),profile:()=>p,act:(name,args)=>command(p,name,args,NOW),
     storage:{getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},sentKey:'sent',
     show:(title,kicker,body,footer,kind)=>{modal=kind;shown.push({title,kicker,body,footer});},isOpen:()=>modal==='ranking',escapeText:t=>String(t).replace(/</g,'&lt;'),icon:()=>'',toast:t=>toasts.push(t),blocked:()=>p.trial});
