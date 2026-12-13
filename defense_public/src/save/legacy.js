@@ -77,6 +77,17 @@ function migrateMemories(p){
   }
 }
 
+// Every unlock the account had on the revision 3 route stays open, whichever revision it comes from.
+function keepGate(p,stage){if(stage>0)p.stageGate=stage;}
+// Before revision 4 a boss rush kept its next boss at five times its health and scaled it down on arrival.
+function settleRush(p){
+  if(p.active?.mode!=='monthly'||typeof p.active.run!=='string')return;
+  try{
+    const run=JSON.parse(p.active.run);if(!Array.isArray(run?.queue))return;
+    for(const e of run.queue)if(Number.isFinite(e?.hp))e.hp=Math.max(1,Math.round(e.hp*.2));
+    p.active.run=JSON.stringify(run);
+  }catch{}
+}
 // Preserve stage difficulty and clear receipts across the authored route revision.
 function migrateStages(p){
   if(p.stageRev===undefined){insertIntroStages(p);p.stageRev=1;}
@@ -84,6 +95,7 @@ function migrateStages(p){
   if(p.stageRev===3)return migrateRoute(p,REVISION3_STAGES,revision3Position,migratedRevision3Stage);
   if(p.stageRev!==1||!integer(p.cleared,PREVIOUS_MAIN_STAGES))return;
   const oldCleared=p.cleared;
+  keepGate(p,revision3Gate(0,oldCleared));settleRush(p);
   p.stageRev=STAGE_REV;p.stageLegacyCleared=oldCleared;p.cleared=migratedStage(oldCleared);
   if(Array.isArray(p.perfect))p.perfect=[...new Set(p.perfect.map(migratedStage))];
   if(Array.isArray(p.results))for(const r of p.results)if(r?.mode==='main')r.stage=migratedStage(r.stage);
@@ -104,7 +116,7 @@ function migrateStages(p){
 function migrateRoute(p,limit,position,mapStage){
   if(!integer(p.cleared,limit))return;
   const oldCleared=p.cleared,reached=Math.floor(position(oldCleared)+1e-9);
-  if(p.stageRev===3&&oldCleared>0)p.stageGate=revision3Gate(oldCleared,p.stageLegacyCleared);
+  keepGate(p,p.stageRev===3?revision3Gate(oldCleared,p.stageLegacyCleared):revision3Gate(0,Math.max(reached,p.stageLegacyCleared??0)));settleRush(p);
   const steps=integer(p.stageLegacyCleared,PREVIOUS_MAIN_STAGES)?p.stageLegacyCleared:0;
   p.stageRev=STAGE_REV;p.cleared=Math.max(mapStage(oldCleared),migratedStage(steps));
   if(oldCleared>0||steps>0)p.stageLegacyCleared=Math.max(steps,reached);

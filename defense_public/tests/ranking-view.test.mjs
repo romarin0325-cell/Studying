@@ -9,19 +9,21 @@ import {createProfile,command,parseProfile,validateProfile} from '../src/profile
 import {CHALLENGE_WAVES,MAIN_STAGES} from '../src/content.js';
 
 const NOW=Date.UTC(2026,11,14,3),origin='https://garden.test';
-function device(env,{fail=()=>false}={}){
-  const calls=[],toasts=[],shown=[];let p=createProfile(NOW),modal=null;const memory=new Map();
-  const send=async(url,options)=>{calls.push(options.method);const answer=await worker.fetch(new Request(origin+url,{...options,headers:{...options.headers,origin}}),env);if(fail())throw Error('lost');return answer;};
+// The screen asks the server on its own; let every pending answer land.
+const settled=async()=>{for(let i=0;i<40;i++)await new Promise(r=>setImmediate(r));};
+function device(env,{fail=()=>false,wait=()=>null,memory=new Map()}={}){
+  const calls=[],toasts=[],shown=[];let p=createProfile(NOW),modal=null;
+  const send=async(url,options)=>{calls.push(options.method);await wait(options.method);const answer=await worker.fetch(new Request(origin+url,{...options,headers:{...options.headers,origin}}),env);if(fail())throw Error('lost');return answer;};
   const view=rankingView({ranking:createRanking({enabled:true,send}),profile:()=>p,act:(name,args)=>command(p,name,args,NOW),
-    storage:{getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)},sentKey:'sent',
+    storage:{getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},sentKey:'sent',
     show:(title,kicker,body,footer,kind)=>{modal=kind;shown.push({title,kicker,body,footer});},isOpen:()=>modal==='ranking',escapeText:t=>String(t).replace(/</g,'&lt;'),icon:()=>'',toast:t=>toasts.push(t),blocked:()=>p.trial});
-  return {view,calls,toasts,shown,get p(){return p;},set p(v){p=v;},close(){modal=null;},last:()=>shown.at(-1)};
+  return {view,memory,calls,toasts,shown,get p(){return p;},set p(v){p=v;},close(){modal=null;},last:()=>shown.at(-1)};
 }
 function server(t){const {db,DB}=localD1();t.after(()=>db.close());return {db,env:{DB,RANKING_ENABLED:'true',RANK_LIMITER:{limit:async()=>({success:true})}}};}
 
 test('nothing is sent before a player registers, and a record then goes out only when it changed',async t=>{
   const {env}=server(t),a=device(env);a.p.cleared=7;
-  await a.view.update();assert.deepEqual(a.calls,[]);
+  await a.view.update();assert.deepEqual(a.calls,[]);a.view.open();await settled();assert.deepEqual(a.calls.splice(0),['GET']);
   await a.view.register('별 지기');assert.deepEqual(a.calls,[]);assert.match(a.last().body,/2~12자/);
   await a.view.register('별지기');assert.deepEqual(a.calls,['POST']);assert.equal(a.p.rank.id,'별지기');assert.ok(validateProfile(a.p));
   assert.match(a.last().body,/class="rank-row mine" data-top="1"><b>1<\/b><span>별지기<\/span><em>스테이지 7/);
@@ -41,6 +43,46 @@ test('an answer lost on the way does not lock the player out of the new ID',asyn
   const {env}=server(t);let lost=true;const a=device(env,{fail:()=>lost});
   await a.view.register('미르');assert.equal(a.p.rank,undefined);lost=false;
   await a.view.register('미르');assert.equal(a.p.rank.id,'미르');
+});
+
+test('an ID whose answer was lost is taken back after the page reloads',async t=>{
+  const {env}=server(t);let lost=true;const a=device(env,{fail:()=>lost});
+  await a.view.register('미르');assert.equal(a.p.rank,undefined);lost=false;
+  const b=device(env,{memory:a.memory});b.view.open();assert.match(b.last().body,/value="미르"/);
+  await b.view.register('미르');assert.equal(b.p.rank?.id,'미르');
+});
+
+test('a cancelled ID is not brought back by a second window or an old backup',async t=>{
+  const {env,db}=server(t),a=device(env),b=device(env);a.p.cleared=6;
+  await a.view.register('Nova');b.p.cleared=7;b.p.rank=structuredClone(a.p.rank);
+  await a.view.leave();b.view.open();await settled();
+  assert.equal(db.prepare('SELECT count(*) n FROM rank_players').get().n,0);assert.equal(b.p.rank,undefined);
+  assert.match(b.last().body,/등록이 풀렸어요/);assert.match(b.last().body,/id="rank-form"/);
+});
+
+test('a backup whose ID belongs to someone else lets go of it and leaves their record alone',async t=>{
+  const {env,db}=server(t),a=device(env),b=device(env);
+  await a.view.register('Mira');const backup=structuredClone(a.p.rank);await a.view.leave();
+  b.p.cleared=9;await b.view.register('mira');a.p.rank=backup;a.view.open();await settled();
+  assert.equal(a.p.rank,undefined);assert.equal(db.prepare('SELECT count(*) n FROM rank_players').get().n,1);
+});
+
+test('a late cancel answer does not unlink the ID a restored backup brought in, nor show its rows as ours',async t=>{
+  const {env}=server(t),b=device(env);b.p.cleared=4;await b.view.register('Bora');
+  let release;const hold=new Promise(r=>{release=r;}),a=device(env,{wait:method=>method==='DELETE'?hold:null});a.p.cleared=8;
+  await a.view.register('Alice');const leaving=a.view.leave();
+  a.p.rank=structuredClone(b.p.rank);a.p.cleared=4;release();await leaving;
+  assert.equal(a.p.rank?.id,'Bora');a.view.open();await settled();
+  assert.match(a.last().body,/class="rank-row mine"[^>]*><b>1<\/b><span>Bora/);assert.doesNotMatch(a.last().body,/Alice/);
+});
+
+test('a failed refresh says that the rows are older, and a fresh start is not announced as a new best',async t=>{
+  const {env}=server(t),a=device(env);a.p.cleared=7;await a.view.register('Luna');
+  a.p.cleared=8;env.RANKING_ENABLED='false';a.view.open();await settled();
+  assert.match(a.last().body,/rank-error[^>]*>[^<]*이전에 받은 순위/);assert.match(a.last().body,/rank-row mine/);
+  env.RANKING_ENABLED='true';await a.view.update();a.close();const said=a.toasts.length,rank=a.p.rank;
+  a.p=createProfile(NOW);a.p.rank=rank;for(const cleared of [1,2]){a.p.cleared=cleared;await a.view.update();}
+  assert.equal(a.toasts.length,said);
 });
 
 test('abyss battles feed the draft and rush boards, other tiers do not, and an old balance revision starts over',()=>{

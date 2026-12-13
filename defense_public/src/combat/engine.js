@@ -6,6 +6,7 @@ import { HERO, ARTIFACT, BLESSINGS, BLESSING, validArtifacts, BOSSES, BOSS_ORDER
 import { TEAM_SIZE } from '../team-config.js';
 import {oathMods,oathConflict,OATH_WAVES} from '../preview/oath.js';
 import {TWIN_WAVES} from '../preview/twin.js';
+import {josa} from '../josa.js';
 import {chapterLimit,validStage,battleChapter,challengePace,bandHp,stageHp,modeHp} from './difficulty.js';
 import { RELIC_LEVEL_STEP } from '../economy.js';
 import {MIRACLE_FORMS} from '../new-companions.js';
@@ -524,7 +525,7 @@ const CHALLENGE_BEND=.33;
 // Measured with scripts/boss-rush-curve.mjs.
 const RUSH_RISE=4.75,RUSH_BEND=.6;
 // Astea halves basic-attack damage and removes a companion: at equal health she was a wall in the middle of the rush.
-const RUSH_BOSS_HP=Object.freeze({astea:.7});
+export const RUSH_BOSS_HP=Object.freeze({astea:.7});
 export const rushHealth=(wave,tier='easy')=>Math.round((TIERS[tier]||TIERS.easy).rush*Math.exp(RUSH_RISE*Math.pow((wave-1)/(CHALLENGE_WAVES-1),RUSH_BEND)));
 // Where a challenge wave sits on the curve (k, progress through the tier band, waves past the end) is the
 // edition's (difficulty.js challengePace), and so is the stage factor of the tier band (bandHp).
@@ -948,7 +949,7 @@ function resolvedUltimate(s,u,{gauge=s.gauge,gold=s.gold}={}){
 export function cast(s,id){
   if(s.phase!=='combat'||!s.enemies.some(e=>e.hp>0))return {ok:false,reason:'적이 나타나면 사용할 수 있습니다.'};
   const u=bestUnit(s,id),hero=HERO[id];if(!u||!s.deck.includes(id))return {ok:false,reason:'전장에 이 영웅이 있어야 합니다.'};
-  const lock=castLock(s,id);if(lock)return {ok:false,kind:lock.kind,reason:lock.reason||(lock.kind==='dream'?'꿈의 형태가 아직 이어지고 있습니다.':`${hero.skill.name}이(가) 지속 중입니다. (${Math.ceil(lock.remaining)}초 남음)`)};
+  const lock=castLock(s,id);if(lock)return {ok:false,kind:lock.kind,reason:lock.reason||(lock.kind==='dream'?'꿈의 형태가 아직 이어지고 있습니다.':`${josa(hero.skill.name,'이/가')} 지속 중입니다. (${Math.ceil(lock.remaining)}초 남음)`)};
   if(hero.skill.type==='applebomb'&&s.bombs.length>=APPLEBOMB.max)return {ok:false,reason:'폭탄이 가득 찼습니다.'};
   const goldCost=skillGoldCost(id);if(s.gold<goldCost)return {ok:false,reason:`골드가 부족합니다. (${goldCost} 필요)`};
   const cost=skillCost(s,id),name=skillName(s,id);

@@ -1002,7 +1002,7 @@ body[data-battle=true] .battle-notice,body[data-battle=true] .overlay{backdrop-f
 .cutin-lines{position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 26px,rgba(255,255,255,.12) 26px 28px,transparent 28px 60px);animation:cutin-lines .5s linear infinite}
 .cutin-art{position:absolute;left:5%;top:-14%;height:190%;aspect-ratio:1;transform:skewY(3deg);animation:cutin-art 1100ms cubic-bezier(.2,.85,.25,1) both}
 .cutin-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6)) drop-shadow(0 0 14px color-mix(in srgb,var(--c) 70%,transparent))}
-.cutin-text{position:absolute;left:44%;right:12%;top:50%;transform:translateY(-50%) skewY(3deg);display:grid;gap:2px;animation:cutin-text 1100ms cubic-bezier(.2,.85,.25,1) both}
+.cutin-text{position:absolute;left:48%;right:7%;top:50%;transform:translateY(-50%) skewY(3deg);display:grid;gap:2px;animation:cutin-text 1100ms cubic-bezier(.2,.85,.25,1) both}
 .cutin-text small{font-size:11px;font-weight:800;letter-spacing:.12em;color:color-mix(in srgb,var(--c) 70%,#fff)}
 .cutin-text b{font-family:var(--display);font-weight:400;font-size:clamp(20px,6.4vw,30px);line-height:1.1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 16px color-mix(in srgb,var(--c) 80%,transparent);word-break:keep-all}
 .cutin[data-rarity=UR] .cutin-band{height:82%;top:9%;border-color:#ffe08a;box-shadow:0 0 34px rgba(255,214,120,.65);animation-duration:1600ms}
@@ -2347,10 +2347,10 @@ em.scaled{font-style:normal;font-weight:800;color:var(--teal);text-shadow:0 0 8p
 .app[data-layout=rail] .battle:not(.roomy) .cutin-art{left:-8%;height:158%;top:0}
 .app[data-layout=rail] .battle:not(.roomy) .cutin-text{left:50%;right:7%}
 /* The whole column is free: the band opens into a portrait panel with the name along its foot. */
-.battle.roomy .battle-slot:not(.inspecting) .cutin-band{top:8%;height:84%}
+.battle.roomy .battle-slot:not(.inspecting) .cutin-band{top:8%;height:84%;overflow:hidden}
 .battle.roomy .battle-slot:not(.inspecting) .cutin-art{left:14%;top:-4%;height:128%}
 .battle.roomy .battle-slot:not(.inspecting) .cutin-text{left:9%;right:9%;top:auto;bottom:0;padding:34px 0 14px;animation-name:cutin-foot}
-.battle.roomy .battle-slot:not(.inspecting) .cutin-text::before{content:'';position:absolute;z-index:-1;inset:0 -14%;background:linear-gradient(0deg,rgba(6,8,26,.92) 30%,transparent)}
+.battle.roomy .battle-slot:not(.inspecting) .cutin-text::before{content:'';position:absolute;z-index:-1;inset:0 -14% -40px;background:linear-gradient(0deg,rgba(6,8,26,.92) 30%,transparent)}
 @keyframes cutin-foot{0%,10%{transform:skewY(3deg) translateX(60px);opacity:0}28%{transform:skewY(3deg) translateX(0);opacity:1}80%{opacity:1}100%{transform:skewY(3deg) translateX(-20px);opacity:0}}
 /* Progress reset: the one destructive control in settings reads as such. */
 .settings-row.reset{margin-top:10px}

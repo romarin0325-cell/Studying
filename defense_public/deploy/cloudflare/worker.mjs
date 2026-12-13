@@ -48,17 +48,19 @@ async function rank(request,env){
   const invalid=()=>response(400,{error:'invalid'}),unavailable=()=>response(503,{error:'unavailable'});
   if(env.RANKING_ENABLED!=='true')return unavailable();
   const method=request.method;
-  if(!['GET','POST','DELETE'].includes(method)||(method==='GET'?new URL(request.url).search:writeError(request)))return invalid();
+  if(!['GET','POST','PUT','DELETE'].includes(method)||(method==='GET'?new URL(request.url).search:writeError(request)))return invalid();
   try{
     if(!env.RANK_LIMITER||!(await env.RANK_LIMITER.limit({key:'public-rank'})).success)return response(429,{error:'busy'});
     let input;
     if(method!=='GET'){
       let body;try{body=await readLimited(request);}catch{return invalid();}
-      if(!exactFields(body,method==='POST'?['rev','id','key','scores']:['id','key']))return invalid();
+      if(!exactFields(body,method==='DELETE'?['id','key']:['rev','id','key','scores']))return invalid();
       const id=cleanRankId(body.id),key=cleanRankKey(body.key);
       if(!id||!key)return invalid();
       input={id,key};
-      if(method==='POST'){
+      // POST registers an ID, PUT updates one that exists.
+      if(method!=='DELETE'){
+        input.join=method==='POST';
         if(body.rev!==RANK_REV)return response(409,{error:'version'});
         input.scores=cleanScores(body.scores);
         if(!input.scores)return invalid();

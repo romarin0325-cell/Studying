@@ -4,6 +4,7 @@ import {createProfile,command,parseProfile,ProfileStore} from '../src/profile.js
 import {calendar,HOUR} from '../src/economy.js';
 import {currentRecord,monthlyReward,monthlyPaid,monthlyDue,validRecord} from '../src/monthly.js';
 import {TIERS,TIER_IDS,CHALLENGE_WAVES} from '../src/content.js';
+import {clearedRounds} from '../src/battle.js';
 import {wavePlan,rushHealth,newRun,step,monthlyBoss} from '../src/combat/engine.js';
 const NOW=Date.parse('2026-10-05T03:00:00Z'),NEXT=calendar(NOW).periods.rush.end;
 const ready=()=>{const p=createProfile(NOW);p.cleared=3;return p;};
@@ -114,4 +115,9 @@ test('the current hunt keeps the record that pays most across tiers',async()=>{
   assert.equal(betterMonth(hard,easy),false);assert.equal(betterMonth(easy,hard),true);
   assert.equal(betterRecord(hard,easy),true,'the lifetime order still ranks the tier first');
   const hard9={tier:'hard',round:9,damage:1};assert.equal(betterMonth(hard9,easy),monthlyReward(hard9)>monthlyReward(easy));
+});
+
+test('a round counts as beaten from its last enemy on, also in the pause after the blessing',()=>{
+  for(const [phase,rounds] of [['combat',2],['reward',3],['intermission',3],['victory',3],['defeat',2]])assert.equal(clearedRounds({wave:3,phase}),rounds,phase);
+  assert.equal(clearedRounds({wave:0,phase:'intermission'}),0);
 });

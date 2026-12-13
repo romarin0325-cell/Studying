@@ -146,7 +146,8 @@ test('deleting a player authenticates ownership, cascades across revisions and f
   await check(await call('DELETE',{id,key:other}),403,'forbidden');
   assert.equal((await load()).boards.rush.length,1);
   await check(await call('DELETE',{id:id.toLowerCase(),key}),204);
-  await check(await call('DELETE',{id,key}),404,'invalid');
+  await check(await call('DELETE',{id,key}),404,'gone');
+  await check(await call('PUT',body),404,'gone');
   for(const table of ['rank_players','rank_scores'])assert.deepEqual(db.prepare('SELECT * FROM '+table).all(),[]);
   assert.equal((await send(post(id,scores(stage(1)),other))).mine.stage.cleared,1);
 });
@@ -163,25 +164,25 @@ test('production plans use ordered index seeks for all three lists and personal 
   assert.match(plan(queries.find(q=>q.includes('AS rank'))),/INDEX rank_top/);
   assert.match(plan(queries.find(q=>q.includes('max(reached_at)'))),/INDEX rank_clock/);
 });
-test('malformed bodies, unknown fields, out-of-range values and locked boards never register',async t=>{
+test('malformed bodies, unknown fields, and out-of-range values never register',async t=>{
   const {call,db}=fixture(t);
   const bad=[null,[],{},stage(),{stage:stage(),draft:null},{...scores(),extra:null},scores(null),scores({cleared:2}),
     scores({...stage(),id}),scores(stage(-1)),scores(stage(37)),scores(stage(1.5)),scores(stage('1')),scores(stage(3,4)),scores(stage(4,-1)),scores(stage(5,1.2))];
   for(const board of ['draft','rush']){
-    bad.push({...scores(stage(35)),[board]:run(1)});
+    assert.deepEqual(cleanScores({...scores(stage(29)),[board]:run(1)})[board],run(1));
     for(const value of [0,{},[],{waves:18},{...run(),extra:true},run(0),run(19),run(2.1),run('2'),run(17,60),run(18,59),run(18,21601),run(18,60.1),run(18,'60')])bad.push({...scores(),[board]:value});
   }
   for(const record of bad){assert.equal(cleanScores(record),null);await check(await call('POST',post(id,record)),400,'invalid');}
   for(const body of [{id,key,scores:scores()},{id,key,rev:1},{...post(),save:{}},post('!'),post(id,scores(),other.toUpperCase())])await check(await call('POST',body),400,'invalid');
   await check(await call('POST',{...post(),rev:2}),409,'version');
-  for(const method of ['DELETE','POST']){
+  for(const method of ['DELETE','POST','PUT']){
     const body=method==='DELETE'?{id,key}:post();
     for(const invalid of [undefined,'{',null,[],{key},{id},{...body,key:null},{...body,id:123},{...body,extra:0},' '.repeat(8192)+JSON.stringify(body)])await check(await call(method,invalid),400,'invalid');
     for(const headers of [{origin:''},{origin:'https://othersite.example'},{'sec-fetch-site':'same-site'},{'content-type':'text/plain'},{'content-length':'8193'}])await check(await call(method,body,headers),400,'invalid');
     await check(await call(method,body,{},'?x=1'),400,'invalid');
   }
   await check(await call('GET',undefined,{},'?x=1'),400,'invalid');
-  await check(await call('PUT',post()),400,'invalid');
+  await check(await call('PATCH',post()),400,'invalid');
   assert.equal(db.prepare('SELECT total FROM rank_budget').get().total,0);
 });
 test('disabled, limiter failures, DB failure and rollback of a partial multi-board write',async t=>{

@@ -57,4 +57,4 @@ export function resumeBattle(profile){
   return s;
 }
 export const autoPlay=playerAutoPlay;
-export const clearedRounds=s=>Math.max(0,s.wave-(s.phase==='reward'||s.phase==='victory'?0:1));
+export const clearedRounds=s=>Math.max(0,s.wave-(['reward','intermission','victory'].includes(s.phase)?0:1));

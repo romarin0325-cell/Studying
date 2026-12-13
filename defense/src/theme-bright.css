@@ -938,3 +938,8 @@ em.scaled{text-shadow:none}
 .entry-pass i.on{background:var(--sun);box-shadow:0 0 0 1px var(--sun-edge)}
 .entry-pass b{color:var(--navy)}
 .entry-pass b em{color:var(--ink2)}
+/* The ultimate band is paper here, so its name is navy ink; pale gold on paper could not be read. */
+.cutin-text small{color:color-mix(in srgb,var(--c) 45%,#14264f)}
+.cutin-text b{color:#17305f;text-shadow:0 1px 0 #fff,0 0 14px color-mix(in srgb,var(--c) 45%,transparent)}
+.cutin[data-rarity=UR] .cutin-text b{background-image:linear-gradient(180deg,#2c55ad,#14264f);filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 0 10px rgba(255,205,96,.85))}
+.battle.roomy .battle-slot:not(.inspecting) .cutin-text::before{background:linear-gradient(0deg,rgba(255,252,245,.95) 30%,transparent)}

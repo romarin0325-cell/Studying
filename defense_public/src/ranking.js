@@ -1,4 +1,4 @@
-import {RANK_REV,BOARDS,MAX_STAGE,MAX_WAVES,cleanRankId,rankIdKey,cleanRankKey,cleanScores,cleanBoardScore,compareScores,exactFields} from './ranking-schema.js';
+import {RANK_REV,BOARDS,MAX_WAVES,cleanRankId,rankIdKey,cleanRankKey,cleanScores,cleanBoardScore,compareScores,exactFields} from './ranking-schema.js';
 
 export function newRankKey(){
   return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -6,7 +6,7 @@ export function newRankKey(){
 export function rankScores(profile){
   const {cleared,perfect=[]}=profile,abyssBest=profile.abyssBest?.rev===RANK_REV?profile.abyssBest:null;
   const stage={cleared,perfect:new Set(perfect.filter(n=>Number.isInteger(n)&&n>=1&&n<=cleared)).size};
-  const abyss=(board,best)=>cleared===MAX_STAGE&&best?cleanBoardScore(board,{waves:best.round,seconds:best.round===MAX_WAVES?best.seconds??null:null}):null;
+  const abyss=(board,best)=>best?cleanBoardScore(board,{waves:best.round,seconds:best.round===MAX_WAVES?best.seconds??null:null}):null;
   return {stage,draft:abyss('draft',abyssBest?.weekly),rush:abyss('rush',abyssBest?.monthly)};
 }
 const validId=id=>typeof id==='string'&&cleanRankId(id)===id;
@@ -38,10 +38,10 @@ function validData(data,id){
       if(listed.id!==mine.id||listed.rank!==own.rank||compareScores(board,listed,own)!==0)return false;
     }else if(rows.length!==50||own.rank<=50||compareScores(board,rows[49],own)>0)return false;
   }
-  return !mine||(!mine.draft&&!mine.rush)||mine.stage?.cleared===MAX_STAGE;
+  return true;
 }
 const failure=error=>({ok:false,error});
-const errors={400:['invalid'],403:['forbidden'],404:['invalid'],409:['version','taken'],429:['busy'],503:['unavailable']};
+const errors={400:['invalid'],403:['forbidden'],404:['gone'],409:['version','taken'],429:['busy'],503:['unavailable']};
 async function decode(response,method,id){
   if(method==='DELETE'&&response.status===204)return {ok:true,data:null};
   const body=await response.json();
@@ -60,7 +60,7 @@ export function createRanking({enabled,send=globalThis.fetch,timeout=6000}={}){
         const id=cleanRankId(input?.id),key=cleanRankKey(input?.key);
         if(!id||!key)return failure('invalid');
         body={id,key};
-        if(method==='POST'){
+        if(method!=='DELETE'){
           const scores=cleanScores(input.scores);
           if(!scores)return failure('invalid');
           body={rev:RANK_REV,id,key,scores};
@@ -76,5 +76,5 @@ export function createRanking({enabled,send=globalThis.fetch,timeout=6000}={}){
     }catch{return failure('network');}
     finally{clearTimeout(timer);}
   }
-  return {enabled,load:()=>request('GET'),submit:input=>request('POST',input),leave:input=>request('DELETE',input)};
+  return {enabled,load:()=>request('GET'),register:input=>request('POST',input),update:input=>request('PUT',input),leave:input=>request('DELETE',input)};
 }

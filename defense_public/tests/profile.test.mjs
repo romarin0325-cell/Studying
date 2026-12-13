@@ -11,6 +11,7 @@ import {duplicateCost,relicCost,collectionBonus,HOUR,calendar,levelCost,heroMult
 import {createBattle,resumeBattle} from '../src/battle.js';
 import * as E from '../src/combat/engine.js';
 import {CONSTELLATIONS} from '../src/library.js';
+import {revision2Position,revision3Gate} from '../src/save/stages.js';
 const NOW=Date.parse('2026-10-04T03:00:00Z');
 function memory(p=null){let raw=p?JSON.stringify(p):null;return {fail:false,getItem:()=>raw,setItem(k,v){if(this.fail)throw Error('quota');raw=v;}};}
 const storeFor=p=>new ProfileStore(memory(p),NOW);
@@ -461,8 +462,10 @@ test('a 90-stage save moves to the 36-stage route: clears round down, gates and 
 test('every old clear count loads on the 36-stage route, with a first-clear or replay fight under way',()=>{
   const fight=(p,stage,legacy)=>{p.active={mode:'main',stage,deck:[...p.deck],started:NOW,seed:9,token:'t-'+stage,boon:0,run:null,relicAttack:0,relicLevels:{},...(legacy?{legacyMainStage:legacy}:{})};return p;};
   const check=(p,label)=>{
+    // Straight from an old revision, the account opens what revision 3 would have opened for the same steps.
+    const steps=Math.max(p.stageRev===1?p.cleared:Math.floor(revision2Position(p.cleared)+1e-9),p.stageLegacyCleared??0),gate=revision3Gate(0,steps);
     const m=parseProfile(JSON.stringify(p));assert.ok(m,label);assert.equal(m.stageRev,4,label);
-    assert.ok(!Object.hasOwn(m,'stageGate'),label);assert.deepEqual(parseProfile(JSON.stringify(m)),m,label);
+    assert.equal(m.stageGate,gate||undefined,label);assert.ok(stageForUnlocks(m)>=gate,label);assert.deepEqual(parseProfile(JSON.stringify(m)),m,label);
     assert.ok(m.cleared<=MAIN_STAGES&&m.active.stage<=Math.min(MAIN_STAGES,m.cleared+1),label);return m;
   };
   // Revision 1: the 108-step route.
@@ -561,7 +564,11 @@ test('a migrated challenge keeps its checkpoint above the new main limit without
   const old=createProfile(NOW);old.stageRev=3;old.cleared=18;
   assert.ok(command(old,'begin',{mode:'monthly',tier:'hard',stage:19},NOW).ok);
   old.active.run=E.serialize(createBattle(old));
-  const p=parseProfile(old);assert.equal(p.cleared,10);assert.deepEqual(p.active,old.active);
+  const p=parseProfile(old);assert.equal(p.cleared,10);
+  // The waiting boss was stored before the old one-fifth scale; everything else of the fight is untouched.
+  const before=JSON.parse(old.active.run),after=JSON.parse(p.active.run);
+  assert.deepEqual(after.queue,before.queue.map(e=>({...e,hp:Math.round(e.hp*.2)})));
+  assert.deepEqual({...after,queue:null},{...before,queue:null});assert.deepEqual({...p.active,run:null},{...old.active,run:null});
   assert.equal(resumeBattle(p).chapter,18);
   p.active=null;assert.equal(command(p,'begin',{mode:'main',stage:19},NOW).ok,false);
 });

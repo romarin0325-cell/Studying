@@ -7,7 +7,8 @@
 .rank-join input{min-width:0;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(127,140,200,.14);color:inherit;font:inherit;font-size:16px}
 .rank-join .primary{min-height:46px;padding:0 22px}
 .rank-join p{margin:9px 0 0;font-size:12px;line-height:1.55;color:var(--text2);word-break:keep-all}
-.rank-join p.rank-error{color:var(--danger);font-weight:700}
+.rank-join p.rank-error,p.rank-error{color:var(--danger);font-weight:700}
+p.rank-error{margin:0 0 10px;font-size:12px;line-height:1.55;word-break:keep-all}
 .rank-list{margin:0;padding:0;list-style:none}
 .rank-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:50px;padding:6px 10px 6px 4px;border-bottom:1px solid var(--line)}
 .rank-row>b{font-family:var(--display);font-weight:400;font-size:17px;text-align:center;color:var(--text3);font-variant-numeric:tabular-nums}

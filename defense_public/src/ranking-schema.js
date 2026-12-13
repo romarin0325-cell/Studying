@@ -28,7 +28,7 @@ export function cleanScores(scores){
   for(const board of ['draft','rush']){
     if(scores[board]===null)continue;
     const score=cleanBoardScore(board,scores[board]);
-    if(stage.cleared!==MAX_STAGE||!score)return null;
+    if(!score)return null;
     result[board]=score;
   }
   return result;
