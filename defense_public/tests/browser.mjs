@@ -455,7 +455,7 @@ try{
   await shot(page,'dispatch-active',390,844);
   await nav(page,'모험');await page.locator('[data-mode="weekly"]').click();
   const draftCard=page.locator('.mode.weekly'),draftPeriod=periodOf('draft',NOW);
-  assert.equal(await draftCard.locator('.mode-tag').innerText(),TEMPO.draftHours+'시간마다 초기화');
+  assert.equal(await draftCard.locator('.mode-tag').innerText(),TEMPO.draftHours+'시간마다');
   await checkCountdown(draftCard,NOW,draftPeriod.end);
   await draftCard.locator('[data-action="mode-info"]').click();
   assert.ok((await page.locator('#sheet-body').innerText()).includes('4시간마다 3번 입장해요.'));
@@ -502,7 +502,7 @@ try{
   const monthly=await boot(390,844,monthlyProfile);
   await nav(monthly.page,'모험');await monthly.page.locator('[data-mode="monthly"]').click();
   const rushPeriod=periodOf('rush',NOW),huntCard=monthly.page.locator('.mode.monthly');
-  assert.equal(await huntCard.locator('.mode-tag').innerText(),TEMPO.rushHours+'시간마다 초기화');
+  assert.equal(await huntCard.locator('.mode-tag').innerText(),TEMPO.rushHours+'시간마다');
   await checkCountdown(huntCard,NOW,rushPeriod.end);await shot(monthly.page,'monthly-card',390,844);
   await monthly.page.locator('[data-action="prepare-mode"]').click();await monthly.page.locator('[data-begin="monthly"]').click();
   await monthly.page.waitForFunction(()=>window.STAR_GARDEN.battle?.enemies.length>0);

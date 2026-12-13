@@ -1122,7 +1122,7 @@ function modeCard(kind){if(kind==='oath')return oathCard();if(kind==='twin')retu
   const at=now(),profile=p(),unlocked=stageForUnlocks(profile)>=TIERS.easy.unlock,t=TIERS[challengeTier]||TIERS.easy;
   if(kind==='monthly'){
     const end=periodOf('rush',at).end,record=currentRecord(profile,at),due=monthlyDue(profile,at),got=monthlyGot(at),full=monthlyReward({round:CHALLENGE_WAVES,tier:challengeTier});
-    return `<div class="mode monthly" data-period-end="${end}"><div class="mode-top"><span class="mode-tag">${TEMPO.rushHours}시간마다 초기화</span><span class="mode-top-end">${countdown(end,'후 초기화',at)}<button class="info-btn" data-action="mode-info" data-kind="monthly" aria-label="규칙">${icon('info')}</button></span></div>
+    return `<div class="mode monthly" data-period-end="${end}"><div class="mode-top"><span class="mode-tag">${TEMPO.rushHours}시간마다</span><span class="mode-top-end">${countdown(end,'후 초기화',at)}<button class="info-btn" data-action="mode-info" data-kind="monthly" aria-label="규칙">${icon('info')}</button></span></div>
       <h2>만월 토벌전</h2><p>보스 ${CHALLENGE_WAVES}연전 · 입장 무제한</p>${tierPicker('monthly')}
       ${recordRow('이번 만월 최고',record,due>0?`<button class="secondary mode-claim" data-action="monthly-claim">${gem(due)}<span>받기</span></button>`:got===null?rewardNote('받음',null,'paid'):record||got?paidNote(got,full):rewardNote('완주 시',full,'preview'))}
       <button class="primary wide shine" data-action="prepare-mode" ${!unlocked||profile.active?'disabled':''}>${!unlocked?`스테이지 ${TIERS.easy.unlock} 클리어 후 열려요`:`${t.name} 도전`}</button></div>`;
