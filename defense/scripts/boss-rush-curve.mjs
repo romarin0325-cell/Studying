@@ -1,6 +1,6 @@
 // Tension curve of the full-moon hunt (mode `monthly`, 18 bosses): how close each boss gets to the core before it falls.
 // A run that only gets easier after some round has no tension left; this shows where that happens.
-//   node defense/scripts/boss-rush-curve.mjs [--edition defense|defense_public] [--cases easy:20,easy:40,hard:50]
+//   node defense/scripts/boss-rush-curve.mjs [--edition defense|defense_public|defense_expansion] [--cases easy:20,easy:40,hard:50]
 //     [--seeds 3] [--target 0.75] [--jobs 8] [--decks "a,b,c,d,e;..."] [--powers file.json] [--json out.json]
 // A case is tier:G. G is a main stage of that edition, and the deck fights at P(G): the smallest hero power at which the
 // same deck clears stage G in --target of its tries with the reasonable auto (smart-auto, which also moves units). So

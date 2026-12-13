@@ -551,12 +551,14 @@ test('original-only decks retain their pre-patch seeded event and state replay',
   ];
   // Normalize only the renamed and retired run fields (2026-12-10: checkpointRevision replaced the status and balance
   // revisions; the summon bag and frost stacks left the format) so combat stays comparable to the frozen baseline.
-  const replayState=s=>E.serialize(s).replace('"mimicTreasure":0','"mimicGold":0,"sylphidExtension":0')
+  // The row-stun warning was reworded on 2026-12-14; its timing and cells are the same.
+  const oldWords=text=>text.replaceAll('빛나는 한 행 2.4초 기절','기절 · 빛나는 한 행 2.4초');
+  const replayState=s=>oldWords(E.serialize(s)).replace('"mimicTreasure":0','"mimicGold":0,"sylphidExtension":0')
     .replace(`"checkpointRevision":${E.CHECKPOINT_REVISION},`,'"balanceRevision":3,"statusRevision":1,')
     .replace(/("nextId":\d+,)("artifacts")/,'$1"bag":[],$2').replace(/("divineTime":[^,]+,)("rage")/g,'$1"frostStacks":0,"frostTime":0,$2')
     .replace(/("surgeWave":[^,]+,)("reserves")/,`$1"phoenixUsed":${s.phoenixUses>0},$2`);
   // The Night Rabbit's attack type was called 'bounce' until 2026-12-14; only the label changed.
-  const replayEvents=events=>JSON.stringify(events.map(e=>e.hero==='night_rabbit'&&e.shape==='chain'?{...e,shape:'bounce'}:e));
+  const replayEvents=events=>oldWords(JSON.stringify(events.map(e=>e.hero==='night_rabbit'&&e.shape==='chain'?{...e,shape:'bounce'}:e)));
   for(const [seed,deck,expected] of cases){
     const s=E.newRun({seed,deck,artifacts:['guild','twin','ember']}),hash=createHash('sha256');
     assert.deepEqual(s.deck,deck);

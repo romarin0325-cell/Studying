@@ -400,7 +400,7 @@ export class CombatFX{
     ctx.restore();
   }
   // Signature sequences for ultimates that need more than an emblem. Returns true when drawn.
-  // Rumi's dream form (5★): sun, moon and star rise in turn over the board (below the cut-in band) and strike at 0.45 / 1 / 1.55 s,
+  // Rumi's dream form (5★): sun, moon and star rise in turn over the board and strike at 0.45 / 1 / 1.55 s,
   // then the three fold into one and imagination becomes real at 2.3 s. Hits come from the dreamPhase events.
   drawDream(skill,age){
     const ctx=this.ctx,r=this.reduced?.55:1,seed=skill.uid||1,X=360,Y=330;
