@@ -2223,6 +2223,8 @@ em.scaled{font-style:normal;font-weight:800;color:var(--teal);text-shadow:0 0 8p
 .sm-ghost{position:absolute;z-index:1;pointer-events:none;animation:none}
 .sm-ghost.flash{filter:brightness(0) invert(1) drop-shadow(0 0 16px #fff)}
 .sm-burst{--bc:#8fd0ff;position:absolute;inset:0;pointer-events:none}
+/* The rings grow past a phone's width: cut them at the edge so the page cannot slide sideways. */
+.sm{overflow-x:clip}
 .sm[data-banner=season] .sm-burst{--bc:#d0a6ff}
 .sm[data-banner=relic] .sm-burst{--bc:#ffd27a}
 .sm-burst i{position:absolute;left:50%;top:52%;width:min(84%,340px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;opacity:0;animation:sm-open .46s cubic-bezier(.12,.8,.3,1) .04s both}
