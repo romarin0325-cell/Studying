@@ -517,6 +517,15 @@ const enemyKind=(i,wave)=>i%7===6&&wave>=3?'armor':i%5===4&&wave>=2?'runner':i%9
 // can park that add-on on the last waves. `weeklyLate` in wavePlan raises a whole weekly wave the same way.
 // See docs/archive/2026-10-28-CHALLENGE_RETUNE.md.
 const CHALLENGE_BEND=.33;
+// The boss rush has its own health curve: `rush` (TIERS, the first boss) grown by this shape over the 18 bosses. A
+// player's strength inside a run (merges, training, relics) climbs steeply at first and then flattens. On the shared
+// curve above it overtook the bosses after the middle, so the later ones were easier. This shape rises the same way but
+// a little faster, so every boss comes closer to the core than the one before and a run ends where the team does.
+// Measured with scripts/boss-rush-curve.mjs.
+const RUSH_RISE=4.75,RUSH_BEND=.6;
+// Astea halves basic-attack damage and removes a companion: at equal health she was a wall in the middle of the rush.
+const RUSH_BOSS_HP=Object.freeze({astea:.7});
+export const rushHealth=(wave,tier='easy')=>Math.round((TIERS[tier]||TIERS.easy).rush*Math.exp(RUSH_RISE*Math.pow((wave-1)/(CHALLENGE_WAVES-1),RUSH_BEND)));
 // Where a challenge wave sits on the curve (k, progress through the tier band, waves past the end) is the
 // edition's (difficulty.js challengePace), and so is the stage factor of the tier band (bandHp).
 export function challengeBase(wave,tier='easy',mode='weekly'){
@@ -530,8 +539,8 @@ export function challengeBase(wave,tier='easy',mode='weekly'){
 }
 export function wavePlan(wave,chapter=0,mode='main',tier='easy',legacyMainStage){
   if(mode==='monthly'){
-    // Monthly: one boss per round. A boss alone carries about a whole wave of the same point on the curve.
-    const {base}=challengeBase(wave,tier),hp=Math.round(base*30*(TIERS[tier]||TIERS.easy).monthly);
+    // Monthly: one boss per round, on its own curve.
+    const hp=rushHealth(wave,tier);
     return {sequence:[{kind:'boss',hp}],interval:.65,healthBudget:hp};
   }
   if(mode==='oath'){
@@ -576,7 +585,7 @@ function beginWave(s,wave){
 function spawnEnemy(s,{kind,hp}){
   const wave=s.wave,chapter=battleChapter(s);
   const isBoss=kind==='boss',bossId=isBoss?(s.mode==='monthly'?monthlyBoss(wave,s.met):s.mode==='weekly'?weeklyBoss(s.chapter,wave,s.met):(s.mode==='oath'||s.mode==='twin')&&s.lineup?.[Math.floor(wave/3)-1]||chapter.bosses[0]):null;
-  const healthScale=(s.oathMods?.hp||1)*modeHp(s.mode);
+  const healthScale=(s.oathMods?.hp||1)*modeHp(s.mode)*(s.mode==='monthly'?RUSH_BOSS_HP[bossId]??1:1);
   hp=Math.round(hp*healthScale*(isBoss?s.oathMods?.bossHp||1:1));
   const e={uid:s.nextId++,kind,boss:bossId,hp,maxHp:hp,progress:0,speed:isBoss?34:kind==='runner'?82:kind==='armor'?39:kind==='wisp'?67:49,
     slow:0,slowTime:0,slowEffects:[],statusEffects:[],stun:0,freeze:0,controlTime:0,burn:0,burnTime:0,burnOwner:null,poison:0,poisonTime:0,exposed:0,exposeTime:0,takenBonus:0,hit:0,skillIn:7.5,channel:0,channelHp:0,dotFlash:0,divine:0,divineTime:0,rage:0,shield:0,ccImmune:0,frostLock:0,dawn:0,ultControl:0};
@@ -736,7 +745,7 @@ function applyHit(s,shot){
     if(index>=0)for(const n of neighbors(index)){const ally=s.board[n];if(ally&&!(ally.disabled>0)&&attack(s,ally,n,scale))recipients.push({...cellPoint(n),uid:ally.uid});}
     if(recipients.length)event(s,'supportPulse',{hero:hero.id,targets:recipients});
   }
-  if(['chain','bounce'].includes(hero.shape)||type==='gust'){
+  if(hero.shape==='chain'||type==='gust'){
     const ratio=shot.chainRatio??.65,extra=shot.extraChain||0;
     const others=around(s,e,type==='gust'?180:hero.radius).filter(x=>x.uid!==e.uid).sort((a,b)=>Math.abs(a.progress-e.progress)-Math.abs(b.progress-e.progress)).slice(0,(type==='chain'?2:1)+extra);
     const prismHit=has(s,'prism')?1+RV.prism.chain*relicScaleIn(s,'prism'):1;

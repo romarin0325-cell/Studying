@@ -71,7 +71,6 @@
   "scripts/power-factor-bench.mjs": ["defense","defense_expansion"],
   "scripts/power-need.mjs": ["defense","defense_expansion"],
   "scripts/prepare-memorial-media.mjs": ["defense","defense_expansion"],
-  "scripts/progression-sim.mjs": ["defense","defense_expansion"],
   "scripts/rank-reach.mjs": ["defense","defense_expansion"],
   "scripts/relic-bench.mjs": ["defense","defense_expansion"],
   "scripts/relic-combo.mjs": ["defense","defense_expansion"],
@@ -143,8 +142,6 @@
   "src/save/defaults.js": ["defense","defense_expansion"],
   "src/save/legacy.js": ["defense","defense_expansion"],
   "src/smart-auto.js": ["defense","defense_public"],
-  "src/test-unlock.js": ["defense","defense_expansion"],
-  "src/theme-bright.css": ["defense","defense_expansion"],
   "src/tutor.js": ["defense","defense_expansion"],
   "tests/beginner.test.mjs": ["defense","defense_expansion"],
   "tests/companion-vfx.test.mjs": ["defense","defense_expansion"],
@@ -155,7 +152,6 @@
   "tests/lightning-vfx.test.mjs": ["defense","defense_public","defense_expansion"],
   "tests/lines.test.mjs": ["defense","defense_public","defense_expansion"],
   "tests/memorial.test.mjs": ["defense","defense_public"],
-  "tests/monthly.test.mjs": ["defense","defense_expansion"],
   "tests/oath-rules.test.mjs": ["defense","defense_expansion"],
   "tests/onboarding-state.test.mjs": ["defense","defense_expansion"],
   "tests/packer-guard.test.mjs": ["defense","defense_expansion"],
@@ -167,6 +163,7 @@
   "tests/sd-pipeline.test.mjs": ["defense","defense_expansion"],
   "tests/solo.test.mjs": ["defense","defense_expansion"],
   "tests/study.test.mjs": ["defense","defense_expansion"],
+  "tests/tags.test.mjs": ["defense","defense_public","defense_expansion"],
   "tests/text.test.mjs": ["defense","defense_public","defense_expansion"],
   "tests/trait-render.test.mjs": ["defense","defense_public","defense_expansion"]
  }

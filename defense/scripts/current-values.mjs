@@ -8,7 +8,7 @@ import {OATHS,OATH_RULES,OATH_TIER_BASE,OATH_BANDS} from '../src/preview/oath.js
 import {MONTHLY_REWARDS,monthlyReward} from '../src/monthly.js';
 import {relicThreshold,relicRates,PERFECT_REWARD,guardianOf,critChance,critDamage,stardustRate,bedCost,GARDENS,roseAttack,springGauge,seedGold,heroPool} from '../src/economy.js';
 
-const SHAPE={single:'단일',pulse:'원형(자기 칸)',beam:'관통',splash:'범위',cleave:'부채꼴',zone:'장판',cross:'십자',bounce:'도약',chain:'연쇄'};
+import {ATTACK_TYPES as SHAPE} from '../src/roles.js';
 const CLASS={tall:'큼',medium:'보통',short:'작음'};
 const cell=text=>String(text??'').replaceAll('|','\\|').replace(/\s+/g,' ').trim();
 const num=n=>Number.isInteger(n)?String(n):String(+n.toFixed(3));
@@ -27,8 +27,8 @@ export function currentValues(){
     '| 서약 점수 | 구간 보상 | 누적 보상 |','|---:|---:|---:|',
     ...OATH_BANDS.map((b,i)=>`| ${b.score} | ${b.reward} | ${OATH_BANDS.slice(0,i+1).reduce((sum,row)=>sum+row.reward,0)} |`),'',
     `토벌 보상: (기본 ${MONTHLY_REWARDS.base} + 보스당 ${MONTHLY_REWARDS.perBoss} + ${CHALLENGE_WAVES}체 완주 ${MONTHLY_REWARDS.clear}) × 난이도 배율, 반올림.`,
-    '','| 토벌 난이도 | 보스 체력 배율 | 보상 배율 | 완주 보상 |','|---|---:|---:|---:|',
-    ...Object.entries(TIERS).map(([id,t])=>`| ${t.name} | ${t.monthly} | ${t.reward} | ${monthlyReward({tier:id,round:CHALLENGE_WAVES})} |`),'');
+    '','| 토벌 난이도 | 보스 체력(1 · 9 · 18번째) | 보상 배율 | 완주 보상 |','|---|---:|---:|---:|',
+    ...Object.entries(TIERS).map(([id,t])=>`| ${t.name} | ${[1,9,18].map(n=>E.rushHealth(n,id).toLocaleString('en-US')).join(' · ')} | ${t.reward} | ${monthlyReward({tier:id,round:CHALLENGE_WAVES})} |`),'');
   lines.push('## 규칙','',
     '- **필살기 피해:** 필살기는 시전 순간 동료 정보에 보이는 공격력(`combatStats().damage`)에 배율을 곱한다. 골드드래곤은 5초 차지가 끝난 발사 순간에 공격력과 가장 밀집한 적 무리를 정한다. 성급·훈련·강화·온실·수집 보너스에 더해 배치 오라, 켜져 있는 필살기 버프, 유물 공격력 보너스가 모두 들어간다. 같은 종류 안에서는 가장 센 것 하나(유물은 합산)이고 종류끼리는 곱한다. 그 시전이 거는 버프·노출은 그 시전의 피해에 들어가지 않는다.',
     '- **받는 피해 증가 효과(노출, 확대경, 왕의 인장 등):** 위와 별개로 적에게 걸려 필살기와 일반 공격 모두에 적용된다.',

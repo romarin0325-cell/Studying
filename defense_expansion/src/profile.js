@@ -109,7 +109,7 @@ export function validateProfile(p){
       if(a.draft.length<TEAM_SIZE&&remainingDraft(p).length>1&&a.offers[0].id===a.offers[1].id)return false;
       if(a.draft.length===TEAM_SIZE&&a.deck.join()!==a.draft.join()||a.draft.length<TEAM_SIZE&&a.run!==null||p.weekly!==calendar(a.started).week||p.weeklyRuns<1)return false;
     }else if(a.boon!==0)return false;
-    if(a.mode==='oath'&&(!Number.isInteger(a.oathRules)||!validOathRules(a.oathRules)||oathConflict(a.oaths)||oathDeckProblem(a.oaths,a.deck)||!TIERS[a.tier]))return false;
+    if(a.mode==='oath'&&(!Number.isInteger(a.oathRules)||!validOathRules(a.oathRules)||oathConflict(a.oaths)||oathDeckProblem(a.oaths,a.deck,a.oathRules)||!TIERS[a.tier]))return false;
     if(a.mode==='twin'&&(!TWIN_SIDES.includes(a.side)||!TIERS[a.tier]||!Array.isArray(a.relics)||a.relics.length>3||new Set(a.relics).size!==a.relics.length||a.relics.some(id=>!p.relics[id]?.owned)))return false;
     if(a.mode!=='main'&&a.tier!==undefined&&!TIERS[a.tier])return false;
     if(!(Number.isFinite(a.relicAttack)&&a.relicAttack>=0&&a.relicAttack<=10))return false;
@@ -168,7 +168,7 @@ function rollDay(p,now){const day=calendar(now).day;if(p.daily.day!==day)p.daily
 export const metBosses=p=>Math.min(9,p.cleared);
 function validOathRecord(r){
   if(!r||typeof r!=='object'||typeof r.period!=='string'||!/^S-?\d+$/.test(r.period)||typeof r.token!=='string'||!r.token||r.token.length>100||!integer(r.at)||season(r.at).id!==r.period||!TIERS[r.tier])return false;
-  return !oathConflict(r.oaths)&&Array.isArray(r.deck)&&r.deck.length===TEAM_SIZE&&new Set(r.deck).size===r.deck.length&&r.deck.every(id=>HERO[id])&&!oathDeckProblem(r.oaths,r.deck)&&(r.rules===undefined||validOathRules(r.rules))&&r.score===oathScore(r.tier,r.oaths,r.rules??1);
+  return !oathConflict(r.oaths)&&Array.isArray(r.deck)&&r.deck.length===TEAM_SIZE&&new Set(r.deck).size===r.deck.length&&r.deck.every(id=>HERO[id])&&!oathDeckProblem(r.oaths,r.deck,r.rules??1)&&(r.rules===undefined||validOathRules(r.rules))&&r.score===oathScore(r.tier,r.oaths,r.rules??1);
 }
 function validOath(p){
   if(p.oath===undefined)return true;

@@ -65,11 +65,8 @@ export function routeHp(position){
   const at=Math.min(PREVIOUS_MAIN_STAGES,Math.max(1,position)),lower=Math.floor(at),hp=previousStageHp(lower);
   return hp+(previousStageHp(Math.ceil(at))-hp)*(at-lower);
 }
-// The 36-stage route (2026-12-09). [stage, old-curve position] anchors, linear between them. Three paces, one per phase
-// of the web test: stages 1–8 never stop a new player (the in-game auto clears them on the first try while the tutorial
-// opens one system at a time); chapter two climbs to the auto wall, where enhancing, relics, the garden and a new
-// formation are what move the player on; the second part climbs slowly to the old position 62 and asks for hand play
-// (placement, ultimate timing, the team that answers each boss). The rest of the old curve is the abyss tier.
+// Interpolate [stage, old-curve position] between anchors. The intro ends at 5, the first wall is 10,
+// and stage 36 reaches step 70 so the abyss tier can use the remaining curve.
 export const ROUTE=Object.freeze([[0,0],[1,1],[3,6],[5,12],[6,16.5],[9,21.5],[10,27],[12,31.5],[16,40],[18,43],[19,47],[24,55],[27,58.5],[30,63],[36,70]].map(Object.freeze));
 const interpolate=(table,x,from,to)=>{
   if(x<=table[0][from])return table[0][to];
@@ -81,8 +78,8 @@ export const routeAt=stage=>interpolate(ROUTE,stage,0,1);
 export const compressedStageAt=previousStage=>previousStage<=0?0:Math.min(MAIN_STAGES,interpolate(ROUTE,previousStage,1,0));
 export const ROUTE_END=routeAt(MAIN_STAGES);
 export const stageMilestone=previousStage=>Math.round(compressedStageAt(previousStage));
-// A migrated account keeps difficulty gates it already reached while its clear count rounds down.
-export const stageForUnlocks=p=>Math.max(p.cleared,stageMilestone(p.stageLegacyCleared??0));
+// Keep gates earned by stage number even when the same difficulty now comes earlier.
+export const stageForUnlocks=p=>Math.max(p.cleared,stageMilestone(p.stageLegacyCleared??0),p.stageGate??0);
 export const levelOf=stage=>Math.max(0,Math.floor(routeAt(stage)+1e-9)-INTRO_STAGES);
 // How many old steps one first clear stands for. First-clear rewards pay for every step it skips, so a tester holds
 // about the same resources at the same difficulty as on the long route (within 1%: skipped steps pay at the level reached),
@@ -103,23 +100,21 @@ export function battleChapter(run){
 }
 // The former temporary Behemoth clear grant is retired. Already owned companions stay owned.
 export const CLEAR_UNLOCKS=Object.freeze({});
-// Companions added after the first part open to the normal summon and the collection only once its last stage
-// has been cleared (before that the summon pool and the collection are exactly what they were). Every new
-// companion goes on this list.
-// The public build lets them join at the auto wall of the first part, so the wall arrives with new answers to it.
+// Companions added after the first part join the normal summon and the collection once this stage is cleared, just
+// before the first wall, so the wall arrives with new answers to it. Every new companion goes on LATE_COMPANIONS.
 export const LATE_UNLOCK_STAGE=9;
 export const LATE_COMPANIONS=Object.freeze(['behemoth','underdog','toffee_apple','joker','sunflower','antropy','cure_master','ash','venom','demon_king','miracle_larva','gold_dragon']);
 // All challenge modes sample these bands of the old curve (`from`/`to` are old-curve positions, see routeHp) from their
-// first wave to their last. One tier per phase: easy is the first part, hard opens with the second part and ends at the
+// first wave to their last, except the boss rush: `rush` is its first boss's health (engine.js rushHealth). One tier per phase: easy is the first part, hard opens with the second part and ends at the
 // last stage's difficulty, and abyss opens when the last stage is cleared and carries the rest of the old curve.
 export const CHALLENGE_WAVES=18;
 export const TIERS=Object.freeze({
   // lateAt parks the late add-on on the last waves. weeklyLate (see wavePlan) raises every
   // weekly enemy the same way, so a full clear stays a stretch after the board has snowballed.
   // It is small enough that hard stays above easy without a weeklyLate of its own.
-  easy:{name:'쉬움',unlock:3,from:1,to:30,late:1,lateAt:6,boss:1.05,weeklyLate:.4,monthly:.363,reward:1.3},
-  hard:{name:'어려움',unlock:PART_STAGES,from:30,to:ROUTE_END,late:.9,boss:1.15,monthly:.363,reward:2.3},
-  abyss:{name:'심연',unlock:MAIN_STAGES,from:ROUTE_END,to:PREVIOUS_MAIN_STAGES,late:1,boss:1.25,monthly:.4235,reward:3.4},
+  easy:{name:'쉬움',unlock:3,from:1,to:30,late:1,lateAt:6,boss:1.05,weeklyLate:.4,rush:9900,reward:1.3},
+  hard:{name:'어려움',unlock:PART_STAGES,from:30,to:ROUTE_END,late:.9,boss:1.15,rush:15200,reward:2.3},
+  abyss:{name:'심연',unlock:MAIN_STAGES,from:ROUTE_END,to:PREVIOUS_MAIN_STAGES,late:1,boss:1.25,rush:22500,reward:3.4},
 });
 export const TIER_IDS=Object.keys(TIERS);
 export const VERSION=source.VERSION,GRID=source.GRID,MAX_RANK=source.MAX_RANK;
@@ -137,10 +132,7 @@ export const TUNING=Object.freeze({
   dispatchDust:3,dispatchDreams:.6,
   idleHours:4,idleDustPerHour:168,idleDustStep:24,firstClearBase:160,firstClearStep:10,challengeRewardScale:3,
   // Dream greenhouse beds (docs/GARDEN_BALANCE.md): a steady slope to the knee, a firmer one to knee2, then a soft cap.
-  // Each bed's knee meets the next bed's opening (rose 25 ≈ level 15, spring 18 ≈ level 30). Later beds start at the
-  // price of that stage's income and meet the earlier beds' prices in the soft cap. knee is the bloom (만개) stage.
-  // Spring opens on the climb to the auto wall (more ultimates are the first answer to it) and seed in the second part.
-  // The dawn crit beds open with part two and the stardust bed halfway through it.
+  // Spring and seed bracket the first wall. Both crit beds open with part two, stardust at 24.
   beds:{rose:{unlock:0,base:120,growth:1.05,knee:25,steep:1.09,knee2:42,steep2:1.2},spring:{unlock:7,base:300,growth:1.06,knee:18,steep:1.09,knee2:28,steep2:1.2},seed:{unlock:13,base:700,growth:1.06,knee:12,steep:1.09,knee2:20,steep2:1.2},
     // Second garden (opens with part two): price grows by `growth` to `rise` (70% of the soft-cap level), by `steep`
     // from there to `knee2` (the soft-cap level), by `steep2` after; effects are linear and unbounded, so the soft cap

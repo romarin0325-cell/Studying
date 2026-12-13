@@ -889,7 +889,7 @@ function applyHit(s,shot){
     if(index>=0)for(const n of neighbors(index)){const ally=s.board[n];if(ally&&!unitStunned(ally)&&attack(s,ally,n,scale))recipients.push({...cellPoint(n),uid:ally.uid});}
     if(recipients.length)event(s,'supportPulse',{hero:hero.id,targets:recipients});
   }
-  if(['chain','bounce'].includes(hero.shape)||type==='gust'){
+  if(hero.shape==='chain'||type==='gust'){
     const ratio=shot.chainRatio??.65,extra=shot.extraChain||0;
     const others=around(s,e,type==='gust'?180:hero.radius).filter(x=>x.uid!==e.uid).sort((a,b)=>Math.abs(a.progress-e.progress)-Math.abs(b.progress-e.progress)).slice(0,(type==='chain'?2:1)+extra);
     const prismHit=has(s,'prism')?1+RV.prism.chain*relicScaleIn(s,'prism'):1;

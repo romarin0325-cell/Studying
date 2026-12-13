@@ -7,12 +7,11 @@ export const newlyOpened=p=>p.ftue?.legacy?[]:Object.keys(UNLOCKS).filter(id=>fe
 export const FTUE_STEPS=Object.freeze(['lobby','prepare','summon','merge','cast','auto','firstTen','formation']);
 // Feature tours: when a feature has opened, Rumi walks through its main control once, the first time its screen is
 // open (app.js TOURS). A finished or skipped tour is remembered; saves that never had the tutorial get none.
-export const TOUR_IDS=Object.freeze(['garden','relic','library','draft','dispatch','season','monthly','event']);
+export const TOUR_IDS=Object.freeze(['garden','relic','draft','library','dispatch','season','monthly','event']);
 
 export const tourOpen=(p,id)=>!!p.ftue&&!p.ftue.legacy&&TOUR_IDS.includes(id)&&featureOpen(p,id)&&!(p.ftue.tours||[]).includes(id);
 export const ftueNext=p=>!p.ftue||p.ftue.legacy||p.ftue.skipped?null:FTUE_STEPS.find(id=>!p.ftue.done.includes(id))??null;
-// The seventh step (a UR of the player's choice) is the stage just before the first wall (stage 9, old step 20), so even an
-// unlucky account meets that wall with a UR in the team.
+// The intro ends with a UR choice so even unlucky players have one before stage 10.
 export const FINAL_BEGINNER_STAGE=5;
 export const BEGINNER_DAYS=Object.freeze([
   {day:1,login:{dreams:500},task:{id:'clear1',text:'스테이지 1 클리어',reward:{dreams:100}}},

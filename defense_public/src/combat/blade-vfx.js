@@ -11,8 +11,8 @@ const hash=(seed,i)=>{const n=Math.sin(seed*12.9898+i*78.233)*43758.5453;return 
 const stamp=(fx,frame,x,y,w,angle=0,alpha=1,blend='source-over')=>alpha>0&&fx.atlasStamp(RAGNAROK,frame,3,1,x,y,w,w,angle,alpha,blend);
 function diamond(ctx,x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x,y+r*.42);ctx.lineTo(x-r,y);ctx.lineTo(x,y-r*.42);ctx.closePath();ctx.fill();}
 
-// Ragnarok. The UR cut-in band covers the top of the board (5-31% of its height) for 1.6 s, so a sword dropping from the
-// top edge was hidden and seemed to appear in the centre. Now a gate of fire opens in the air just below the band and a
+// Ragnarok. Keep the gate below the expansion's top-of-board UR cut-in so the sword is visible as it emerges.
+// The original and public editions show the band in the battle slot. A gate of fire opens in the air and a
 // target seal on the ground; the greatsword slides down out of the gate (drawn only below it, so it visibly emerges and
 // travels), stabs the centre at 0.62 s, the gate bursts and the whole blade stands in the ground. A flame shockwave runs out
 // and fire erupts under each enemy as the wave reaches it (the engine hits all enemies at the cast, as before). The sword

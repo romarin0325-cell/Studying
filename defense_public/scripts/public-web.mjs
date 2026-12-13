@@ -14,11 +14,17 @@ import {brightCss} from './theme-bright.mjs';
 
 export const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 const read=file=>fs.readFile(file,'utf8').then(s=>s.replace(/\r\n/g,'\n'));
-export async function releaseConfig(file=process.env.GARDEN_RELEASE_CONFIG){
+export async function webReleaseConfig(file=process.env.GARDEN_RELEASE_CONFIG){
   const config=file?JSON.parse(await read(path.resolve(file))):{channel:'public',analytics:{enabled:false}};
   const allowed=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).every(k=>keys.includes(k));
-  if(!allowed(config,['channel','analytics'])||!['public','test'].includes(config.channel)||!allowed(config.analytics,['enabled'])||typeof config.analytics.enabled!=='boolean')throw new Error('Invalid release config');
-  return {channel:config.channel,analytics:{enabled:config.analytics.enabled}};
+  const flag=obj=>allowed(obj,['enabled'])&&typeof obj.enabled==='boolean';
+  if(!allowed(config,['channel','analytics','ranking'])||!['public','test'].includes(config.channel)||!flag(config.analytics)||config.ranking!==undefined&&!flag(config.ranking))throw new Error('Invalid release config');
+  return {channel:config.channel,analytics:{enabled:config.analytics.enabled},ranking:{enabled:config.ranking?.enabled??false}};
+}
+// Keep the original channel/analytics contract for existing callers.
+export async function releaseConfig(file){
+  const {channel,analytics}=await webReleaseConfig(file);
+  return {channel,analytics};
 }
 export function publicHeaders(config){
   return {
@@ -31,7 +37,7 @@ export function publicHeaders(config){
   };
 }
 export async function buildPublicWeb({outdir=path.join(game,'dist-public'),configFile}={}){
-  const config=await releaseConfig(configFile),pack=await loadImagePack(),files=new Map();
+  const config=await webReleaseConfig(configFile),pack=await loadImagePack(),files=new Map();
   const put=(ext,bytes)=>{const buffer=Buffer.from(bytes),name=`assets/${sha256(buffer).slice(0,20)}.${ext}`;files.set(name,buffer);return './'+name;};
   const maps={__ASTRA_ASSETS__:{},__GARDEN_MEDIA__:{},__MEMORIAL_MEDIA__:{},__MEMORIAL_FALLBACK__:{},__LIBRARY_MEDIA__:{},__MEMORIAL_THUMBS__:{},__GARDEN_AUDIO__:{}};
   for(const [id,relative] of Object.entries(EMBEDDED_ASSET_PATHS))maps.__ASTRA_ASSETS__[id]=put('webp',pack.read(relative));
@@ -83,7 +89,7 @@ export async function buildPublicWeb({outdir=path.join(game,'dist-public'),confi
   files.set('_headers',Buffer.from('/*\n'+Object.entries(headers).map(([k,v])=>'  '+k+': '+v).join('\n')+'\n  Cache-Control: no-cache\n/assets/*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n'));
   files.set('robots.txt',Buffer.from('User-agent: *\nDisallow: /\n'));
   files.set('404.html',Buffer.from('<!doctype html><html lang="ko"><meta charset="utf-8"><title>페이지 없음</title><p>페이지가 없습니다. <a href="/">게임으로 돌아가기</a></p></html>'));
-  const manifest={version:1,buildId,channel:config.channel,analyticsEnabled:config.analytics.enabled,headers,files:Object.fromEntries([...files].sort(([a],[b])=>a.localeCompare(b,'en')).map(([name,bytes])=>[name,{sha256:sha256(bytes),bytes:bytes.length}]))};
+  const manifest={version:1,buildId,channel:config.channel,analyticsEnabled:config.analytics.enabled,rankingEnabled:config.ranking.enabled,headers,files:Object.fromEntries([...files].sort(([a],[b])=>a.localeCompare(b,'en')).map(([name,bytes])=>[name,{sha256:sha256(bytes),bytes:bytes.length}]))};
   files.set('build-manifest.json',Buffer.from(JSON.stringify(manifest,null,2)+'\n'));
   // Refuse stale/unrelated files rather than deleting a directory or accidentally deploying source.
   const existing=await fs.readdir(outdir,{recursive:true,withFileTypes:true}).catch(e=>{if(e.code==='ENOENT')return [];throw e;});

@@ -1,4 +1,5 @@
 {
   "channel": "public",
-  "analytics": { "enabled": true }
+  "analytics": { "enabled": true },
+  "ranking": { "enabled": true }
 }

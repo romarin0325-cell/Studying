@@ -1,7 +1,15 @@
 import {cleanEvent} from '../../src/analytics-schema.js';
+import {RANK_REV,cleanRankId,cleanRankKey,cleanScores,exactFields} from '../../src/ranking-schema.js';
+import {rankings} from './ranking.mjs';
 
 const MAX_BYTES=8192,DAILY_CAP=10000;
-const response=status=>new Response(null,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
+const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
+const response=(status,data)=>data?Response.json(data,{status,headers}):new Response(null,{status,headers});
+function writeError(request){
+  const url=new URL(request.url);
+  if(url.search||request.headers.get('origin')!==url.origin||request.headers.get('sec-fetch-site')&&request.headers.get('sec-fetch-site')!=='same-origin')return 403;
+  if(request.headers.get('content-type')?.split(';')[0]!=='application/json')return 415;
+}
 async function readLimited(request){
   if(Number(request.headers.get('content-length'))>MAX_BYTES)throw new Error('size');
   if(!request.body)throw new Error('body');
@@ -12,9 +20,7 @@ async function readLimited(request){
 export async function collect(request,env){
   if(request.method!=='POST')return response(405);
   if(env.ANALYTICS_ENABLED!=='true')return response(204);
-  const url=new URL(request.url);
-  if(url.search||request.headers.get('origin')!==url.origin||request.headers.get('sec-fetch-site')&&request.headers.get('sec-fetch-site')!=='same-origin')return response(403);
-  if(request.headers.get('content-type')?.split(';')[0]!=='application/json')return response(415);
+  const error=writeError(request);if(error)return response(error);
   try{
     // Shared route limit, never keyed by IP, cookies, a person or a device.
     if(!env.EVENT_LIMITER||!(await env.EVENT_LIMITER.limit({key:'public-events'})).success)return response(429);
@@ -38,10 +44,34 @@ export async function collect(request,env){
     return response(results[0].results[0]?.admitted===1?204:429);
   }catch{return response(503);}
 }
+async function rank(request,env){
+  const invalid=()=>response(400,{error:'invalid'}),unavailable=()=>response(503,{error:'unavailable'});
+  if(env.RANKING_ENABLED!=='true')return unavailable();
+  const method=request.method;
+  if(!['GET','POST','DELETE'].includes(method)||(method==='GET'?new URL(request.url).search:writeError(request)))return invalid();
+  try{
+    if(!env.RANK_LIMITER||!(await env.RANK_LIMITER.limit({key:'public-rank'})).success)return response(429,{error:'busy'});
+    let input;
+    if(method!=='GET'){
+      let body;try{body=await readLimited(request);}catch{return invalid();}
+      if(!exactFields(body,method==='POST'?['rev','id','key','scores']:['id','key']))return invalid();
+      const id=cleanRankId(body.id),key=cleanRankKey(body.key);
+      if(!id||!key)return invalid();
+      input={id,key};
+      if(method==='POST'){
+        if(body.rev!==RANK_REV)return response(409,{error:'version'});
+        input.scores=cleanScores(body.scores);
+        if(!input.scores)return invalid();
+      }
+    }
+    return response(...await rankings(env.DB,input));
+  }catch{return unavailable();}
+}
 export default {
   async fetch(request,env){
     const pathname=new URL(request.url).pathname;
     if(pathname==='/api/event')return collect(request,env);
+    if(pathname==='/api/rank')return rank(request,env);
     if(pathname.startsWith('/api/'))return response(404);
     return env.ASSETS.fetch(request);
   },

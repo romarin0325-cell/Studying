@@ -385,7 +385,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible,canvas:focus-visi
 
 .overlay:has(.sheet[data-kind=draw]),.overlay:has(.sheet[data-kind=memorial]),.overlay:has(.sheet[data-kind=arrival]){background:rgba(40,60,100,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .sheet[data-kind=draw],.sheet[data-kind=memorial],.sheet[data-kind=arrival]{background:#FBF7F0}
-.sheet[data-kind=draw] .sheet-body{background:linear-gradient(180deg,rgba(251,247,240,.55),rgba(251,247,240,0) 16%,rgba(251,247,240,0) 62%,rgba(247,250,255,.92)),var(--altar) 50% 62%/cover}
+.sheet[data-kind=draw] .sheet-body{background:linear-gradient(180deg,rgba(251,247,240,.55),rgba(251,247,240,0) 16%,rgba(251,247,240,0) 62%,rgba(247,250,255,.92)),var(--altar) var(--altar-plate)}
 .sheet[data-kind=draw] .sheet-top,.sheet[data-kind=memorial] .sheet-top,.sheet[data-kind=arrival] .sheet-top{background:linear-gradient(180deg,rgba(251,247,240,.82),rgba(251,247,240,0))}
 .sheet[data-kind=draw] .sheet-footer,.sheet[data-kind=memorial] .sheet-footer,.sheet[data-kind=arrival] .sheet-footer{background:linear-gradient(180deg,rgba(251,247,240,.35),#FBF7F0 40%)}
 .sheet[data-kind=draw] .sheet-top h2,.sheet[data-kind=memorial] .sheet-top h2{color:#1E2F5C;text-shadow:0 1px 0 #fff}
@@ -677,6 +677,7 @@ body::before{background:var(--lobby,var(--garden) center/cover);filter:blur(30px
 /* Sheets: paper with a grid, a navy kicker band, a navy top rule. */
 .overlay{background:rgba(22,48,106,.32)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .sheet{background:var(--grid),var(--paper)!important;border:0!important;border-top:3px solid var(--navy)!important;box-shadow:0 -10px 30px rgba(22,48,106,.25)!important}
+.sheet[data-kind=draw]{border-top:0!important}
 .sheet::before{background:rgba(31,63,134,.25)!important}
 #sheet-kicker:not(:empty){display:inline-flex;align-items:center;gap:6px;padding:2px 18px 2px 8px;margin-left:calc(-1 * var(--sheet-pad,20px));padding-left:var(--sheet-pad,20px);background:linear-gradient(100deg,var(--navy-d),var(--navy));color:#fff!important;clip-path:var(--slant);font-size:11px}
 .sheet-top small::before{color:var(--gold-star)!important;display:inline!important;line-height:1}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {HERO,HEROES,HIDDEN,ARTIFACTS,TUNING,ROSTER,LATE_COMPANIONS,LATE_UNLOCK_STAGE,PART_STAGES,MAIN_STAGES,ROUTE_END,levelOf,stageSpan} from '../src/content.js';
-import {drawCharacter,heroPool,lateOpen,drawRelic,relicRates,relicThreshold,relicTier,duplicateCost,enhanceMultiplier,specialMultiplier,dispatchReward,dispatchSlots,calendar,HOUR,relicCost,relicScale,relicPhase,relicLevel,relicPoints,collectionBonus,collectionPoints,RELIC_LEVEL_STEP,stageReward,stageDust} from '../src/economy.js';
+import {HERO,HEROES,HIDDEN,ARTIFACTS,TUNING,ROSTER,LATE_COMPANIONS,LATE_UNLOCK_STAGE,PART_STAGES,MAIN_STAGES,INTRO_STAGES,ROUTE_END,levelOf,stageSpan} from '../src/content.js';
+import {drawCharacter,heroPool,lateOpen,drawRelic,relicRates,relicThreshold,relicTier,duplicateCost,enhanceMultiplier,specialMultiplier,dispatchReward,dispatchSlots,DISPATCH_UNLOCK_STAGES,calendar,HOUR,relicCost,relicScale,relicPhase,relicLevel,relicPoints,collectionBonus,collectionPoints,RELIC_LEVEL_STEP,stageReward,stageDust} from '../src/economy.js';
 import {TEMPO,periodOf} from '../src/tempo.js';
 import {createProfile,random} from '../src/profile.js';
 
@@ -101,11 +101,14 @@ test('relics keep the rarity written on them, not their place in the list',()=>{
 });
 
 test('dispatch uses four story gates and a logarithmic CP return with additive stage bonuses',()=>{
-  for(const [clear,count] of [[0,0],[9,0],[10,1],[13,1],[14,2],[19,2],[20,3],[27,3],[28,4],[36,4]])assert.equal(dispatchSlots(clear),count);
+  assert.equal(dispatchSlots(0),0);assert.equal(dispatchSlots(MAIN_STAGES),4);
+  for(const [i,stage] of DISPATCH_UNLOCK_STAGES.entries()){
+    assert.equal(dispatchSlots(stage-1),i);assert.equal(dispatchSlots(stage),i+1);
+  }
   for(const kind of ['dust','dreams']){
-    // The stage bonus grows with the level (the intro chapter adds none). Stage 19 reads level 20 of the old curve.
-    assert.equal(levelOf(6),0);assert.equal(levelOf(19),20);
-    const a=dispatchReward(1000,6)[kind],b=dispatchReward(1000,19)[kind];
+    // Compare the last level-zero stage with level 20, where the bonus doubles the return.
+    assert.equal(levelOf(4),0);assert.equal(levelOf(11),20);
+    const a=dispatchReward(1000,4)[kind],b=dispatchReward(1000,11)[kind];
     assert.equal(dispatchReward(1000,0)[kind],a);
     assert.ok(Math.abs(b-2*a)<=1);
     assert.ok(dispatchReward(1000000,9)[kind]>dispatchReward(10000,9)[kind]);
@@ -178,11 +181,11 @@ test('first clears pay for every old step their stage stands for, wins pay one b
     }
   }
   assert.ok(Math.abs(span-ROUTE_END)<1e-9,'the first clears together stand for the whole route');
-  assert.equal(levelOf(1),0);assert.equal(levelOf(MAIN_STAGES),53);
+  assert.equal(levelOf(1),0);assert.equal(levelOf(MAIN_STAGES),ROUTE_END-INTRO_STAGES);
 });
 
-test('companions added after the first part join the summon pool only once its last stage is cleared',()=>{
-  assert.equal(LATE_UNLOCK_STAGE,14,'public: late companions join at the first-part auto wall');assert.ok(LATE_UNLOCK_STAGE<PART_STAGES);assert.equal(lateOpen(LATE_UNLOCK_STAGE-1),false);assert.equal(lateOpen(LATE_UNLOCK_STAGE),true);
+test('late companions join the summon pool just before the first wall',()=>{
+  assert.equal(LATE_UNLOCK_STAGE,9);assert.ok(LATE_UNLOCK_STAGE<PART_STAGES);assert.equal(lateOpen(LATE_UNLOCK_STAGE-1),false);assert.equal(lateOpen(LATE_UNLOCK_STAGE),true);
   assert.equal(HERO.behemoth.hidden,false);assert.equal(HERO.behemoth.rarity,'UR');assert.ok(!HIDDEN.includes('behemoth'));
   assert.ok(!heroPool('UR',false).includes('behemoth'));assert.ok(heroPool('UR',true).includes('behemoth'));
   for(const id of LATE_COMPANIONS)assert.ok(HEROES.some(h=>h.id===id),id);

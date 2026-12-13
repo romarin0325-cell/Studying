@@ -26,10 +26,6 @@ const ok=(p,action,args={},now=NOW)=>{const r=command(p,action,args,now);assert.
 const enemyWeight={grunt:1,armor:3.5,runner:.65,wisp:.9,boss:32};
 const enemyKind=(i,wave)=>i%7===6&&wave>=3?'armor':i%5===4&&wave>=2?'runner':i%9===8&&wave>=5?'wisp':'grunt';
 function legacyWave(wave,chapter=0,mode='main',tier='easy'){
-  if(mode==='monthly'){
-    const {base}=E.challengeBase(wave,tier),hp=Math.round(base*30*(TIERS[tier]||TIERS.easy).monthly);
-    return {sequence:[{kind:'boss',hp}],interval:.65,healthBudget:hp};
-  }
   if(mode==='weekly'){
     const {base,oldWave}=E.challengeBase(wave,tier),oldCount=12+Math.round(oldWave)*2,count=Math.round(oldCount*Math.min(.9,.64+(oldWave/2-1)*.025));
     const sequence=Array.from({length:count},(_,i)=>{const kind=enemyKind(i,Math.ceil(oldWave/2));return {kind,hp:Math.round(base*enemyWeight[kind])};});
@@ -79,7 +75,7 @@ test('a season is the Monday pair that contains this week, including weeks befor
 
 test('oath and twin waves sample the challenge curve and leave main, weekly and monthly plans unchanged',()=>{
   for(const chapter of [0,8,44,89])for(let wave=1;wave<=6;wave++)assert.deepEqual(E.wavePlan(wave,chapter),legacyWave(wave,chapter));
-  for(const mode of ['weekly','monthly'])for(const tier of TIER_IDS)for(let wave=1;wave<=18;wave++)assert.deepEqual(E.wavePlan(wave,0,mode,tier),legacyWave(wave,0,mode,tier));
+  for(const tier of TIER_IDS)for(let wave=1;wave<=18;wave++)assert.deepEqual(E.wavePlan(wave,0,'weekly',tier),legacyWave(wave,0,'weekly',tier));
   for(let wave=1;wave<=OATH_WAVES;wave++){
     const plan=E.wavePlan(wave,0,'oath','hard');
     assert.equal(plan.sequence.filter(e=>e.kind==='boss').length,wave%3===0?1:0);

@@ -28,9 +28,8 @@ test('each stage reads the old curve at its route position and floors its old in
     const level=stage-9;
     return level>=18?1+2.5*(level-1)/8:1+(2.5*17/8)*((level-1)/17)**1.7;
   }
-  // Three paces: the tutorial stretch, the climb to the first-part auto wall, the second part's slow climb.
-  assert.deepEqual(ROUTE.map(x=>[...x]),[[0,0],[1,1],[4,6],[7,11],[8,14],[9,20],[12,22],[15,24.5],[18,28],[24,38],[30,49],[36,62]]);
-  assert.equal(ROUTE_END,62);assert.equal(stageHp(1),.30);assert.equal(stageHp(MAIN_STAGES),oldHp(62));
+  assert.deepEqual(ROUTE.map(x=>[...x]),[[0,0],[1,1],[3,6],[5,12],[6,16.5],[9,21.5],[10,27],[12,31.5],[16,40],[18,43],[19,47],[24,55],[27,58.5],[30,63],[36,70]]);
+  assert.equal(ROUTE_END,70);assert.equal(stageHp(1),.30);assert.equal(stageHp(MAIN_STAGES),oldHp(ROUTE_END));
   for(const {stage,hp,level} of CHAPTERS){
     const position=routeAt(stage),left=Math.floor(position+1e-9),right=Math.ceil(position-1e-9);
     const expected=oldHp(left)+(position-left)*(oldHp(right)-oldHp(left));
@@ -41,13 +40,13 @@ test('each stage reads the old curve at its route position and floors its old in
 });
 
 test('old-curve milestones round to the nearest stage and the public gates follow the phases',()=>{
-  for(const [previous,current] of [[0,0],[1,1],[6,4],[11,7],[14,8],[20,9],[28,18],[38,24],[62,36],[108,36]])assert.equal(stageMilestone(previous),current,`old position ${previous}`);
-  assert.equal(LATE_UNLOCK_STAGE,14);
-  assert.deepEqual(Object.values(TUNING.beds).map(b=>b.unlock),[0,11,22,18,18,27]);
-  assert.deepEqual(DISPATCH_UNLOCK_STAGES,[10,14,20,28]);assert.equal(DISPATCH_UNLOCK_STAGES[0],UNLOCKS.dispatch,'the first slot comes with the dispatch feature');
-  assert.deepEqual(UNLOCKS,{garden:2,relic:4,library:6,draft:8,dispatch:10,season:12,request:16,monthly:20,event:23});
-  assert.equal(FINAL_BEGINNER_STAGE,8);assert.deepEqual(BEGINNER_DAYS[6].task,{id:'clear8',text:'스테이지 8 클리어',reward:{dreams:200}});
-  assert.deepEqual(Object.values(TIERS).map(t=>[t.unlock,t.from,t.to]),[[3,1,24],[PART_STAGES,24,ROUTE_END],[MAIN_STAGES,ROUTE_END,108]]);
+  for(const [previous,current] of [...ROUTE.map(([stage,position])=>[position,stage]),[11,5],[14,5],[20,8],[28,10],[38,15],[62,29],[108,36]])assert.equal(stageMilestone(previous),current,`old position ${previous}`);
+  assert.equal(LATE_UNLOCK_STAGE,9);
+  assert.deepEqual(Object.values(TUNING.beds).map(b=>b.unlock),[0,7,13,18,18,24]);
+  assert.deepEqual(DISPATCH_UNLOCK_STAGES,[7,10,16,24]);assert.equal(DISPATCH_UNLOCK_STAGES[0],UNLOCKS.dispatch,'the first slot comes with the dispatch feature');
+  assert.deepEqual(UNLOCKS,{garden:2,relic:3,draft:4,library:6,dispatch:7,season:8,request:12,monthly:14,event:16});
+  assert.equal(FINAL_BEGINNER_STAGE,5);assert.deepEqual(BEGINNER_DAYS[6].task,{id:'clear5',text:'스테이지 5 클리어',reward:{dreams:200}});
+  assert.deepEqual(Object.values(TIERS).map(t=>[t.unlock,t.from,t.to]),[[3,1,30],[PART_STAGES,30,ROUTE_END],[MAIN_STAGES,ROUTE_END,108]]);
 });
 
 test('dawn garden: beds, caps and unlock stages',()=>{

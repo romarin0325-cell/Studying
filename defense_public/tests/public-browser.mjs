@@ -88,8 +88,19 @@ try{
       const deadline=Date.now()+25000;
       while(!mergeShown().length&&Date.now()<deadline)await flush(p);
       assert.equal(mergeShown().length,1,JSON.stringify(events));
-      await p.locator('.coach-skip').click();await p.locator('#sheet [data-action="tutorial-skip"]').click();await p.locator('#overlay').waitFor({state:'hidden'});await p.locator('[data-action="leave"]').click();await p.locator('[data-action="save-leave"]').click();
-      assert.ok((await stored(p)).active.run);await flush(p);await fresh.context.close();
+      assert.ok(await p.locator('.coach-skip').isHidden());
+      await fresh.context.close();
+
+      // Only the opening lobby guide offers the skip. Keep the guided merge check above independent.
+      const skip=await boot({profile:createProfile(NOW)}),lobby=skip.page;
+      await lobby.locator('.coach:not([hidden]) .coach-skip').click();
+      await lobby.locator('#sheet [data-action="tutorial-skip"]').click();
+      await lobby.locator('#overlay').waitFor({state:'hidden'});
+      assert.ok((await stored(lobby)).ftue.skipped);
+      await lobby.locator('.lb-depart').click();await lobby.locator('[data-begin="main"]').click();
+      await lobby.locator('#arena').waitFor();await lobby.locator('[data-action="leave"]').click();
+      await lobby.locator('[data-action="save-leave"]').click();
+      assert.ok((await stored(lobby)).active.run);await flush(lobby);await skip.context.close();
 
       for(const [width,height,bright] of [[320,740,false],[390,844,false],[430,932,true],[844,390,true]]){
         const t=await boot({width,height,bright}),page=t.page;

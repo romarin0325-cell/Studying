@@ -292,7 +292,7 @@ em{font-style:normal}
 .sheet[data-kind=draw]{height:100dvh;max-height:100dvh;border-radius:0;border:0;background:#05071a;animation:none;overflow:hidden}
 .sheet[data-kind=draw]::before{display:none}
 .sheet[data-kind=draw] .sheet-top{position:absolute;left:0;right:0;top:0;z-index:6;border:0;background:linear-gradient(180deg,rgba(4,6,20,.85),transparent)}
-.sheet[data-kind=draw] .sheet-body{flex:1;padding:0;position:relative;background:var(--altar) 50% 70%/cover}
+.sheet[data-kind=draw] .sheet-body{flex:1;padding:0;position:relative;background:var(--altar) var(--altar-plate)}
 .sheet[data-kind=draw] .sheet-footer{position:relative;z-index:6;border:0;background:linear-gradient(180deg,rgba(5,7,22,.6),#05071a)}
 .reveal-stage{--c:#d4dcea;position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:78px 12px 22px;overflow:hidden;isolation:isolate}
 .reveal-stage[data-top=R]{--c:#6fc0ff}.reveal-stage[data-top=SR]{--c:#c69cff}.reveal-stage[data-top=UR]{--c:#ffd36a}
@@ -929,7 +929,7 @@ button.result-bond-face .twin-face{border-color:var(--gold)}
   .settings-actions{grid-template-columns:1fr}
 }
 @media(min-width:600px){
-  .app{border-left:1px solid var(--line2);border-right:1px solid var(--line2)}
+  .app{outline:1px solid var(--line2)}
   .overlay{align-items:center}
   .sheet{border-radius:24px;border-bottom:1px solid var(--line2);max-height:87vh}
 }
@@ -1660,15 +1660,20 @@ em.scaled{font-style:normal;font-weight:800;color:var(--teal);text-shadow:0 0 8p
 .prep-reward.perfect.done .ic{color:var(--gold-ink)}
 .perfect-rule{display:block;margin-top:6px;font-size:11px;color:var(--text3);line-height:1.4}
 
-/* ───────── Summon ───────── */
-.sm{position:relative;min-height:100%;display:flex;flex-direction:column;gap:10px;padding:calc(62px + var(--top-shift)) 14px 14px;isolation:isolate;background:var(--altar) 50% 62%/cover}
+/* ───────── Summon ─────────
+   The altar is one plate, placed from the window alone (like `cover` on a box 480 wide and as tall as the page area), so
+   it stands still between this screen and the reveal. Their own boxes differ in height whenever the window is short. */
+:root{--altar-w:min(100vw,480px);--altar-box:calc(100dvh - 60px);--altar-h:max(var(--altar-box),calc(var(--altar-w)*1.7917));
+  --altar-plate:calc((var(--altar-w) - var(--altar-h)/1.7917)/2) calc((var(--altar-box) - var(--altar-h))*.62)/auto var(--altar-h) no-repeat}
+.app[data-screen=summon] #content{padding-bottom:0}
+.sm{position:relative;min-height:100%;display:flex;flex-direction:column;gap:10px;padding:calc(62px + var(--top-shift)) 14px 30px;isolation:isolate;background:var(--altar) var(--altar-plate)}
 .sm::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,22,.72) 0,rgba(5,7,22,.12) 26%,rgba(5,7,22,0) 50%,rgba(6,9,26,.5) 80%,rgba(6,9,26,.9) 100%)}
 .sm[data-banner=season]::after,.sm[data-banner=relic]::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:color;opacity:.55}
 .sm[data-banner=season]::after{background:radial-gradient(ellipse at 50% 55%,#8b5cf0,#2a1660 80%)}
 .sm[data-banner=relic]::after{background:radial-gradient(ellipse at 50% 55%,#e0a040,#3a2408 80%)}
 .sm-tabs{position:relative;z-index:3}
 .sm-tabs .dot{top:6px;right:16%}
-.sm-stage{position:relative;flex:1;min-height:330px}
+.sm-stage{position:relative;flex:1;min-height:min(330px,38dvh)}
 .sm-halo{pointer-events:none;position:absolute;left:0;right:0;margin:0 auto;bottom:16%;width:min(86%,360px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,230,170,0) 0 8deg,rgba(255,230,170,.2) 10deg 14deg,rgba(255,230,170,0) 16deg 24deg);-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent);animation:spin 50s linear infinite}
 .sm[data-banner=season] .sm-halo{background:repeating-conic-gradient(from 0deg,rgba(210,170,255,0) 0 8deg,rgba(210,170,255,.26) 10deg 14deg,rgba(210,170,255,0) 16deg 24deg)}
 .sm-figure{pointer-events:none;position:absolute;left:0;right:0;margin:0 auto;bottom:6%;height:84%;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(255,230,170,.25));animation:breathe 5s ease-in-out infinite}
@@ -2158,6 +2163,21 @@ em.scaled{font-style:normal;font-weight:800;color:var(--teal);text-shadow:0 0 8p
 .form-bar .auto-btn{flex-shrink:0;min-height:44px;padding-inline:12px;white-space:nowrap}
 .form-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding-bottom:16px}
 .form-list{grid-auto-rows:max-content}
+/* A landscape window is wide and low: stacked like on a phone, the loadout pushed the list down to one or two rows.
+   There the sheet opens into two panes, the team being built (with its confirm button) beside a list of full height. */
+.form-side,.form-main{display:contents}
+@media(min-width:760px) and (min-aspect-ratio:1/1){
+  .sheet:is([data-kind=team],[data-kind=twin-party]){width:min(100vw - 40px,1060px);height:min(92dvh,820px);max-height:none;display:grid;grid-template-columns:clamp(320px,40%,420px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .sheet:is([data-kind=team],[data-kind=twin-party])::before{display:none}
+  .sheet:is([data-kind=team],[data-kind=twin-party]) .sheet-top{grid-column:1/-1}
+  .sheet:is([data-kind=team],[data-kind=twin-party]) .sheet-body{display:contents}
+  .form-side{display:block;grid-area:2/1;min-height:0;overflow-y:auto;padding:16px 8px 12px 20px}
+  .form-main{display:flex;flex-direction:column;grid-area:2/2/4/3;min-height:0;padding:16px 20px 0 12px}
+  .sheet:is([data-kind=team],[data-kind=twin-party]) .sheet-footer{grid-area:3/1;border-top:0;background:none!important;padding:8px 8px 18px 20px}
+  .form-main .form-bar,.form-main .twin-tabs{margin:0 0 10px}
+  .form-main .choose-list{grid-template-columns:repeat(auto-fill,minmax(256px,1fr))}
+  .form-main .form-list{padding-right:4px;scrollbar-width:thin}
+}
 .relic-slot b{word-break:keep-all}
 .rl-row.end::before{display:none}
 

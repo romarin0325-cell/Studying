@@ -555,12 +555,14 @@ test('original-only decks retain their pre-patch seeded event and state replay',
     .replace(`"checkpointRevision":${E.CHECKPOINT_REVISION},`,'"balanceRevision":3,"statusRevision":1,')
     .replace(/("nextId":\d+,)("artifacts")/,'$1"bag":[],$2').replace(/("divineTime":[^,]+,)("rage")/g,'$1"frostStacks":0,"frostTime":0,$2')
     .replace(/("surgeWave":[^,]+,)("reserves")/,`$1"phoenixUsed":${s.phoenixUses>0},$2`);
+  // The Night Rabbit's attack type was called 'bounce' until 2026-12-14; only the label changed.
+  const replayEvents=events=>JSON.stringify(events.map(e=>e.hero==='night_rabbit'&&e.shape==='chain'?{...e,shape:'bounce'}:e));
   for(const [seed,deck,expected] of cases){
     const s=E.newRun({seed,deck,artifacts:['guild','twin','ember']}),hash=createHash('sha256');
     assert.deepEqual(s.deck,deck);
     for(let frame=0;frame<4800;frame++){
       smartAutoPlay(s);E.step(s,.05);
-      if(s.events.length){hash.update(JSON.stringify(s.events));s.events=[];}
+      if(s.events.length){hash.update(replayEvents(s.events));s.events=[];}
       if(frame%200===0)hash.update(replayState(s));
       if(['victory','defeat'].includes(s.phase))break;
     }

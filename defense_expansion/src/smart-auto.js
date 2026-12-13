@@ -17,7 +17,7 @@ function coverage(id,cell,h=HERO[id]){
   coverCache.set(key,v);return v;
 }
 // Average enemies one attack reaches, by attack shape.
-const aoe=h=>({single:1,beam:1.5,cleave:1.9,pulse:2.4,chain:2.2,bounce:1.8,cross:1.6}[h.shape]??(h.shape==='zone'?1+h.radius/45:h.shape==='splash'?1+h.radius/70:1));
+const aoe=h=>({single:1,beam:1.5,cleave:1.9,pulse:2.4,chain:h.trait.type==='chain'?2.2:1.8,cross:1.6}[h.shape]??(h.shape==='zone'?1+h.radius/45:h.shape==='splash'?1+h.radius/70:1));
 // Control and team amplification are not in raw damage.
 const ROLE={snow_rabbit:1.9,time_ruler:1.6,frost_witch:1.4,galaxy_whale:1.35,phantom:1.3,guardian:1.3,great_detective:1.5,storm_sage:1.1,avalanche_maid:1.1,aurora:1.1,underdog:1,toffee_apple:1,joker:1,sunflower:1,antropy:1,cure_master:1,ash:1,venom:1};
 

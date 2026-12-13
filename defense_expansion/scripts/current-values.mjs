@@ -8,7 +8,7 @@ import {OATHS,OATH_RULES,OATH_TIER_BASE,OATH_BANDS} from '../src/preview/oath.js
 import {MONTHLY_REWARDS,monthlyReward} from '../src/monthly.js';
 import {relicThreshold,relicRates,PERFECT_REWARD,guardianOf,critChance,critDamage,stardustRate,bedCost,GARDENS,roseAttack,springGauge,seedGold,heroPool} from '../src/economy.js';
 
-const SHAPE={single:'단일',pulse:'원형(자기 칸)',beam:'관통',splash:'범위',cleave:'부채꼴',zone:'장판',cross:'십자',bounce:'도약',chain:'연쇄'};
+import {ATTACK_TYPES as SHAPE} from '../src/roles.js';
 const CLASS={tall:'큼',medium:'보통',short:'작음'};
 const cell=text=>String(text??'').replaceAll('|','\\|').replace(/\s+/g,' ').trim();
 const num=n=>Number.isInteger(n)?String(n):String(+n.toFixed(3));

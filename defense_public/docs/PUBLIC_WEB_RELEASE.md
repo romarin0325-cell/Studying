@@ -1,6 +1,6 @@
 # 공개 웹 릴리스
 
-PR #697이 합쳐진 `b413f9a`의 공개판을 웹에 공개하기 위한 배포 경로다. 전투·밸런스·주기·보상·그림과 기존 저장 형식은 유지한다. 이 변경은 **배포 준비**이며 계정 생성, D1 생성, 공개 업로드와 실제 사용자 수집은 수행하지 않는다. PR 병합도 배포를 실행하지 않는다.
+PR #697이 합쳐진 `b413f9a`의 공개판을 웹에 공개하기 위한 배포 경로다. 이 변경은 **배포 준비**이며 계정 생성, D1 생성, 공개 업로드와 실제 사용자 수집은 수행하지 않는다. PR 병합도 배포를 실행하지 않는다.
 
 ## 범위
 
@@ -9,7 +9,8 @@ PR #697이 합쳐진 `b413f9a`의 공개판을 웹에 공개하기 위한 배포
 | 페이지 소스의 개발 흔적 | 작은 HTML + 압축된 해시 이름 JS/CSS + 외부 미디어, 주석·소스맵·테스트 전역/지급 도구 제거 | 강한 난독화, 디버거 방해, 서버 전투 연산 |
 | 저장 | 기존 localStorage + 백업 내보내기/복원 | 로그인, ID만 입력하는 클라우드 저장, 서버 세이브 |
 | 플레이 통계 | 같은 도메인 Worker → D1 날짜별 합계 | PostHog/외부 분석 SDK, 개인·기기·세션 ID, 개인별 이력·재방문율 |
-| 접근/보안 | HTTPS, CSP, 허용 목록 배포, 요청 검증·상한 | 공유 비밀번호 입장권, 계정, 랭킹/재화의 서버 검증 |
+| 랭킹(선택) | 같은 도메인 `/api/rank` → D1 공개 ID·최고 기록 | 로그인, 서버의 전투 재현·점수 인증 |
+| 접근/보안 | HTTPS, CSP, 허용 목록 배포, 요청 검증·상한 | 공유 비밀번호 입장권, 계정, 재화의 서버 검증 |
 | 모바일 | Chromium/WebKit의 실제 HTTP 번들, 좁은 세로·가로 화면 검사 | PWA 설치·서비스 워커, 실제 기기 성능 인증 |
 
 ```mermaid
@@ -19,13 +20,15 @@ flowchart LR
   A -->|고정 항목만 · 식별자 없음| D[같은 도메인 /api/event]
   D -->|검증 · 합산| E[D1: 날짜·이벤트·분류별 건수]
   E --> F[운영자 SQL 조회]
+  A -->|선택 등록·갱신·취소| G[같은 도메인 /api/rank]
+  G --> H[D1: ID·키 해시·최고 기록]
 ```
 
 웹 브라우저가 실행하는 JS는 다운로드·포맷 정리·분석할 수 있다. 이번 패키징은 ‘페이지 소스 보기’에서 원본 주석·파일 구조·개발용 도구가 그대로 드러나는 문제를 줄인다. 소스 비공개 보장이나 변조 방지 DRM은 아니다. **현재 GitHub 저장소는 공개**이므로 소스와 Git 이력은 그곳에서 여전히 볼 수 있다. 공개 빌드로 저장소 공개 범위를 바꾸지는 않는다.
 
 ## 빌드와 검증
 
-저장소 루트에서 Node 22 이상과 잠금 파일의 의존성을 사용한다. 기본 빌드는 수집 비활성이다.
+저장소 루트에서 Node 22 이상과 잠금 파일의 의존성을 사용한다. 기본 빌드는 통계와 랭킹이 모두 꺼져 있다.
 
 ```powershell
 npm ci
@@ -59,7 +62,7 @@ npm run check --prefix defense_public/deploy/cloudflare
 
 ## 최소 플레이 통계
 
-외부 SDK, 분석 호스트, 토큰을 받는 설정은 없다. 네트워크 목적지는 같은 출처의 `/api/event` 하나다. 브라우저는 쿠키·referrer 없이 전송하며 리다이렉트를 따라가지 않는다. 분석 때문에 localStorage, IndexedDB, 쿠키나 지속 전송 대기열을 만들지 않는다. 동의 팝업/설정 스위치는 없으며 설정 화면에 수집 항목을 안내한다. 운영자가 수집을 켜면 자동으로 전송한다.
+외부 SDK, 분석 호스트, 토큰을 받는 설정은 없다. 통계 전송 경로는 같은 출처의 `/api/event` 하나다. 브라우저는 쿠키·referrer 없이 전송하며 리다이렉트를 따라가지 않는다. 분석 때문에 localStorage, IndexedDB, 쿠키나 지속 전송 대기열을 만들지 않는다. 동의 팝업/설정 스위치는 없으며 설정 화면에 수집 항목을 안내한다. 운영자가 수집을 켜면 자동으로 전송한다.
 
 | 이벤트 | 전송 가능한 항목 | 알 수 있는 것 |
 |---|---|---|
@@ -76,7 +79,7 @@ npm run check --prefix defense_public/deploy/cloudflare
 
 초 단위 시간이 아닌 `<1분 / 1~5분 / 5~15분 / 15~60분 / 60분 이상` 구간을 보낸다. 웨이브는 `0 / 1~3 / 4~6 / 7~9 / 10 이상`이다. `progress`는 보이는 동안 60초마다, 숨김 전환 때 기록한다. 안내 표시는 페이지 안에서 단계별 중복을 줄인다. 백업 내보내기 성공은 다운로드 시작을 뜻하며, 파일을 사용자가 실제 보관했는지는 알 수 없다.
 
-**보내거나 저장하지 않는 것:** 사용자·기기·세션 식별자, 저장 토큰, 정확한 시각, 자유 입력, 전체 URL/쿼리, 이메일, IP, User-Agent, 스택/오류 메시지, 세이브 원문, 캐릭터 구성, 화면 녹화. 허용되지 않은 필드를 하나라도 포함한 요청은 전체 거부한다. 분석 전송 함수는 게임의 저장 객체를 받지 않는다.
+플레이 통계는 **랭킹 ID를 포함한 사용자·기기·세션 식별자**, 저장 토큰, 정확한 시각, 자유 입력, 전체 URL/쿼리, 이메일, IP, User-Agent, 스택/오류 메시지, 세이브 원문, 캐릭터 구성, 화면 녹화를 보내거나 저장하지 않는다. 허용되지 않은 필드를 하나라도 포함한 요청은 전체 거부한다. 분석 전송 함수는 게임의 저장 객체를 받지 않는다.
 
 전투 보고서는 모드·난이도별로 종료 당시 도달한 웨이브를 집계한다. 예를 들어 4웨이브에서 패배하면 통계는 4~6 구간, 보상 정산은 완료한 3웨이브를 사용한다. 합성 칸이나 필살기 대상이 달라져도 같은 페이지의 같은 튜토리얼 단계 표시는 한 번으로 센다. 저장 불가 건수는 브라우저 저장소 읽기·쓰기에서 예외가 발생한 페이지 수다. 한 페이지에서 여러 번 실패해도 한 건이며, 재화 부족 등 게임 규칙상 거절은 여기에 포함하지 않는다.
 
@@ -84,32 +87,59 @@ npm run check --prefix defense_public/deploy/cloudflare
 
 `game_boot`는 사람 수가 아니다. 동일인이 재시도하면 여러 건이다. 탭 종료/네트워크 단절 시 전송이 누락될 수 있고 저장 후 나가기는 패배나 포기가 아니다. **시작 건수와 종료 건수의 차이를 정확한 이탈률로 표시하지 않는다.** 종료 승패·포기 비율, 실패 웨이브·소요 구간, 안내 완료 건수의 큰 차이를 개선의 단서로 사용한다. 개인별 순서, 고유 인원, 복귀/다음 날 유지율, 사람 단위 퍼널은 계산하지 않는다.
 
-개인을 알아볼 수 없는 정보의 법적 적용 제외는 [개인정보 보호법 제58조의2](https://law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1022694479)의 기준이다. ID 필드가 없다는 사실만으로 모든 처리 단계의 법적 성격을 단정하지 않는다. **Cloudflare는 통신 전달과 인프라 보호 과정에서 접속 IP를 처리할 수 있다.** 애플리케이션은 IP를 읽거나 DB에 저장하지 않으며 Workers Observability/요청 로그를 설정에서 끈다. 공개 전에 계정의 Logpush, Web Analytics, 추가 분석 스크립트 등 별도 수집 설정이 켜져 있지 않은지 확인한다. 분석 SDK나 식별자를 나중에 추가하면 이 문서의 설계와 범위도 다시 검토해야 한다.
+개인을 알아볼 수 없는 정보의 법적 적용 제외는 [개인정보 보호법 제58조의2](https://law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1022694479)의 기준이다. 통계에 ID 필드가 없다는 사실만으로 모든 처리 단계의 법적 성격을 단정하지 않는다. **Cloudflare는 통신 전달과 인프라 보호 과정에서 접속 IP를 처리할 수 있다.** 애플리케이션은 IP를 읽거나 DB에 저장하지 않으며 Workers Observability/요청 로그를 설정에서 끈다. 공개 전에 계정의 Logpush, Web Analytics, 추가 분석 스크립트 등 별도 수집 설정이 켜져 있지 않은지 확인한다. 분석 SDK나 식별자를 나중에 추가하면 이 문서의 설계와 범위도 다시 검토해야 한다.
+
+## 공개 웹 랭킹
+
+스테이지 5(`FINAL_BEGINNER_STAGE`) 클리어 뒤 홈에서 연다. 등록 전에는 목록만 읽는다(`GET /api/rank`). 로그인 없이 한글·영문·숫자·밑줄 2~12자로 ID를 한 번 등록한다(영문 대소문자 구분 없음). 각 판은 상위 50명과 내 순위를 보여 준다.
+
+| 판 | 순위 기준 |
+|---|---|
+| 스테이지(`stage`) | 클리어한 스테이지가 높을수록, 같으면 퍼펙트 수가 많을수록 먼저 |
+| 유성 드래프트(`draft`) · 심연 | 완료한 웨이브 수가 많을수록 먼저. 완주자는 시간이 짧은 순 |
+| 만월 토벌전(`rush`) · 심연 | 쓰러뜨린 보스 수가 많을수록 먼저. 완주자는 시간이 짧은 순 |
+
+동점이면 먼저 기록한 사람이 앞선다. 등록 뒤 전투 정산 때나 랭킹을 열 때 갱신된 기록을 자동으로 보낸다(`POST`). 랭킹을 열 때 목록을 아직 못 받았거나 받은 지 1분이 넘었으면 같은 기록도 다시 보내 내 순위를 읽는다. 서버는 판마다 더 좋은 기록만 반영한다.
+
+- **저장·백업**에 ID와 브라우저가 만든 임의 키(`profile.rank`)가 함께 들어간다. 백업을 가진 사람은 기록 갱신·등록 취소도 할 수 있다. ID만으로 복구할 수 없다. ‘등록 취소’(`DELETE`)는 ID와 서버 기록만 지우고 게임 진행은 유지한다. 심연 최고 기록은 `profile.abyssBest={rev,weekly,monthly}`에 남긴다. `RANK_REV`가 달라지면 옛 심연 기록은 쓰지 않고 새로 쌓는다.
+- **서버**는 등록·갱신·취소 때 키를 받아 SHA-256 해시만 보관한다. D1에는 ID·등록 시각·숨김 여부, 버전별·종목별 최고 기록·도달 시각, 등록 건수가 남는다. 저장 원문·편성·전투 이력·키 원문은 보관하지 않는다. 익명 통계와 분리하며 통계의 30일 삭제 대상에도 넣지 않는다.
+- **검사 범위**는 쓰기 요청의 출처·형식·크기, ID·키 형식과 기존 키 일치, 버전·정수 범위·기록 간 조건이다. 스테이지는 0~36, 퍼펙트는 클리어 수 이하다. 심연 기록은 36 클리어 후 1~18웨이브 또는 보스 1~18명만 받는다. 시간은 18까지 완주한 경우에만 60~21,600초로 받는다. **점수는 브라우저가 만든다.** 서버는 실제 플레이·난이도·경과 시간이나 저장 변조 여부를 증명할 수 없다. 보상 지급 근거로 쓰지 않는다.
+
+### 로컬에서 먼저 보기
+
+저장소 루트에서 랭킹을 켜서 빌드한 뒤 실행한다. `--ranking`은 서버만 켠다. `dist-public/`에 다른 빌드가 있으면 새 `--outdir`로 빌드하고 그 경로를 서버 명령 끝에도 붙인다.
+
+```powershell
+$env:GARDEN_RELEASE_CONFIG = (Resolve-Path defense_public/release.example.json).Path
+npm run build:defense-public:web
+Remove-Item Env:GARDEN_RELEASE_CONFIG
+node defense_public/scripts/serve-public.mjs --ranking
+```
+
+`http://127.0.0.1:4180/`에서 시험한다. 두 마이그레이션을 적용한 메모리 SQLite를 쓰므로 서버를 끄면 순위표가 사라진다. 브라우저 저장은 남는다.
 
 ## 요청 제한과 무료 테스트
 
-- 요청은 POST JSON, 정확히 같은 Origin, 쿼리 없음, 최대 8KB/8이벤트다. 다른 사이트의 브라우저 요청을 차단하지만 Origin은 일반 HTTP 클라이언트가 위조할 수 있으므로 인증 수단은 아니다.
+- 플레이 통계 요청은 POST JSON, 정확히 같은 Origin, 쿼리 없음, 최대 8KB/8이벤트다. 다른 사이트의 브라우저 요청을 차단하지만 Origin은 일반 HTTP 클라이언트가 위조할 수 있으므로 인증 수단은 아니다.
 - 페이지 메모리 대기열 24건, 한 페이지 최대 400건/64KB, 10초마다 최대 8건 전송한다. 5초 타임아웃 후 폐기하며 재시도/디스크 보관을 하지 않는다.
 - IP를 쓰지 않는 공통 경로 키로 Cloudflare 위치당 대략 120요청/분을 제한하고 DB에서는 전체 하루 10,000이벤트를 제한한다. 초과 요청은 429, DB 장애는 503이며 게임은 계속된다.
 - 계정 없는 공개 API의 통계 조작, 악성 요청에 의한 한도 소진, 서비스 거부를 완전히 막을 수는 없다. 개인 게임 저장·재화도 클라이언트에서 변조할 수 있다. 통계는 보상 지급이나 순위의 신뢰 근거로 쓰지 않는다.
+- 랭킹은 통계와 별도로 위치당 약 120요청/분, 신규 등록은 하루 500건(UTC)·전체 2만 명까지다. 삭제해도 당일 등록 횟수는 돌려주지 않는다.
+- **내 순위**는 판마다 내 앞에 있는 사람 한 명당 인덱스 한 행을 읽어 센다. 1,001위가 한 판에서 순위를 10번 받으면 앞사람을 세는 데만 1만 행을 읽는다. 상위 50명 조회도 따로 든다. 참여자가 많고 갱신이 잦을수록 D1 읽기가 빨리 소진된다.
 
-Cloudflare Workers **Static Assets + Worker + D1** 하나로 준비했다. Pages와 Worker를 별도로 연결하는 운영 단계를 줄인다. 정적 요청은 Assets가 처리하고 `/api/*`만 Worker를 먼저 실행한다. 현재 Free 한도는 동적 Worker 100,000요청/일, D1 읽기 500만 행/일·쓰기 100,000행/일이며 정적 요청은 무료다. 이 한도는 악성 요청이나 설정 변경에도 비용이 절대 발생하지 않는다는 보장은 아니다. 무료 계정으로 시작하고 유료 전환 전에 사용량을 확인한다. [Static Assets 요금](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), [Workers 한도](https://developers.cloudflare.com/workers/platform/limits/), [D1 요금](https://developers.cloudflare.com/d1/platform/pricing/), [Rate Limit 특성](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
+Cloudflare Workers **Static Assets + Worker + D1** 하나로 준비했다. Pages와 Worker를 별도로 연결하는 운영 단계를 줄인다. 정적 요청은 Assets가 처리하고 `/api/*`만 Worker를 먼저 실행한다. 통계와 랭킹이 나눠 쓰는 Free 한도는 동적 Worker 100,000요청/일, D1 읽기 500만 행/일·쓰기 100,000행/일, [DB 하나당 500MB](https://developers.cloudflare.com/d1/platform/limits/)이며 정적 요청은 무료다. 이 한도는 악성 요청이나 설정 변경에도 비용이 절대 발생하지 않는다는 보장은 아니다. 무료 계정으로 시작하고 유료 전환 전에 사용량을 확인한다. [Static Assets 요금](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), [Workers 한도](https://developers.cloudflare.com/workers/platform/limits/), [D1 요금](https://developers.cloudflare.com/d1/platform/pricing/), [Rate Limit 특성](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
 
 ## 실제 배포할 때
 
 1. [Cloudflare 가입](https://dash.cloudflare.com/sign-up)에서 이메일·비밀번호로 계정을 만들고 받은 메일의 인증 링크를 연다. 대시보드의 **Workers & Pages**에서 Workers Free를 사용한다. 처음에 주소를 정하라는 화면이 나오면 사용할 서브도메인을 정한다. 게임 주소는 `https://star-garden-public.<선택한 이름>.workers.dev` 형식이다. 도메인 구매나 GitHub 연동 없이 Wrangler로 직접 올릴 수 있다. [계정 준비](https://developers.cloudflare.com/fundamentals/account/create-account/) · [무료 요금](https://developers.cloudflare.com/workers/platform/pricing/) · [workers.dev 주소](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
-2. Windows PowerShell에서 수정본이 있는 **저장소 루트**로 이동한다. 새 PC라면 먼저 Git과 Node.js 24 LTS를 설치하고 저장소를 받은 뒤 `npm ci`를 실행한다. 아래는 통계를 켜는 빌드다. 이미 같은 수정본의 `release-candidate`와 `wrangler.test.jsonc`를 준비했다면 3번으로 간다.
+2. Windows PowerShell에서 수정본이 있는 **저장소 루트**로 이동한다. 새 PC라면 먼저 Git과 Node.js 24 LTS를 설치하고 저장소를 받은 뒤 `npm ci`를 실행한다. 아래는 통계와 랭킹을 함께 켜는 예다. 배포 도구를 준비하고 설정 사본을 처음 한 번 만든다. 기존 운영 설정이 있다면 DB ID를 보존하고 최신 `wrangler.jsonc`의 `RANK_LIMITER`와 `RANKING_ENABLED`도 반영한다.
 
 ```powershell
-$env:GARDEN_RELEASE_CONFIG = (Resolve-Path defense_public/release.example.json).Path
-node defense_public/scripts/build.mjs --public-web --outdir defense_public/test-results/release-candidate
-node defense_public/scripts/check-public.mjs defense_public/test-results/release-candidate
-Remove-Item Env:GARDEN_RELEASE_CONFIG
-cd defense_public/deploy/cloudflare
+Set-Location defense_public/deploy/cloudflare
 npm ci
 ```
 
-검사 결과에서 `analyticsEnabled: true`를 확인한다. 배포 설정 사본을 최초 한 번 만든다. 이 파일은 Git에서 제외한다.
+처음에만 다음을 실행한다. `wrangler.test.jsonc`는 Git에서 제외한다.
 
 ```powershell
 $config = Get-Content -Raw wrangler.jsonc | ConvertFrom-Json
@@ -125,7 +155,7 @@ npx wrangler login
 npx wrangler whoami
 ```
 
-4. 집계용 D1 데이터베이스를 계정에 한 번 만든다. 이미 같은 이름으로 만들었다면 대시보드 D1에서 해당 데이터베이스의 ID를 확인한다.
+4. 집계·랭킹용 D1 데이터베이스를 계정에 한 번 만든다. 이미 같은 이름으로 만들었다면 대시보드 D1에서 해당 데이터베이스의 ID를 확인한다.
 
 ```powershell
 npx wrangler d1 create star-garden-counts --no-update-config
@@ -134,21 +164,44 @@ notepad .\wrangler.test.jsonc
 
 메모장의 `database_id`에서 `00000000-0000-0000-0000-000000000000`을 터미널에 나온 **database_id**로 바꾸고 저장한다. `binding`은 `DB` 그대로 둔다. [D1 만들기와 연결](https://developers.cloudflare.com/d1/get-started/)
 
-5. 같은 폴더에서 다음을 **한 줄씩** 실행한다. 첫 줄이 원격 DB에 집계 테이블을 만들고, 둘째 줄이 업로드할 파일과 연결 설정을 검사한다. 두 명령이 성공하고 검사에 `ANALYTICS_ENABLED ("true")`가 보이면 마지막 줄로 게임을 공개한다.
+5. 같은 폴더에서 운영 DB를 확인하고 [미적용 마이그레이션](https://developers.cloudflare.com/d1/cli-commands/)을 적용한다. 새 DB는 `0001_counts.sql`부터, 집계가 있는 DB는 `0002_ranking.sql`부터 적용한다. 0002 적용을 확인한 뒤에 랭킹을 켠다.
 
 ```powershell
 npx wrangler d1 migrations apply DB --remote --config wrangler.test.jsonc
+```
+
+6. `wrangler.test.jsonc`의 `vars.RANKING_ENABLED`를 문자열 `"true"`로 바꾼다. 저장소 루트로 돌아와 `release.example.json`을 `defense_public/test-results/release.json`으로 복사하고 `ranking.enabled`를 불리언 `true`로 둔다. `analytics.enabled`는 통계용 별도 설정이다. **빌드할 설정 파일은 환경 변수로 지정한다.**
+
+```powershell
+Set-Location ../../..
+New-Item -ItemType Directory -Force defense_public/test-results
+if (!(Test-Path defense_public/test-results/release.json)) { Copy-Item defense_public/release.example.json defense_public/test-results/release.json }
+$env:GARDEN_RELEASE_CONFIG = (Resolve-Path defense_public/test-results/release.json).Path
+node defense_public/scripts/build.mjs --public-web --outdir defense_public/test-results/release-candidate
+Remove-Item Env:GARDEN_RELEASE_CONFIG
+node defense_public/scripts/check-public.mjs defense_public/test-results/release-candidate
+```
+
+7. 검사 결과의 `rankingEnabled: true`와 `analyticsEnabled: true`를 확인한다. 예행 검사에서 DB·`RANK_LIMITER`·`RANKING_ENABLED ("true")`를 확인한 뒤 마지막 줄로 배포한다.
+
+```powershell
+Set-Location defense_public/deploy/cloudflare
 npx wrangler deploy --dry-run --config wrangler.test.jsonc
 npx wrangler deploy --config wrangler.test.jsonc
 ```
 
-6. 터미널에 나온 HTTPS 주소를 휴대전화로 열어 전투를 시작한다. 설정에서 **플레이 통계** 안내를 확인하고, 약 10초 이상 플레이한 뒤 저장 후 나가기 → 새로고침 → 이어하기를 시험한다. 같은 터미널에서 다음 조회를 실행하면 날짜·이벤트별 합계가 표시된다. 이후 아래의 실기기 항목을 확인한 뒤 테스터에게 이 주소를 공유한다.
+8. 터미널에 나온 HTTPS 주소를 휴대전화로 연다. 5 클리어 뒤 홈 → 랭킹에서 시험 ID를 등록한다. 다른 브라우저에서 순위표와 ID 중복 거절을 확인하고, 원래 브라우저에서 다음 스테이지 클리어 → 자동 갱신 → 등록 취소 → 목록에서 삭제까지 확인한다. 설정에서 **플레이 통계** 안내를 확인하고, 약 10초 이상 플레이한 뒤 저장 후 나가기 → 새로고침 → 이어하기를 시험한다. 같은 터미널에서 다음 조회를 실행하면 날짜·이벤트별 합계가 표시된다. 이후 아래의 실기기 항목을 확인한 뒤 테스터에게 이 주소를 공유한다.
 
 ```powershell
 npx wrangler d1 execute DB --remote --config wrangler.test.jsonc --command "SELECT day,event,SUM(hits) AS hits FROM daily_counts GROUP BY day,event ORDER BY day DESC,event"
 ```
 
-새 버전은 새 출력 폴더로 빌드해 같은 Worker/호스트에 배포한다. `build-manifest.json`의 buildId와 배포 버전, 산출물을 운영자가 보관한다. HTML은 재검증하고 해시 에셋만 장기 캐시한다. 롤백은 Cloudflare의 이전 배포 또는 보관한 전체 산출물과 Worker 설정을 같이 사용한다. 저장 형식이 바뀌는 미래 버전의 롤백은 별도 호환성 점검이 필요하다. 수집 중지는 `ANALYTICS_ENABLED:"false"` 적용 후 배포하며, 클라이언트도 비활성으로 재빌드하면 전송 자체가 멈춘다.
+### 랭킹 관리와 중지
+
+- D1 콘솔에서 [ranking-admin.sql](../deploy/cloudflare/ranking-admin.sql)의 예시를 **한 문장씩** 주석을 풀어 실행한다. 먼저 `SELECT`로 ID를 확인하고 `Example`을 바꾼다. `UPDATE rank_players SET hidden=1 WHERE id='Example'`은 모든 판에서 숨기며 0으로 되돌릴 수 있다. `DELETE FROM rank_players WHERE id='Example'`은 ID와 모든 버전의 기록을 지운다. 저장에 키가 남으면 다음 전송 때 다시 등록될 수 있어 계속 감추려면 숨김을 쓴다.
+- 서버 중지는 `RANKING_ENABLED`를 `"false"`로 바꿔 재배포한다(`/api/rank` 503). 버튼과 전송도 끄려면 `release.json`의 `ranking.enabled`를 `false`로 바꾸고 **사본을 덮어쓰지 않고** 6번의 환경 변수 지정부터 다시 빌드·검사·배포한다. 기존 기록은 남는다.
+
+새 버전이나 설정 변경 시 새 출력 폴더로 빌드하고 검사 경로와 `wrangler.test.jsonc`의 `assets.directory`도 같은 폴더로 바꾼다. 같은 Worker/호스트에 배포한다. `build-manifest.json`의 buildId와 배포 버전, 산출물을 운영자가 보관한다. HTML은 재검증하고 해시 에셋만 장기 캐시한다. 롤백은 Cloudflare의 이전 배포 또는 보관한 전체 산출물과 Worker 설정을 같이 사용한다. 저장 형식이 바뀌는 미래 버전의 롤백은 별도 호환성 점검이 필요하다. 수집 중지는 `ANALYTICS_ENABLED:"false"` 적용 후 배포하며, 클라이언트도 비활성으로 재빌드하면 전송 자체가 멈춘다.
 
 ## 저장과 공개 전 남은 점검
 
