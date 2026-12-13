@@ -289,7 +289,8 @@ button:focus-visible,summary:focus-visible,input:focus-visible,canvas:focus-visi
 .sheet[data-kind=event] .sheet-top .icon-button{background:rgba(6,9,26,.55)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important;box-shadow:none!important}
 .ev-desc{color:var(--ink2)}
 .ev-reward{background:var(--paper);border:1px solid rgba(31,63,134,.14)}
-.sortie-band{background:linear-gradient(100deg,var(--navy-d),var(--navy))}
+.sortie-band{color:#fff;background:linear-gradient(100deg,var(--navy-d),var(--navy))}
+.sortie-band small{color:#9fe6f5}
 
 .lb-view{background:rgba(251,247,240,.84);border:1px solid #fff;color:#4F5D80;box-shadow:0 4px 12px rgba(30,47,92,.12)}
 .lb-sub{background:rgba(251,247,240,.92);border:1px solid rgba(30,47,92,.12);box-shadow:0 8px 18px rgba(30,47,92,.12)}

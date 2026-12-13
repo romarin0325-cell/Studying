@@ -2338,8 +2338,9 @@ em.scaled{font-style:normal;font-weight:800;color:var(--teal);text-shadow:0 0 8p
 /* roomy rail: the wave strip stays in view and the unit card has its own place under it. Both places keep their size, so
    opening a card moves nothing. */
 .slot-empty{display:none}
-.battle.roomy .battle-slot{height:308px;display:flex;flex-direction:column;gap:10px}
-.battle.roomy .wave-strip{height:118px;flex:none}
+.battle.roomy .battle-slot{height:314px;display:flex;flex-direction:column;gap:10px}
+.battle.roomy .wave-strip{height:124px;flex:none}
+.battle.roomy .battle-hint{flex:none}
 .battle.roomy .battle-slot.inspecting .wave-strip{opacity:1;pointer-events:auto}
 .battle.roomy .unit-panel{position:relative;inset:auto;flex:1}
 .battle.roomy .battle-slot:not(.inspecting) .slot-empty{flex:1;margin:0;display:grid;place-items:center;border-radius:16px;border:1px dashed var(--line2);font-size:12px;color:var(--text3)}
