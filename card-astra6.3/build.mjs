@@ -26,7 +26,7 @@ const viewController=once(controller.replace(filter, " m.id !== 'origin'"),
 let css = part('<style>','</style>').slice(7);
 for (const file of ['music_player','chain_challenge','card_pool_editor']) css+='\n'+await read('../card/game/'+file+'.css');
 for (const file of ['base','journey','battle','dialogs','expedition','frames']) css+='\n'+await read('src/'+file+'.css');
-for (const file of ['pretendard','cinzel','barlow-condensed']) css+='\n/* '+(await read('assets/'+file+'.txt')).replaceAll('*/','* /')+' */';
+for (const file of ['pretendard','cinzel','barlow-condensed','phosphor']) css+='\n/* '+(await read('assets/'+file+'.txt')).replaceAll('*/','* /')+' */';
 for (const [tag,file,ext] of css.matchAll(/url\(@([\w-]+\.(webp|woff2|svg))\)/g)) {
   css=css.replaceAll(tag,'url("'+await asset('assets/'+file,ext==='woff2'?'font/woff2':ext==='svg'?'image/svg+xml':'image/webp')+'")');
 }
@@ -47,7 +47,7 @@ const parts={
   OTHER_SCREENS:part('<div id="screen-factory-draft"','<div id="screen-collection"')+part('<div id="screen-chaos-roulette"','<div id="screen-battle"'),
   MODALS:part('<div id="modal-mode-select"','<script>')+part('<!-- Fortune Cookie Modal -->','</body>'),
   SCRIPTS:inline('window._scriptLoadErrors=[]; window._scriptLoadComplete=true;')
-    +rules+inline(viewController)+inline(await read('../card/src/astra.js'))+inline(await read('src/effects.js'))+inline(await read('src/voyage.js'))+inline(await read('src/battle.js'))+inline(await read('src/expedition.js'))
+    +rules+inline(viewController)+inline(await read('../card/src/astra.js'))+inline(await read('src/effects.js'))+inline(await read('src/voyage.js'))+inline(await read('src/battle.js'))+inline(await read('src/expedition.js'))+inline(await read('src/stage.js'))
 };
 const html=(await read('src/index.html')).replace(/{{(\w+)}}/g,(_,k)=>parts[k]??(()=>{throw Error(k)})()).replace(/[ \t]+$/gm,'');
 await fs.mkdir(new URL('dist',root),{recursive:true});

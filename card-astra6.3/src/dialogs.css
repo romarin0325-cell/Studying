@@ -72,7 +72,7 @@
   box-sizing: border-box;
 }
 .factory-aux-btn { width: min(100%, 240px); min-height: 44px; }
-.astra #modal-music-player .music-player-panel { width:560px; height:min(820px,calc(100dvh - 28px)); max-height:calc(100dvh - 28px)!important; display:flex; overflow:hidden; padding:20px; background:radial-gradient(ellipse at 100% 0,#bca0ed1e,transparent 45%),#102638!important; text-align:left; }
+.astra #modal-music-player .music-player-panel { width:560px; height:min(820px,calc(100dvh - 28px)); max-height:calc(100dvh - 28px)!important; display:flex; overflow:hidden; padding:20px; background:radial-gradient(ellipse at 100% 0,#bca0ed1e,transparent 45%),var(--ink-1)!important; text-align:left; }
 .music-player-kicker { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; color:var(--bright); font-size:10px; }
 .music-player-kicker span { letter-spacing:0; font-size:11px; color:var(--muted); }
 .astra .music-player-disc { display:none; }
@@ -83,7 +83,7 @@
 .astra #music-play-toggle { background:var(--bright); color:var(--ink); border-radius:50%; width:44px; justify-self:center; }
 .astra .music-option-row { gap:5px; }
 .astra .music-option-row button { font-size:10px; min-height:34px!important; border-radius:9px!important; }
-.astra .music-track-library { flex:1 1 auto; min-height:100px; margin-top:14px; border-color:var(--line); border-radius:14px; background:#0a2033; }
+.astra .music-track-library { flex:1 1 auto; min-height:100px; margin-top:14px; border-color:var(--line); border-radius:14px; background:#ffffff08; }
 .astra .music-track-list { flex:1 1 auto; max-height:none; min-height:44px; scrollbar-width:thin; scrollbar-color:#63899d transparent; }
 .astra .music-track-row { min-height:44px; grid-template-columns:40px minmax(0,1fr); }
 .astra .music-track-row button { border:0!important; border-radius:0!important; background:transparent!important; min-height:44px; }
@@ -98,117 +98,155 @@
 .astra .music-playlist-mode-row button[aria-pressed=true] { background:#a5dfff20!important; color:var(--bright)!important; border-color:#a5dfff60!important; }
 .astra .music-close-button { min-height:40px; padding:8px; margin:10px 0 0; background:transparent; }
 
-:root{--muted:var(--sub);--panel-soft:var(--panel)}
-.astra .modal{background:#020b219e;backdrop-filter:blur(6px);padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+/* ==========================================================================
+   Dialogs: one sheet skin. Title left, content, one gold action at the end.
+   ========================================================================== */
+.astra .modal{background:#020613b3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.astra .modal.active{animation:fade .2s}
 .astra .modal-content{
-  animation:appear .21s ease-out;color:var(--paper);background:linear-gradient(155deg,#91bcff13,transparent 170px),var(--night);
-  border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:18px;width:460px!important;max-width:100%!important;
-  padding:18px;max-height:100%!important;min-height:0!important;box-shadow:0 24px 72px #02081880;overflow:auto;user-select:text;line-height:1.55
+  position:relative;animation:dialog-in .28s var(--ease);color:var(--text);
+  background:radial-gradient(110% 60% at 100% 0,#86dcff14,transparent 60%),linear-gradient(var(--ink-2),var(--ink-1) 260px);
+  border:0;border-radius:18px;width:460px!important;max-width:100%!important;padding:20px;max-height:100%!important;min-height:0!important;
+  box-shadow:inset 0 1px #ffffff2a,inset 0 0 0 1px var(--line),0 30px 80px #000c;overflow:auto;user-select:text;line-height:1.55;text-align:left
 }
-.astra .modal-content>h3,.astra .modal-content>h2{font-size:21px;color:var(--paper)!important;margin:0 0 15px}
-.modal-content input:not([type=range],[type=checkbox],[type=file]),.modal-content textarea,.modal-content select{background:var(--panel);border:1px solid var(--line);color:var(--paper);border-radius:8px;max-width:100%;padding:9px;font-size:16px}
+.astra .modal-content:before{content:"";position:absolute;top:0;left:20px;width:46px;height:3px;background:var(--gold);transform:skewX(-30deg);box-shadow:0 0 12px #ffd36e99}
+@keyframes dialog-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.astra .modal-content>h3,.astra .modal-content>h2{font-size:21px;font-weight:850;color:var(--text)!important;margin:2px 0 14px;text-align:left}
+.modal-content input:not([type=range],[type=checkbox],[type=file]),.modal-content textarea,.modal-content select{background:#ffffff0f;border:0;box-shadow:inset 0 0 0 1px var(--line);color:var(--text);border-radius:10px;max-width:100%;padding:10px 12px;font-size:16px}
 .modal-scroll{min-height:0;line-height:1.65}
 .modal-content>button,.modal-content>.menu-btn{flex-shrink:0}
 .astra .menu-btn,.astra .modal-content>button:not(.primary,.secondary,.music-close-button),.settings-panel button:not(.primary),.grade-picker #grade-options button,.modal-content .theme-choices button,.factory-aux-btn,.factory-select-btn{
-  color:var(--paper)!important;background:var(--panel)!important;border:1px solid var(--line)!important;min-height:44px;border-radius:9px;line-height:1.35;font-size:15px;
-  padding:11px;box-shadow:none
+  color:var(--text)!important;background:#ffffff10!important;border:0!important;box-shadow:inset 0 0 0 1px var(--line)!important;min-height:46px;border-radius:12px;line-height:1.35;font-size:15px;padding:11px 14px
 }
-.astra .menu-btn:active:not(:disabled),.astra .modal-content>button:active{filter:brightness(1.3)}
-.astra .menu-btn.correct{background:#195948!important;border-color:#75e2bf!important}
-.astra .menu-btn.wrong{background:#733348!important;border-color:#ff8a9b!important}
-.astra .modal-content :is(.menu-btn,.settings-note) span:not(.stat-value){color:var(--sub)!important}
-.astra #btn-enter-mode,.astra #confirm-yes,.astra #modal-info .modal-content>button,.astra .factory-select-btn{background:var(--gold)!important;color:#192038!important;font-weight:800}
+.astra .menu-btn:active:not(:disabled),.astra .modal-content>button:active{background:#ffffff1c!important}
+.astra .menu-btn.correct{background:#145a46!important;box-shadow:inset 0 0 0 1px #75e2bf!important}
+.astra .menu-btn.wrong{background:#6c2440!important;box-shadow:inset 0 0 0 1px #ff8a9b!important}
+.astra .modal-content :is(.menu-btn,.settings-note) span:not(.stat-value){color:var(--text-2)!important}
+/* Gold marks the one action that moves the player forward. */
+.astra #btn-enter-mode,.astra #confirm-yes,.astra #modal-info .modal-content>button,.astra .factory-select-btn{
+  --c:12px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));
+  background:linear-gradient(100deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo))!important;color:var(--gold-ink)!important;font-weight:850;box-shadow:inset 0 1px #fff!important;border-radius:0!important;min-height:52px
+}
 #confirm-msg{font-size:16px}
 #info-content{min-height:0;font-size:15px!important;line-height:1.65!important;margin:0}
 #info-content hr{border:0;border-bottom:1px solid var(--line);margin:12px 0}
-#modal-type-select .modal-content{display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:10px}
+.statline{display:block;padding:10px 13px!important;background:#ffffff0d!important;border-radius:10px;color:var(--text);font-size:14px!important;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px var(--line)}
+
+/* Journey type: two large banners */
+#modal-type-select .modal-content{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #modal-type-select .modal-content>:not(#btn-bonus-pool-editor,#btn-card-set-editor){grid-column:1/-1}
 #modal-type-select .modal-content>*{margin:0!important}
-#modal-type-select .modal-content p{color:var(--sub)!important;font-size:14px!important;margin-bottom:7px!important}
-#modal-type-select .menu-btn:nth-of-type(-n+2){border:none!important;position:relative;display:grid;align-content:center;text-align:left;font-size:22px;font-weight:800;min-height:clamp(100px,17dvh,158px);padding-left:20px!important;overflow:hidden;text-shadow:0 2px 9px #0d1834;background:linear-gradient(90deg,#092551e3,transparent),var(--day) center/cover!important}
-#modal-type-select .menu-btn:nth-of-type(2){background:linear-gradient(90deg,#271c49d9,transparent),var(--lake) center/cover!important}
-#modal-type-select .menu-btn:nth-of-type(-n+2) small{font:700 14px BC;letter-spacing:.16em;color:var(--gold)}
-#modal-type-select .menu-btn:nth-of-type(-n+2) span{font-size:13px;font-weight:500;margin-top:4px;color:white!important}
-#modal-type-select .menu-btn:nth-of-type(-n+2):after{content:"›";font-size:28px;position:absolute;top:calc(50% - 21px);right:6%}
+#modal-type-select .modal-content p{color:var(--text-2)!important;font-size:14px!important;margin-bottom:4px!important}
+#modal-type-select .menu-btn:nth-of-type(-n+2){
+  --c:14px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));border-radius:0;
+  position:relative;display:grid;align-content:end;text-align:left;font-size:24px;font-weight:900;min-height:clamp(112px,19dvh,170px);padding:18px 20px!important;overflow:hidden;text-shadow:0 2px 12px #050a18;
+  background:linear-gradient(90deg,#071a44e6 10%,#071a4400 80%),var(--day) center/cover!important;box-shadow:inset 0 1px #ffffff40!important
+}
+#modal-type-select .menu-btn:nth-of-type(2){background:linear-gradient(90deg,#1f1440e6 10%,#1f144000 80%),var(--lake) center/cover!important}
+#modal-type-select .menu-btn:nth-of-type(-n+2) small{font:700 12px BC;letter-spacing:.3em;color:var(--gold)}
+#modal-type-select .menu-btn:nth-of-type(-n+2) span{font-size:13px;font-weight:600;margin-top:2px;color:#fff!important}
+#modal-type-select .menu-btn:nth-of-type(-n+2):after{content:"";position:absolute;right:20px;bottom:22px;width:34px;height:34px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14m-5-5 5 5-5 5' fill='none' stroke='%232b1c02' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 4px 14px #0008}
+
+/* Mode select: portrait list on top, description and one start button below */
 #modal-mode-select .modal-content{overflow:hidden}
 .mode-select-heading{flex-shrink:0}
-#btn-hard-mode,#btn-chaos-roulette{min-height:36px;padding:0 10px!important;background:var(--panel)!important;color:var(--gold)!important;border-color:var(--line)!important}
-#btn-hard-mode[aria-pressed=true]{background:#973950!important;color:white!important}
-.astra #mode-list{overflow:auto;gap:6px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;min-height:75px;grid-auto-rows:max-content}
-.astra #mode-list button{position:relative;display:flex;align-items:center;text-align:left;gap:5px;font-size:14px!important;padding:6px!important;margin:0;min-height:54px;line-height:1.1}
-.astra #mode-list img{width:25%;height:40px}
-.astra #mode-list button[aria-pressed=true],.astra .modal-content button[aria-pressed=true]:not(.card-item,.music-track-select){background:color-mix(in srgb,var(--panel),var(--bright) 15%)!important;color:var(--bright)!important;border-color:var(--bright)!important}
-.hard-clear-badge{position:absolute;bottom:1px;right:6px;font-size:9px;color:var(--gold)}
-#mode-desc{height:auto!important;flex:none;color:var(--sub)!important;background:#0002!important;border:1px solid var(--line);border-radius:9px!important;max-height:clamp(104px,21dvh,200px);font-size:14px!important;line-height:1.45}
-#mode-desc:first-line{font-size:16px;color:var(--gold);font-weight:700}
-#modal-card .modal-content{height:min(790px,94dvh)}
-#modal-card .modal-scroll>.portrait{width:116px!important;height:170px!important;border:1px solid var(--rarity)}
-#md-grade{font-size:15px!important;color:var(--rarity);font-weight:750}
-#md-stats,.statline{padding:10px 13px!important;background:var(--panel)!important;border-radius:8px;color:var(--paper);font-size:14px!important;font-variant-numeric:tabular-nums}
+#btn-hard-mode,#btn-chaos-roulette{min-height:34px!important;padding:0 12px!important;border-radius:99px!important;background:#ffffff10!important;color:var(--gold)!important;font-size:13px!important}
+#btn-hard-mode[aria-pressed=true]{background:#8f2747!important;color:#fff!important}
+.astra #mode-list{overflow:auto;gap:8px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;min-height:80px;grid-auto-rows:max-content;padding:2px}
+.astra #mode-list button{position:relative;display:flex;align-items:center;text-align:left;gap:10px;font-size:14px!important;font-weight:750;padding:0 10px 0 0!important;margin:0;min-height:56px;line-height:1.15;overflow:hidden;border-radius:12px}
+.astra #mode-list img{width:44px;height:56px;flex:none;border-radius:0;-webkit-mask:linear-gradient(90deg,#000 60%,transparent);mask:linear-gradient(90deg,#000 60%,transparent)}
+.astra #mode-list button[aria-pressed=true],.astra .modal-content button[aria-pressed=true]:not(.card-item,.music-track-select){background:#86dcff1f!important;color:var(--text)!important;box-shadow:inset 0 0 0 2px var(--cyan)!important}
+.hard-clear-badge{position:absolute;bottom:3px;right:8px;font-size:9px;color:var(--gold)}
+#mode-desc{height:auto!important;flex:none;color:var(--text-2)!important;background:#ffffff08!important;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px!important;max-height:clamp(104px,21dvh,200px);font-size:14px!important;line-height:1.5;white-space:pre-line;padding:12px 14px!important}
+#mode-desc:first-line{font-size:16px;color:var(--gold);font-weight:800}
+
+/* Card detail */
+#modal-card .modal-content{height:min(800px,94dvh)}
+.astra #modal-card .modal-scroll>.portrait{position:relative;border:none;width:min(44vw,150px)!important;height:auto!important;aspect-ratio:3/5;margin:4px auto 10px;background:none;box-shadow:0 14px 30px #000a}
+#md-grade{font-size:14px!important;color:var(--rarity);font-weight:800}
+#md-stats{padding:10px 13px!important;background:#ffffff0d!important;border-radius:10px;color:var(--text);font-size:14px!important;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px var(--line)}
 #md-skills p{font-size:14px;color:var(--gold)!important;padding:9px 0}
-.skill-detail{border-top:1px solid var(--line);padding:10px 0;line-height:1.55;font-size:14px}
-.skill-detail-heading{display:block;color:var(--bright);font-weight:700;margin-bottom:2px}
-.skill-detail-body{color:var(--paper)}
-#modal-gacha:not(.cc-result-active) .modal-content{border:1px solid #ffe49d88;background:linear-gradient(#10193957,var(--night) 70%),var(--lake) center top/auto 65% no-repeat,var(--night);padding-top:28px}
-.astra #gacha-result .pulls{padding:20px 0 16px}
+.skill-detail{border-top:1px solid var(--line);padding:11px 0;line-height:1.55;font-size:14px}
+.skill-detail-heading{display:block;color:var(--cyan);font-weight:800;margin-bottom:2px}
+.skill-detail-body{color:var(--text)}
+
+/* Summon result */
+#modal-gacha:not(.cc-result-active) .modal-content{text-align:center;padding-top:26px;overflow:hidden;
+  background:radial-gradient(70% 45% at 50% 34%,color-mix(in srgb,var(--beam,#86dcff) 45%,transparent),transparent 70%),linear-gradient(#0b143080,var(--ink-1) 75%),var(--lake) center top/cover}
+#modal-gacha:not(.cc-result-active) .modal-content:after{content:"";position:absolute;left:50%;top:-10%;width:42%;height:80%;margin-left:-21%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--beam,#86dcff) 40%,transparent),transparent);filter:blur(10px);pointer-events:none;animation:beam 1.2s var(--ease) both;z-index:0}
+#modal-gacha[data-top=legend],#modal-gacha[data-top=transcendence]{--beam:#ffc65d}
+#modal-gacha[data-top=epic]{--beam:#c59bff}
+#modal-gacha[data-top=special],#modal-gacha[data-top=event]{--beam:#ff9fbd}
+@keyframes beam{from{opacity:0;transform:scaleY(.2)}40%{opacity:1}}
+#gacha-title{position:relative;z-index:1;font-size:24px!important;font-weight:900;text-align:center!important;letter-spacing:-.04em}
+#gacha-result{position:relative;z-index:1}
+.astra #gacha-result .pulls{padding:22px 0 16px;gap:10px}
+.astra #gacha-result .card-item .portrait{aspect-ratio:3/5;border-radius:6px;overflow:visible;background:none;box-shadow:0 0 26px color-mix(in srgb,var(--rarity) 55%,transparent)}
+.astra #gacha-result .card-item .portrait:before{display:none}
+.astra #gacha-result .card-item .portrait img{object-fit:contain;border-radius:6px}
+#gacha-result .card-item .card-name{text-align:center;white-space:normal}
+#gacha-result .card-item .card-meta{justify-content:center;gap:8px}
 #gacha-result[data-count="1"] .pulls{display:flex;justify-content:center}
-#gacha-result[data-count="1"] .card-item{width:54%;max-width:202px}
-#gacha-result[data-count="1"] .portrait{height:clamp(150px,32dvh,302px)}
-#gacha-result .pulls .card-item{animation:deal .56s var(--delay) cubic-bezier(.21,.75,.22,1) backwards;box-shadow:0 0 20px color-mix(in srgb,var(--rarity),transparent 65%)}
-@keyframes deal{from{opacity:0;transform:perspective(400px) rotateY(-96deg) translateY(-12px) scale(1.25);filter:brightness(4)}75%{filter:brightness(1.4)}}
-#gacha-result p{color:var(--sub);font-size:14px;margin-bottom:12px}
-#gacha-result :is(.primary,.secondary){display:inline-flex;margin:4px;padding:0 12px}
+#gacha-result[data-count="1"] .card-item{width:56%;max-width:210px}
+#gacha-result .pulls .card-item{animation:deal .62s var(--delay) cubic-bezier(.21,.75,.22,1) backwards}
+@keyframes deal{from{opacity:0;transform:perspective(500px) rotateY(-100deg) translateY(-14px) scale(1.25);filter:brightness(5)}70%{filter:brightness(1.5)}}
+#gacha-result p{color:var(--text-2);font-size:14px;margin:0 0 14px}
+#gacha-result>.primary,#gacha-result>.secondary{width:100%;margin:6px 0 0;min-height:50px}
 #gacha-result .summon-particles,#gacha-result .summon-seal{display:none}
 #gacha-result>.portrait{height:190px!important}
-.route>div{display:flex;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:6px 8px}
-.route .here{color:var(--gold);background:var(--panel);border-radius:8px}
-.route small{margin-left:auto}
-.route b{font:700 19px BC}
-.route img{width:42px;height:54px}
-.route{margin:10px 0}
+#modal-gacha .modal-content>button{background:none!important;box-shadow:none!important;color:var(--text-2)!important;min-height:40px}
+
+/* Route and team lists */
+.route{margin:10px 0;display:grid;gap:4px}
+.route>div{display:flex;gap:12px;align-items:center;padding:6px 10px;border-radius:12px;background:#ffffff08}
+.route .here{background:#ffd36e1f;box-shadow:inset 0 0 0 1px #ffd36e77}
+.route .here b{color:var(--gold)}
+.route small{margin-left:auto;color:var(--text-2);font-size:12px}
+.route b{font:700 20px BC;color:var(--text-3);width:24px}
+.route img{width:40px;height:52px;object-fit:cover;object-position:50% 15%;border-radius:8px}
+
+/* Settings */
 .settings-panel{text-align:left}
 .settings-grid,#grade-options,.options,.theme-choices{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
 .settings-grid button:first-child{grid-column:1/-1}
 .options,.theme-choices{margin:12px 0}
 .theme-choices{grid-template-columns:repeat(3,1fr)}
-.settings-panel h3{margin:14px 0 8px!important;font-size:17px!important}
-.settings-note,#asset-path-form label{font-size:13px;line-height:1.55;color:var(--sub)}
+.settings-panel h3{margin:16px 0 8px!important;font-size:16px!important}
+.settings-note,#asset-path-form label{font-size:13px;line-height:1.55;color:var(--text-2)}
 #asset-status{margin:5px 0 15px}
 .file-label{display:grid;place-content:center;cursor:pointer}.file-label input{display:none}
 .path-row{display:flex;gap:6px;margin:6px 0 10px}.path-row input{min-width:0;flex:1}
-#astra-toast{position:fixed;z-index:499;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translate(-50%,12px);pointer-events:none;opacity:0;background:#edf5ff;color:#14223c;border-radius:10px;font-weight:700;width:max-content;max-width:min(88vw,445px);font-size:14px;box-shadow:0 4px 22px #0006;padding:11px 17px;transition:opacity .2s,transform .2s}
-#astra-toast.visible{opacity:1;transform:translate(-50%,0)}
+
+/* Study and quiz panels from the original Card */
 .astra #modal-lumi-question{top:var(--chat-top,0px);height:var(--chat-height,100dvh);bottom:auto;padding:6px}
 .astra #modal-lumi-question .modal-content{height:100%!important;max-height:100%!important;padding:12px;gap:6px}
 .lumi-chat-top{gap:5px;padding-bottom:5px}
 .lumi-chat-input{font-size:16px}.lumi-chat-status:empty{display:none}
 .astra #modal-tutoring .lumi-modal-portrait{height:75px!important;width:62px!important}
-.astra :is(#modal-toeic-practice,#modal-monthly-mission,#modal-wordbook,#modal-lecture-view,#modal-tutoring) .modal-content{background:var(--night)!important}
-.astra :is(#toeic-passage-scroll,#toeic-explanation-scroll,#fortune-explanation-scroll){background:var(--panel)!important;color:var(--paper)!important;border-color:var(--line)!important;border-radius:10px}
-.astra #toeic-q-text{color:var(--paper)!important;line-height:1.6!important}
-.astra .toeic-hub-btn{background:var(--panel)!important;color:var(--bright)!important;border:1px solid var(--line)!important;min-height:48px}
-#quiz-question{color:var(--gold)!important}#quiz-desc{color:var(--sub)!important}
-#quiz-options button{margin:0;min-height:48px}
+.astra :is(#modal-toeic-practice,#modal-monthly-mission,#modal-wordbook,#modal-lecture-view,#modal-tutoring) .modal-content{background:var(--ink-1)!important}
+.astra :is(#toeic-passage-scroll,#toeic-explanation-scroll,#fortune-explanation-scroll){background:#ffffff0a!important;color:var(--text)!important;border-color:var(--line)!important;border-radius:12px}
+.astra #toeic-q-text{color:var(--text)!important;line-height:1.6!important}
+.astra .toeic-hub-btn{background:#ffffff10!important;color:var(--cyan)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--line)!important;min-height:48px;border-radius:12px!important}
+#quiz-question{color:var(--gold)!important}#quiz-desc{color:var(--text-2)!important}
 #quiz-options{counter-reset:choice}
-#quiz-options button{text-align:left;display:flex;align-items:center;gap:10px;counter-increment:choice}
-#quiz-options button:before{content:counter(choice,upper-alpha);font:700 18px BC;color:var(--bright)}
+#quiz-options button{margin:0;min-height:50px;text-align:left;display:flex;align-items:center;gap:12px;counter-increment:choice}
+#quiz-options button:before{content:counter(choice,upper-alpha);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 15px BC;color:var(--cyan);box-shadow:inset 0 0 0 1px #86dcff66}
 #quiz-feedback:empty{height:0!important}
-.astra #modal-monthly-mission [id$="-list"]>div,.astra #modal-monthly-mission section>div{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:10px!important}
-.mission-reward-showcase{display:grid;grid-template-columns:80px minmax(0,1fr);gap:5px 12px;align-items:center;text-align:left;background:var(--panel)!important;border-color:var(--line)!important}
+.astra #modal-monthly-mission [id$="-list"]>div,.astra #modal-monthly-mission section>div{background:#ffffff0a!important;border:0!important;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px!important}
+.mission-reward-showcase{display:grid;grid-template-columns:80px minmax(0,1fr);gap:5px 12px;align-items:center;text-align:left;background:#ffffff0a!important;border-color:var(--line)!important}
 .mission-reward-showcase .reward-card-preview{grid-row:1/6;transform:rotate(-3deg)}
-.reward-card-preview .portrait{border:1px solid var(--rarity);height:125px}
-.reward-progress{font-size:12px;color:var(--sub)}.reward-progress progress{display:block;width:100%;height:7px;accent-color:var(--gold)}
-.astra .factory-card-row,.astra .factory-bundle,.astra [id^=artifact-reserve-bundle-]{background:var(--panel)!important;border:1px solid var(--line)!important;color:var(--paper)}
-.astra [id^=screen-]:not(#screen-study)>h3{margin:12px auto;color:var(--paper)!important}
+.reward-card-preview .portrait{position:relative;height:125px}
+.reward-progress{font-size:12px;color:var(--text-2)}.reward-progress progress{display:block;width:100%;height:7px;accent-color:var(--gold)}
+.astra .factory-card-row,.astra .factory-bundle,.astra [id^=artifact-reserve-bundle-]{background:#ffffff0a!important;border:0!important;box-shadow:inset 0 0 0 1px var(--line);color:var(--text)}
+.astra [id^=screen-]:not(#screen-study)>h3{margin:12px auto;color:var(--text)!important}
 #draft-grid{align-content:start;grid-auto-rows:max-content}
-#draft-grid .card-item{display:flex;flex-direction:column;gap:4px;min-height:215px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
-#draft-grid button{background:var(--night)!important;padding:6px!important;min-height:38px;border:1px solid var(--line)!important;border-radius:6px!important;color:var(--paper)!important}
-#draft-grid button:last-child{background:var(--gold)!important;color:#18213e!important}
-#draft-grid .portrait{height:110px;flex:auto}
-#draft-grid .card-item>div:first-child{font-size:13px!important;color:var(--paper)!important}
-.astra .reserve-option[aria-pressed=true]{border-color:var(--bright)!important;box-shadow:inset 4px 0 var(--bright)}
+#draft-grid .card-item{display:flex;flex-direction:column;gap:4px;min-height:215px;background:#ffffff0a;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:8px;animation:none}
+#draft-grid button{background:#ffffff10!important;padding:6px!important;min-height:38px;border:0!important;border-radius:8px!important;color:var(--text)!important}
+#draft-grid button:last-child{background:var(--gold)!important;color:var(--gold-ink)!important}
+#draft-grid .portrait{height:110px;flex:auto;border:0;background:none}
+#draft-grid .card-item>div:first-child{font-size:13px!important;color:var(--text)!important}
+.astra .reserve-option[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--cyan)!important}
 @media(max-height:710px),(max-width:370px){
-  .astra .modal-content{padding:13px}.astra #mode-list button{min-height:45px;font-size:13px!important}
-  #mode-list img{height:31px!important}.astra #mode-list{gap:4px!important}
+  .astra .modal-content{padding:15px}.astra #mode-list button{min-height:48px;font-size:13px!important}
+  .astra #mode-list img{width:38px;height:48px}.astra #mode-list{gap:6px!important}
 }
-body[data-motion=off] *,body[data-motion=off] :before,body[data-motion=off] :after{animation:none!important;transition:none!important}

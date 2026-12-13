@@ -536,3 +536,16 @@ test('missing refs fail as BLOCKED_SCOPE rather than selecting zero tests', () =
     error => error && error.code === 'BLOCKED_SCOPE'
   );
 });
+
+test('an Astra 6.3 presentation change builds it once before its browser scenarios', () => {
+  for (const file of ['card-astra6.3/src/battle.css', 'card-astra6.3/src/stage.js', 'card-astra6.3/build.mjs', 'card-astra6.3/tests/play.mjs', 'card-astra6.3/dist/DREAMWEAVER.html']) {
+    const plan = createPlan(changes(file));
+    const build = plan.steps.findIndex(s => s.id === 'card:astra63:1-build');
+    assert.ok(build >= 0, file);
+    for (const name of ['catalog', 'play', 'transfer', 'shared', 'screens']) {
+      assert.ok(plan.steps.findIndex(s => s.id === 'card:astra63:2-' + name) > build, file + ' ' + name);
+    }
+    assert.equal(plan.warnings.some(w => w.includes('No automated test mapped')), false, file);
+  }
+  assert.equal(ids(createPlan(changes('card-astra6.3/README.md'))).some(id => id.startsWith('card:astra63')), false);
+});
