@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {HEROES,HERO,DEFAULT_DECK,ARTIFACT,TUNING,HIDDEN,MAIN_STAGES,PART_STAGES,INTRO_STAGES,levelStage} from '../src/content.js';
 import {unlockProfile,topUpUnlocked,testGrant} from '../src/test-unlock.js';
 import {lateNoticeIds} from '../src/profile.js';
+import {featureOpen,UNLOCKS} from '../src/beginner.js';
 import {LATE_COMPANIONS} from '../src/content.js';
 import {ProfileStore,SAVE_KEY,createProfile,validateProfile,parseProfile,available,draftEligible,draftPool,away,command} from '../src/profile.js';
 import {monthlyReward,weeklyReward,WEEKLY_ENTRIES} from '../src/monthly.js';
@@ -104,6 +105,41 @@ test('daily missions come from playing, the free summons are once a day on each 
   const migrated=parseProfile(JSON.stringify(old));assert.ok(migrated);
   assert.deepEqual(migrated.daily,{day:old.daily.day,combat:true,merges:0,idle:false,free:false,relicFree:false,bouquet:false,accel:false,claimed:[]});
   const bad=structuredClone(migrated);bad.daily.claimed=['draw'];assert.equal(validateProfile(bad),false);
+});
+
+test('the guardian first ten requires an open guardian banner',()=>{
+  const p=createProfile(NOW);p.cleared=UNLOCKS.season-1;
+  assert.equal(featureOpen(p,'season'),false);
+  const result=command(p,'draw',{banner:'season',count:10,first:true},NOW);
+  assert.equal(result.ok,false);
+  assert.ok(!Object.hasOwn(p,'guardianTen'));
+});
+
+test('the guardian first ten is free once across reloads and leaves the normal first ten alone',()=>{
+  const p=createProfile(NOW),draw={banner:'season',count:10},first={...draw,first:true};
+  p.cleared=UNLOCKS.season;p.dreams=0;
+  assert.equal(featureOpen(p,'season'),true);
+  assert.ok(!Object.hasOwn(p,'guardianTen'));
+  const gift=command(p,'draw',first,NOW);
+  assert.ok(gift.ok);assert.equal(gift.cost,0);assert.equal(p.dreams,0);
+  assert.equal(gift.items.length,10);assert.ok(gift.items.every(i=>i.banner==='season'&&i.first));
+  assert.equal(p.guardianTen,true);assert.equal(p.firstTen,false);
+  const saved=parseProfile(JSON.stringify(p)),price=10*TUNING.heroDrawCost;
+  saved.dreams=price;
+  assert.equal(command(saved,'draw',first,NOW).ok,false);
+  const paid=command(saved,'draw',draw,NOW);
+  assert.ok(paid.ok);assert.equal(paid.cost,price);assert.equal(saved.dreams,0);
+  assert.equal(paid.items.length,10);assert.equal(saved.firstTen,false);
+  assert.ok(command(saved,'draw',{banner:'normal',count:10,first:true},NOW).ok);
+});
+
+test('an old save with the normal first ten spent still gets the guardian gift',()=>{
+  const old=createProfile(NOW);old.cleared=UNLOCKS.season;old.firstTen=true;delete old.guardianTen;
+  const p=parseProfile(JSON.stringify(old));
+  assert.ok(!Object.hasOwn(p,'guardianTen'));
+  const gift=command(p,'draw',{banner:'season',count:10,first:true},NOW);
+  assert.ok(gift.ok);assert.equal(gift.cost,0);assert.equal(gift.items.length,10);
+  assert.equal(p.guardianTen,true);assert.equal(p.firstTen,true);
 });
 
 test('a new garden owns one of exactly the requested five heroes and starts with a valid deck',()=>{

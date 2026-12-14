@@ -66,6 +66,7 @@ function player(index){
       if(!candidates.length||!ok('dispatch',{slot,id:candidates[0]}).ok)break;
     }
     if(!p.firstTen&&p.cleared>=1)ok('draw',{banner:'normal',count:10,first:true});
+    if(!p.guardianTen&&featureOpen(p,'season'))ok('draw',{banner:'season',count:10,first:true});
     ok('draw',{banner:'normal',count:1,free:true});if(featureOpen(p,'relic'))ok('draw',{banner:'relic',count:1,free:true});
     for(const id of ['combat','merge','idle']){const r=ok('daily',{id});if(r.ok)dreams.daily+=r.reward;}
     for(let guard=0;guard<300;guard++){

@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 export async function checkPublic(directory){
   const root=path.resolve(directory),manifest=JSON.parse(await fs.readFile(path.join(root,'build-manifest.json'),'utf8'));
-  if(!/^[a-f0-9]{16}$/.test(manifest.buildId)||manifest.version!==1)throw new Error('Invalid public manifest');
+  if(!/^[a-f0-9]{16}$/.test(manifest.buildId)||manifest.version!==1||typeof manifest.analyticsEnabled!=='boolean'||manifest.rankingEnabled!==undefined&&typeof manifest.rankingEnabled!=='boolean')throw new Error('Invalid public manifest');
   const rootFiles=['index.html','bright.html','404.html','THIRD_PARTY_NOTICES.txt','robots.txt','_headers'];
   const asset=/^assets\/[a-f0-9]{20}\.(js|css|webp|avif|ogg|woff2)$/;
   const names=Object.keys(manifest.files),actual=(await fs.readdir(root,{recursive:true,withFileTypes:true}));
@@ -39,7 +39,7 @@ export async function checkPublic(directory){
   }
   for(const name of rootFiles)if(!names.includes(name))throw new Error('Missing public file '+name);
   if(!manifest.headers['Content-Security-Policy'].includes("script-src 'self';")||manifest.headers['Referrer-Policy']!=='no-referrer'||manifest.headers['X-Content-Type-Options']!=='nosniff')throw new Error('Missing security policy');
-  return {buildId:manifest.buildId,channel:manifest.channel,analyticsEnabled:manifest.analyticsEnabled,files:names.length+1,totalBytes,htmlBytes:manifest.files['index.html'].bytes,manifest};
+  return {buildId:manifest.buildId,channel:manifest.channel,analyticsEnabled:manifest.analyticsEnabled,rankingEnabled:manifest.rankingEnabled??false,files:names.length+1,totalBytes,htmlBytes:manifest.files['index.html'].bytes,manifest};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const report=await checkPublic(process.argv[2]||path.join(path.dirname(fileURLToPath(import.meta.url)),'../dist-public'));

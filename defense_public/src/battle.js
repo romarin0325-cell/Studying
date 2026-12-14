@@ -2,7 +2,7 @@ import {heroMultiplier,specialMultiplier,springGauge,seedGold,collectionBonus,re
 import * as engine from './combat/engine.js';
 import {TEAM_SIZE} from './team-config.js';
 import {season} from './preview/season.js';
-import {LEGACY_HOLLOW,OATH_RULES,oathBosses} from './preview/oath.js';
+import {LEGACY_HOLLOW,CROSS_RULES,oathBosses} from './preview/oath.js';
 import {twinBosses} from './preview/twin.js';
 import {playerAutoPlay} from './smart-auto.js';
 import {stageForUnlocks} from './content.js';
@@ -27,7 +27,7 @@ export function captureBattle(profile){
   a.relicLevels??=Object.fromEntries(a.snapshot.artifacts.map(id=>[id,relicLevel(profile.relics[id])]));
 }
 // The engine takes oath IDs, so pass the old board rule only for an expedition already in progress.
-const battleOaths=(a,ids)=>a.oathRules<OATH_RULES?ids.map(id=>id==='hollow'?LEGACY_HOLLOW:id):ids;
+const battleOaths=(a,ids)=>a.oathRules<CROSS_RULES?ids.map(id=>id==='hollow'?LEGACY_HOLLOW:id):ids;
 export function createBattle(profile){
   const a=profile.active;if(!a||pendingDraft(a))return null;
   const {meta,artifacts,met,gaugeMax,startGold,crit}=a.snapshot??battleSnapshot(profile);
@@ -57,4 +57,4 @@ export function resumeBattle(profile){
   return s;
 }
 export const autoPlay=playerAutoPlay;
-export const clearedRounds=s=>Math.max(0,s.wave-(s.phase==='reward'||s.phase==='victory'?0:1));
+export const clearedRounds=s=>Math.max(0,s.wave-(['reward','intermission','victory'].includes(s.phase)?0:1));

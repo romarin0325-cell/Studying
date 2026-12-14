@@ -8,11 +8,12 @@ import {validRecord,betterRecord,betterMonth,currentRecord,monthlyReward,weeklyR
 import {TEAM_SIZE,SAVE_KEY,UNLOCKED,SOLO} from './team-config.js';
 import {unlockProfile,topUpUnlocked,testGrant} from './test-unlock.js';
 import {MEMORIAL_STORIES} from './memorial.js';
+import {josa} from './josa.js';
 import {BOND_MAX,GIFT_IDS,GREETING_POINTS,FAVORITE,FAVORITE_LINES,GIFT_LINES,GIFTS,addBond,bondNeed,giftPoints} from './bond.js';
 import {questionOf} from './quiz.js';
 import {CONSTELLATIONS} from './library.js';
 import {season,eventOpen} from './preview/season.js';
-import {UNLOCKS,FTUE_STEPS,TOUR_IDS,beginnerState,urChoices} from './beginner.js';
+import {UNLOCKS,FTUE_STEPS,TOUR_IDS,featureOpen,beginnerState,urChoices} from './beginner.js';
 import {oathConflict,oathDeckProblem,oathScore,oathBandsReached,oathState,oathChapter,validOathRules,OATH_BANDS,OATH_RULES} from './preview/oath.js';
 import {twinParty,twinPartyProblem,twinState,twinBandReward,twinCredit,twinBandsReached,TWIN_BANDS,TWIN_WAVES,TWIN_SIDES} from './preview/twin.js';
 import {REQUEST_MAX,REQUEST_GAP_MIN,REQUEST_GAP_SPAN,REQUEST_FLAGS,REQUEST,requestState,requestGoal} from './preview/requests.js';
@@ -73,7 +74,7 @@ export function validateProfile(p){
   const unique=(a,valid)=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(valid),f=p?.ftue,b=p?.beginner;
   if(!f||typeof f!=='object'||Array.isArray(f)||typeof f.legacy!=='boolean'||typeof f.skipped!=='boolean'||!unique(f.done,id=>FTUE_STEPS.includes(id))||!unique(f.seen,id=>Object.hasOwn(UNLOCKS,id))||!unique(f.tours,id=>TOUR_IDS.includes(id)))return false;
   if(b!==null&&(!b||typeof b!=='object'||Array.isArray(b)||!Number.isInteger(b.count)||b.count<1||b.count>7||typeof b.last!=='string'||b.last.length>10||!unique(b.claimed,n=>Number.isInteger(n)&&n>=1&&n<=7)||!unique(b.tasks,n=>Number.isInteger(n)&&n>=1&&n<=7)||!unique(b.did,id=>['greet','water','gift','relic'].includes(id))||!(b.choice===null||HERO[b.choice]?.rarity==='UR')||typeof b.closed!=='boolean'))return false;
-  if(typeof p.firstTen!=='boolean'||typeof p.eventSeen!=='string'||p.eventSeen.length>12||typeof p.eventFlip!=='boolean'||typeof p.trial!=='boolean'||!UNLOCKED&&(p.eventFlip||p.trial))return false;
+  if(typeof p.firstTen!=='boolean'||p.guardianTen!==undefined&&p.guardianTen!==true||typeof p.eventSeen!=='string'||p.eventSeen.length>12||typeof p.eventFlip!=='boolean'||typeof p.trial!=='boolean'||!UNLOCKED&&(p.eventFlip||p.trial))return false;
   if(!p||p.version!==1||p.schemaRevision!==PROFILE_REVISION||!integer(p.revision)||!integer(p.dreams)||!integer(p.dust)||!p.beds||typeof p.beds!=='object'||Object.keys(p.beds).sort().join()!==[...BED_IDS].sort().join()||!BED_IDS.every(id=>integer(p.beds[id]))||p.bedRev!==4||p.relicRev!==2||p.stageRev!==1||!integer(p.cleared,MAIN_STAGES)||!integer(p.rng,0xffffffff)||!p.rng||!integer(p.draws)||!integer(p.relicDraws))return false;
   if(!p.pity||!integer(p.pity.normal)||!integer(p.pity.season))return false;
   if(!p.heroes||!p.relics||HEROES.some(h=>{const e=p.heroes[h.id];return !e||typeof e.owned!=='boolean'||!integer(e.level)||e.level<1||!integer(e.enhance)||!integer(e.copies)||!integer(e.bond,BOND_MAX)||!integer(e.bondXp)||e.bondXp>=Math.max(1,bondNeed(e.bond));}))return false;
@@ -109,7 +110,7 @@ export function validateProfile(p){
       if(a.draft.length<TEAM_SIZE&&remainingDraft(p).length>1&&a.offers[0].id===a.offers[1].id)return false;
       if(a.draft.length===TEAM_SIZE&&a.deck.join()!==a.draft.join()||a.draft.length<TEAM_SIZE&&a.run!==null||p.weekly!==calendar(a.started).week||p.weeklyRuns<1)return false;
     }else if(a.boon!==0)return false;
-    if(a.mode==='oath'&&(!Number.isInteger(a.oathRules)||!validOathRules(a.oathRules)||oathConflict(a.oaths)||oathDeckProblem(a.oaths,a.deck)||!TIERS[a.tier]))return false;
+    if(a.mode==='oath'&&(!Number.isInteger(a.oathRules)||!validOathRules(a.oathRules)||oathConflict(a.oaths)||oathDeckProblem(a.oaths,a.deck,a.oathRules)||!TIERS[a.tier]))return false;
     if(a.mode==='twin'&&(!TWIN_SIDES.includes(a.side)||!TIERS[a.tier]||!Array.isArray(a.relics)||a.relics.length>3||new Set(a.relics).size!==a.relics.length||a.relics.some(id=>!p.relics[id]?.owned)))return false;
     if(a.mode!=='main'&&a.tier!==undefined&&!TIERS[a.tier])return false;
     if(!(Number.isFinite(a.relicAttack)&&a.relicAttack>=0&&a.relicAttack<=10))return false;
@@ -168,7 +169,7 @@ function rollDay(p,now){const day=calendar(now).day;if(p.daily.day!==day)p.daily
 export const metBosses=p=>Math.min(9,p.cleared);
 function validOathRecord(r){
   if(!r||typeof r!=='object'||typeof r.period!=='string'||!/^S-?\d+$/.test(r.period)||typeof r.token!=='string'||!r.token||r.token.length>100||!integer(r.at)||season(r.at).id!==r.period||!TIERS[r.tier])return false;
-  return !oathConflict(r.oaths)&&Array.isArray(r.deck)&&r.deck.length===TEAM_SIZE&&new Set(r.deck).size===r.deck.length&&r.deck.every(id=>HERO[id])&&!oathDeckProblem(r.oaths,r.deck)&&(r.rules===undefined||validOathRules(r.rules))&&r.score===oathScore(r.tier,r.oaths,r.rules??1);
+  return !oathConflict(r.oaths)&&Array.isArray(r.deck)&&r.deck.length===TEAM_SIZE&&new Set(r.deck).size===r.deck.length&&r.deck.every(id=>HERO[id])&&!oathDeckProblem(r.oaths,r.deck,r.rules??1)&&(r.rules===undefined||validOathRules(r.rules))&&r.score===oathScore(r.tier,r.oaths,r.rules??1);
 }
 function validOath(p){
   if(p.oath===undefined)return true;
@@ -331,6 +332,9 @@ function beginPreview(p,mode,args,now){
 }
 export const weeklyStage=(p,now)=>calendar(now).weekNo%Math.max(1,metBosses(p))+1;
 function receive(table,id){const e=table[id],fresh=!e.owned;if(fresh)e.owned=true;else e.copies++;return fresh;}
+// Each companion banner opens with one free ten-pull. guardianTen is absent until it is used, so every save made before
+// it existed still has the gift waiting.
+const FIRST_TEN={normal:'firstTen',season:'guardianTen'};
 export function command(p,action,args={},now=Date.now()){
   now=safeNow(p,now);rollDay(p,now);
   const no=message=>({ok:false,message});
@@ -339,9 +343,9 @@ export function command(p,action,args={},now=Date.now()){
   if(action==='eventSeen'){if(typeof args.id!=='string'||args.id.length>12)return no('이벤트를 확인하세요.');p.eventSeen=args.id;return {ok:true};}
   if(action==='ftue'){
     if(args.done!==undefined&&!FTUE_STEPS.includes(args.done)||args.seen!==undefined&&!Object.hasOwn(UNLOCKS,args.seen)||args.tour!==undefined&&!TOUR_IDS.includes(args.tour)||args.reset&&!UNLOCKED)return no('튜토리얼 정보를 확인하세요.');
-    if(args.reset){p.ftue.done=[];p.ftue.seen=[];p.ftue.tours=[];p.ftue.skipped=false;p.firstTen=false;}
+    if(args.reset){p.ftue.done=[];p.ftue.seen=[];p.ftue.tours=[];p.ftue.skipped=false;p.firstTen=false;delete p.guardianTen;}
     if(args.tour!==undefined&&!p.ftue.tours.includes(args.tour))p.ftue.tours.push(args.tour);
-    if(args.done!==undefined&&!p.ftue.done.includes(args.done))p.ftue.done.push(args.done);if(args.seen!==undefined&&!p.ftue.seen.includes(args.seen))p.ftue.seen.push(args.seen);if(args.skip===true){p.ftue.skipped=true;p.ftue.done=[...FTUE_STEPS];}return {ok:true};
+    if(args.done!==undefined&&!p.ftue.done.includes(args.done))p.ftue.done.push(args.done);if(args.seen!==undefined&&!p.ftue.seen.includes(args.seen))p.ftue.seen.push(args.seen);if(args.skip===true){p.ftue.skipped=true;p.ftue.done=[...FTUE_STEPS];p.ftue.tours=[...TOUR_IDS];}return {ok:true};
   }
   if(action==='beginnerClaim'){
     const b=p.beginner,d=beginnerState(p).days[args.day-1],kind=args.kind;if(!Number.isInteger(args.day)||!d||!['login','task'].includes(kind)||!d[kind].claimable)return no('보상을 받을 수 없습니다.');
@@ -355,11 +359,11 @@ export function command(p,action,args={},now=Date.now()){
   }
   if(action==='draw'){
     const banner=args.banner,count=args.count,free=args.free===true,boost=args.boost===true,first=args.first===true;if(!['normal','season','relic'].includes(banner)||![1,10].includes(count))return no('소환 정보를 확인하세요.');
-    if(first&&(banner!=='normal'||count!==10||p.firstTen||free||boost))return no('첫 10회 소환을 확인하세요.');
+    if(first&&(!FIRST_TEN[banner]||count!==10||p[FIRST_TEN[banner]]||banner==='season'&&!featureOpen(p,'season')||free||boost))return no('첫 10회 소환을 확인하세요.');
     const freeKey=banner==='relic'?'relicFree':'free';
     if(free&&(banner==='season'||count!==1||p.daily[freeKey]))return no('오늘의 무료 소환은 이미 사용했습니다.');
     if(boost&&(free||count!==10))return no('부스트는 유료 10회 소환에서만 사용할 수 있습니다.');
-    const cost=free||first?0:(banner==='relic'?TUNING.relicDrawCost:TUNING.heroDrawCost)*count;if(p.dreams<cost)return no(`꿈의결정이 부족합니다. (${cost} 필요)`);if(free)p.daily[freeKey]=true;if(first)p.firstTen=true;
+    const cost=free||first?0:(banner==='relic'?TUNING.relicDrawCost:TUNING.heroDrawCost)*count;if(p.dreams<cost)return no(`꿈의결정이 부족합니다. (${cost} 필요)`);if(free)p.daily[freeKey]=true;if(first)p[FIRST_TEN[banner]]=true;
     p.dreams-=cost;const c=calendar(now),urMult=boost?2:1,paidHero=banner!=='relic'&&!free&&!first;
     const pull=(bonus,minSR=false)=>{
       if(paidHero&&!bonus)p.pity[banner]=Math.min(9999,p.pity[banner]+1);
@@ -381,7 +385,7 @@ export function command(p,action,args={},now=Date.now()){
   if(action==='partner'){if(!p.heroes[args.id]?.owned)return no('아직 획득하지 못한 동료입니다.');if(p.partner!==args.id)p.lobby=null;p.partner=args.id;return {ok:true};}
   if(action==='pet'){const day=calendar(now).day;if(p.petDay===day)return no('오늘 인사는 이미 완료했습니다.');p.petDay=day;const hearts=addBond(p.heroes[p.partner],GREETING_POINTS);p.dreams+=40;did('greet');return {ok:true,hearts,message:`인사 완료 · 꿈의결정 +40${hearts?' · 호감도 상승!':''}`};}
   if(action==='gift'){
-    const e=p.heroes[args.id],gift=args.gift;if(!e?.owned||!GIFT_IDS.includes(gift))return no('선물할 수 없습니다.');if(p.gifts[gift]<1)return no(`${GIFTS[gift].name}이(가) 없습니다.`);if(e.bond>=BOND_MAX)return no('호감도가 이미 최고예요.');
+    const e=p.heroes[args.id],gift=args.gift;if(!e?.owned||!GIFT_IDS.includes(gift))return no('선물할 수 없습니다.');if(p.gifts[gift]<1)return no(`${josa(GIFTS[gift].name,'이/가')} 없습니다.`);if(e.bond>=BOND_MAX)return no('호감도가 이미 최고예요.');
     p.gifts[gift]--;const points=giftPoints(args.id,gift),hearts=addBond(e,points),favorite=FAVORITE[args.id]===gift;did('gift');return {ok:true,points,hearts,favorite,line:favorite?FAVORITE_LINES[args.id]:GIFT_LINES[args.id]||null};
   }
   if(action==='noticeLate'){p.noticeLate=[...new Set([...p.noticeLate,...lateNoticeIds(p)])];return {ok:true};}
@@ -440,9 +444,9 @@ export function command(p,action,args={},now=Date.now()){
     if(p.pity[banner]<TUNING.pity[banner])return no(`소환 ${TUNING.pity[banner]}회마다 교환할 수 있어요.`);
     const c=calendar(now),pool=banner==='season'?[c.guardian]:heroPool('UR',lateOpen(p.cleared));if(!pool.includes(args.id))return no('교환할 수 있는 동료를 골라 주세요.');
     // A late companion (Behemoth in its guardian month) cannot be taken through the exchange before part one is cleared either.
-    if(LATE_COMPANIONS.includes(args.id)&&!lateOpen(p.cleared))return no(`${HERO[args.id].name}은(는) 스테이지 ${LATE_UNLOCK_STAGE} 클리어 후에 교환할 수 있어요.`);
+    if(LATE_COMPANIONS.includes(args.id)&&!lateOpen(p.cleared))return no(`${josa(HERO[args.id].name,'은/는')} 스테이지 ${LATE_UNLOCK_STAGE} 클리어 후에 교환할 수 있어요.`);
     p.pity[banner]-=TUNING.pity[banner];const item={id:args.id,fresh:receive(p.heroes,args.id),banner,at:now,pity:true};p.history.unshift(item);p.history=p.history.slice(0,50);
-    return {ok:true,item,message:`${HERO[args.id].name}을(를) 데려왔어요`};
+    return {ok:true,item,message:`${josa(HERO[args.id].name,'을/를')} 데려왔어요`};
   }
   if(action==='daily'){
     const mission=DAILY_MISSIONS.find(m=>m.id===args.id);if(!mission||!missionDone(p.daily,mission.id)||p.daily.claimed.includes(mission.id))return no('아직 받을 수 없는 보상입니다.');p.daily.claimed.push(mission.id);const all=p.daily.claimed.length===DAILY_MISSIONS.length,reward=mission.reward+(all?TUNING.dailyBonus:0);p.dreams+=reward;return {ok:true,all,reward,message:`꿈의결정 +${reward}${all?' · 모두 완료 보너스 포함':''}`};

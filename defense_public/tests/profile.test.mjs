@@ -1,15 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {HEROES,HERO,DEFAULT_DECK,ARTIFACT,TUNING,HIDDEN,MAIN_STAGES,PART_STAGES,LATE_UNLOCK_STAGE,battleChapter} from '../src/content.js';
+import {HEROES,HERO,DEFAULT_DECK,ARTIFACT,TUNING,HIDDEN,MAIN_STAGES,PART_STAGES,LATE_UNLOCK_STAGE,battleChapter,stageForUnlocks,routeAt,levelOf,TIERS} from '../src/content.js';
 import {unlockProfile,topUpUnlocked,testGrant,TEST_TOOLS} from '../src/test-unlock.js';
 import {lateNoticeIds} from '../src/profile.js';
+import {featureOpen,UNLOCKS} from '../src/beginner.js';
 import {LATE_COMPANIONS} from '../src/content.js';
 import {ProfileStore,SAVE_KEY,createProfile,validateProfile,parseProfile,available,draftEligible,draftPool,away,command,weeklyState,random} from '../src/profile.js';
 import {monthlyReward,weeklyReward,WEEKLY_ENTRIES} from '../src/monthly.js';
-import {duplicateCost,relicCost,collectionBonus,HOUR,calendar,levelCost,heroMultiplier,combatPower,draftHeroEntry,bedCost,springGauge,seedGold,relicLevel,heroPool,drawCharacter,enhanceMultiplier,specialMultiplier,roseAttack,lateOpen,stageReward,stageDust} from '../src/economy.js';
+import {duplicateCost,relicCost,collectionBonus,HOUR,calendar,levelCost,heroMultiplier,combatPower,draftHeroEntry,bedCost,springGauge,seedGold,relicLevel,heroPool,drawCharacter,enhanceMultiplier,specialMultiplier,roseAttack,lateOpen,stageReward,stageDust,bedOpen,openDispatchSlots} from '../src/economy.js';
 import {createBattle,resumeBattle} from '../src/battle.js';
 import * as E from '../src/combat/engine.js';
 import {CONSTELLATIONS} from '../src/library.js';
+import {revision2Position,revision3Gate} from '../src/save/stages.js';
 const NOW=Date.parse('2026-10-04T03:00:00Z');
 function memory(p=null){let raw=p?JSON.stringify(p):null;return {fail:false,getItem:()=>raw,setItem(k,v){if(this.fail)throw Error('quota');raw=v;}};}
 const storeFor=p=>new ProfileStore(memory(p),NOW);
@@ -27,8 +29,8 @@ test('greenhouse beds are shared, unlock at their stage gates, and soft-cap by c
   call(s,'bed',{id:'rose'});assert.equal(s.value.beds.rose,1);assert.equal(s.value.dust,100000-bedCost('rose',0));assert.equal(bedCost('rose',0),120);
   for(const id of ['star_boy','queen'])assert.ok(Math.abs(heroMultiplier(s.value.heroes[id],s.value.beds)-1.01)<1e-12);
   assert.ok(combatPower('star_boy',s.value.heroes.star_boy,{rose:2})>combatPower('star_boy',s.value.heroes.star_boy,{rose:1}));
-  s.value.cleared=TUNING.beds.spring.unlock-1;assert.equal(s.transact('bed',{id:'spring'},NOW).ok,false,'spring is closed before level 15');
-  s.value.cleared=TUNING.beds.spring.unlock;call(s,'bed',{id:'spring'});assert.equal(s.transact('bed',{id:'seed'},NOW).ok,false,'seed is closed before level 30');
+  s.value.cleared=TUNING.beds.spring.unlock-1;assert.equal(s.transact('bed',{id:'spring'},NOW).ok,false,'spring is closed before its gate');
+  s.value.cleared=TUNING.beds.spring.unlock;call(s,'bed',{id:'spring'});assert.equal(s.transact('bed',{id:'seed'},NOW).ok,false,'seed stays closed when spring opens');
   s.value.cleared=TUNING.beds.seed.unlock;call(s,'bed',{id:'seed'});assert.deepEqual(s.value.beds,{rose:1,spring:1,seed:1,crit:0,critDamage:0,stardust:0});
   assert.equal(s.transact('bed',{id:'moon'},NOW).ok,false);
   // Soft caps: the cost step jumps after rise and knee2, and no level is refused for being high.
@@ -110,6 +112,41 @@ test('daily missions come from playing, the free summons are once a day on each 
   const migrated=parseProfile(JSON.stringify(old));assert.ok(migrated);
   assert.deepEqual(migrated.daily,{day:old.daily.day,combat:true,merges:0,idle:false,free:false,relicFree:false,bouquet:false,accel:false,claimed:[]});
   const bad=structuredClone(migrated);bad.daily.claimed=['draw'];assert.equal(validateProfile(bad),false);
+});
+
+test('the guardian first ten requires an open guardian banner',()=>{
+  const p=createProfile(NOW);p.cleared=UNLOCKS.season-1;
+  assert.equal(featureOpen(p,'season'),false);
+  const result=command(p,'draw',{banner:'season',count:10,first:true},NOW);
+  assert.equal(result.ok,false);
+  assert.ok(!Object.hasOwn(p,'guardianTen'));
+});
+
+test('the guardian first ten is free once across reloads and leaves the normal first ten alone',()=>{
+  const p=createProfile(NOW),draw={banner:'season',count:10},first={...draw,first:true};
+  p.cleared=UNLOCKS.season;p.dreams=0;
+  assert.equal(featureOpen(p,'season'),true);
+  assert.ok(!Object.hasOwn(p,'guardianTen'));
+  const gift=command(p,'draw',first,NOW);
+  assert.ok(gift.ok);assert.equal(gift.cost,0);assert.equal(p.dreams,0);
+  assert.equal(gift.items.length,10);assert.ok(gift.items.every(i=>i.banner==='season'&&i.first));
+  assert.equal(p.guardianTen,true);assert.equal(p.firstTen,false);
+  const saved=parseProfile(JSON.stringify(p)),price=10*TUNING.heroDrawCost;
+  saved.dreams=price;
+  assert.equal(command(saved,'draw',first,NOW).ok,false);
+  const paid=command(saved,'draw',draw,NOW);
+  assert.ok(paid.ok);assert.equal(paid.cost,price);assert.equal(saved.dreams,0);
+  assert.equal(paid.items.length,10);assert.equal(saved.firstTen,false);
+  assert.ok(command(saved,'draw',{banner:'normal',count:10,first:true},NOW).ok);
+});
+
+test('an old save with the normal first ten spent still gets the guardian gift',()=>{
+  const old=createProfile(NOW);old.cleared=UNLOCKS.season;old.firstTen=true;delete old.guardianTen;
+  const p=parseProfile(JSON.stringify(old));
+  assert.ok(!Object.hasOwn(p,'guardianTen'));
+  const gift=command(p,'draw',{banner:'season',count:10,first:true},NOW);
+  assert.ok(gift.ok);assert.equal(gift.cost,0);assert.equal(gift.items.length,10);
+  assert.equal(p.guardianTen,true);assert.equal(p.firstTen,true);
 });
 
 test('a new garden owns one of exactly the requested five heroes and starts with a valid deck',()=>{
@@ -390,14 +427,14 @@ test('an unmarked save migrates through the intro revision before compression',(
   old.results=[{at:NOW,mode:'main',stage:20,round:6,reward:0,won:true},{at:NOW,mode:'weekly',stage:4,round:3,reward:10,won:false}];
   old.active={mode:'main',stage:21,deck:[...old.deck],started:NOW,seed:77,token:'t-1',boon:0,run:null,relicAttack:0,relicLevels:{}};
   old.active.run=E.serialize(createBattle({...old,active:{...old.active}}));
-  const moved=parseProfile(JSON.stringify(old));assert.ok(moved);assert.equal(moved.stageRev,3);
-  // Old stage 20 is step 29 after the intro: on the 36-stage route it rounds down to stage 18 (step 28).
-  assert.equal(moved.cleared,18);assert.equal(moved.stageLegacyCleared,29);assert.deepEqual(moved.perfect,[7,8,18]);
-  assert.equal(moved.results[0].stage,18);assert.equal(moved.results[1].stage,4,'other modes keep their stage');
-  assert.equal(moved.active.stage,19);assert.equal(moved.active.legacyMainStage,30);assert.equal(resumeBattle(moved).chapter,18);
+  const moved=parseProfile(JSON.stringify(old));assert.ok(moved);assert.equal(moved.stageRev,4);
+  // Old stage 20 is step 29 after the intro: it falls just short of stage 11 (step 29.25).
+  assert.equal(moved.cleared,10);assert.equal(moved.stageLegacyCleared,29);assert.deepEqual(moved.perfect,[5,10]);
+  assert.equal(moved.results[0].stage,10);assert.equal(moved.results[1].stage,4,'other modes keep their stage');
+  assert.equal(moved.active.stage,11);assert.equal(moved.active.legacyMainStage,30);assert.equal(resumeBattle(moved).chapter,10);
   assert.deepEqual(parseProfile(JSON.stringify(moved)),moved,'a migrated save is not moved twice');
-  const young=createProfile(NOW);delete young.stageRev;const y=parseProfile(JSON.stringify(young));assert.equal(y.cleared,0);assert.equal(y.stageRev,3);
-  const bad=createProfile(NOW);bad.stageRev=4;assert.equal(parseProfile(JSON.stringify(bad)),null);
+  const young=createProfile(NOW);delete young.stageRev;const y=parseProfile(JSON.stringify(young));assert.equal(y.cleared,0);assert.equal(y.stageRev,4);
+  const bad=createProfile(NOW);bad.stageRev=5;assert.equal(parseProfile(JSON.stringify(bad)),null);
 });
 
 test('a 90-stage save moves to the 36-stage route: clears round down, gates and running work stay',()=>{
@@ -408,23 +445,29 @@ test('a 90-stage save moves to the 36-stage route: clears round down, gates and 
   old.active={mode:'main',stage:46,deck:[...old.deck],started:NOW,seed:77,token:'t-2',boon:0,run:null,relicAttack:0,relicLevels:{}};
   const run=JSON.parse(E.serialize(createBattle({...old,cleared:MAIN_STAGES-1,active:{...old.active,stage:MAIN_STAGES}})));run.chapter=45;old.active.run=JSON.stringify(run);
   const s=storeFor(old),moved=s.value;assert.equal(s.broken,false);assert.equal(s.restarted,false);
-  // Revision 2 stage 45 stood for old step 53.4; on the new route that is stage 32.4, so 32 is cleared.
-  assert.equal(moved.stageRev,3);assert.equal(moved.cleared,32);assert.equal(moved.stageLegacyCleared,53);
-  assert.deepEqual(moved.perfect,[2,31,32]);assert.deepEqual(moved.results.map(r=>r.stage),[32,4]);
-  assert.equal(moved.active.stage,33,'a first-clear fight moves to the first uncleared stage');assert.equal(moved.active.legacyMainStage,undefined);
-  assert.equal(resumeBattle(moved).chapter,32);
+  // Revision 2 stage 45 reached step 53.90, between stages 23 and 24.
+  assert.equal(moved.stageRev,4);assert.equal(moved.cleared,23);assert.equal(moved.stageLegacyCleared,53);
+  assert.deepEqual(moved.perfect,[1,22,23]);assert.deepEqual(moved.results.map(r=>r.stage),[23,4]);
+  assert.equal(moved.active.stage,24,'a first-clear fight moves to the first uncleared stage');assert.equal(moved.active.legacyMainStage,undefined);
+  assert.equal(resumeBattle(moved).chapter,23);
   assert.deepEqual(moved.dispatches,old.dispatches,'a dispatch under way keeps its slot');assert.ok(validateProfile(moved));
   assert.deepEqual(parseProfile(JSON.stringify(moved)),moved,'a migrated save is not moved twice');
   const veteran=createProfile(NOW);veteran.stageRev=2;veteran.cleared=90;veteran.perfect=[90];
   const v=parseProfile(JSON.stringify(veteran));assert.equal(v.cleared,MAIN_STAGES);assert.equal(v.stageLegacyCleared,108);assert.deepEqual(v.perfect,[MAIN_STAGES]);
   const replay=createProfile(NOW);replay.stageRev=2;replay.cleared=20;
   replay.active={mode:'main',stage:10,deck:[...replay.deck],started:NOW,seed:5,token:'t-3',boon:0,run:null,relicAttack:0,relicLevels:{}};
-  const r=parseProfile(JSON.stringify(replay));assert.equal(r.cleared,14);assert.equal(r.active.stage,7,'a replay moves with its stage');
+  const r=parseProfile(JSON.stringify(replay));assert.equal(r.cleared,9);assert.equal(r.active.stage,4,'a replay moves with its stage');
 });
 
 test('every old clear count loads on the 36-stage route, with a first-clear or replay fight under way',()=>{
   const fight=(p,stage,legacy)=>{p.active={mode:'main',stage,deck:[...p.deck],started:NOW,seed:9,token:'t-'+stage,boon:0,run:null,relicAttack:0,relicLevels:{},...(legacy?{legacyMainStage:legacy}:{})};return p;};
-  const check=(p,label)=>{const m=parseProfile(JSON.stringify(p));assert.ok(m,label);assert.equal(m.stageRev,3,label);assert.ok(m.cleared<=MAIN_STAGES&&m.active.stage<=Math.min(MAIN_STAGES,m.cleared+1),label);return m;};
+  const check=(p,label)=>{
+    // Straight from an old revision, the account opens what revision 3 would have opened for the same steps.
+    const steps=Math.max(p.stageRev===1?p.cleared:Math.floor(revision2Position(p.cleared)+1e-9),p.stageLegacyCleared??0),gate=revision3Gate(0,steps);
+    const m=parseProfile(JSON.stringify(p));assert.ok(m,label);assert.equal(m.stageRev,4,label);
+    assert.equal(m.stageGate,gate||undefined,label);assert.ok(stageForUnlocks(m)>=gate,label);assert.deepEqual(parseProfile(JSON.stringify(m)),m,label);
+    assert.ok(m.cleared<=MAIN_STAGES&&m.active.stage<=Math.min(MAIN_STAGES,m.cleared+1),label);return m;
+  };
   // Revision 1: the 108-step route.
   for(let cleared=0;cleared<=108;cleared++)for(const stage of [cleared+1,Math.max(1,cleared)])if(stage<=108){
     const p=createProfile(NOW);p.stageRev=1;p.cleared=cleared;check(fight(p,stage),`rev1 ${cleared} @${stage}`);
@@ -441,30 +484,132 @@ test('every old clear count loads on the 36-stage route, with a first-clear or r
   }
 });
 
+test('revision 3 keeps each first attempt and replay checkpoint on the matching revision 4 stage',()=>{
+  // Walk the old segments independently and compare with the last reached point on the live curve.
+  const anchors=[[0,0],[1,1],[4,6],[7,11],[8,14],[9,20],[12,22],[15,24.5],[18,28],[24,38],[30,49],[36,62]];
+  const positions=[0],stages=Array.from({length:MAIN_STAGES+1},(_,i)=>routeAt(i));
+  for(let i=1;i<anchors.length;i++){
+    const [a,x]=anchors[i-1],[b,y]=anchors[i];
+    for(let n=a+1;n<=b;n++)positions.push((x*(b-n)+y*(n-a))/(b-a));
+  }
+  const mapped=positions.map(pos=>stages.findLastIndex(step=>step<=pos+1e-9));
+  for(let cleared=0;cleared<=36;cleared++)for(const stage of [cleared+1,cleared]){
+    if(stage<1||stage>36)continue;
+    const old=createProfile(NOW),label=`rev3 ${cleared} @${stage}`;
+    old.stageRev=3;old.cleared=cleared;old.perfect=Array.from({length:cleared},(_,i)=>i+1);
+    assert.ok(command(old,'begin',{mode:'main',stage},NOW).ok,label);
+    old.active.run=E.serialize(createBattle(old));
+    const moved=parseProfile(JSON.stringify(old)),next=stage>cleared?mapped[cleared]+1:mapped[stage];
+    assert.ok(moved,label);assert.equal(moved.stageRev,4,label);assert.equal(moved.cleared,mapped[cleared],label);
+    assert.equal(Object.hasOwn(moved,'stageGate'),cleared>0,label);assert.equal(moved.stageGate,cleared||undefined,label);assert.equal(stageForUnlocks(moved),cleared,label);
+    assert.equal(moved.stageLegacyCleared,Math.floor(positions[cleared])||undefined,label);
+    assert.deepEqual(moved.perfect,[...new Set(mapped.slice(1,cleared+1))],label);
+    assert.equal(moved.active.stage,next,label);assert.equal(resumeBattle(moved)?.chapter,next-1,label);
+    assert.deepEqual(JSON.parse(moved.active.run),{...JSON.parse(old.active.run),chapter:next-1},label);
+    const notes={};assert.deepEqual(parseProfile(JSON.stringify(moved),notes),moved,label);assert.deepEqual(notes,{},label);
+  }
+});
+
+test('revision 3 honours a farther old receipt and keeps legacy combat and separate battle records',()=>{
+  const old=createProfile(NOW);old.stageRev=3;old.cleared=17;old.stageLegacyCleared=27;old.perfect=[12,16,17];
+  old.results=[17,16].map(stage=>({at:NOW-stage,mode:'main',stage,round:6,reward:stage*20,won:true}));
+  old.results.push({at:NOW-20,mode:'monthly',stage:17,round:3,reward:80,won:false});
+  assert.ok(command(old,'begin',{mode:'main',stage:18},NOW).ok);
+  old.active.legacyMainStage=28;old.active.run=E.serialize(createBattle(old));
+  const moved=parseProfile(old);
+  assert.equal(moved.cleared,10);assert.equal(moved.stageLegacyCleared,27);assert.equal(moved.stageGate,17);
+  assert.deepEqual(moved.perfect,[9]);assert.deepEqual(moved.results,[{...old.results[0],stage:9},{...old.results[1],stage:9},old.results[2]]);
+  assert.equal(moved.active.stage,11);assert.equal(moved.active.legacyMainStage,28);
+  assert.equal(resumeBattle(moved).legacyMainStage,28);assert.equal(resumeBattle(moved).chapter,10);
+  assert.deepEqual(parseProfile(JSON.stringify(moved)),moved);
+});
+
+test('revision 3 preserves seen features and progress beyond its final curve position',()=>{
+  for(const [cleared,steps,id] of [[1,2,'garden'],[5,9,'library']]){
+    const old=createProfile(NOW);old.stageRev=3;old.cleared=cleared;old.stageLegacyCleared=steps;
+    old.ftue.seen=[id];old.ftue.tours=[id];
+    const p=parseProfile(old);assert.deepEqual(p.ftue,old.ftue);assert.ok(featureOpen(p,id));
+  }
+  const veteran=createProfile(NOW);veteran.stageRev=3;veteran.cleared=36;veteran.stageLegacyCleared=108;
+  const p=parseProfile(veteran);assert.equal(p.cleared,MAIN_STAGES);assert.equal(p.stageLegacyCleared,108);
+  assert.equal(p.stageGate,36);assert.deepEqual(parseProfile(JSON.stringify(p)),p);
+});
+
+test('revision 3 accounts retain every earned gate, dispatch, wallet and challenge record',()=>{
+  const features={garden:2,relic:4,library:6,draft:8,dispatch:10,season:12,request:16,monthly:20,event:23};
+  const beds={rose:0,spring:11,seed:22,crit:18,critDamage:18,stardust:27},tiers={easy:3,hard:18,abyss:36};
+  for(const cleared of [3,14,16,18,20,22,23,27,28,36]){
+    const old=createProfile(NOW),slots=[10,14,20,28].filter(n=>n<=cleared).length;
+    old.stageRev=3;old.cleared=cleared;old.dreams=12345;old.dust=6789;old.heroes.star_boy.enhance=4;
+    old.relics.lens.owned=true;old.relics.lens.enhance=2;old.equipped=['lens'];
+    for(const [id,at] of Object.entries(beds))if(at<=cleared)old.beds[id]=3;
+    for(let slot=0;slot<slots;slot++)assert.ok(command(old,'dispatch',{id:old.deck[slot],slot},NOW).ok);
+    old.weekly=calendar(NOW).week;old.weeklyRuns=1;old.weeklyBest={round:8,won:false,tier:'easy',reward:500};
+    const p=parseProfile(old),gate=stageForUnlocks(p);
+    assert.equal(gate,cleared);assert.ok(p.cleared<cleared);
+    for(const [id,at] of Object.entries(features))if(at<=cleared)assert.ok(featureOpen(p,id),id);
+    for(const [id,at] of Object.entries(beds))if(at<=cleared)assert.ok(bedOpen(id,gate),id);
+    assert.ok(openDispatchSlots(p)>=slots);
+    if(cleared>=14){assert.ok(lateOpen(gate));assert.ok(LATE_COMPANIONS.every(id=>draftEligible(p,id)));}
+    for(const [tier,at] of Object.entries(tiers)){
+      assert.equal(gate>=TIERS[tier].unlock,cleared>=at,tier);
+      assert.equal(command(structuredClone(p),'begin',{mode:'monthly',tier},NOW).ok,cleared>=at,tier);
+    }
+    assert.deepEqual(p,{...old,stageRev:4,cleared:p.cleared,stageGate:cleared,stageLegacyCleared:p.stageLegacyCleared});
+    assert.deepEqual(parseProfile(JSON.stringify(p)),p);
+  }
+});
+
+test('a migrated challenge keeps its checkpoint above the new main limit without allowing a main skip',()=>{
+  const old=createProfile(NOW);old.stageRev=3;old.cleared=18;
+  assert.ok(command(old,'begin',{mode:'monthly',tier:'hard',stage:19},NOW).ok);
+  old.active.run=E.serialize(createBattle(old));
+  const p=parseProfile(old);assert.equal(p.cleared,10);
+  // The waiting boss was stored before the old one-fifth scale; everything else of the fight is untouched.
+  const before=JSON.parse(old.active.run),after=JSON.parse(p.active.run);
+  assert.deepEqual(after.queue,before.queue.map(e=>({...e,hp:Math.round(e.hp*.2)})));
+  assert.deepEqual({...after,queue:null},{...before,queue:null});assert.deepEqual({...p.active,run:null},{...old.active,run:null});
+  assert.equal(resumeBattle(p).chapter,18);
+  p.active=null;assert.equal(command(p,'begin',{mode:'main',stage:19},NOW).ok,false);
+});
+
+test('stageGate is bounded, stays fixed across later clears and commits with the command',()=>{
+  const old=createProfile(NOW);assert.ok(!Object.hasOwn(old,'stageGate'));
+  old.stageRev=3;old.cleared=1;
+  const storage=memory(old),s=new ProfileStore(storage,NOW);
+  for(const gate of [0,-1,1.5,MAIN_STAGES+1,'3',null]){
+    const bad={...s.value,stageGate:gate};assert.equal(validateProfile(bad),false);assert.equal(parseProfile(bad),null);
+  }
+  call(s,'begin',{mode:'main',stage:2});assert.equal(JSON.parse(storage.getItem()).stageRev,4);
+  call(s,'settle',{token:s.value.active.token,round:6,won:true});
+  assert.equal(s.value.stageGate,1);assert.equal(stageForUnlocks(s.value),2);
+  assert.deepEqual(parseProfile(storage.getItem()),s.value);
+});
+
 test('compression keeps a saved first-clear fight including future waves and settles it on the new next stage',()=>{
   const old=createProfile(NOW);old.stageRev=1;old.cleared=35;old.perfect=[1,2,34,35];old.beds.crit=3;
   old.results=[{at:NOW,mode:'main',stage:35,round:6,reward:1150,won:true},{at:NOW,mode:'monthly',stage:35,round:4,reward:500,won:false}];
   assert.ok(command(old,'begin',{mode:'main',stage:36},NOW).ok);
-  const started=E.newRun({deck:old.deck,chapter:22,legacyMainStage:36,seed:old.active.seed,meta:old.active.snapshot.meta,crit:old.active.snapshot.crit});
+  const started=E.newRun({deck:old.deck,chapter:13,legacyMainStage:36,seed:old.active.seed,meta:old.active.snapshot.meta,crit:old.active.snapshot.crit});
   E.step(started,.1);started.spawnIn=0;E.step(started,.05);
   const checkpoint=JSON.parse(E.serialize(started));checkpoint.chapter=35;delete checkpoint.legacyMainStage;
   old.active.run=JSON.stringify(checkpoint);
   const s=storeFor(old),moved=s.value;
   assert.equal(s.broken,false);assert.equal(s.restarted,false);
-  assert.equal(moved.cleared,22);assert.deepEqual(moved.perfect,[1,21,22]);assert.equal(moved.beds.crit,3);
-  assert.deepEqual(moved.results.map(r=>r.stage),[22,35]);
-  assert.equal(moved.active.stage,23,'the old first clear maps to the first uncleared new stage');
-  const resumed=resumeBattle(moved);assert.equal(resumed.chapter,22);assert.equal(resumed.legacyMainStage,36);
+  assert.equal(moved.cleared,13);assert.deepEqual(moved.perfect,[1,13]);assert.equal(moved.beds.crit,3);
+  assert.deepEqual(moved.results.map(r=>r.stage),[13,35]);
+  assert.equal(moved.active.stage,14,'the old first clear maps to the first uncleared new stage');
+  const resumed=resumeBattle(moved);assert.equal(resumed.chapter,13);assert.equal(resumed.legacyMainStage,36);
   assert.deepEqual(resumed.enemies,started.enemies);assert.deepEqual(resumed.queue,started.queue);assert.deepEqual(resumed.board,started.board);
   assert.equal(battleChapter(resumed).bosses[0],'astea','the old fight keeps the boss of old stage 36');assert.equal(battleChapter(resumed).part,1);
   resumed.phase='intermission';resumed.breakTime=0;resumed.enemies=[];resumed.queue=[];E.step(resumed,.05);
-  assert.deepEqual(resumed.queue,E.wavePlan(2,22,'main','easy',36).sequence);
-  assert.notDeepEqual(resumed.queue,E.wavePlan(2,22).sequence);
+  assert.deepEqual(resumed.queue,E.wavePlan(2,13,'main','easy',36).sequence);
+  assert.notDeepEqual(resumed.queue,E.wavePlan(2,13).sequence);
   assert.ok(s.saveRun(E.serialize(resumed)));assert.deepEqual(parseProfile(s.raw),s.value);
   const token=s.value.active.token,r=call(s,'settle',{token,round:6,won:true,perfect:true});
-  assert.equal(r.clearReward,stageReward(23));assert.equal(r.partOpened,false);assert.equal(s.value.cleared,23);assert.equal(s.value.results[0].stage,23);
+  assert.equal(r.clearReward,stageReward(14));assert.equal(r.partOpened,false);assert.equal(s.value.cleared,14);assert.equal(s.value.results[0].stage,14);
   assert.equal(s.transact('settle',{token,round:6,won:true},NOW).ok,false);
-  call(s,'begin',{mode:'main',stage:22});
+  call(s,'begin',{mode:'main',stage:13});
   const replay=call(s,'settle',{token:s.value.active.token,round:6,won:true,perfect:true});
   assert.equal(replay.reward,0);assert.equal(replay.firstPerfect,false);assert.equal(replay.partOpened,false);
 });
@@ -474,7 +619,7 @@ test('compression keeps in-flight dispatches, eligible draft pools and historica
   assert.ok(command(old,'dispatch',{slot:2,id:old.deck[0]},NOW).ok);
   assert.ok(command(old,'begin',{mode:'weekly',tier:'easy'},NOW).ok);
   assert.ok(old.active.draftPool.includes('behemoth'));
-  const s=storeFor(old);assert.equal(s.broken,false);assert.equal(s.value.cleared,17);
+  const s=storeFor(old);assert.equal(s.broken,false);assert.equal(s.value.cleared,10);
   assert.deepEqual(s.value.active.draftPool,old.active.draftPool);assert.deepEqual(s.value.dispatches,old.dispatches);
   const paid=call(s,'claimDispatch',{slot:2},NOW+HOUR);assert.equal(paid.reward,old.dispatches[0].reward);
   assert.equal(s.transact('claimDispatch',{slot:2},NOW+HOUR).ok,false);
@@ -501,7 +646,7 @@ test('perfect clears pay 100 dreams once on main stages',()=>{
   assert.equal(s.value.dreams,start+260);assert.deepEqual(s.value.perfect,[1]);
   call(s,'begin',{mode:'main',stage:2});
   const plain=call(s,'settle',{token:s.value.active.token,round:6,won:true,perfect:false});
-  assert.equal(plain.reward,stageReward(2));assert.equal(plain.clearReward,stageReward(2));assert.equal(stageReward(2),267,'stage 2 covers 5/3 old steps');assert.equal(plain.perfect,false);
+  assert.equal(plain.reward,stageReward(2));assert.equal(plain.clearReward,stageReward(2));assert.equal(stageReward(2),Math.round(160*(routeAt(2)-routeAt(1))),'stage 2 covers 2.5 old steps');assert.equal(plain.perfect,false);
   assert.deepEqual(s.value.perfect,[1]);assert.equal(s.value.results[0].perfect,undefined);
   call(s,'begin',{mode:'main',stage:3});
   const both=call(s,'settle',{token:s.value.active.token,round:6,won:true,perfect:true});
@@ -565,7 +710,7 @@ test('the trial-day tool resets dailies and greeting while leaving the sprout bo
 });
 
 test('a three-wave main loss pays scaled dust and three points of battle bond',()=>{
-  const p=createProfile(NOW),level=5,stage=8;p.cleared=stage-1;const s=storeFor(p);
+  const p=createProfile(NOW),stage=8,level=levelOf(stage);p.cleared=stage-1;const s=storeFor(p);
   call(s,'begin',{mode:'main',stage});const lost=call(s,'settle',{token:s.value.active.token,round:3,won:false});
   assert.equal(lost.dust,Math.round((60+16*level)*3/12));assert.equal(s.value.dust,p.dust+lost.dust);
   assert.deepEqual(lost.bond,p.deck.map(id=>({id,points:3,hearts:0,opened:false})));assert.ok(p.deck.every(id=>s.value.heroes[id].bondXp===3));
@@ -592,7 +737,7 @@ test('main wins light stars from the library unlock and release paintings at eac
   for(const c of CONSTELLATIONS)for(let stars=1;stars<=c.stars.length;stars++){
     const completed=stars===c.stars.length?c.id:null,r=settle(true,6);
     assert.deepEqual(r.star,{constellation:c.id,stars,of:c.stars.length,completed});
-    assert.equal(r.dust,first?stageDust(6,true,true):60);assert.equal(r.clearReward,first?stageReward(6):0);first=false;
+    assert.equal(r.dust,first?stageDust(6,true,true):60+16*levelOf(6));assert.equal(r.clearReward,first?stageReward(6):0);first=false;
     assert.equal(s.value.study.library.stars,completed?0:stars);
     if(completed)assert.equal(s.value.study.library.unlocked.at(-1),c.id);
   }
@@ -740,4 +885,15 @@ test('formation presets: old saves have none, three slots store owned teams and 
   const broken=structuredClone(p);broken.presets[2]={deck:deck.slice(1),relics:[]};assert.equal(validateProfile(broken),false);
   const extra=structuredClone(p);extra.presets.push(null);assert.equal(validateProfile(extra),false);
   const roundTrip=parseProfile(JSON.stringify(p));assert.deepEqual(roundTrip.presets,p.presets);
+});
+
+test('gates a revision 3 account had through older steps stay open as well',()=>{
+  // The live revision 3 rule: the clear count or the rounded stage of the older steps, whichever is further.
+  const route=[[0,0],[1,1],[4,6],[7,11],[8,14],[9,20],[12,22],[15,24.5],[18,28],[24,38],[30,49],[36,62]];
+  const stageOf=step=>{if(step<=0)return 0;for(let i=1;i<route.length;i++){const [b,y]=route[i],[a,x]=route[i-1];if(step<=y)return a+(b-a)*(step-x)/(y-x);}return 36;};
+  for(let legacy=1;legacy<=108;legacy++){
+    const cleared=Math.floor(stageOf(legacy)+1e-9),before=Math.max(cleared,Math.round(stageOf(legacy)));if(!cleared)continue;
+    const p=createProfile(NOW);p.stageRev=3;p.cleared=cleared;p.stageLegacyCleared=legacy;
+    const moved=parseProfile(JSON.stringify(p));assert.ok(moved,'legacy '+legacy);assert.ok(stageForUnlocks(moved)>=before,`legacy ${legacy}: ${stageForUnlocks(moved)} < ${before}`);
+  }
 });

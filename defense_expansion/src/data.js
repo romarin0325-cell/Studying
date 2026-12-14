@@ -43,7 +43,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 7배(코어 생명력이 절반 미만이면 14배) 피해를 주고 7초간 화상을 부여합니다."
     },
     "heightGroup": "tall",
-    "role": "선봉 · 회전 베기",
+    "role": "코어 수비",
     "shape": "pulse",
     "range": 250,
     "radius": 250
@@ -80,7 +80,7 @@ export const HEROES = [
       "text": "10초간 모든 동료가 기본 공격 시 공격력 65%의 추가 공격을 1회 더 가합니다."
     },
     "heightGroup": "medium",
-    "role": "합성 · 관통 별",
+    "role": "만능 합성",
     "shape": "beam",
     "range": 440,
     "radius": 24
@@ -114,10 +114,10 @@ export const HEROES = [
       "name": "루나블레이드",
       "cost": 80,
       "type": "execute",
-      "text": "보스를 우선으로 최대 5명의 적에게 공격력 16배(체력이 40% 이하인 적은 30배) 피해를 줍니다. 적을 처치할 때마다 다음 적에게 최대 5회까지 연쇄됩니다."
+      "text": "보스를 우선으로 최대 5명의 적에게 공격력 16배(체력이 40% 이하인 적은 30배) 피해를 줍니다. 적을 처치할 때마다 다음 적을 이어서 공격합니다(최대 5회)."
     },
     "heightGroup": "medium",
-    "role": "보스 처형 · 단일",
+    "role": "보스 특화",
     "shape": "single",
     "range": 340,
     "radius": 0,
@@ -155,7 +155,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 3배 피해를 줍니다. 10초간 진짜 신데렐라의 공격 속도가 50% 증가하고, 4번째 기본 공격마다 자정의 종을 울립니다."
     },
     "heightGroup": "medium",
-    "role": "자정의 종 · 보스 저격",
+    "role": "보스 특화",
     "shape": "single",
     "range": 480,
     "radius": 0
@@ -192,7 +192,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 3배 피해를 주고 2초간 빙결시키며, 6초간 50% 감속시킵니다."
     },
     "heightGroup": "short",
-    "role": "감속 · 작은 폭발",
+    "role": "감속 부여",
     "shape": "splash",
     "range": 450,
     "radius": 48
@@ -229,7 +229,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 4배(기절·빙결 상태인 적은 12배) 피해를 주고, 4초간 50% 감속시킵니다."
     },
     "heightGroup": "medium",
-    "role": "빙결 연계 · 포격",
+    "role": "감속 연계",
     "shape": "splash",
     "range": 560,
     "radius": 100
@@ -257,7 +257,7 @@ export const HEROES = [
     "attack": "blade",
     "trait": {
       "type": "rabbit",
-      "text": "기본 공격이 적을 맞힌 뒤 근처 적 1명에게 65% 피해로 튑니다. 전장에 다른 토끼 동료(눈토끼·은토끼)가 있으면 종류당 자신의 공격 속도가 20% 증가합니다."
+      "text": "기본 공격이 적을 맞힌 뒤 근처 적 1명에게 연쇄되어 65% 피해를 줍니다. 전장에 다른 토끼 동료(눈토끼·은토끼)가 있으면 종류당 자신의 공격 속도가 20% 증가합니다."
     },
     "skill": {
       "name": "달그림자 도약",
@@ -266,8 +266,8 @@ export const HEROES = [
       "text": "가장 앞선 적부터 최대 9명(전장의 눈토끼·은토끼 종류당 +2명)에게 공격력 9배 피해를 줍니다."
     },
     "heightGroup": "short",
-    "role": "토끼 연계 · 도탄",
-    "shape": "bounce",
+    "role": "토끼 편성",
+    "shape": "chain",
     "range": 390,
     "radius": 135
   },
@@ -303,7 +303,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 2.4배 피해를 주고 밀쳐내며 1.5초간 기절시킵니다. 코어 근처(경로 마지막 1/3)의 적은 2배 거리만큼 밀려나며 3초간 기절합니다."
     },
     "heightGroup": "short",
-    "role": "근접 방벽 · 타일 충격",
+    "role": "기절 부여",
     "shape": "pulse",
     "range": 230,
     "radius": 230
@@ -331,7 +331,7 @@ export const HEROES = [
     "attack": "wind",
     "trait": {
       "type": "gust",
-      "text": "기본 공격이 일직선으로 관통한 뒤 주위 적 1명에게 65% 피해로 튑니다. 기본 공격에 맞은 일반 적은 1% 확률로 즉사합니다."
+      "text": "기본 공격이 일직선으로 관통한 뒤 근처 적 1명에게 연쇄되어 65% 피해를 줍니다. 기본 공격에 맞은 일반 적은 1% 확률로 즉사합니다."
     },
     "skill": {
       "name": "태풍의 눈",
@@ -340,7 +340,7 @@ export const HEROES = [
       "text": "적 전체를 앞쪽으로 끌어당겨 공격력 5배 피해를 주고, 1.5초간 기절시키며 4초간 60% 감속시킵니다."
     },
     "heightGroup": "tall",
-    "role": "관통 · 바람길",
+    "role": "즉사 공격",
     "shape": "beam",
     "range": 560,
     "radius": 42
@@ -368,7 +368,7 @@ export const HEROES = [
     "attack": "lightning",
     "trait": {
       "type": "chain",
-      "text": "기본 공격이 가까운 적 2명에게 연쇄되어 65% 피해를 줍니다. 상하좌우로 연결된 번개의현자 수에 따라 공격력과 연쇄 성능이 증가합니다(공격력: 2기 +20%, 3기 +40%, 4기 +60%, 5기 이상 +80%)."
+      "text": "기본 공격이 적을 맞힌 뒤 근처 적 2명에게 연쇄되어 65% 피해를 줍니다. 상하좌우로 연결된 번개의현자 수에 따라 공격력과 연쇄 성능이 증가합니다(공격력: 2기 +20%, 3기 +40%, 4기 +60%, 5기 이상 +80%)."
     },
     "skill": {
       "name": "천둥의 연쇄",
@@ -377,7 +377,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 8배 피해를 주고 1.2초간 기절시킵니다."
     },
     "heightGroup": "tall",
-    "role": "연쇄 · 번개",
+    "role": "인접 배치",
     "shape": "chain",
     "range": 470,
     "radius": 190
@@ -414,7 +414,7 @@ export const HEROES = [
       "text": "적이 가장 밀집한 반경 180 범위에 공격력 14배 피해를 주고 7초간 화상을 부여합니다."
     },
     "heightGroup": "tall",
-    "role": "화상 연계 · 폭격",
+    "role": "화상 연계",
     "shape": "splash",
     "range": 590,
     "radius": 88
@@ -451,7 +451,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 4배(화상 상태인 적은 10배) 피해를 주고 7초간 화상을 부여합니다."
     },
     "heightGroup": "tall",
-    "role": "지속 피해 · 불바닥",
+    "role": "화상 부여",
     "shape": "zone",
     "range": 430,
     "radius": 64
@@ -488,7 +488,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 3배 피해를 주고 12초간 중독 8중첩을 부여합니다. 이미 중독 20중첩 이상인 적에게는 기존 중독의 남은 피해 30%를 즉시 추가로 줍니다."
     },
     "heightGroup": "medium",
-    "role": "중독 · 포자밭",
+    "role": "중독 부여",
     "shape": "zone",
     "range": 370,
     "radius": 66
@@ -525,7 +525,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 3배 피해를 주고, 10초간 노출(받는 피해 +35%)을 부여합니다."
     },
     "heightGroup": "medium",
-    "role": "보스 약화 · 저격",
+    "role": "노출 부여",
     "shape": "single",
     "range": 900,
     "radius": 0,
@@ -563,7 +563,7 @@ export const HEROES = [
       "text": "10초간 모든 동료의 공격 속도가 35% 증가합니다."
     },
     "heightGroup": "medium",
-    "role": "인접 지원 · 물결",
+    "role": "공속 지원",
     "shape": "splash",
     "range": 400,
     "radius": 58
@@ -600,7 +600,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 4배 피해를 주고 밀쳐내며, 6초간 노출(받는 피해 +25%)과 12초간 중독 4중첩을 부여합니다."
     },
     "heightGroup": "short",
-    "role": "견제 · 악몽 덫",
+    "role": "감속 부여",
     "shape": "zone",
     "range": 460,
     "radius": 60
@@ -637,7 +637,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 4배 피해를 주고 즉시 20G를 획득합니다. 이번 웨이브 종료 시 기본 웨이브 골드의 50%를 추가로 획득합니다(웨이브당 1회)."
     },
     "heightGroup": "medium",
-    "role": "배당 경제 · 장미",
+    "role": "골드 획득",
     "shape": "single",
     "range": 440,
     "radius": 0
@@ -674,7 +674,7 @@ export const HEROES = [
       "text": "적 전체를 앞쪽으로 끌어당겨 공격력 8배 피해를 주고 4초간 60% 감속시킵니다. 대상의 성광을 모두 소모하여 1중첩당 피해가 100%씩 증가합니다(3중첩 시 32배)."
     },
     "heightGroup": "medium",
-    "role": "성광 수확 · 중력장",
+    "role": "성광 연계",
     "shape": "zone",
     "range": 550,
     "radius": 98
@@ -711,7 +711,7 @@ export const HEROES = [
       "text": "10초간 모든 동료의 공격 속도가 20% 증가하며, 기본 공격 시 6초간 성광 1중첩을 부여합니다."
     },
     "heightGroup": "short",
-    "role": "성광 부여 · 관통광",
+    "role": "성광 부여",
     "shape": "beam",
     "range": 500,
     "radius": 22
@@ -748,7 +748,7 @@ export const HEROES = [
       "text": "10초간 모든 동료의 공격력이 40% 증가합니다."
     },
     "heightGroup": "tall",
-    "role": "인접 지원 · 십자화염",
+    "role": "공격 지원",
     "shape": "cross",
     "range": 620,
     "radius": 55
@@ -785,7 +785,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 3배 피해를 주고, 6초 동안 이동하는 거리만큼 되돌리며 2초간 기절시킵니다."
     },
     "heightGroup": "medium",
-    "role": "시간 제어 · 시계장",
+    "role": "감속 부여",
     "shape": "zone",
     "range": 490,
     "radius": 72
@@ -823,7 +823,7 @@ export const HEROES = [
       "text": "40G를 소모해 적 전체에게 공격력 7배 피해를 줍니다. 소모 후 남은 골드 40G당 피해가 +1배씩 증가합니다(최대 +5배)."
     },
     "heightGroup": "medium",
-    "role": "합성 경제 · 관통검",
+    "role": "골드 획득",
     "shape": "beam",
     "range": 450,
     "radius": 22
@@ -860,7 +860,7 @@ export const HEROES = [
       "text": "편성된 동료 중 무작위 1명을 전장에 1성으로 소환하고, 6초간 모든 동료의 공격 속도가 20% 증가합니다."
     },
     "heightGroup": "medium",
-    "role": "선물 · 포격",
+    "role": "동료 소환",
     "shape": "splash",
     "range": 510,
     "radius": 56
@@ -897,7 +897,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 5배 피해를 주고 모든 동료의 기절·저주·침묵을 해제하며, 10초간 모든 동료의 공격력이 50% 증가합니다."
     },
     "heightGroup": "medium",
-    "role": "성광 연계 · 빛의 파동",
+    "role": "성광 연계",
     "shape": "splash",
     "range": 510,
     "radius": 60
@@ -934,7 +934,7 @@ export const HEROES = [
       "text": "보유한 별빛을 모두 소모해 체력이 가장 높은 적에게 소모한 별빛 1당 공격력 0.5배 피해를 줍니다(별빛 60 소모 시 30배, 120 소모 시 60배)."
     },
     "heightGroup": "medium",
-    "role": "강적 추적 · 유성탄",
+    "role": "보스 특화",
     "shape": "single",
     "range": 650,
     "radius": 0
@@ -971,7 +971,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 4배 피해를 주고, 10초간 전장의 시간의마술사가 트라우마로 변신하여 공격력이 150%, 공격 속도가 35% 증가합니다."
     },
     "heightGroup": "medium",
-    "role": "시간 연계 · 관통침",
+    "role": "추가 공격",
     "shape": "beam",
     "range": 520,
     "radius": 28
@@ -1008,7 +1008,7 @@ export const HEROES = [
       "text": "체력이 가장 높은 적에게 공격력 24배(화상 또는 성광 3중첩 상태인 적은 48배) 피해를 줍니다."
     },
     "heightGroup": "tall",
-    "role": "강적 결전 · 검광",
+    "role": "보스 특화",
     "shape": "single",
     "range": 590,
     "radius": 0,
@@ -1046,7 +1046,7 @@ export const HEROES = [
       "text": "6초간 겨울을 내려 적 전체에게 공격력 9배 피해를 주고, 50% 감속과 노출(받는 피해 +15%)을 부여합니다. 겨울 동안 적이 처치되면 주변 일반 적을 0.8초간 빙결시킵니다."
     },
     "heightGroup": "tall",
-    "role": "냉기 확산 · 얼음창",
+    "role": "빙결 부여",
     "shape": "beam",
     "range": 550,
     "radius": 32
@@ -1083,7 +1083,7 @@ export const HEROES = [
       "text": "10초간 모든 동료의 공격력과 공격 속도가 25% 증가합니다."
     },
     "heightGroup": "short",
-    "role": "다양성 지원 · 조화",
+    "role": "종합 지원",
     "shape": "single",
     "range": 460,
     "radius": 0
@@ -1120,7 +1120,7 @@ export const HEROES = [
       "text": "체력이 가장 높은 적에게 5초간 거울을 걸고, 종료 시 공격력 12배 피해와 거울 지속 중 대상이 받은 피해의 50%를 추가로 줍니다."
     },
     "heightGroup": "medium",
-    "role": "지연 반사 · 환영탄",
+    "role": "보스 특화",
     "shape": "single",
     "range": 540,
     "radius": 0
@@ -1157,7 +1157,7 @@ export const HEROES = [
       "text": "무작위 적과 그 주변에 0.5초 간격으로 3회에 걸쳐 각 공격력 6배 피해를 줍니다."
     },
     "heightGroup": "tall",
-    "role": "오라 증폭 · 대지분쇄",
+    "role": "지원 2배",
     "shape": "pulse",
     "range": 210,
     "radius": 210
@@ -1194,7 +1194,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 10배 피해를 주고, 모든 동료를 2초간 기절시킵니다."
     },
     "heightGroup": "tall",
-    "role": "노멀 편성 · 단일",
+    "role": "커먼 편성",
     "shape": "single",
     "range": 560,
     "radius": 0
@@ -1231,7 +1231,7 @@ export const HEROES = [
       "text": "경로 위 무작위 위치에 사과 폭탄을 설치하고(최대 5개), 시전한 토피애플이 3초간 기절합니다. 적이 접근하면 폭탄이 폭발하여 반경 200 범위에 공격력 18배 피해를 줍니다."
     },
     "heightGroup": "medium",
-    "role": "저축 폭탄 · 관통",
+    "role": "폭탄 설치",
     "shape": "beam",
     "range": 520,
     "radius": 24
@@ -1268,7 +1268,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 3배 피해를 주고 현재와 다른 무작위 색으로 변경합니다. 5가지 색을 모두 거치면 '카오스 룰렛'(별빛 100)으로 강화되어 적 전체에게 공격력 6배 피해를 주고, 이후 기본 공격 시 5가지 디버프를 모두 부여합니다."
     },
     "heightGroup": "medium",
-    "role": "상태 부여 · 범위",
+    "role": "디버프 부여",
     "shape": "splash",
     "range": 430,
     "radius": 56
@@ -1305,7 +1305,7 @@ export const HEROES = [
       "text": "보유한 햇빛을 모두 소모해 적 전체에게 공격력 2배 피해를 주며, 소모한 햇빛 1중첩당 피해가 +4배씩 증가합니다(3중첩 소모 시 14배)."
     },
     "heightGroup": "medium",
-    "role": "햇빛 저축 · 단일",
+    "role": "충전 화력",
     "shape": "single",
     "range": 500,
     "radius": 0
@@ -1342,7 +1342,7 @@ export const HEROES = [
       "text": "적 전체의 모든 디버프를 해제하고 공격력 9배 피해를 줍니다."
     },
     "heightGroup": "short",
-    "role": "디버프 무효 · 범위",
+    "role": "저주 면역",
     "shape": "splash",
     "range": 480,
     "radius": 70
@@ -1379,7 +1379,7 @@ export const HEROES = [
       "text": "모든 동료의 기절·저주·침묵을 해제하고, 4초간 무적(기절·저주·침묵·소멸 면역) 상태로 만듭니다."
     },
     "heightGroup": "medium",
-    "role": "보호 · 장판",
+    "role": "아군 보호",
     "shape": "zone",
     "range": 460,
     "radius": 60
@@ -1416,7 +1416,7 @@ export const HEROES = [
       "text": "가장 성급이 낮은 다른 동료 1명을 소멸시키고(무적 상태면 소멸하지 않음), 적이 가장 밀집한 반경 180 범위에 공격력 22배 피해를 줍니다."
     },
     "heightGroup": "medium",
-    "role": "화상 · 범위",
+    "role": "화상 부여",
     "shape": "splash",
     "range": 470,
     "radius": 64
@@ -1453,7 +1453,7 @@ export const HEROES = [
       "text": "적 전체에게 공격력 3배 피해를 주고 12초간 중독 3중첩을 부여하며, 10초간 적이 받는 화상·중독 피해가 2배가 됩니다."
     },
     "heightGroup": "medium",
-    "role": "지속 피해 · 단일",
+    "role": "지속 피해",
     "shape": "single",
     "range": 520,
     "radius": 0
@@ -1594,7 +1594,7 @@ export const ARTIFACTS = [
   {
     "id": "prism",
     "name": "천 갈래 프리즘",
-    "text": "번개의현자·밤토끼·폭풍의현자의 공격이 다른 적에게 튈 때, 튄 공격의 피해가 100% 늘어납니다.",
+    "text": "밤토끼·번개의현자·폭풍의현자·구미호·수정의무희의 기본 공격이 다른 적에게 연쇄될 때, 연쇄 피해가 100% 늘어납니다.",
     "scale": ["100%"],
     "icon": 13,
     "atlas": "relics-v2",
@@ -1813,27 +1813,27 @@ export const BOSSES = {
     "name": "인조마신",
     "color": "#8ee8ee",
     "pattern": "seal",
-    "warning": "기절 · 빛나는 한 행 2.4초",
+    "warning": "빛나는 한 행 2.4초 기절",
     "exposeScale": 2,
     "aura": 180,
     "auraImmuneControl": "stun",
-    "trait": "행 기절 · 보스 주변 기절 무효 · 노출 2배",
+    "trait": "한 행 기절 · 보스 주변 기절 무효 · 노출 효과 2배",
     "frame": 0
   },
   "love_iris": {
     "name": "아이리스",
     "color": "#f7b6d4",
     "pattern": "starlust",
-    "warning": "사랑의 시험 · 별빛이 가득 차 있으면 별빛 −60",
-    "trait": "가득 찬 별빛 강탈",
+    "warning": "사랑의 시험 · 별빛이 가득 차 있으면 60 강탈",
+    "trait": "별빛이 가득 차 있으면 60 강탈",
     "frame": 1
   },
   "curse_iris": {
     "name": "저주받은 아이리스",
     "color": "#bc8be0",
     "pattern": "curse",
-    "warning": "저주 · 동료 한 명이 해제될 때까지 행동하지 못합니다",
-    "trait": "예고 없는 저주 2회 · 합성·회수·자스민으로 해제",
+    "warning": "저주 · 무작위 동료 한 명",
+    "trait": "무작위 동료 한 명에게 저주",
     "frame": 2
   },
   "flora": {
@@ -1844,7 +1844,7 @@ export const BOSSES = {
     "immune": "poison",
     "dotScale": {"burn":2},
     "aura": 180,
-    "trait": "보스 주변 중독 무효 · 화상 피해 2배",
+    "trait": "한 칸 기절 · 보스 주변 중독 무효 · 화상 피해 2배",
     "frame": 3
   },
   "poseidon": {
@@ -1855,25 +1855,25 @@ export const BOSSES = {
     "immune": "burn",
     "dotScale": {"poison":2},
     "aura": 180,
-    "trait": "보스 주변 화상 무효 · 중독 피해 2배",
+    "trait": "한 칸 기절 · 보스 주변 화상 무효 · 중독 피해 2배",
     "frame": 4
   },
   "beelzebub": {
     "name": "벨제뷔트",
     "color": "#dfa590",
     "pattern": ["warp","seal"],
-    "warning": "공간 붕괴 · 감속·기절·빙결이 아닌 적이 앞으로 순간이동",
-    "warnings": {"warp":"공간 붕괴 · 감속·기절·빙결이 아닌 적이 앞으로 순간이동","seal":"붕괴의 문장 · 빛나는 한 행 2.4초 기절"},
-    "trait": "제어되지 않은 적을 앞당김 · 행 기절",
+    "warning": "공간 붕괴 · 적이 앞으로 순간이동 (감속·기절·빙결 중이면 제외)",
+    "warnings": {"warp":"공간 붕괴 · 적이 앞으로 순간이동 (감속·기절·빙결 중이면 제외)","seal":"붕괴의 문장 · 빛나는 한 행 2.4초 기절"},
+    "trait": "한 행 기절 · 적을 앞으로 순간이동 (감속·기절·빙결 중이면 제외)",
     "frame": 5
   },
   "thor": {
     "name": "토르",
     "color": "#a9dcff",
     "pattern": "storm",
-    "warning": "신벌의 낙뢰 · 빛나는 3칸에서 이동하세요",
-    "judgement": "천둥 기둥 · 빛나는 세로 3줄이 3초 기절합니다. 토르를 기절시키면 취소됩니다",
-    "trait": "낙뢰 3칸 · 길 중간에서 세로 3줄 기절 1회 · 기절로 취소",
+    "warning": "신벌의 낙뢰 · 빛나는 3칸 기절, 별빛 감소",
+    "judgement": "천둥 기둥 · 빛나는 세로 3줄 3초 기절 (토르를 기절시키면 취소)",
+    "trait": "3칸 기절, 별빛 감소 · 길 중간에서 세로 3줄 기절 (토르를 기절시키면 취소)",
     "atlas": "bosses-expansion",
     "frame": 0
   },
@@ -1881,8 +1881,8 @@ export const BOSSES = {
     "name": "아레스",
     "color": "#ffa88b",
     "pattern": "shuffle",
-    "warning": "투신의 난무 · 2.6초 뒤 모든 동료의 자리가 뒤섞입니다",
-    "trait": "전체 재배치",
+    "warning": "투신의 난무 · 모든 동료의 자리 뒤섞기",
+    "trait": "모든 동료의 자리 뒤섞기",
     "atlas": "bosses-expansion",
     "frame": 1
   },
@@ -1890,10 +1890,10 @@ export const BOSSES = {
     "name": "아스테아",
     "color": "#e8d3ff",
     "pattern": "judgement",
-    "warning": "천벌 · 빛나는 칸의 동료가 사라집니다. 옮기세요",
+    "warning": "천벌 · 빛나는 칸의 동료 소멸",
     "basicScale": 0.5,
     "deathWard": 180,
-    "trait": "일반 공격·장판 피해 절반 · 보스 주변 즉사 면역 · 예고된 칸에 천벌",
+    "trait": "한 칸의 동료 소멸 · 일반 공격·장판 피해 절반 · 보스 주변 즉사 무효",
     "atlas": "bosses-expansion",
     "frame": 2
   }

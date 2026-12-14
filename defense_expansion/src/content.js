@@ -82,6 +82,7 @@ export const LATE_COMPANIONS=Object.freeze(['behemoth','underdog','toffee_apple'
 // unlock is a stage; hard and abyss open at levels 36 and 72 of the original curve.
 // from/to are levels of the original curve (levelOf) at the first and last wave. challengeBase bends
 // that climb forward, and `late` is the extra health at the last wave (not a wave-17 cliff).
+// `rush` is the first boss's health in the boss rush (engine.js rushHealth).
 // A full clear is meant to be a stretch near the next tier's unlock. Rewards scale with `reward`.
 // See docs/archive/2026-10-28-CHALLENGE_RETUNE.md.
 export const CHALLENGE_WAVES=18;
@@ -89,9 +90,9 @@ export const TIERS=Object.freeze({
   // lateAt parks the late add-on on the last waves. weeklyLate (see wavePlan) raises every
   // weekly enemy the same way, so a full clear stays a stretch after the board has snowballed.
   // It is small enough that hard stays above easy without a weeklyLate of its own.
-  easy:{name:'쉬움',unlock:3,from:12,to:42,late:1,lateAt:6,boss:1.05,weeklyLate:.4,monthly:.363,reward:1.3},
-  hard:{name:'어려움',unlock:levelStage(36),from:40,to:70,late:.9,boss:1.15,monthly:.363,reward:2.3},
-  abyss:{name:'심연',unlock:levelStage(72),from:68,to:88,late:1,boss:1.25,monthly:.4235,reward:3.4},
+  easy:{name:'쉬움',unlock:3,from:12,to:42,late:1,lateAt:6,boss:1.05,weeklyLate:.4,rush:7000,reward:1.3},
+  hard:{name:'어려움',unlock:levelStage(36),from:40,to:70,late:.9,boss:1.15,rush:15000,reward:2.3},
+  abyss:{name:'심연',unlock:levelStage(72),from:68,to:88,late:1,boss:1.25,rush:21000,reward:3.4},
 });
 export const TIER_IDS=Object.keys(TIERS);
 export const VERSION=source.VERSION,GRID=source.GRID,MAX_RANK=source.MAX_RANK;

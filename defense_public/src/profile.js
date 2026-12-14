@@ -6,9 +6,11 @@ import {HERO,HEROES,ARTIFACT,ARTIFACTS,DEFAULT_DECK,TUNING,TIERS,TIER_IDS,CHALLE
 import {lateOpen,heroPool,calendar,duplicateCost,relicCost,collectionBonus,bedCost,bedOpen,BED_IDS,openDispatchSlots,dispatchReward,dispatchDust,combatPower,stageReward,stageDust,PERFECT_REWARD,idleReward,drawCharacter,drawRelic,HOUR} from './economy.js';
 import {resumeBattle,battleMeta,captureBattle} from './battle.js';
 import {validRecord,betterRecord,betterMonth,currentRecord,monthlyReward,weeklyReward,WEEKLY_ENTRIES,monthlyPaid,monthlyDue} from './monthly.js';
+import {RANK_REV,cleanRankId,cleanRankKey,cleanBoardScore} from './ranking-schema.js';
 import {TEAM_SIZE,SAVE_KEY,UNLOCKED,SOLO} from './team-config.js';
 import {unlockProfile,topUpUnlocked,testGrant} from './test-unlock.js';
 import {MEMORIAL_STORIES} from './memorial.js';
+import {josa} from './josa.js';
 import {BOND_MAX,GIFT_IDS,GREETING_POINTS,BATTLE_BOND,FAVORITE,FAVORITE_LINES,GIFT_LINES,GIFTS,addBond,bondNeed,giftPoints} from './bond.js';
 import {CONSTELLATIONS,lightStar} from './library.js';
 import {season,eventOpen} from './preview/season.js';
@@ -58,6 +60,16 @@ function validStudy(s){
 
 // The current draft period's entries used and best paid record.
 export function weeklyState(p,now){const own=p.weekly===calendar(now).week,runs=own?p.weeklyRuns:0;return {runs,left:WEEKLY_ENTRIES-runs,best:own?p.weeklyBest:null};}
+// The farthest abyss clear of the draft (weekly) and the boss rush (monthly), for the ranking boards. Absent until the
+// first abyss battle. A record of an older RANK_REV was set on other enemy health and starts over.
+const abyssScore=b=>b===null||record(b)&&cleanBoardScore('draft',{waves:b.round,seconds:b.seconds})!==null;
+const validAbyssBest=b=>b===undefined||record(b)&&integer(b.rev)&&abyssScore(b.weekly)&&abyssScore(b.monthly);
+function recordAbyss(p,a,args){
+  const round=Math.min(CHALLENGE_WAVES,args.round);if(a.tier!=='abyss'||round<1)return;
+  if(p.abyssBest?.rev!==RANK_REV)p.abyssBest={rev:RANK_REV,weekly:null,monthly:null};
+  const old=p.abyssBest[a.mode],seconds=args.won&&round===CHALLENGE_WAVES?Math.min(21600,Math.max(60,Math.round(args.seconds??0))):null;
+  if(!old||round>old.round||round===old.round&&seconds!==null&&(old.seconds===null||seconds<old.seconds))p.abyssBest[a.mode]={round,seconds};
+}
 const validWeeklyBest=b=>b===null||!!b&&typeof b==='object'&&integer(b.round,CHALLENGE_WAVES)&&typeof b.won==='boolean'&&!!TIERS[b.tier]&&integer(b.reward)&&b.reward>0;
 
 // The newly joined companions the announcement has not shown yet. Behemoth is a guardian and arrives through its own reveal.
@@ -70,8 +82,10 @@ export function validateProfile(p){
   const unique=(a,valid)=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(valid),f=p?.ftue,b=p?.beginner;
   if(!f||typeof f!=='object'||Array.isArray(f)||typeof f.legacy!=='boolean'||typeof f.skipped!=='boolean'||!unique(f.done,id=>FTUE_STEPS.includes(id))||!unique(f.seen,id=>Object.hasOwn(UNLOCKS,id))||!unique(f.tours,id=>TOUR_IDS.includes(id)))return false;
   if(b!==null&&(!b||typeof b!=='object'||Array.isArray(b)||!Number.isInteger(b.count)||b.count<1||b.count>7||typeof b.last!=='string'||b.last.length>10||!unique(b.claimed,n=>Number.isInteger(n)&&n>=1&&n<=7)||!unique(b.tasks,n=>Number.isInteger(n)&&n>=1&&n<=7)||!unique(b.did,id=>['greet','water','gift','relic','draft'].includes(id))||!(b.choice===null||HERO[b.choice]?.rarity==='UR')||typeof b.closed!=='boolean'))return false;
-  if(typeof p.firstTen!=='boolean'||typeof p.eventSeen!=='string'||p.eventSeen.length>12||typeof p.eventFlip!=='boolean'||typeof p.trial!=='boolean'||!UNLOCKED&&(p.eventFlip||p.trial))return false;
+  if(typeof p.firstTen!=='boolean'||p.guardianTen!==undefined&&p.guardianTen!==true||typeof p.eventSeen!=='string'||p.eventSeen.length>12||typeof p.eventFlip!=='boolean'||typeof p.trial!=='boolean'||!UNLOCKED&&(p.eventFlip||p.trial))return false;
   if(!p||p.version!==1||p.schemaRevision!==PROFILE_REVISION||!integer(p.revision)||!integer(p.dreams)||!integer(p.dust)||!p.beds||typeof p.beds!=='object'||Object.keys(p.beds).sort().join()!==[...BED_IDS].sort().join()||!BED_IDS.every(id=>integer(p.beds[id]))||p.bedRev!==4||p.relicRev!==2||p.stageRev!==STAGE_REV||!integer(p.cleared,MAIN_STAGES)||!integer(p.rng,0xffffffff)||!p.rng||!integer(p.draws)||!integer(p.relicDraws))return false;
+  // The migration receipt stays fixed as later clears pass it.
+  if(p.stageGate!==undefined&&(!integer(p.stageGate,MAIN_STAGES)||p.stageGate<1))return false;
   if(p.stageLegacyCleared!==undefined&&(!integer(p.stageLegacyCleared,PREVIOUS_MAIN_STAGES)||migratedStage(p.stageLegacyCleared)>p.cleared))return false;
   if(!p.pity||!integer(p.pity.normal)||!integer(p.pity.season))return false;
   if(!p.heroes||!p.relics||HEROES.some(h=>{const e=p.heroes[h.id];return !e||typeof e.owned!=='boolean'||!integer(e.level)||e.level<1||!integer(e.enhance)||!integer(e.copies)||!integer(e.bond,BOND_MAX)||!integer(e.bondXp)||e.bondXp>=Math.max(1,bondNeed(e.bond));}))return false;
@@ -101,7 +115,7 @@ export function validateProfile(p){
   if(p.active!==null&&(!p.active||typeof p.active!=='object'||!['main','weekly','monthly','oath','twin'].includes(p.active.mode)||!Array.isArray(p.active.deck)||p.active.deck.length!==TEAM_SIZE||new Set(p.active.deck).size!==TEAM_SIZE||p.active.deck.some(id=>p.active.mode==='weekly'&&p.active.draft?.length===TEAM_SIZE?!draftEligible(p,id):!p.heroes[id]?.owned)||!integer(p.active.stage,stageLimit(p.active.mode))||p.active.stage<1||!integer(p.active.started)||typeof p.active.token!=='string'||!integer(p.active.boon,TEAM_SIZE)))return false;
   const a=p.active;
   if(a){
-    if(a.stage>(a.mode==='main'?p.cleared:Math.max(p.cleared,p.stageLegacyCleared??0))+1||!integer(a.seed,0xffffffff)||!a.seed||a.token.length>100||a.run!==null&&(typeof a.run!=='string'||a.run.length>2*1024*1024))return false;
+    if(a.stage>(a.mode==='main'?p.cleared:Math.max(p.cleared,p.stageLegacyCleared??0,p.stageGate??0))+1||!integer(a.seed,0xffffffff)||!a.seed||a.token.length>100||a.run!==null&&(typeof a.run!=='string'||a.run.length>2*1024*1024))return false;
     if(a.legacyMainStage!==undefined&&(a.mode!=='main'||p.stageLegacyCleared===undefined||!integer(a.legacyMainStage,PREVIOUS_MAIN_STAGES)||a.legacyMainStage<1))return false;
     if(a.mode==='weekly'){
       if(!Array.isArray(a.draftPool)||a.draftPool.length<TEAM_SIZE||a.draftPool.length>HEROES.length||new Set(a.draftPool).size!==a.draftPool.length||a.draftPool.some(id=>!draftEligible(p,id)))return false;
@@ -110,7 +124,7 @@ export function validateProfile(p){
       if(a.draft.length<TEAM_SIZE&&a.draftPool.length-a.draft.length>1&&a.offers[0].id===a.offers[1].id)return false;
       if(a.draft.length===TEAM_SIZE&&a.deck.join()!==a.draft.join()||a.draft.length<TEAM_SIZE&&a.run!==null||p.weekly!==calendar(a.started).week||p.weeklyRuns<1)return false;
     }else if(a.boon!==0)return false;
-    if(a.mode==='oath'&&(!Number.isInteger(a.oathRules)||!validOathRules(a.oathRules)||oathConflict(a.oaths)||oathDeckProblem(a.oaths,a.deck)||!TIERS[a.tier]))return false;
+    if(a.mode==='oath'&&(!Number.isInteger(a.oathRules)||!validOathRules(a.oathRules)||oathConflict(a.oaths)||oathDeckProblem(a.oaths,a.deck,a.oathRules)||!TIERS[a.tier]))return false;
     if(a.mode==='twin'&&(!TWIN_SIDES.includes(a.side)||!TIERS[a.tier]||!Array.isArray(a.relics)||a.relics.length>3||new Set(a.relics).size!==a.relics.length||a.relics.some(id=>!p.relics[id]?.owned)))return false;
     if(a.mode!=='main'&&a.tier!==undefined&&!TIERS[a.tier])return false;
     if(!(Number.isFinite(a.relicAttack)&&a.relicAttack>=0&&a.relicAttack<=10))return false;
@@ -119,6 +133,7 @@ export function validateProfile(p){
     if(!record(a.relicLevels)||Object.keys(a.relicLevels).length!==relicKeys.length||Object.keys(a.relicLevels).some(id=>!relicKeys.includes(id)||!integer(a.relicLevels[id])||a.relicLevels[id]<1))return false;
     if(a.run!==null&&!resumeBattle(p))return false;
   }
+  if(!validAbyssBest(p.abyssBest)||!(p.rank===undefined||record(p.rank)&&Object.keys(p.rank).length===2&&cleanRankId(p.rank.id)===p.rank.id&&cleanRankKey(p.rank.key)))return false;
   if(!validOath(p)||!validTwin(p)||!validRequests(p)||!validPresets(p))return false;
   return true;
 }
@@ -167,7 +182,7 @@ function rollDay(p,now){if(p.daily.day!==calendar(now).day)p.daily=freshDaily(no
 export const metBosses=p=>Math.min(9,Math.max(p.cleared,p.stageLegacyCleared??0));
 function validOathRecord(r){
   if(!r||typeof r!=='object'||typeof r.period!=='string'||!/^S-?\d+$/.test(r.period)||typeof r.token!=='string'||!r.token||r.token.length>100||!integer(r.at)||season(r.at).id!==r.period||!TIERS[r.tier])return false;
-  return !oathConflict(r.oaths)&&Array.isArray(r.deck)&&r.deck.length===TEAM_SIZE&&new Set(r.deck).size===r.deck.length&&r.deck.every(id=>HERO[id])&&!oathDeckProblem(r.oaths,r.deck)&&(r.rules===undefined||validOathRules(r.rules))&&r.score===oathScore(r.tier,r.oaths,r.rules??1);
+  return !oathConflict(r.oaths)&&Array.isArray(r.deck)&&r.deck.length===TEAM_SIZE&&new Set(r.deck).size===r.deck.length&&r.deck.every(id=>HERO[id])&&!oathDeckProblem(r.oaths,r.deck,r.rules??1)&&(r.rules===undefined||validOathRules(r.rules))&&r.score===oathScore(r.tier,r.oaths,r.rules??1);
 }
 function validOath(p){
   if(p.oath===undefined)return true;
@@ -309,8 +324,9 @@ function settleTwin(p,a,args,now){
 }
 function beginPreview(p,mode,args,now){
   if(!eventOpen(mode,now,UNLOCKED&&p.eventFlip))return {ok:false,message:'지금 열려 있는 이벤트가 아니에요.'};
-  if(p.cleared<TIERS.easy.unlock)return {ok:false,message:`스테이지 ${TIERS.easy.unlock} 클리어 시 해금됩니다.`};
-  const tier=args.tier||'easy';if(!TIERS[tier]||p.cleared<TIERS[tier].unlock)return {ok:false,message:`${TIERS[tier]?.name||'난이도'}는 스테이지 ${TIERS[tier]?.unlock??TIERS.easy.unlock} 클리어 후 열립니다.`};
+  const unlocked=stageForUnlocks(p);
+  if(unlocked<TIERS.easy.unlock)return {ok:false,message:`스테이지 ${TIERS.easy.unlock} 클리어 시 해금됩니다.`};
+  const tier=args.tier||'easy';if(!TIERS[tier]||unlocked<TIERS[tier].unlock)return {ok:false,message:`${TIERS[tier]?.name||'난이도'}는 스테이지 ${TIERS[tier]?.unlock??TIERS.easy.unlock} 클리어 후 열립니다.`};
   const stage=oathChapter(season(now).index,p.cleared)+1;
   if(mode==='oath'){
     const ids=args.deck||p.deck;if(!Array.isArray(ids)||ids.length!==TEAM_SIZE||new Set(ids).size!==TEAM_SIZE||ids.some(id=>!p.heroes[id]?.owned))return {ok:false,message:`서로 다른 동료 ${TEAM_SIZE}명이 필요합니다.`};
@@ -330,6 +346,9 @@ function beginPreview(p,mode,args,now){
 }
 export const weeklyStage=(p,now)=>{const met=Math.max(1,metBosses(p));return (calendar(now).weekNo%met+met)%met+1;};
 function receive(table,id){const e=table[id],fresh=!e.owned;if(fresh)e.owned=true;else e.copies++;return fresh;}
+// Each companion banner opens with one free ten-pull. guardianTen is absent until it is used, so every save made before
+// it existed still has the gift waiting.
+const FIRST_TEN={normal:'firstTen',season:'guardianTen'};
 export function command(p,action,args={},now=Date.now()){
   now=safeNow(p,now);rollDay(p,now);
   const no=message=>({ok:false,message});
@@ -338,7 +357,7 @@ export function command(p,action,args={},now=Date.now()){
   if(action==='eventSeen'){if(typeof args.id!=='string'||args.id.length>12)return no('이벤트를 확인하세요.');p.eventSeen=args.id;return {ok:true};}
   if(action==='ftue'){
     if(args.done!==undefined&&!FTUE_STEPS.includes(args.done)||args.seen!==undefined&&!Object.hasOwn(UNLOCKS,args.seen)||args.tour!==undefined&&!TOUR_IDS.includes(args.tour)||args.reset&&!UNLOCKED)return no('튜토리얼 정보를 확인하세요.');
-    if(args.reset){p.ftue.done=[];p.ftue.seen=[];p.ftue.tours=[];p.ftue.skipped=false;p.firstTen=false;}
+    if(args.reset){p.ftue.done=[];p.ftue.seen=[];p.ftue.tours=[];p.ftue.skipped=false;p.firstTen=false;delete p.guardianTen;}
     if(args.tour!==undefined&&!p.ftue.tours.includes(args.tour))p.ftue.tours.push(args.tour);
     if(args.done!==undefined&&!p.ftue.done.includes(args.done))p.ftue.done.push(args.done);if(args.seen!==undefined&&!p.ftue.seen.includes(args.seen))p.ftue.seen.push(args.seen);if(args.skip===true){p.ftue.skipped=true;p.ftue.done=[...FTUE_STEPS];p.ftue.tours=[...TOUR_IDS];}return {ok:true};
   }
@@ -369,10 +388,10 @@ export function command(p,action,args={},now=Date.now()){
   if(action==='draw'){
     const banner=args.banner,count=args.count,free=args.free===true,first=args.first===true;
     if(!['normal','season','relic'].includes(banner)||![1,10].includes(count)||Object.keys(args).some(k=>!['banner','count','free','first'].includes(k))||[args.free,args.first].some(v=>v!==undefined&&typeof v!=='boolean'))return no('소환 정보를 확인하세요.');
-    if(first&&(banner!=='normal'||count!==10||p.firstTen||free))return no('첫 10회 소환을 확인하세요.');
+    if(first&&(!FIRST_TEN[banner]||count!==10||p[FIRST_TEN[banner]]||banner==='season'&&!featureOpen(p,'season')||free))return no('첫 10회 소환을 확인하세요.');
     const freeKey=banner==='relic'?'relicFree':'free';
     if(free&&(banner==='season'||count!==1||p.daily[freeKey]))return no('오늘의 무료 소환은 이미 사용했습니다.');
-    const cost=free||first?0:(banner==='relic'?TUNING.relicDrawCost:TUNING.heroDrawCost)*count;if(p.dreams<cost)return no(`꿈의결정이 부족합니다. (${cost} 필요)`);if(free)p.daily[freeKey]=true;if(first)p.firstTen=true;
+    const cost=free||first?0:(banner==='relic'?TUNING.relicDrawCost:TUNING.heroDrawCost)*count;if(p.dreams<cost)return no(`꿈의결정이 부족합니다. (${cost} 필요)`);if(free)p.daily[freeKey]=true;if(first)p[FIRST_TEN[banner]]=true;
     p.dreams-=cost;const c=calendar(now),paidHero=banner!=='relic'&&cost>0;
     const pull=(bonus,minSR=false)=>{
       if(paidHero&&!bonus)p.pity[banner]=Math.min(9999,p.pity[banner]+1);
@@ -397,7 +416,7 @@ export function command(p,action,args={},now=Date.now()){
   if(action==='partner'){if(!p.heroes[args.id]?.owned)return no('아직 획득하지 못한 동료입니다.');if(p.partner!==args.id)p.lobby=null;p.partner=args.id;return {ok:true};}
   if(action==='pet'){const day=calendar(now).day;if(p.petDay===day)return no('오늘 인사는 이미 완료했습니다.');p.petDay=day;const hearts=addBond(p.heroes[p.partner],GREETING_POINTS);p.dreams+=40;did('greet');return {ok:true,hearts,message:`인사 완료 · 꿈의결정 +40${hearts?' · 호감도 상승!':''}`};}
   if(action==='gift'){
-    const e=p.heroes[args.id],gift=args.gift;if(!e?.owned||!GIFT_IDS.includes(gift))return no('선물할 수 없습니다.');if(p.gifts[gift]<1)return no(`${GIFTS[gift].name}이(가) 없습니다.`);if(e.bond>=BOND_MAX)return no('호감도가 이미 최고예요.');
+    const e=p.heroes[args.id],gift=args.gift;if(!e?.owned||!GIFT_IDS.includes(gift))return no('선물할 수 없습니다.');if(p.gifts[gift]<1)return no(`${josa(GIFTS[gift].name,'이/가')} 없습니다.`);if(e.bond>=BOND_MAX)return no('호감도가 이미 최고예요.');
     p.gifts[gift]--;const points=giftPoints(args.id,gift),hearts=addBond(e,points),favorite=FAVORITE[args.id]===gift;did('gift');return {ok:true,points,hearts,favorite,line:favorite?FAVORITE_LINES[args.id]:GIFT_LINES[args.id]||null};
   }
   if(action==='noticeLate'){p.noticeLate=[...new Set([...p.noticeLate,...lateNoticeIds(p)])];return {ok:true};}
@@ -440,9 +459,9 @@ export function command(p,action,args={},now=Date.now()){
     if(p.pity[banner]<TUNING.pity[banner])return no(`소환 ${TUNING.pity[banner]}회마다 교환할 수 있어요.`);
     const c=calendar(now),pool=banner==='season'?[c.guardian]:heroPool('UR',lateOpen(stageForUnlocks(p)));if(!pool.includes(args.id))return no('교환할 수 있는 동료를 골라 주세요.');
     // The exchange follows the same late-companion unlock as summons.
-    if(LATE_COMPANIONS.includes(args.id)&&!lateOpen(stageForUnlocks(p)))return no(`${HERO[args.id].name}은(는) 스테이지 ${LATE_UNLOCK_STAGE} 클리어 후에 교환할 수 있어요.`);
+    if(LATE_COMPANIONS.includes(args.id)&&!lateOpen(stageForUnlocks(p)))return no(`${josa(HERO[args.id].name,'은/는')} 스테이지 ${LATE_UNLOCK_STAGE} 클리어 후에 교환할 수 있어요.`);
     p.pity[banner]-=TUNING.pity[banner];const item={id:args.id,fresh:receive(p.heroes,args.id),banner,at:now,pity:true};p.history.unshift(item);p.history=p.history.slice(0,50);
-    return {ok:true,item,message:`${HERO[args.id].name}을(를) 데려왔어요`};
+    return {ok:true,item,message:`${josa(HERO[args.id].name,'을/를')} 데려왔어요`};
   }
   if(action==='daily'){
     const mission=DAILY_MISSIONS.find(m=>m.id===args.id);if(!mission||!missionDone(p.daily,mission.id)||p.daily.claimed.includes(mission.id))return no('아직 받을 수 없는 보상입니다.');p.daily.claimed.push(mission.id);const all=p.daily.claimed.length===DAILY_MISSIONS.length,reward=mission.reward+(all?TUNING.dailyBonus:0);p.dreams+=reward;return {ok:true,all,reward,message:`꿈의결정 +${reward}${all?' · 모두 완료 보너스 포함':''}`};
@@ -452,9 +471,9 @@ export function command(p,action,args={},now=Date.now()){
     if(mode==='oath'||mode==='twin')return beginPreview(p,mode,args,now);
     if(!['main','weekly','monthly'].includes(mode))return no('원정 종류를 확인하세요.');
     const ids=args.deck||p.deck;if(!Array.isArray(ids)||ids.length!==TEAM_SIZE||new Set(ids).size!==TEAM_SIZE||ids.some(id=>!p.heroes[id]?.owned))return no(`서로 다른 동료 ${TEAM_SIZE}명이 필요합니다.`);
-    const c=calendar(now),stage=mode==='weekly'&&p.cleared>=TIERS.easy.unlock?weeklyStage(p,now):args.stage||Math.min(MAIN_STAGES,p.cleared+1);if(!integer(stage,MAIN_STAGES)||stage<1||stage>(mode==='weekly'?Math.max(p.cleared,p.stageLegacyCleared??0):p.cleared)+1)return no('이전 스테이지를 먼저 클리어하세요.');
-    if(mode!=='main'&&p.cleared<TIERS.easy.unlock)return no(`스테이지 ${TIERS.easy.unlock} 클리어 시 해금됩니다.`);
-    const tier=mode==='main'?null:args.tier||'easy';if(mode!=='main'&&(!TIERS[tier]||p.cleared<TIERS[tier].unlock))return no(`${TIERS[tier]?.name||'난이도'}는 스테이지 ${TIERS[tier]?.unlock??TIERS.easy.unlock} 클리어 후 열립니다.`);
+    const c=calendar(now),unlocked=stageForUnlocks(p),stage=mode==='weekly'&&unlocked>=TIERS.easy.unlock?weeklyStage(p,now):args.stage||Math.min(MAIN_STAGES,p.cleared+1);if(!integer(stage,MAIN_STAGES)||stage<1||stage>(mode==='weekly'?Math.max(p.cleared,p.stageLegacyCleared??0):p.cleared)+1)return no('이전 스테이지를 먼저 클리어하세요.');
+    if(mode!=='main'&&unlocked<TIERS.easy.unlock)return no(`스테이지 ${TIERS.easy.unlock} 클리어 시 해금됩니다.`);
+    const tier=mode==='main'?null:args.tier||'easy';if(mode!=='main'&&(!TIERS[tier]||unlocked<TIERS[tier].unlock))return no(`${TIERS[tier]?.name||'난이도'}는 스테이지 ${TIERS[tier]?.unlock??TIERS.easy.unlock} 클리어 후 열립니다.`);
     if(mode==='weekly'&&weeklyState(p,now).left<=0)return no('이번 드래프트의 입장 횟수를 모두 사용했습니다.');
     if(mode==='weekly'){if(p.weekly!==c.week){p.weekly=c.week;p.weeklyRuns=0;p.weeklyBest=null;}p.weeklyRuns++;}
     random(p);
@@ -475,6 +494,7 @@ export function command(p,action,args={},now=Date.now()){
       dust=stageDust(a.stage,!!args.won,first,args.round);p.dust+=dust;
       if(args.won&&featureOpen(p,'library'))star=lightStar(p.study.library);
     }
+    if(a.mode==='weekly'||a.mode==='monthly')recordAbyss(p,a,args);
     let record=null,newBest=false,score=0,bands=[],side=null,total=0,shownRound=0,earned=0,paidBefore=0;
     if(a.mode==='weekly'){
       if(a.draft.length===TEAM_SIZE)did('draft');
@@ -509,6 +529,11 @@ export function command(p,action,args={},now=Date.now()){
     const reward=monthlyDue(p,now);if(reward<=0)return no('이번 토벌전 기록 보상은 이미 받았습니다.');
     p.dreams+=reward;p.monthly=record.period;p.monthlyClaim=structuredClone(record);
     return {ok:true,reward,message:`만월 토벌전 기록 보상 · 꿈의결정 +${reward}`};
+  }
+  if(action==='rank'){
+    if(args.id===undefined){delete p.rank;return {ok:true};}
+    if(cleanRankId(args.id)!==args.id||!cleanRankKey(args.key))return no('ID를 확인하세요.');
+    p.rank={id:args.id,key:args.key};return {ok:true};
   }
   if(action==='setting'){if(args.id==='quality'){if(!['standard','high','low'].includes(args.value))return no('화질을 확인하세요.');}else if(!['sound','auto','reduced','cutin'].includes(args.id)||typeof args.value!=='boolean')return no('설정 값을 확인하세요.');p.settings[args.id]=args.value;return {ok:true};}
   if(action==='twinParty'){

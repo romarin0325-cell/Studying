@@ -22,10 +22,6 @@ const ok=(p,action,args={},now=p.active?.mode==='twin'||action==='begin'&&args.m
 const enemyWeight={grunt:1,armor:3.5,runner:.65,wisp:.9,boss:32};
 const enemyKind=(i,wave)=>i%7===6&&wave>=3?'armor':i%5===4&&wave>=2?'runner':i%9===8&&wave>=5?'wisp':'grunt';
 function legacyWave(wave,chapter=0,mode='main',tier='easy',hp=CHAPTERS[chapter].hp){
-  if(mode==='monthly'){
-    const {base}=E.challengeBase(wave,tier),hp=Math.round(base*30*(TIERS[tier]||TIERS.easy).monthly);
-    return {sequence:[{kind:'boss',hp}],interval:.65,healthBudget:hp};
-  }
   if(mode==='weekly'){
     const {base,oldWave}=E.challengeBase(wave,tier),oldCount=12+Math.round(oldWave)*2,count=Math.round(oldCount*Math.min(.9,.64+(oldWave/2-1)*.025));
     const sequence=Array.from({length:count},(_,i)=>{const kind=enemyKind(i,Math.ceil(oldWave/2));return {kind,hp:Math.round(base*enemyWeight[kind])};});
@@ -65,10 +61,10 @@ test('a season covers two consecutive event windows, including before the KST ep
 
 test('all challenge modes use the full tier band and keep their original wave composition and bonuses',()=>{
   assert.deepEqual(TIER_IDS.map(id=>[TIERS[id].name,TIERS[id].unlock,TIERS[id].from,TIERS[id].to]),[
-    ['쉬움',3,1,24],['어려움',PART_STAGES,24,ROUTE_END],['심연',MAIN_STAGES,ROUTE_END,108],
+    ['쉬움',3,1,30],['어려움',PART_STAGES,30,ROUTE_END],['심연',MAIN_STAGES,ROUTE_END,108],
   ]);
   for(const chapter of [0,8,17,MAIN_STAGES-1])for(let wave=1;wave<=6;wave++)assert.deepEqual(E.wavePlan(wave,chapter),legacyWave(wave,chapter));
-  for(const mode of ['weekly','monthly'])for(const tier of TIER_IDS)for(let wave=1;wave<=18;wave++)assert.deepEqual(E.wavePlan(wave,0,mode,tier),legacyWave(wave,0,mode,tier));
+  for(const tier of TIER_IDS)for(let wave=1;wave<=18;wave++)assert.deepEqual(E.wavePlan(wave,0,'weekly',tier),legacyWave(wave,0,'weekly',tier));
   for(const tier of TIER_IDS){
     const t=TIERS[tier],hpAt=progress=>routeHp(t.from+(t.to-t.from)*progress**.33);
     for(let wave=1;wave<=CHALLENGE_WAVES;wave++){
@@ -108,11 +104,14 @@ test('hard and abyss entries use the same clear boundaries in all four modes',()
     p.cleared=stage;
     ok(p,'begin',args,now);
     assert.equal(p.active.tier,tier);
+    const migrated=parseProfile({...p,active:null,stageRev:3});
+    assert.ok(migrated.cleared<stage);assert.equal(migrated.stageGate,stage);
+    ok(migrated,'begin',args,now);assert.equal(migrated.active.tier,tier);assert.ok(validateProfile(migrated));
   }
 });
 
 test('a mode uses one measured HP multiplier at spawn for its whole tier range',()=>{
-  for(const [mode,scale] of Object.entries({weekly:.44,monthly:.20,oath:.31,twin:.30}))for(const tier of TIER_IDS){
+  for(const [mode,scale] of Object.entries({weekly:.44,monthly:1,oath:.31,twin:.30}))for(const tier of TIER_IDS){
     const s=E.newRun({mode,tier,seed:1,oaths:mode==='oath'?['tough1']:[]});
     const [first]=s.queue;
     s.spawnIn=0;E.step(s,.05);

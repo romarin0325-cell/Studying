@@ -43,13 +43,14 @@ const reports=[];
 try{
   for(const name of (process.argv.includes('--chromium-only')?['chromium']:process.argv.includes('--webkit-only')?['webkit']:['chromium','webkit'])){
     const browser=await (name==='webkit'?webkit:chromium).launch({headless:true}).catch(error=>{if(name==='webkit'||process.env.CI)throw error;return chromium.launch({headless:true,channel:'chrome'});});
-    const errors=[],csp=[],external=[],events=[],captures=[];
+    const errors=[],csp=[],external=[],missing=[],events=[],captures=[];
     async function boot({width=390,height=844,profile=veteran(createProfile(NOW)),bright=false,enabled=true,storageBlocked=false}={}){
       const base=enabled?on.url:off.url,url=base+(bright?'/bright.html':'/');
       const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true});
       const page=await context.newPage();page.setDefaultTimeout(15000);await page.clock.setFixedTime(NOW);
       page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(/Content Security Policy|violates.*directive|Refused to/i.test(m.text()))csp.push(m.text());});
       page.on('request',r=>{if(new URL(r.url()).origin!==base&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))external.push(r.url());});
+      page.on('response',r=>{if(r.status()===404&&new URL(r.url()).pathname.startsWith('/assets/'))missing.push(r.url());});
       await page.route('**/api/event',async route=>{
         const req=route.request(),headers=await req.allHeaders();assert.equal(headers.cookie,undefined);assert.equal(headers.referer,undefined);
         const data=req.postDataJSON();assert.deepEqual(Object.keys(data),['events']);assert.ok(data.events.every(e=>cleanEvent(e)));events.push(...data.events);
@@ -88,8 +89,19 @@ try{
       const deadline=Date.now()+25000;
       while(!mergeShown().length&&Date.now()<deadline)await flush(p);
       assert.equal(mergeShown().length,1,JSON.stringify(events));
-      await p.locator('.coach-skip').click();await p.locator('#sheet [data-action="tutorial-skip"]').click();await p.locator('#overlay').waitFor({state:'hidden'});await p.locator('[data-action="leave"]').click();await p.locator('[data-action="save-leave"]').click();
-      assert.ok((await stored(p)).active.run);await flush(p);await fresh.context.close();
+      assert.ok(await p.locator('.coach-skip').isHidden());
+      await fresh.context.close();
+
+      // Only the opening lobby guide offers the skip. Keep the guided merge check above independent.
+      const skip=await boot({profile:createProfile(NOW)}),lobby=skip.page;
+      await lobby.locator('.coach:not([hidden]) .coach-skip').click();
+      await lobby.locator('#sheet [data-action="tutorial-skip"]').click();
+      await lobby.locator('#overlay').waitFor({state:'hidden'});
+      assert.ok((await stored(lobby)).ftue.skipped);
+      await lobby.locator('.lb-depart').click();await lobby.locator('[data-begin="main"]').click();
+      await lobby.locator('#arena').waitFor();await lobby.locator('[data-action="leave"]').click();
+      await lobby.locator('[data-action="save-leave"]').click();
+      assert.ok((await stored(lobby)).active.run);await flush(lobby);await skip.context.close();
 
       for(const [width,height,bright] of [[320,740,false],[390,844,false],[430,932,true],[844,390,true]]){
         const t=await boot({width,height,bright}),page=t.page;
@@ -152,7 +164,7 @@ try{
       const memorial=memory.page.locator('img[data-memorial]');assert.match(await memorial.getAttribute('src'),/\.webp$/);assert.ok(await memorial.evaluate(i=>i.complete&&i.naturalWidth>0));await shot(memory,'memorial-fallback');await memory.context.close();
       const disabledBefore=events.length,disabled=await boot({enabled:false,storageBlocked:true});
       await disabled.page.locator('[data-action="settings"]').click();assert.match(await disabled.page.locator('.analytics-settings').innerText(),/수집하지 않습니다/);await disabled.page.evaluate(()=>dispatchEvent(new Event('pagehide')));await disabled.context.close();assert.equal(events.length,disabledBefore);
-      assert.deepEqual(errors,[]);assert.deepEqual(csp,[]);assert.deepEqual(external,[]);
+      assert.deepEqual(errors,[]);assert.deepEqual(csp,[]);assert.deepEqual(external,[]);assert.deepEqual(missing,[]);
       for(const event of ['game_boot','tutorial_step','battle_start','battle_end','backup_action'])assert.ok(events.some(e=>e.event===event),'received '+event);
       reports.push({browser:name,captures,events:events.length,errors,csp,external});
       console.log(`PASS ${name}: ${captures.length} HTTP captures; tutorial, touch-sized controls, drag/skill, save/resume, backup, quota/offline, settlement, aggregate schema`);

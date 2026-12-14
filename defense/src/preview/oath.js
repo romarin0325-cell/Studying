@@ -3,10 +3,11 @@ import {season} from './season.js';
 
 export const OATH_WAVES=9;
 // Keep stored scores under their original rules. v2 raised hard to 12 and lowered tyrant to 2;
-// v3 prices nobeam at 2 and rabbits at 4; v4 closes a cross instead of a square.
-export const OATH_RULES=4;
+// v3 prices nobeam at 2 and rabbits at 4; v4 closes a cross instead of a square;
+// v5 counts every hop to a second enemy as one attack type (chain).
+export const OATH_RULES=5,CROSS_RULES=4,CHAIN_RULES=5;
 const TIER_BASE=Object.freeze({easy:0,hard:12,abyss:20});
-const TIER_BASE_BY_RULES=Object.freeze({1:Object.freeze({easy:0,hard:10,abyss:20}),2:TIER_BASE,3:TIER_BASE,4:TIER_BASE});
+const TIER_BASE_BY_RULES=Object.freeze({1:Object.freeze({easy:0,hard:10,abyss:20}),2:TIER_BASE,3:TIER_BASE,4:TIER_BASE,5:TIER_BASE});
 export const OATH_TIER_BASE=TIER_BASE_BY_RULES[OATH_RULES];
 export const OATH_GROUPS=Object.freeze({deck:'편성',tempo:'운영',board:'배치',pressure:'압박'});
 export const OATH_CLOSED=Object.freeze([2,7,10,11,12,13,14,17,22]);
@@ -15,9 +16,9 @@ const OLD_OATH_CLOSED=Object.freeze([6,7,8,11,12,13,16,17,18]);
 export const LEGACY_HOLLOW=Symbol('legacy hollow');
 export const OATHS=Object.freeze([
   {id:'lowstar',group:'deck',points:5,name:'낮은 별의 맹세',text:'C·R 동료만 편성할 수 있습니다.',exclusive:'rarity'},
-  {id:'nobeam',group:'deck',points:2,name:'곧은 길 봉인',text:'관통 공격 동료를 편성할 수 없습니다.',exclusive:'beam'},
+  {id:'nobeam',group:'deck',points:2,name:'곧은 길 봉인',text:'공격 타입이 관통인 동료는 편성할 수 없습니다.',exclusive:'beam'},
   {id:'rabbits',group:'deck',points:4,name:'달토끼 원정대',text:'은토끼·눈토끼·밤토끼를 모두 편성해야 합니다.',exclusive:'beam'},
-  {id:'shapes',group:'deck',points:2,name:'서로 다른 궤도',text:'기본 공격 방식이 서로 다른 동료가 4종 이상이어야 합니다.'},
+  {id:'shapes',group:'deck',points:2,name:'서로 다른 궤도',text:'공격 타입(단일·범위·주변·관통·십자·연쇄·장판)이 4종 이상 섞여야 합니다.'},
   {id:'crownless',group:'deck',points:3,name:'왕관 없는 원정',text:'UR 동료를 편성할 수 없습니다.',exclusive:'rarity'},
   {id:'drought',group:'tempo',points:3,name:'별빛 가뭄',text:'합성해도 별빛을 얻지 못하고, 전투 중 자연 수급이 절반입니다.'},
   {id:'untrained',group:'tempo',points:3,name:'수련 금지',text:'원정 중에 훈련할 수 없습니다.'},
@@ -53,12 +54,15 @@ export function oathConflict(ids){
   }
   return '';
 }
-export function oathDeckProblem(ids,deck){
+// Before v5 these companions' single hop was an attack type of its own, so their old records still count it apart.
+const SINGLE_HOP=new Set(['night_rabbit','gumiho','crystal_dancer']);
+const attackKind=(id,rules)=>rules<CHAIN_RULES&&SINGLE_HOP.has(id)?'bounce':HERO[id]?.shape;
+export function oathDeckProblem(ids,deck,rules=OATH_RULES){
   const on=id=>(ids||[]).includes(id),list=Array.isArray(deck)?deck:[];
   if(on('lowstar')&&list.some(id=>!['C','R'].includes(HERO[id]?.rarity)))return '낮은 별의 맹세: C·R 동료만 편성할 수 있습니다.';
   if(on('crownless')&&list.some(id=>HERO[id]?.rarity==='UR'))return '왕관 없는 원정: UR 동료를 편성할 수 없습니다.';
-  if(on('nobeam')&&list.some(id=>HERO[id]?.shape==='beam'))return '곧은 길 봉인: 관통 공격 동료를 편성할 수 없습니다.';
-  if(on('shapes')&&new Set(list.map(id=>HERO[id]?.shape)).size<4)return '서로 다른 궤도: 기본 공격 방식이 4종 이상이어야 합니다.';
+  if(on('nobeam')&&list.some(id=>HERO[id]?.shape==='beam'))return '곧은 길 봉인: 공격 타입이 관통인 동료는 편성할 수 없습니다.';
+  if(on('shapes')&&new Set(list.map(id=>attackKind(id,rules))).size<4)return '서로 다른 궤도: 공격 타입이 4종 이상 섞여야 합니다.';
   if(on('rabbits')&&['silver_rabbit','snow_rabbit','night_rabbit'].some(id=>!list.includes(id)))return '달토끼 원정대: 은토끼·눈토끼·밤토끼를 모두 편성해야 합니다.';
   return '';
 }

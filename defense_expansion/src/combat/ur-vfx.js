@@ -449,11 +449,9 @@ const bossOf=(fx,q)=>!!fx.enemies?.get(q.uid)?.enemy?.boss;
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Jasmine · Goddess Descent. The engine strikes every enemy x5 at the cast, frees stunned and cursed allies and gives every ally
-// +50% power for 8 s (the HUD timer shows the duration; nothing lingers on the units). The cut-in band covers the top of the board
-// for 1.6 s, so heaven sits behind it: the board holds its breath while she gathers light, her prayer rises into the band, light
-// pours down from under it (a pillar of judgement on every enemy, nearest the middle first, and a wave of blessing over the
-// formation: a gold column on each ally, a burst of dark shards off an ally that was stunned or cursed), and as the band lifts the
-// goddess's two wings of light open over the board around a halo, then fold away.
+// +50% power for 8 s (the HUD timer shows the duration; nothing lingers on the units).
+// She gathers light and sends a prayer skyward. Pillars of judgement fall on enemies, nearest the middle first.
+// A wave of blessing gives each ally a gold column. Freed allies shed dark shards, then wings open around a halo.
 const HALO={x:360,y:300};
 const jasmine={
   life:()=>2.9,
@@ -496,7 +494,7 @@ const jasmine={
       if(q.freed){kit(fx,KIT.shatter,'moon',q.x,q.y-30,lerp(50,150,easeOut(span(c,0,.35))),undefined,hash(u.seed,q.uid||1)*6,1-span(c,.1,.45));kit(fx,KIT.flare,'pale',q.x,q.y-34,130*(1-span(c,0,.25)),undefined,0,1-span(c,.05,.3));}
       if(lead)kit(fx,KIT.flare,'gold',q.x,q.y-56,110*k,undefined,.3,k);
     }
-    // As the band lifts, the goddess's wings open over the board around her halo, then fold away.
+    // The goddess's wings open over the board around her halo, then fold away.
     const open=easeBack(span(age,1.3,1.7)),wings=span(age,1.3,1.5)*(1-span(age,2.15,2.8));
     if(wings>0){
       const w=380*open,flap=R?0:Math.sin(age*4)*.06;
@@ -934,7 +932,7 @@ const doom={
   life:()=>2.3,
   plan(fx,skill){
     const o=skill.origin,at=new Map((skill.targets||[]).map(q=>[q.uid,DOOM_CUT+.02]));
-    // The coin stops over his head, or beside it on the top two rows, where over his head would be under the cut-in band.
+    // The coin stops over his head, or beside it on the top two rows.
     const P=o.y-112>=262?{x:o.x,y:o.y-112}:{x:o.x+(o.x<360?84:-84),y:Math.max(262,o.y-40)};
     skill.ur={seed:(skill.uid||1)*9.17,at,P,blades:1+Math.max(0,Math.min(5,skill.bonus|0))};return at;
   },
@@ -1012,8 +1010,8 @@ const rumi={
 // comes: the sun sends a beam down on every enemy, the moon a crescent cut, the star a burst of starlight. Then sun, moon and star
 // circle in and fold into one, and the imagined becomes real: a pastel bloom over the whole board and a star on every enemy. Drawn
 // from effects.js (the dream is not a sequenced cast); each strike is its own effect so it outlives the cast.
-// The sun and moon rise over the left and right roads while the cut-in band covers the top of the board, clear of the formation; the
-// star comes after the band lifts, over the top road. They fold into one over the middle of the board.
+// The sun and moon rise over the left and right roads, clear of the formation. The star follows over the top road.
+// All three fold into one over the middle of the board.
 const DREAM_SKY=[{x:100,y:430},{x:620,y:430},{x:360,y:185}],DREAM_LEAD=[.45,.55,.55,.75],DREAM_FOLD={x:360,y:380};
 const DREAM_SYMBOL=[[KIT3.sun,'gold','#ffc84a',200],[KIT3.crescent,'dreamMoon','#7aa8ff',190],[KIT3.star,'dreamStar','#ff8ac8',190]];
 const DREAM_RAMPS=['dreamStar','dream','dreamMoon','gold'];

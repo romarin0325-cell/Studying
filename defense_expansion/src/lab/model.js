@@ -7,7 +7,7 @@ import {EXPANSION_IDS} from '../expansion-companions.js';
 // Expansion lab (defense_expansion/): the original lab's screen and measurement, plus the conditions the sixteen
 // card companions need. Every condition below runs the real engine rule it measures (merge, aura, stored treasure, boss stun).
 export const expansionIds=new Set(EXPANSION_IDS);
-export const shapes={single:'단일',splash:'범위',pulse:'주변 범위',beam:'관통',cross:'십자 관통',chain:'연쇄',bounce:'도탄',zone:'장판'};
+export {ATTACK_TYPES as shapes} from '../roles.js';
 export const roster=[...HEROES,...Object.entries(MIRACLE_FORMS).filter(([id])=>id!=='miracle_larva').map(([id,f])=>({...HERO.miracle_larva,...f,id,owner:'miracle_larva'}))];
 export const effects=['감속','노출','기절','빙결','성광','중독','화상','침묵'];
 export function tags(h){const text=h.trait.text+' '+h.skill.text;return effects.filter(t=>text.includes(t)||t==='중독'&&/독 \d|독이|독 피해/.test(text)||t==='화상'&&/불태|불타|불타는/.test(text)||t==='빙결'&&/얼리|얼어|얼립/.test(text)||t==='성광'&&h.trait.type==='battery');}

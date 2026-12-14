@@ -1,19 +1,18 @@
 import {heroPool,lateOpen} from './economy.js';
 import {stageForUnlocks} from './content.js';
 
-export const UNLOCKS=Object.freeze({garden:2,relic:4,library:6,draft:8,dispatch:10,season:12,request:16,monthly:20,event:23});
+export const UNLOCKS=Object.freeze({garden:2,relic:3,draft:4,library:6,dispatch:7,season:8,request:12,monthly:14,event:16});
 export const featureOpen=(p,id)=>p.ftue?.legacy===true||!Object.hasOwn(UNLOCKS,id)||stageForUnlocks(p)>=UNLOCKS[id]||p.ftue?.seen?.includes(id)===true;
 export const newlyOpened=p=>p.ftue?.legacy?[]:Object.keys(UNLOCKS).filter(id=>featureOpen(p,id)&&!p.ftue?.seen.includes(id));
 export const FTUE_STEPS=Object.freeze(['lobby','prepare','summon','merge','cast','auto','firstTen','formation']);
 // Feature tours: when a feature has opened, Rumi walks through its main control once, the first time its screen is
 // open (app.js TOURS). A finished or skipped tour is remembered; saves that never had the tutorial get none.
-export const TOUR_IDS=Object.freeze(['garden','relic','library','draft','dispatch','season','monthly','event']);
+export const TOUR_IDS=Object.freeze(['garden','relic','draft','library','dispatch','season','monthly','event']);
 
 export const tourOpen=(p,id)=>!!p.ftue&&!p.ftue.legacy&&TOUR_IDS.includes(id)&&featureOpen(p,id)&&!(p.ftue.tours||[]).includes(id);
 export const ftueNext=p=>!p.ftue||p.ftue.legacy||p.ftue.skipped?null:FTUE_STEPS.find(id=>!p.ftue.done.includes(id))??null;
-// The seventh step (a UR of the player's choice) is the stage just before the first wall (stage 9, old step 20), so even an
-// unlucky account meets that wall with a UR in the team.
-export const FINAL_BEGINNER_STAGE=8;
+// The intro ends with a UR choice so even unlucky players have one before stage 10.
+export const FINAL_BEGINNER_STAGE=5;
 export const BEGINNER_DAYS=Object.freeze([
   {day:1,login:{dreams:500},task:{id:'clear1',text:'스테이지 1 클리어',reward:{dreams:100}}},
   {day:2,login:{dreams:2000},big:true,task:{id:'greet',text:'파트너에게 인사',reward:{dreams:100}}},

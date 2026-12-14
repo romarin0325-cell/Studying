@@ -290,7 +290,8 @@ button:focus-visible,summary:focus-visible,input:focus-visible,canvas:focus-visi
 .sheet[data-kind=event] .sheet-top .icon-button{background:rgba(6,9,26,.55)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important;box-shadow:none!important}
 .ev-desc{color:var(--ink2)}
 .ev-reward{background:var(--paper);border:1px solid rgba(31,63,134,.14)}
-.sortie-band{background:linear-gradient(100deg,var(--navy-d),var(--navy))}
+.sortie-band{color:#fff;background:linear-gradient(100deg,var(--navy-d),var(--navy))}
+.sortie-band small{color:#9fe6f5}
 
 .lb-view{background:rgba(251,247,240,.84);border:1px solid #fff;color:#4F5D80;box-shadow:0 4px 12px rgba(30,47,92,.12)}
 .lb-sub{background:rgba(251,247,240,.92);border:1px solid rgba(30,47,92,.12);box-shadow:0 8px 18px rgba(30,47,92,.12)}
@@ -385,7 +386,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible,canvas:focus-visi
 
 .overlay:has(.sheet[data-kind=draw]),.overlay:has(.sheet[data-kind=memorial]),.overlay:has(.sheet[data-kind=arrival]){background:rgba(40,60,100,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .sheet[data-kind=draw],.sheet[data-kind=memorial],.sheet[data-kind=arrival]{background:#FBF7F0}
-.sheet[data-kind=draw] .sheet-body{background:linear-gradient(180deg,rgba(251,247,240,.55),rgba(251,247,240,0) 16%,rgba(251,247,240,0) 62%,rgba(247,250,255,.92)),var(--altar) 50% 62%/cover}
+.sheet[data-kind=draw] .sheet-body{background:linear-gradient(180deg,rgba(251,247,240,.55),rgba(251,247,240,0) 16%,rgba(251,247,240,0) 62%,rgba(247,250,255,.92)),var(--altar) var(--altar-plate)}
 .sheet[data-kind=draw] .sheet-top,.sheet[data-kind=memorial] .sheet-top,.sheet[data-kind=arrival] .sheet-top{background:linear-gradient(180deg,rgba(251,247,240,.82),rgba(251,247,240,0))}
 .sheet[data-kind=draw] .sheet-footer,.sheet[data-kind=memorial] .sheet-footer,.sheet[data-kind=arrival] .sheet-footer{background:linear-gradient(180deg,rgba(251,247,240,.35),#FBF7F0 40%)}
 .sheet[data-kind=draw] .sheet-top h2,.sheet[data-kind=memorial] .sheet-top h2{color:#1E2F5C;text-shadow:0 1px 0 #fff}
@@ -677,6 +678,7 @@ body::before{background:var(--lobby,var(--garden) center/cover);filter:blur(30px
 /* Sheets: paper with a grid, a navy kicker band, a navy top rule. */
 .overlay{background:rgba(22,48,106,.32)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .sheet{background:var(--grid),var(--paper)!important;border:0!important;border-top:3px solid var(--navy)!important;box-shadow:0 -10px 30px rgba(22,48,106,.25)!important}
+.sheet[data-kind=draw]{border-top:0!important}
 .sheet::before{background:rgba(31,63,134,.25)!important}
 #sheet-kicker:not(:empty){display:inline-flex;align-items:center;gap:6px;padding:2px 18px 2px 8px;margin-left:calc(-1 * var(--sheet-pad,20px));padding-left:var(--sheet-pad,20px);background:linear-gradient(100deg,var(--navy-d),var(--navy));color:#fff!important;clip-path:var(--slant);font-size:11px}
 .sheet-top small::before{color:var(--gold-star)!important;display:inline!important;line-height:1}
@@ -937,3 +939,8 @@ em.scaled{text-shadow:none}
 .entry-pass i.on{background:var(--sun);box-shadow:0 0 0 1px var(--sun-edge)}
 .entry-pass b{color:var(--navy)}
 .entry-pass b em{color:var(--ink2)}
+/* The ultimate band is paper here, so its name is navy ink; pale gold on paper could not be read. */
+.cutin-text small{color:color-mix(in srgb,var(--c) 45%,#14264f)}
+.cutin-text b{color:#17305f;text-shadow:0 1px 0 #fff,0 0 14px color-mix(in srgb,var(--c) 45%,transparent)}
+.cutin[data-rarity=UR] .cutin-text b{background-image:linear-gradient(180deg,#2c55ad,#14264f);filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 0 10px rgba(255,205,96,.85))}
+.battle.roomy .battle-slot:not(.inspecting) .cutin-text::before{background:linear-gradient(0deg,rgba(255,252,245,.95) 30%,transparent)}

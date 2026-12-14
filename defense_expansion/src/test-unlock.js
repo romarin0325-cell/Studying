@@ -43,7 +43,7 @@ export function testGrant(p,kind='wallet',now=Date.now()){
   switch(kind){
     case 'event-flip':p.eventFlip=!p.eventFlip;return '격주 이벤트를 바꿨어요.';
     case 'trial-day':if(p.beginner&&!p.beginner.closed){p.beginner.count=Math.min(7,p.beginner.count+1);p.beginner.last=calendar(now).day;}p.daily={day:calendar(now).day,combat:false,merges:0,idle:false,free:false,relicFree:false,bouquet:false,accel:false,claimed:[]};p.petDay='';return '다음 접속일로 이동했어요.';
-    case 'ftue-reset':p.ftue.done=[];p.ftue.seen=[];p.ftue.tours=[];p.ftue.skipped=false;p.firstTen=false;return '튜토리얼을 초기화했어요.';
+    case 'ftue-reset':p.ftue.done=[];p.ftue.seen=[];p.ftue.tours=[];p.ftue.skipped=false;p.firstTen=false;delete p.guardianTen;return '튜토리얼을 초기화했어요.';
     case 'wallet':add('dreams',TEST_GRANT);add('dust',TEST_GRANT);return '테스트 지급: 꿈의결정·별가루 +10,000';
     case 'dreams':add('dreams',100000);return '테스트 지급: 꿈의결정 +100,000';
     case 'dust':add('dust',1000000);return '테스트 지급: 별가루 +1,000,000';

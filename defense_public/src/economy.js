@@ -80,8 +80,8 @@ export function combatPower(id,entry,beds,relicBonus=0){
   const h=HERO[id];if(!h||!entry?.owned)return 0;
   return Math.round(POWER_BASE*POWER_RARITY[h.rarity]*(POWER_FACTOR[id]??1)*heroMultiplier(entry,beds)*(1+relicBonus)*(1+POWER_SPECIAL_SHARE*(specialMultiplier(entry.enhance)-1)));
 }
-// The first slot comes with the dispatch feature, then one more at 14, 20 and 28.
-export const DISPATCH_UNLOCK_STAGES=Object.freeze([10,14,20,28]);
+// The first slot comes with the dispatch feature, then one more at 10, 16 and 24.
+export const DISPATCH_UNLOCK_STAGES=Object.freeze([7,10,16,24]);
 export const dispatchSlots=cleared=>DISPATCH_UNLOCK_STAGES.filter(stage=>cleared>=stage).length;
 // The 108- and 90-stage routes opened the slots at old steps 9, 18, 27 and 36, earlier than the 36-stage route does. A save
 // from them keeps every slot it had, so a dispatch already under way stays valid. One step of slack: revision 2 opened the

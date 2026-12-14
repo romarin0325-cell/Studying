@@ -19,9 +19,8 @@ function storeFor(p){
 }
 
 test('features open in order and migrated notices and tours keep their progress',()=>{
-  const expected={garden:2,relic:4,library:6,draft:8,dispatch:10,season:12,request:16,monthly:20,event:23};
+  const expected={garden:2,relic:3,draft:4,library:6,dispatch:7,season:8,request:12,monthly:14,event:16};
   assert.deepEqual(UNLOCKS,expected);
-  assert.deepEqual(TOUR_IDS,Object.keys(expected).filter(id=>id!=='request'));
   assert.equal(TIERS.easy.unlock,3);
   const p=createProfile(NOW);
   for(const [id,stage] of Object.entries(expected)){
@@ -43,6 +42,7 @@ test('features open in order and migrated notices and tours keep their progress'
   assert.equal(featureOpen(loaded,'relic'),true);
   assert.equal(featureOpen(loaded,'dispatch'),false);
   assert.deepEqual(newlyOpened(loaded),['library']);
+  assert.deepEqual(TOUR_IDS,Object.keys(expected).filter(id=>id!=='request'));
 });
 
 test('growth and dispatch commit synchronously and keep the active expedition byte-identical',()=>{
@@ -112,7 +112,7 @@ test('an older draft checkpoint keeps its boss count through the intro-stage sav
   const old=engine.serialize(createBattle(p));
   p.active.run=old;delete p.active.snapshot;delete p.stageRev;
   const loaded=parseProfile(p);assert.ok(loaded);
-  assert.equal(loaded.cleared,8,'old position 14 (5 + nine intro steps) is stage 8 of the route');
+  assert.equal(loaded.cleared,5,'old position 14 (5 + nine intro steps) falls between stages 5 and 6');
   assert.equal(engine.serialize(resumeBattle(loaded)),old);
 });
 

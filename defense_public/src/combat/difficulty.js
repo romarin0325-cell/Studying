@@ -27,6 +27,6 @@ export function challengePace(wave,mode){
 export const bandHp=(tier,position)=>routeHp(tier.from+(tier.to-tier.from)*position);
 // Health multiplier of a six-wave (main or twin) battle. Twin changes the stage difficulty on each wave (`band`).
 export const stageHp=({chapter,mode,tier,legacyMainStage,band})=>mode==='twin'?bandHp(TIERS[tier]||TIERS.easy,band):legacyMainStage===undefined?CHAPTERS[chapter].hp:previousStageHp(legacyMainStage);
-// One enemy-health multiplier per mode, measured at the public easy and hard unlock gates.
-const MODE_HP=Object.freeze({weekly:.44,monthly:.20,oath:.31,twin:.30});
+// One enemy-health multiplier per mode (the boss rush has its own curve in engine.js), measured at the public easy and hard unlock gates.
+const MODE_HP=Object.freeze({weekly:.44,oath:.31,twin:.30});
 export const modeHp=mode=>MODE_HP[mode]??1;

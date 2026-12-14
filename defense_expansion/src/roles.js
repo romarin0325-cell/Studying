@@ -8,6 +8,13 @@
 // Area basic attacks come from the attack shape (anything but single).
 import {HERO} from './content.js';
 
+// The seven attack types, named once for every screen, oath and report.
+export const ATTACK_TYPES=Object.freeze({single:'단일',splash:'범위',pulse:'주변',beam:'관통',cross:'십자',chain:'연쇄',zone:'장판'});
+// A companion's card answers two questions: what they are for (role, one job each) and how their basic attack lands.
+// The second tag always comes from the battle data, so it cannot drift from the real attack.
+export const heroTags=id=>[HERO[id].role,ATTACK_TYPES[HERO[id].shape]];
+export const tagLine=id=>heroTags(id).join(' · ');
+
 export const ROLES=Object.freeze({
   star_boy:['strike'],snow_rabbit:['strike','control'],silver_rabbit:['support'],night_rabbit:['strike'],
   siren:['support'],mushroom_king:['strike'],underdog:['strike'],joker:['strike'],sunflower:['strike'],

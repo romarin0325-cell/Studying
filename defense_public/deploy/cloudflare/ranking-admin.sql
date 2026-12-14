@@ -1,0 +1,7 @@
+-- Run one statement at a time. IDs use the registered spelling or any ASCII case.
+-- SELECT id,datetime(created_at,'unixepoch') AS registered_utc,hidden FROM rank_players ORDER BY created_at DESC,rowid DESC LIMIT 50;
+-- UPDATE rank_players SET hidden=1 WHERE id='Example';
+-- UPDATE rank_players SET hidden=0 WHERE id='Example';
+-- DELETE FROM rank_players WHERE id='Example';
+-- Keep ownership when retiring a balance revision.
+-- DELETE FROM rank_scores WHERE rev=0;

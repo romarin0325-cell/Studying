@@ -292,7 +292,7 @@ em{font-style:normal}
 .sheet[data-kind=draw]{height:100dvh;max-height:100dvh;border-radius:0;border:0;background:#05071a;animation:none;overflow:hidden}
 .sheet[data-kind=draw]::before{display:none}
 .sheet[data-kind=draw] .sheet-top{position:absolute;left:0;right:0;top:0;z-index:6;border:0;background:linear-gradient(180deg,rgba(4,6,20,.85),transparent)}
-.sheet[data-kind=draw] .sheet-body{flex:1;padding:0;position:relative;background:var(--altar) 50% 70%/cover}
+.sheet[data-kind=draw] .sheet-body{flex:1;padding:0;position:relative;background:var(--altar) var(--altar-plate)}
 .sheet[data-kind=draw] .sheet-footer{position:relative;z-index:6;border:0;background:linear-gradient(180deg,rgba(5,7,22,.6),#05071a)}
 .reveal-stage{--c:#d4dcea;position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:78px 12px 22px;overflow:hidden;isolation:isolate}
 .reveal-stage[data-top=R]{--c:#6fc0ff}.reveal-stage[data-top=SR]{--c:#c69cff}.reveal-stage[data-top=UR]{--c:#ffd36a}
@@ -915,7 +915,7 @@ body[data-battle=true] .battle-notice,body[data-battle=true] .overlay{backdrop-f
   .settings-actions{grid-template-columns:1fr}
 }
 @media(min-width:600px){
-  .app{border-left:1px solid var(--line2);border-right:1px solid var(--line2)}
+  .app{outline:1px solid var(--line2)}
   .overlay{align-items:center}
   .sheet{border-radius:24px;border-bottom:1px solid var(--line2);max-height:87vh}
 }
@@ -991,29 +991,36 @@ body[data-battle=true] .battle-notice,body[data-battle=true] .overlay{backdrop-f
 @media (max-height:640px),(max-width:350px){.bed-row{padding-top:12vh}.bed-art{width:min(24vw,84px)}.bed-level{top:calc(min(24vw,84px) - 14px)}.bed-lock{top:calc(min(24vw,84px)/2 - 16px)}.bed-sub{display:none}.greenhouse{padding-top:52px}}
 
 /* ───────── Ultimate cut-in and aura chips ───────── */
-.cutin{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
-.cutin-band{position:absolute;left:-12%;right:-12%;top:7%;height:22%;transform:skewY(-7deg);border-block:2px solid var(--c);
+/* The band sweeps over the slot beside or under the arena, never over the roads or the effect it announces. While a
+   unit card fills the slot the band stays away. */
+.cutin{position:absolute;inset:-5px -14px;z-index:7;pointer-events:none;overflow:hidden}
+.battle-slot.inspecting .cutin{display:none}
+.battle-slot:has(>.cutin) .wave-strip,.battle-slot:has(>.cutin) .slot-empty{opacity:.1}
+.cutin-band{position:absolute;left:-4%;right:-4%;top:13%;height:74%;transform:skewY(-3deg);border-block:2px solid var(--c);
   background:linear-gradient(90deg,rgba(6,8,26,0),rgba(6,8,26,.88) 14%,rgba(10,12,36,.88) 86%,rgba(6,8,26,0)),radial-gradient(ellipse at 30% 50%,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%);
   box-shadow:0 0 24px color-mix(in srgb,var(--c) 55%,transparent);animation:cutin-band 1100ms cubic-bezier(.2,.85,.25,1) both}
 .cutin-lines{position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 26px,rgba(255,255,255,.12) 26px 28px,transparent 28px 60px);animation:cutin-lines .5s linear infinite}
-.cutin-art{position:absolute;left:14%;bottom:-6%;height:165%;aspect-ratio:1;transform:skewY(7deg);animation:cutin-art 1100ms cubic-bezier(.2,.85,.25,1) both}
+.cutin-art{position:absolute;left:5%;top:-14%;height:190%;aspect-ratio:1;transform:skewY(3deg);animation:cutin-art 1100ms cubic-bezier(.2,.85,.25,1) both}
 .cutin-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6)) drop-shadow(0 0 14px color-mix(in srgb,var(--c) 70%,transparent))}
-.cutin-text{position:absolute;left:44%;right:12%;top:50%;transform:translateY(-50%) skewY(7deg);display:grid;gap:2px;animation:cutin-text 1100ms cubic-bezier(.2,.85,.25,1) both}
+.cutin-text{position:absolute;left:48%;right:7%;top:50%;transform:translateY(-50%) skewY(3deg);display:grid;gap:2px;animation:cutin-text 1100ms cubic-bezier(.2,.85,.25,1) both}
 .cutin-text small{font-size:11px;font-weight:800;letter-spacing:.12em;color:color-mix(in srgb,var(--c) 70%,#fff)}
 .cutin-text b{font-family:var(--display);font-weight:400;font-size:clamp(20px,6.4vw,30px);line-height:1.1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 16px color-mix(in srgb,var(--c) 80%,transparent);word-break:keep-all}
-.cutin[data-rarity=UR] .cutin-band{height:26%;top:5%;border-color:#ffe08a;box-shadow:0 0 34px rgba(255,214,120,.65);animation-duration:1600ms}
+.cutin[data-rarity=UR] .cutin-band{height:82%;top:9%;border-color:#ffe08a;box-shadow:0 0 34px rgba(255,214,120,.65);animation-duration:1600ms}
 .cutin[data-rarity=UR] .cutin-band::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,240,200,.55) 45%,rgba(255,170,240,.35) 52%,rgba(160,230,255,.35) 58%,transparent 70%);background-size:250% 100%;animation:cutin-sheen 1.1s .2s ease-out both}
 .cutin[data-rarity=UR] .cutin-art,.cutin[data-rarity=UR] .cutin-text{animation-duration:1600ms}
 .cutin[data-rarity=UR] .cutin-text b{background:linear-gradient(180deg,#fffaf0,#ffd36a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(255,210,110,.7))}
-.cutin[data-rarity=C] .cutin-band,.cutin[data-rarity=R] .cutin-band{height:18%}
+.cutin[data-rarity=C] .cutin-band,.cutin[data-rarity=R] .cutin-band{top:18%;height:64%}
 .cutin[data-reduced=true] .cutin-band,.cutin[data-reduced=true] .cutin-art,.cutin[data-reduced=true] .cutin-text{animation:cutin-fade 700ms ease both}
 .cutin[data-reduced=true] .cutin-lines,.cutin[data-reduced=true] .cutin-band::after{animation:none}
-@keyframes cutin-band{0%{transform:skewY(-7deg) translateX(-105%);opacity:0}16%{transform:skewY(-7deg) translateX(0);opacity:1}80%{transform:skewY(-7deg) translateX(0);opacity:1}100%{transform:skewY(-7deg) translateX(30%);opacity:0}}
-@keyframes cutin-art{0%{transform:skewY(7deg) translateX(-60px) scale(.9);opacity:0}22%{transform:skewY(7deg) translateX(0) scale(1);opacity:1}80%{transform:skewY(7deg) translateX(14px) scale(1.02);opacity:1}100%{transform:skewY(7deg) translateX(40px);opacity:0}}
-@keyframes cutin-text{0%,10%{transform:translateY(-50%) skewY(7deg) translateX(60px);opacity:0}28%{transform:translateY(-50%) skewY(7deg) translateX(0);opacity:1}80%{opacity:1}100%{transform:translateY(-50%) skewY(7deg) translateX(-20px);opacity:0}}
+@keyframes cutin-band{0%{transform:skewY(-3deg) translateX(-105%);opacity:0}16%{transform:skewY(-3deg) translateX(0);opacity:1}80%{transform:skewY(-3deg) translateX(0);opacity:1}100%{transform:skewY(-3deg) translateX(30%);opacity:0}}
+@keyframes cutin-art{0%{transform:skewY(3deg) translateX(-60px) scale(.9);opacity:0}22%{transform:skewY(3deg) translateX(0) scale(1);opacity:1}80%{transform:skewY(3deg) translateX(14px) scale(1.02);opacity:1}100%{transform:skewY(3deg) translateX(40px);opacity:0}}
+@keyframes cutin-text{0%,10%{transform:translateY(-50%) skewY(3deg) translateX(60px);opacity:0}28%{transform:translateY(-50%) skewY(3deg) translateX(0);opacity:1}80%{opacity:1}100%{transform:translateY(-50%) skewY(3deg) translateX(-20px);opacity:0}}
 @keyframes cutin-lines{to{background-position:-60px 0}}
 @keyframes cutin-sheen{from{background-position:120% 0}to{background-position:-60% 0}}
 @keyframes cutin-fade{0%,100%{opacity:0}20%,75%{opacity:1}}
+/* A UR ultimate also lights the rim of the board for a moment, so the band and the effect read as one. */
+.arena-wrap.flare::after{content:'';position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 70%,#fff),inset 0 0 26px color-mix(in srgb,var(--c) 75%,transparent);animation:board-flare .7s ease-out both}
+@keyframes board-flare{from{opacity:1}to{opacity:0}}
 .aura-chips{position:absolute;top:8px;right:8px;z-index:3;display:flex;flex-direction:row-reverse;gap:6px;pointer-events:none}
 .aura-chip{position:relative;width:36px;height:36px;border-radius:50%;padding:3px;background:conic-gradient(var(--c) calc(var(--p)*360deg),rgba(20,26,60,.85) 0);box-shadow:0 0 10px color-mix(in srgb,var(--c) 55%,transparent);animation:chip-in .3s cubic-bezier(.3,1.6,.5,1)}
 .aura-chip img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#121a40;border:1px solid rgba(0,0,0,.4)}
@@ -1073,7 +1080,7 @@ body[data-battle=true] .battle-notice,body[data-battle=true] .overlay{backdrop-f
 .boss-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;display:none}
 .boss-line.live .boss-bar{display:block}
 .boss-bar i{display:block;height:100%;transform-origin:left;background:linear-gradient(90deg,#ff5f86,#ffb36b);transition:transform .2s}
-.boss-main small{font-size:10.5px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.boss-main small{font-size:10.5px;line-height:1.3;color:var(--text3);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all}
 .wave-strip .battle-hint{margin:0;font-size:10.5px;text-align:left;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .unit-panel{position:absolute;inset:0;z-index:6;margin:0;padding:9px 10px;box-sizing:border-box;box-shadow:0 -6px 24px rgba(0,0,0,.45),var(--shadow);animation:card-up .18s cubic-bezier(.2,.9,.3,1)}
 .unit-panel{display:flex;flex-direction:column;justify-content:space-between}
@@ -1703,15 +1710,20 @@ em.scaled{font-style:normal;font-weight:800;color:var(--teal);text-shadow:0 0 8p
 .prep-reward.perfect.done .ic{color:var(--gold-ink)}
 .perfect-rule{display:block;margin-top:6px;font-size:11px;color:var(--text3);line-height:1.4}
 
-/* ───────── Summon ───────── */
-.sm{position:relative;min-height:100%;display:flex;flex-direction:column;gap:10px;padding:calc(62px + var(--top-shift)) 14px 14px;isolation:isolate;background:var(--altar) 50% 62%/cover}
+/* ───────── Summon ─────────
+   The altar is one plate, placed from the window alone (like `cover` on a box 480 wide and as tall as the page area), so
+   it stands still between this screen and the reveal. Their own boxes differ in height whenever the window is short. */
+:root{--altar-w:min(100vw,480px);--altar-box:calc(100dvh - 60px);--altar-h:max(var(--altar-box),calc(var(--altar-w)*1.7917));
+  --altar-plate:calc((var(--altar-w) - var(--altar-h)/1.7917)/2) calc((var(--altar-box) - var(--altar-h))*.62)/auto var(--altar-h) no-repeat}
+.app[data-screen=summon] #content{padding-bottom:0}
+.sm{position:relative;min-height:100%;display:flex;flex-direction:column;gap:10px;padding:calc(62px + var(--top-shift)) 14px 30px;isolation:isolate;background:var(--altar) var(--altar-plate)}
 .sm::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,22,.72) 0,rgba(5,7,22,.12) 26%,rgba(5,7,22,0) 50%,rgba(6,9,26,.5) 80%,rgba(6,9,26,.9) 100%)}
 .sm[data-banner=season]::after,.sm[data-banner=relic]::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:color;opacity:.55}
 .sm[data-banner=season]::after{background:radial-gradient(ellipse at 50% 55%,#8b5cf0,#2a1660 80%)}
 .sm[data-banner=relic]::after{background:radial-gradient(ellipse at 50% 55%,#e0a040,#3a2408 80%)}
 .sm-tabs{position:relative;z-index:3}
 .sm-tabs .dot{top:6px;right:16%}
-.sm-stage{position:relative;flex:1;min-height:330px}
+.sm-stage{position:relative;flex:1;min-height:min(330px,38dvh)}
 .sm-halo{pointer-events:none;position:absolute;left:0;right:0;margin:0 auto;bottom:16%;width:min(86%,360px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,230,170,0) 0 8deg,rgba(255,230,170,.2) 10deg 14deg,rgba(255,230,170,0) 16deg 24deg);-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent);animation:spin 50s linear infinite}
 .sm[data-banner=season] .sm-halo{background:repeating-conic-gradient(from 0deg,rgba(210,170,255,0) 0 8deg,rgba(210,170,255,.26) 10deg 14deg,rgba(210,170,255,0) 16deg 24deg)}
 .sm-figure{pointer-events:none;position:absolute;left:0;right:0;margin:0 auto;bottom:6%;height:84%;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(255,230,170,.25));animation:breathe 5s ease-in-out infinite}
@@ -2233,6 +2245,21 @@ em.scaled{font-style:normal;font-weight:800;color:var(--teal);text-shadow:0 0 8p
 .form-bar .auto-btn{flex-shrink:0;min-height:44px;padding-inline:12px;white-space:nowrap}
 .form-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding-bottom:16px}
 .form-list{grid-auto-rows:max-content}
+/* A landscape window is wide and low: stacked like on a phone, the loadout pushed the list down to one or two rows.
+   There the sheet opens into two panes, the team being built (with its confirm button) beside a list of full height. */
+.form-side,.form-main{display:contents}
+@media(min-width:760px) and (min-aspect-ratio:1/1){
+  .sheet:is([data-kind=team],[data-kind=twin-party]){width:min(100vw - 40px,1060px);height:min(92dvh,820px);max-height:none;display:grid;grid-template-columns:clamp(320px,40%,420px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .sheet:is([data-kind=team],[data-kind=twin-party])::before{display:none}
+  .sheet:is([data-kind=team],[data-kind=twin-party]) .sheet-top{grid-column:1/-1}
+  .sheet:is([data-kind=team],[data-kind=twin-party]) .sheet-body{display:contents}
+  .form-side{display:block;grid-area:2/1;min-height:0;overflow-y:auto;padding:16px 8px 12px 20px}
+  .form-main{display:flex;flex-direction:column;grid-area:2/2/4/3;min-height:0;padding:16px 20px 0 12px}
+  .sheet:is([data-kind=team],[data-kind=twin-party]) .sheet-footer{grid-area:3/1;border-top:0;background:none!important;padding:8px 8px 18px 20px}
+  .form-main .form-bar,.form-main .twin-tabs{margin:0 0 10px}
+  .form-main .choose-list{grid-template-columns:repeat(auto-fill,minmax(256px,1fr))}
+  .form-main .form-list{padding-right:4px;scrollbar-width:thin}
+}
 .relic-slot b{word-break:keep-all}
 .rl-row.end::before{display:none}
 
@@ -2274,22 +2301,19 @@ em.scaled{font-style:normal;font-weight:800;color:var(--teal);text-shadow:0 0 8p
 .draft-info .ic{width:17px;height:17px}
 .draft-help .link{min-height:28px}
 
-/* Summon tab switch: a slanted band with the banner name crosses the stage while the figures trade places. */
-.sm-ghost{position:absolute;z-index:1;pointer-events:none}
-.sm-wipe{position:absolute;inset:0;z-index:3;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.sm-wipe-band{position:relative;width:150%;height:min(46%,190px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px),linear-gradient(180deg,var(--wb2),var(--wb) 30%,var(--wb) 70%,var(--wb2));
-  box-shadow:0 0 0 1.5px rgba(255,255,255,.4) inset,0 16px 40px rgba(0,0,0,.45)}
-.sm-wipe-band::before,.sm-wipe-band::after{content:'';position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(255,240,200,.95) 30%,rgba(255,255,255,1) 50%,rgba(255,240,200,.95) 70%,transparent)}
-.sm-wipe-band::before{top:10px}.sm-wipe-band::after{bottom:10px}
-.sm-wipe-shine{position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);animation:wipeShine .76s ease-out}
-.sm-wipe-band small,.sm-wipe-band b{position:relative;transform:skewX(14deg)}
-.sm-wipe-band small{font-size:11px;font-weight:800;letter-spacing:.38em;color:rgba(255,255,255,.8)}
-.sm-wipe-band b{font-family:var(--display);font-weight:400;font-size:38px;line-height:1.1;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.5)}
-.sm-wipe[data-banner=normal]{--wb:rgba(36,78,178,.96);--wb2:rgba(18,36,96,.96)}
-.sm-wipe[data-banner=season]{--wb:rgba(104,58,200,.96);--wb2:rgba(46,22,110,.96)}
-.sm-wipe[data-banner=relic]{--wb:rgba(184,116,30,.96);--wb2:rgba(92,52,10,.96)}
-@keyframes wipeShine{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+/* Summon tab switch: the burst (hatched disc, rings) opens behind the figure and never covers it. */
+.sm-ghost{position:absolute;z-index:1;pointer-events:none;animation:none}
+.sm-ghost.flash{filter:brightness(0) invert(1) drop-shadow(0 0 16px #fff)}
+.sm-burst{--bc:#8fd0ff;position:absolute;inset:0;pointer-events:none}
+/* The rings grow past a phone's width: cut them at the edge so the page cannot slide sideways. */
+.sm{overflow-x:clip}
+.sm[data-banner=season] .sm-burst{--bc:#d0a6ff}
+.sm[data-banner=relic] .sm-burst{--bc:#ffd27a}
+.sm-burst i{position:absolute;left:50%;top:52%;width:min(84%,340px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;opacity:0;animation:sm-open .46s cubic-bezier(.12,.8,.3,1) .04s both}
+.sm-burst .disc{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--bc) 85%,#fff) 0 8px,transparent 8px 19px);-webkit-mask:radial-gradient(closest-side,transparent 46%,#000 47%);mask:radial-gradient(closest-side,transparent 46%,#000 47%);--from:.35;--to:1.7}
+.sm-burst .ring{border:9px solid #fff;box-sizing:border-box;--from:.2;--to:1.28}
+.sm-burst .ring.late{border:2px solid var(--bc);--from:.3;--to:1.62;animation-delay:.1s;animation-duration:.6s}
+@keyframes sm-open{0%{transform:scale(var(--from));opacity:1}55%{opacity:.95}100%{transform:scale(var(--to));opacity:0}}
 
 /* ───────── Battle arrangements (fitBattle) ─────────
    rail: wide windows get a right column for the slot, the ultimates and the controls. */
@@ -2300,7 +2324,7 @@ em.scaled{font-style:normal;font-weight:800;color:var(--teal);text-shadow:0 0 8p
 .app[data-layout=rail] .hud{grid-area:hud}
 .app[data-layout=rail] .battle-stage{grid-area:stage;margin:4px 0 16px}
 .app[data-layout=rail] .battle-dock{grid-area:dock;display:flex;flex-direction:column;min-height:0;padding:6px 0 20px}
-.app[data-layout=rail] .battle-slot{height:auto;min-height:178px;margin:0}
+.app[data-layout=rail] .battle-slot{height:178px;flex:none;margin:0}
 
 .app[data-layout=rail] .unit-panel{justify-content:flex-start;gap:12px;padding:12px}
 .app[data-layout=rail] .unit-card-row{grid-template-columns:1fr}
@@ -2313,12 +2337,24 @@ em.scaled{font-style:normal;font-weight:800;color:var(--teal);text-shadow:0 0 8p
 .battle.short .unit-card-head .unit-face{width:38px;height:38px}
 .battle.short .unit-card-head .unit-trait-line{display:none}
 .battle.short .unit-card-row .unit-skill,.battle.short .unit-card-row .unit-actions button,.battle.short .unit-card-row .fixed-target{min-height:34px}
-/* rail: the wave strip stays in view and the unit card stands under it (the column has the room). */
-.app[data-layout=rail] .battle-slot{display:flex;flex-direction:column;gap:10px}
-.app[data-layout=rail] .wave-strip{height:auto;min-height:0;flex:none}
-.app[data-layout=rail] .battle-slot.inspecting .wave-strip{opacity:1;pointer-events:auto}
-.app[data-layout=rail] .unit-panel{position:relative;inset:auto;flex:none}
-.app[data-layout=rail] .battle.tight .battle-slot.inspecting .wave-strip{display:none}
+/* roomy rail: the wave strip stays in view and the unit card has its own place under it. Both places keep their size, so
+   opening a card moves nothing. */
+.slot-empty{display:none}
+.battle.roomy .battle-slot{height:314px;display:flex;flex-direction:column;gap:10px}
+.battle.roomy .wave-strip{height:124px;flex:none}
+.battle.roomy .battle-hint{flex:none}
+.battle.roomy .battle-slot.inspecting .wave-strip{opacity:1;pointer-events:auto}
+.battle.roomy .unit-panel{position:relative;inset:auto;flex:1}
+.battle.roomy .battle-slot:not(.inspecting) .slot-empty{flex:1;margin:0;display:grid;place-items:center;border-radius:16px;border:1px dashed var(--line2);font-size:12px;color:var(--text3)}
+.battle.roomy .battle-slot.inspecting .cutin{display:block;bottom:auto;height:128px}
+.app[data-layout=rail] .battle:not(.roomy) .cutin-art{left:-8%;height:158%;top:0}
+.app[data-layout=rail] .battle:not(.roomy) .cutin-text{left:50%;right:7%}
+/* The whole column is free: the band opens into a portrait panel with the name along its foot. */
+.battle.roomy .battle-slot:not(.inspecting) .cutin-band{top:8%;height:84%;overflow:hidden}
+.battle.roomy .battle-slot:not(.inspecting) .cutin-art{left:14%;top:-4%;height:128%}
+.battle.roomy .battle-slot:not(.inspecting) .cutin-text{left:9%;right:9%;top:auto;bottom:0;padding:34px 0 14px;animation-name:cutin-foot}
+.battle.roomy .battle-slot:not(.inspecting) .cutin-text::before{content:'';position:absolute;z-index:-1;inset:0 -14% -40px;background:linear-gradient(0deg,rgba(6,8,26,.92) 30%,transparent)}
+@keyframes cutin-foot{0%,10%{transform:skewY(3deg) translateX(60px);opacity:0}28%{transform:skewY(3deg) translateX(0);opacity:1}80%{opacity:1}100%{transform:skewY(3deg) translateX(-20px);opacity:0}}
 /* Progress reset: the one destructive control in settings reads as such. */
 .settings-row.reset{margin-top:10px}
 .secondary.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
