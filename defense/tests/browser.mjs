@@ -220,8 +220,8 @@ try{
   {
     const rich=createProfile(NOW);rich.dreams=5000;const t=await boot(390,844,rich),{page}=t;
     await nav(page,'소환');await page.locator('[data-draw="10"]').click();
-    assert.equal(await page.locator('#sheet[data-kind="quiz"] .quiz-choice').count(),4,'a 10-pull asks a concept question first');
-    const prompt=(await page.locator('.quiz-prompt').innerText()).trim(),asked=allQuestions('concept').find(c=>c.prompt===prompt);assert.ok(asked);
+    assert.equal(await page.locator('#sheet[data-kind="quiz"] .quiz-choice').count(),4,'a 10-pull asks a study question first');
+    const prompt=(await page.locator('.quiz-prompt').innerText()).trim(),asked=[...allQuestions('term','en-words'),...allQuestions('concept')].find(c=>c.prompt===prompt);assert.ok(asked,'a new player studies English words first');
     await page.locator(`[data-quiz-choice="${(asked.answer+1)%asked.choices.length}"]`).click();await page.locator('[data-action="quiz-go"]').click();
     assert.equal(await page.locator('.reveal-grid .hero-card').count(),10);assert.equal((await profile(page)).dreams,4000);
     assert.deepEqual((await profile(page)).study.wrong.map(w=>w.id),[asked.id]);await close(page);
