@@ -53,7 +53,8 @@ test('questions are served by kind and linked back to their lecture or term',()=
   assert.equal(c.kind,'concept');assert.equal(c.lecture,firstLecture.id);assert.equal(t.kind,'term');assert.equal(t.term,firstTerm.id);
   assert.deepEqual(lectureQuestions(firstLecture.id).map(q=>q.id),firstLecture.quizzes.map(q=>q.id));
   assert.deepEqual(termQuestions(firstTerm.id).map(q=>q.id),firstTerm.quizzes.map(q=>q.id));
-  assert.equal(allQuestions('concept').length,COURSE.lectures.length*3);assert.equal(allQuestions('term').length,COURSE.terms.length*2);
+  assert.equal(allQuestions('concept',COURSE.id).length,COURSE.lectures.length*3);assert.equal(allQuestions('term',COURSE.id).length,COURSE.terms.length*2);
+  assert.ok(allQuestions('concept').every(q=>q.course),'every question names its course');
   assert.equal(questionOf('term',firstLecture.quizzes[0].id),null,'a lecture question is not a term question');
   for(let i=0;i<20;i++)assert.notEqual(pickQuestion('concept',Math.random,c.id).id,c.id);
 });

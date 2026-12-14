@@ -138,7 +138,6 @@
   "src/preview/requests.js": ["defense","defense_expansion"],
   "src/preview/season.js": ["defense","defense_expansion"],
   "src/preview/twin.js": ["defense","defense_expansion"],
-  "src/quiz.js": ["defense","defense_expansion"],
   "src/roles.js": ["defense","defense_public"],
   "src/runtime.js": ["defense","defense_public","defense_expansion"],
   "src/save/defaults.js": ["defense","defense_expansion"],
@@ -146,7 +145,6 @@
   "src/smart-auto.js": ["defense","defense_public"],
   "src/test-unlock.js": ["defense","defense_expansion"],
   "src/theme-bright.css": ["defense","defense_expansion"],
-  "src/tutor.js": ["defense","defense_expansion"],
   "tests/beginner.test.mjs": ["defense","defense_expansion"],
   "tests/companion-vfx.test.mjs": ["defense","defense_expansion"],
   "tests/dawn.test.mjs": ["defense","defense_expansion"],
@@ -168,7 +166,6 @@
   "tests/save-fallback.test.mjs": ["defense","defense_public","defense_expansion"],
   "tests/sd-pipeline.test.mjs": ["defense","defense_expansion"],
   "tests/solo.test.mjs": ["defense","defense_expansion"],
-  "tests/study.test.mjs": ["defense","defense_expansion"],
   "tests/tags.test.mjs": ["defense","defense_public","defense_expansion"],
   "tests/text.test.mjs": ["defense","defense_public","defense_expansion"],
   "tests/trait-render.test.mjs": ["defense","defense_public","defense_expansion"]
