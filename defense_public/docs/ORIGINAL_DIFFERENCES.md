@@ -107,8 +107,10 @@
 
 ### H. 학습 콘텐츠 — 원본만
 강의·용어 퀴즈, 오답 노트, 루미 AI 해설(Gemini 키 입력), 파견 가속 퀴즈, 소환 퀴즈. 공개판에는 없고 되살리지 않는다(`defense_public/AGENTS.md`).
-코드(원본만): `course.js`, `quiz.js`, `tutor.js`, `app.js`의 학습 화면.
-**수정이 오면**: 원본만.
+코드(원본만): `course.js`, `courses.js`, `courses/*.js`, `study-path.js`, `quiz.js`, `tutor.js`, `app.js`의 학습 화면.
+- 2026-12-14(PR 746): 원본에 기초 과목(영어·일본어 단어·문법, AI 상식)과 단계 해금을 넣었다. 소유자 결정은 "공개판에는 넣지 않고 모바일 앱에는 넣는다"이다.
+- 확장본(`defense_expansion/`)은 PM 과목만 그대로 둔다. 그래서 `quiz.js`·`tutor.js`·`tests/study.test.mjs`를 `--split`으로 공유 목록에서 뺐다. 기초 과목은 원본의 학습 방향(모바일 앱)에 속하고, 확장본은 16명 동료 시험용이라 학습 범위를 늘리지 않는다.
+**수정이 오면**: 원본만. 단, PM 과목 문항·해설이나 퀴즈 공통 버그(확장본에도 있는 `course.js`, PM 흐름)를 고치면 확장본에도 바뀐 부분만 옮긴다. 기초 과목(`courses*`, `study-path.js`)과 과목별 튜터 말투는 원본만이다. 확장본에 기초 과목을 넣으려면 소유자 결정이 먼저다.
 
 ### I. 저장·공개 웹·집계·랭킹 — 공개판 고유
 | 항목 | 의도 | 코드 |
@@ -157,7 +159,7 @@
 | `test-unlock.js` | D 스테이지 수(테스트 도구) |
 | `style.css`, `theme-bright.css` | E 새싹 걸음 스타일, I 공개 웹, H 학습 화면(원본) |
 
-**원본에만 있는 파일**: `course.js`, `quiz.js`, `tutor.js`(H 학습).
+**원본에만 있는 파일**: `course.js`, `courses.js`, `courses/*.js`, `study-path.js`, `quiz.js`, `tutor.js`(H 학습). 원본과 확장본 사이에서는 `quiz.js`·`tutor.js`·`tests/study.test.mjs`가 2026-12-14부터 갈라진 파일이다(H).
 **공개판에만 있는 파일**: `tempo.js`(A), `save/stages.js`(D), `analytics.js`, `analytics-schema.js`, `public-session.js`, `public-web.css`, `ranking.js`, `ranking-schema.js`, `ranking-view.js`(I).
 
 ## 4. 두 판본에 공통으로 둔 최근 결정 (헷갈리기 쉬운 것)
@@ -175,6 +177,7 @@
 - 2026-12-09: D를 36스테이지로 다시 압축하고 기능 해금표를 공개판 고유로 분리. E 새싹 일곱째 걸음 8. L 튜토리얼 건너뛰기 추가.
 - 2026-12-10: K를 확장본 기준으로 고침. 3장 '같은 파일' 목록을 `scripts/defense-editions.json`과 검사 도구로 대체하고, 빠져 있던 `save/*`·`power-factor.js`를 갈라진 파일에 추가. 전투 체크포인트의 과거 형식 변환은 `src/combat/checkpoint-upgrade.js`(원본·공개판 같은 파일)에 있다.
 - 2026-12-10(2): 공개판 전투 엔진의 D 차이(스테이지 범위·옛 스테이지 유지·도전 구간 체력·서약 진행·쌍성 웨이브별 난이도·모드별 체력 배율)를 `combat/difficulty.js`로 옮겨 `combat/engine.js`를 원본과 같은 파일로 만들었다. 엔진 수정은 이제 `--sync`로 옮기고 `--check`가 검사한다. 옛 엔진과 웨이브 계획·도전 체력·전투 진행·복원 판정이 모두 같음을 대조했다.
+- 2026-12-14: H에 원본 기초 과목(PR 746)과 확장본과의 의도적 분리(`quiz.js`·`tutor.js`·`tests/study.test.mjs`, 확장본은 PM만)를 기록.
 
 ## 2026-12-09 저장 경계·필살기 정의 정리
 
