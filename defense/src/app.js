@@ -8,7 +8,9 @@ import {autoDeck,autoRelics,autoTwin,oathDeck} from './auto-team.js';
 import {ATTACK_TYPES,heroTags,tagLine} from './roles.js';
 import {GIFTS,GIFT_IDS,FAVORITE,FAVORITE_LINES,BOND_MAX,bondNeed,giftPoints} from './bond.js';
 import {COURSE} from './course.js';
-import {questionOf,pickQuestion,lectureById,termById,lectureQuestions,termQuestions,KIND_NAME} from './quiz.js';
+import {questionOf,questionByKey,pickQuestion,lectureById,termById,lectureQuestions,termQuestions,labelOf} from './quiz.js';
+import {TRACKS,courseById,PM_ID} from './courses.js';
+import {currentTrack,trackOpen,stageStatus,lectureStatus,quizPool,drawKey,STUDY_RULES} from './study-path.js';
 import {CONSTELLATIONS,LIBRARY_ART,LIBRARY_STARS} from './library.js';
 import {TUTOR_MODELS,tutorSettings,saveTutorSettings,explainWithRumi,tutorHtml} from './tutor.js';
 import {createBattle,resumeBattle,autoPlay as helperAuto,clearedRounds} from './battle.js';
@@ -1491,22 +1493,30 @@ function tutorPanel(){
 }
 // Shared question markup: choices are buttons until answered, then ✓ marks the answer and ✗ the pick.
 function questionBlock(q,chosen=-1,answered=true){
-  return `<div class="quiz-q"><div class="quiz-meta"><span class="kind-chip ${q.kind}">${KIND_NAME[q.kind]}</span>${q.source?`<small>${escapeText(q.source)}</small>`:''}</div><p class="quiz-prompt" lang="ja">${escapeText(q.prompt)}</p><div class="quiz-choices">${q.choices.map((c,i)=>{const state=!answered?'':i===q.answer?'right':i===chosen?'wrong':'';
-    return `<button class="quiz-choice ${state}" ${answered?'disabled':`data-quiz-choice="${i}"`}><span class="mark">${LETTERS[i]}</span><span class="text" lang="ja">${escapeText(c)}</span>${state==='right'?icon('check'):state==='wrong'?icon('close'):''}</button>`;}).join('')}</div></div>`;
+  return `<div class="quiz-q"><div class="quiz-meta"><span class="kind-chip ${q.kind}">${labelOf(q)}</span>${q.source?`<small>${escapeText(sourceText(q.source))}</small>`:''}</div><p class="quiz-prompt" lang="${q.lang||'ja'}">${escapeText(q.prompt)}</p><div class="quiz-choices">${q.choices.map((c,i)=>{const state=!answered?'':i===q.answer?'right':i===chosen?'wrong':'';
+    return `<button class="quiz-choice ${state}" ${answered?'disabled':`data-quiz-choice="${i}"`}><span class="mark">${LETTERS[i]}</span><span class="text" lang="${q.lang||'ja'}">${escapeText(c)}</span>${state==='right'?icon('check'):state==='wrong'?icon('close'):''}</button>`;}).join('')}</div></div>`;
 }
 const lectureBody=l=>`<p class="lec-core">${escapeText(l.core)}</p><p class="lec-analogy"><b>오늘의 이야기</b> ${escapeText(l.analogy)}</p>${l.body.map(t=>t.startsWith('## ')?`<h4 class="lec-h">${escapeText(t.slice(3))}</h4>`:`<p>${escapeText(t)}</p>`).join('')}
   ${l.principles.length?`<div class="lec-box"><b>루미의 핵심 정리</b><ol>${l.principles.map(t=>`<li>${escapeText(t)}</li>`).join('')}</ol></div>`:''}${l.confusion?`<div class="lec-box warn"><b>헷갈림 주의</b><p>${escapeText(l.confusion)}</p></div>`:''}
-  ${l.point?`<div class="lec-box point"><b>시험에선 이렇게 나와</b><p>${escapeText(l.point)}</p></div>`:''}<p class="lec-one"><b>출근길 한 줄</b> ${escapeText(l.oneLine)}</p>`;
-const termBody=t=>`<p class="term-ja" lang="ja">${escapeText(t.termJa)}</p>${t.explain.split('\n').map(x=>`<p>${escapeText(x)}</p>`).join('')}${t.hint?`<div class="lec-box point"><b>시험 힌트</b><p>${escapeText(t.hint)}</p></div>`:''}`;
+  ${l.point?`<div class="lec-box point"><b>${l.titleJa?'시험에선 이렇게 나와':'실전에서는'}</b><p>${escapeText(l.point)}</p></div>`:''}<p class="lec-one"><b>출근길 한 줄</b> ${escapeText(l.oneLine)}</p>`;
+const sourceText=src=>/^https?:\/\//.test(src)?`출처 · ${src.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]}`:src;
+// A word or trivia card from the beginner courses (the PM terms keep termBody).
+function cardBody(t){
+  const lang=courseById(termCourse(t.id))?.lang||'ko';
+  if(t.example)return `<p class="term-ja" lang="${lang}">${escapeText(t.term)}${t.reading&&t.reading!==t.term?` <small>${escapeText(t.reading)}</small>`:''}</p><p><b>${escapeText(t.meaning)}</b> · ${escapeText(t.pos)}</p><div class="lec-box"><b>예문</b><p lang="${lang}">${escapeText(t.example)}</p><p>${escapeText(t.exampleKo)}</p></div><p class="lec-one"><b>루미 한마디</b> ${escapeText(t.rumi)}</p>`;
+  return `<p class="term-ja">${escapeText(t.term)}</p><p>${escapeText(t.meaning)}</p><p class="lec-one"><b>루미 한마디</b> ${escapeText(t.rumi)}</p>`;
+}
+const termCourse=id=>questionOf('term',termById(id)?.quizzes[0]?.id)?.course||null;
+const termBody=t=>!t.termJa?cardBody(t):`<p class="term-ja" lang="ja">${escapeText(t.termJa)}</p>${t.explain.split('\n').map(x=>`<p>${escapeText(x)}</p>`).join('')}${t.hint?`<div class="lec-box point"><b>시험 힌트</b><p>${escapeText(t.hint)}</p></div>`:''}`;
 function studyPeek(q){
   if(q.kind==='concept'){const l=lectureById(q.lecture);return l?`<details class="lecture-peek"><summary>관련 강의 · 제${l.no}강 ${escapeText(l.title)}</summary><div class="lecture">${lectureBody(l)}</div></details>`:'';}
-  const t=termById(q.term);return t?`<details class="lecture-peek"><summary>용어 카드 · ${escapeText(t.termKo)}</summary><div class="lecture">${termBody(t)}</div></details>`:'';
+  const t=termById(q.term);return t?`<details class="lecture-peek"><summary>${t.termKo?`용어 카드 · ${escapeText(t.termKo)}`:`${escapeText(labelOf(q))} 카드 · ${escapeText(t.term)}`}</summary><div class="lecture">${termBody(t)}</div></details>`:'';
 }
 function openQuiz(state){quizState={chosen:-1,score:0,...state};renderQuiz();}
 function renderQuiz(){
   const s=quizState,q=s.question,answered=s.chosen>=0,correct=answered&&s.chosen===q.answer,last=!s.queue||s.index>=s.queue.length-1;
-  const title={gacha:'별빛 퀴즈',accel:'오늘의 가속',practice:`${KIND_NAME[q.kind]} 문제`}[s.mode];
-  const kicker={gacha:s.banner==='relic'?'맞히면 가끔 행운의 보너스 10회':'맞히면 이번 10회 소환의 UR 확률 2배',accel:'맞히면 파견 중인 동료가 모두 4시간 빨리 귀환',practice:s.queue?`${s.index+1} / ${s.queue.length}`:COURSE.title}[s.mode];
+  const title={gacha:'별빛 퀴즈',accel:'오늘의 가속',practice:`${labelOf(q)} 문제`}[s.mode];
+  const kicker={gacha:s.banner==='relic'?'맞히면 가끔 행운의 보너스 10회':'맞히면 이번 10회 소환의 UR 확률 2배',accel:'맞히면 파견 중인 동료가 모두 4시간 빨리 귀환',practice:s.queue?`${s.index+1} / ${s.queue.length}`:courseById(q.course)?.title||COURSE.title}[s.mode];
   const note=s.mode==='accel'&&answered?`<small class="quiz-result">${escapeText(s.result?.message||'')}</small>`:s.mode==='gacha'&&answered&&correct?`<small class="quiz-result">${s.banner==='relic'?'정답! 가끔 행운의 보너스 10회가 찾아와요.':'UR 확률 2배! 가끔은 행운이 찾아올 수도 있어요.'}</small>`:s.mode==='practice'&&answered&&last&&s.queue?.length>1?`<small class="quiz-result">${s.queue.length}문제 중 ${s.score}문제를 맞혔어요.</small>`:'';
   const verdict=answered?`<div class="quiz-verdict ${correct?'right':'wrong'}"><b>${correct?'정답이에요!':'아쉬워요'}</b><p>${escapeText(q.explain)}</p>${note}${correct?'':'<small>이 문제는 별의 서재 오답 노트에 담았어요.</small>'}</div>`:'';
   const footer=s.mode==='gacha'?(answered?`<button class="primary wide shine" data-action="quiz-go">${icon('summon')}<b>${correct&&s.banner!=='relic'?'UR 2배로 10회 소환':'10회 소환'}</b></button>`:'<button class="link quiz-skip" data-action="quiz-skip">퀴즈 없이 10회 소환</button>')
@@ -1526,12 +1536,21 @@ function answerQuiz(choice,button){
 function tenPull(){
   if(p().dreams<(banner==='relic'?T.relicDrawCost:T.heroDrawCost)*10){draw(10);return;}
   const held=quizHold.gacha;if(held&&held.banner===banner){openQuiz({mode:'gacha',banner,question:held.question,chosen:held.chosen});return;}
-  const q=held?.question||pickQuestion('concept');if(!q){draw(10);return;}quizHold.gacha={banner,question:q,chosen:-1};
+  const q=held?.question||trackQuestion('gacha');if(!q){draw(10);return;}quizHold.gacha={banner,question:q,chosen:-1};
   openQuiz({mode:'gacha',banner,question:q});
 }
-function accelQuiz(){if(todayDaily().accel)return;const q=quizHold.accel||pickQuestion('term');if(!q)return;quizHold.accel=q;openQuiz({mode:'accel',question:q});}
-function startPractice(kind,id){
-  const list=kind==='concept'?lectureQuestions(id):termQuestions(id);if(!list.length)return;
+function accelQuiz(){if(todayDaily().accel)return;const q=quizHold.accel||trackQuestion('accel');if(!q)return;quizHold.accel=q;openQuiz({mode:'accel',question:q});}
+// The study track picks the course a game quiz comes from; the PM track keeps its old draw (lecture→10-pull, term→accelerate).
+const TRACK_KEY='star-garden-track';
+let trackPick=(()=>{try{return window.localStorage.getItem(TRACK_KEY);}catch{return null;}})();
+const studyTrack=()=>currentTrack(trackPick,p().study);
+function setTrack(id){const t=TRACKS.find(x=>x.id===id);if(!t||!trackOpen(t,p().study))return;trackPick=id;try{window.localStorage.setItem(TRACK_KEY,id);}catch{}quizHold.gacha=null;quizHold.accel=null;}
+function trackQuestion(slot){
+  const [course,kind]=studyTrack()[slot];if(course===PM_ID)return pickQuestion(kind);
+  const solved=p().study.solved;return questionByKey(drawKey(quizPool(course,kind,solved),solved));
+}
+function startPractice(kind,id,tier=null){
+  const list=(kind==='concept'?lectureQuestions(id):termQuestions(id)).filter(q=>!tier||(q.tier||'basic')===tier);if(!list.length)return;
   openQuiz({mode:'practice',queue:list.map(q=>q.id),kind,index:0,question:list[0]});
 }
 function nextPractice(){const s=quizState;if(!s?.queue||s.index>=s.queue.length-1)return;s.index++;s.question=questionOf(s.kind,s.queue[s.index]);s.chosen=-1;renderQuiz();}
@@ -1582,7 +1601,9 @@ function artGrid(){
     return `<button class="mem-tile art-tile ${open?'open':''}" ${open?`data-library-art="${k.id}"`:'disabled'} aria-label="${open?k.title:`${i+1}번째 그림 · 잠김`}">${open?`<img class="gal-bg" src="${libraryArt(k.id)}" alt="" aria-hidden="true" draggable="false" loading="lazy"><img class="art-fit" src="${libraryArt(k.id)}" alt="" draggable="false" loading="lazy">`:`<span class="art-lock">${icon(i===l.index?'star':'lock')}</span>`}<span class="mem-cap">${open?`<b>${k.name}</b>`:`<b>No.${i+1}</b>`}</span></button>`;}).join('')}</div>`;
 }
 function renderLibrary(){
-  const tabs=[['gallery','별의 회랑'],['lecture','강의'],['term','용어']];
+  const track=studyTrack(),lec=courseById(track.lectures),card=courseById(track.terms);
+  if(libraryTab==='lecture'&&!lec)libraryTab='term';
+  const tabs=[['gallery','별의 회랑'],...(lec?[['lecture',lec.lectureLabel]]:[]),['term',card.termLabel]];
   const body=libraryTab==='lecture'?lectureList():libraryTab==='term'?termList():galleryTab();justLit=false;galleryStamp=null;
   return `<section class="lib ${libraryTab==='gallery'?'gallery':''}"><div class="lib-top"><button class="icon-button lib-back" data-nav="home" aria-label="홈으로">${icon('chevron')}</button><div class="tabbar">${tabs.map(([id,name])=>`<button data-library-tab="${id}" aria-pressed="${libraryTab===id}"><b>${name}</b>${id==='gallery'&&libraryDot()?'<i class="dot"></i>':''}</button>`).join('')}</div></div>${body}</section>`;
 }
@@ -1614,26 +1635,48 @@ function galleryTap(i){
   const k=CONSTELLATIONS[i],state=cardState(k,i);if(state==='open')artSheet(k.id);else if(state==='current')todayStar();
 }
 const dots=(kind,list)=>`<span class="q-dots">${list.map(q=>`<i class="${solved(kind,q.id)?'on':''}"></i>`).join('')}</span>`;
+// The study track bar sits over the lecture and card lists. Locked steps show what opens them.
+function trackBar(){
+  const now=studyTrack(),study=p().study;
+  return `<div class="track-bar" role="tablist" aria-label="공부 과목">${TRACKS.map(t=>{const open=trackOpen(t,study);
+    return `<button class="track-chip" role="tab" ${open?`data-study-track="${t.id}"`:'disabled'} aria-selected="${t.id===now.id}">${open?'':icon('lock')}<b>${t.name}</b></button>`;}).join('')}</div>${trackOpen(TRACKS.find(t=>t.id==='pm'),study)?'':'<p class="track-note">PM 시험 과목은 영어·일본어·AI 상식 중 하나의 첫 단계를 마치면 열려요.</p>'}`;
+}
+const lockRow=text=>`<p class="lock-note">${icon('lock')}<span>${escapeText(text)}</span></p>`;
 function lectureList(){
-  return `<div class="lec-list">${COURSE.lectures.map(l=>`<button class="lec-row" data-lecture="${l.id}"><span class="lec-no">${l.no}</span><span class="lec-info"><b>${escapeText(l.title)}</b><small lang="ja">${escapeText(l.titleJa)}</small></span>${dots('concept',l.quizzes)}</button>`).join('')}</div><p class="lib-foot">${escapeText(COURSE.subject)}</p>`;
+  const track=studyTrack(),course=courseById(track.lectures);
+  if(!course)return `${trackBar()}<p class="empty">${escapeText(track.name)}은 강의 없이 카드로 배워요.</p><button class="link" data-library-tab="term">카드 보러 가기</button>`;
+  if(course.id===PM_ID)return `${trackBar()}<div class="lec-list">${COURSE.lectures.map(l=>`<button class="lec-row" data-lecture="${l.id}"><span class="lec-no">${l.no}</span><span class="lec-info"><b>${escapeText(l.title)}</b><small lang="ja">${escapeText(l.titleJa)}</small></span>${dots('concept',l.quizzes)}</button>`).join('')}</div><p class="lib-foot">${escapeText(COURSE.subject)}</p>`;
+  const status=lectureStatus(course,p().study.solved);
+  return `${trackBar()}<div class="lec-list">${course.lectures.map((l,i)=>{const st=status[i];
+    return `<button class="lec-row ${st.open?'':'locked'}" ${st.open?`data-lecture="${l.id}"`:'disabled'}><span class="lec-no">${st.open?l.no:icon('lock')}</span><span class="lec-info"><b>${escapeText(l.title)}</b><small lang="${course.lang}">${escapeText(st.open?l.titleOrig:'앞 강의의 초급 문제를 모두 맞히면 열려요')}</small></span>${st.open?dots('concept',l.quizzes):''}</button>`;}).join('')}</div><p class="lib-foot">${escapeText(course.subject)} · 초급 문제 3개를 맞히면 중급 문제와 다음 강의가 열려요</p>`;
 }
 function termList(){
-  const groups=[...new Set(COURSE.terms.map(t=>t.category))];
-  return groups.map(g=>`<h3 class="term-group">${escapeText(g)}</h3><div class="lec-list">${COURSE.terms.filter(t=>t.category===g).map(t=>`<button class="lec-row term" data-term="${t.id}"><span class="lec-info"><b>${escapeText(t.termKo)}</b><small lang="ja">${escapeText(t.termJa)}</small></span>${dots('term',t.quizzes)}</button>`).join('')}</div>`).join('');
+  const track=studyTrack(),course=courseById(track.terms);
+  if(course.id===PM_ID){const groups=[...new Set(COURSE.terms.map(t=>t.category))];
+    return trackBar()+groups.map(g=>`<h3 class="term-group">${escapeText(g)}</h3><div class="lec-list">${COURSE.terms.filter(t=>t.category===g).map(t=>`<button class="lec-row term" data-term="${t.id}"><span class="lec-info"><b>${escapeText(t.termKo)}</b><small lang="ja">${escapeText(t.termJa)}</small></span>${dots('term',t.quizzes)}</button>`).join('')}</div>`).join('');}
+  const status=stageStatus(course,p().study.solved),pct=Math.round(STUDY_RULES.stageRate*100);
+  return trackBar()+status.map((st,i)=>{const head=`<h3 class="term-group">${escapeText(st.name)} · ${escapeText(st.level)} <small>${st.solved}/${st.total}</small></h3>`;
+    if(!st.open)return head+lockRow(`${status[i-1].name} 문제를 ${pct}% (${status[i-1].need}문제) 맞히면 열려요 · 지금 ${status[i-1].solved}문제`);
+    return head+`<div class="lec-list">${course.terms.filter(t=>t.stage===st.id).map(t=>`<button class="lec-row term" data-term="${t.id}"><span class="lec-info"><b lang="${course.lang}">${escapeText(t.term)}</b><small>${escapeText(t.meaning)}</small></span>${dots('term',t.quizzes)}</button>`).join('')}</div>`;}).join('')+`<p class="lib-foot">${escapeText(course.subject)}</p>`;
 }
 function lectureSheet(id){
   const l=lectureById(id);if(!l)return;const done=l.quizzes.filter(q=>solved('concept',q.id)).length;
-  show(`제${l.no}강 ${l.title}`,`${l.category} · ${l.minutes}분`,`<article class="lecture"><p class="lec-ja" lang="ja">${escapeText(l.titleJa)}</p>${l.subtitle?`<p class="lec-sub">${escapeText(l.subtitle)}</p>`:''}${lectureBody(l)}</article>`,`<button class="primary wide" data-practice="concept:${id}">강의 문제 풀기 <small>${done}/${l.quizzes.length}</small></button>`,'lecture',id);
+  if(l.titleJa){show(`제${l.no}강 ${l.title}`,`${l.category} · ${l.minutes}분`,`<article class="lecture"><p class="lec-ja" lang="ja">${escapeText(l.titleJa)}</p>${l.subtitle?`<p class="lec-sub">${escapeText(l.subtitle)}</p>`:''}${lectureBody(l)}</article>`,`<button class="primary wide" data-practice="concept:${id}">강의 문제 풀기 <small>${done}/${l.quizzes.length}</small></button>`,'lecture',id);return;}
+  const course=courseById(questionOf('concept',l.quizzes[0].id)?.course),st=course?lectureStatus(course,p().study.solved).find(x=>x.id===id):null;if(!st?.open)return;
+  show(`제${l.no}강 ${l.title}`,`${l.category} · ${l.minutes}분`,`<article class="lecture"><p class="lec-ja" lang="${course.lang}">${escapeText(l.titleOrig)}</p>${l.subtitle?`<p class="lec-sub">${escapeText(l.subtitle)}</p>`:''}${lectureBody(l)}</article>`,
+    `<div class="dialog-buttons"><button class="primary" data-practice="concept:${id}:basic">초급 문제 <small>${st.basic}/${st.basicTotal}</small></button><button class="${st.midOpen?'primary':'secondary'}" ${st.midOpen?`data-practice="concept:${id}:mid"`:'disabled'}>${st.midOpen?'':icon('lock')}중급 문제 <small>${st.midOpen?`${st.mid}/${st.midTotal}`:'초급을 모두 맞히면'}</small></button></div>`,'lecture',id);
 }
 function termSheet(id){
   const t=termById(id);if(!t)return;const done=t.quizzes.filter(q=>solved('term',q.id)).length;
-  show(t.termKo,t.category,`<article class="lecture">${termBody(t)}</article>`,`<button class="primary wide" data-practice="term:${id}">용어 문제 풀기 <small>${done}/${t.quizzes.length}</small></button>`,'lecture',id);
+  if(t.termKo){show(t.termKo,t.category,`<article class="lecture">${termBody(t)}</article>`,`<button class="primary wide" data-practice="term:${id}">용어 문제 풀기 <small>${done}/${t.quizzes.length}</small></button>`,'lecture',id);return;}
+  const q=questionOf('term',t.quizzes[0].id),course=courseById(q?.course),stage=course?.stages.find(s=>s.id===t.stage);
+  show(t.term,`${course?.title||''}${stage?` · ${stage.name}`:''}`,`<article class="lecture">${termBody(t)}</article>`,`<button class="primary wide" data-practice="term:${id}">${escapeText(labelOf(q))} 문제 풀기 <small>${done}/${t.quizzes.length}</small></button>`,'lecture',id);
 }
 // Today's star: pick a wrong answer, hear Rumi (or read the built-in explanation without a key), light one star.
 function todayStar(){
   const s=p().study;if(libraryDone()||libraryToday())return;
   if(!s.wrong.length){show('오늘의 별','루미의 별의 서재','<p class="empty">아직 오답이 없어요. 강의 문제나 별빛 퀴즈에서 틀린 문제가 여기로 모여요.</p>','<button class="primary wide" data-library-tab="lecture">강의 문제 풀기</button>','info');return;}
-  show('오늘의 별','어떤 문제를 다시 볼까요?',`<div class="wrong-list">${s.wrong.slice().reverse().map(w=>{const q=questionOf(w.kind,w.id);return q?`<button class="wrong-row" data-review="${w.kind}:${w.id}"><span class="kind-chip ${w.kind}">${KIND_NAME[w.kind]}</span><span class="wrong-text">${escapeText(q.prompt)}</span>${icon('chevron')}</button>`:'';}).join('')}</div>`,'','wrong');
+  show('오늘의 별','어떤 문제를 다시 볼까요?',`<div class="wrong-list">${s.wrong.slice().reverse().map(w=>{const q=questionOf(w.kind,w.id);return q?`<button class="wrong-row" data-review="${w.kind}:${w.id}"><span class="kind-chip ${w.kind}">${labelOf(q)}</span><span class="wrong-text">${escapeText(q.prompt)}</span>${icon('chevron')}</button>`:'';}).join('')}</div>`,'','wrong');
 }
 const starReady=key=>!!tutorSettings().key?heard.has(key):true;
 function reviewSheet(kind,id){
@@ -1641,7 +1684,7 @@ function reviewSheet(kind,id){
   const blocked=libraryDone()?'모든 그림을 걸었어요':libraryToday()?'오늘의 별은 밝혔어요':!w?'오답 노트에 없는 문제예요':'';
   const intro=hasKey?'<p class="rumi-hint">루미가 이 문제를 자세히 설명해 줄 거예요. 설명을 들으면 오늘의 별을 밝힐 수 있어요.</p>'
     :'<p class="rumi-hint">설정에서 Gemini API 키를 넣으면 루미가 자세히 설명해 줘요. 지금은 위의 해설을 읽고 별을 밝힐 수 있어요.</p><button class="link" data-action="settings">설정에서 키 넣기</button>';
-  show('오답 복습',`${KIND_NAME[kind]} 문제`,`${questionBlock(q,w?w.choice:-1)}<div class="explain-box"><b>해설</b><p>${escapeText(q.explain)}</p></div>${studyPeek(q)}
+  show('오답 복습',`${labelOf(q)} 문제`,`${questionBlock(q,w?w.choice:-1)}<div class="explain-box"><b>해설</b><p>${escapeText(q.explain)}</p></div>${studyPeek(q)}
     <div class="rumi-box" id="rumi-answer"><div class="rumi-head"><span class="rumi-face">${image('rumi')}</span><b>루미의 설명</b></div><div class="rumi-text">${cached?tutorHtml(cached,escapeText):intro}</div></div>`,
     `<div class="dialog-buttons">${hasKey&&!cached?`<button class="secondary" data-rumi="${key}">루미에게 설명 듣기</button>`:''}<button class="primary" data-light-star="${key}" ${blocked||!starReady(key)?'disabled':''}>${icon('star')}<b>${blocked||'별 하나 밝히기'}</b></button></div>`,'review',key);
 }
@@ -2113,7 +2156,7 @@ document.addEventListener('click',e=>{
   if(d.galleryCard!==undefined){galleryTap(Number(d.galleryCard));return;}
   if(d.galleryGo!==undefined){const g=document.querySelector('.gal'),i=Number(d.galleryGo);clearTimeout(galleryTimer);if(g){gallerySync(i);galleryCenter(g,i,true);}return;}
   if(d.libraryArt){artSheet(d.libraryArt);return;}if(d.lecture){lectureSheet(d.lecture);return;}if(d.term){termSheet(d.term);return;}
-  if(d.practice){startPractice(...d.practice.split(':'));return;}if(d.quizChoice){answerQuiz(Number(d.quizChoice),button);return;}
+  if(d.practice){startPractice(...d.practice.split(':'));return;}if(d.studyTrack){setTrack(d.studyTrack);render();$('content').scrollTop=0;return;}if(d.quizChoice){answerQuiz(Number(d.quizChoice),button);return;}
   if(d.pityPick){pityPick=d.pityPick;pitySheet();return;}
   if(d.draw||d.drawAgain){const n=Number(d.draw||d.drawAgain);if(n===10)tenPull();else draw(1,freeToday(banner));return;}
   if(d.castNow){close();battleCommand(E.cast(run,d.castNow));return;}if(d.skillInfo){skillInfo(d.skillInfo);return;}

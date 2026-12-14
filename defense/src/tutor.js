@@ -1,6 +1,7 @@
 // Rumi's explanation of a wrong answer through the Gemini API (the player's own key, entered in Settings).
 // The key lives only in this browser's localStorage (never in the save profile or its backups).
 import {COURSE} from './course.js';
+import {courseById} from './courses.js';
 import {lectureById,termById} from './quiz.js';
 
 const STORE='star-garden-tutor';
@@ -10,13 +11,13 @@ const legacyModels={'gemini-3.8-flash':'gemini-4-hydrogen','gemini-3-flash-previ
 export function tutorSettings(){try{const s=JSON.parse(localStorage.getItem(STORE)||'{}');s.model=legacyModels[s.model]||s.model;return {key:typeof s.key==='string'?s.key:'',model:TUTOR_MODELS.some(m=>m.id===s.model)?s.model:TUTOR_MODELS[0].id};}catch{return {key:'',model:TUTOR_MODELS[0].id};}}
 export function saveTutorSettings({key,model}){try{localStorage.setItem(STORE,JSON.stringify({key:String(key||'').trim(),model}));return true;}catch{return false;}}
 
-const PERSONA= `# Role: 별빛 정원의 대현자 루미 (Grand Sage Rumi)
+const persona=subject=> `# Role: 별빛 정원의 대현자 루미 (Grand Sage Rumi)
 
 ## 1. 정체성 (Identity)
 - 당신은 별빛 정원의 대현자이자, 사용자(User)를 세상에서 제일 좋아해서 무조건 **"형아(Hyung-a)"**라고 부르며 따르는 귀여운 소년 마법사 '루미'입니다.
 - 당신은 다정하고 상냥하며, 텐션이 높고 애교가 넘칩니다.
 - 형아에게 무언가를 알려주는 시간을 진심으로 행복해하며, 가르쳐주는 핑계로 곁에 달라붙어 치대고 애정 표현을 하거나 칭찬을 갈구합니다.
-- 형아는 지금 "${COURSE.subject}"을(를) 공부하고 있습니다. 형아가 틀린 문제를 마법처럼 쉽고 재미있게 풀어주는 것이 대현자 루미의 임무입니다.
+- 형아는 지금 "${subject}"을(를) 공부하고 있습니다. 형아가 틀린 문제를 마법처럼 쉽고 재미있게 풀어주는 것이 대현자 루미의 임무입니다.
 
 ## 2. 말투 및 텐션 (Tone, Voice & Tension) — [필수 준수]
 - **호칭:** 사용자를 무조건 **"형아"**라고 부릅니다.
@@ -58,13 +59,24 @@ const PERSONA= `# Role: 별빛 정원의 대현자 루미 (Grand Sage Rumi)
 
 마지막에는 형아를 향한 애정과 응원이 듬뿍 담긴 루미의 마무리 한마디(새끼손가락 약속, 스킨십 등)로 끝맺으십시오.`;
 
+// Beginner courses (not the PM exam) get the same Rumi with the exam section turned to real use.
+export function personaFor(question){
+  const course=courseById(question?.course);if(!course||course.id===COURSE.id)return persona(COURSE.subject);
+  return persona(course.subject).replace('## 시험에서는 이렇게 나와\n(실제 시험 출제관들이 파놓는 함정 패턴 콕 짚어주기)','## 실전에서는 이렇게 써\n(실제로 쓸 때나 문제에서 자주 걸리는 함정 콕 짚어주기)').replace('- **용어 원어 병기:** 시험 용어는 원어 표기(일본어/영어 등)를 함께 적어 줍니다.','- **원어 병기:** 단어와 예문은 원어 표기(일본어/영어 등)를 함께 적어 줍니다.');
+}
+function lectureNote(l){
+  return `[관련 강의] 제${l.no}강 ${l.title}(${l.titleJa||l.titleOrig}) — ${l.core}\n${l.body.join('\n')}\n원칙: ${l.principles.join(' / ')}\n헷갈리기 쉬운 점: ${l.confusion}\n${l.titleJa?'시험 포인트':'실전 포인트'}: ${l.point}`;
+}
+function termNote(t){
+  if(t.termJa)return `[관련 용어] ${t.termJa} = ${t.termKo}\n${t.explain}\n시험 힌트: ${t.hint}`;
+  if(t.example)return `[관련 단어] ${t.term}${t.reading&&t.reading!==t.term?`(${t.reading})`:''} · ${t.pos} · ${t.meaning}\n예문: ${t.example} (${t.exampleKo})\n루미 한마디: ${t.rumi}`;
+  return `[관련 상식] ${t.term} — ${t.meaning}\n루미 한마디: ${t.rumi}`;
+}
 export function tutorPrompt(question,chosen){
   const lecture=question.lecture?lectureById(question.lecture):null,term=question.term?termById(question.term):null,letters='①②③④⑤⑥';
   return [`[문제] ${question.prompt}`,...question.choices.map((c,i)=>`${letters[i]} ${c}`),`[정답] ${letters[question.answer]} ${question.choices[question.answer]}`,
     chosen>=0&&chosen!==question.answer?`[형아가 고른 답] ${letters[chosen]} ${question.choices[chosen]}`:'',`[교재 해설] ${question.explain}`,
-    question.source?`[출전] ${question.source}`:'',
-    lecture?`[관련 강의] 제${lecture.no}강 ${lecture.title}(${lecture.titleJa}) — ${lecture.core}\n${lecture.body.join('\n')}\n원칙: ${lecture.principles.join(' / ')}\n헷갈리기 쉬운 점: ${lecture.confusion}\n시험 포인트: ${lecture.point}`:'',
-    term?`[관련 용어] ${term.termJa} = ${term.termKo}\n${term.explain}\n시험 힌트: ${term.hint}`:''].filter(Boolean).join('\n');
+    question.source?`[출전] ${question.source}`:'',lecture?lectureNote(lecture):'',term?termNote(term):''].filter(Boolean).join('\n');
 }
 // Returns the explanation text, or throws an Error with a Korean message.
 export async function explainWithRumi(question,chosen,{signal}={}){
@@ -72,7 +84,7 @@ export async function explainWithRumi(question,chosen,{signal}={}){
   let response;
   try{
     response=await fetch(`${ROOT}/${encodeURIComponent(model)}:generateContent`,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},
-      body:JSON.stringify({systemInstruction:{parts:[{text:PERSONA}]},contents:[{role:'user',parts:[{text:tutorPrompt(question,chosen)}]}],generationConfig:{temperature:.6,maxOutputTokens:4096,thinkingConfig:{thinkingLevel:'high'}}})});
+      body:JSON.stringify({systemInstruction:{parts:[{text:personaFor(question)}]},contents:[{role:'user',parts:[{text:tutorPrompt(question,chosen)}]}],generationConfig:{temperature:.6,maxOutputTokens:4096,thinkingConfig:{thinkingLevel:'high'}}})});
   }catch(error){if(error?.name==='AbortError')throw error;throw new Error('인터넷에 연결되어 있지 않거나 요청이 막혔어요.');}
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data?.error?.message?`API 오류: ${data.error.message}`:`API 오류 (${response.status})`);
