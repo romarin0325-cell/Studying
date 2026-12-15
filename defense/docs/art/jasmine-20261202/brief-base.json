@@ -1,0 +1,80 @@
+{
+  "id": "jasmine",
+  "name": "자스민",
+  "heightClass": "medium",
+  "bodyFrame": "feminine-medium",
+  "original": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+  "style": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp",
+  "structure": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png",
+  "baseline": "/workspace/Studying/defense/assets/cast-v2/jasmine.webp",
+  "identityNotes": "Current Git identity, observed directly: gentle princess with large blue-violet irises, dark aubergine upper lashes, a small quiet closed smile, pale warm skin and soft blush. Long pale lavender/silvery hair, soft side-swept fringe partly covering the forehead, curling locks around the shoulders. White flowers and gold filigree circlet; translucent white veil with restrained gold details. White floor-length dress with off-shoulder flowing sleeves, fine gold accents at chest/waist, small pale shoe tip. Preserve calm dignity and the recognizable delicate smile; avoid replacing it with an exuberant generic expression. The current Git memorial illustration is the available full illustration, not the missing original card PNG. Current SD is the primary construction reference. Feminine medium frame: narrow stance, small hands/feet, short torso/legs under the gown. No exaggerated baby head, no extra skin, no new costume.\n",
+  "equipmentNotes": "Jasmine holds her physical gold sun/flower staff in her anatomical LEFT hand. Front: staff on viewer right. Back: staff on viewer left. Facing screen LEFT: left arm is near the viewer and grips the staff in front of the body. Facing screen RIGHT: left arm is far from the viewer, the shaft stays visible ahead of the body while the near right empty hand hangs relaxed. The empty right hand is gently open. Preserve the orb with gold petal ring, long pale-metal/gold shaft, pointed gold ferrule. Shaft must pass through one closed grip, not float or switch hands. Veil/circlet attachments wrap the same skull in all views; no mirrored redesign.\n",
+  "portraitSize": 250,
+  "styleSamples": {
+    "chin": [
+      255,
+      302
+    ],
+    "outerSleeve": [
+      186,
+      374
+    ],
+    "outerFoot": [
+      230,
+      474
+    ]
+  },
+  "peers": [
+    {
+      "id": "siren",
+      "name": "세이렌",
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/siren.webp"
+    },
+    {
+      "id": "luna",
+      "name": "루나",
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/luna.webp"
+    },
+    {
+      "id": "queen",
+      "name": "여왕",
+      "file": "/workspace/Studying/defense/assets/cast-v2/queen.webp"
+    }
+  ],
+  "generationReferences": [
+    {
+      "role": "frozen FRONT-only rendering style; not a profile-size template",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/frozen-style-front.png"
+    },
+    {
+      "role": "complete actual compact body/head structure on a pale background",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/structure-visible.png"
+    },
+    {
+      "role": "ORIGINAL design and costume, not adult proportions",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp"
+    },
+    {
+      "role": "old FRONT-face identity only, never a body-size template",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/previous-face.png"
+    }
+  ],
+  "sourceDerivatives": {
+    "structure": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png",
+      "sha256": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6",
+      "operation": "Whole guide flatten on pale background; geometry unchanged"
+    },
+    "style": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp",
+      "sha256": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f",
+      "operation": "Unscaled top-left512px crop then pale flatten"
+    },
+    "identity": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.webp",
+      "sha256": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41",
+      "operation": "Fixed128,112,256,256 face crop then pale flatten"
+    }
+  },
+  "extraPrompt": "Image1 controls style, Image2 structure, Image3 original design, Image4 previous face identity. These input derivatives are not independent anatomical proof. Preserve tiny individual expression and quiet idle; do not clone a blank mannequin face."
+}

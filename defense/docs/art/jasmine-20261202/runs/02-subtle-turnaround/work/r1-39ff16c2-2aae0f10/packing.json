@@ -1,0 +1,194 @@
+{
+  "rawSha256": "b22607dc9c491afafaddb13d4a0c383b21105f3a22baf7ac2f7a79a944a9a868",
+  "anatomySha256": "39ff16c274b17ae8a93450b65df189a6ab64e629e982174b546af79a88fc2548",
+  "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+  "commonScale": 1.015625,
+  "nonRigidWarp": false,
+  "perDirectionScale": false,
+  "alphaThreshold": 32,
+  "visibleWebpChanges": 0,
+  "views": [
+    {
+      "direction": "down",
+      "marks": {
+        "chin": [
+          257.2,
+          271.06
+        ],
+        "eyeLeft": [
+          223.69,
+          229.42
+        ],
+        "eyeRight": [
+          282.59,
+          221.3
+        ],
+        "shoulders": [
+          258.22,
+          289.34
+        ],
+        "hips": [
+          259.23,
+          356.38
+        ],
+        "sole": [
+          256.19,
+          480.28
+        ],
+        "outerSleeve": [
+          166.81,
+          399.03
+        ],
+        "outerFoot": [
+          256.19,
+          479.27
+        ]
+      },
+      "skullEllipse": [
+        253.14,
+        194.89,
+        157.42,
+        152.34,
+        -4
+      ],
+      "headBody": 1.3715373506629907,
+      "torso": 0.44006826834711843,
+      "legs": 0.8114743337271892,
+      "shift": [
+        -16,
+        7
+      ],
+      "clipped": 0
+    },
+    {
+      "direction": "up",
+      "marks": {
+        "chin": [
+          255.98,
+          273.11
+        ],
+        "shoulders": [
+          257,
+          291.39
+        ],
+        "hips": [
+          257,
+          355.38
+        ],
+        "sole": [
+          255.98,
+          480.3
+        ]
+      },
+      "skullEllipse": [
+        255.98,
+        196.94,
+        157.42,
+        152.34,
+        0
+      ],
+      "headBody": 1.3580806091637125,
+      "torso": 0.42004726270185117,
+      "legs": 0.8180385978731785,
+      "shift": [
+        -3,
+        6
+      ],
+      "clipped": 0
+    },
+    {
+      "direction": "left",
+      "marks": {
+        "chin": [
+          233.27,
+          263.75
+        ],
+        "eyeLeft": [
+          249.52,
+          217.03
+        ],
+        "shoulders": [
+          278.97,
+          287.11
+        ],
+        "hips": [
+          285.06,
+          352.11
+        ],
+        "sole": [
+          255.61,
+          480.08
+        ]
+      },
+      "skullEllipse": [
+        278.97,
+        188.59,
+        146.25,
+        150.31,
+        0
+      ],
+      "headBody": 1.4386933670414477,
+      "torso": 0.43243962477546405,
+      "legs": 0.850841594038986,
+      "shift": [
+        21,
+        20
+      ],
+      "clipped": 0
+    },
+    {
+      "direction": "right",
+      "marks": {
+        "chin": [
+          265.56,
+          262.75
+        ],
+        "eyeRight": [
+          261.5,
+          214
+        ],
+        "shoulders": [
+          229,
+          286.11
+        ],
+        "hips": [
+          224.94,
+          350.09
+        ],
+        "sole": [
+          256.42,
+          480.09
+        ]
+      },
+      "skullEllipse": [
+        233.06,
+        187.59,
+        146.25,
+        150.31,
+        0
+      ],
+      "headBody": 1.4453462843456855,
+      "torso": 0.4256536491251411,
+      "legs": 0.8642804869935469,
+      "shift": [
+        -31,
+        19
+      ],
+      "clipped": 0
+    }
+  ],
+  "portrait": {
+    "crop": {
+      "left": 130,
+      "top": 69,
+      "width": 250,
+      "height": 250
+    },
+    "center": [
+      255,
+      194
+    ],
+    "size": 240
+  },
+  "normalizationIsIndependentProof": false
+}

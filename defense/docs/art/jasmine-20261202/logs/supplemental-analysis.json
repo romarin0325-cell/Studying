@@ -1,0 +1,83 @@
+{
+  "changes": {
+    "faceWidthPercent": 3.0303,
+    "faceHeightPercent": 0.9804,
+    "faceBoxAreaPercent": 4.0404,
+    "skinAreaPercent": {
+      "6": 1.9158,
+      "12": 1.6089,
+      "18": 2.507
+    }
+  },
+  "hem": [
+    {
+      "id": "before",
+      "medianBlackEquivalentWidth": 1.9288
+    },
+    {
+      "id": "after",
+      "medianBlackEquivalentWidth": 1.8244
+    }
+  ],
+  "facing": [
+    {
+      "id": "before",
+      "wholeTopSkinCentroid": [
+        -21.9497,
+        20.4823
+      ],
+      "anatomicalCheekCentroid": null,
+      "sameAlpha": 0.5102,
+      "mirrorAlpha": 0.8467,
+      "outward": true,
+      "mirrorCloser": true
+    },
+    {
+      "id": "after",
+      "wholeTopSkinCentroid": [
+        -23.2768,
+        24.0254
+      ],
+      "anatomicalCheekCentroid": [
+        -21.1916,
+        8.3573
+      ],
+      "sameAlpha": 0.3958,
+      "mirrorAlpha": 0.9037,
+      "outward": true,
+      "mirrorCloser": true
+    }
+  ],
+  "faceRows": [
+    {
+      "id": "before-png",
+      "faceWidth": 131,
+      "faceHeight": 102
+    },
+    {
+      "id": "before",
+      "faceWidth": 132,
+      "faceHeight": 102
+    },
+    {
+      "id": "after",
+      "faceWidth": 136,
+      "faceHeight": 103
+    },
+    {
+      "id": "siren",
+      "faceWidth": 138,
+      "faceHeight": 108
+    },
+    {
+      "id": "luna",
+      "faceWidth": 143,
+      "faceHeight": 101
+    },
+    {
+      "id": "queen",
+      "faceWidth": 126,
+      "faceHeight": 90
+    }
+  ]
+}

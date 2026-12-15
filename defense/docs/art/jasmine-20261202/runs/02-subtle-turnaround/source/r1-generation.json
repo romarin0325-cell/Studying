@@ -1,0 +1,26 @@
+{
+  "tool": "image_gen",
+  "toolOutput": "exec-152cad72-2fce-4b32-ac86-5c4b89fdd5d1.png",
+  "toolOutputPath": "/workspace/generated_images/exec-152cad72-2fce-4b32-ac86-5c4b89fdd5d1.png",
+  "rawSha256": "b22607dc9c491afafaddb13d4a0c383b21105f3a22baf7ac2f7a79a944a9a868",
+  "jobSha256": "252af6e9fc27ded04644dd3ba722cdcc8543712a9d49e34160842d31d3eefd73",
+  "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+  "referenceHashes": [
+    "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0",
+    "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281",
+    "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b",
+    "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f",
+    "350b814f7d74396ea0a9cdb77847f2f98186bcc1f0c13f0345297d3d391c30fc"
+  ],
+  "method": "whole-body-refinement",
+  "historical": false,
+  "source": {
+    "file": "/workspace/generated_images/exec-152cad72-2fce-4b32-ac86-5c4b89fdd5d1.png",
+    "sha256": "b22607dc9c491afafaddb13d4a0c383b21105f3a22baf7ac2f7a79a944a9a868"
+  },
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "revision": 1
+}

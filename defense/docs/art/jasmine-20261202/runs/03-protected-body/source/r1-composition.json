@@ -1,0 +1,29 @@
+{
+  "baseSha256": "b22607dc9c491afafaddb13d4a0c383b21105f3a22baf7ac2f7a79a944a9a868",
+  "candidateSha256": "09ba989660a8aa0eeefbac64c165d6df542fdf0640c1572b75f01683a79fca0f",
+  "maskSha256": "b9dbb6a8c586046e298ad0473b657c940dc6e02563fc37c09541791dddf81f3d",
+  "protectedRects": [
+    [
+      0,
+      0,
+      1254,
+      334
+    ],
+    [
+      0,
+      627,
+      1254,
+      308
+    ]
+  ],
+  "allowed": 767448,
+  "changed": 383288,
+  "outsideMaskChanges": 0,
+  "meaning": "Code preserves protected pixels; neck/hair/hand seams still require a fresh visual decision.",
+  "candidateOriginal": {
+    "file": "/workspace/generated_images/exec-aceec887-eea5-4398-8b55-6c8020a59825.png",
+    "sha256": "09ba989660a8aa0eeefbac64c165d6df542fdf0640c1572b75f01683a79fca0f"
+  },
+  "canvasResample": null,
+  "outputSha256": "74ec89871e6e93c3a1ec9111b75b36fed95c645755cc841ed9b78d85faa9a749"
+}

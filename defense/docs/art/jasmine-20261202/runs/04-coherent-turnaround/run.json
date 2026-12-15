@@ -1,0 +1,872 @@
+{
+  "version": 1,
+  "id": "jasmine",
+  "name": "자스민",
+  "mode": "production",
+  "revision": 1,
+  "referenceKeys": [
+    "ref:original",
+    "ref:style",
+    "ref:structure",
+    "ref:baseline",
+    "ref:peer:siren",
+    "ref:peer:luna",
+    "ref:peer:queen",
+    "ref:generation:0",
+    "ref:generation:1",
+    "ref:generation:2",
+    "ref:generation:3",
+    "ref:generation:4"
+  ],
+  "artifacts": {
+    "brief": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/brief.json",
+      "sha256": "56501b52c3220c449c3bd7d252789bf6daf9979621b034edf6712b849910bba4"
+    },
+    "ref:original": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+      "sha256": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f"
+    },
+    "ref:style": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp",
+      "sha256": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f"
+    },
+    "ref:structure": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png",
+      "sha256": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6"
+    },
+    "ref:baseline": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.webp",
+      "sha256": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41"
+    },
+    "ref:peer:siren": {
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/siren.webp",
+      "sha256": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80"
+    },
+    "ref:peer:luna": {
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/luna.webp",
+      "sha256": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2"
+    },
+    "ref:peer:queen": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/queen.webp",
+      "sha256": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1"
+    },
+    "ref:generation:0": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.png",
+      "sha256": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0"
+    },
+    "ref:generation:1": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/03-protected-body/source/r1-native.png",
+      "sha256": "09ba989660a8aa0eeefbac64c165d6df542fdf0640c1572b75f01683a79fca0f"
+    },
+    "ref:generation:2": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/structure-visible.png",
+      "sha256": "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b"
+    },
+    "ref:generation:3": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/frozen-style-front.png",
+      "sha256": "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281"
+    },
+    "ref:generation:4": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+      "sha256": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f"
+    },
+    "inputs": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/inputs.json",
+      "sha256": "d0d6382bca6777943a85e7c1fae06c755073c9fc52d4072518f027858288d01d"
+    },
+    "job": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/job.json",
+      "sha256": "c6a2969e3a84c42c00dc8d0e60965f9bb5b7b425b57e9df9cbbac977fc0bd625"
+    },
+    "raw": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/source/r1.png",
+      "sha256": "57990cdfac48944be241ffb9caac1e7ea3893703a17fa35813fac4307f82de7f"
+    },
+    "nativeOutput": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/source/r1-native.png",
+      "sha256": "57990cdfac48944be241ffb9caac1e7ea3893703a17fa35813fac4307f82de7f"
+    },
+    "generation": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/source/r1-generation.json",
+      "sha256": "48bff6270c9224314ae4a65f9abe808c24044d469bb775088d46a48fe9906804"
+    },
+    "anatomy": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/source/r1-anatomy-3fc23c7e1b.json",
+      "sha256": "3fc23c7e1bd1e5e3c331b8639837b30aaa2e397fcb0c9a80fccfa192e6f80a7d"
+    },
+    "atlas": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/atlas.png",
+      "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+    },
+    "webp": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/webp.webp",
+      "sha256": "0f64c4fb5ccb42fc1e08568ad02ce878fe3b39703b37257b1aa724830c231060"
+    },
+    "down": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/down.png",
+      "sha256": "62ab29cd6025f0a9b8bc4d9fa7b1c575c0b736d4155c373de4076d03c3d2af7f"
+    },
+    "up": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/up.png",
+      "sha256": "2f300ffbfa56fbffb4e500347a17b062e005314ed7e74a705521ae7fe94ba9b9"
+    },
+    "left": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/left.png",
+      "sha256": "0b34b5ed7ad69a65cc35b6623bab060b88f4813da8c6cb00558ea7bad8a8f9e3"
+    },
+    "right": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/right.png",
+      "sha256": "12b7db0ff08c799f10cdd6ec4d5e48e550e32a6de88f3bf3c5a8312eb9d21249"
+    },
+    "portrait": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/portrait.webp",
+      "sha256": "800c56a9eb54f8475c541116de201123269c911e8407a12664c37474bb6328f7"
+    },
+    "packing": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/packing.json",
+      "sha256": "03485049383c74aa2063c37b87ad2df7f63faf5fd8230f37e8d0e50b582abd4e"
+    },
+    "auditReport": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/audit-report.json",
+      "sha256": "aebf39dabc501c704c077f839ac85c1efa37f71037b00eac21cb318e7a79c0c5"
+    },
+    "checkerSource": {
+      "file": "/workspace/Studying/defense/scripts/art/sd-pipeline/checker.py",
+      "sha256": "7e60e7125c088f8f23faa20d8ceaa09ef1c7ff340db81d2ca679e1969d845c72"
+    },
+    "reviewHtml": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/review.html",
+      "sha256": "60a920fa9ea8c66b97a9ef28c74c7debf12f7f5b7b77e902e47dd62c652280dd"
+    },
+    "capture:originals": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-originals.png",
+      "sha256": "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af"
+    },
+    "capture:head": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-head.png",
+      "sha256": "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14"
+    },
+    "capture:body": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-body.png",
+      "sha256": "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe"
+    },
+    "capture:sizes-64": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-sizes-64.png",
+      "sha256": "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71"
+    },
+    "capture:sizes-96": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-sizes-96.png",
+      "sha256": "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d"
+    },
+    "capture:lines": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-lines.png",
+      "sha256": "3178a60eff38cfef0fe4e16f5b5a235d08b319c0830d5f204ce039e73caf89f0"
+    },
+    "capture:portrait": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-portrait.png",
+      "sha256": "25c05befd778fbb1607d15feae32a33f93984a04044297118aaf64a1b6d46076"
+    },
+    "capture:audit": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/capture-audit.png",
+      "sha256": "b03aea02a397b452c755f83fbf048b6f8f281b1e34beba35c1d35bfae59366b7"
+    },
+    "reviewEvidence": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/evidence.json",
+      "sha256": "0aaac7c1fea44e79a1f4c7b14e0411969ae9677089f62397635dfe82790727f6"
+    },
+    "decision": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/decision-5a436ab498.json",
+      "sha256": "5a436ab49862243443a829999a548d05f8dc70eca92caf529320114f2aa8c3d1"
+    },
+    "releaseManifest": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/manifest.json",
+      "sha256": "32e27d9a81bf2cfebbce9dce83b8db3e45b3ea4bb642f9f0aeadfb3733af4237"
+    },
+    "export:atlas": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/atlas.png",
+      "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+    },
+    "export:webp": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/webp.webp",
+      "sha256": "0f64c4fb5ccb42fc1e08568ad02ce878fe3b39703b37257b1aa724830c231060"
+    },
+    "export:down": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/down.png",
+      "sha256": "62ab29cd6025f0a9b8bc4d9fa7b1c575c0b736d4155c373de4076d03c3d2af7f"
+    },
+    "export:up": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/up.png",
+      "sha256": "2f300ffbfa56fbffb4e500347a17b062e005314ed7e74a705521ae7fe94ba9b9"
+    },
+    "export:left": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/left.png",
+      "sha256": "0b34b5ed7ad69a65cc35b6623bab060b88f4813da8c6cb00558ea7bad8a8f9e3"
+    },
+    "export:right": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/right.png",
+      "sha256": "12b7db0ff08c799f10cdd6ec4d5e48e550e32a6de88f3bf3c5a8312eb9d21249"
+    },
+    "export:portrait": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/export/bea2dd2858e9/portrait.webp",
+      "sha256": "800c56a9eb54f8475c541116de201123269c911e8407a12664c37474bb6328f7"
+    }
+  },
+  "stages": {
+    "inputs": {
+      "signature": "cbd0467e8b777b1accf138f9da6b876e3870fea84aa9b3a752d3bfb4c7a3bb5d",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+      "outcome": "pass",
+      "reasons": [],
+      "detail": {
+        "kind": "operator-vision-review",
+        "reviewer": "Codex / actual image inspection"
+      },
+      "at": "2026-12-02T07:27:37.453Z"
+    },
+    "generation": {
+      "signature": "3960fda4b52f760620d826051c85da2134bbc5ed999a56c3bee2873ccc8c4b27",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+      "outcome": "pass",
+      "reasons": [],
+      "detail": {
+        "method": "whole-body-refinement",
+        "historical": false
+      },
+      "at": "2026-12-02T07:29:28.477Z"
+    },
+    "anatomy": {
+      "signature": "ec33ef11181d76f6516d4d7474d8bae57c5c8cf7c61f59540a3d4026dc9c86b4",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+      "outcome": "pass",
+      "reasons": [],
+      "detail": {
+        "inferred": true,
+        "independentProof": false
+      },
+      "at": "2026-12-02T07:36:27.822Z"
+    },
+    "pack": {
+      "signature": "1cad4d7f6f997815b918e2a99b09f6bf3e9a0c399c4e4434cb4006c15e296adc",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+      "outcome": "pass",
+      "reasons": [],
+      "detail": {
+        "alphaThreshold": 32,
+        "commonScale": 0.986328125,
+        "visibleWebpChanges": 0
+      },
+      "at": "2026-12-02T07:36:31.104Z"
+    },
+    "review": {
+      "signature": "65beec8ee67ba09a3658759d11a1ec02288416dfdbfc36940c64ceea69526c7b",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+      "outcome": "pass",
+      "reasons": [],
+      "detail": {
+        "screenshots": 8,
+        "externalRequests": 0,
+        "pageErrors": 0
+      },
+      "at": "2026-12-02T07:36:44.289Z"
+    },
+    "decision": {
+      "signature": "4560c1d87b672abd414107535fd5113961a136d8dd9d0639726860d47fc4323a",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+      "outcome": "pass",
+      "reasons": [],
+      "detail": {
+        "checks": 17,
+        "reviewer": "Codex / direct visual review of all eight current captures; not owner approval",
+        "allMandatoryChecksPresent": true
+      },
+      "at": "2026-12-02T14:53:50.717Z"
+    },
+    "release": {
+      "signature": "d4e0e6de7d5a652f53193905da20b74b05deb15e098d524ba1306eb02d3a2211",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+      "outcome": "pass",
+      "reasons": [],
+      "detail": {
+        "gameApplied": false,
+        "prUpdated": false,
+        "files": 7
+      },
+      "at": "2026-12-02T14:53:50.895Z"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-12-02T07:27:37.399Z",
+      "type": "artifact",
+      "key": "brief",
+      "from": null,
+      "to": "56501b52c3220c449c3bd7d252789bf6daf9979621b034edf6712b849910bba4"
+    },
+    {
+      "at": "2026-12-02T07:27:37.399Z",
+      "type": "artifact",
+      "key": "ref:original",
+      "from": null,
+      "to": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f"
+    },
+    {
+      "at": "2026-12-02T07:27:37.400Z",
+      "type": "artifact",
+      "key": "ref:style",
+      "from": null,
+      "to": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f"
+    },
+    {
+      "at": "2026-12-02T07:27:37.401Z",
+      "type": "artifact",
+      "key": "ref:structure",
+      "from": null,
+      "to": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6"
+    },
+    {
+      "at": "2026-12-02T07:27:37.402Z",
+      "type": "artifact",
+      "key": "ref:baseline",
+      "from": null,
+      "to": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41"
+    },
+    {
+      "at": "2026-12-02T07:27:37.404Z",
+      "type": "artifact",
+      "key": "ref:peer:siren",
+      "from": null,
+      "to": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80"
+    },
+    {
+      "at": "2026-12-02T07:27:37.406Z",
+      "type": "artifact",
+      "key": "ref:peer:luna",
+      "from": null,
+      "to": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2"
+    },
+    {
+      "at": "2026-12-02T07:27:37.407Z",
+      "type": "artifact",
+      "key": "ref:peer:queen",
+      "from": null,
+      "to": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1"
+    },
+    {
+      "at": "2026-12-02T07:27:37.411Z",
+      "type": "artifact",
+      "key": "ref:generation:0",
+      "from": null,
+      "to": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0"
+    },
+    {
+      "at": "2026-12-02T07:27:37.415Z",
+      "type": "artifact",
+      "key": "ref:generation:1",
+      "from": null,
+      "to": "09ba989660a8aa0eeefbac64c165d6df542fdf0640c1572b75f01683a79fca0f"
+    },
+    {
+      "at": "2026-12-02T07:27:37.416Z",
+      "type": "artifact",
+      "key": "ref:generation:2",
+      "from": null,
+      "to": "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b"
+    },
+    {
+      "at": "2026-12-02T07:27:37.417Z",
+      "type": "artifact",
+      "key": "ref:generation:3",
+      "from": null,
+      "to": "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281"
+    },
+    {
+      "at": "2026-12-02T07:27:37.417Z",
+      "type": "artifact",
+      "key": "ref:generation:4",
+      "from": null,
+      "to": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f"
+    },
+    {
+      "at": "2026-12-02T07:27:37.418Z",
+      "type": "artifact",
+      "key": "inputs",
+      "from": null,
+      "to": "ba80a2f0b7bac1a43645f2f6766cfa93d68ae29392653f8cd77375112d77441c"
+    },
+    {
+      "at": "2026-12-02T07:27:37.419Z",
+      "type": "artifact",
+      "key": "job",
+      "from": null,
+      "to": "c6a2969e3a84c42c00dc8d0e60965f9bb5b7b425b57e9df9cbbac977fc0bd625"
+    },
+    {
+      "at": "2026-12-02T07:27:37.419Z",
+      "type": "created",
+      "mode": "production"
+    },
+    {
+      "at": "2026-12-02T07:27:37.441Z",
+      "type": "artifact",
+      "key": "inputs",
+      "from": "ba80a2f0b7bac1a43645f2f6766cfa93d68ae29392653f8cd77375112d77441c",
+      "to": "d0d6382bca6777943a85e7c1fae06c755073c9fc52d4072518f027858288d01d"
+    },
+    {
+      "at": "2026-12-02T07:27:37.453Z",
+      "type": "stage",
+      "id": "inputs",
+      "outcome": "pass",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-02T07:29:28.442Z",
+      "type": "artifact",
+      "key": "raw",
+      "from": null,
+      "to": "57990cdfac48944be241ffb9caac1e7ea3893703a17fa35813fac4307f82de7f"
+    },
+    {
+      "at": "2026-12-02T07:29:28.452Z",
+      "type": "artifact",
+      "key": "nativeOutput",
+      "from": null,
+      "to": "57990cdfac48944be241ffb9caac1e7ea3893703a17fa35813fac4307f82de7f"
+    },
+    {
+      "at": "2026-12-02T07:29:28.453Z",
+      "type": "artifact",
+      "key": "generation",
+      "from": null,
+      "to": "48bff6270c9224314ae4a65f9abe808c24044d469bb775088d46a48fe9906804"
+    },
+    {
+      "at": "2026-12-02T07:29:28.477Z",
+      "type": "stage",
+      "id": "generation",
+      "outcome": "pass",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-02T07:31:04.302Z",
+      "type": "artifact",
+      "key": "anatomy",
+      "from": null,
+      "to": "ec969d7b46bc5b806548a2e5cfda02bd63a6463baa41579847c25c0aeacea404"
+    },
+    {
+      "at": "2026-12-02T07:31:04.344Z",
+      "type": "stage",
+      "id": "anatomy",
+      "outcome": "pass",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-02T07:31:07.025Z",
+      "type": "artifact",
+      "key": "atlas",
+      "from": null,
+      "to": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+    },
+    {
+      "at": "2026-12-02T07:31:07.029Z",
+      "type": "artifact",
+      "key": "webp",
+      "from": null,
+      "to": "0f64c4fb5ccb42fc1e08568ad02ce878fe3b39703b37257b1aa724830c231060"
+    },
+    {
+      "at": "2026-12-02T07:31:07.030Z",
+      "type": "artifact",
+      "key": "down",
+      "from": null,
+      "to": "62ab29cd6025f0a9b8bc4d9fa7b1c575c0b736d4155c373de4076d03c3d2af7f"
+    },
+    {
+      "at": "2026-12-02T07:31:07.032Z",
+      "type": "artifact",
+      "key": "up",
+      "from": null,
+      "to": "2f300ffbfa56fbffb4e500347a17b062e005314ed7e74a705521ae7fe94ba9b9"
+    },
+    {
+      "at": "2026-12-02T07:31:07.034Z",
+      "type": "artifact",
+      "key": "left",
+      "from": null,
+      "to": "0b34b5ed7ad69a65cc35b6623bab060b88f4813da8c6cb00558ea7bad8a8f9e3"
+    },
+    {
+      "at": "2026-12-02T07:31:07.039Z",
+      "type": "artifact",
+      "key": "right",
+      "from": null,
+      "to": "12b7db0ff08c799f10cdd6ec4d5e48e550e32a6de88f3bf3c5a8312eb9d21249"
+    },
+    {
+      "at": "2026-12-02T07:31:07.364Z",
+      "type": "artifact",
+      "key": "portrait",
+      "from": null,
+      "to": "800c56a9eb54f8475c541116de201123269c911e8407a12664c37474bb6328f7"
+    },
+    {
+      "at": "2026-12-02T07:31:07.365Z",
+      "type": "artifact",
+      "key": "packing",
+      "from": null,
+      "to": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542"
+    },
+    {
+      "at": "2026-12-02T07:31:07.413Z",
+      "type": "stage",
+      "id": "pack",
+      "outcome": "pass",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-02T07:31:18.694Z",
+      "type": "artifact",
+      "key": "auditReport",
+      "from": null,
+      "to": "e3e10a3b695416bf099751c56d3c363051ce54edf1631817c7d3424929c09aa5"
+    },
+    {
+      "at": "2026-12-02T07:31:18.695Z",
+      "type": "artifact",
+      "key": "checkerSource",
+      "from": null,
+      "to": "7e60e7125c088f8f23faa20d8ceaa09ef1c7ff340db81d2ca679e1969d845c72"
+    },
+    {
+      "at": "2026-12-02T07:31:53.464Z",
+      "type": "artifact",
+      "key": "reviewHtml",
+      "from": null,
+      "to": "23340ab988bb509708b29e8575e80d1f228c84f750f0e0592d93b6e8b085c58a"
+    },
+    {
+      "at": "2026-12-02T07:32:04.684Z",
+      "type": "artifact",
+      "key": "capture:originals",
+      "from": null,
+      "to": "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af"
+    },
+    {
+      "at": "2026-12-02T07:32:04.686Z",
+      "type": "artifact",
+      "key": "capture:head",
+      "from": null,
+      "to": "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14"
+    },
+    {
+      "at": "2026-12-02T07:32:04.687Z",
+      "type": "artifact",
+      "key": "capture:body",
+      "from": null,
+      "to": "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe"
+    },
+    {
+      "at": "2026-12-02T07:32:04.687Z",
+      "type": "artifact",
+      "key": "capture:sizes-64",
+      "from": null,
+      "to": "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71"
+    },
+    {
+      "at": "2026-12-02T07:32:04.688Z",
+      "type": "artifact",
+      "key": "capture:sizes-96",
+      "from": null,
+      "to": "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d"
+    },
+    {
+      "at": "2026-12-02T07:32:04.689Z",
+      "type": "artifact",
+      "key": "capture:lines",
+      "from": null,
+      "to": "b6da378d367f7455749586971035edca43fdb9410746803750e9b8b89c121d6f"
+    },
+    {
+      "at": "2026-12-02T07:32:04.689Z",
+      "type": "artifact",
+      "key": "capture:portrait",
+      "from": null,
+      "to": "25c05befd778fbb1607d15feae32a33f93984a04044297118aaf64a1b6d46076"
+    },
+    {
+      "at": "2026-12-02T07:32:04.689Z",
+      "type": "artifact",
+      "key": "capture:audit",
+      "from": null,
+      "to": "03bea7a876232a249086ee09554c4e4bbf66e8a7526239ee33d6543234424fd5"
+    },
+    {
+      "at": "2026-12-02T07:32:04.698Z",
+      "type": "artifact",
+      "key": "reviewEvidence",
+      "from": null,
+      "to": "cdc8c5f8fbedb788171150d7b536e559fa4229e010277a519431a3324ee0bac9"
+    },
+    {
+      "at": "2026-12-02T07:32:04.734Z",
+      "type": "stage",
+      "id": "review",
+      "outcome": "pass",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-02T07:36:27.761Z",
+      "type": "artifact",
+      "key": "anatomy",
+      "from": "ec969d7b46bc5b806548a2e5cfda02bd63a6463baa41579847c25c0aeacea404",
+      "to": "3fc23c7e1bd1e5e3c331b8639837b30aaa2e397fcb0c9a80fccfa192e6f80a7d"
+    },
+    {
+      "at": "2026-12-02T07:36:27.822Z",
+      "type": "stage",
+      "id": "anatomy",
+      "outcome": "pass",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-02T07:36:30.711Z",
+      "type": "artifact",
+      "key": "atlas",
+      "from": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622",
+      "to": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+    },
+    {
+      "at": "2026-12-02T07:36:30.715Z",
+      "type": "artifact",
+      "key": "webp",
+      "from": "0f64c4fb5ccb42fc1e08568ad02ce878fe3b39703b37257b1aa724830c231060",
+      "to": "0f64c4fb5ccb42fc1e08568ad02ce878fe3b39703b37257b1aa724830c231060"
+    },
+    {
+      "at": "2026-12-02T07:36:30.717Z",
+      "type": "artifact",
+      "key": "down",
+      "from": "62ab29cd6025f0a9b8bc4d9fa7b1c575c0b736d4155c373de4076d03c3d2af7f",
+      "to": "62ab29cd6025f0a9b8bc4d9fa7b1c575c0b736d4155c373de4076d03c3d2af7f"
+    },
+    {
+      "at": "2026-12-02T07:36:30.720Z",
+      "type": "artifact",
+      "key": "up",
+      "from": "2f300ffbfa56fbffb4e500347a17b062e005314ed7e74a705521ae7fe94ba9b9",
+      "to": "2f300ffbfa56fbffb4e500347a17b062e005314ed7e74a705521ae7fe94ba9b9"
+    },
+    {
+      "at": "2026-12-02T07:36:30.722Z",
+      "type": "artifact",
+      "key": "left",
+      "from": "0b34b5ed7ad69a65cc35b6623bab060b88f4813da8c6cb00558ea7bad8a8f9e3",
+      "to": "0b34b5ed7ad69a65cc35b6623bab060b88f4813da8c6cb00558ea7bad8a8f9e3"
+    },
+    {
+      "at": "2026-12-02T07:36:30.724Z",
+      "type": "artifact",
+      "key": "right",
+      "from": "12b7db0ff08c799f10cdd6ec4d5e48e550e32a6de88f3bf3c5a8312eb9d21249",
+      "to": "12b7db0ff08c799f10cdd6ec4d5e48e550e32a6de88f3bf3c5a8312eb9d21249"
+    },
+    {
+      "at": "2026-12-02T07:36:31.063Z",
+      "type": "artifact",
+      "key": "portrait",
+      "from": "800c56a9eb54f8475c541116de201123269c911e8407a12664c37474bb6328f7",
+      "to": "800c56a9eb54f8475c541116de201123269c911e8407a12664c37474bb6328f7"
+    },
+    {
+      "at": "2026-12-02T07:36:31.064Z",
+      "type": "artifact",
+      "key": "packing",
+      "from": "e67fb6d57b56b57ca08e3724815d057f0706899d2db019fe61c362334127e542",
+      "to": "03485049383c74aa2063c37b87ad2df7f63faf5fd8230f37e8d0e50b582abd4e"
+    },
+    {
+      "at": "2026-12-02T07:36:31.104Z",
+      "type": "stage",
+      "id": "pack",
+      "outcome": "pass",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-02T07:36:31.351Z",
+      "type": "artifact",
+      "key": "auditReport",
+      "from": "e3e10a3b695416bf099751c56d3c363051ce54edf1631817c7d3424929c09aa5",
+      "to": "aebf39dabc501c704c077f839ac85c1efa37f71037b00eac21cb318e7a79c0c5"
+    },
+    {
+      "at": "2026-12-02T07:36:31.351Z",
+      "type": "artifact",
+      "key": "checkerSource",
+      "from": "7e60e7125c088f8f23faa20d8ceaa09ef1c7ff340db81d2ca679e1969d845c72",
+      "to": "7e60e7125c088f8f23faa20d8ceaa09ef1c7ff340db81d2ca679e1969d845c72"
+    },
+    {
+      "at": "2026-12-02T07:36:35.517Z",
+      "type": "artifact",
+      "key": "reviewHtml",
+      "from": "23340ab988bb509708b29e8575e80d1f228c84f750f0e0592d93b6e8b085c58a",
+      "to": "60a920fa9ea8c66b97a9ef28c74c7debf12f7f5b7b77e902e47dd62c652280dd"
+    },
+    {
+      "at": "2026-12-02T07:36:44.221Z",
+      "type": "artifact",
+      "key": "capture:originals",
+      "from": "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af",
+      "to": "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af"
+    },
+    {
+      "at": "2026-12-02T07:36:44.223Z",
+      "type": "artifact",
+      "key": "capture:head",
+      "from": "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14",
+      "to": "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14"
+    },
+    {
+      "at": "2026-12-02T07:36:44.224Z",
+      "type": "artifact",
+      "key": "capture:body",
+      "from": "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe",
+      "to": "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe"
+    },
+    {
+      "at": "2026-12-02T07:36:44.224Z",
+      "type": "artifact",
+      "key": "capture:sizes-64",
+      "from": "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+      "to": "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71"
+    },
+    {
+      "at": "2026-12-02T07:36:44.225Z",
+      "type": "artifact",
+      "key": "capture:sizes-96",
+      "from": "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d",
+      "to": "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d"
+    },
+    {
+      "at": "2026-12-02T07:36:44.225Z",
+      "type": "artifact",
+      "key": "capture:lines",
+      "from": "b6da378d367f7455749586971035edca43fdb9410746803750e9b8b89c121d6f",
+      "to": "3178a60eff38cfef0fe4e16f5b5a235d08b319c0830d5f204ce039e73caf89f0"
+    },
+    {
+      "at": "2026-12-02T07:36:44.226Z",
+      "type": "artifact",
+      "key": "capture:portrait",
+      "from": "25c05befd778fbb1607d15feae32a33f93984a04044297118aaf64a1b6d46076",
+      "to": "25c05befd778fbb1607d15feae32a33f93984a04044297118aaf64a1b6d46076"
+    },
+    {
+      "at": "2026-12-02T07:36:44.226Z",
+      "type": "artifact",
+      "key": "capture:audit",
+      "from": "03bea7a876232a249086ee09554c4e4bbf66e8a7526239ee33d6543234424fd5",
+      "to": "b03aea02a397b452c755f83fbf048b6f8f281b1e34beba35c1d35bfae59366b7"
+    },
+    {
+      "at": "2026-12-02T07:36:44.234Z",
+      "type": "artifact",
+      "key": "reviewEvidence",
+      "from": "cdc8c5f8fbedb788171150d7b536e559fa4229e010277a519431a3324ee0bac9",
+      "to": "0aaac7c1fea44e79a1f4c7b14e0411969ae9677089f62397635dfe82790727f6"
+    },
+    {
+      "at": "2026-12-02T07:36:44.289Z",
+      "type": "stage",
+      "id": "review",
+      "outcome": "pass",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-02T14:53:50.642Z",
+      "type": "artifact",
+      "key": "decision",
+      "from": null,
+      "to": "5a436ab49862243443a829999a548d05f8dc70eca92caf529320114f2aa8c3d1"
+    },
+    {
+      "at": "2026-12-02T14:53:50.717Z",
+      "type": "stage",
+      "id": "decision",
+      "outcome": "pass",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-02T14:53:50.802Z",
+      "type": "artifact",
+      "key": "releaseManifest",
+      "from": null,
+      "to": "32e27d9a81bf2cfebbce9dce83b8db3e45b3ea4bb642f9f0aeadfb3733af4237"
+    },
+    {
+      "at": "2026-12-02T14:53:50.804Z",
+      "type": "artifact",
+      "key": "export:atlas",
+      "from": null,
+      "to": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622"
+    },
+    {
+      "at": "2026-12-02T14:53:50.805Z",
+      "type": "artifact",
+      "key": "export:webp",
+      "from": null,
+      "to": "0f64c4fb5ccb42fc1e08568ad02ce878fe3b39703b37257b1aa724830c231060"
+    },
+    {
+      "at": "2026-12-02T14:53:50.806Z",
+      "type": "artifact",
+      "key": "export:down",
+      "from": null,
+      "to": "62ab29cd6025f0a9b8bc4d9fa7b1c575c0b736d4155c373de4076d03c3d2af7f"
+    },
+    {
+      "at": "2026-12-02T14:53:50.807Z",
+      "type": "artifact",
+      "key": "export:up",
+      "from": null,
+      "to": "2f300ffbfa56fbffb4e500347a17b062e005314ed7e74a705521ae7fe94ba9b9"
+    },
+    {
+      "at": "2026-12-02T14:53:50.807Z",
+      "type": "artifact",
+      "key": "export:left",
+      "from": null,
+      "to": "0b34b5ed7ad69a65cc35b6623bab060b88f4813da8c6cb00558ea7bad8a8f9e3"
+    },
+    {
+      "at": "2026-12-02T14:53:50.808Z",
+      "type": "artifact",
+      "key": "export:right",
+      "from": null,
+      "to": "12b7db0ff08c799f10cdd6ec4d5e48e550e32a6de88f3bf3c5a8312eb9d21249"
+    },
+    {
+      "at": "2026-12-02T14:53:50.808Z",
+      "type": "artifact",
+      "key": "export:portrait",
+      "from": null,
+      "to": "800c56a9eb54f8475c541116de201123269c911e8407a12664c37474bb6328f7"
+    },
+    {
+      "at": "2026-12-02T14:53:50.895Z",
+      "type": "stage",
+      "id": "release",
+      "outcome": "pass",
+      "reasons": []
+    }
+  ]
+}
