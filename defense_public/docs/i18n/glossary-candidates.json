@@ -28,16 +28,32 @@
           "work": "原神",
           "notation": "無主のスターダスト",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHICqWoIAMz9jifFQZzptUKpZBjdPhLOlIH6cS2jDQC6W6IGNcnbuI35rrEi_wwU_Y831Aalv0lj6yUsK8318qV4AGG32iE-WvO3IFuh5urSifCI6tmnNPj1NxaEKTosYQkDRoL_w==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/genshin/article/show/231095",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "フォートレスサガ",
           "notation": "スターダスト",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFSQImM_2wDrBhtU_JUSOhcOgtFe4yyQG4qMRwHIAYZcsj0gVVJA2wffzqYJFFMw51DbgnRlBlO-a6_HTlw0kqTNOIFjRpFO5AkZHL3DSdte6Rsv6FtsKl9UuGRkNviVx4dSLPgx0B9wTRgVF0dTBtOj8w52A==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://kamigame.jp/fortress-saga/page/290922064301318084.html",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 1,
+        "확인됨": 1
+      }
     },
     {
       "id": "T002",
@@ -59,7 +75,10 @@
           "is_redirect": false
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "검사 대상 없음": 0
+      }
     },
     {
       "id": "T003",
@@ -78,16 +97,31 @@
           "work": "千年戦争アイギス",
           "notation": "ゴールド",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF5sYMcZcNCnkzkAWY-yetVjkKQUofFz5Bv3b0fuOriG6f0gtAyz1JNlttp-51yzRl6olLkthpDOK9U8bvGt16ll3XrFuEl9eJVku-c-3o1i55M9I0m81yeTu8sz8C6LqNNLVKmOgU5dntRulLjpa7RM22dQ7rUgqc=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://wikiwiki.jp/aigiszuki/%E9%87%91%E9%8A%AD%E5%8A%B9%E7%8E%87",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "ガーディアンテイルズ",
           "notation": "ゴールド",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGcDJSKhv0iQQQiqow5C_rRpPggMqchk98Pn6GAn13uBV8ip6CM4b9MDFyAEzp8k8VgQcrlShHXWoo854JK3kMXMws4OMyB0W21HyvQdAMKkNtTPAsyV6p22cSVzdzDIEE=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://appmedia.jp/guardiantales/27393006",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T004",
@@ -106,16 +140,32 @@
           "work": "Mindustry",
           "notation": "コア",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVUtqRwSGiuUvf08PnL0ScHkbGREVmQ7AI6ZYngDiswVgwhNY7n0Rrb7w99tjutB4kgH1qfdJ9LrnZ8N_vIGMiwfK9OIuyzDoqm-037Rsfv3OGwYwSIorKb8maHbUD-Q_H2_t3IEPHR_k1CbPGfrtmzgsmDCjAFUyOpyAVwrESc_-CqSOVaa7cDwutgftqNJueTUSL-CUn_8n5f5i-UB6aF6PCuO8IfEYzWQguyQ==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://wikiwiki.jp/mindustry/%E3%81%BE%E3%81%9A%E4%BD%95%E3%82%92%E3%81%99%E3%82%8C%E3%81%B0%E3%81%84%E3%81%84%E3%81%8B",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "崩壊3rd",
           "notation": "コア",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGcpVTaQ-QKM1V476yAB0qp3EOYHdskkD5NovS_5dgXLdy8VaYCgQTseyHCVA4m7qoi3jOKHzpUM96YQShUE5i05oSeQM8rghIB9bMt7mWc0JYbIRAP9dGZRWKpAD0K",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://www.hoyolab.com/article/23238239",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "본문에 없음": 1
+      }
     },
     {
       "id": "T005",
@@ -134,16 +184,31 @@
           "work": "崩壊：スターレイル",
           "notation": "遺物",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKm6Jj9fkCeFsaoIlo96XvnaqmUcdBlCckb_QQZKwBKVMlfX9YzGBtpa-hzO8JtF_NA0woJPxeZUAIx9AKBS_U4mSUn2AdqeViIu3XCEBkt8G5mZeq05Iy3SJOTk1FDClXR20cvpvJN1f5nQ==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/houkaistarrail/article/show/394481",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "ガーディアンテイルズ",
           "notation": "遺物",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE9Ulsspaollhbg75hJxxyzpdjiAyevO1mkWnR_tbdQmvXgKP7yut36OOZrDLG354_bM1PNcDicRNK328EIuOWDfeD3qhEDiY3CAqC2YZr14NTEP1Te2kunpn8GbM6yoF25Jyf2V4UazDgNPG6kcBjLKXSTRFgeKtlGWWSw",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://wikiwiki.jp/gdtl/%E9%81%BA%E7%89%A9%E3%82%AC%E3%82%A4%E3%83%89",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T006",
@@ -160,16 +225,32 @@
           "work": "モンスターストライク",
           "notation": "強化素材",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG3qPNsnU03b3tv6y5ZaXSoxLD_CQzAvrADQwXc3hYRVH41v7JK5Ggbc1GOIYOG4hken01PR_zF4zK2GQzXEOjqEns2Jv1_okkdLpM-mDj_EoW6-AAW4w8coaokTYa5HryI3ZNQGZpgdySY1wHY5fkrgWRbo2Lg9JegOo9uQby54RxlvzTwu6wMjI9MV7jsdO0FLiHaj7-2c4h0x0Vwv3J5o1RGySKQ19E7NFcSEa_g1H0t0an8LHmUzgXgzZRkjPRMX_XzYK7fHPHmQcbAXZy6XFUwVUairPi4BWC6wLfMhtLuBrzs",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://support.monster-strike.com/hc/ja/articles/14579202325913-%E7%B4%A0%E6%9D%90-%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0%E7%A2%BA%E8%AA%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "Fate/Grand Order",
           "notation": "強化素材",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGfBDhSiKIAdMK1WMo7xMr6FDmIzcXttA_zYVpzP1ERmVhZeKOnIX-GU6X8FJQvDsy04mCtofl2mAhuplvwdS3Z0ZOzGUoN_hAKpSPcY3OohGqT8rQ3HUuYzvBJy8s1OV8=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/fgo/article/show/60907",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "본문에 없음": 1
+      }
     },
     {
       "id": "T007",
@@ -187,16 +268,31 @@
           "work": "原神",
           "notation": "スターダスト交換",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH4gxZsbq-C5zg6413W2Pn2V31NxH9pKrk6Da8-ePk1sCq3oAEXEktf4t7qgZdlRDzjoXVSehKvENptsSZznVtWI7cC66HNGtbXTzSr4spY0KYAltc=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://game8.jp/genshin/350567",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "プリンセスコネクト！Re:Dive",
           "notation": "交換",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVuWWNdPgqo84kKWdciI7jBveZyxquc04-PjvW7HYh_2-GbiScyvbjg2KCAiKwTRcf3hH-znM2k9gbd2BvIecIgsUvDEZrGAssIfqErOkXL4SHfXsRo8y7_Gz9eC0QrQVy3BFjX8buqQ==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/pricone-re/article/show/513395",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T008",
@@ -215,16 +311,32 @@
           "work": "ファイアーエムブレム ヒーローズ",
           "notation": "仲間",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHSccmk5COxMrnnpyPnIkKQx9z-fcfQFrQn0RqXSIhp8KC1_yp0WZC2dcDk_Mvy_8IBYMF0QUf9fIKFzxvQ9z8C4G70ITxzieX_CBR4PEpcdZ3EiWFe57byej7BvYy1jUbPBw==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://fire-emblem-heroes.com/ja/beginners/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         },
         {
           "work": "ドラゴンクエストタクト",
           "notation": "なかま",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9lbxBoYH_VGkE9LhIii-RNgdES4yINn0tTFHRj7qekhnCkIKzeBsgJFNKarfZGbzN1KUmeIIjTxY2c7k1LchOdadbFZEmAeoWsHvM3hRUa48UzKi2",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://dragonquest.in/dq-tact/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 1,
+        "확인됨": 1
+      }
     },
     {
       "id": "T009",
@@ -242,16 +354,31 @@
           "work": "アークナイツ",
           "notation": "配置",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHnaFmIkEbh7B_n95NJcw7QbGy0panb6DoFDJRIVkXKFNp9gJXM3NbqY_x6rb15FrSGd9s5WS3oUkxMlnroGCRDgp3m0P5OlYcyAfJIY0ErEC_74x9k2Vzx93rV2ouSPemD67WRvK3-",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/arknights/article/show/183932",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "千年戦争アイギス",
           "notation": "配置",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFeDqHjMy4VBJlFliZ9U0Vj3A8lo2-1MpGj1lh5L1_oAGRusSX9bZcg-XQlL-jeNerhbuwTFi20OI-56XR4_NAbS1d4mVzK_CqBKujyBptXi4ts_5V77Iu7Ii8MNqdfAxPCrZ5KKVhFFCLDjEd29vvLLJlnEv69HIU=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://wikiwiki.jp/aigiszuki/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T010",
@@ -270,16 +397,31 @@
           "work": "プリンセスコネクト！Re:Dive",
           "notation": "ガチャ",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG58DVoY0FjODZQg-nrjYHY9fj5rPmYk4WWui-UNZx9050KHhQWdBAt6FoEyVtZ73DCGEc1s2ONHcEVWTTKnTQzFBlxsQZcwvD1YlWw1SJ88wC5Ub9q",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/pricone-re/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "モンスターストライク",
           "notation": "ガチャ",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQETDGPBkImcMCi_nr9VP9k0_rQBq0mi37bOBApj0uahN3q1VCrXRt8e8iUHYXgIAjUoml0YWZDSWMn509DQm3TUn_OpZE4y2ncJZ4d12L6udG-yKL4PvIFDSgtTowGkcD7i4KKQZr42qvDa2nT1U3TYrv1c",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3113",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T011",
@@ -298,16 +440,32 @@
           "work": "崩壊：スターレイル",
           "notation": "必殺技",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqs2UZQM7okvhngpka6Wp3N8MndxS0T2_CMK1SF_4KuAhFsAYmM7M1ry-TJnuQQVNjp7QRrLbJCJhfJQhYY06-x7QzLYYveucWorA0kzyIYT_KAr9p",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://game8.jp/houkaistarrail",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "ドラゴンボールZ ドッカンバトル",
           "notation": "必殺技",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFqsDpgQLDpnR4MEiz_aGlpnlNd718Q_i8wc4vTWh5FvS8rAV5M_pIr8OSOhqbb4vcpu_EclB3Ai0trkRab2cZV9DC_W2cjccNeBguAkXC8rMTWUAQLwx-frHZzB9ipQiiYbWJsSLvaJ50=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gameranbu.jp/dbzdokkan/f9360847ca8fa4581ba7",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T012",
@@ -325,16 +483,31 @@
           "work": "ポケットモンスター",
           "notation": "特性",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHwOyWxq24dPUZtn0osPqAa53O6fXqrE8nlc6eq66Lsj-PNb0hJx_6V4CkFufzM3TfhLkO9ByMuxmZnZSRAA2mqulj5hRBoJfgqfv63HbBe_nQk5C305y6vlL28E9aD7HwwGrsfWCC8Xw==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/pokemon-sv/article/show/372226",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "ドラゴンクエストタクト",
           "notation": "特性",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcgjBP39Fcp0R2nVfu0LoFfxfTJYsj169h58Jj_7ecp-0o2lsytaD8040MI_EHpybCYNnnLjKqwFrGbLjWU82wKsqYtlgqGbDqEMKkQt6v53e1QxM=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://game8.jp/dqtact/326022",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T013",
@@ -353,16 +526,32 @@
           "work": "アークナイツ",
           "notation": "レア度",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEviKegj6-Js4c9ClQOu9fpEpq-NqU3e2L_8DKwgEZBPD8C8rqOYn1LnlNQM1oYi8OSqtJbYYn5GWsRw8icQ7qy_JKE8sEJ26YpP2k0EFgS63yVn79sQpHET6NWhVId6V0RaAmSI4Tv",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/arknights/article/show/183620",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "ファイアーエムブレム ヒーローズ",
           "notation": "レア度",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH6Dh5iDxav-JCn00nbQJy5znMzXJsk1Ny6VJ_4J3X_pv1um67ytIaU_2M-Yc_XdEMCAziLbdgVslshx-LOMaaQlfPS9k50cun12k6EOiSRGgE0cMYS51Xh03kr9pmK",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH6Dh5iDxav-JCn00nbQJy5znMzXJsk1Ny6VJ_4J3X_pv1um67ytIaU_2M-Yc_XdEMCAziLbdgVslshx-LOMaaQlfPS9k50cun12k6EOiSRGgE0cMYS51Xh03kr9pmK",
+          "http_status": null,
+          "error": "TimeoutError: The read operation timed out",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "접속 실패": 1
+      }
     },
     {
       "id": "T014",
@@ -381,16 +570,31 @@
           "work": "運任せの召喚士",
           "notation": "合成",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQED7o7tdAMbPgtDr-NxGMt8VEjFUvQgjgPbvuliXYhOZX6tSAqvW5GoiEvSAjg_ZM0H4NDxrPnLsTNq74TgUdUAqnvln8bvA1l24D3qIxUJX2RXPdytKuipCoaMKbfWG32gmQ==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://www.famitsu.com/article/202412/26571",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "ラッキー傭兵団",
           "notation": "合成",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJUTEWzE9DGt2qHlLW9iaSa7_1NTap4Qf5lEkE3kAp1lL2TjwDQrrSENANmR9CFOAwTrTaYYcosTOYqd0dVi19FmZT4g2mx4TthmNp2Npmz3LS4ZHsXgsrEdF71sX6BUDVI67EgDMhsZrM",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://luckydefense.cocolade.jp/mythic-recipe-tool/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T015",
@@ -409,16 +613,31 @@
           "work": "Fate/Grand Order",
           "notation": "強化",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHL3je5QVu8Afu_TAdLRfEat2qJnXvfSz9DhRBiXElOK6BTd0LmPFoM38NaOsniQ-sYlEAOrf71pKVR36NgSSZewGjxp1QyGXG_zbHfo0MD83IAq02fzGNlwsue88knSoA=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://www.fate-go.jp/howto/manual/5.html",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         },
         {
           "work": "ファイアーエムブレム ヒーローズ",
           "notation": "仲間の強化",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJ8M75BrAPrIog_3Qlv3QDDIM-TPj2D_hqXZjsvpjTSrkKuFXNTQYAAyjGL8eQTxo8MaGKFK-OH28rY8-g4KSGVhrJ5_r5IhT8IWTffXyq8dceBCe9mA-uuHwzgru6TGzeXlJn8MMfPAjRBRUbffo=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://new-guide.fire-emblem-heroes.com/ja/feh-1010.html",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 2
+      }
     },
     {
       "id": "T016",
@@ -437,16 +656,31 @@
           "work": "アークナイツ",
           "notation": "訓練室",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEerrYNon6NgtW9FRkGwczGUNCwaO5um9Q3UtOblPsGhvbTxiPJHnNv7CUNtUEOl0035pJ-3shua-pv0OcDB-e3ikHO-X_Z0uy7FWFtzq4XFRglO6GWEyp5icWGWDRmX8DbQ76e_tBvYXaJpiTG6TdS",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://kamigame.jp/arknights/page/344460053144712987.html",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "アズールレーン",
           "notation": "訓練",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFNDhxWiexRMAJToNfEon_A53eKC_6JZWqe8-4dSKQMXUp27-8U7JwObhtssw6Qr-6htt5WclQhKw40pvUYTBXmDXD7_FqC1drC_bpYr3YUm-EAgs6zJdpfg4cpzuBb1TybRVEvLQ==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/azurlane/article/show/73400",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T017",
@@ -465,16 +699,31 @@
           "work": "アークナイツ",
           "notation": "編成",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHUAU21dBQmarjkYfBFOiQH_uampRIBbyB1UczAMzagK6nVQEgoRTrSY5YEViFXe_zE01xZT1pff8JjRV1J7VJSUSAIxFHzdS-49ELec3mNrW7OaePv0UjS5XPdQVQ=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://appmedia.jp/ark_nights/78919913",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "ブルーアーカイブ",
           "notation": "編成",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNJE4GJyQ5eDGS8S6Uh2U2z-Pp0N4FR2NJ0OcuVn4xJH26T9R-qO-8udbd0f7yENaiotReCHizlZ80qARjk5yj4B0qh4ElEPcaI2ycAkL-yZjL0QtYtIfJQb0=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://game8.jp/blue-archive/640060",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T018",
@@ -492,16 +741,32 @@
           "work": "呪術廻戦 ファントムパレード",
           "notation": "派遣",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHQcPq7SuEyCyGzWFAroF98ojqfCA7SJkAYhlYLAQC8hBwrywi0Xt3aftFsoK97gdlClUgyLnN8UhTF2Lj9wbIZgNDZZr-1-Klf4fSiLDSEQe3P_8rKoyTNQRS92SMYeHs=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/jujutsuphanpara/426683",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         },
         {
           "work": "勝利の女神：NIKKE",
           "notation": "派遣掲示板",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHN-SsYFaH_55JTRiyXUvP2pyey_oiCKGLW3cLcT9XBjPbPfB5vxMQOJDNzQa0vp1Z3a-B9lL9CI4o1aIjdEJ27C-NRvsJAOTFVzXQ-ZYo01Ed4rn9RydkBfoCQTKbnI2q4pQ==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/nikke/article/show/370151",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 1,
+        "확인됨": 1
+      }
     },
     {
       "id": "T019",
@@ -519,16 +784,31 @@
           "work": "呪術廻戦 ファントムパレード",
           "notation": "派遣中",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHQcPq7SuEyCyGzWFAroF98ojqfCA7SJkAYhlYLAQC8hBwrywi0Xt3aftFsoK97gdlClUgyLnN8UhTF2Lj9wbIZgNDZZr-1-Klf4fSiLDSEQe3P_8rKoyTNQRS92SMYeHs=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/jujutsuphanpara/426683",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "勝利の女神：NIKKE",
           "notation": "派遣中",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHN-SsYFaH_55JTRiyXUvP2pyey_oiCKGLW3cLcT9XBjPbPfB5vxMQOJDNzQa0vp1Z3a-B9lL9CI4o1aIjdEJ27C-NRvsJAOTFVzXQ-ZYo01Ed4rn9RydkBfoCQTKbnI2q4pQ==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/nikke/article/show/370151",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 2
+      }
     },
     {
       "id": "T020",
@@ -547,16 +827,31 @@
           "work": "勝利の女神：NIKKE",
           "notation": "好感度",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGH7hnmosucdaeL1F3frqI-Np8uedB0sTXU8CjeoNJgl4jdR3MqCymk_naiMbiG1lBRQrXu-OlH30bADscF6eA7DtQ0a7pz4uezWnYriOiPnORckUE7UJvpPiTZ61T7av5vDc0=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/nikke/article/show/373302",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "アズールレーン",
           "notation": "好感度",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBtUOO5a5pXqsouW_utYNL8jsjLpAVRCZJ5qSB4i5qX10UXU-MUyBNi0gVOTj-0vn5H8THciQ8crQct06Lj-iZXwIKw8cpVc03FixjMktjgoyxlxXpMi21z-bPq7VAh9-jJxPCk-HCJeJcFO9QBN9DZJI4TMb7vJ0WfhwppSh2icWCa_zonNrMlMI06z56nl24",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://azurlane.wikiru.jp/?%E5%A5%BD%E6%84%9F%E5%BA%A6%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T021",
@@ -574,16 +869,32 @@
           "work": "ブルーアーカイブ -Blue Archive-",
           "notation": "絆ランク",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3DyRupXeNINugFI4eNnYdqycOrQ7a_MqrUqfBhWGvY2MWF_kOhBYWxKedA7NHFCqtDvV19VAGiO4C2Xu5444mC-Q2iIp_XbVB0LCuw4NVahpdyvPZ8wNJ6Q==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://game8.jp/blue-archive/639224",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         },
         {
           "work": "プリンセスコネクト！Re:Dive",
           "notation": "絆ランク",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFTiyspxnvPF88C0zamvlMMullRIW6qxJB2BQ8lN3gC1d5RsbE1RaTU_yG5o0O_tzfwTuFRjTG_Syk-O27LTUeRZKutNHU6zi98yLbbj7T8ur_im9q2QM138H48FMSCRB0uEBTXryE=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/pricone-re/article/show/93330",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 1,
+        "확인됨": 1
+      }
     },
     {
       "id": "T022",
@@ -601,16 +912,32 @@
           "work": "どうぶつの森 ポケットキャンプ",
           "notation": "どうぶつのおねがい",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHw7cToFH48hVHXa9ZOLPquj3lSropkIYRiKzZ7r86PpXFLy6_-QuKe7-pymkU6L4fEWhepSAEnVgrHYQiCr5FmkKyU_kcay2QU_BUX3bInhnLBP7Mo25m_XTFP0ozFaYXgzge4u0xl4WyReZ_wUjv0M2Dg1Pb0Skg0Tb_1XKfW1V1WiAmr3u30K_0pyxu-IAnDvLdbhXCdISoBG-BwXhN2CAvAZ4kTgEYtMoRGzzbcwWArqqgjUyJMgdf4rktWphufThXFCIiV9FvWvDYm8ExrNt7PQpKzK6Z3HN-0FMuksE0Wxxs6jpz5u9KkmboxvvJi_hnlPTu_f4Ww-jAOpPrbMmppZO1K9FMlLVrRCJGGPH6lLNHMbI0CXmEdYux3-vuPt2c6bMR86-C8dUCNOI_x0fVU2Z_CiAv9aBydE3E2MP4PjG8SlbO3gxg66CCAVjl_qgVh_5RYoh5_Ib7TbzxdR-iXQ3fvdOh60hJ2NP_0xQygB_lGChiYmz52mrVZk-pe493uZg==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://faq.complete.ac-pocketcamp.com/hc/ja/articles/40441397624729--%E6%97%A5%E6%9B%BF%E3%82%8F%E3%82%8A%E3%83%81%E3%83%A3%E3%83%AC%E3%83%B3%E3%82%B8-%E3%82%84-%E3%81%A9%E3%81%86%E3%81%B6%E3%81%A4%E3%81%AE%E3%81%8A%E3%81%AD%E3%81%8C%E3%81%84-%E3%81%AF%E3%81%84%E3%81%A4%E6%9B%B4%E6%96%B0%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%81%8B",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         },
         {
           "work": "ルーンファクトリー5",
           "notation": "個人依頼",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH2tFniqklrlyvHroguaw2OahpRBqUdiuY1X-NL12ycEYIO26eWmzZ2Zb31kg570Yq6bHjH-6eLjdJZH6Gdie-6mAHNOwRGEiNlnb5EXlOPwkcmLvWa1kRfWw==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://game8.jp/runefactory5/388121",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 1,
+        "확인됨": 1
+      }
     },
     {
       "id": "T023",
@@ -628,16 +955,32 @@
           "work": "アイドルマスター ミリオンライブ！ シアターデイズ",
           "notation": "メモリアルコミュ",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHLwaMqfmJJstO1K1W88NXRIhcQ7T9xe4cT_F8-_kAvJW8zZGCF6_oL3mrplsZMHDWzeglPe3riBj211fw5OYZGo9rhPWBF4f36egYY_PdWJ9K6C4CQJbpVFBg1I5TjyA==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamerch.com/imasml-theater/471818",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         },
         {
           "work": "白猫プロジェクト",
           "notation": "思い出",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHl-Vt4uIpodKV7CMr7wnh7V1g94tHpXAIC1yWlBmxx3OE6dChlE0QbG9J0DCgdyOv_IcVnf1MiVFJQIwzV9oftc7GxoPPYhaZrFRFUA14Nx2nIAEz3A_34SYngPxo3qBZfRAcIww==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/shironeko/article/show/8540",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 1,
+        "확인됨": 1
+      }
     },
     {
       "id": "T024",
@@ -656,16 +999,32 @@
           "work": "モンスターファーム2",
           "notation": "羽化",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFRETnaqeGJ9Mhp4JekgPrUsfwl2FmVB3hYwWKWzSBcxCPmJqeNWSwEGtZUbzhwqGFkIMXLjTx2hecDndm2xHRsRwzOTcEElxi7cXk2w6qFs6wzOvIPSyxpqgHARNXyzZ1GA==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://w.atwiki.jp/mf2_matome/pages/20.html",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "アンチェインブレイズ エクシヴ",
           "notation": "羽化",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEmaPPpbAbt4dn4t5sZfUZh9y1eRzWIG9qlL86JXaYotkvdSbY9k--kTO1GNoUAh24QPtyzZzvCk6S-DOS9r7TAgRUrPDC91XGSEaBNtR__C4fWpvfpI2fB13MrnRSLN9JA8ygeRGxRSTcJVQc=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://w.atwiki.jp/unchainbladesexxivps/pages/40.html",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T025",
@@ -683,16 +1042,32 @@
           "work": "千年戦争アイギス",
           "notation": "守護者",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGOhPRV0lOmgAee8G7MYjL-ToDFPWA4CGiC-elPbgW4BApO1hOpx4xKIRoNIKnQdOdRJZ3M02uaVgQnhD97LoO7nhYo4_ShFsiXc34iB-GXjiLfC7ah2obTH-rKt4BueH8PWtyh_Zq9iwlFVVOXyqMVdxNbWehrrgt1qv1rcGfmEUyDmlusrBJVMjAVZxerwZlJpcp-i7fPSzISBgaQKRpZKcOcxxuIN_zD5Fp4U3k=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://wikiwiki.jp/aigiszuki/%E5%85%89%E3%81%AE%E5%AE%88%E8%AD%B7%E8%80%85%E3%82%A2%E3%83%AB%E3%83%86%E3%82%A3%E3%82%A2",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "剣と魔法のログレス いにしえの女神",
           "notation": "ガーディアン",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEsbN5S1RGstOuStmvMQfCUwGSx0Zk8tlunWw3pVCKd2W0yV_YroiBg7xa7PPq8SD63Cg7mv67Q4ohGr-_GUjqgtkGuZIRpqVC01ZvtVSc6clSi180Hh4o_2BOl",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://sp.mmo-logres.com/news/p13116/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T026",
@@ -709,16 +1084,31 @@
           "work": "スプラトゥーン3",
           "notation": "シーズン切り替え",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHd4HJefli-4d7h1ycxU19dUk6RFrlXk_mHoo60Ms6RcDBjZijYaTq40uAo39aDoZS7OxIHqYooSatTVqmI52OBfGi8PDR8hIOjMO_D6MG_3UNQr_eZxG84qg==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/splatoon3/366481",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "モンスターストライク",
           "notation": "シーズン切り替え",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH5vI__C15aCkJ7HfjIljht11B_sKi6je5qbGK5qYZEdFS0qc-6wuJ0XHSyfrLHDJY5zjl6FDz6bk3y_nOQFB1ktEXPY1CrFCc53qfAwBJBQqEWcRbcjLjRP3iPwS7gkfjoGViRBEL3eiM=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://www.monster-strike.com/news/20250807_8.html",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 2
+      }
     },
     {
       "id": "T027",
@@ -735,16 +1125,32 @@
           "work": "プリンセスコネクト！Re:Dive",
           "notation": "未所持",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF_aDVlzc8JfxNG5Uab98W-nweUDatlfqX8zo5st_TZUCmfpO6hCzA3Nvl0Zi5Kx24JpqofGm-NH2ll4XNHpHDldXr1caJAAiQJeDl4v0SIqEQ-MuPzJngFliw=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://priconne-redive.jp/news/7755/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "モンスターストライク",
           "notation": "未取得",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEiB3WXVESMRMAC-8nMzgqge1bF_xwPhDoItz_fOovfw9IvDxC7HpBytBsWP2Q-2wO-sHMteABvy9-GVSIA6SOPlZjLierDxagQVeYrBh1a_9aKtsmW-DAvIe_rh2XCE4m0EAHT3KrExHlzzm5j-fzdVNoRk2Q9htcRNlfQFdBd3VeXgY4Hm_QLNgHub-1xosmQ428e70eK5WqmvDo-a3jdfDq8S4f_R87L1POc1hypuuFF01mPemb2yKhJvNfZeW9S4zQmaweVnQT0nGk0sWpCor4m2NuQZJpgr6HiG-iR05W_xoulFQ8iMXP-WjEDuR-wXbdb2aGeiDxHRm5WutHGecmgga4TiGMhFxcT0iXgiw==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://support.monster-strike.com/hc/ja/articles/48114067067673-%E9%99%90%E5%AE%9A%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%81%AE%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T028",
@@ -761,16 +1167,32 @@
           "work": "モンスターストライク",
           "notation": "初獲得",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOx6j84L9I5kxjcNk1YyZa-xwjGRFtR08010eKd9lYoECrGnJH7ZiKcNUhJIKowT1lceQnLuvLG8sfU0k5_ziy5Qb_FsS5BXIujSjURww_jBXHy2_f3jaa1C00fcCRfyUuJk-UbTU2UQ==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://www.monster-strike.com/news/20190714_2.html",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "ブルーアーカイブ -Blue Archive-",
           "notation": "初獲得",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1ai9evlla09A4fFPCXXFkRrOBQ70gKay7bBNiiAwVNOtLVi8Dc4M21n_5gbT_Kohyi-y8WhSdz7pDG2NKih04aQBU8duxkiRZswCflrVgO5cA9cwhnn9dgxnxU4Q=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://bluearchive.jp/news/newsJump/716",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "본문에 없음": 1
+      }
     },
     {
       "id": "T029",
@@ -787,16 +1209,32 @@
           "work": "ブラウンダスト2",
           "notation": "ロビー設定",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFgXu2MWox8JC35jUiZeXUq6ss3eANicykHbbcWF0YGpczaVSC5fx779gzpQhIJ_3t_ofDDgrmA9JcfPS5nXoQcZivqnawPxHSv4JeNtb6d0W9GbFb8QVAkTpSVDZ-6KYFv3nUUWJI=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://www.browndust2.com/ja-jp/news/view?id=249",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "ウマ娘 プリティーダービー",
           "notation": "ホーム設定",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF7MXCz6hhSmivuskKw-Sh6ViM2NzNSJJfIc-bl8mdXLWm_uZOAZ_RiK733-hljMtIWSpmyGXl95Te4LCwMrb6cuhoX66wb0ixzGOUk0tFhiKj0IQhqOZ_7PYbMA8Qd1pNd_VRXbrVvt7-Xg12c1x0=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://kamigame.jp/umamusume/page/116981067855953927.html",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T030",
@@ -813,16 +1251,32 @@
           "work": "ブルーアーカイブ -Blue Archive-",
           "notation": "CV鑑賞モード",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEwPk-iXXe55aiH4g5FuHz_4_N4pQU_3keyXlrxZj4ZGuJuwJkYJoSbA7i4r8y717kFYQiakXlNV2SDHYUVYl4xgfSH_dxve9kg1cB2IxL2OTwixH3Z4bW3Ccyl0u4=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://bluearchive.jp/news/newsJump/315",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "アイドルマスター シンデレラガールズ スターライトステージ",
           "notation": "3Dビューモード",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHAQkgPrGxbHKJ-AWnA3t3T48rVSpAwgKDBbOTraK5z_kfMrgQWNvgr-ongwqOLYw98I0OdKKn9HF1ZZOFYVd9cxngYbWAI4UJmxWS1ND0ZKPtF1kljoLPaQbgX_s9F9Dt-ICqxsx-nG7I=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://dengekionline.com/elem/000/001/330/1330616/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T031",
@@ -841,16 +1295,31 @@
           "work": "スプラトゥーン3",
           "notation": "WAVE",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGuuBg3mTJHvIiArByoHC7xq7OMrxP22k-EHneDxmkoVrXI7I-CXtbh8K6eYT9JTT_k1jEpQ9ZgIFrEhd4DIfWl2anS8ZXHzI-Z7fmzlm0YcZAmhKk7wZ-UEk2p-TOtV6LVcfOZa0upnJdtmSpqWPXH8HhiA38i3By6hPh9tyc5vA==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://www.nintendo.com/jp/topics/article/83cdeba0-5499-49bf-9961-48a35b9cc50a",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "千年戦争アイギス",
           "notation": "ウェーブ",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHMQ0_waM8r8yQ109xHvApYSEK1Q7BaojRn5YdohZYssjdPWTS2CC1apDaa96NIpVVyS-eqzctQ130bg4izSf2hv88p6x62lhQEWqj_6sKfGTQ96g==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://wikiwiki.jp/aigiszuki/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 2
+      }
     },
     {
       "id": "T032",
@@ -867,16 +1336,32 @@
           "work": "タワーデスティニーサバイブ",
           "notation": "ボスウェーブ",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFfKNfGo1okrN64Nrjz1798ZmoCjiD-LOpmgyUN3ZvF7kFMLXBj6TiOu2eriu6mbyJs7bsVktKohn4jHps1LUZSgxZoxptE2OUbUUrMIzJ6nj-Ocl0kG5cl7eYltH8YHcQ=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://kochalog.com/tower-destiny-survive/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "The Tower",
           "notation": "ボスウェーブ",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEpsqckSWbpFBmR097RlNzkvSeAHqbcfLWZusVYglSwvVI-PfcE4BfDxr-LJOT6aB4pCsj5SJrehDfTuTwSXRImHxyDJ7y5BcKMg8DkHm3YxpUxCtx_be-gj6wEhXe9vdI=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://note.com/ppasumimk2/n/n1b91837ba47d",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 1,
+        "본문에 없음": 1
+      }
     },
     {
       "id": "T033",
@@ -895,16 +1380,32 @@
           "work": "アークナイツ",
           "notation": "ボス",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFoJAtCRhWUfqJEE_IXcKSQjJlTHUi-v7x9CU_N1yC_hn0elYJ6jLd6QhLXkNPTzna3c3CbxcMHcWo87dw8ioDN5Td5czojgPL1vg36MUhLYroeaRGvt5rAJJjykDxXr8p_27Ssl-2TRnBZcLCVCbyG",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://kamigame.jp/arknights/page/365172266826262016.html",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "ブルーアーカイブ -Blue Archive-",
           "notation": "ボス",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUBTvbF3onRTDaLanMypItwxb1br0UqnjuILNU-u7rKBnuDYKDTWsMPEt27MHq_GnfF0WWetF-_RpUz434663N_zqyOUoo-vL7C-Fmgh5WhqjMcCgrlTS7N8Q=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://game8.jp/blue-archive/653325",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T034",
@@ -923,16 +1424,32 @@
           "work": "Pokémon UNITE",
           "notation": "ドラフトモード",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFIUNqhIBmnpG8IEKdjUfJNmSk9ZbIY70bbCYnvecW7_t1g-I9L5qukL25EirtlDIyygeQsRFHcZ3YB0CMFSY-01zISHH2IURHToeN2v03iXp5L72Oqhdc4lNtV92g-ixoKqgQDu-AFQhV5",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gamewith.jp/pokemon-unite/article/show/439171",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         },
         {
           "work": "クラッシュ・ロワイヤル",
           "notation": "トリプルドラフト",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHx7DXs6HREIddVKO2ychPCv8inrS3rq_K9pp8peqEme1G2ujz-spJcbJhaaIGK98GMlkS6GuYlcbNqWCqXINfik3lzguVVIe10swbyX7b4-p9_Rup20rAhlGtcs6asvB-NB8xeGYabM6E2u29FZ_EOpGlw9uRhNrWVcXSXHUPRkMsfazQpdGwepxDzBwsV5m0SW3zUDpNKt09iPQGbBEJgf14ASxSqDUbznldi2pQfNnuuu4TEMOpaokj_Skvv8Hn_uOEMA3V5jxiDrCPc-c82nqnHsCcHppopjew8ngldElePEP5q-nRB",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://supercell.com/en/games/clashroyale/ja/blog/news/%E6%96%B0-%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B3-%E3%83%90%E3%83%AB%E3%83%BC%E3%83%B3-%E3%83%95%E3%82%A7%E3%82%B9%E3%82%BF/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 1,
+        "확인됨": 1
+      }
     },
     {
       "id": "T035",
@@ -951,16 +1468,32 @@
           "work": "マジック：ザ・ギャザリング アリーナ",
           "notation": "クイック・ドラフト",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHUfUz_KPWB25CbCwBEebGkx6LPvDo3Kypflj-XcTonZom_AVPXsPfIdcrIUzyp5ELFDOUDbahrDOiRzAGJEnPa0cNuTB1leGGUL1mJF8D1d8KE1PxG3xfdZJgzmLrExNlCeHuD4-d3HjvwzO-EXvSKJr-cScaNtoBjQ-7nVHUhmQ6J",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://mtga.playing.wiki/d/%A5%B2%A1%BC%A5%E0%A5%E2%A1%BC%A5%C9%B2%F2%C0%E2",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "クラッシュ・ロワイヤル",
           "notation": "メガドラフト",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFm7bCyUAm4uxpLMSnLFivFUamZ-UmantSO0WrcRKlYhY66PwcgGmTLr2CEKYx6Q9S0wTbcGwr6MXZGpDgfi_uqKI5ZcyGRnMmlMqM4GVRQ8w7MzRGFO8Kl-p8b2ZclieWGkGfLOw==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://www.rakda3.net/clash-royale-mega-draft/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 1,
+        "확인됨": 1
+      }
     },
     {
       "id": "T036",
@@ -979,16 +1512,31 @@
           "work": "プリンセスコネクト！Re:Dive",
           "notation": "深淵討伐戦",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEaBD4fNonSaJDkLTWuVTwhyFDSBHLWBh6oRPLxwdrgCM4eX99q78Mnj2wZtxj605vFNIaqXMolLaKn3veBhcuPay9krA09IcSk_uI0LRiwqI3U8npFeQ==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://priconne-redive.jp/news/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "ファイナルファンタジーXIV",
           "notation": "討伐・討滅戦",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4PAEJOLG05Nm8y4RZOs0A5e70dzEa6V3D1lfEfIKKo8rJtc_If3RjPpnDmPCpMVSW-H7UzdO4TzmrbRDGuhPFuYSTfHxY_YNsdmDBsXTpBYwdUFWBMAASzbdOp_Alnuv4aEpN9Rj8C-wudDQYjSjWGxcgaELpPzzpB7InCQ==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://jp.finalfantasyxiv.com/lodestone/playguide/db/duty/?category2=4",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 2
+      }
     },
     {
       "id": "T037",
@@ -1006,16 +1554,31 @@
           "work": "アークナイツ",
           "notation": "危機契約",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcpuGmKVaQgNmj5lSMmCaN1P0Fc-2TkBFYoWL14mqlCvUv1hjnqBZ4X8WtXaDaIQKLyA4yTQ2AnL1HYuj9LmK2kFWEvbBBb4HSrgJvxWtuSbvhXRM=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://arknights.jp/news/5298",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "Hades II",
           "notation": "誓約",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENULpDK8W0fL1ANI6BQQTbrBcM93aOJVNz-lsTVnjTpN58OyYB0moEClFJfT_dcvDfQIXJdswsTzE_l_0ESQlnBLK4C3ZVtEt0TVe8aWXybsMo-JntRsnBtg==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://appmedia.jp/hades2/79057703",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 2
+      }
     },
     {
       "id": "T038",
@@ -1033,16 +1596,31 @@
           "work": "AFKアリーナ",
           "notation": "チーム遠征",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOOMHWOBHa8CzONMndo_qsx_b5EK5dTHPXcPtmQOV8NBea8c6Xm46geUTlYqblcbxdipaeXF1rE2LjQNyC8499FFzsx1oXcO6DmXpU7k_lekNw6XgHeeZKckm28Kjz",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://app.famitsu.com/20201218_1740770/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "ガーディアンテイルズ",
           "notation": "協力遠征隊",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHekqcek4d3MF5HQf98Ezn5tbHebkkd1yTVuqVHuqXDpaMWloHHghbUdB62oeT4C4H_UV_Xe05D7Z1k7AMxpqyru4tR3_t-Wt5botg-xWf1HTX0acw9yBU=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://guardiantales.jp/news/360",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T039",
@@ -1061,16 +1639,32 @@
           "work": "エピックセブン",
           "notation": "遠征",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG_BnTnp2uLP_sjDRDa7LmAbbJ0mbisHD1JkgJncoZgrn7duYXsV62dT0HP2kba5stNo4pELV5nWNjEdrvk9OdxVtk_W77xs9CpC-540AkbDrFvZVIK_8k=",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://game8.jp/epic-seven/359777",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "アークナイツ",
           "notation": "探索",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGtkWhRxro0GvMGDmzFdNHsvKwhEW1GuvyvexKsIUMjRl-qtfZ93tPC5djh2RORArn0UNmsd3e_OGfGmQe-o-EjNFFh_ZsDv_KEsTzsmcvSzUDerw==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://arknights.jp/news/470",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T040",
@@ -1087,16 +1681,31 @@
           "work": "ドラゴンクエストタクト",
           "notation": "冒険",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHAYtj6gro0H-_G7hFasAsmrrIgYBWJXQ7pQHhWdF_75M0uaXr5oW_XfowElorvoaRScHieBECHzRjofKX7MmYlbnnnH5y2HCkxMwdgf2kOsSQYTUr0cHU3T237aXBpWlSN1w==",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://www.dragonquest.jp/tact/beginners-qa/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "クッキーラン：キングダム",
           "notation": "冒険",
           "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEZTmzYKEMQ4xeGcLhaV2SvvL-qoq_IHqm00wEsn_OalG7KVRx2WFm_SQlaZ0TeFrZoFSiIclZgMpg17CusFxFfes_O39YyaecCTNrtPtMYmNzXE0x",
-          "is_redirect": true
+          "is_redirect": true,
+          "final_url": "https://gameappch.com/coo_king/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T041",
@@ -1115,16 +1724,31 @@
           "work": "にゃんこ大戦争",
           "notation": "ステージ",
           "url": "https://game8.jp/battlecats",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://game8.jp/battlecats",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "アークナイツ",
           "notation": "ステージ",
           "url": "https://gamewith.jp/arknights/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gamewith.jp/arknights/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T042",
@@ -1143,16 +1767,32 @@
           "work": "エピックセブン",
           "notation": "深淵",
           "url": "https://game8.jp/epic-seven/314805",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://game8.jp/epic-seven/314805",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "白夜極光",
           "notation": "深淵解放",
           "url": "https://appmedia.jp/byakuyakyokkou/7581298",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://appmedia.jp/byakuyakyokkou/7581298",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "접속 실패": 1
+      }
     },
     {
       "id": "T043",
@@ -1171,16 +1811,31 @@
           "work": "ブルーアーカイブ",
           "notation": "難易度",
           "url": "https://game8.jp/bluearchive",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://game8.jp/bluearchive",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "プリンセスコネクト！Re:Dive",
           "notation": "難易度",
           "url": "https://gamewith.jp/pricone-re/article/show/104990",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gamewith.jp/pricone-re/article/show/104990",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T044",
@@ -1197,16 +1852,32 @@
           "work": "ブルーアーカイブ",
           "notation": "出撃",
           "url": "https://game8.jp/bluearchive",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://game8.jp/bluearchive",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "千年戦争アイギス",
           "notation": "出撃",
           "url": "https://wikiwiki.jp/aigiszuki/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/aigiszuki/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T045",
@@ -1225,16 +1896,32 @@
           "work": "ドラゴンクエストX オンライン",
           "notation": "防衛成功",
           "url": "https://hiroba.dqx.jp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://hiroba.dqx.jp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "ブルーアーカイブ",
           "notation": "防衛成功",
           "url": "https://game8.jp/bluearchive",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://game8.jp/bluearchive",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 1,
+        "접속 실패": 1
+      }
     },
     {
       "id": "T046",
@@ -1253,16 +1940,32 @@
           "work": "にゃんこ大戦争",
           "notation": "クリア",
           "url": "https://game8.jp/battlecats",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://game8.jp/battlecats",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "ブルーアーカイブ",
           "notation": "クリア",
           "url": "https://game8.jp/bluearchive",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://game8.jp/bluearchive",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 1,
+        "접속 실패": 1
+      }
     },
     {
       "id": "T047",
@@ -1280,16 +1983,32 @@
           "work": "Fate/Grand Order",
           "notation": "リザルト",
           "url": "https://news.fate-go.jp/help/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://news.fate-go.jp/help/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "プリンセスコネクト！Re:Dive",
           "notation": "リザルト",
           "url": "https://priconne-redive.jp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://priconne-redive.jp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T048",
@@ -1307,16 +2026,31 @@
           "work": "アークナイツ",
           "notation": "一時停止",
           "url": "https://gamewith.jp/arknights/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gamewith.jp/arknights/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "千年戦争アイギス",
           "notation": "一時停止",
           "url": "https://wikiwiki.jp/aigiszuki/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/aigiszuki/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 2
+      }
     },
     {
       "id": "T049",
@@ -1336,7 +2070,10 @@
           "is_redirect": false
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "검사 대상 없음": 0
+      }
     },
     {
       "id": "T050",
@@ -1357,7 +2094,10 @@
           "is_redirect": false
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "검사 대상 없음": 0
+      }
     },
     {
       "id": "T051",
@@ -1377,7 +2117,10 @@
           "is_redirect": false
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "검사 대상 없음": 0
+      }
     },
     {
       "id": "T052",
@@ -1396,16 +2139,32 @@
           "work": "少女廻戦",
           "notation": "庭園",
           "url": "https://game8.jp/shoujokaisen",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://game8.jp/shoujokaisen",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "どうぶつの森 ポケットキャンプ",
           "notation": "ガーデン",
           "url": "https://ac-pocketcamp.com/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://ac-pocketcamp.com/",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 1,
+        "접속 실패": 1
+      }
     },
     {
       "id": "T053",
@@ -1426,7 +2185,10 @@
           "is_redirect": false
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "검사 대상 없음": 0
+      }
     },
     {
       "id": "T054",
@@ -1448,7 +2210,10 @@
           "is_redirect": false
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "검사 대상 없음": 0
+      }
     },
     {
       "id": "T055",
@@ -1467,16 +2232,32 @@
           "work": "プリンセスコネクト！Re:Dive",
           "notation": "火傷",
           "url": "https://gamewith.jp/pricone-re/article/show/290508",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gamewith.jp/pricone-re/article/show/290508",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "グランブルーファンタジー",
           "notation": "火傷",
           "url": "https://gbf-wiki.com/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gbf-wiki.com/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T056",
@@ -1495,16 +2276,32 @@
           "work": "アークナイツ",
           "notation": "減速",
           "url": "https://gamewith.jp/arknights/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gamewith.jp/arknights/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "崩壊：スターレイル",
           "notation": "減速",
           "url": "https://game8.jp/honkai-star-rail",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://game8.jp/honkai-star-rail",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 1,
+        "접속 실패": 1
+      }
     },
     {
       "id": "T057",
@@ -1523,16 +2320,31 @@
           "work": "プリンセスコネクト！Re:Dive",
           "notation": "毒",
           "url": "https://gamewith.jp/pricone-re/article/show/290508",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gamewith.jp/pricone-re/article/show/290508",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "Fate/Grand Order",
           "notation": "毒",
           "url": "https://gamewith.jp/fgo/article/show/151329",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gamewith.jp/fgo/article/show/151329",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 2
+      }
     },
     {
       "id": "T058",
@@ -1551,16 +2363,32 @@
           "work": "アークナイツ",
           "notation": "スタン",
           "url": "https://wiki3.jp/arknightsjp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wiki3.jp/arknightsjp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "プリンセスコネクト！Re:Dive",
           "notation": "スタン",
           "url": "https://gamewith.jp/pricone-re/article/show/290508",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gamewith.jp/pricone-re/article/show/290508",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "본문에 없음": 1
+      }
     },
     {
       "id": "T059",
@@ -1579,16 +2407,32 @@
           "work": "アークナイツ",
           "notation": "凍結",
           "url": "https://wiki3.jp/arknightsjp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wiki3.jp/arknightsjp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "白猫プロジェクト",
           "notation": "凍結",
           "url": "https://gamewith.jp/shironeko/article/show/23147",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gamewith.jp/shironeko/article/show/23147",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 1,
+        "확인됨": 1
+      }
     },
     {
       "id": "T060",
@@ -1607,16 +2451,31 @@
           "work": "エピックセブン",
           "notation": "聖光",
           "url": "https://game8.jp/epic-seven",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://game8.jp/epic-seven",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "ドンドコヒーロー",
           "notation": "聖光",
           "url": "https://appmedia.jp/dondokohero",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://appmedia.jp/dondokohero",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 2
+      }
     },
     {
       "id": "T061",
@@ -1635,16 +2494,31 @@
           "work": "にゃんこ大戦争",
           "notation": "呪い",
           "url": "https://seesaawiki.jp/battlecatswiki/d/キャラクターの特殊性能",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://seesaawiki.jp/battlecatswiki/d/キャラクターの特殊性能",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "メギド72",
           "notation": "呪い",
           "url": "https://wikiwiki.jp/megido72wiki/状態異常・強化・弱体",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/megido72wiki/状態異常・強化・弱体",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T062",
@@ -1663,16 +2537,31 @@
           "work": "崩壊：スターレイル",
           "notation": "デバフ",
           "url": "https://wikiwiki.jp/starrail/効果命中・効果抵抗",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/starrail/効果命中・効果抵抗",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "Slay the Spire",
           "notation": "デバフ",
           "url": "https://wikiwiki.jp/slaythespire/バフ・デバフ",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/slaythespire/バフ・デバフ",
+          "http_status": 429,
+          "error": "HTTPError 429",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T063",
@@ -1691,16 +2580,32 @@
           "work": "Path of Exile",
           "notation": "オーラ",
           "url": "https://wikiwiki.jp/poeex/Aura",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/poeex/Aura",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "ディアブロ II リザレクテッド",
           "notation": "オーラ",
           "url": "https://wikiwiki.jp/diablo2r/Fanaticism",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/diablo2r/Fanaticism",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T064",
@@ -1719,16 +2624,32 @@
           "work": "ライブ・ア・ヒーロー！",
           "notation": "フィールド効果",
           "url": "https://wikiwiki.jp/live-a-hero/フィールド効果",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/live-a-hero/フィールド効果",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "原神",
           "notation": "真空フィールド",
           "url": "https://genshin-impact.fandom.com/ja/wiki/真空フィールド",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://genshin-impact.fandom.com/ja/wiki/真空フィールド",
+          "http_status": 403,
+          "error": "HTTPError 403",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "접속 실패": 1
+      }
     },
     {
       "id": "T065",
@@ -1747,16 +2668,31 @@
           "work": "Slay the Spire",
           "notation": "スタック",
           "url": "https://wikiwiki.jp/slaythespire/バフ・デバフ",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/slaythespire/バフ・デバフ",
+          "http_status": 429,
+          "error": "HTTPError 429",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "勝利の女神：NIKKE",
           "notation": "スタック",
           "url": "https://wiki3.jp/nikke/page/スキル逆引きキャラクター一覧",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wiki3.jp/nikke/page/スキル逆引きキャラクター一覧",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T066",
@@ -1775,16 +2711,31 @@
           "work": "ファイナルファンタジーシリーズ",
           "notation": "無敵",
           "url": "https://wikiwiki.jp/ffdic/バトル/【無敵】",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/ffdic/バトル/【無敵】",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         },
         {
           "work": "ドラゴンクエストシリーズ",
           "notation": "無敵",
           "url": "https://wikiwiki.jp/dqdic3rd/【無敵】",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/dqdic3rd/【無敵】",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 2
+      }
     },
     {
       "id": "T067",
@@ -1803,16 +2754,31 @@
           "work": "にゃんこ大戦争",
           "notation": "各種妨害無効",
           "url": "https://seesaawiki.jp/battlecatswiki/d/キャラクターの特殊性能",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://seesaawiki.jp/battlecatswiki/d/キャラクターの特殊性能",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "メギド72",
           "notation": "状態異常無効",
           "url": "https://wikiwiki.jp/megido72wiki/戦術逆引き",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/megido72wiki/戦術逆引き",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T068",
@@ -1831,16 +2797,32 @@
           "work": "ゼンレスゾーンゼロ",
           "notation": "連携スキル",
           "url": "https://wikiwiki.jp/zenless/ブレイク",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/zenless/ブレイク",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "ファイナルファンタジーシリーズ",
           "notation": "連携",
           "url": "https://wikiwiki.jp/ffdic/バトル/【連携】",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/ffdic/バトル/【連携】",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T069",
@@ -1860,7 +2842,10 @@
           "is_redirect": false
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "검사 대상 없음": 0
+      }
     },
     {
       "id": "T070",
@@ -1879,16 +2864,32 @@
           "work": "崩壊：スターレイル",
           "notation": "強化状態",
           "url": "https://wikiwiki.jp/starrail/刃",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/starrail/刃",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "モンスターハンターシリーズ",
           "notation": "属性強化状態",
           "url": "https://wikiwiki.jp/nenaiko/システム/属性強化状態",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/nenaiko/システム/属性強化状態",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T071",
@@ -1907,16 +2908,32 @@
           "work": "にゃんこ大戦争",
           "notation": "クリティカル",
           "url": "https://seesaawiki.jp/battlecatswiki/d/キャラクターの特殊性能",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://seesaawiki.jp/battlecatswiki/d/キャラクターの特殊性能",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "ファイナルファンタジーシリーズ",
           "notation": "クリティカル",
           "url": "https://wikiwiki.jp/ffdic/バトル/【クリティカル】",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/ffdic/バトル/【クリティカル】",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T072",
@@ -1935,16 +2952,31 @@
           "work": "原神",
           "notation": "攻撃力",
           "url": "https://genshin-impact.fandom.com/ja/wiki/ステータス",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://genshin-impact.fandom.com/ja/wiki/ステータス",
+          "http_status": 403,
+          "error": "HTTPError 403",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "崩壊：スターレイル",
           "notation": "攻撃力",
           "url": "https://wikiwiki.jp/starrail/ダメージ計算式",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/starrail/ダメージ計算式",
+          "http_status": 429,
+          "error": "HTTPError 429",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T073",
@@ -1962,16 +2994,31 @@
           "work": "アークナイツ",
           "notation": "攻撃速度",
           "url": "https://wiki3.jp/arknightsjp/page/ゲーム仕様",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wiki3.jp/arknightsjp/page/ゲーム仕様",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "原神",
           "notation": "攻撃速度",
           "url": "https://genshin-impact.fandom.com/ja/wiki/攻撃速度",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://genshin-impact.fandom.com/ja/wiki/攻撃速度",
+          "http_status": 403,
+          "error": "HTTPError 403",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T074",
@@ -1990,16 +3037,31 @@
           "work": "原神",
           "notation": "HP",
           "url": "https://genshin-impact.fandom.com/ja/wiki/ステータス",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://genshin-impact.fandom.com/ja/wiki/ステータス",
+          "http_status": 403,
+          "error": "HTTPError 403",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "崩壊：スターレイル",
           "notation": "HP",
           "url": "https://wikiwiki.jp/starrail/ダメージ計算式",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/starrail/ダメージ計算式",
+          "http_status": 429,
+          "error": "HTTPError 429",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T075",
@@ -2017,16 +3079,31 @@
           "work": "勝利の女神：NIKKE",
           "notation": "戦闘力",
           "url": "https://wiki3.jp/nikke/page/戦闘力によるステータス低下一覧表_旧情報",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wiki3.jp/nikke/page/戦闘力によるステータス低下一覧表_旧情報",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "マビノギ",
           "notation": "戦闘力（CP）",
           "url": "https://wikiwiki.jp/mabi-db/ステータス/CPと敵ランク",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/mabi-db/ステータス/CPと敵ランク",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T076",
@@ -2045,16 +3122,31 @@
           "work": "原神",
           "notation": "通常攻撃",
           "url": "https://genshin-impact.fandom.com/ja/wiki/通常攻撃",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://genshin-impact.fandom.com/ja/wiki/通常攻撃",
+          "http_status": 403,
+          "error": "HTTPError 403",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "崩壊：スターレイル",
           "notation": "通常攻撃",
           "url": "https://wikiwiki.jp/starrail/ダメージ計算式",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/starrail/ダメージ計算式",
+          "http_status": 429,
+          "error": "HTTPError 429",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T077",
@@ -2073,16 +3165,32 @@
           "work": "勝利の女神：NIKKE",
           "notation": "貫通",
           "url": "https://wiki3.jp/nikke/page/スキル逆引きキャラクター一覧",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wiki3.jp/nikke/page/スキル逆引きキャラクター一覧",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "モンスターハンターシリーズ",
           "notation": "貫通弾",
           "url": "https://wikiwiki.jp/nenaiko/アイテム/貫通弾",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/nenaiko/アイテム/貫通弾",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T078",
@@ -2101,16 +3209,31 @@
           "work": "崩壊：スターレイル",
           "notation": "単体攻撃",
           "url": "https://wikiwiki.jp/starrail/銀狼",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/starrail/銀狼",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "にゃんこ大戦争",
           "notation": "単体攻撃",
           "url": "https://seesaawiki.jp/battlecatswiki/d/ネコシュバリエ",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://seesaawiki.jp/battlecatswiki/d/ネコシュバリエ",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T079",
@@ -2129,16 +3252,32 @@
           "work": "千年戦争アイギス",
           "notation": "範囲攻撃",
           "url": "https://wikiwiki.jp/aigiszuki/スキル/範囲攻撃III",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/aigiszuki/スキル/範囲攻撃III",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "にゃんこ大戦争",
           "notation": "範囲攻撃",
           "url": "https://seesaawiki.jp/battlecatswiki/d/キャラクターの特殊性能",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://seesaawiki.jp/battlecatswiki/d/キャラクターの特殊性能",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 1,
+        "접속 실패": 1
+      }
     },
     {
       "id": "T080",
@@ -2157,16 +3296,32 @@
           "work": "アークナイツ",
           "notation": "周囲",
           "url": "https://wiki3.jp/arknightsjp/page/承曦グレイ",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wiki3.jp/arknightsjp/page/承曦グレイ",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "東京放課後サモナーズ",
           "notation": "周囲1マス内",
           "url": "https://wikiwiki.jp/housamo/スキル",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wikiwiki.jp/housamo/スキル",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 1,
+        "확인됨": 1
+      }
     },
     {
       "id": "T081",
@@ -2185,16 +3340,32 @@
           "work": "パズル＆ドラゴンズ",
           "notation": "十字消し攻撃",
           "url": "https://appmedia.jp/pazudora/4818967",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://appmedia.jp/pazudora/4818967",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "サモンズボード",
           "notation": "十字列",
           "url": "https://sb.gungho.jp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://sb.gungho.jp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T082",
@@ -2213,16 +3384,31 @@
           "work": "アークナイツ",
           "notation": "連鎖術師",
           "url": "https://wiki3.jp/arknightsjp/page/259",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://wiki3.jp/arknightsjp/page/259",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "クラッシュ・オブ・クラン",
           "notation": "連鎖",
           "url": "https://coc.gamewiki-jp.com/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://coc.gamewiki-jp.com/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 2
+      }
     },
     {
       "id": "T083",
@@ -2241,16 +3427,31 @@
           "work": "アークナイツ",
           "notation": "設定",
           "url": "https://www.arknights.jp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://www.arknights.jp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "パズル＆ドラゴンズ",
           "notation": "オプション",
           "url": "https://pad.gungho.jp/member/help/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://pad.gungho.jp/member/help/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 2
+      }
     },
     {
       "id": "T084",
@@ -2268,16 +3469,31 @@
           "work": "プロジェクトセカイ カラフルステージ！ feat. 初音ミク",
           "notation": "ランキング",
           "url": "https://pjsekai.com/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://pjsekai.com/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         },
         {
           "work": "パズル＆ドラゴンズ",
           "notation": "ランキングダンジョン",
           "url": "https://pad.gungho.jp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://pad.gungho.jp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 2
+      }
     },
     {
       "id": "T085",
@@ -2295,16 +3511,32 @@
           "work": "モンスターストライク",
           "notation": "モンスター図鑑",
           "url": "https://www.monster-strike.com/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://www.monster-strike.com/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "にゃんこ大戦争",
           "notation": "にゃんこ図鑑",
           "url": "https://battlecats.club/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://battlecats.club/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 1,
+        "확인됨": 1
+      }
     },
     {
       "id": "T086",
@@ -2323,16 +3555,32 @@
           "work": "Fate/Grand Order",
           "notation": "イベント",
           "url": "https://news.fate-go.jp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://news.fate-go.jp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         },
         {
           "work": "プリンセスコネクト！Re:Dive",
           "notation": "イベント",
           "url": "https://priconne-redive.jp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://priconne-redive.jp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 1,
+        "본문에 없음": 1
+      }
     },
     {
       "id": "T089",
@@ -2349,16 +3597,32 @@
           "work": "ブルーアーカイブ",
           "notation": "チャレンジ",
           "url": "https://game8.jp/bluearchive",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://game8.jp/bluearchive",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "パズル＆ドラゴンズ",
           "notation": "チャレンジダンジョン",
           "url": "https://appmedia.jp/pazudora",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://appmedia.jp/pazudora",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 1,
+        "부분 확인": 1
+      }
     },
     {
       "id": "T090",
@@ -2377,16 +3641,31 @@
           "work": "崩壊：スターレイル",
           "notation": "戦績",
           "url": "https://www.hoyolab.com/accountCenter/gameRecord?id=6",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://www.hoyolab.com/accountCenter/gameRecord?id=6",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "モンスターストライク",
           "notation": "戦績／称号",
           "url": "https://www.monster-strike.com/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://www.monster-strike.com/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 2
+      }
     },
     {
       "id": "T091",
@@ -2405,16 +3684,31 @@
           "work": "ブルーアーカイブ",
           "notation": "贈り物",
           "url": "https://game8.jp/bluearchive/407987",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://game8.jp/bluearchive/407987",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "ファイアーエムブレム 風花雪月",
           "notation": "贈り物",
           "url": "https://gamewith.jp/fe-threehouses/article/show/163013",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gamewith.jp/fe-threehouses/article/show/163013",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T092",
@@ -2434,7 +3728,10 @@
           "is_redirect": false
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "검사 대상 없음": 0
+      }
     },
     {
       "id": "T093",
@@ -2452,16 +3749,31 @@
           "work": "ハースストーン",
           "notation": "コモン",
           "url": "https://hearthstone.blizzard.com/ja-jp/cards",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://hearthstone.blizzard.com/ja-jp/cards",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "フォートナイト",
           "notation": "コモン",
           "url": "https://dev.epicgames.com/documentation/ja-jp/fortnite/rarity",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://dev.epicgames.com/documentation/ja-jp/fortnite/rarity",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 2
+      }
     },
     {
       "id": "T094",
@@ -2480,16 +3792,32 @@
           "work": "ハースストーン",
           "notation": "レア",
           "url": "https://hearthstone.blizzard.com/ja-jp/cards",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://hearthstone.blizzard.com/ja-jp/cards",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "クラッシュ・ロワイヤル",
           "notation": "レア",
           "url": "https://support.clashroyale.com/hc/ja/articles/49486016994715-%E3%82%AB%E3%83%BC%E3%83%89%E3%81%A8%E3%83%87%E3%83%83%E3%82%AD",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://support.clashroyale.com/hc/ja/articles/49486016994715-%E3%82%AB%E3%83%BC%E3%83%89%E3%81%A8%E3%83%87%E3%83%83%E3%82%AD",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 1,
+        "접속 실패": 1
+      }
     },
     {
       "id": "T095",
@@ -2508,16 +3836,31 @@
           "work": "遊戯王OCG",
           "notation": "UR",
           "url": "https://yugioh-wiki.net/index.php?%A5%EC%A5%A2%A5%EA%A5%C6%A5%A3",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://yugioh-wiki.net/index.php?%A5%EC%A5%A2%A5%EA%A5%C6%A5%A3",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         },
         {
           "work": "アズールレーン",
           "notation": "UR",
           "url": "https://azurlane.wikiru.jp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://azurlane.wikiru.jp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "확인됨": 2
+      }
     },
     {
       "id": "T096",
@@ -2534,16 +3877,31 @@
           "work": "陰陽師本格幻想RPG",
           "notation": "幸運召喚",
           "url": "https://www.onmyojigame.jp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://www.onmyojigame.jp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": true,
+          "check": "부분 확인"
         },
         {
           "work": "Lucky Summon - 幸運召喚",
           "notation": "幸運召喚",
           "url": "https://playluckysummon.com/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://playluckysummon.com/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 2
+      }
     },
     {
       "id": "T097",
@@ -2565,7 +3923,10 @@
           "is_redirect": false
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "검사 대상 없음": 0
+      }
     },
     {
       "id": "T098",
@@ -2582,16 +3943,32 @@
           "work": "アズールレーン",
           "notation": "出撃準備",
           "url": "https://azurlane.wikiru.jp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://azurlane.wikiru.jp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": false,
+          "work_found": false,
+          "check": "본문에 없음"
         },
         {
           "work": "ファイアーエムブレム",
           "notation": "出撃準備",
           "url": "https://fireemblem.fandom.com/ja/wiki/Fire_Emblem_Wiki",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://fireemblem.fandom.com/ja/wiki/Fire_Emblem_Wiki",
+          "http_status": 403,
+          "error": "HTTPError 403",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "본문에 없음": 1,
+        "접속 실패": 1
+      }
     },
     {
       "id": "T099",
@@ -2608,16 +3985,31 @@
           "work": "シャイニング・レゾナンス",
           "notation": "暁の庭園",
           "url": "https://gametter.com/shiningresonance/chart.html",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gametter.com/shiningresonance/chart.html",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         },
         {
           "work": "光明（Kōmyō）",
           "notation": "暁の庭",
           "url": "https://gamealia.app/games/komyo",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://gamealia.app/games/komyo",
+          "http_status": 404,
+          "error": "HTTPError 404",
+          "notation_found": false,
+          "work_found": false,
+          "check": "접속 실패"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "접속 실패": 2
+      }
     },
     {
       "id": "T100",
@@ -2634,16 +4026,55 @@
           "work": "ウマ娘 プリティーダービー",
           "notation": "ホーム",
           "url": "https://umamusume.wikiru.jp/",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://umamusume.wikiru.jp/",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": false,
+          "check": "부분 확인"
         },
         {
           "work": "アークナイツ",
           "notation": "ホーム",
           "url": "https://appmedia.jp/arknights",
-          "is_redirect": false
+          "is_redirect": false,
+          "final_url": "https://appmedia.jp/arknights",
+          "http_status": 200,
+          "error": null,
+          "notation_found": true,
+          "work_found": true,
+          "check": "확인됨"
         }
       ],
-      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)"
+      "url_status": "미확인 (Gemini 제시값, 확인 작업 전)",
+      "url_check_summary": {
+        "부분 확인": 1,
+        "확인됨": 1
+      }
     }
-  ]
+  ],
+  "url_check": {
+    "date": "2026-12-15",
+    "method": "예시 URL을 urllib로 열어 HTTP 상태를 기록하고, 리다이렉트는 최종 주소로 바꿨습니다. 본문 텍스트에 작품명과 표기가 있는지 검사했습니다. 확인됨 = 접속 성공 + 작품명과 표기 모두 있음, 부분 확인 = 둘 중 하나만 있음, 본문에 없음 = 접속 성공 + 둘 다 없음, 접속 실패 = HTTP 오류나 시간 초과.",
+    "limits": "본문 검사는 문자열 일치뿐입니다. 표기가 흔한 단어면 페이지에 있어도 그 작품이 그 뜻으로 쓴 증거는 아닙니다. 추천·차점 채택은 이 단계에서 하지 않습니다.",
+    "counts": {
+      "부분 확인": 54,
+      "확인됨": 55,
+      "본문에 없음": 25,
+      "접속 실패": 44
+    },
+    "redirect_counts": {
+      "부분 확인": 26,
+      "확인됨": 41,
+      "본문에 없음": 10,
+      "접속 실패": 1
+    },
+    "direct_counts": {
+      "확인됨": 14,
+      "접속 실패": 43,
+      "부분 확인": 28,
+      "본문에 없음": 15
+    }
+  }
 }
