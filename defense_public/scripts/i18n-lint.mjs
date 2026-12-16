@@ -122,7 +122,10 @@ export function lintEntry(key, ja, info, ctx) {
   const matched = ctx.forced.filter(t => ko.includes(t.ko));
   const active = matched.filter(t => !matched.some(u => u !== t && u.ko.length > t.ko.length && u.ko.includes(t.ko)));
   for (const term of active) {
-    if (!term.allowed.some(a => ja.includes(a))) add('error', 'glossary', `용어 "${term.ko}"는 "${term.rec}"를 써야 함`);
+    if (term.allowed.some(a => ja.includes(a))) continue;
+    // Another glossary term's form in the text: the Korean word may mean a different thing in this context (e.g. 소환 as battle placement). Ask, do not refuse.
+    const sibling = ctx.forced.some(o => o.ko !== term.ko && o.allowed.some(a => ja.includes(a) && !term.allowed.includes(a)));
+    add(sibling ? 'hold' : 'error', 'glossary', `용어 "${term.ko}"는 "${term.rec}"를 써야 함${sibling ? ' (다른 용어로 옮겨짐: 문맥 확인 필요)' : ''}`);
   }
   if (info.batch === 'B3' && ctx.voice.has(info.speakerId)) {
     const v = ctx.voice.get(info.speakerId);
@@ -133,7 +136,7 @@ export function lintEntry(key, ja, info, ctx) {
     const others = [...ctx.voice.entries()].filter(([id]) => id !== info.speakerId).flatMap(([, x]) => x.second).filter(s => !v.second.includes(s) && s.length > 1);
     for (const s of new Set(others)) if (ja.includes(s)) add('hold', 'second-person', `${v.name}의 호칭이 아닌 "${s}"가 있음 (효식님 확인)`);
   }
-  if (info.kind === 'ui' && [...ko].length > 0 && [...ja].length / [...ko].length > 1.5) add('error', 'length', `UI 길이 ${(([...ja].length / [...ko].length)).toFixed(2)}배 (상한 1.5)`);
+  if (info.kind === 'ui' && [...ko].length > 0 && [...ja].length / [...ko].length > 1.5) add(key.endsWith('.name') ? 'hold' : 'error', 'length', `UI 길이 ${(([...ja].length / [...ko].length)).toFixed(2)}배 (상한 1.5)`);
   // Quotes inside HTML tags are markup, not prose; only check the text outside tags.
   if (ja.replace(/<[^>]*>/g, '').includes('"')) add('error', 'punct', 'ASCII 큰따옴표 대신 「」를 씀');
   if (/[!?]/.test(ja)) add('hold', 'punct', 'ASCII 느낌표·물음표 대신 全角(！？)를 확인');
