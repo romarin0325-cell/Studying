@@ -119,11 +119,97 @@ export function topLevelGroups(text) {
 
 const lineStart = (text, s) => text.lastIndexOf('\n', s - 1) + 1;
 
+// A call made by i18n-wrap: tx('KEY', {vars}, ...). Vars may hold one level of braces (an object or a block).
+const WRAP_PREFIX = /\btx\('([^']*)',\s*\{(?:[^{}]|\{[^{}]*\})*\},\s*$/;
+const wrapPrefix = (text, s) => WRAP_PREFIX.exec(text.slice(Math.max(0, s - 1000), s));
+
+// Index of the '}' that closes a ${ expression starting at i. Strings and nested templates inside it are skipped.
+function exprEnd(src, i) {
+  let depth = 0;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '"' || c === "'") { i++; while (i < src.length && src[i] !== c) i += src[i] === '\\' ? 2 : 1; i++; continue; }
+    if (c === '`') { i = templateEnd(src, i); continue; }
+    if (c === '{') depth++;
+    else if (c === '}') { if (depth === 0) return i; depth--; }
+    i++;
+  }
+  throw new Error('unclosed ${ in template literal');
+}
+
+// Index just after the backtick that closes the template starting at i.
+function templateEnd(src, i) {
+  i++;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '\\') { i += 2; continue; }
+    if (c === '`') return i + 1;
+    if (c === '$' && src[i + 1] === '{') { i = exprEnd(src, i + 2) + 1; continue; }
+    i++;
+  }
+  throw new Error('unclosed template literal');
+}
+
+// Splits a template literal (raw text with its backticks) into its text parts and its ${} expressions.
+export function splitTemplate(raw) {
+  const parts = [];
+  const exprs = [];
+  let cur = '';
+  let i = 1;
+  while (i < raw.length) {
+    const c = raw[i];
+    if (c === '\\') { cur += raw.slice(i, i + 2); i += 2; continue; }
+    if (c === '`') break;
+    if (c === '$' && raw[i + 1] === '{') {
+      const end = exprEnd(raw, i + 2);
+      parts.push(cur);
+      cur = '';
+      exprs.push(raw.slice(i + 2, end));
+      i = end + 1;
+      continue;
+    }
+    cur += c;
+    i++;
+  }
+  parts.push(cur);
+  return {parts, exprs};
+}
+
+// Turns a template with values into a t() call body: `${cpOf(id)}` becomes {v1} with vars {v1: cpOf(id)}; a plain
+// identifier keeps its name ({top}). Returns {vars, body} for the call tx('KEY', vars, `body`).
+export function placeholderForm(raw) {
+  const {parts, exprs} = splitTemplate(raw);
+  if (!exprs.length) return null;
+  const idents = new Set(exprs.map(e => e.trim()).filter(e => /^[A-Za-z_][A-Za-z0-9_]*$/.test(e)));
+  const names = new Map(); // expression text -> placeholder name
+  let k = 0;
+  const entries = [];
+  const used = new Set();
+  const placeholders = exprs.map(e => {
+    const t = e.trim();
+    if (!names.has(t)) {
+      let name;
+      if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(t) && !used.has(t)) name = t;
+      else { do name = `v${++k}`; while (idents.has(name) || used.has(name)); }
+      used.add(name);
+      names.set(t, name);
+      entries.push(name === t ? name : `${name}: ${t}`);
+    }
+    return names.get(t);
+  });
+  let body = parts[0];
+  placeholders.forEach((name, i) => { body += `{${name}}` + parts[i + 1]; });
+  return {vars: `{${entries.join(', ')}}`, body};
+}
+
 // Decides, for each Hangul literal, whether it is display text (a row) and whether it can be wrapped with t().
+// Each row: key, outer (not inside another display literal, so a pass of i18n-wrap can wrap it), wrappable, alreadyWrapped.
+// Keys: a wrapped call keeps its key. An unwrapped outer row takes its position among the outer rows of its group
+// (the numbering the worksheets always used), unless that number is taken; then, or for a literal nested in a value
+// of a wrapped call, it takes the next free number. So rerunning the wrap never reuses a key.
 export function planLiterals(text) {
   const groupOf = topLevelGroups(text);
-  const lits = lexLiterals(text).filter(l => HANGUL.test(text.slice(l.s + 1, l.e - 1)));
-  const wrapped = lits.filter(l => /\btx\('[^']*',\s*\{\},\s*$/.test(text.slice(Math.max(0, l.s - 80), l.s)));
+  const allLits = lexLiterals(text);
   const inside = (l, outer) => outer.s <= l.s && l.e <= outer.e && outer !== l;
   const excluded = l => {
     const before = text.slice(Math.max(0, l.s - 120), l.s).replace(/\s+$/, '');
@@ -138,29 +224,56 @@ export function planLiterals(text) {
     return null;
   };
 
-  const candidates = [];
-  for (const l of lits) {
-    const why = excluded(l);
-    if (why) continue;
-    candidates.push(l);
-  }
-  const outer = candidates.filter(l => !candidates.some(o => inside(l, o)));
+  // A literal already inside a wrapped call (its body): it stays a row even when its Korean moved into a value.
+  const pres = new Map(allLits.map(l => [l, wrapPrefix(text, l.s)]));
+  const valueParts = [];
+  for (const [l, pre] of pres) if (pre) valueParts.push([l.s - pre[0].length, l.s]);
+  const inValues = l => valueParts.some(([a, b]) => a <= l.s && l.s < b);
+  const isDisplay = l => HANGUL.test(text.slice(l.s + 1, l.e - 1)) && !excluded(l);
+  const candidates = allLits.filter(l => pres.get(l) || isDisplay(l));
 
-  // Keys: numbered per top-level group in source order over the outer rows; stable before and after wrapping.
-  const counts = new Map();
-  const rows = outer.map(l => {
-    const group = groupOf(l.s);
-    const n = (counts.get(group) ?? 0) + 1;
-    counts.set(group, n);
+  const position = new Map();
+  const info = candidates.map(l => {
+    const group = groupOf(l.s).replace(/[^\w]/g, '_');
+    const outer = !candidates.some(o => inside(l, o));
+    const counted = outer && !inValues(l);
+    let at = 0;
+    if (counted) { at = (position.get(group) ?? 0) + 1; position.set(group, at); }
+    return {l, group, pre: pres.get(l), outer, counted, at};
+  });
+
+  // Phase 1: wrapped calls keep their keys, and each counted row takes its position if that number is free.
+  // Phase 2: the rest (nested rows, rows whose position is taken) take the next free number, so they never steal one.
+  const used = new Map();
+  const usedOf = g => { if (!used.has(g)) used.set(g, new Set()); return used.get(g); };
+  const keys = new Map();
+  for (const m of text.matchAll(/\btx\('ui\.app\.(\w+)\.(\d+)'/g)) usedOf(m[1]).add(Number(m[2]));
+  for (const it of info) if (it.pre) keys.set(it.l, it.pre[1]);
+  for (const it of info) {
+    if (keys.has(it.l) || !it.counted) continue;
+    const taken = usedOf(it.group);
+    if (!taken.has(it.at)) { taken.add(it.at); keys.set(it.l, `ui.app.${it.group}.${it.at}`); }
+  }
+  for (const it of info) {
+    if (keys.has(it.l)) continue;
+    const taken = usedOf(it.group);
+    let n = Math.max(0, ...taken) + 1;
+    while (taken.has(n)) n++;
+    taken.add(n);
+    keys.set(it.l, `ui.app.${it.group}.${n}`);
+  }
+
+  return info.map(it => {
+    const key = keys.get(it.l);
+    const l = it.l;
     const before = text.slice(Math.max(0, l.s - 1), l.s);
     const tagged = l.t === 'tpl' && /[\w$)\]]$/.test(before);
     const html = HTML.test(text.slice(l.s + 1, l.e - 1));
-    const alreadyWrapped = wrapped.includes(l);
-    const key = `ui.app.${group.replace(/[^\w]/g, '_')}.${n}`;
-    const line = text.slice(0, l.s).split('\n').length;
-    const body = text.slice(l.s + 1, l.e - 1);
     const reason = tagged ? 'tagged' : html ? 'html' : null;
-    return {s: l.s, e: l.e, raw: text.slice(l.s, l.e), body, key, group, line, reason, alreadyWrapped, wrappable: !reason};
+    const line = text.slice(0, l.s).split('\n').length;
+    return {
+      s: l.s, e: l.e, kind: l.t, raw: text.slice(l.s, l.e), body: text.slice(l.s + 1, l.e - 1),
+      key, group: it.group, line, reason, outer: it.outer, alreadyWrapped: !!it.pre, wrappable: !reason,
+    };
   });
-  return rows;
 }
