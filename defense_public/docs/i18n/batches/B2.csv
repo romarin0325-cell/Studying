@@ -1,0 +1,290 @@
+﻿키,파일,화자,화면 위치,한국어
+ui.engine.L99,src/combat/engine.js,시스템,src/combat/engine.js:99,단 한 번의 응답: 이번 웨이브에 이미 썼습니다.
+ui.engine.L100,src/combat/engine.js,시스템,src/combat/engine.js:100,힘을 모으는 중입니다.
+ui.engine.L101,src/combat/engine.js,시스템,src/combat/engine.js:101,우화할 라바·코쿤이 없습니다.
+ui.engine.L192,src/combat/engine.js,시스템,src/combat/engine.js:192,빨강 · 화상
+ui.engine.L192.2,src/combat/engine.js,시스템,src/combat/engine.js:192,파랑 · 감속
+ui.engine.L192.3,src/combat/engine.js,시스템,src/combat/engine.js:192,초록 · 중독
+ui.engine.L192.4,src/combat/engine.js,시스템,src/combat/engine.js:192,하양 · 성광
+ui.engine.L192.5,src/combat/engine.js,시스템,src/combat/engine.js:192,검정 · 노출
+ui.engine.L192.6,src/combat/engine.js,시스템,src/combat/engine.js:192,카오스 룰렛
+ui.engine.L202,src/combat/engine.js,시스템,src/combat/engine.js:202,저주 · 특성 무효
+ui.engine.L202.2,src/combat/engine.js,시스템,src/combat/engine.js:202,강화 · 공격력 +100%
+ui.engine.L202.3,src/combat/engine.js,시스템,src/combat/engine.js:202,개전 강화 종료
+ui.engine.L203,src/combat/engine.js,시스템,src/combat/engine.js:203,저주 · 특성 무효
+ui.engine.L203.2,src/combat/engine.js,시스템,src/combat/engine.js:203,치명타 피해 +50%p
+ui.engine.L206,src/combat/engine.js,시스템,src/combat/engine.js:206,저주 · 특성 무효
+ui.engine.L206.2,src/combat/engine.js,시스템,src/combat/engine.js:206,"인접 치명타 확률 +${pctText(.2*rankSupport(u.rank)*special(s,u.hero))}p"
+ui.engine.L206.3,src/combat/engine.js,시스템,src/combat/engine.js:206,"감속 ${pctText(Math.min(.8,.25*rankControl(u.rank)*special(s,u.hero)))} · 중독 1중첩"
+ui.engine.L206.4,src/combat/engine.js,시스템,src/combat/engine.js:206,우화 대기
+ui.engine.L211,src/combat/engine.js,시스템,src/combat/engine.js:211,"번개 연결 ${size}기 · 공격력 +${LIGHTNING_LINK[Math.min(size,5)]*100}%"
+ui.engine.L211.2,src/combat/engine.js,시스템,src/combat/engine.js:211,번개 연결 대기
+ui.engine.L216,src/combat/engine.js,시스템,src/combat/engine.js:216,${star?'별의 주기':'시간의 흐름'} · ${age===0?'등장':age===1?'다음':'이후'} 웨이브 ${Math.round(trait.damageMultiplier*100)}%
+ui.engine.L219,src/combat/engine.js,시스템,src/combat/engine.js:219,아우로라 ${count}기 · 공격력 +50%
+ui.engine.L219.2,src/combat/engine.js,시스템,src/combat/engine.js:219,아우로라 ${count}기 · 짝수 보너스 대기
+ui.engine.L222,src/combat/engine.js,시스템,src/combat/engine.js:222,진짜 신데렐라 · 공격력 +50% · 자정의 종까지 ${Math.ceil((12-clock)/step)}회
+ui.engine.L222.2,src/combat/engine.js,시스템,src/combat/engine.js:222,진짜 신데렐라 ${top?.rank??''}성이 따로 있어요
+ui.engine.L225,src/combat/engine.js,시스템,src/combat/engine.js:225,광폭 · 공격력 +40%
+ui.engine.L225.2,src/combat/engine.js,시스템,src/combat/engine.js:225,광폭 대기
+ui.engine.L226,src/combat/engine.js,시스템,src/combat/engine.js:226,경로 위 무작위 · 화염장 +30%
+ui.engine.L227,src/combat/engine.js,시스템,src/combat/engine.js:227,무작위 표적 고정 · 기본 공격력 +50%
+ui.engine.L228,src/combat/engine.js,시스템,src/combat/engine.js:228,"일반 적 명중마다 즉사 ${pctText(stormExecuteChance(s,u.rank))}"
+ui.engine.L229,src/combat/engine.js,시스템,src/combat/engine.js:229,노멀 덱 · 공격력 +${Math.round(UNDERDOG.bonus*100)}%
+ui.engine.L229.2,src/combat/engine.js,시스템,src/combat/engine.js:229,노멀 덱 대기
+ui.engine.L230,src/combat/engine.js,시스템,src/combat/engine.js:230,애플봄 ${n}회 · 공격력 +${Math.round(bonus*100)}%
+ui.engine.L230.2,src/combat/engine.js,시스템,src/combat/engine.js:230,애플봄 대기
+ui.engine.L231,src/combat/engine.js,시스템,src/combat/engine.js:231,햇빛 ${n}/${SUNFLOWER.max} · 폭발 반경 ${SUNFLOWER.radius[n]}
+ui.engine.L231.2,src/combat/engine.js,시스템,src/combat/engine.js:231,햇빛 0/${SUNFLOWER.max} · 폭발 없음
+ui.engine.L232,src/combat/engine.js,시스템,src/combat/engine.js:232,카오스 · 일반 공격 시 화상·감속·중독·성광·노출
+ui.engine.L232.2,src/combat/engine.js,시스템,src/combat/engine.js:232,${JOKER_NAMES[color]} · ${JOKER.colors.filter(c=>(s.jokerSeen||1)&jokerBit(c)).length}/5색
+ui.engine.L233,src/combat/engine.js,시스템,src/combat/engine.js:233,디버프 무효
+ui.engine.L236,src/combat/engine.js,시스템,src/combat/engine.js:236,자체 무적 · 오라 ${n}명
+ui.engine.L236.2,src/combat/engine.js,시스템,src/combat/engine.js:236,자체 무적
+ui.engine.L272,src/combat/engine.js,시스템,src/combat/engine.js:272,"감속 대상 빙결 ${witchFreeze(level,1,1).toFixed(2)}초 · 보스 절반"
+ui.engine.L273,src/combat/engine.js,시스템,src/combat/engine.js:273,조화 1종당 공격력 +${6+level*.5}% · 공격 속도 +${Number((5+level*.2).toFixed(1))}% · 앙상블 +${Math.round(ULT_BUFF.harmony.power*100)+level*2}%
+ui.engine.L274,src/combat/engine.js,시스템,src/combat/engine.js:274,환영탄 공격력 ${Math.round(auroraEcho(level)*100)}%
+ui.engine.L275,src/combat/engine.js,시스템,src/combat/engine.js:275,필살기 기본 ${7+level}배
+ui.engine.L275.2,src/combat/engine.js,시스템,src/combat/engine.js:275,"성급당 배당 ${queenIncome(1,1,level)}G"
+ui.engine.L275.3,src/combat/engine.js,시스템,src/combat/engine.js:275,"인접 공격 속도 +${Math.round(sirenAura(level,1,1)*100)}%"
+ui.engine.L275.4,src/combat/engine.js,시스템,src/combat/engine.js:275,"인접 공격 +${Math.round(dragonAura(level,1,1)*100)}%"
+ui.engine.L275.5,src/combat/engine.js,시스템,src/combat/engine.js:275,감속 ${Math.round((SNOW_RABBIT.slow+level*SNOW_RABBIT.trainingSlow)*100)}%
+ui.engine.L275.6,src/combat/engine.js,시스템,src/combat/engine.js:275,"세 번째 공격 기절 ${guardianStun(level,1,1).toFixed(2)}초"
+ui.engine.L275.7,src/combat/engine.js,시스템,src/combat/engine.js:275,일반 노출 +${8+level*2}% · 보스 +${15+level*2}%
+ui.engine.L275.8,src/combat/engine.js,시스템,src/combat/engine.js:275,장판 감속 ${25+level*3}%
+ui.engine.L275.9,src/combat/engine.js,시스템,src/combat/engine.js:275,선물 폭탄 공격력 ${Math.round(santaGift(level)*100)}%
+ui.engine.L275.10,src/combat/engine.js,시스템,src/combat/engine.js:275,"인접 추가 공격 공격력 ${Math.round(magicianEcho(level,1,1)*100)}%"
+ui.engine.L275.11,src/combat/engine.js,시스템,src/combat/engine.js:275,오라 2배 · 필살기 범위 +${Math.round(level*CRUSH.trainingRadius*100)}%
+ui.engine.L281,src/combat/engine.js,시스템,src/combat/engine.js:281,${Number(v.toFixed(1))}초
+ui.engine.L286,src/combat/engine.js,시스템,src/combat/engine.js:286,0.7초
+ui.engine.L287,src/combat/engine.js,시스템,src/combat/engine.js:287,0.6초
+ui.engine.L288,src/combat/engine.js,시스템,src/combat/engine.js:288,2초
+ui.engine.L288.2,src/combat/engine.js,시스템,src/combat/engine.js:288,6초
+ui.engine.L289,src/combat/engine.js,시스템,src/combat/engine.js:289,1.5초
+ui.engine.L289.2,src/combat/engine.js,시스템,src/combat/engine.js:289,1.5초
+ui.engine.L289.3,src/combat/engine.js,시스템,src/combat/engine.js:289,3초
+ui.engine.L289.4,src/combat/engine.js,시스템,src/combat/engine.js:289,1.2초
+ui.engine.L289.5,src/combat/engine.js,시스템,src/combat/engine.js:289,6초 동안
+ui.engine.L289.6,src/combat/engine.js,시스템,src/combat/engine.js:289, 동안
+ui.engine.L289.7,src/combat/engine.js,시스템,src/combat/engine.js:289,2초
+ui.engine.L290,src/combat/engine.js,시스템,src/combat/engine.js:290,10초
+ui.engine.L290.2,src/combat/engine.js,시스템,src/combat/engine.js:290,10초
+ui.engine.L290.3,src/combat/engine.js,시스템,src/combat/engine.js:290,${ULT_BUFF.march.seconds}초
+ui.engine.L290.4,src/combat/engine.js,시스템,src/combat/engine.js:290,6초
+ui.engine.L290.5,src/combat/engine.js,시스템,src/combat/engine.js:290,${ULT_BUFF.radiance.seconds}초
+ui.engine.L290.6,src/combat/engine.js,시스템,src/combat/engine.js:290,10초
+ui.engine.L290.7,src/combat/engine.js,시스템,src/combat/engine.js:290,10초
+ui.engine.L290.8,src/combat/engine.js,시스템,src/combat/engine.js:290,${ULT_BUFF.echo.seconds}초
+ui.engine.L290.9,src/combat/engine.js,시스템,src/combat/engine.js:290,10초
+ui.engine.L291,src/combat/engine.js,시스템,src/combat/engine.js:291,4초
+ui.engine.L291.2,src/combat/engine.js,시스템,src/combat/engine.js:291,10초
+ui.engine.L306,src/combat/engine.js,시스템,src/combat/engine.js:306,0.7초
+ui.engine.L314,src/combat/engine.js,시스템,src/combat/engine.js:314,0.6초
+ui.engine.L318,src/combat/engine.js,시스템,src/combat/engine.js:318,범위와 피해가 2배
+ui.engine.L318.2,src/combat/engine.js,시스템,src/combat/engine.js:318,"범위가 2배, 피해가 "
+ui.engine.L318.3,src/combat/engine.js,시스템,src/combat/engine.js:318,배
+ui.engine.L323,src/combat/engine.js,시스템,src/combat/engine.js:323,저주받아 효과 없음
+ui.engine.L324,src/combat/engine.js,시스템,src/combat/engine.js:324,"인접 ${near}명 공격 속도 +${pctText(sirenAura(level,k,rankSupport(u.rank)))}"
+ui.engine.L325,src/combat/engine.js,시스템,src/combat/engine.js:325,"인접 ${near}명 공격력 +${pctText(dragonAura(level,k,rankSupport(u.rank)))}"
+ui.engine.L326,src/combat/engine.js,시스템,src/combat/engine.js:326,인접 ${near}명 · 조화 ${h.count}종 · 공격력 +${pctText(h.damage)} · 공격 속도 +${pctText(h.speed)}
+ui.engine.L327,src/combat/engine.js,시스템,src/combat/engine.js:327,"인접 ${near}명 · 3타마다 추가 공격 ${pctText(magicianEcho(level,k,rankSupport(u.rank)))}"
+ui.engine.L328,src/combat/engine.js,시스템,src/combat/engine.js:328,"맞은 적 받는 피해 +${pctText(Math.min(DAMAGE_TAKEN_CAP,(.08+level*.02)*k*rankControl(u.rank)))} (보스 +${pctText(Math.min(DAMAGE_TAKEN_CAP,(.15+level*.02)*k*rankControl(u.rank)))})"
+ui.engine.L329,src/combat/engine.js,시스템,src/combat/engine.js:329,"3타마다 기절 ${secText(guardianStun(level,k,rankControl(u.rank)))}"
+ui.engine.L330,src/combat/engine.js,시스템,src/combat/engine.js:330,"감속 ${pctText(Math.min(.8,.4*rankControl(u.rank)*k))} · 느려진 적 빙결 ${secText(witchFreeze(level,k,rankControl(u.rank)))}"
+ui.engine.L331,src/combat/engine.js,시스템,src/combat/engine.js:331,"감속 ${pctText(Math.min(.8,base*rankControl(u.rank)*k))}"
+ui.engine.L332,src/combat/engine.js,시스템,src/combat/engine.js:332,"일반 적 명중마다 즉사 ${pctText(stormExecuteChance(s,u.rank))}"
+ui.engine.L334,src/combat/engine.js,시스템,src/combat/engine.js:334,"처형 기준 체력 ${pctText(executeThreshold(null,s))}"
+ui.engine.L335,src/combat/engine.js,시스템,src/combat/engine.js:335,오라 2배
+ui.engine.L340,src/combat/engine.js,시스템,src/combat/engine.js:340,합성 시 ${doomRefund(u.rank)}G 즉시 환급
+ui.engine.L341,src/combat/engine.js,시스템,src/combat/engine.js:341,"이번 웨이브 종료 시 ${queenIncome(u.rank,s.wave,level)}G 배당 · 모든 크림슨 퀸 합계 최대 ${QUEEN_CAP}G"
+ui.engine.L464,src/combat/engine.js,시스템,src/combat/engine.js:464,전투 중에 소환할 수 있습니다.
+ui.engine.L465,src/combat/engine.js,시스템,src/combat/engine.js:465,전장이 가득 찼습니다. 합성하거나 영웅을 회수하세요.
+ui.engine.L466,src/combat/engine.js,시스템,src/combat/engine.js:466,골드가 부족합니다. (${cost} 필요)
+ui.engine.L479,src/combat/engine.js,시스템,src/combat/engine.js:479,별빛을 모으는 동료는 옮기거나 합성할 수 없습니다.
+ui.engine.L480,src/combat/engine.js,시스템,src/combat/engine.js:480,닫힌 칸에는 둘 수 없습니다.
+ui.engine.L484,src/combat/engine.js,시스템,src/combat/engine.js:484,합성 환급
+ui.engine.L490,src/combat/engine.js,시스템,src/combat/engine.js:490,굳은 발걸음: ${Math.ceil(s.moveCooldown)}초 뒤에 옮길 수 있습니다.
+ui.engine.L495,src/combat/engine.js,시스템,src/combat/engine.js:495,별빛을 모으는 동안에는 회수할 수 없습니다.
+ui.engine.L496,src/combat/engine.js,시스템,src/combat/engine.js:496,마지막 영웅은 회수할 수 없습니다.
+ui.engine.L498,src/combat/engine.js,시스템,src/combat/engine.js:498,회수
+ui.engine.L504,src/combat/engine.js,시스템,src/combat/engine.js:504,별빛 서약: 동료마다 훈련은 ${trainCap(s)}회까지입니다.
+ui.engine.L504.2,src/combat/engine.js,시스템,src/combat/engine.js:504,별빛 서약: 이번 원정에서는 훈련할 수 없습니다.
+ui.engine.L505,src/combat/engine.js,시스템,src/combat/engine.js:505,훈련을 모두 마쳤습니다.
+ui.engine.L506,src/combat/engine.js,시스템,src/combat/engine.js:506,골드가 부족합니다. (${cost} 필요)
+ui.engine.L648,src/combat/engine.js,시스템,src/combat/engine.js:648,격파
+ui.engine.L649,src/combat/engine.js,시스템,src/combat/engine.js:649,선물
+ui.engine.L826,src/combat/engine.js,시스템,src/combat/engine.js:826,${name} +${Math.round(value*100)}% 공격력
+ui.engine.L827,src/combat/engine.js,시스템,src/combat/engine.js:827,${name} +${Math.round(value*100)}% 공격 속도
+ui.engine.L829,src/combat/engine.js,시스템,src/combat/engine.js:829,원정 축복 +${Math.round(s.globalAttack*100)}% 공격력
+ui.engine.L830,src/combat/engine.js,시스템,src/combat/engine.js:830,새벽검 +25% 공격력
+ui.engine.L833,src/combat/engine.js,시스템,src/combat/engine.js:833,고대 용의 가호
+ui.engine.L836,src/combat/engine.js,시스템,src/combat/engine.js:836,조화 ${harmony.count}종
+ui.engine.L836.2,src/combat/engine.js,시스템,src/combat/engine.js:836,조화 ${harmony.count}종
+ui.engine.L837,src/combat/engine.js,시스템,src/combat/engine.js:837,디저트 앙상블
+ui.engine.L837.2,src/combat/engine.js,시스템,src/combat/engine.js:837,디저트 앙상블
+ui.engine.L846,src/combat/engine.js,시스템,src/combat/engine.js:846,각성
+ui.engine.L847,src/combat/engine.js,시스템,src/combat/engine.js:847,여신강림
+ui.engine.L848,src/combat/engine.js,시스템,src/combat/engine.js:848,트라우마
+ui.engine.L848.2,src/combat/engine.js,시스템,src/combat/engine.js:848,트라우마
+ui.engine.L849,src/combat/engine.js,시스템,src/combat/engine.js:849,자정의 기적
+ui.engine.L850,src/combat/engine.js,시스템,src/combat/engine.js:850,세이렌의 노래
+ui.engine.L852,src/combat/engine.js,시스템,src/combat/engine.js:852,오라 2배
+ui.engine.L854,src/combat/engine.js,시스템,src/combat/engine.js:854,가속
+ui.engine.L855,src/combat/engine.js,시스템,src/combat/engine.js:855,은빛 행진
+ui.engine.L856,src/combat/engine.js,시스템,src/combat/engine.js:856,성야의 선물
+ui.engine.L862,src/combat/engine.js,시스템,src/combat/engine.js:862,토끼 연계
+ui.engine.L866,src/combat/engine.js,시스템,src/combat/engine.js:866,치명타 ${pctText(crit.chance)} · 피해 ${pctText(crit.damage)}
+ui.engine.L950,src/combat/engine.js,시스템,src/combat/engine.js:950,적이 나타나면 사용할 수 있습니다.
+ui.engine.L951,src/combat/engine.js,시스템,src/combat/engine.js:951,전장에 이 영웅이 있어야 합니다.
+ui.engine.L952,src/combat/engine.js,시스템,src/combat/engine.js:952,꿈의 형태가 아직 이어지고 있습니다.
+ui.engine.L952.2,src/combat/engine.js,시스템,src/combat/engine.js:952,"${josa(hero.skill.name,'이/가')} 지속 중입니다. (${Math.ceil(lock.remaining)}초 남음)"
+ui.engine.L953,src/combat/engine.js,시스템,src/combat/engine.js:953,폭탄이 가득 찼습니다.
+ui.engine.L954,src/combat/engine.js,시스템,src/combat/engine.js:954,골드가 부족합니다. (${goldCost} 필요)
+ui.engine.L956,src/combat/engine.js,시스템,src/combat/engine.js:956,별빛이 부족합니다. (${cost} 필요)
+ui.engine.L1048,src/combat/engine.js,시스템,src/combat/engine.js:1048,필살기
+ui.engine.L1124,src/combat/engine.js,시스템,src/combat/engine.js:1124,라바·코쿤 ${count}기가 각각 50% 확률로 미라클윙 또는 어비스윙으로 우화합니다.
+ui.engine.L1124.2,src/combat/engine.js,시스템,src/combat/engine.js:1124,성급과 훈련은 유지됩니다.
+ui.engine.L1124.3,src/combat/engine.js,시스템,src/combat/engine.js:1124,우화할 라바·코쿤이 없습니다.
+ui.engine.L1124.4,src/combat/engine.js,시스템,src/combat/engine.js:1124,우화 ${count}기
+ui.engine.L1124.5,src/combat/engine.js,시스템,src/combat/engine.js:1124,우화 없음
+ui.engine.L1127,src/combat/engine.js,시스템,src/combat/engine.js:1127,적이 가장 밀집한 반경 ${DEATHHAND.radius}의 ${targets.length?
+ui.engine.L1127.2,src/combat/engine.js,시스템,src/combat/engine.js:1127,:'적'}에게 ${num(base*hand(min))}${min===max?'':
+ui.engine.L1127.3,src/combat/engine.js,시스템,src/combat/engine.js:1127,} 피해를 줍니다.
+ui.engine.L1127.4,src/combat/engine.js,시스템,src/combat/engine.js:1127,강화 ${min===max?min:
+ui.engine.L1127.5,src/combat/engine.js,시스템,src/combat/engine.js:1127,}종
+ui.engine.L1127.6,src/combat/engine.js,시스템,src/combat/engine.js:1127,강화 대기
+ui.engine.L1127.7,src/combat/engine.js,시스템,src/combat/engine.js:1127,디버프가 걸린 적에게는 효과가 강화되어 1종마다 ${num(base*DEATHHAND.perDebuff)} 피해를 더 줍니다.
+ui.engine.L1135,src/combat/engine.js,시스템,src/combat/engine.js:1135,초
+ui.engine.L1137,src/combat/engine.js,시스템,src/combat/engine.js:1137,${num(base*factor)} 피해
+ui.engine.L1139,src/combat/engine.js,시스템,src/combat/engine.js:1139,"${pct(value*(1+RV.spotlight.top*relicScaleIn(s,'spotlight')))}%(최고 공격력 ${HERO[buffTarget.hero].name} 1기), ${pct(value*RV.spotlight.rest)}%(나머지)"
+ui.engine.L1153,src/combat/engine.js,시스템,src/combat/engine.js:1153,(보스 면역)
+ui.engine.L1153.2,src/combat/engine.js,시스템,src/combat/engine.js:1153,(보스 ${sec(seconds*BOSS_CONTROL_SCALE*(repeat(b)?ULT_CONTROL_REPEAT:1))})
+ui.engine.L1154,src/combat/engine.js,시스템,src/combat/engine.js:1154,${num(distance)}만큼${b?
+ui.engine.L1155,src/combat/engine.js,시스템,src/combat/engine.js:1155,적이 가장 밀집한 반경 ${radius}의 ${n?
+ui.engine.L1155.2,src/combat/engine.js,시스템,src/combat/engine.js:1155,:'적'}
+ui.engine.L1156,src/combat/engine.js,시스템,src/combat/engine.js:1156,${fx.burnSeconds}초간 화상(초당 ${burnPerSecond} 피해)
+ui.engine.L1157,src/combat/engine.js,시스템,src/combat/engine.js:1157,${seconds}초간 중독 ${stacks}중첩(중첩당 초당 ${num(base*POISON_POWER_RATIO*poisonAmp(s))} 피해)
+ui.engine.L1158,src/combat/engine.js,시스템,src/combat/engine.js:1158,강화
+ui.engine.L1158.2,src/combat/engine.js,시스템,src/combat/engine.js:1158,강화 ${n}명
+ui.engine.L1158.3,src/combat/engine.js,시스템,src/combat/engine.js:1158,강화 대기
+ui.engine.L1168,src/combat/engine.js,시스템,src/combat/engine.js:1168,${b.name}(${stat==='power'?'공격력':'공격 속도'} +${pct(b[stat])}%)
+ui.engine.L1168.2,src/combat/engine.js,시스템,src/combat/engine.js:1168,"지금 걸린 ${parts.join(', ')}와 겹치면 더 큰 쪽만 적용됩니다."
+ui.engine.L1169,src/combat/engine.js,시스템,src/combat/engine.js:1169,지금 기절·저주 상태인 동료 ${n}명.
+ui.engine.L1171,src/combat/engine.js,시스템,src/combat/engine.js:1171,적 전체에게 ${hit(phases[0].factor)}를 ${phases.length-1}번 준 뒤 마지막에 ${hit(last)}를 줍니다(합계 ${hit(total)}).
+ui.engine.L1172,src/combat/engine.js,시스템,src/combat/engine.js:1172,${sec(fx.seconds)}간 모든 동료가 기본 공격 시 공격력 ${buffAmount(ULT_BUFF.echo.ratio*scale)}의 추가 공격을 1회 더 가합니다.
+ui.engine.L1173,src/combat/engine.js,시스템,src/combat/engine.js:1173,${sec(fx.seconds)}간 모든 동료의 공격 속도가 ${buffAmount(ULT_BUFF.haste.speed*scale)} 증가합니다.
+ui.engine.L1174,src/combat/engine.js,시스템,src/combat/engine.js:1174,${sec(fx.seconds)}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.awaken.power*scale)} 증가합니다.
+ui.engine.L1175,src/combat/engine.js,시스템,src/combat/engine.js:1175,"${sec(fx.seconds)}간 모든 동료의 공격 속도가 ${buffAmount(ULT_BUFF.march.speed*scale)} 증가하며, 기본 공격 시 6초간 성광 1중첩을 부여합니다."
+ui.engine.L1177,src/combat/engine.js,시스템,src/combat/engine.js:1177,적 전체에게 ${hit(fx.factor)}를 줍니다.
+ui.engine.L1179,src/combat/engine.js,시스템,src/combat/engine.js:1179,"${sec(fx.seconds)}간 진짜 신데렐라의 공격 속도가 ${pct(CINDERELLA.haste)}% 증가하고, 4번째 기본 공격마다 자정의 종을 울립니다."
+ui.engine.L1181,src/combat/engine.js,시스템,src/combat/engine.js:1181,전장이 가득 차 편성된 동료 중 무작위 1명이 1성으로 대기열에 들어갑니다.
+ui.engine.L1181.2,src/combat/engine.js,시스템,src/combat/engine.js:1181,편성된 동료 중 무작위 1명을 전장에 1성으로 소환합니다.
+ui.engine.L1182,src/combat/engine.js,시스템,src/combat/engine.js:1182,${sec(fx.seconds)}간 모든 동료의 공격 속도가 ${buffAmount(ULT_BUFF.festive.speed*scale)} 증가합니다.
+ui.engine.L1184,src/combat/engine.js,시스템,src/combat/engine.js:1184,적 전체에게 ${hit(fx.factor)}를 주고 모든 동료의 기절과 저주를 해제합니다.
+ui.engine.L1185,src/combat/engine.js,시스템,src/combat/engine.js:1185,${sec(fx.seconds)}간 모든 동료의 공격력이 ${buffAmount(ULT_BUFF.radiance.power*scale)} 증가합니다.
+ui.engine.L1188,src/combat/engine.js,시스템,src/combat/engine.js:1188,적 전체에게 ${hit(fx.factor)}를 줍니다.
+ui.engine.L1190,src/combat/engine.js,시스템,src/combat/engine.js:1190,"${sec(fx.seconds)}간 전장의 시간의마술사가 트라우마로 변신해 공격력이 ${pct(TRAUMA.power)}%, 공격 속도가 ${pct(TRAUMA.speed)}% 증가합니다."
+ui.engine.L1193,src/combat/engine.js,시스템,src/combat/engine.js:1193,적 전체에게 ${hit(fx.factor)}를 주고 ${winter}간 ${pct(slowOf(fx.slow))}% 감속과 노출(받는 피해 +${pct(fx.exposure)}%)을 부여합니다.
+ui.engine.L1194,src/combat/engine.js,시스템,src/combat/engine.js:1194,${winter} 동안 적이 쓰러지면 주변 일반 적을 ${sec(WINTER_COURT.killFreeze)}간 빙결시킵니다.
+ui.engine.L1197,src/combat/engine.js,시스템,src/combat/engine.js:1197,"${sec(fx.seconds)}간 모든 동료의 공격력이 ${buffAmount((ULT_BUFF.harmony.power+level*.02)*field)}, 공격 속도가 ${buffAmount((ULT_BUFF.harmony.speed+level*.02)*field)} 증가합니다."
+ui.engine.L1200,src/combat/engine.js,시스템,src/combat/engine.js:1200,별빛 ${Math.floor(s.gauge)}을 모두 소모해 체력이 가장 높은 적에게 ${hit(fx.factor)}를 줍니다.
+ui.engine.L1201,src/combat/engine.js,시스템,src/combat/engine.js:1201,"체력이 가장 높은 적에게 ${fx.delay}초간 거울을 걸고, 끝날 때 ${hit(fx.factor)}와 그동안 대상이 받은 피해의 ${pct(mirrorRatio(s,u))}%를 추가로 줍니다."
+ui.engine.L1204,src/combat/engine.js,시스템,src/combat/engine.js:1204,강화
+ui.engine.L1204.2,src/combat/engine.js,시스템,src/combat/engine.js:1204,강화 대기
+ui.engine.L1204.3,src/combat/engine.js,시스템,src/combat/engine.js:1204,대상이 화상 또는 성광 3중첩 상태이면 강화되어 ${hit(fx.boostFactor)}가 됩니다.
+ui.engine.L1205,src/combat/engine.js,시스템,src/combat/engine.js:1205,체력이 가장 높은 적에게 ${hit(factor)}를 줍니다.
+ui.engine.L1209,src/combat/engine.js,시스템,src/combat/engine.js:1209,"적 전체에게 ${hit(fx.factor)}를 주고 ${sec(freeze)}간${forBoss(targets,freeze,'freeze')} 빙결시키며, ${fx.slowSeconds}초간 ${pct(slowOf(fx.slow))}% 감속시킵니다."
+ui.engine.L1211,src/combat/engine.js,시스템,src/combat/engine.js:1211,${fx.slowSeconds}초간 ${pct(slowOf(fx.slow))}% 감속시킵니다
+ui.engine.L1212,src/combat/engine.js,시스템,src/combat/engine.js:1212,기절·빙결 상태인 적에게는 효과가 강화되어 ${hit(fx.boostFactor)}를 줍니다.
+ui.engine.L1213,src/combat/engine.js,시스템,src/combat/engine.js:1213,적 전체에게 ${hit(fx.boostFactor)}를 주고 ${slow}.
+ui.engine.L1213.2,src/combat/engine.js,시스템,src/combat/engine.js:1213,"기절·빙결 상태인 ${on}명에게 ${hit(fx.boostFactor)}, 나머지에게 ${hit(fx.factor)}를 주고 ${slow}."
+ui.engine.L1213.3,src/combat/engine.js,시스템,src/combat/engine.js:1213,적 전체에게 ${hit(fx.factor)}를 주고 ${slow}.
+ui.engine.L1216,src/combat/engine.js,시스템,src/combat/engine.js:1216,"${crowd(fx.radius,pack.length)}에게 ${hit(fx.factor)}를 주고 ${burnText}을 부여합니다."
+ui.engine.L1218,src/combat/engine.js,시스템,src/combat/engine.js:1218,강화
+ui.engine.L1218.2,src/combat/engine.js,시스템,src/combat/engine.js:1218,강화 대기
+ui.engine.L1218.3,src/combat/engine.js,시스템,src/combat/engine.js:1218,코어 생명력이 절반 미만이면 강화되어 ${hit(fx.boostFactor)}가 됩니다.
+ui.engine.L1219,src/combat/engine.js,시스템,src/combat/engine.js:1219,적 전체에게 ${hit(factor)}를 주고 ${burnText}을 부여합니다.
+ui.engine.L1222,src/combat/engine.js,시스템,src/combat/engine.js:1222,화상 상태인 적에게는 효과가 강화되어 ${hit(fx.boostFactor)}를 줍니다.
+ui.engine.L1223,src/combat/engine.js,시스템,src/combat/engine.js:1223,}를 주고 ${burnText}을 부여합니다.
+ui.engine.L1226,src/combat/engine.js,시스템,src/combat/engine.js:1226,이미 중독 20중첩 이상인 적에게는 효과가 강화되어 기존 중독의 남은 피해 30%를 즉시 추가로 줍니다.
+ui.engine.L1227,src/combat/engine.js,시스템,src/combat/engine.js:1227,"적 전체에게 ${hit(fx.factor)}를 주고 ${poisonText(fx.poison,fx.poisonSeconds)}을 부여합니다."
+ui.engine.L1231,src/combat/engine.js,시스템,src/combat/engine.js:1231,이미 중독 20중첩 이상인 ${ready.length}명에게 기존 중독의 남은 피해 30%인 ${num(amounts[0])} 피해를 즉시 추가로 줍니다.
+ui.engine.L1231.2,src/combat/engine.js,시스템,src/combat/engine.js:1231,이미 중독 20중첩 이상인 ${ready.length}명에게 각자 기존 중독의 남은 피해 30%를 즉시 추가로 줍니다.
+ui.engine.L1235,src/combat/engine.js,시스템,src/combat/engine.js:1235,적 전체에게 ${hit(fx.factor)}를 주고 ${fx.seconds}초간 노출(받는 피해 +${pct(expose)}%)을 부여합니다.
+ui.engine.L1238,src/combat/engine.js,시스템,src/combat/engine.js:1238,"${pushed(list,crisis?fx.boostPush:fx.push)} 밀쳐내며 ${sec(stun)}간${forBoss(list,stun)} 기절시킵니다"
+ui.engine.L1239,src/combat/engine.js,시스템,src/combat/engine.js:1239,코어 근처(경로 마지막 1/3)의 적에게는 효과가 강화되어 ${num(fx.boostPush)}만큼 밀쳐내며 ${sec(fx.boostStun)}간 기절시킵니다.
+ui.engine.L1240,src/combat/engine.js,시스템,src/combat/engine.js:1240,적 전체에게 ${hit(fx.factor)}를 줍니다.
+ui.engine.L1240.2,src/combat/engine.js,시스템,src/combat/engine.js:1240,"코어 근처 ${near.length}명을 ${effect(near,true)}."
+ui.engine.L1240.3,src/combat/engine.js,시스템,src/combat/engine.js:1240,"나머지를 ${effect(rest,false)}."
+ui.engine.L1241,src/combat/engine.js,시스템,src/combat/engine.js:1241,"적 전체에게 ${hit(fx.factor)}를 주고 ${effect(targets,all)}."
+ui.engine.L1244,src/combat/engine.js,시스템,src/combat/engine.js:1244,"적 전체에게 ${hit(fx.factor)}를 주고 ${pushed(targets,fx.push)} 밀쳐냅니다."
+ui.engine.L1245,src/combat/engine.js,시스템,src/combat/engine.js:1245,"${fx.seconds}초간 노출(받는 피해 +${pct(expose)}%)과 ${poisonText(fx.poison,fx.poisonSeconds)}을 부여합니다."
+ui.engine.L1248,src/combat/engine.js,시스템,src/combat/engine.js:1248,적 전체를 ${sec(back)} 동안 이동하는 거리만큼${b?
+ui.engine.L1248.2,src/combat/engine.js,시스템,src/combat/engine.js:1248,":''} 되돌리고 ${hit(fx.factor)}를 주며, ${sec(stun)}간${forBoss(targets,stun)} 기절시킵니다."
+ui.engine.L1250,src/combat/engine.js,시스템,src/combat/engine.js:1250,${fx.slowSeconds}초간 ${pct(slowOf(fx.slow))}% 감속시킵니다
+ui.engine.L1251,src/combat/engine.js,시스템,src/combat/engine.js:1251,"적 전체를 앞쪽으로 끌어당겨 ${hit(fx.factor)}를 주고 ${sec(stun)}간${forBoss(targets,stun)} 기절시키며, ${slow}."
+ui.engine.L1254,src/combat/engine.js,시스템,src/combat/engine.js:1254,성광 상태인 적에게는 효과가 강화되어 성광을 모두 소모하고 1중첩당 ${hit(fx.factor*fx.perMark)}를 더 줍니다.
+ui.engine.L1255,src/combat/engine.js,시스템,src/combat/engine.js:1255,적 전체를 앞쪽으로 끌어당겨 ${hi?'성광을 모두 소모하고 ':''}${lo===hi?hit(f(lo)):
+ui.engine.L1255.2,src/combat/engine.js,시스템,src/combat/engine.js:1255,"}를 주며, ${slow}."
+ui.engine.L1260,src/combat/engine.js,시스템,src/combat/engine.js:1260,체력 ${rate}% 이하인 적에게는 효과가 강화되어 ${hit(fx.boostFactor)}를 줍니다.
+ui.engine.L1261,src/combat/engine.js,시스템,src/combat/engine.js:1261,보스를 우선으로 최대 5명에게 ${hit(fx.factor)}를 줍니다.
+ui.engine.L1261.2,src/combat/engine.js,시스템,src/combat/engine.js:1261,"체력 ${rate}% 이하 ${low}명에게 ${hit(fx.boostFactor)}, 나머지 ${high}명에게 ${hit(fx.factor)}를 줍니다."
+ui.engine.L1261.3,src/combat/engine.js,시스템,src/combat/engine.js:1261,보스를 우선으로 ${first.length}명에게 ${hit(low?fx.boostFactor:fx.factor)}를 줍니다.
+ui.engine.L1262,src/combat/engine.js,시스템,src/combat/engine.js:1262,적을 처치할 때마다 다음 적에게 이어집니다(최대 5회).
+ui.engine.L1265,src/combat/engine.js,시스템,src/combat/engine.js:1265,가장 앞선 적 ${aimed}명에게 ${hit(fx.factor)}를 줍니다(최대 ${count}명).
+ui.engine.L1265.2,src/combat/engine.js,시스템,src/combat/engine.js:1265,가장 앞선 적부터 최대 ${count}명에게 ${hit(fx.factor)}를 줍니다.
+ui.engine.L1268,src/combat/engine.js,시스템,src/combat/engine.js:1268,"적 전체에게 ${hit(fx.factor)}를 주고 ${sec(stun)}간${forBoss(targets,stun)} 기절시킵니다."
+ui.engine.L1269,src/combat/engine.js,시스템,src/combat/engine.js:1269,적 전체에게 ${hit(fx.factor)}를 줍니다.
+ui.engine.L1271,src/combat/engine.js,시스템,src/combat/engine.js:1271,적 전체에게 ${hit(fx.factor)}를 주고 즉시 ${fx.gold}G를 획득합니다.
+ui.engine.L1273,src/combat/engine.js,시스템,src/combat/engine.js:1273,이번 웨이브 종료 시 추가 골드 ${edict}G는 이미 적용 중입니다.
+ui.engine.L1273.2,src/combat/engine.js,시스템,src/combat/engine.js:1273,이번 웨이브 종료 시 ${edict}G를 추가로 획득합니다.
+ui.engine.L1274,src/combat/engine.js,시스템,src/combat/engine.js:1274,"무작위 적과 그 주변에 ${fx.gap}초 간격으로 ${fx.hits}회, 각 ${hit(fx.factor)}를 줍니다."
+ui.engine.L1275,src/combat/engine.js,시스템,src/combat/engine.js:1275,적 전체에게 ${hit(fx.factor)}를 주고 모든 동료를 ${fx.allyStun}초간 기절시킵니다.
+ui.engine.L1278,src/combat/engine.js,시스템,src/combat/engine.js:1278,햇빛 ${n}중첩을 모두 소모해 적 전체에게 ${hit(fx.factor)}를 줍니다.
+ui.engine.L1281,src/combat/engine.js,시스템,src/combat/engine.js:1281,적 전체에게 ${hit(fx.factor)}를 줍니다(카오스 유지).
+ui.engine.L1282,src/combat/engine.js,시스템,src/combat/engine.js:1282,"적 전체에게 ${hit(fx.factor)}를 주고 카오스가 되어, 이후 기본 공격 시 5가지 디버프를 모두 부여합니다."
+ui.engine.L1283,src/combat/engine.js,시스템,src/combat/engine.js:1283,적 전체에게 ${hit(fx.factor)}를 주고 ${JOKER_NAMES[color].split(' · ')[0]}을 뺀 네 색 중 하나로 무작위로 바꿉니다.
+ui.engine.L1285,src/combat/engine.js,시스템,src/combat/engine.js:1285,경로 위 무작위 위치에 사과 폭탄을 설치합니다(지금 ${s.bombs.length}/${APPLEBOMB.max}개).
+ui.engine.L1286,src/combat/engine.js,시스템,src/combat/engine.js:1286,적이 다가오면 폭발해 반경 ${fx.radius} 범위에 ${hit(fx.factor)}를 줍니다.
+ui.engine.L1287,src/combat/engine.js,시스템,src/combat/engine.js:1287,시전한 토피애플이 ${fx.allyStun}초간 기절합니다.
+ui.engine.L1289,src/combat/engine.js,시스템,src/combat/engine.js:1289,적 전체의 모든 디버프를 해제하고 ${hit(fx.factor)}를 줍니다.
+ui.engine.L1291,src/combat/engine.js,시스템,src/combat/engine.js:1291,지금 디버프가 걸린 적 ${n}명.
+ui.engine.L1293,src/combat/engine.js,시스템,src/combat/engine.js:1293,모든 동료의 기절과 저주를 해제하고 ${sec(fx.seconds)}간 무적 상태로 만듭니다.
+ui.engine.L1297,src/combat/engine.js,시스템,src/combat/engine.js:1297,소멸할 동료가 없습니다.
+ui.engine.L1297.2,src/combat/engine.js,시스템,src/combat/engine.js:1297,${HERO[pick.ally.hero].name} ${pick.ally.rank}성은 무적이라 소멸하지 않습니다.
+ui.engine.L1297.3,src/combat/engine.js,시스템,src/combat/engine.js:1297,지금 소멸하는 동료: ${HERO[pick.ally.hero].name} ${pick.ally.rank}성.
+ui.engine.L1298,src/combat/engine.js,시스템,src/combat/engine.js:1298,"${crowd(fx.radius,pack.length)}에게 ${hit(fx.factor)}를 줍니다."
+ui.engine.L1303,src/combat/engine.js,시스템,src/combat/engine.js:1303,강화
+ui.engine.L1303.2,src/combat/engine.js,시스템,src/combat/engine.js:1303,강화 대기
+ui.engine.L1303.3,src/combat/engine.js,시스템,src/combat/engine.js:1303,웨이브 시작 후 ${GOLD_DRAGON.opening-fx.charge}초 안에 쓰면 강화되어 ${num(projected*(1+GOLD_DRAGON.bonus)*fx.factor)} 피해가 됩니다.
+ui.engine.L1304,src/combat/engine.js,시스템,src/combat/engine.js:1304,"${sec(remaining)} 뒤 ${crowd(fx.radius,pack.length)}에게 ${num(projected*fx.factor)} 피해를 줍니다."
+ui.engine.L1305,src/combat/engine.js,시스템,src/combat/engine.js:1305,힘을 모으는 동안 기본 공격을 하지 않습니다.
+ui.engine.L1307,src/combat/engine.js,시스템,src/combat/engine.js:1307,"적 전체에게 ${hit(fx.factor)}를 주고 ${poisonText(fx.poison,fx.poisonSeconds)}을 부여합니다."
+ui.engine.L1308,src/combat/engine.js,시스템,src/combat/engine.js:1308,${sec(fx.seconds)}간 적이 받는 화상·중독 피해가 ${1+VENOM_PLAGUE.amp}배가 됩니다.
+ui.engine.L1390,src/combat/engine.js,시스템,src/combat/engine.js:1390,웨이브
+ui.engine.L1390.2,src/combat/engine.js,시스템,src/combat/engine.js:1390,배당
+ui.engine.L1390.3,src/combat/engine.js,시스템,src/combat/engine.js:1390,붉은 조공
+ui.engine.L1391,src/combat/engine.js,시스템,src/combat/engine.js:1391,첫새벽의 깃털
+ui.engine.L1392,src/combat/engine.js,시스템,src/combat/engine.js:1392,로열 크라운
+ui.engine.L1405,src/combat/engine.js,시스템,src/combat/engine.js:1405,축복
+ui.new-companion-vfx.L207,src/combat/new-companion-vfx.js,시스템,src/combat/new-companion-vfx.js:207,어비스윙
+ui.new-companion-vfx.L207.2,src/combat/new-companion-vfx.js,시스템,src/combat/new-companion-vfx.js:207,미라클윙
+ui.new-companion-vfx.L207.3,src/combat/new-companion-vfx.js,시스템,src/combat/new-companion-vfx.js:207,어비스윙
+ui.new-companion-vfx.L207.4,src/combat/new-companion-vfx.js,시스템,src/combat/new-companion-vfx.js:207,미라클윙
+ui.render.L103,src/combat/render.js,시스템,src/combat/render.js:103,리본 2성!
+ui.render.L104,src/combat/render.js,시스템,src/combat/render.js:104,${e.rank}성
+ui.render.L106,src/combat/render.js,시스템,src/combat/render.js:106,자이언트킬!
+ui.render.L107,src/combat/render.js,시스템,src/combat/render.js:107,환원
+ui.render.L109,src/combat/render.js,시스템,src/combat/render.js:109,데스핸드
+ui.render.L111,src/combat/render.js,시스템,src/combat/render.js:111,플래이그
+ui.render.L112,src/combat/render.js,시스템,src/combat/render.js:112,무효
+ui.render.L113,src/combat/render.js,시스템,src/combat/render.js:113,레몬 배리어 ♡
+ui.render.L127,src/combat/render.js,시스템,src/combat/render.js:127,${HERO[e.hero]?.skill.name||'퍼펙트플랜'} ${Math.round(e.damage)}
+ui.render.L132,src/combat/render.js,시스템,src/combat/render.js:132,시전 저지
+ui.render.L133,src/combat/render.js,시스템,src/combat/render.js:133,자정의 종
+ui.render.L134,src/combat/render.js,시스템,src/combat/render.js:134,저주
+ui.render.L135,src/combat/render.js,시스템,src/combat/render.js:135,투신의 난무!
+ui.render.L136,src/combat/render.js,시스템,src/combat/render.js:136,천벌
+ui.render.L137,src/combat/render.js,시스템,src/combat/render.js:137,천둥 기둥
+ui.render.L138,src/combat/render.js,시스템,src/combat/render.js:138,훈련 완료
+ui.render.L220,src/combat/render.js,시스템,src/combat/render.js:220,"다음 웨이브까지 ${Math.max(1,Math.ceil(s.breakTime))}초"
+ui.ultimate-rules.L26,src/combat/ultimate-rules.js,시스템,src/combat/ultimate-rules.js:26,꿈의 형태

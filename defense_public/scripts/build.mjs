@@ -100,6 +100,10 @@ const audio={};let audioBytes=0;
 for(const [id,track] of Object.entries(MUSIC)){const bytes=await fs.readFile(assetFile(track.path));if(bytes.subarray(0,4).toString()!=='OggS'||bytes.length>320*1024)throw new Error('Music contract: '+id);audioBytes+=bytes.length;audio[id]='data:audio/ogg;base64,'+bytes.toString('base64');}
 const font=await fs.readFile(assetFile('./assets/Jua-Regular.woff2')),license=await readText(assetFile('./assets/Jua-OFL.txt'));
 const fontUri='data:font/woff2;base64,'+font.toString('base64');
+// Japanese UI font (subset, see scripts/i18n-font-subset.py): Regular and Bold, SIL OFL 1.1.
+const jaFontFiles=await Promise.all(['Regular','Bold'].map(weight=>fs.readFile(assetFile(`./assets/i18n/ZenMaruGothic-ja-${weight}.woff2`))));
+const jaFontUris=jaFontFiles.map(bytes=>'data:font/woff2;base64,'+bytes.toString('base64'));
+const jaLicense=await readText(assetFile('./assets/i18n/ZenMaruGothic-OFL.txt'));
 const night=await readText(path.join(game,'src/style.css'));
 const js=await build({entryPoints:[path.join(game,'src/app.js')],bundle:true,write:false,metafile:true,format:'iife',target:['es2020'],minify:true,charset:'utf8',legalComments:'inline',define:{__GARDEN_PUBLIC_WEB__:'false',__GARDEN_SOLO__:String(solo),__GARDEN_UNLOCKED__:String(unlocked),__GARDEN_PREVIEW__:String(preview)}});
 for(const input of Object.keys(js.metafile.inputs)){
@@ -117,20 +121,21 @@ if(light)for(const [id,relative] of Object.entries(BRIGHT_ART)){
   themeAssets[id]='data:image/webp;base64,'+bytes.toString('base64');
 }
 const cssSource=light?brightCss(night,await readText(path.join(game,'src/theme-bright.css'))):night;
-const css=(await transform(cssSource,{loader:'css',minify:true})).code.replace('__FONT__',fontUri);
+const css=(await transform(cssSource,{loader:'css',minify:true})).code.replace('__FONT__',fontUri).replace('__FONT_JA_REGULAR__',jaFontUris[0]).replace('__FONT_JA_BOLD__',jaFontUris[1]);
 const source=template.replace('<title>드림위버: 별빛 정원</title>',`<title>드림위버: 별빛 정원${light?' · 맑음':''}${preview?' · 신규 콘텐츠 테스트':unlocked?' · 전체 해금 테스트':solo?' · 1인 편성 테스트':''}</title>`).replace('content="#0a1020"',light?'content="#eaf4ff"':'content="#0a1020"');
 for(const token of ['/*__STYLE__*/','/*__ASSETS__*/','/*__SCRIPT__*/'])if(source.split(token).length!==2)throw new Error('Build token mismatch: '+token);
 const injected=`window.__ASTRA_ASSETS__=${JSON.stringify(themeAssets)};`+sharedInjected;
-const html=source.replace('/*__STYLE__*/',()=>css).replace('/*__ASSETS__*/',()=>injected).replace('/*__SCRIPT__*/',()=>bundle).replace('</head>',()=>`<!-- Jua font, SIL OFL 1.1\n${license.replaceAll('--','—')}\n-->\n</head>`);
-if(/__FONT__|\/\*__\w+__\*\//.test(html)||/<(?:script|link)[^>]*(?:src|href)=["'](?:\.\/|https?:)/i.test(html))throw new Error('Non-offline build');
+const html=source.replace('/*__STYLE__*/',()=>css).replace('/*__ASSETS__*/',()=>injected).replace('/*__SCRIPT__*/',()=>bundle).replace('</head>',()=>`<!-- Jua font, SIL OFL 1.1\n${license.replaceAll('--','—')}\n-->\n<!-- Zen Maru Gothic (Japanese UI subset), SIL OFL 1.1\n${jaLicense.replaceAll('--','—')}\n-->\n</head>`);
+if(/__FONT(_JA_\w+)?__|\/\*__\w+__\*\//.test(html)||/<(?:script|link)[^>]*(?:src|href)=["'](?:\.\/|https?:)/i.test(html))throw new Error('Non-offline build');
 await fs.mkdir(output,{recursive:true});
 if(check){
   if(await readText(path.join(output,filename))!==html)throw new Error('Committed '+filename+' is stale; rebuild and commit both release skins.');
 }else await fs.writeFile(path.join(output,filename),html);
 const objects=prefix=>byteLength(Object.fromEntries(Object.entries(media).filter(([id])=>id.startsWith(prefix))));
 const categories={
-  css:byteLength(css)-byteLength(fontUri),javascript:byteLength(bundle),
+  css:byteLength(css)-byteLength(fontUri)-jaFontUris.reduce((sum,uri)=>sum+byteLength(uri),0),javascript:byteLength(bundle),
   font:{binaryBytes:font.length,embeddedBytes:byteLength(fontUri)},
+  japaneseFont:{binaryBytes:jaFontFiles.reduce((sum,bytes)=>sum+bytes.length,0),embeddedBytes:jaFontUris.reduce((sum,uri)=>sum+byteLength(uri),0)},
   battleAtlases:{binaryBytes:battleBytes,embeddedBytes:byteLength(themeAssets)},
   companionPortraits:{binaryBytes:sizes.portraits,embeddedBytes:objects('portrait:')},
   companionFigures:{binaryBytes:sizes.figures,embeddedBytes:objects('figure:')},

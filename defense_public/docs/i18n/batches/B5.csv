@@ -1,0 +1,1706 @@
+﻿키,파일,화자,화면 위치,한국어
+ui.beginner.L17,src/beginner.js,rumi,src/beginner.js:17,스테이지 1 클리어
+ui.beginner.L18,src/beginner.js,rumi,src/beginner.js:18,파트너에게 인사
+ui.beginner.L19,src/beginner.js,rumi,src/beginner.js:19,온실에 물 주기
+ui.beginner.L20,src/beginner.js,rumi,src/beginner.js:20,동료에게 선물 주기
+ui.beginner.L21,src/beginner.js,rumi,src/beginner.js:21,유물 소환 1회
+ui.beginner.L22,src/beginner.js,rumi,src/beginner.js:22,유성 드래프트 1회 완료
+ui.beginner.L23,src/beginner.js,rumi,src/beginner.js:23,스테이지 ${FINAL_BEGINNER_STAGE} 클리어
+ui.bond.L8,src/bond.js,시스템,src/bond.js:8,별사탕
+ui.bond.L9,src/bond.js,시스템,src/bond.js:9,손편지
+ui.bond.L10,src/bond.js,시스템,src/bond.js:10,꽃다발
+ui.bond.L22,src/bond.js,시스템,src/bond.js:22,"용의 둥지에도 없는 꽃이로구나. 그래, 그대가 골랐으니 더 귀한 것이겠지. 가까이서 함께 보자꾸나."
+ui.bond.L23,src/bond.js,시스템,src/bond.js:23,직접 쓴 편지야? 글씨체가 고우네. 책갈피 사이에 끼워 둘게.
+ui.bond.L24,src/bond.js,시스템,src/bond.js:24,내 머리핀하고 닮은 꽃이다! 시들기 전에 네 옆에 놓아도 돼?
+ui.bond.L25,src/bond.js,시스템,src/bond.js:25,"우와, 별사탕이다! 배달만 하다가 받으니까 엄청 신기해… 헤헤, 고마워!"
+ui.bond.L26,src/bond.js,시스템,src/bond.js:26,우와… 입안 가득 달콤해서 기분까지 환해졌어요! 오늘 노래는 당신 거예요!
+ui.bond.L27,src/bond.js,시스템,src/bond.js:27,"우웅… 반짝반짝 맛있어. 여행자, 같이 먹자."
+ui.bond.L28,src/bond.js,시스템,src/bond.js:28,"흐, 흥! 단 건 별로… 아니, 하나만 더 있어? …꼭꼭 숨겨 둘 거야."
+ui.bond.L29,src/bond.js,시스템,src/bond.js:29,"오, 군것질이라. 바람 좋은 날 지붕 위에서 아껴 먹어야겠네."
+ui.bond.L30,src/bond.js,시스템,src/bond.js:30,이 몸의 보물 창고에 들어갈 영광을 주마! …딸기맛 맞지?
+ui.bond.L31,src/bond.js,시스템,src/bond.js:31,"우와아, 형아가 준 별사탕! 마법구슬 옆에 두고 아껴 아껴 먹을 거야!"
+ui.bond.L32,src/bond.js,시스템,src/bond.js:32,별을 닮은 사탕이군요. 받은 빛은 언젠가 꼭 돌려 드리겠습니다.
+ui.bond.L33,src/bond.js,시스템,src/bond.js:33,"와아, 디저트 킹덤 품평회 1등감이에요! 같이 나눠 먹어요!"
+ui.bond.L34,src/bond.js,시스템,src/bond.js:34,…금방 녹아 버리는구나. 그래서 좋다. 또 가져오너라.
+ui.bond.L35,src/bond.js,시스템,src/bond.js:35,손편지라니… 찻잔보다 소중히 다룰게요. 답장은 정갈하게 쓸게요.
+ui.bond.L36,src/bond.js,시스템,src/bond.js:36,"…이거, 나한테 쓴 거 맞지? 버리지 않을 거지? 매일 밤 읽을 거야."
+ui.bond.L37,src/bond.js,시스템,src/bond.js:37,흥미롭군요. 이것만은 열어 보기 전까지 추리하지 않겠습니다.
+ui.bond.L38,src/bond.js,시스템,src/bond.js:38,제가 편지를 받는 쪽이 되다니… 선물 자루 맨 위에 넣어 둘게요!
+ui.bond.L39,src/bond.js,시스템,src/bond.js:39,…읽을 수 있는 이름이 하나 늘었군. 이번엔 태우지 않으마.
+ui.bond.L40,src/bond.js,시스템,src/bond.js:40,필체가 3도 기울었군. 문장엔 군더더기가 없고. …자주 펼쳐 보겠다.
+ui.bond.L41,src/bond.js,시스템,src/bond.js:41,"편지다! 하하, 드디어 나한테도 오는구나! …고맙다, 진심으로."
+ui.bond.L42,src/bond.js,시스템,src/bond.js:42,…여기서 읽진 않을 거야. 불 끄고 혼자 있을 때 뜯어 볼게.
+ui.bond.L43,src/bond.js,시스템,src/bond.js:43,꾸미지 않은 말이라 더 좋아요. 이 편지가 초상화보다 저를 닮았네요.
+ui.bond.L44,src/bond.js,시스템,src/bond.js:44,봉투를 빼앗지 않고 받는 건 처음이군. …답장은 계약서보다 짧게 쓰지.
+ui.bond.L45,src/bond.js,시스템,src/bond.js:45,"상급 악마에게 시들어버릴 꽃을 바치다니, 간도 크네. …뭐, 내 마법으로 영원히 지지 않는 불꽃으로 만들어 주지. 너한테 받은 건 재로 만들 순 없으니까."
+ui.bond.L46,src/bond.js,시스템,src/bond.js:46,독이 아닌 단맛을 입에 머금어 보는 건 정말 오랜만이에요.
+ui.bond.L47,src/bond.js,시스템,src/bond.js:47,…내 손바닥 위의 빛 속에 가두어 두겠습니다. 영원히.
+ui.bond.L48,src/bond.js,시스템,src/bond.js:48,"우와아, 반짝이는 별사탕이네요! …헤헤, 당신이 준 거니까 이건 아무한테도 안 주고 저 혼자 먹을게요♡"
+ui.bond.L49,src/bond.js,시스템,src/bond.js:49,"우와, 편지다! 글자마다 네 목소리가 묻어 있어서 간지러워… 히히"
+ui.bond.L50,src/bond.js,시스템,src/bond.js:50,"별사탕이네? …입에 넣어 주면 더 맛있을 것 같은데, 해 줄 거지?"
+ui.bond.L51,src/bond.js,시스템,src/bond.js:51,"별사탕?! 우와, 내 특제 시럽이랑 섞으면 엄청난 색이 되겠다!"
+ui.bond.L52,src/bond.js,시스템,src/bond.js:52,꽃다발이라… 하. 이거 제법 어색하네.
+ui.bond.L53,src/bond.js,시스템,src/bond.js:53,"호오, 나한테 주는 글인가! 크하하, 내 보물 1호로 가슴팍에 새겨두마!"
+ui.bond.L54,src/bond.js,시스템,src/bond.js:54,쉿… 이렇게 예쁜 꽃은 기도할 때 제단에 몰래 놓아 둘래요.
+ui.bond.L55,src/bond.js,시스템,src/bond.js:55,숲 냄새가 나는군. 인간치고 제법이다. 그루터기 옆에 두마.
+ui.bond.L56,src/bond.js,시스템,src/bond.js:56,주인님이 주신 꽃다발… 절대 안 얼리고 가슴에 꼭 품을게요!
+ui.bond.L57,src/bond.js,시스템,src/bond.js:57,센스가 구십구 점이네요? 마지막 일 점은… 직접 꽂아 주세요.
+ui.bond.L58,src/bond.js,시스템,src/bond.js:58,언젠가 시드는 꽃이라 더 아름답지. 오늘의 초침에 걸어 둘게.
+ui.bond.L59,src/bond.js,시스템,src/bond.js:59,"숲지기한테 꽃 선물이라니 귀엽네. 고마워, 향기 좋다."
+ui.bond.L60,src/bond.js,시스템,src/bond.js:60,"꽃을 짐에게 바치다니, 겁이 없구나. …마음에 든다."
+ui.bond.L61,src/bond.js,시스템,src/bond.js:61,연회의 어떤 보석보다 귀하게 간직하겠습니다.
+ui.bond.L62,src/bond.js,시스템,src/bond.js:62,무도회 날보다 설레요… 유리구두 옆에 꽂아 둘게요.
+ui.bond.L63,src/bond.js,시스템,src/bond.js:63,생화는 냉기에 약한데… 얼지 않게 침소 창가에 두겠다.
+ui.bond.L67,src/bond.js,시스템,src/bond.js:67,나를 떠올리며 골랐단 말이지? 고맙구나. 보물의 주인이 되는 것도 제법 기쁜 일이야.
+ui.bond.L68,src/bond.js,시스템,src/bond.js:68,관람료 대신인가? 안목이 제법이네. 기분 좋게 받아 두지.
+ui.bond.L69,src/bond.js,시스템,src/bond.js:69,나한테 주는 거야? 고마워! 나뭇가지 위 보물함에 넣어 둘게.
+ui.bond.L70,src/bond.js,시스템,src/bond.js:70,"헤헤, 선물 배달받았다! 형아한테 받으니까 날아갈 것 같아!"
+ui.bond.L71,src/bond.js,시스템,src/bond.js:71,"와아, 선물이다! 고마운 마음은 노래로 꼭 갚을게요, 라-♪"
+ui.bond.L72,src/bond.js,시스템,src/bond.js:72,"우웅… 고마워, 여행자. 바위 틈에 잘 넣어 둘게."
+ui.bond.L73,src/bond.js,시스템,src/bond.js:73,"흥, 이런 걸로 기뻐할 줄 알았어? …둥지에 둘 거야. 둘 데가 없어서야!"
+ui.bond.L74,src/bond.js,시스템,src/bond.js:74,"오, 나한테? …고맙다. 낮잠 잘 때 머리맡에 둬야겠어."
+ui.bond.L75,src/bond.js,시스템,src/bond.js:75,크큭... 공물을 바치다니 기특하구나! …진짜 받아도 되는 거지?
+ui.bond.L76,src/bond.js,시스템,src/bond.js:76,"우와, 형아가 루미한테 준 거야? 에헤헤, 보물 상자에 넣어 둘래!"
+ui.bond.L77,src/bond.js,시스템,src/bond.js:77,고맙습니다. 별바다를 건너는 동안 소중히 품고 가겠습니다.
+ui.bond.L78,src/bond.js,시스템,src/bond.js:78,스위트-! 마음이 담긴 선물은 디저트처럼 달콤해요!
+ui.bond.L79,src/bond.js,시스템,src/bond.js:79,필멸자의 선물이라… 영겁 속에서도 오늘만은 기억해 두마.
+ui.bond.L80,src/bond.js,시스템,src/bond.js:80,"저, 저한테요? 감사합니다. 찻잔 옆에 소중히 놓아 둘게요."
+ui.bond.L81,src/bond.js,시스템,src/bond.js:81,…나 주는 거야? 이제 내 거야. 돌려 달라고 하면 안 돼.
+ui.bond.L82,src/bond.js,시스템,src/bond.js:82,뜻밖의 증거물이군요. 동기는… 호의라고 기록해 두겠습니다.
+ui.bond.L83,src/bond.js,시스템,src/bond.js:83,"에헤헤, 선물을 받는 쪽도 이렇게 설레는 거였네요!"
+ui.bond.L84,src/bond.js,시스템,src/bond.js:84,…꼬맹이가 별걸 다 챙기는군. 불 옆엔 두지 않으마.
+ui.bond.L85,src/bond.js,시스템,src/bond.js:85,예정에 없던 입력이군. …긍정적인 변수로 분류해 두지.
+ui.bond.L86,src/bond.js,시스템,src/bond.js:86,"오, 나한테 주는 거야? 하하, 고맙다! 힘이 펄펄 나는걸!"
+ui.bond.L87,src/bond.js,시스템,src/bond.js:87,내 몫까지 챙겼네. …품 안쪽에 넣어 둘게. 고마워.
+ui.bond.L88,src/bond.js,시스템,src/bond.js:88,성녀가 아니라 저에게 주는 선물이라니… 정말 기뻐요.
+ui.bond.L89,src/bond.js,시스템,src/bond.js:89,…함정은 아니군. 받아 두지. 빚으로 달아 두진 않겠다.
+ui.bond.L90,src/bond.js,시스템,src/bond.js:90,"공물치고는 꽤 귀여운걸? 내일은 더 근사한 걸로 가져와, 계약자."
+ui.bond.L91,src/bond.js,시스템,src/bond.js:91,"…가까이 오지 않아도 돼요. 거기 두고 가요. 나중에, 천천히 받을게요."
+ui.bond.L92,src/bond.js,시스템,src/bond.js:92,물질은 언젠가 부식되지만… 당신의 마음은 기록해 두겠습니다.
+ui.bond.L93,src/bond.js,시스템,src/bond.js:93,"어머, 저한테 주는 선물인가요? …감동이에요! 소중히 간직할게요♡"
+ui.bond.L94,src/bond.js,시스템,src/bond.js:94,나 주는 거야? 고마워!
+ui.bond.L95,src/bond.js,시스템,src/bond.js:95,"어머, 나한테 주는 거야? 고마워."
+ui.bond.L96,src/bond.js,시스템,src/bond.js:96,"나한테 주는 거야? 헤헤, 달콤한 맛이 나니까 합격!"
+ui.bond.L97,src/bond.js,시스템,src/bond.js:97,"공짜로 받는 성격은 아니니까, 다음 전투에서 적 모가지로 열 배는 갚아주마!"
+ui.bond.L98,src/bond.js,시스템,src/bond.js:98,네가 주는 거라면 돌멩이 하나라도 기꺼이 받아주지!
+ui.bond.L99,src/bond.js,시스템,src/bond.js:99,선물이요…? 오늘 기도에는 감사 한 줄을 더 적어야겠어요.
+ui.bond.L100,src/bond.js,시스템,src/bond.js:100,"흥, 인간 주제에 기특하구나. …받아 두마."
+ui.bond.L101,src/bond.js,시스템,src/bond.js:101,주인님이 주신 선물…! 얼리지 않게 조심조심 둘게요!
+ui.bond.L102,src/bond.js,시스템,src/bond.js:102,"제 생각 하며 고른 거죠? 후훗, 기특해서 받아 줄게요!"
+ui.bond.L103,src/bond.js,시스템,src/bond.js:103,선물이라… 이 순간은 되감지 않고 그대로 둘게.
+ui.bond.L104,src/bond.js,시스템,src/bond.js:104,고마워. 챙겨 오면서 내 생각 했을 테니 그걸로 충분해.
+ui.bond.L105,src/bond.js,시스템,src/bond.js:105,짐에게 바치는 것이로군. 갸륵하다. 곁에 두도록 하지.
+ui.bond.L106,src/bond.js,시스템,src/bond.js:106,"나의 친우여, 이 마음 감사히 받겠습니다."
+ui.bond.L107,src/bond.js,시스템,src/bond.js:107,"선물이라니, 작은 기적이 찾아왔네요! 고마워요!"
+ui.bond.L108,src/bond.js,시스템,src/bond.js:108,공물치곤 소박하군. …기각하진 않겠다. 고맙다.
+ui.coach.L9,src/coach.js,시스템,src/coach.js:9,"<div class=""coach-say""><span class=""coach-face""></span><p><b class=""coach-name""></b><span class=""coach-line""></span><button class=""coach-next"" type=""button"" hidden></button></p><button class=""coach-skip"" type=""button"">건너뛰기</button></div>"
+ui.content.L10,src/content.js,시스템,src/content.js:10,커먼
+ui.content.L10.2,src/content.js,시스템,src/content.js:10,잎
+ui.content.L11,src/content.js,시스템,src/content.js:11,레어
+ui.content.L11.2,src/content.js,시스템,src/content.js:11,물결
+ui.content.L12,src/content.js,시스템,src/content.js:12,슈퍼레어
+ui.content.L12.2,src/content.js,시스템,src/content.js:12,별
+ui.content.L13,src/content.js,시스템,src/content.js:13,얼티밋레어
+ui.content.L13.2,src/content.js,시스템,src/content.js:13,왕관
+ui.content.L25,src/content.js,시스템,src/content.js:25,메이드
+ui.content.L47,src/content.js,시스템,src/content.js:47,달빛의 별길
+ui.content.L47.2,src/content.js,시스템,src/content.js:47,별빛 산책
+ui.content.L47.3,src/content.js,시스템,src/content.js:47,달빛 정원
+ui.content.L48,src/content.js,시스템,src/content.js:48,새벽의 별길
+ui.content.L48.2,src/content.js,시스템,src/content.js:48,새벽 정원
+ui.content.L48.3,src/content.js,시스템,src/content.js:48,첫 햇살의 언덕
+ui.content.L89,src/content.js,시스템,src/content.js:89,새벽 정원
+ui.content.L89.2,src/content.js,시스템,src/content.js:89,깨어난 숲의 노래
+ui.content.L89.3,src/content.js,시스템,src/content.js:89,맑은 심연
+ui.content.L89.4,src/content.js,시스템,src/content.js:89,여명의 왕좌
+ui.content.L89.5,src/content.js,시스템,src/content.js:89,벼락 새벽의 첨탑
+ui.content.L89.6,src/content.js,시스템,src/content.js:89,잿불의 성채
+ui.content.L89.7,src/content.js,시스템,src/content.js:89,재창세의 성원
+ui.content.L92,src/content.js,시스템,src/content.js:92,${cycle}번째 별길 · ${BOSSES[boss].name}
+ui.content.L115,src/content.js,시스템,src/content.js:115,쉬움
+ui.content.L116,src/content.js,시스템,src/content.js:116,어려움
+ui.content.L117,src/content.js,시스템,src/content.js:117,심연
+ui.model.L8,src/lab/model.js,시스템,src/lab/model.js:8,감속
+ui.model.L8.2,src/lab/model.js,시스템,src/lab/model.js:8,노출
+ui.model.L8.3,src/lab/model.js,시스템,src/lab/model.js:8,기절
+ui.model.L8.4,src/lab/model.js,시스템,src/lab/model.js:8,빙결
+ui.model.L8.5,src/lab/model.js,시스템,src/lab/model.js:8,성광
+ui.model.L8.6,src/lab/model.js,시스템,src/lab/model.js:8,중독
+ui.model.L8.7,src/lab/model.js,시스템,src/lab/model.js:8,화상
+ui.model.L9,src/lab/model.js,시스템,src/lab/model.js:9,중독
+ui.model.L9.2,src/lab/model.js,시스템,src/lab/model.js:9,화상
+ui.model.L9.3,src/lab/model.js,시스템,src/lab/model.js:9,빙결
+ui.model.L9.4,src/lab/model.js,시스템,src/lab/model.js:9,성광
+ui.model.L10,src/lab/model.js,시스템,src/lab/model.js:10,보조
+ui.model.L10.2,src/lab/model.js,시스템,src/lab/model.js:10,단일
+ui.model.L10.3,src/lab/model.js,시스템,src/lab/model.js:10,범위
+ui.model.L10.4,src/lab/model.js,시스템,src/lab/model.js:10,전체
+ui.model.L61,src/lab/model.js,시스템,src/lab/model.js:61,개인 적중·주기·형태 효과는 실제 엔진에 포함
+ui.library.L6,src/library.js,시스템,src/library.js:6,종이배자리
+ui.library.L6.2,src/library.js,시스템,src/library.js:6,종이배를 날리는 루미
+ui.library.L6.3,src/library.js,시스템,src/library.js:6,"형아! 이 종이배가 닿는 곳까지, 루미가 같이 가 줄게!"
+ui.library.L8,src/library.js,시스템,src/library.js:8,모자자리
+ui.library.L8.2,src/library.js,시스템,src/library.js:8,모자를 든 루미
+ui.library.L8.3,src/library.js,시스템,src/library.js:8,"형아랑 이긴 만큼, 루미 모자에 별이 하나씩 쌓여!"
+ui.library.L10,src/library.js,시스템,src/library.js:10,문자리
+ui.library.L10.2,src/library.js,시스템,src/library.js:10,루미의 외출
+ui.library.L10.3,src/library.js,시스템,src/library.js:10,오늘은 형아랑 서재 밖으로 산책 가는 날이야!
+ui.library.L12,src/library.js,시스템,src/library.js:12,창문자리
+ui.library.L12.2,src/library.js,시스템,src/library.js:12,창가의 루미
+ui.library.L12.3,src/library.js,시스템,src/library.js:12,"형아랑 지나온 별길, 이제 루미가 다 외웠어!"
+ui.library.L14,src/library.js,시스템,src/library.js:14,편지자리
+ui.library.L14.2,src/library.js,시스템,src/library.js:14,루미의 편지
+ui.library.L14.3,src/library.js,시스템,src/library.js:14,형아한테 쓴 편지야. 노을이 지기 전에 읽어 줘!
+ui.library.L16,src/library.js,시스템,src/library.js:16,토끼자리
+ui.library.L16.2,src/library.js,시스템,src/library.js:16,마술사 루미
+ui.library.L16.3,src/library.js,시스템,src/library.js:16,짠! 형아 눈을 빌려서… 별 하나를 꺼내 볼게!
+ui.library.L18,src/library.js,시스템,src/library.js:18,초승달자리
+ui.library.L18.2,src/library.js,시스템,src/library.js:18,달의 루미
+ui.library.L18.3,src/library.js,시스템,src/library.js:18,마지막 별까지 형아랑 같이 켰어. 이건 루미의 제일 소중한 하늘이야!
+ui.memorial-media.L42,src/memorial-media.js,시스템,src/memorial-media.js:42,18B_별똥별소년_쉬어 가고 싶은 핑계.png
+ui.memorial-media.L87,src/memorial-media.js,시스템,src/memorial-media.js:87,06A_눈토끼_멈춰 버린 허브티.png
+ui.memorial-media.L132,src/memorial-media.js,시스템,src/memorial-media.js:132,29A_은토끼_예배 전의 조용한 신호.png
+ui.memorial-media.L177,src/memorial-media.js,시스템,src/memorial-media.js:177,15A_밤토끼_달빛 아래의 빈자리.png
+ui.memorial-media.L222,src/memorial-media.js,시스템,src/memorial-media.js:222,21A_세이렌_노래를 오해받은 날.png
+ui.memorial-media.L267,src/memorial-media.js,시스템,src/memorial-media.js:267,13B_머쉬룸킹_땅에 내려온 은하.png
+ui.memorial-media.L312,src/memorial-media.js,시스템,src/memorial-media.js:312,14A_명탐정_닫힌 서랍의 정답.png
+ui.memorial-media.L357,src/memorial-media.js,시스템,src/memorial-media.js:357,01B_가디언_이사가 끝날 때까지.png
+ui.memorial-media.L402,src/memorial-media.js,시스템,src/memorial-media.js:402,25A_아발란체메이드_긴 실루엣의 은반 퇴근.png
+ui.memorial-media.L447,src/memorial-media.js,시스템,src/memorial-media.js:447,20B_산타_맨 아래에 숨겨 둔 선물.png
+ui.memorial-media.L492,src/memorial-media.js,시스템,src/memorial-media.js:492,08A_레드드래곤_골짜기의 맛있는 냄새.png
+ui.memorial-media.L537,src/memorial-media.js,시스템,src/memorial-media.js:537,46B_퍼펙트아우로라_맨발의 착지.png
+ui.memorial-media.L582,src/memorial-media.js,시스템,src/memorial-media.js:582,41A_폭풍의현자_바람 없는 낮잠.png
+ui.memorial-media.L627,src/memorial-media.js,시스템,src/memorial-media.js:627,44A_화염의현자_읽을 수 있는 이름.png
+ui.memorial-media.L672,src/memorial-media.js,시스템,src/memorial-media.js:672,번개의현자수정.png
+ui.memorial-media.L717,src/memorial-media.js,시스템,src/memorial-media.js:717,22B_시간의마술사_다시 움직이는 새벽.png
+ui.memorial-media.L762,src/memorial-media.js,시스템,src/memorial-media.js:762,26A_에인션트드래곤_바위 아래 다시 흐르는 샘.png
+ui.memorial-media.L807,src/memorial-media.js,시스템,src/memorial-media.js:807,40A_팬텀_다섯 번째 문 앞의 허세.png
+ui.memorial-media.L852,src/memorial-media.js,시스템,src/memorial-media.js:852,35B_지크_돌아올 왕국을 지키는 약속.png
+ui.memorial-media.L897,src/memorial-media.js,시스템,src/memorial-media.js:897,10B_루나_부채 뒤의 고백.png
+ui.memorial-media.L942,src/memorial-media.js,시스템,src/memorial-media.js:942,32B_자스민_머리끈으로 완성한 초상.png
+ui.memorial-media.L987,src/memorial-media.js,시스템,src/memorial-media.js:987,28B_여왕_옥좌에 남겨 둔 증거.png
+ui.memorial-media.L1032,src/memorial-media.js,시스템,src/memorial-media.js:1032,11B_루미_대현자가 그리는 밤.png
+ui.memorial-media.L1077,src/memorial-media.js,시스템,src/memorial-media.js:1077,37B_체리프린스_왕자의 짐을 내려놓다.png
+ui.memorial-media.L1122,src/memorial-media.js,시스템,src/memorial-media.js:1122,23B_시간의지배자_홍차를 위한 일초.png
+ui.memorial-media.L1167,src/memorial-media.js,시스템,src/memorial-media.js:1167,30A_은하고래_밤하늘을 건드리다.png
+ui.memorial-media.L1212,src/memorial-media.js,시스템,src/memorial-media.js:1212,07A_둠_거두어들인 손.png
+ui.memorial-media.L1257,src/memorial-media.js,시스템,src/memorial-media.js:1257,24B_신데렐라_구두_미세수정.png
+ui.memorial-media.L1302,src/memorial-media.js,시스템,src/memorial-media.js:1302,42B_하모니어스_우정이라는 새 이름.png
+ui.memorial-media.L1347,src/memorial-media.js,시스템,src/memorial-media.js:1347,45B_혹한의마녀_온기를 놓지 않는 여왕.png
+ui.memorial-media.L1392,src/memorial-media.js,시스템,src/memorial-media.js:1392,베히모스.png
+ui.memorial-media.L1445,src/memorial-media.js,시스템,src/memorial-media.js:1445,04B_토피애플_금단의 푸른 사과를 권하며.png
+ui.memorial-media.L1498,src/memorial-media.js,시스템,src/memorial-media.js:1498,"07B_언더독_보스, 이제 땡땡이 치자.png"
+ui.memorial-media.L1551,src/memorial-media.js,시스템,src/memorial-media.js:1551,조커.png
+ui.memorial-media.L1604,src/memorial-media.js,시스템,src/memorial-media.js:1604,05A_해바라기_맨발로 남겨 둔 햇살 1.png
+ui.memorial-media.L1657,src/memorial-media.js,시스템,src/memorial-media.js:1657,04A_앤트로피_지우는 존재가 남긴 기록.png
+ui.memorial-media.L1710,src/memorial-media.js,시스템,src/memorial-media.js:1710,큐어마스터.png
+ui.memorial-media.L1808,src/memorial-media.js,시스템,src/memorial-media.js:1808,03B_베놈_처음으로 놓고 싶지 않은 손.png
+ui.new-companions.L5,src/new-companions.js,시스템,src/new-companions.js:5,미라클라바
+ui.new-companions.L5.2,src/new-companions.js,시스템,src/new-companions.js:5,필살기 사용 시 미라클윙 또는 어비스윙으로 우화합니다. 합성 시 미라클코쿤이 됩니다.
+ui.new-companions.L6,src/new-companions.js,시스템,src/new-companions.js:6,미라클코쿤
+ui.new-companions.L6.2,src/new-companions.js,시스템,src/new-companions.js:6,자기 칸 주변(반경 230)의 적을 공격합니다. 필살기 사용 시 미라클윙 또는 어비스윙으로 우화합니다.
+ui.new-companions.L7,src/new-companions.js,시스템,src/new-companions.js:7,미라클윙
+ui.new-companions.L7.2,src/new-companions.js,시스템,src/new-companions.js:7,상하좌우 동료의 치명타 확률이 +20%p 증가합니다. 합성 시 미라클코쿤이 됩니다.
+ui.new-companions.L8,src/new-companions.js,시스템,src/new-companions.js:8,어비스윙
+ui.new-companions.L8.2,src/new-companions.js,시스템,src/new-companions.js:8,기본 공격 시 적을 2초간 25% 감속시키고 8초간 중독 1중첩을 부여합니다. 합성 시 미라클코쿤이 됩니다.
+ui.new-companions.L11,src/new-companions.js,시스템,src/new-companions.js:11,골드드래곤
+ui.new-companions.L11.2,src/new-companions.js,시스템,src/new-companions.js:11,용의 둥지의 금빛 군주
+ui.new-companions.L11.3,src/new-companions.js,시스템,src/new-companions.js:11,초반 화력
+ui.new-companions.L11.4,src/new-companions.js,시스템,src/new-companions.js:11,기본 공격이 자기 행과 열 전체를 십자로 관통합니다. 매 웨이브 시작 후 10초간 공격력이 100% 증가합니다.
+ui.new-companions.L11.5,src/new-companions.js,시스템,src/new-companions.js:11,얼티밋브레스
+ui.new-companions.L11.6,src/new-companions.js,시스템,src/new-companions.js:11,5초간 힘을 모은 뒤 적이 가장 밀집한 반경 180 범위에 공격력 22배(웨이브 시작 후 5초 안에 쓰면 44배) 피해를 줍니다. 힘을 모으는 동안에는 기본 공격을 하지 않습니다.
+ui.new-companions.L12,src/new-companions.js,시스템,src/new-companions.js:12,마왕
+ui.new-companions.L12.2,src/new-companions.js,시스템,src/new-companions.js:12,검은 안개 숲의 주인
+ui.new-companions.L12.3,src/new-companions.js,시스템,src/new-companions.js:12,디버프 연계
+ui.new-companions.L12.4,src/new-companions.js,시스템,src/new-companions.js:12,"기본 공격이 일직선으로 관통하며, 치명타 피해가 +50%p(기본 150% → 200%) 증가합니다."
+ui.new-companions.L12.5,src/new-companions.js,시스템,src/new-companions.js:12,데스핸드
+ui.new-companions.L12.6,src/new-companions.js,시스템,src/new-companions.js:12,"적이 가장 밀집한 반경 180 범위에 공격력 4배 피해를 줍니다. 대상에게 걸린 디버프(감속·노출·기절·빙결·성광·중독·화상) 1종당 피해가 +4배씩 증가하며, 디버프는 유지됩니다."
+ui.new-companions.L13,src/new-companions.js,시스템,src/new-companions.js:13,아직 펼치지 않은 기적
+ui.new-companions.L13.2,src/new-companions.js,시스템,src/new-companions.js:13,형태 변신
+ui.new-companions.L13.3,src/new-companions.js,시스템,src/new-companions.js:13,기적의우화
+ui.new-companions.L13.4,src/new-companions.js,시스템,src/new-companions.js:13,전장의 모든 미라클라바와 미라클코쿤이 각각 50% 확률로 미라클윙 또는 어비스윙으로 우화합니다. 모든 형태는 서로 합성이 가능하며 합성 결과는 항상 미라클코쿤이 됩니다.
+ui.new-memorial-media.L4,src/new-memorial-media.js,시스템,src/new-memorial-media.js:4,메모리얼.png
+ui.new-memorial-media.L53,src/new-memorial-media.js,시스템,src/new-memorial-media.js:53,01A_마왕_그림자 극장의 군주 토끼.png
+ui.new-memorial-media.L102,src/new-memorial-media.js,시스템,src/new-memorial-media.js:102,02B_미라클라바_꽃을 모아 두는 이유 너에게 건네는 꽃.png
+ui.oath.L12,src/preview/oath.js,시스템,src/preview/oath.js:12,편성
+ui.oath.L12.2,src/preview/oath.js,시스템,src/preview/oath.js:12,운영
+ui.oath.L12.3,src/preview/oath.js,시스템,src/preview/oath.js:12,배치
+ui.oath.L12.4,src/preview/oath.js,시스템,src/preview/oath.js:12,압박
+ui.oath.L18,src/preview/oath.js,시스템,src/preview/oath.js:18,낮은 별의 맹세
+ui.oath.L18.2,src/preview/oath.js,시스템,src/preview/oath.js:18,C·R 동료만 편성할 수 있습니다.
+ui.oath.L19,src/preview/oath.js,시스템,src/preview/oath.js:19,곧은 길 봉인
+ui.oath.L19.2,src/preview/oath.js,시스템,src/preview/oath.js:19,공격 타입이 관통인 동료는 편성할 수 없습니다.
+ui.oath.L20,src/preview/oath.js,시스템,src/preview/oath.js:20,달토끼 원정대
+ui.oath.L20.2,src/preview/oath.js,시스템,src/preview/oath.js:20,은토끼·눈토끼·밤토끼를 모두 편성해야 합니다.
+ui.oath.L21,src/preview/oath.js,시스템,src/preview/oath.js:21,서로 다른 궤도
+ui.oath.L21.2,src/preview/oath.js,시스템,src/preview/oath.js:21,공격 타입(단일·범위·주변·관통·십자·연쇄·장판)이 4종 이상 섞여야 합니다.
+ui.oath.L22,src/preview/oath.js,시스템,src/preview/oath.js:22,왕관 없는 원정
+ui.oath.L22.2,src/preview/oath.js,시스템,src/preview/oath.js:22,UR 동료를 편성할 수 없습니다.
+ui.oath.L23,src/preview/oath.js,시스템,src/preview/oath.js:23,별빛 가뭄
+ui.oath.L23.2,src/preview/oath.js,시스템,src/preview/oath.js:23,"합성해도 별빛을 얻지 못하고, 전투 중 자연 수급이 절반입니다."
+ui.oath.L24,src/preview/oath.js,시스템,src/preview/oath.js:24,수련 금지
+ui.oath.L24.2,src/preview/oath.js,시스템,src/preview/oath.js:24,원정 중에 훈련할 수 없습니다.
+ui.oath.L25,src/preview/oath.js,시스템,src/preview/oath.js:25,짧은 잔광
+ui.oath.L25.2,src/preview/oath.js,시스템,src/preview/oath.js:25,웨이브가 끝날 때 남은 별빛이 30을 넘으면 30이 됩니다.
+ui.oath.L26,src/preview/oath.js,시스템,src/preview/oath.js:26,무거운 별빛
+ui.oath.L26.2,src/preview/oath.js,시스템,src/preview/oath.js:26,모든 필살기의 별빛 비용이 20 늘어납니다.
+ui.oath.L27,src/preview/oath.js,시스템,src/preview/oath.js:27,빈 주머니
+ui.oath.L27.2,src/preview/oath.js,시스템,src/preview/oath.js:27,원정을 시작할 때 골드가 절반입니다.
+ui.oath.L28,src/preview/oath.js,시스템,src/preview/oath.js:28,단 한 번의 응답
+ui.oath.L28.2,src/preview/oath.js,시스템,src/preview/oath.js:28,동료마다 필살기를 웨이브당 한 번만 쓸 수 있습니다.
+ui.oath.L29,src/preview/oath.js,시스템,src/preview/oath.js:29,낮은 천장
+ui.oath.L29.2,src/preview/oath.js,시스템,src/preview/oath.js:29,동료는 3성까지만 오릅니다.
+ui.oath.L30,src/preview/oath.js,시스템,src/preview/oath.js:30,흩어진 별자리
+ui.oath.L30.2,src/preview/oath.js,시스템,src/preview/oath.js:30,배치 오라(에인션트드래곤·세이렌·하모니어스)의 효과가 절반입니다.
+ui.oath.L31,src/preview/oath.js,시스템,src/preview/oath.js:31,닫힌 십자로
+ui.oath.L31.2,src/preview/oath.js,시스템,src/preview/oath.js:31,전장 한가운데를 가로지르는 가로·세로 줄 9칸을 쓸 수 없습니다.
+ui.oath.L32,src/preview/oath.js,시스템,src/preview/oath.js:32,굳은 발걸음
+ui.oath.L32.2,src/preview/oath.js,시스템,src/preview/oath.js:32,전투 중 자리를 옮기면 8초 동안 다시 옮길 수 없습니다. 합성은 할 수 있습니다.
+ui.oath.L33,src/preview/oath.js,시스템,src/preview/oath.js:33,단단한 밤
+ui.oath.L33.2,src/preview/oath.js,시스템,src/preview/oath.js:33,적 체력 +25%
+ui.oath.L34,src/preview/oath.js,시스템,src/preview/oath.js:34,더 단단한 밤
+ui.oath.L34.2,src/preview/oath.js,시스템,src/preview/oath.js:34,적 체력 +50%
+ui.oath.L35,src/preview/oath.js,시스템,src/preview/oath.js:35,서두르는 발걸음
+ui.oath.L35.2,src/preview/oath.js,시스템,src/preview/oath.js:35,적 이동 속도 +15%
+ui.oath.L36,src/preview/oath.js,시스템,src/preview/oath.js:36,깨어난 군주
+ui.oath.L36.2,src/preview/oath.js,시스템,src/preview/oath.js:36,보스 체력 +50%. 보스 패턴 대기 시간이 30% 줄어듭니다.
+ui.oath.L37,src/preview/oath.js,시스템,src/preview/oath.js:37,유리 코어
+ui.oath.L37.2,src/preview/oath.js,시스템,src/preview/oath.js:37,코어 생명력이 10입니다.
+ui.oath.L47,src/preview/oath.js,시스템,src/preview/oath.js:47,서약을 확인하세요.
+ui.oath.L51,src/preview/oath.js,시스템,src/preview/oath.js:51,알 수 없는 서약입니다.
+ui.oath.L52,src/preview/oath.js,시스템,src/preview/oath.js:52,같은 서약을 두 번 걸 수 없습니다.
+ui.oath.L54,src/preview/oath.js,시스템,src/preview/oath.js:54,${prev}과 ${o.name}은 함께 걸 수 없습니다.
+ui.oath.L63,src/preview/oath.js,시스템,src/preview/oath.js:63,낮은 별의 맹세: C·R 동료만 편성할 수 있습니다.
+ui.oath.L64,src/preview/oath.js,시스템,src/preview/oath.js:64,왕관 없는 원정: UR 동료를 편성할 수 없습니다.
+ui.oath.L65,src/preview/oath.js,시스템,src/preview/oath.js:65,곧은 길 봉인: 공격 타입이 관통인 동료는 편성할 수 없습니다.
+ui.oath.L66,src/preview/oath.js,시스템,src/preview/oath.js:66,서로 다른 궤도: 공격 타입이 4종 이상 섞여야 합니다.
+ui.oath.L67,src/preview/oath.js,시스템,src/preview/oath.js:67,달토끼 원정대: 은토끼·눈토끼·밤토끼를 모두 편성해야 합니다.
+ui.requests-data.L13,src/preview/requests-data.js,시스템,src/preview/requests-data.js:13,형아와 특급 배달
+ui.requests-data.L13.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:13,별똥별소년을 편성해 원정 1번 클리어
+ui.requests-data.L14,src/preview/requests-data.js,시스템,src/preview/requests-data.js:14,띵동! 수취인 형아 맞지? 오늘 특급 배송품은… 바로 나야!
+ui.requests-data.L14.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:14,배낭 끈도 단단히 조여 맸어. 오늘은 형아 옆에 딱 붙어서 달릴래!
+ui.requests-data.L14.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:14,출발 신호만 내려 줘! 길은 내가 제일 먼저 뚫어 놓을게!
+ui.requests-data.L15,src/preview/requests-data.js,시스템,src/preview/requests-data.js:15,야호-! 사고 없이 왕복 완료! 오늘 배달도 백 점 만점이지?
+ui.requests-data.L15.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:15,신나서 앞서 뛰다가도 뒤돌아보면 형아가 늘 거기 있어서 든든했어. 헤헤.
+ui.requests-data.L15.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:15,"자, 배달 완료 기념 별사탕이야! 주머니 속에서 안 깨지게 꼭 쥐고 왔어!"
+ui.requests-data.L16,src/preview/requests-data.js,시스템,src/preview/requests-data.js:16,소원을 싣고 슝
+ui.requests-data.L16.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:16,소원을 담은 별 2번 사용
+ui.requests-data.L17,src/preview/requests-data.js,시스템,src/preview/requests-data.js:17,"형아, 가방 안에 모아 둔 별가루가 간질간질해서 자꾸 튀어나오려 해!"
+ui.requests-data.L17.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:17,하늘에서 제일 긴 유성 꼬리를 그려 볼 테니까 눈 깜빡하면 안 돼?
+ui.requests-data.L17.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:17,제일 밝게 반짝이는 순간에 형아 쪽으로 손 흔들게!
+ui.requests-data.L18,src/preview/requests-data.js,시스템,src/preview/requests-data.js:18,"봤지, 형아?! 슈우웅 날아갈 때 바람 소리까지 반짝거렸어!"
+ui.requests-data.L18.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:18,달리는 중에도 형아가 고개 들고 나 찾아 주는 거 다 보였거든. 헤헤.
+ui.requests-data.L18.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:18,입가심으로 하나 받아! 아까 그 유성 꼬리만큼 달콤할걸?
+ui.requests-data.L19,src/preview/requests-data.js,시스템,src/preview/requests-data.js:19,별자리 배달 친구
+ui.requests-data.L19.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:19,별똥별소년·루미를 함께 편성해 원정 1번 클리어
+ui.requests-data.L20,src/preview/requests-data.js,시스템,src/preview/requests-data.js:20,"루미가 밤하늘에 점 찍어 두면, 내가 그 사이를 빛으로 쫙 이어 버릴래!"
+ui.requests-data.L20.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:20,"느릿느릿 꿈꾸는 애랑 제일 빠른 배달부 조합이라니, 엄청 신기하지?"
+ui.requests-data.L20.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:20,형아는 우리 둘이 길 안 잃게 정원 불만 환하게 켜 두고 봐 줘!
+ui.requests-data.L21,src/preview/requests-data.js,시스템,src/preview/requests-data.js:21,루미가 하늘 보며 꾸벅 졸 뻔해서 내가 손잡고 같이 뛰었어!
+ui.requests-data.L21.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:21,그래도 착륙 지점은 안 헷갈리더라. 형아 있는 곳이 제일 환하니까!
+ui.requests-data.L21.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:21,오늘 완주 기념 별사탕이야! 루미 몫이랑 형아 몫까지 사이좋게 나눠 먹자!
+ui.requests-data.L22,src/preview/requests-data.js,시스템,src/preview/requests-data.js:22,따뜻한 찻잔
+ui.requests-data.L22.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:22,눈토끼를 편성해 원정 1번 클리어
+ui.requests-data.L23,src/preview/requests-data.js,시스템,src/preview/requests-data.js:23,"손님, 외출 준비 중이시군요! 혹시 저도 반걸음 뒤에서 모셔도 될까요?"
+ui.requests-data.L23.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:23,다녀오실 때까지 온기가 남도록 찻주전자에 보온 덮개를 씌워 두었답니다.
+ui.requests-data.L23.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:23,이번엔 발이 꼬이지 않게… 차가 식기 전까지 꼭 모시고 돌아올게요!
+ui.requests-data.L24,src/preview/requests-data.js,시스템,src/preview/requests-data.js:24,"다행이에요, 손님! 주전자에서 김이 아직 모락모락 올라오고 있어요."
+ui.requests-data.L24.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:24,옆에서 보폭을 맞춰 주신 덕분에 오늘은 한 번도 안 미끄러졌네요.
+ui.requests-data.L24.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:24,찻잔 받침 아래에 작은 봉투를 끼워 두었어요. 차 드시면서 천천히 읽어 주세요.
+ui.requests-data.L25,src/preview/requests-data.js,시스템,src/preview/requests-data.js:25,숨결 고르기
+ui.requests-data.L25.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:25,하얀 숨결 2번 사용
+ui.requests-data.L26,src/preview/requests-data.js,시스템,src/preview/requests-data.js:26,"손님, 차가운 바람 속에서도 숨을 길게 내쉬며 손끝을 진정시키는 법을 익히고 싶어요."
+ui.requests-data.L26.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:26,"전장에서도 호흡이 차분해지면, 홍차를 따를 때 찻잔이 달그락거리지 않을 테니까요."
+ui.requests-data.L26.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:26,제 귀가 긴장으로 쫑긋거리는지… 옆에서 조금만 봐 주시겠어요?
+ui.requests-data.L27,src/preview/requests-data.js,시스템,src/preview/requests-data.js:27,후우… 천천히 숨을 고르고 나니 시야가 한결 맑아졌어요!
+ui.requests-data.L27.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:27,"삐익?! 머, 머리 쓰다듬으시면 안 돼요! 귀까지 다 뜨거워지잖아요…!"
+ui.requests-data.L27.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:27,부끄러워서 말로는 다 못 드릴 것 같아… 정갈하게 적어서 접어 왔어요.
+ui.requests-data.L28,src/preview/requests-data.js,시스템,src/preview/requests-data.js:28,함께 걷는 복도
+ui.requests-data.L28.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:28,눈토끼·아발란체메이드를 함께 편성해 원정 1번 클리어
+ui.requests-data.L29,src/preview/requests-data.js,시스템,src/preview/requests-data.js:29,"손님, 오늘은 메이드 선배님과 함께 모시고 나가면 어떨까요?"
+ui.requests-data.L29.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:29,둘 다 덤벙대는 구석은 있지만… 선배님은 빙판길에서만큼은 누구보다 든든한 분이거든요!
+ui.requests-data.L29.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:29,다녀오면 세 사람 몫으로 민트 잎을 넉넉히 띄운 차를 내올게요!
+ui.requests-data.L30,src/preview/requests-data.js,시스템,src/preview/requests-data.js:30,메이드 선배님이 소매 끝을 잡아 주셔서 끝까지 침착할 수 있었어요.
+ui.requests-data.L30.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:30,"두 사람 다 쟁반 안 엎고 돌아온 날이라니, 달력에 동그라미 쳐야겠어요!"
+ui.requests-data.L30.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:30,오늘 함께 웃었던 순간을 잊기 싫어서 페퍼민트 향 나는 종이에 적어 보았어요.
+ui.requests-data.L31,src/preview/requests-data.js,시스템,src/preview/requests-data.js:31,새벽의 첫 발걸음
+ui.requests-data.L31.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:31,은토끼를 편성해 원정 1번 클리어
+ui.requests-data.L32,src/preview/requests-data.js,시스템,src/preview/requests-data.js:32,쉿… 성가대가 깨기 전에 저랑 몰래 새벽 공기 좀 쐬러 가실래요?
+ui.requests-data.L32.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:32,"늘 성당 계단에만 앉아 있었더니, 오늘은 당신 보폭에 맞춰 걷고 싶어졌거든요."
+ui.requests-data.L32.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:32,무사히 다녀오면… 불량 신도님만을 위한 사적인 축복을 내려 드릴게요.
+ui.requests-data.L33,src/preview/requests-data.js,시스템,src/preview/requests-data.js:33,안개가 걷히기 직전에 딱 맞춰 돌아왔네요. 아무에게도 안 들켰어요.
+ui.requests-data.L33.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:33,약속했던 새벽의 첫 축복이에요. …조금 가깝나요? 원래 귓가에 속삭여 주는 법이거든요.
+ui.requests-data.L33.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:33,제단에 올릴 꽃 중에 이슬 머금은 고운 송이들만 몰래 챙겨 두었어요. 비밀이에요.
+ui.requests-data.L34,src/preview/requests-data.js,시스템,src/preview/requests-data.js:34,빛을 잇는 기도
+ui.requests-data.L34.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:34,은빛 행진 2번 사용
+ui.requests-data.L35,src/preview/requests-data.js,시스템,src/preview/requests-data.js:35,제 기도가 성당 밖에서도 따뜻한 빛으로 이어지는지 시험해 보고 싶어요.
+ui.requests-data.L35.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:35,"빛줄기가 뻗어 나갈 때, 누구 어깨를 가장 먼저 감싸는지 유심히 봐 주실래요?"
+ui.requests-data.L35.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:35,"후후, 수도사가 편애를 하면 안 되는데… 당신이 계시면 자신은 없네요."
+ui.requests-data.L36,src/preview/requests-data.js,시스템,src/preview/requests-data.js:36,눈치채셨나요? 빛이 유독 당신 곁에 오래 머무르던데요.
+ui.requests-data.L36.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:36,기도할 때마다 당신 얼굴이 아른거려서 큰일이에요. 회개는 내일로 미뤄야겠네요.
+ui.requests-data.L36.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:36,향이 은은하게 남는 꽃이에요. 당신 방 창가에 두면 새벽마다 제 생각이 날걸요?
+ui.requests-data.L37,src/preview/requests-data.js,시스템,src/preview/requests-data.js:37,달 아래 두 기도
+ui.requests-data.L37.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:37,은토끼·밤토끼를 함께 편성해 원정 1번 클리어
+ui.requests-data.L38,src/preview/requests-data.js,시스템,src/preview/requests-data.js:38,저기 기둥 그림자 뒤에 밤토끼가 아까부터 당신 옷자락만 보고 있네요.
+ui.requests-data.L38.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:38,"혼자 두면 밤새 발 시릴 텐데, 모른 척 셋이서 달 구경이나 나가지 않으실래요?"
+ui.requests-data.L38.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:38,소란스러운 축복보다 고요한 달빛이 어울리는 밤이니까요.
+ui.requests-data.L39,src/preview/requests-data.js,시스템,src/preview/requests-data.js:39,"밤토끼가 당신 소매를 놓지 않던데요. 후후, 덕분에 나란히 걸을 수 있어서 좋았어요."
+ui.requests-data.L39.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:39,달 아래서 무슨 기도를 올렸는지는 비밀이에요. 맞히시면 상을 드릴지도요?
+ui.requests-data.L39.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:39,달빛을 받아 유독 하얗게 핀 꽃송이들이에요. 오늘 밤은 당신 머리맡에 두세요.
+ui.requests-data.L40,src/preview/requests-data.js,시스템,src/preview/requests-data.js:40,한밤의 산책
+ui.requests-data.L40.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:40,밤토끼를 편성해 원정 1번 클리어
+ui.requests-data.L41,src/preview/requests-data.js,시스템,src/preview/requests-data.js:41,…자?
+ui.requests-data.L41.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:41,"아, 아니구나. …있잖아. 오늘 밤에 나가자. 밖에."
+ui.requests-data.L41.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:41,"별이 제일 잘 보이는 데까지. …밤길 혼자 걷는 건 싫으니까, 너도 같이 가."
+ui.requests-data.L42,src/preview/requests-data.js,시스템,src/preview/requests-data.js:42,…돌아왔다. 둘 다.
+ui.requests-data.L42.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:42,"밤길은 원래 무서운 건데, 오늘은 하나도 안 무서웠어."
+ui.requests-data.L42.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:42,이거. …너 잠든 동안 구석에서 몰래 적어 둔 거야. 나 없을 때만 펼쳐 봐.
+ui.requests-data.L43,src/preview/requests-data.js,시스템,src/preview/requests-data.js:43,달그림자 연습
+ui.requests-data.L43.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:43,달그림자 도약 3번 사용
+ui.requests-data.L44,src/preview/requests-data.js,시스템,src/preview/requests-data.js:44,"나, 요즘 밤마다 그림자 밟고 높이 뛰는 연습해."
+ui.requests-data.L44.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:44,저 위까지 단숨에 솟구치면… 어디에 있든 네가 한눈에 보이거든.
+ui.requests-data.L44.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:44,내가 공중에 뜰 때마다 올려다봐 줘. …한순간도 딴 데 보면 안 돼.
+ui.requests-data.L45,src/preview/requests-data.js,시스템,src/preview/requests-data.js:45,봤지? 제일 높이 떴을 때 나랑 눈 마주쳤지?
+ui.requests-data.L45.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:45,…응. 네가 밑에서 기다려 주면 내려오는 길이 안 깜깜해.
+ui.requests-data.L45.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:45,"상 줘. …아니, 꼬깃꼬깃하지만 이거 먼저 받고. 내 머리도 쓰다듬어 줘."
+ui.requests-data.L46,src/preview/requests-data.js,시스템,src/preview/requests-data.js:46,토끼 셋의 달맞이
+ui.requests-data.L46.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:46,눈토끼·은토끼가 전장에 있을 때 달그림자 도약 사용
+ui.requests-data.L47,src/preview/requests-data.js,시스템,src/preview/requests-data.js:47,눈토끼랑 은토끼가 오늘 밤에 달맞이 간대.
+ui.requests-data.L47.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:47,셋이 모이면 귀가 좀 간지럽긴 한데… 달빛 아래 그림자가 겹치면 이상하게 발걸음도 가벼워져.
+ui.requests-data.L47.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:47,…싫은 거 아니야. 네가 내 옆자리에만 딱 붙어 있으면 같이 갈게.
+ui.requests-data.L48,src/preview/requests-data.js,시스템,src/preview/requests-data.js:48,달 진짜 컸지. 셋이 서 있으니까 그림자도 안 춥더라.
+ui.requests-data.L48.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:48,"은토끼가 기도하고, 눈토끼가 찻잔 엎을 동안… 난 계속 네 소매 끝만 잡고 있었어."
+ui.requests-data.L48.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:48,다음 보름에도 이러고 있자. 약속. …못 잊게 종이에도 적어 놨으니까 챙겨 둬.
+ui.requests-data.L49,src/preview/requests-data.js,시스템,src/preview/requests-data.js:49,파도 앞의 첫 노래
+ui.requests-data.L49.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:49,세이렌을 편성해 원정 1번 클리어
+ui.requests-data.L50,src/preview/requests-data.js,시스템,src/preview/requests-data.js:50,"저기, 당신! 오늘 출항 명단에 저도 끼워 주시면 안 돼요?"
+ui.requests-data.L50.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:50,"배를 암초로 유인하는 무서운 노래 절대 아니거든요! 기운 나는 행진곡만 부를게요, 라-♪"
+ui.requests-data.L50.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:50,대신 당신은 맨 앞자리에서 들어 주셔야 해요!
+ui.requests-data.L51,src/preview/requests-data.js,시스템,src/preview/requests-data.js:51,"봤죠, 봤죠?! 아무도 도망 안 가고 끝까지 무사히 다녀왔어요!"
+ui.requests-data.L51.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:51,당신이 박자에 맞춰 고개 끄덕여 주니까 고음이 평소보다 훨씬 맑게 올라갔지 뭐예요.
+ui.requests-data.L51.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:51,"목 달래려고 챙겨 둔 달콤한 건데, 제일 반짝이는 색으로 골라 드릴게요!"
+ui.requests-data.L52,src/preview/requests-data.js,시스템,src/preview/requests-data.js:52,함께 울리는 아리아
+ui.requests-data.L52.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:52,공명의 아리아 2번 사용
+ui.requests-data.L53,src/preview/requests-data.js,시스템,src/preview/requests-data.js:53,밤새 파도 소리에 맞춰 새 화음을 다듬어 봤어요!
+ui.requests-data.L53.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:53,"혼자 부르면 바닷바람에 흩어지지만, 동료들 숨결에 맞추면 든든한 물결이 되거든요."
+ui.requests-data.L53.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:53,"클라이맥스 부를 때 당신 쪽을 볼 테니까, 꼭 눈 마주쳐 주세요. 라-♪"
+ui.requests-data.L54,src/preview/requests-data.js,시스템,src/preview/requests-data.js:54,들으셨어요? 제 목소리가 퍼질 때마다 다들 발걸음이 가벼워졌어요!
+ui.requests-data.L54.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:54,당신이 첫 박을 잡아 줘서 한 음도 안 흔들렸답니다. 에헤헤.
+ui.requests-data.L54.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:54,앙코르 박수 보내 주신 답례예요! 두 손에 소복하게 담아 왔으니 하나씩 녹여 먹어요!
+ui.requests-data.L55,src/preview/requests-data.js,시스템,src/preview/requests-data.js:55,화음 맞추기
+ui.requests-data.L55.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:55,세이렌·하모니어스를 함께 편성해 원정 1번 클리어
+ui.requests-data.L56,src/preview/requests-data.js,시스템,src/preview/requests-data.js:56,하모니어스 님 지휘에 제 고음을 얹으면 어떤 디저트 맛이 날까요?
+ui.requests-data.L56.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:56,혹시 제가 너무 크게 불러서 크림이 무너지면 어쩌죠… 당신이 옆에서 수신호 주세요!
+ui.requests-data.L56.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:56,둘의 화음이 딱 맞으면 끝난 뒤에 특제 간식도 나눠 주신대요!
+ui.requests-data.L57,src/preview/requests-data.js,시스템,src/preview/requests-data.js:57,"세상에, 방금 화음 들으셨어요?! 탄산수처럼 톡톡 튀는데 엄청 포근했어요, 라-♪"
+ui.requests-data.L57.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:57,겁먹는 사람 하나 없이 다 같이 흥얼거려 줘서… 코끝이 살짝 찡했지 뭐예요.
+ui.requests-data.L57.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:57,오늘 공연의 일등석 관객은 당신이었으니까요! 제일 달콤한 몫은 당신 거예요!
+ui.requests-data.L58,src/preview/requests-data.js,시스템,src/preview/requests-data.js:58,왕의 조용한 외출
+ui.requests-data.L58.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:58,머쉬룸킹을 편성해 원정 1번 클리어
+ui.requests-data.L59,src/preview/requests-data.js,시스템,src/preview/requests-data.js:59,"인간, 채비해라. 잠깐 내 뒤를 따를 영광을 주마."
+ui.requests-data.L59.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:59,숲 바깥의 소란이 이끼 경계까지 번졌는지 직접 시찰하려는 참이다.
+ui.requests-data.L59.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:59,"흥, 밤길이 심심해서가 아니다. 네 발소리가 어린 버섯들을 안 깨우길래 부른 게야."
+ui.requests-data.L60,src/preview/requests-data.js,시스템,src/preview/requests-data.js:60,다녀왔군. 그루터기 아래 어린것들도 모두 평안하다.
+ui.requests-data.L60.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:60,네가 숨소리를 낮추어 걸어 준 덕에 포자 하나 놀라지 않았다. 제법이구나.
+ui.requests-data.L60.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:60,빈손으로 돌려보내면 숲의 왕이 체면이 안 서지. 꽃잎의 이슬 마르기 전에 가져가거라.
+ui.requests-data.L61,src/preview/requests-data.js,시스템,src/preview/requests-data.js:61,왕관 아래 포자
+ui.requests-data.L61.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:61,스포어미스트 2번 사용
+ui.requests-data.L62,src/preview/requests-data.js,시스템,src/preview/requests-data.js:62,작은 갓 아래 숨은 안개라고 얕보는 어리석은 놈들이 아직도 있더군.
+ui.requests-data.L62.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:62,푸른 포자가 밤공기를 어떻게 잠재우는지 똑똑히 보여 줄 참이다.
+ui.requests-data.L62.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:62,겁먹고 뒷걸음질 치지 마라. 내 신하 자리에 선 네 옷깃만은 피해 가게 해 주마.
+ui.requests-data.L63,src/preview/requests-data.js,시스템,src/preview/requests-data.js:63,보았느냐. 소리 없이 내려앉아도 숲의 주인이 누구인지는 단번에 새겨지는 법이다.
+ui.requests-data.L63.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:63,"흥, 그리 눈을 둥그렇게 뜨고 내려다보지 마라! 원래 왕이란 이리 대단한 존재니라."
+ui.requests-data.L63.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:63,포자 가루 대신 향기 나는 걸로 묶어 왔다. 네 방 창가에 꽂아 두거라.
+ui.requests-data.L64,src/preview/requests-data.js,시스템,src/preview/requests-data.js:64,작은 것들의 길
+ui.requests-data.L64.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:64,머쉬룸킹·가디언을 함께 편성해 원정 1번 클리어
+ui.requests-data.L65,src/preview/requests-data.js,시스템,src/preview/requests-data.js:65,가디언이라 부르는 아이 말이다. 바위를 드는 괴력으로 개미 행렬을 비켜 걷는다지.
+ui.requests-data.L65.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:65,"인간, 이번 행차엔 그 아이도 함께 불러 보거라."
+ui.requests-data.L65.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:65,내 숲의 여린 균사들을 믿고 맡길 만한 발걸음인지 왕이 직접 보아 두겠다.
+ui.requests-data.L66,src/preview/requests-data.js,시스템,src/preview/requests-data.js:66,덩치와 달리 발끝이 봄비처럼 조심스럽더군. 아주 마음에 들었다.
+ui.requests-data.L66.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:66,소란스러운 바깥세상에도 저리 순한 녀석과 너 같은 인간이 있긴 하구나.
+ui.requests-data.L66.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:66,오늘 우리가 지킨 그늘에서 피어난 것들이다. 그루터기 옆에 두든 네가 갖든 해라.
+ui.requests-data.L67,src/preview/requests-data.js,시스템,src/preview/requests-data.js:67,의뢰인의 발자국
+ui.requests-data.L67.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:67,명탐정을 편성해 원정 1번 클리어
+ui.requests-data.L68,src/preview/requests-data.js,시스템,src/preview/requests-data.js:68,"의뢰인 씨, 소매 매듭이 평소보다 단단하군요. 외출 준비를 마치셨다는 뜻이죠."
+ui.requests-data.L68.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:68,이번 현장에는 저도 동행하겠습니다. 훌륭한 조사는 두 사람의 발자국에서 시작되니까요.
+ui.requests-data.L68.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:68,무사히 다녀와서 홍차 한 잔을 사이에 두고 오늘 본 단서들을 맞춰 보시겠습니까?
+ui.requests-data.L69,src/preview/requests-data.js,시스템,src/preview/requests-data.js:69,구두 끝에 나란히 묻은 흙먼지. 완벽한 동행이자 무사 귀환의 증거군요.
+ui.requests-data.L69.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:69,의뢰인 씨께서 시선을 두신 방향을 놓쳤다면 결정적인 흔적을 지나칠 뻔했습니다.
+ui.requests-data.L69.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:69,봉투 안의 내용은 추리하지 마시고 직접 개봉해 주시죠. 사적인 인사니까요.
+ui.requests-data.L70,src/preview/requests-data.js,시스템,src/preview/requests-data.js:70,빛 아래의 추리
+ui.requests-data.L70.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:70,완벽한 추리 2번 사용
+ui.requests-data.L71,src/preview/requests-data.js,시스템,src/preview/requests-data.js:71,전장이 아무리 소란스러워도 허점은 반드시 한 줄기 선으로 이어지기 마련입니다.
+ui.requests-data.L71.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:71,제가 돋보기로 결정적인 빈틈을 짚어 내는 순간을 곁에서 지켜봐 주시겠습니까?
+ui.requests-data.L71.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:71,그 순간 의뢰인 씨의 눈동자가 어떻게 흔들리는지도… 개인적으로 관찰해 두고 싶군요.
+ui.requests-data.L72,src/preview/requests-data.js,시스템,src/preview/requests-data.js:72,"크흠, 적의 빈틈은 꿰뚫었지만… 의뢰인 씨의 미소는 계산보다 반 박자 빨랐군요."
+ui.requests-data.L72.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:72,어떤 감상을 품으셨는지는 안 맞히겠습니다. 직접 듣는 편이 훨씬 좋으니까요.
+ui.requests-data.L72.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:72,사건 기록지가 아닙니다. 오직 한 분의 의뢰인께만 제출하는 짧은 서신이지요.
+ui.requests-data.L73,src/preview/requests-data.js,시스템,src/preview/requests-data.js:73,사건의 배후
+ui.requests-data.L73.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:73,명탐정을 편성해 보스 1체 격파
+ui.requests-data.L74,src/preview/requests-data.js,시스템,src/preview/requests-data.js:74,"최근 정원 외곽을 어지럽힌 흔적들, 보폭과 무게중심을 보니 배후는 하나입니다."
+ui.requests-data.L74.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:74,거물급 용의자를 마주할 시간입니다. 현장 검증의 파트너가 되어 주시겠습니까?
+ui.requests-data.L74.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:74,가설은 이미 입증되었습니다. 남은 건 우아하게 막을 내리는 일뿐이지요.
+ui.requests-data.L75,src/preview/requests-data.js,시스템,src/preview/requests-data.js:75,"배후 검거 완료, 사건 종결입니다. 등 뒤를 맡아 주셔서 코트도 안 구겨졌군요."
+ui.requests-data.L75.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:75,수수께끼가 풀린 뒤에도 곁에 남는 온기라니… 탐정에게 꽤 사치스러운 보수입니다.
+ui.requests-data.L75.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:75,이번에는 책상 서랍에 숨기지 않고 바로 건네겠습니다. 기꺼이 받아 주시지요.
+ui.requests-data.L76,src/preview/requests-data.js,시스템,src/preview/requests-data.js:76,여행자의 발밑
+ui.requests-data.L76.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:76,가디언을 편성해 원정 1번 클리어
+ui.requests-data.L77,src/preview/requests-data.js,시스템,src/preview/requests-data.js:77,"우웅… 여행자, 오늘도 정원 밖으로 걸어 나가?"
+ui.requests-data.L77.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:77,나도 데려가 줘. 앞에서 뾰족한 돌멩이도 치우고 토란잎 그늘도 만들어 줄게.
+ui.requests-data.L77.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:77,발밑은 같이 살피면서 걷자. 풀숲 사이로 작은 친구들이 이사 가는 중이거든.
+ui.requests-data.L78,src/preview/requests-data.js,시스템,src/preview/requests-data.js:78,"여행자, 우리 둘 다 긁힌 데 하나 없이 잘 다녀왔어!"
+ui.requests-data.L78.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:78,오늘은 길도 편해서 바위를 번쩍 들어 올릴 일도 없었네. 에헤헤.
+ui.requests-data.L78.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:78,주머니에 아껴 둔 달콤한 거야. 걸을 때마다 달그락거려서 발걸음까지 신이 나!
+ui.requests-data.L79,src/preview/requests-data.js,시스템,src/preview/requests-data.js:79,쿵 하고 지키기
+ui.requests-data.L79.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:79,대륙의 맥동 2번 사용
+ui.requests-data.L80,src/preview/requests-data.js,시스템,src/preview/requests-data.js:80,"나쁜 녀석들이 너무 가까이 몰려오면, 내가 땅을 쿵 울려서 물러나게 할게."
+ui.requests-data.L80.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:80,소리가 조금 커도 놀라지 마. 여행자가 서 있는 자리는 안 흔들리게 힘 조절할 거거든.
+ui.requests-data.L80.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:80,우웅… 내가 씩씩하게 길을 지켜 내는지 바로 뒤에서 봐 줘.
+ui.requests-data.L81,src/preview/requests-data.js,시스템,src/preview/requests-data.js:81,"방금 쿵 울린 소리, 귀 안 아팠어? 힘 조절 잘했지?"
+ui.requests-data.L81.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:81,여행자가 내 등 뒤에 딱 서 있으니까 작은 주먹에 힘이 절로 들어갔어.
+ui.requests-data.L81.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:81,내 손바닥에 올리면 아주 작아 보이지만… 입에 넣으면 엄청 달콤해!
+ui.requests-data.L82,src/preview/requests-data.js,시스템,src/preview/requests-data.js:82,길을 막는 큰 녀석
+ui.requests-data.L82.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:82,가디언을 편성해 보스 1체 격파
+ui.requests-data.L83,src/preview/requests-data.js,시스템,src/preview/requests-data.js:83,"여행자, 저기 길 한복판에 산만 한 녀석이 버티고 서 있대."
+ui.requests-data.L83.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:83,개미 친구들이 겁나서 못 지나가잖아. 내가 가서 비켜 달라고 타일러 볼게… 쿵 하고.
+ui.requests-data.L83.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:83,내 뒤에 숨어 있어. 이번엔 백 년이나 안 걸리고 금방 끝내고 올게!
+ui.requests-data.L84,src/preview/requests-data.js,시스템,src/preview/requests-data.js:84,길이 활짝 열렸어! 개미 친구들도 다시 줄 맞춰서 총총 지나간다.
+ui.requests-data.L84.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:84,여행자가 기다려 주니까 빨리 돌아오고 싶어서 평소보다 더 힘냈어. 에헤헤.
+ui.requests-data.L84.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:84,토란잎 아래 안 젖게 숨겨 둔 거야. 여행자 몫으로 제일 예쁜 알맹이 골랐어!
+ui.requests-data.L85,src/preview/requests-data.js,시스템,src/preview/requests-data.js:85,조심조심 외출
+ui.requests-data.L85.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:85,아발란체메이드를 편성해 원정 1번 클리어
+ui.requests-data.L86,src/preview/requests-data.js,시스템,src/preview/requests-data.js:86,주인님! 외출하실 거면 저도 수행 메이드로 꼭 데려가 주세요!
+ui.requests-data.L86.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:86,"나가시기 전에 현관 먼지부터… 앗, 손끝에 냉기가 새서 타일이 살짝 얼었네요?!"
+ui.requests-data.L86.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:86,"히이익, 미끄러지시기 전에 제가 먼저 닦아 내고 앞장설게요!"
+ui.requests-data.L87,src/preview/requests-data.js,시스템,src/preview/requests-data.js:87,"주인님, 무사 귀환 완료예요! 오늘은 한 번도 안 넘어지고 잘 모셨죠?"
+ui.requests-data.L87.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:87,돌아오실 현관 계단도 미끄럽지 않게 구석구석 닦아 두었답니다.
+ui.requests-data.L87.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:87,품에 꼭 감싸서 한 송이도 안 얼리고 지켜 온 봄빛이에요. 받아 주세요!
+ui.requests-data.L88,src/preview/requests-data.js,시스템,src/preview/requests-data.js:88,눈사태 연습
+ui.requests-data.L88.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:88,백야의 눈사태 2번 사용
+ui.requests-data.L89,src/preview/requests-data.js,시스템,src/preview/requests-data.js:89,"차를 따를 땐 손이 떨려도, 빙판 위에서 냉기를 펼칠 때만큼은 마음이 차분해져요."
+ui.requests-data.L89.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:89,"주인님 옷자락 하나 스치지 않고 적만 깔끔히 쓸어내는 눈보라, 보여 드릴게요!"
+ui.requests-data.L89.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:89,멋지게 해내면… 아까 다과 시간 실수는 하나쯤 눈감아 주셔야 해요?
+ui.requests-data.L90,src/preview/requests-data.js,시스템,src/preview/requests-data.js:90,"보셨나요, 주인님?! 이번엔 손끝 각도까지 흔들림 없이 완벽했어요!"
+ui.requests-data.L90.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:90,"앗, 칭찬에 신나서 구두 밑이 또 살얼음으로… 거긴 피하시고 제 손을 잡으세요!"
+ui.requests-data.L90.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:90,놀라게 해 드린 사과로 리본까지 정성껏 묶어 왔어요. 서리는 다 털어 냈답니다!
+ui.requests-data.L91,src/preview/requests-data.js,시스템,src/preview/requests-data.js:91,어엿한 메이드
+ui.requests-data.L91.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:91,아발란체메이드를 3성까지 합성
+ui.requests-data.L92,src/preview/requests-data.js,시스템,src/preview/requests-data.js:92,"주인님, 저도 언젠가는 찻잔 하나 안 얼리는 일류 메이드가 되고 싶어요!"
+ui.requests-data.L92.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:92,"차근차근 가르쳐 주시면, 누구보다 미더운 모습으로 바로 옆을 지킬 수 있을 거예요."
+ui.requests-data.L92.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:92,웃지 마시고요! 오늘만큼은 앞치마 끈도 단단히 고쳐 맸다니까요!
+ui.requests-data.L93,src/preview/requests-data.js,시스템,src/preview/requests-data.js:93,발끝이 날아갈 것처럼 가벼워요! 이제 은쟁반을 들고 한 바퀴 돌아도 끄떡없겠어요!
+ui.requests-data.L93.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:93,서툰 걸음도 재촉하지 않고 끝까지 기다려 주신 주인님 덕분이에요.
+ui.requests-data.L93.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:93,어엿해진 기념으로 직접 고른 향기예요. 오늘만큼은 만점짜리 메이드 맞죠?
+ui.requests-data.L94,src/preview/requests-data.js,시스템,src/preview/requests-data.js:94,첫 배달 동행
+ui.requests-data.L94.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:94,산타를 편성해 원정 1번 클리어
+ui.requests-data.L95,src/preview/requests-data.js,시스템,src/preview/requests-data.js:95,산타 도착! 오늘은 굴뚝으로 몰래 들어오는 대신 정문으로 당신을 데리러 왔어요!
+ui.requests-data.L95.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:95,"자루는 제가 들게요. 낑낑… 아뇨, 괜찮아요! 원래 산타 자루는 묵직해야 제맛이거든요!"
+ui.requests-data.L95.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:95,함께 무사히 다녀오면 자루 맨 아래에 아껴 둔 걸 꺼내 드릴게요.
+ui.requests-data.L96,src/preview/requests-data.js,시스템,src/preview/requests-data.js:96,"에헤헤, 배달 사고 없이 둘 다 무사히 도착했어요!"
+ui.requests-data.L96.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:96,혹시 자루 안에서 모서리가 구겨졌을까 봐 걸으면서도 계속 매만져 봤거든요.
+ui.requests-data.L96.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:96,방에 들어가셔서 따뜻한 우유 마시며 읽어 보세요. 제 진심을 꾹꾹 눌러 적었답니다!
+ui.requests-data.L97,src/preview/requests-data.js,시스템,src/preview/requests-data.js:97,한밤의 연습 배달
+ui.requests-data.L97.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:97,한밤의 선물 2번 사용
+ui.requests-data.L98,src/preview/requests-data.js,시스템,src/preview/requests-data.js:98,깜깜하고 긴 밤일수록 깜짝 선물이 도착했을 때 다들 더 환하게 웃잖아요.
+ui.requests-data.L98.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:98,전장 한복판에서도 반가운 선물 소식을 알리는 방울 소리를 힘차게 울려 볼게요!
+ui.requests-data.L98.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:98,제가 무거운 자루를 메고도 안 휘청거리고 씩씩하게 해내는지 지켜봐 주세요!
+ui.requests-data.L99,src/preview/requests-data.js,시스템,src/preview/requests-data.js:99,방울 소리 들으셨죠? 상자가 열릴 때마다 다들 기운을 내서 가슴이 정말 뿌듯했어요!
+ui.requests-data.L99.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:99,"선물을 나눠 줄수록 자루는 가벼워지는데, 이상하게 마음은 더 꽉 차네요. 에헤헤."
+ui.requests-data.L99.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:99,손톱으로 꾹꾹 눌러 반듯하게 접어 둔 카드예요. 당신 몫이랍니다!
+ui.requests-data.L100,src/preview/requests-data.js,시스템,src/preview/requests-data.js:100,축복을 싣고 출발
+ui.requests-data.L100.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:100,산타·은토끼를 함께 편성해 원정 1번 클리어
+ui.requests-data.L101,src/preview/requests-data.js,시스템,src/preview/requests-data.js:101,은토끼 님의 고요한 새벽 기도와 제 방울 소리가 만나면 어떤 밤이 될까요?
+ui.requests-data.L101.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:101,착한 아이 명단 맨 윗줄에 오른 당신이 저희 둘을 함께 이끌어 주세요!
+ui.requests-data.L101.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:101,자루 속에 따뜻한 새벽 축복까지 가득 채워 올게요. 에헤헤.
+ui.requests-data.L102,src/preview/requests-data.js,시스템,src/preview/requests-data.js:102,방울 소리를 살짝 낮추니 은토끼 님의 축복이 눈송이처럼 포근하게 내려앉았어요.
+ui.requests-data.L102.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:102,당신과 함께 걸은 오늘도 제 수첩 맨 윗줄에 별표 치고 적어 둘 거예요.
+ui.requests-data.L102.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:102,받는 분은 오직 당신 한 분뿐인 특급 우편이에요. 리본 풀 때 설레셨으면 좋겠어요!
+ui.requests-data.L103,src/preview/requests-data.js,시스템,src/preview/requests-data.js:103,용의 시찰 시간
+ui.requests-data.L103.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:103,레드드래곤을 편성해 원정 1번 클리어
+ui.requests-data.L104,src/preview/requests-data.js,시스템,src/preview/requests-data.js:104,"야, 외출할 거면 나도 데려가. 내 영역 바깥 불씨가 멀쩡한지 시찰 좀 하게."
+ui.requests-data.L104.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:104,"배고파서 따라나서는 거 아니거든?! …뭐, 돌아와서 고기 구울 거면 말리진 않겠지만."
+ui.requests-data.L104.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:104,화룡의 날개가 얼마나 든든한지 바로 옆에서 똑똑히 봐 둬.
+ui.requests-data.L105,src/preview/requests-data.js,시스템,src/preview/requests-data.js:105,"흥, 이 정도 시찰쯤이야 가벼운 날개 풀기지. 넌 어디 그을린 데 없냐?"
+ui.requests-data.L105.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:105,안전 점검 끝났으니까 어서 불판부터 올려! 전속 요리사 임무 시작이야!
+ui.requests-data.L105.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:105,불 피우는 동안 입 심심할까 봐 챙겨 둔 단 거니까 먹어. 남기면 혼난다!
+ui.requests-data.L106,src/preview/requests-data.js,시스템,src/preview/requests-data.js:106,뜨거운 숨결 연습
+ui.requests-data.L106.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:106,용의 숨결 2번 사용
+ui.requests-data.L107,src/preview/requests-data.js,시스템,src/preview/requests-data.js:107,요즘 화력을 너무 아꼈더니 목구멍 안쪽이 근질거려서 안 되겠어.
+ui.requests-data.L107.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:107,"하늘 끝까지 화끈하게 달아오르는 진짜 불길을 뿜어 보일 테니까, 한눈팔지 마!"
+ui.requests-data.L107.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:107,감탄은… 구경 다 끝나고 나서 쩌렁쩌렁하게 해 주면 받아 줄게!
+ui.requests-data.L108,src/preview/requests-data.js,시스템,src/preview/requests-data.js:108,봤냐? 네 머리털 끝 하나 안 태우고 적만 싹 쓸어 낸 정밀 화력 조절!
+ui.requests-data.L108.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:108,"멋있었다고? …크흠, 바람 소리 때문에 잘 안 들렸으니까 한 번만 더 말해 봐."
+ui.requests-data.L108.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:108,매운 연기 쐬었으니 달콤한 걸로 입가심해. 칭찬해 줬다고 주는 건 절대 아니라고!
+ui.requests-data.L109,src/preview/requests-data.js,시스템,src/preview/requests-data.js:109,둥지를 지키는 날개
+ui.requests-data.L109.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:109,레드드래곤을 편성해 보스 1체 격파
+ui.requests-data.L110,src/preview/requests-data.js,시스템,src/preview/requests-data.js:110,정원 길목에 덩치만 믿고 까부는 녀석이 어슬렁거린다며?
+ui.requests-data.L110.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:110,"감히 내 전속 요리사가 오가는 길에 알짱거리다니, 간식거리도 안 되는 게!"
+ui.requests-data.L110.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:110,"앞장서. 네가 돌아올 둥지… 아니, 정원 문턱 앞은 내 날개로 싹 치워 줄 테니까."
+ui.requests-data.L111,src/preview/requests-data.js,시스템,src/preview/requests-data.js:111,덩치만 요란했지 내 불꽃 앞에서는 꼼짝도 못 하더라. 당연한 결과지만!
+ui.requests-data.L111.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:111,너랑 나란히 돌아오니까 둥지 공기가 유독 훈훈하네. …방금 말은 잊어버려!
+ui.requests-data.L111.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:111,내 보물 주머니에서 제일 반짝이는 알맹이로 골랐어. 고기 굽기 전에 하나만 먹어.
+ui.requests-data.L112,src/preview/requests-data.js,시스템,src/preview/requests-data.js:112,천재의 동행
+ui.requests-data.L112.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:112,아우로라를 편성해 원정 1번 클리어
+ui.requests-data.L113,src/preview/requests-data.js,시스템,src/preview/requests-data.js:113,"거울 각도 확인 끝. 후훗, 오늘 당신 옆자리는 이 아우로라가 예약했어요."
+ui.requests-data.L113.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:113,"구름 위에서만 내려다보긴 심심하니까, 오늘은 당신 보폭에 맞춰 사뿐히 걸어 줄게요."
+ui.requests-data.L113.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:113,돌멩이 많은 길에선 에스코트 점수 매길 거니까 긴장하셔야 해요?
+ui.requests-data.L114,src/preview/requests-data.js,시스템,src/preview/requests-data.js:114,출발부터 착지까지 완벽했죠? 당신의 에스코트 실력도 구십오 점쯤 드릴게요.
+ui.requests-data.L114.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:114,"거울 가장자리로 슬쩍 봤는데, 내내 제 맨발이 디딜 곳을 살펴 주고 계시더라고요."
+ui.requests-data.L114.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:114,합격 선물로 준비했어요. 제 머리에 먼저 한 송이 꽂아 주면 백 점 드릴게요.
+ui.requests-data.L115,src/preview/requests-data.js,시스템,src/preview/requests-data.js:115,거울 속의 반짝임
+ui.requests-data.L115.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:115,퍼펙트플랜 2번 사용
+ui.requests-data.L116,src/preview/requests-data.js,시스템,src/preview/requests-data.js:116,제 손거울이 얼굴만 비추는 장신구인 줄 아셨다면 큰 오산이에요.
+ui.requests-data.L116.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:116,사방으로 부서지는 프리즘이 얼마나 눈부신지 바로 옆에서 감상해 보세요.
+ui.requests-data.L116.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:116,"빛이 터지는 순간, 거울 속에 비친 당신 표정까지 놓치지 않고 채점할 거니까요!"
+ui.requests-data.L117,src/preview/requests-data.js,시스템,src/preview/requests-data.js:117,"후훗, 방금 거울에 비친 당신, 완전히 반한 얼굴이던데요?"
+ui.requests-data.L117.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:117,부정해도 소용없어요. 천재의 무대를 코앞에서 봤으니 당연한 반응이지만요!
+ui.requests-data.L117.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:117,시선 안 떼고 봐 준 관객에게 주는 특별상이에요. 거울 옆에 두면 두 배로 예쁠걸요?
+ui.requests-data.L118,src/preview/requests-data.js,시스템,src/preview/requests-data.js:118,별 셋의 천재
+ui.requests-data.L118.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:118,아우로라를 3성까지 합성
+ui.requests-data.L119,src/preview/requests-data.js,시스템,src/preview/requests-data.js:119,원래도 눈부시지만… 오늘은 한층 더 완벽하게 피어난 모습을 보여 드리고 싶어요.
+ui.requests-data.L119.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:119,당신 손길로 제 빛을 끝까지 끌어올려 봐요. 제일 먼저 비춰 줄 사람은 정해 뒀으니까.
+ui.requests-data.L119.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:119,기대하셔도 좋아요. 박수 칠 준비부터 미리 해 두시라고요!
+ui.requests-data.L120,src/preview/requests-data.js,시스템,src/preview/requests-data.js:120,"어때요, 숨 막히게 잘 어울리죠? …어라, 왜 그렇게 담담한 표정으로 백 점이라고 해요?"
+ui.requests-data.L120.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:120,놀려 주려 했는데 그렇게 진지하게 칭찬하면… 반칙이잖아요. 거울로 가릴 거예요.
+ui.requests-data.L120.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:120,…심장 소리 안 들키게 이거 얼른 받으세요. 오늘의 일등석은 처음부터 당신 거였어요.
+ui.requests-data.L121,src/preview/requests-data.js,시스템,src/preview/requests-data.js:121,바람 따라 한 바퀴
+ui.requests-data.L121.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:121,폭풍의현자를 편성해 원정 1번 클리어
+ui.requests-data.L122,src/preview/requests-data.js,시스템,src/preview/requests-data.js:122,후아암… 지붕 기와가 슬슬 배기던 참인데 마침 잘 왔네.
+ui.requests-data.L122.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:122,낮잠 자기 전에 산책이나 한 바퀴 돌까. 네 옆은 바람 결이 순해서 걷기 편하거든.
+ui.requests-data.L122.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:122,대신 너무 뛰지는 마. 시계탑 지붕 명당자리는 비워 두고 갈 테니까.
+ui.requests-data.L123,src/preview/requests-data.js,시스템,src/preview/requests-data.js:123,설렁설렁 걸었는데도 어느새 다 다녀왔네.
+ui.requests-data.L123.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:123,"신기하지, 너랑 발 맞추다 보면 귀찮다는 생각이 바람처럼 스르륵 빠져나가."
+ui.requests-data.L123.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:123,주머니에서 굴러다니던 건데… 안 녹았으니 지붕 올라가서 하나씩 까먹자고.
+ui.requests-data.L124,src/preview/requests-data.js,시스템,src/preview/requests-data.js:124,두 번 부는 바람
+ui.requests-data.L124.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:124,태풍의 눈 2번 사용
+ui.requests-data.L125,src/preview/requests-data.js,시스템,src/preview/requests-data.js:125,평소엔 먼지 날리는 게 싫어서 손가락 까딱하기도 귀찮지만 말이야.
+ui.requests-data.L125.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:125,가끔은 묵은 공기를 통째로 말아 올리는 큰바람으로 길목을 쓸어 줄 필요도 있지.
+ui.requests-data.L125.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:125,모자 날아가지 않게 내 옆에 바짝 붙어 있어. 폭풍 한가운데는 의외로 고요하거든.
+ui.requests-data.L126,src/preview/requests-data.js,시스템,src/preview/requests-data.js:126,"캬, 답답하던 앞길이 한 번에 뻥 뚫리니 속이 다 시원하네!"
+ui.requests-data.L126.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:126,네가 뒤에서 구경하니까 현자 체면 살리느라 평소보다 손목 좀 더 돌렸어.
+ui.requests-data.L126.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:126,"갓 구운 옥수수만큼은 아니어도 당 충전엔 이게 제격이지. 자, 받아."
+ui.requests-data.L127,src/preview/requests-data.js,시스템,src/preview/requests-data.js:127,느긋한 바람 벗
+ui.requests-data.L127.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:127,폭풍의현자·에인션트드래곤을 함께 편성해 원정 1번 클리어
+ui.requests-data.L128,src/preview/requests-data.js,시스템,src/preview/requests-data.js:128,"에인션트드래곤 말인데, 그쪽도 세월을 재촉하지 않는 부류라 마음에 들더라."
+ui.requests-data.L128.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:128,오늘 원정은 그 용이랑 나를 나란히 붙여 봐. 성급한 애들보단 호흡이 훨씬 맞을걸.
+ui.requests-data.L128.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:128,방향만 네가 손가락으로 짚어 줘. 나머진 바람 부는 대로 느긋하게 밀고 갈게.
+ui.requests-data.L129,src/preview/requests-data.js,시스템,src/preview/requests-data.js:129,역시 천 년쯤 낮잠 잔 상대라 그런지 말 안 섞어도 박자가 딱 맞네.
+ui.requests-data.L129.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:129,덕분에 싸운다기보다 시원한 숲바람 실컷 쐬고 온 기분이야.
+ui.requests-data.L129.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:129,돌아온 기념 군것질거리야. 오늘 오후 낮잠은 꽤 달콤하겠는걸.
+ui.requests-data.L130,src/preview/requests-data.js,시스템,src/preview/requests-data.js:130,식기 전의 약속
+ui.requests-data.L130.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:130,화염의현자를 편성해 원정 1번 클리어
+ui.requests-data.L131,src/preview/requests-data.js,시스템,src/preview/requests-data.js:131,"꼬맹아, 외투 챙겨라. 바깥 공기가 심상치 않으니 같이 다녀오자."
+ui.requests-data.L131.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:131,돌아오면 커피는 내가 내리마. 저번에 얻어마신 값은 치러야지.
+ui.requests-data.L131.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:131,전장에서는 내 반걸음 뒤로 물러서 있어라. 네 손끝에 그을음 묻히는 건 질색이니까.
+ui.requests-data.L132,src/preview/requests-data.js,시스템,src/preview/requests-data.js:132,"다녀왔군. …딴소리 말고 손등부터 이리 보여 봐라, 꼬맹아."
+ui.requests-data.L132.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:132,"쯧, 긁힌 데 없으니 됐다. 주전자 물도 아직 식지 않았군."
+ui.requests-data.L132.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:132,커피 한 잔 값치고는 무뚝뚝한 글이지만… 안 타게 챙겨 뒀으니 나중에 읽어라.
+ui.requests-data.L133,src/preview/requests-data.js,시스템,src/preview/requests-data.js:133,지키는 불꽃
+ui.requests-data.L133.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:133,작열의 문장 2번 사용
+ui.requests-data.L134,src/preview/requests-data.js,시스템,src/preview/requests-data.js:134,내 불길은 평생 재만 남기는 법밖에 몰랐는데 말이다.
+ui.requests-data.L134.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:134,요즘은 태워야 할 적과 지켜야 할 등 뒤를 정확히 가르는 연습을 하고 있다.
+ui.requests-data.L134.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:134,"꼬맹아, 내 불꽃이 선을 넘지 않는지 네 눈으로 끝까지 지켜봐 다오."
+ui.requests-data.L135,src/preview/requests-data.js,시스템,src/preview/requests-data.js:135,거센 화염 한가운데 서 있었는데도 눈 하나 깜짝 안 하는군. 겁 없는 녀석.
+ui.requests-data.L135.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:135,…네가 뒤에 서 있으면 이상하게 불길을 쥐는 손아귀가 차분해진다.
+ui.requests-data.L135.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:135,불티 안 튀게 안주머니 깊숙이 넣어 둔 쪽지다. 구겨졌어도 그냥 받아라.
+ui.requests-data.L136,src/preview/requests-data.js,시스템,src/preview/requests-data.js:136,빈칸으로 남은 명부
+ui.requests-data.L136.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:136,화염의현자를 편성해 보스 2체 격파
+ui.requests-data.L137,src/preview/requests-data.js,시스템,src/preview/requests-data.js:137,길목 너머에서 묵직한 살기가 어른거리는군. 잔챙이들 수준이 아니야.
+ui.requests-data.L137.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:137,"꼬맹아, 이번엔 내가 선봉이다. 거센 놈들일수록 내 불로 먼저 기세를 꺾어 놔야 해."
+ui.requests-data.L137.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:137,…다시는 내 명부에 새 이름을 적어 넣을 일 없게 만들 거다.
+ui.requests-data.L138,src/preview/requests-data.js,시스템,src/preview/requests-data.js:138,길목도 정원도 말끔하군. 오늘 밤 명부는 빈칸 그대로 덮어도 되겠다.
+ui.requests-data.L138.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:138,살아서 나란히 마시는 커피 향이 이렇게 좋다는 걸… 네 덕에 뒤늦게 배운다.
+ui.requests-data.L138.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:138,적다 보니 꽤 길어졌군. 커피 식기 전에 마시면서 천천히 읽어 봐라.
+ui.requests-data.L139,src/preview/requests-data.js,시스템,src/preview/requests-data.js:139,정확한 동행 시각
+ui.requests-data.L139.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:139,번개의현자를 편성해 원정 1번 클리어
+ui.requests-data.L140,src/preview/requests-data.js,시스템,src/preview/requests-data.js:140,오늘 원정 동선과 예상 소요 시간은 이미 계산을 마쳤다.
+ui.requests-data.L140.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:140,나와 동행하자. 내 공식에는 처음부터 네 보폭이 상수로 들어가 있으니까.
+ui.requests-data.L140.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:140,채비가 조금 늦어져도 상관없다. …너를 기다리는 시간은 오차 계산에서 빼 두었거든.
+ui.requests-data.L141,src/preview/requests-data.js,시스템,src/preview/requests-data.js:141,귀환 시각 확인. 예상치보다 일 분 남짓 늦었군.
+ui.requests-data.L141.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:141,네가 길가 풀꽃을 보느라 멈춘 시간이니 기록은 수정하지 않겠다.
+ui.requests-data.L141.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:141,정리해 둔 메모다. 봉투 접힌 각도가 일 도쯤 틀어졌지만… 그대로 받아 줘.
+ui.requests-data.L142,src/preview/requests-data.js,시스템,src/preview/requests-data.js:142,찰나의 연쇄
+ui.requests-data.L142.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:142,천둥의 연쇄 2번 사용
+ui.requests-data.L143,src/preview/requests-data.js,시스템,src/preview/requests-data.js:143,번개가 허공을 가르고 이어지는 데 걸리는 시간은 찰나에 불과하다.
+ui.requests-data.L143.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:143,하지만 그 눈부신 궤적을 네 눈동자가 어떻게 담아내는지는 수식으로 구할 수가 없더군.
+ui.requests-data.L143.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:143,"내가 전류를 방출하는 순간, 시선을 피하지 말고 관측해 줘."
+ui.requests-data.L144,src/preview/requests-data.js,시스템,src/preview/requests-data.js:144,"방금 섬광이 번질 때 네 표정, 예상했던 어떤 수치보다 선명했어."
+ui.requests-data.L144.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:144,계산 불가능한 여운을 매번 내게 남기는군. …나쁘지 않은 변수야.
+ui.requests-data.L144.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:144,오늘 관측 일지의 별첨 페이지다. 실험 수치보다 네 이야기가 더 많아졌군.
+ui.requests-data.L145,src/preview/requests-data.js,시스템,src/preview/requests-data.js:145,세 번째 별의 기록
+ui.requests-data.L145.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:145,번개의현자를 3성까지 합성
+ui.requests-data.L146,src/preview/requests-data.js,시스템,src/preview/requests-data.js:146,이론상의 한계 출력 너머에 무엇이 있는지 직접 검증해 볼 차례다.
+ui.requests-data.L146.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:146,네 손으로 내 마력 회로를 한 단계씩 끝까지 증폭시켜 줘.
+ui.requests-data.L146.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:146,통제 밖의 영역이라도 네가 제어판 옆에 서 있다면 오차 없이 도달할 수 있을 거다.
+ui.requests-data.L147,src/preview/requests-data.js,시스템,src/preview/requests-data.js:147,한계 돌파 확인. 전류가 이렇게 고르고 맑게 흐르는 건 처음이군.
+ui.requests-data.L147.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:147,"비뚤어진 책갈피 매듭처럼, 내 계산을 완성하는 건 결국 네 손길인가 봐."
+ui.requests-data.L147.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:147,퇴고하지 않고 첫 문장 그대로 봉인했다. 내 가장 솔직한 결론이니 읽어 봐.
+ui.requests-data.L148,src/preview/requests-data.js,시스템,src/preview/requests-data.js:148,처음 걷는 시간
+ui.requests-data.L148.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:148,시간의마술사를 편성해 원정 1번 클리어
+ui.requests-data.L149,src/preview/requests-data.js,시스템,src/preview/requests-data.js:149,멈춰 있던 회중시계 태엽이 오늘은 웬일로 가볍게 감기는군.
+ui.requests-data.L149.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:149,잠깐 같이 걸을까. 수없이 되감아 본 길이라도 네 옆에서 걷는 오후는 처음이니까.
+ui.requests-data.L149.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:149,돌아올 때까지 그림자가 얼마나 길어지는지 나란히 재어 보자.
+ui.requests-data.L150,src/preview/requests-data.js,시스템,src/preview/requests-data.js:150,무사히 돌아왔군. 다행히 시계 유리에 새로운 금은 가지 않았어.
+ui.requests-data.L150.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:150,되돌리고 싶지 않은 시간이 또 한 페이지 늘었네. 썩 나쁘지 않군.
+ui.requests-data.L150.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:150,언젠가 시들기에 더 선명한 색이야. 오늘 우리의 시간에 끼워 둘래?
+ui.requests-data.L151,src/preview/requests-data.js,시스템,src/preview/requests-data.js:151,어둠을 지나는 초침
+ui.requests-data.L151.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:151,다크신데렐라 2번 사용
+ui.requests-data.L152,src/preview/requests-data.js,시스템,src/preview/requests-data.js:152,"시곗바늘을 거꾸로 돌리면, 내 안의 어두운 그림자가 밖으로 새어 나오곤 해."
+ui.requests-data.L152.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:152,썩 유쾌한 풍경은 아니지만… 네 앞이라면 그 밤을 건너가 볼 수 있을 것 같아.
+ui.requests-data.L152.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:152,"어둠이 걷힐 때 내가 길을 잃지 않도록, 그 자리에서 내 이름을 불러 줘."
+ui.requests-data.L153,src/preview/requests-data.js,시스템,src/preview/requests-data.js:153,…들렸어. 깊은 밤 너머에서도 네 목소리는 시계 초침보다 또렷하더군.
+ui.requests-data.L153.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:153,"혼자였다면 그 자정에 멈춰 섰을 텐데, 네가 서 있는 현재로 무사히 돌아왔네."
+ui.requests-data.L153.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:153,어두운 그림자가 지나간 자리에도 이런 빛깔은 남더군. 네 두 손에 맡길게.
+ui.requests-data.L154,src/preview/requests-data.js,시스템,src/preview/requests-data.js:154,자정과 초침
+ui.requests-data.L154.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:154,시간의마술사·신데렐라를 함께 편성해 원정 1번 클리어
+ui.requests-data.L155,src/preview/requests-data.js,시스템,src/preview/requests-data.js:155,신데렐라가 두려워하던 자정의 종소리와 내 멈춘 초침은 어딘가 닮은 구석이 있지.
+ui.requests-data.L155.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:155,그 아이와 나를 같이 데려가 줘. 종이 울려도 마법이 안 풀리는 밤을 만들어 보자.
+ui.requests-data.L155.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:155,돌아오면 시곗바늘이 몇 시를 가리키고 있는지 같이 확인하는 거야.
+ui.requests-data.L156,src/preview/requests-data.js,시스템,src/preview/requests-data.js:156,열두 번의 종이 다 울렸는데도 아무것도 재로 돌아가지 않았어.
+ui.requests-data.L156.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:156,과거에 묶여 있던 시계가 마침내 내일 쪽으로 한 칸 움직인 기분이군.
+ui.requests-data.L156.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:156,종소리가 멎은 뒤에도 향기가 남는 것들로 골랐어. 오늘 밤의 기념이야.
+ui.requests-data.L157,src/preview/requests-data.js,시스템,src/preview/requests-data.js:157,나그네와 걷는 길
+ui.requests-data.L157.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:157,에인션트드래곤을 편성해 원정 1번 클리어
+ui.requests-data.L158,src/preview/requests-data.js,시스템,src/preview/requests-data.js:158,"어라, 또 지도를 펴 들고 서성이고 있네, 꼬마 나그네."
+ui.requests-data.L158.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:158,급한 걸음 아니면 나도 같이 갈래. 숲길은 그늘 만들어 줄 동행이 있어야 덜 지치거든.
+ui.requests-data.L158.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:158,보폭은 네 숨소리에 맞출 테니까 서두르지 말고 천천히 출발하자.
+ui.requests-data.L159,src/preview/requests-data.js,시스템,src/preview/requests-data.js:159,잘 다녀왔네. 너랑 도란도란 걷다 보니 먼 길도 한낮의 산책처럼 짧았어.
+ui.requests-data.L159.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:159,"말라 버린 호수 바닥에서 샘을 찾았던 날처럼, 천천히 가도 닿을 곳엔 다 닿지?"
+ui.requests-data.L159.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:159,지나온 숲길에서 제일 향기가 순한 걸로 엮었어. 네 방 창가에 두렴.
+ui.requests-data.L160,src/preview/requests-data.js,시스템,src/preview/requests-data.js:160,오래된 약속의 힘
+ui.requests-data.L160.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:160,태고의 약속 2번 사용
+ui.requests-data.L161,src/preview/requests-data.js,시스템,src/preview/requests-data.js:161,혼자서만 앞장서려다 보면 어깨에 힘이 잔뜩 들어가서 금방 지치기 마련이야.
+ui.requests-data.L161.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:161,숲의 숨결을 불어넣어 다들 한결 가볍게 뛸 수 있게 뒤에서 감싸 줄게.
+ui.requests-data.L161.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:161,넌 내 날개 그늘 가까이에서 바람이 어떻게 번지는지만 편안히 보고 있어.
+ui.requests-data.L162,src/preview/requests-data.js,시스템,src/preview/requests-data.js:162,봤지? 동료들 어깨에서 긴장이 풀리니까 발걸음까지 한결 경쾌해졌잖아.
+ui.requests-data.L162.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:162,"네가 모두를 한자리에 모아 준 덕분에, 내 오래된 축복도 오랜만에 기지개를 켰네."
+ui.requests-data.L162.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:162,"고생한 네 두 손에도 봄빛 하나 들려 보내야지. 자, 기분 좋게 받아 줘."
+ui.requests-data.L163,src/preview/requests-data.js,시스템,src/preview/requests-data.js:163,다시 돋는 비늘
+ui.requests-data.L163.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:163,에인션트드래곤을 3성까지 합성
+ui.requests-data.L164,src/preview/requests-data.js,시스템,src/preview/requests-data.js:164,천 년 넘게 살다 보면 더 자랄 곳도 없을 줄 알았는데… 꼭 그렇지도 않나 봐.
+ui.requests-data.L164.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:164,네 따뜻한 손길로 내 안에 잠든 숲의 기운을 끝까지 깨워 줄래?
+ui.requests-data.L164.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:164,"오래 묵은 비늘 끝에 새 빛이 돌면, 누구보다 먼저 네 눈에 비춰 주고 싶거든."
+ui.requests-data.L165,src/preview/requests-data.js,시스템,src/preview/requests-data.js:165,"후후, 몸이 봄바람처럼 가벼워졌어. 새순이 돋는 나무 기분이 딱 이럴까."
+ui.requests-data.L165.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:165,"오래된 지도 옆에 새 점을 찍어 준 네 덕분에, 내 계절도 다시 자라나나 봐."
+ui.requests-data.L165.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:165,"새로 빛나는 비늘 색이랑 꼭 닮은 송이들로 골랐어. 고마워, 꼬마 나그네."
+ui.requests-data.L166,src/preview/requests-data.js,시스템,src/preview/requests-data.js:166,악몽의 동행
+ui.requests-data.L166.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:166,팬텀을 편성해 원정 1번 클리어
+ui.requests-data.L167,src/preview/requests-data.js,시스템,src/preview/requests-data.js:167,"크큭... 영광으로 알아라, 인간! 이 악몽의 지배자께서 친히 산책길에 동행해 주마!"
+ui.requests-data.L167.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:167,어두운 골목이 나온다고 내 망토 자락 붙잡고 훌쩍거리지나 마라!
+ui.requests-data.L167.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:167,얌전히 뒤따라오면 돌아와서 등골이 오싹해지는 괴담도 하나 들려주지!
+ui.requests-data.L168,src/preview/requests-data.js,시스템,src/preview/requests-data.js:168,크큭... 인간치고는 다리가 안 떨렸군. 이 몸의 위엄에 잡것들이 길을 비킨 모양이다.
+ui.requests-data.L168.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:168,괴담은… 내일로 미루지. 네가 무서워서 밤새 내 방 문 두드리면 귀찮으니까!
+ui.requests-data.L168.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:168,특별히 하사하는 포상이다. 딸기 향이 나는 것 같아도 기분 탓이니 잠자코 먹어!
+ui.requests-data.L169,src/preview/requests-data.js,시스템,src/preview/requests-data.js:169,밤을 여는 주문
+ui.requests-data.L169.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:169,깨어나지 않는 밤 2번 사용
+ui.requests-data.L170,src/preview/requests-data.js,시스템,src/preview/requests-data.js:170,"인간, 진짜 칠흑 같은 밤의 장막이 내려앉는 광경을 코앞에서 구경시켜 주마!"
+ui.requests-data.L170.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:170,"이 몸이 손짓 한 번 하면 적들이 달콤한… 아니, 무시무시한 악몽에 빠지거든!"
+ui.requests-data.L170.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:170,"단, 구경하는 동안 다섯 번째 문 얘기는 입도 뻥긋하지 마라. 절대다!"
+ui.requests-data.L171,src/preview/requests-data.js,시스템,src/preview/requests-data.js:171,"어떠냐, 이 압도적인 어둠의 마력이! …잠깐, 왜 입꼬리가 올라가는 거냐?!"
+ui.requests-data.L171.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:171,방금 품에서 난 삑 소리는 지옥의 마수가 포효한 거다! 토끼 인형 아니라고 했다!
+ui.requests-data.L171.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:171,입막음용 특별 포상이다! 그거 입에 물고 오늘 들은 소리는 무덤까지 가져가라!
+ui.requests-data.L172,src/preview/requests-data.js,시스템,src/preview/requests-data.js:172,비밀 간식 회의
+ui.requests-data.L172.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:172,팬텀·토피애플을 함께 편성해 원정 1번 클리어
+ui.requests-data.L173,src/preview/requests-data.js,시스템,src/preview/requests-data.js:173,"토피애플이라는 연금술사, 설탕을 끓여서 톡톡 터지는 탄환을 만든다더군."
+ui.requests-data.L173.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:173,"인간, 오늘 출정엔 그 녀석과 이 몸을 나란히 편성해라."
+ui.requests-data.L173.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:173,단맛 레시피가 궁금해서가 아니다! 새로운 공포의 조합을 학술적으로 검증하려는 거다!
+ui.requests-data.L174,src/preview/requests-data.js,시스템,src/preview/requests-data.js:174,"크흠… 그 사과 사탕, 악마적일 만큼 새콤달콤하더군. 순수한 학술 평가일 뿐이다!"
+ui.requests-data.L174.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:174,"답례로 내 창고를 보여 달라고? 안 돼, 내 딸기… 아니, 봉인 구역은 출입 금지다!"
+ui.requests-data.L174.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:174,대신 이 몸의 비축분 한 알을 맛볼 영광을 주지. 오늘 공동 연구에 동행한 대가다!
+ui.requests-data.L175,src/preview/requests-data.js,시스템,src/preview/requests-data.js:175,상큼한 동행 진단
+ui.requests-data.L175.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:175,큐어마스터를 편성해 원정 1번 클리어
+ui.requests-data.L176,src/preview/requests-data.js,시스템,src/preview/requests-data.js:176,안녕하세요~! 오늘 외출엔 전담 치유사인 제가 반걸음도 안 떨어지고 붙어 있을게요♡
+ui.requests-data.L176.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:176,"다친 뒤 고치는 것보다, 생채기 하나 안 나게 감싸 두는 게 훨씬 완벽하잖아요?"
+ui.requests-data.L176.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:176,돌아오면 얼음 동동 띄운 특제 레모네이드도 타 드릴 테니 저만 믿으세요!
+ui.requests-data.L177,src/preview/requests-data.js,시스템,src/preview/requests-data.js:177,"맥박도 정상, 긁힌 곳도 하나 없네요! 휴우, 제 눈앞에서 무사하셔서 정말 다행이에요."
+ui.requests-data.L177.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:177,다치셨으면… 정원 밖으로 한 발짝도 못 나가게 막았을지도 몰라요. 농담이에요♡
+ui.requests-data.L177.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:177,약속한 레모네이드에 곁들일 달콤한 것도 챙겼어요. 제가 보는 앞에서 드셔 주세요♡
+ui.requests-data.L178,src/preview/requests-data.js,시스템,src/preview/requests-data.js:178,레몬빛 수호 연습
+ui.requests-data.L178.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:178,레몬 배리어 2번 사용
+ui.requests-data.L179,src/preview/requests-data.js,시스템,src/preview/requests-data.js:179,상큼한 레몬빛 보호막이 겹겹이 내려앉으면 바깥의 험한 건 아무것도 못 들어와요.
+ui.requests-data.L179.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:179,제가 만든 둥근 온실 안에서 당신이 얼마나 안전하게 빛나는지 확인해 보고 싶어요.
+ui.requests-data.L179.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:179,결계가 반짝이는 동안엔 절대 밖으로 손 내밀면 안 돼요? 약속이에요♡
+ui.requests-data.L180,src/preview/requests-data.js,시스템,src/preview/requests-data.js:180,보셨죠? 제 빛 안에서는 먼지 한 톨도 당신 옷깃을 못 스친답니다!
+ui.requests-data.L180.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:180,이대로 영원히 결계 안에 모셔 두고 싶을 만큼… 마음이 놓이는 풍경이었어요.
+ui.requests-data.L180.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:180,착하게 제 보호막 안에 계셔 준 상이에요! 혀끝에서 레몬 향이 톡 터질 거예요♡
+ui.requests-data.L181,src/preview/requests-data.js,시스템,src/preview/requests-data.js:181,불꽃 곁의 결계
+ui.requests-data.L181.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:181,큐어마스터·애쉬를 함께 편성해 원정 1번 클리어
+ui.requests-data.L182,src/preview/requests-data.js,시스템,src/preview/requests-data.js:182,애쉬 씨의 불꽃은 화려하지만… 주변까지 집어삼킬 만큼 거칠고 위험하잖아요.
+ui.requests-data.L182.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:182,그래도 걱정 마세요. 오늘 원정은 그 불길 옆에 저를 함께 세워 주시면 되니까요.
+ui.requests-data.L182.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:182,타오르는 불티 하나도 당신 피부에 닿지 못하도록 제가 빈틈없이 감싸 드릴게요♡
+ui.requests-data.L183,src/preview/requests-data.js,시스템,src/preview/requests-data.js:183,"거센 불길 속에서도 당신 손끝 하나 안 데었네요. …정말, 다행이에요."
+ui.requests-data.L183.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:183,"어머, 왜 그렇게 놀란 눈을 하세요? 전 언제나 당신만 제일 먼저 보고 있는걸요♡"
+ui.requests-data.L183.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:183,뜨거운 열기 식히시라고 준비한 달콤한 거예요. 오늘 밤도 제 곁에서 푹 쉬세요!
+ui.requests-data.L184,src/preview/requests-data.js,시스템,src/preview/requests-data.js:184,계약 갱신
+ui.requests-data.L184.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:184,애쉬를 편성해 원정 1번 클리어
+ui.requests-data.L185,src/preview/requests-data.js,시스템,src/preview/requests-data.js:185,"계약자. 우리 계약서, 기간 갱신할 때가 됐어."
+ui.requests-data.L185.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:185,조건은 간단해. 날 데리고 나가서 이기고 와.
+ui.requests-data.L185.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:185,…뭘 그렇게 봐? 다른 녀석이랑 나가서 이기면 무효야. 알지?
+ui.requests-data.L186,src/preview/requests-data.js,시스템,src/preview/requests-data.js:186,"좋아, 갱신 완료. 이번 기간도 넌 내 거야."
+ui.requests-data.L186.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:186,"흥, 꽤 쓸 만했어. 내 불꽃이 아니었으면 어림없었겠지만."
+ui.requests-data.L186.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:186,이건 계약금. 거절은 허락 안 해.
+ui.requests-data.L187,src/preview/requests-data.js,시스템,src/preview/requests-data.js:187,불꽃 구경
+ui.requests-data.L187.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:187,아마겟돈 2번 사용
+ui.requests-data.L188,src/preview/requests-data.js,시스템,src/preview/requests-data.js:188,요즘 마력이 넘쳐서 손끝이 간지러워.
+ui.requests-data.L188.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:188,하늘 끝까지 새빨갛게 물들 만큼 내 업화를 마음껏 피워 올리고 싶은데.
+ui.requests-data.L188.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:188,"…구경 와. 네가 보고 있으면 더 예쁘게 타거든. 아니, 그냥 하는 소리야."
+ui.requests-data.L189,src/preview/requests-data.js,시스템,src/preview/requests-data.js:189,어땠어? 하늘까지 빨갛게 물들었지?
+ui.requests-data.L189.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:189,"…근데 너, 불꽃 말고 내 얼굴 보고 있었지."
+ui.requests-data.L189.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:189,됐어. 이건 구경 와 준 답례로 주는 거야. 착각하지 마.
+ui.requests-data.L190,src/preview/requests-data.js,시스템,src/preview/requests-data.js:190,태우지 않는 불
+ui.requests-data.L190.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:190,동료가 소멸하지 않게 막은 채로 아마겟돈 사용
+ui.requests-data.L191,src/preview/requests-data.js,시스템,src/preview/requests-data.js:191,…내 불꽃이 끝까지 타오르면 옆에 선 녀석까지 재로 만들어 버리잖아.
+ui.requests-data.L191.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:191,상관없어. 상급 악마한테 그런 게 무슨 상관이야. …진짜로.
+ui.requests-data.L191.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:191,그래도 한 번쯤은… 단단한 수호 아래서 아무도 안 태우는 불을 네게 보여 주고 싶어.
+ui.requests-data.L192,src/preview/requests-data.js,시스템,src/preview/requests-data.js:192,…아무도 안 탔어.
+ui.requests-data.L192.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:192,"불꽃이 이렇게 컸는데, 다들 멀쩡하게 웃고 있더라. 처음 봐, 그런 거."
+ui.requests-data.L192.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:192,이거 받아. 그리고 지금 내 얼굴 보지 마. 뜨거워서 그런 거니까.
+ui.requests-data.L193,src/preview/requests-data.js,시스템,src/preview/requests-data.js:193,햇볕 드는 길
+ui.requests-data.L193.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:193,미라클라바를 편성해 원정 1번 클리어
+ui.requests-data.L194,src/preview/requests-data.js,시스템,src/preview/requests-data.js:194,안녕! 오늘 나뭇잎 사이로 떨어지는 햇살이 너무 간질간질해서 찾아왔어!
+ui.requests-data.L194.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:194,나도 같이 데려가 줄래? 숲속에서 제일 반짝이는 풀길을 너한테 안내해 주고 싶거든.
+ui.requests-data.L194.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:194,후드 끈도 가지에 안 걸리게 단단히 묶었어! 네 손잡고 나란히 걸을래!
+ui.requests-data.L195,src/preview/requests-data.js,시스템,src/preview/requests-data.js:195,다녀왔다! 아까 바람 불 때 잎사귀 그림자가 춤추던 거 봤지?
+ui.requests-data.L195.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:195,"혼자 걸을 땐 발밑만 보느라 바빴는데, 네 옆이라 멀리까지 구경했어!"
+ui.requests-data.L195.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:195,길가에서 제일 향기가 맑은 아이들로 모았어. 네 책상 옆자리에 놓아 둘게!
+ui.requests-data.L196,src/preview/requests-data.js,시스템,src/preview/requests-data.js:196,어떤 날개의 인사
+ui.requests-data.L196.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:196,기적의우화 2번 사용
+ui.requests-data.L197,src/preview/requests-data.js,시스템,src/preview/requests-data.js:197,"고치 너머로 빛이 차오를 때마다, 다음엔 어떤 날개가 펼쳐질지 나도 두근거려."
+ui.requests-data.L197.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:197,모습이 훌쩍 달라져도… 망설이지 않고 단번에 내 이름을 불러 줄래?
+ui.requests-data.L197.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:197,네 목소리가 들리는 쪽으로 제일 먼저 날갯짓해 볼게!
+ui.requests-data.L198,src/preview/requests-data.js,시스템,src/preview/requests-data.js:198,단번에 알아봐 줬네! 날개 빛깔이 바뀌어도 네 옆에 선 나는 그대로야!
+ui.requests-data.L198.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:198,네가 눈 마주치며 웃어 주니까 낯선 바람을 타는 것도 하나도 안 무서웠어. 헤헤.
+ui.requests-data.L198.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:198,이 향기를 기억해 둬! 멀리 날아올라도 이 꽃향기 나는 네 옆으로 금방 돌아올게.
+ui.requests-data.L199,src/preview/requests-data.js,시스템,src/preview/requests-data.js:199,작아져도 같은 자리
+ui.requests-data.L199.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:199,미라클라바를 3성까지 합성
+ui.requests-data.L200,src/preview/requests-data.js,시스템,src/preview/requests-data.js:200,"더 높이 날아오르기 전에는, 잠깐 작고 둥글게 몸을 말고 숨을 고르는 시간이 필요하대."
+ui.requests-data.L200.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:200,내가 고요히 웅크리고 있는 동안에도 곁에서 따뜻하게 돌봐 줄 수 있어?
+ui.requests-data.L200.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:200,네 발소리가 바로 옆에서 들리면 답답하지 않고 포근하게 기다릴 수 있거든.
+ui.requests-data.L201,src/preview/requests-data.js,시스템,src/preview/requests-data.js:201,조용한 고치 안에서도 네가 다정하게 기다려 주는 기척이 전부 들렸어!
+ui.requests-data.L201.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:201,재촉하지 않고 지켜봐 줘서 고마워. 다음 날개는 훨씬 더 튼튼하게 돋아날 거야.
+ui.requests-data.L201.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:201,고마운 마음을 한아름 묶었어! 언젠가 어떤 모습이 되어도 내 자리는 네 옆이야!
+ui.requests-data.L202,src/preview/requests-data.js,시스템,src/preview/requests-data.js:202,오늘의 선봉
+ui.requests-data.L202.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:202,지크를 편성해 원정 1번 클리어
+ui.requests-data.L203,src/preview/requests-data.js,시스템,src/preview/requests-data.js:203,어이! 오늘 출정도 이 지크가 맨 앞줄에 서 주마!
+ui.requests-data.L203.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:203,"홀로 기다리기보다, 너와 발맞춰 정원 밖을 달리는 순간이 제일 반갑거든."
+ui.requests-data.L203.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:203,"하하, 검 손질은 진작 끝냈어. 네가 출발 신호만 내리면 된다고!"
+ui.requests-data.L204,src/preview/requests-data.js,시스템,src/preview/requests-data.js:204,하하! 오늘도 흠집 하나 없이 시원하게 지켜 냈다!
+ui.requests-data.L204.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:204,뒤돌아보지 않아도 네가 바로 뒤에 서 있다는 걸 아니까 발걸음에 망설임이 없더군.
+ui.requests-data.L204.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:204,갑옷 끈을 풀면서 방금 떠오른 소감을 짧게 적어 봤어. 쑥스럽지만 받아 둬!
+ui.requests-data.L205,src/preview/requests-data.js,시스템,src/preview/requests-data.js:205,큰 상대 앞에서
+ui.requests-data.L205.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:205,지크를 편성해 보스 1체 격파
+ui.requests-data.L206,src/preview/requests-data.js,시스템,src/preview/requests-data.js:206,거대한 적일수록 맨 앞에 선 놈이 웃고 있어야 다들 안 무너지는 법이지!
+ui.requests-data.L206.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:206,저 길목의 우두머리는 내게 맡겨 다오. 두 발로 버텨 내는 기사의 등을 보여 주마.
+ui.requests-data.L206.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:206,겁낼 것 없어! 네가 내 뒤를 봐 주면 어떤 무거운 일격도 받아 낼 수 있으니까!
+ui.requests-data.L207,src/preview/requests-data.js,시스템,src/preview/requests-data.js:207,"제법 묵직한 상대였지만, 끝내 한 발짝도 안 물러서고 꺾어 냈다!"
+ui.requests-data.L207.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:207,네가 끝까지 자리를 지키며 외쳐 준 목소리가 어떤 축복보다 큰 힘이 됐어.
+ui.requests-data.L207.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:207,전투의 열기가 가시기 전에 꾹꾹 눌러 쓴 글이야. 내 진심이니 읽어 줘!
+ui.requests-data.L208,src/preview/requests-data.js,시스템,src/preview/requests-data.js:208,편지에 적을 무용담
+ui.requests-data.L208.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:208,라그나로크 3번 사용
+ui.requests-data.L209,src/preview/requests-data.js,시스템,src/preview/requests-data.js:209,오랜만에 고향으로 부칠 근사한 무용담을 하나 남기고 싶어졌어!
+ui.requests-data.L209.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:209,하늘까지 쩌렁쩌렁 울릴 만큼 내 전력을 다해 검기를 터뜨려 볼 참이야.
+ui.requests-data.L209.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:209,"하하, 제일 먼저 감상평을 들려줄 사람은 물론 너다. 옆에서 똑똑히 봐 줘!"
+ui.requests-data.L210,src/preview/requests-data.js,시스템,src/preview/requests-data.js:210,봤지?! 검끝에서 뻗은 빛이 먹구름까지 단숨에 가르는 줄 알았다고!
+ui.requests-data.L210.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:210,"…그런데 막상 펜을 드니까, 내 무용담보다 네가 옆에서 웃던 얘기만 잔뜩 적게 되더군."
+ui.requests-data.L210.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:210,"그래서 이 봉투는 네 손에 직접 전한다. 고향에 보낼 소식은 다음에 써야겠어, 하하!"
+ui.requests-data.L211,src/preview/requests-data.js,시스템,src/preview/requests-data.js:211,문을 두드리는 소리
+ui.requests-data.L211.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:211,루나를 편성해 원정 1번 클리어
+ui.requests-data.L212,src/preview/requests-data.js,시스템,src/preview/requests-data.js:212,…나갈 채비 끝났으면 문고리 잡기 전에 두 번만 두드려.
+ui.requests-data.L212.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:212,"네 발소리는 복도 끝에서도 구분하지만, 기척 없이 불쑥 들어오면 손이 먼저 반응하니까."
+ui.requests-data.L212.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:212,장비는 다 챙겼어. 네 반걸음 뒤 사각지대는 내가 맡을게.
+ui.requests-data.L213,src/preview/requests-data.js,시스템,src/preview/requests-data.js:213,무사 귀환. …오늘따라 네 보폭이 일정해서 호흡 맞추기 편했어.
+ui.requests-data.L213.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:213,뭘 그렇게 봐? 호위 동선이 깔끔했다는 실무적인 평가야.
+ui.requests-data.L213.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:213,문 두드리는 박자 지켜 준 답례야. 불 끄고 혼자 있을 때만 펼쳐 봐.
+ui.requests-data.L214,src/preview/requests-data.js,시스템,src/preview/requests-data.js:214,흐트러지지 않는 걸음
+ui.requests-data.L214.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:214,루나블레이드 2번 사용
+ui.requests-data.L215,src/preview/requests-data.js,시스템,src/preview/requests-data.js:215,치렁치렁한 옷자락을 걸치고도 그림자처럼 파고드는 감각이 무뎌지게 둘 순 없어.
+ui.requests-data.L215.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:215,숨소리조차 남기지 않고 단숨에 베어 넘기는 궤적을 점검할 거야.
+ui.requests-data.L215.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:215,"내가 다시 네 옆에 멈춰 서는 순간까지, 시선 떼지 말고 보고 있어."
+ui.requests-data.L216,src/preview/requests-data.js,시스템,src/preview/requests-data.js:216,옷자락 한 번 안 엉키고 깔끔했지? …그래도 네 시선이 닿아 있으니 묘하게 의식되네.
+ui.requests-data.L216.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:216,"암살자가 누군가의 눈길을 신경 쓰다니, 좋은 버릇은 아닌데."
+ui.requests-data.L216.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:216,방금 감각을 정리하다 네 얘기도 한 줄 적었어. 다른 사람 눈엔 띄지 않게 해.
+ui.requests-data.L217,src/preview/requests-data.js,시스템,src/preview/requests-data.js:217,돌아오는 발걸음
+ui.requests-data.L217.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:217,루나를 편성해 보스 1체 격파
+ui.requests-data.L218,src/preview/requests-data.js,시스템,src/preview/requests-data.js:218,거물급 표적이 움직이기 시작했어. 소란이 커지기 전에 내가 숨통을 끊어 놓을게.
+ui.requests-data.L218.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:218,내가 정면에서 녀석의 시야를 묶는 동안 내 등 뒤는 온전히 네게 맡긴다.
+ui.requests-data.L218.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:218,"깔끔하게 정리하고 오면… 저번에 미뤄 둔 춤, 반 곡쯤은 맞춰 줄게."
+ui.requests-data.L219,src/preview/requests-data.js,시스템,src/preview/requests-data.js:219,표적 침묵 확인. 네가 등 뒤를 받쳐 줘서 칼끝이 일 밀리도 안 흔들렸어.
+ui.requests-data.L219.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:219,…서 있지만 말고 손 내밀어. 돌아오면 보폭 맞춰 준다고 내가 먼저 말했잖아.
+ui.requests-data.L219.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:219,칼 안 쥔 손에 쥐여 주는 편지니까 놓치지 마. 파트너한테 한 말은 지키는 편이야.
+ui.requests-data.L220,src/preview/requests-data.js,시스템,src/preview/requests-data.js:220,왕녀의 짧은 외출
+ui.requests-data.L220.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:220,자스민을 편성해 원정 1번 클리어
+ui.requests-data.L221,src/preview/requests-data.js,시스템,src/preview/requests-data.js:221,궁정의 알현 일정이 마침 일찍 끝났어요. 저와 정원 바깥까지 잠깐 걸으실래요?
+ui.requests-data.L221.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:221,"수행원 없이 단둘이 나서는 산책이라니, 웬일인지 발걸음부터 가벼워지네요."
+ui.requests-data.L221.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:221,다녀오면 창가 테이블에서 차 한 잔만 같이해요. 누구의 시선도 닿지 않는 자리에서요.
+ui.requests-data.L222,src/preview/requests-data.js,시스템,src/preview/requests-data.js:222,이상하죠. 당신 옆을 걷는 동안엔 입꼬리에 힘을 주지 않아도 절로 미소가 났어요.
+ui.requests-data.L222.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:222,찻잔이 식을 때까지만… 성녀가 아니라 그냥 저로 앉아 있어도 될까요?
+ui.requests-data.L222.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:222,격식 있는 공문 대신 제 본래 필체로 적은 엽서예요. 당신만 읽어 주세요.
+ui.requests-data.L223,src/preview/requests-data.js,시스템,src/preview/requests-data.js:223,함께 모은 빛
+ui.requests-data.L223.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:223,여신강림 2번 사용
+ui.requests-data.L224,src/preview/requests-data.js,시스템,src/preview/requests-data.js:224,"모두가 기댈 빛을 부르는 일은 기쁘지만, 가끔은 손끝이 시릴 만큼 고요해져요."
+ui.requests-data.L224.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:224,"제가 하늘로 기도를 올리는 동안, 당신이 바로 아래에 서 계셔 주실래요?"
+ui.requests-data.L224.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:224,뒤돌아볼 곳이 있다는 사실만으로도 빛이 훨씬 따뜻하게 모이거든요.
+ui.requests-data.L225,src/preview/requests-data.js,시스템,src/preview/requests-data.js:225,빛이 쏟아지는 한가운데서도 당신 눈빛만은 흔들림 없이 저를 보고 있었네요.
+ui.requests-data.L225.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:225,덕분에 오늘은 조금도 외롭지 않았어요. …이 약한 말은 우리 둘만의 비밀이에요.
+ui.requests-data.L225.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:225,꾸미지 않은 마음을 담았어요. 공식 초상화보다 이 글이 훨씬 저를 닮았을 거예요.
+ui.requests-data.L226,src/preview/requests-data.js,시스템,src/preview/requests-data.js:226,보랏빛 곁자리
+ui.requests-data.L226.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:226,자스민·루나를 함께 편성해 원정 1번 클리어
+ui.requests-data.L227,src/preview/requests-data.js,시스템,src/preview/requests-data.js:227,루나와 같은 길을 나설 구실을… 사실 어제부터 궁리하고 있었어요.
+ui.requests-data.L227.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:227,"제가 부르면 그 아이가 피할지도 모르니, 당신이 저희 둘을 함께 묶어 주실래요?"
+ui.requests-data.L227.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:227,"후후, 작전명은 비밀이에요. 언니 노릇도 당신 도움 없이는 쉽지 않네요."
+ui.requests-data.L228,src/preview/requests-data.js,시스템,src/preview/requests-data.js:228,보셨나요? 루나가 모른 척하면서도 바람이 부는 쪽을 내내 막아서 주었어요.
+ui.requests-data.L228.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:228,그 아이의 보랏빛 옷자락을 이렇게 가까이서 본 게 얼마 만인지… 다 당신 덕분이에요.
+ui.requests-data.L228.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:228,고마운 공모자님께 드리는 밀서예요. 루나 앞에서는 눈짓도 하시면 안 돼요?
+ui.requests-data.L229,src/preview/requests-data.js,시스템,src/preview/requests-data.js:229,여왕의 발걸음
+ui.requests-data.L229.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:229,크림슨 퀸을 편성해 원정 1번 클리어
+ui.requests-data.L230,src/preview/requests-data.js,시스템,src/preview/requests-data.js:230,"그대, 채비를 갖추어라. 오늘은 짐이 친히 성문 밖으로 나서겠다."
+ui.requests-data.L230.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:230,"양피지 보고서만으로는 국경의 흙냄새도, 바람의 무게도 가늠할 수 없는 법이니."
+ui.requests-data.L230.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:230,돌아오는 순간까지 짐의 곁을 비우지 마라.
+ui.requests-data.L231,src/preview/requests-data.js,시스템,src/preview/requests-data.js:231,직접 두 눈으로 담고 돌아온 길이다. 책상 위 숫자보다 백 배는 선명하구나.
+ui.requests-data.L231.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:231,짐 앞에서도 시선을 피하지 않던 그대의 곧은 눈매도 여전하고.
+ui.requests-data.L231.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:231,가시조차 다듬지 않은 채 꺾어 온 장미다. 그대 손이라면 피하지 않고 받겠지.
+ui.requests-data.L232,src/preview/requests-data.js,시스템,src/preview/requests-data.js:232,장미가 거두는 것
+ui.requests-data.L232.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:232,붉은 조공 2번 사용
+ui.requests-data.L233,src/preview/requests-data.js,시스템,src/preview/requests-data.js:233,"왕관이 거두어들이는 힘은 화려하나, 그 대가의 무게까지 잊어선 군주라 할 수 없지."
+ui.requests-data.L233.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:233,"짐이 전장 한복판에서 붉은 장미를 피워 올릴 때, 그대는 냉정하게 그 끝을 지켜보거라."
+ui.requests-data.L233.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:233,아첨 섞인 찬사는 필요 없다. 그대가 본 그대로를 짐에게 고해 다오.
+ui.requests-data.L234,src/preview/requests-data.js,시스템,src/preview/requests-data.js:234,붉게 흩날리는 꽃잎 너머로도 그대의 눈동자는 조금도 흔들리지 않았구나.
+ui.requests-data.L234.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:234,"듣기 좋은 말만 고르는 신하들 사이에서, 그대의 침묵과 직언만이 짐을 숨 쉬게 한다."
+ui.requests-data.L234.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:234,옥좌에서가 아니라 짐의 손으로 직접 건네는 답례다. 그대 방에 두거라.
+ui.requests-data.L235,src/preview/requests-data.js,시스템,src/preview/requests-data.js:235,국경의 그림자
+ui.requests-data.L235.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:235,크림슨 퀸을 편성해 보스 2체 격파
+ui.requests-data.L236,src/preview/requests-data.js,시스템,src/preview/requests-data.js:236,변방 너머에서 왕국의 숨통을 노리는 거대한 그림자들이 꿈틀거린다는 전갈이다.
+ui.requests-data.L236.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:236,근위대 뒤에 숨을 생각은 없다. 그대는 짐과 나란히 서서 전장의 끝을 목도하거라.
+ui.requests-data.L236.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:236,단 한 치의 땅도 내어주지 않겠다. 짐을 따르라.
+ui.requests-data.L237,src/preview/requests-data.js,시스템,src/preview/requests-data.js:237,위협은 꺾였다. 그대가 짚어 준 흐름이 한 치의 어긋남도 없었구나.
+ui.requests-data.L237.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:237,"그을린 폐허의 돌을 짐에게 내밀던 그날처럼, 오늘 지킨 땅의 무게도 함께 기억하자."
+ui.requests-data.L237.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:237,방금 지켜 낸 들녘에서 피어난 송이들이다. 그대야말로 받을 자격이 충분하다.
+ui.requests-data.L238,src/preview/requests-data.js,시스템,src/preview/requests-data.js:238,형아와 꿈 산책
+ui.requests-data.L238.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:238,루미를 편성해 원정 1번 클리어
+ui.requests-data.L239,src/preview/requests-data.js,시스템,src/preview/requests-data.js:239,형아다! 눈 비비고 일찍 일어났으니까 오늘은 루미랑 같이 나가자!
+ui.requests-data.L239.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:239,어젯밤 꿈에서 형아 손 꼭 잡고 걷던 반짝이는 언덕길을 미리 봐 뒀거든.
+ui.requests-data.L239.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:239,꿈보다 진짜가 더 재미있는지 확인하러 가자! 루미 손 놓치면 안 돼!
+ui.requests-data.L240,src/preview/requests-data.js,시스템,src/preview/requests-data.js:240,"에헤헤, 역시 꿈속보다 진짜 형아 손이 열 배는 더 따뜻했어!"
+ui.requests-data.L240.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:240,형아가 옆에서 걸어 주니까 큰 모자가 바람에 날아갈 걱정도 안 했지롱.
+ui.requests-data.L240.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:240,루미 주머니에서 제일 반짝이는 걸로 꺼냈어! 하나씩 입에 물면 달콤함도 두 배야!
+ui.requests-data.L241,src/preview/requests-data.js,시스템,src/preview/requests-data.js:241,꿈의 메아리 연습
+ui.requests-data.L241.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:241,꿈의 메아리 2번 사용
+ui.requests-data.L242,src/preview/requests-data.js,시스템,src/preview/requests-data.js:242,"형아, 대현자 루미가 주문을 외우면 동료들 마음속 꿈도 다시 반짝반짝 깨어난다?"
+ui.requests-data.L242.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:242,구슬에 달빛 비친 거 아니고 진짜 마법이거든! 옆에서 눈 크게 뜨고 봐 줘!
+ui.requests-data.L242.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:242,루미가 지팡이 높이 들 때 형아도 응원해 주면 목소리가 더 씩씩해질 거야!
+ui.requests-data.L243,src/preview/requests-data.js,시스템,src/preview/requests-data.js:243,"봤어, 형아?! 루미 목소리가 퍼지니까 다들 기운이 펄펄 났지!"
+ui.requests-data.L243.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:243,형아가 고개 끄덕여 주는 거 보고 신나서 모자 챙이 내려오는 줄도 몰랐어. 에헤헤.
+ui.requests-data.L243.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:243,"자, 상으로 주는 작은 별이야! 깨물지 말고 녹여 먹어야 좋은 꿈이 오래간대!"
+ui.requests-data.L244,src/preview/requests-data.js,시스템,src/preview/requests-data.js:244,대현자의 별 셋
+ui.requests-data.L244.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:244,루미를 3성까지 합성
+ui.requests-data.L245,src/preview/requests-data.js,시스템,src/preview/requests-data.js:245,"형아, 책에서 봤는데 진짜 대현자는 모자 끝까지 별빛이 꽉 차 있어야 한대!"
+ui.requests-data.L245.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:245,루미가 더 멋지고 큰 마법사가 될 수 있게 형아가 옆에서 도와줄래?
+ui.requests-data.L245.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:245,이번엔 토끼 모양 구슬 말고 진짜 대현자의 빛이야! 형아가 일 호 증인 서 줘!
+ui.requests-data.L246,src/preview/requests-data.js,시스템,src/preview/requests-data.js:246,"우와아, 지팡이 끝이 눈부시게 반짝거려! 형아, 이제 루미 진짜 어엿한 대현자 맞지?!"
+ui.requests-data.L246.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:246,양피지 지도 맨 구석에도 오늘 날짜랑 형아 이름을 크게 적어 놨어!
+ui.requests-data.L246.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:246,"대현자 루미가 하사하는 보물이야! 마법구슬 옆에 아껴 둔 거니까 맛있게 먹어, 에헤헤!"
+ui.requests-data.L247,src/preview/requests-data.js,시스템,src/preview/requests-data.js:247,친우의 곁
+ui.requests-data.L247.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:247,체리프린스를 편성해 원정 1번 클리어
+ui.requests-data.L248,src/preview/requests-data.js,시스템,src/preview/requests-data.js:248,"나의 친우여, 오늘 외출에는 왕자가 아닌 한 사람의 검객으로 동행해도 되겠습니까?"
+ui.requests-data.L248.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:248,"화려한 연회장의 찬사보다, 당신과 나란히 흙길을 밟는 편이 훨씬 숨통이 트이거든요."
+ui.requests-data.L248.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:248,돌아오는 길에는 정원 분수대 난간에서 잠시 밤바람을 쐬며 쉬어 가지요.
+ui.requests-data.L249,src/preview/requests-data.js,시스템,src/preview/requests-data.js:249,"친우여, 보폭을 맞추어 걸으니 먼 원정길도 달밤의 산책처럼 산뜻했습니다."
+ui.requests-data.L249.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:249,약속대로 분수대에 오니 물소리가 시원하군요. 격식은 내려놓고 제 옆에 편히 앉으시지요.
+ui.requests-data.L249.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:249,오늘 나눈 담소에 어울리는 고운 빛깔의 꽃을 골랐습니다. 기꺼이 받아 주시겠습니까?
+ui.requests-data.L250,src/preview/requests-data.js,시스템,src/preview/requests-data.js:250,검에 담은 약속
+ui.requests-data.L250.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:250,체리프린스를 편성해 보스 1체 격파
+ui.requests-data.L251,src/preview/requests-data.js,시스템,src/preview/requests-data.js:251,거친 위협이 앞길을 가로막는다면 주저 말고 제 이름을 불러 주십시오.
+ui.requests-data.L251.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:251,"연회용 장식검이 아니라, 소중한 친우를 지키기 위해 벼린 칼날을 보여 드리겠습니다."
+ui.requests-data.L251.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:251,소란을 잠재운 뒤에는 아무 일 없었던 듯 다시 평온한 오후로 돌아오지요.
+ui.requests-data.L252,src/preview/requests-data.js,시스템,src/preview/requests-data.js:252,당신께서 등 뒤에서 믿고 지켜봐 주신 덕에 검끝에 추호의 망설임도 없었습니다.
+ui.requests-data.L252.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:252,수백 명의 갈채보다 친우가 건네는 눈빛 하나가 제 어깨를 훨씬 든든하게 만드네요.
+ui.requests-data.L252.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:252,검을 거둔 손으로 전하는 작은 경의입니다. 은은한 향기가 당신의 저녁에 머물기를.
+ui.requests-data.L253,src/preview/requests-data.js,시스템,src/preview/requests-data.js:253,검과 불빛
+ui.requests-data.L253.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:253,체리프린스·화염의현자를 함께 편성해 원정 1번 클리어
+ui.requests-data.L254,src/preview/requests-data.js,시스템,src/preview/requests-data.js:254,화염의현자 공의 묵직한 불길과 제 검이 나란히 선다면 어떤 전장도 두렵지 않겠지요.
+ui.requests-data.L254.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:254,"친우여, 오늘은 그 노련한 선배님과 저를 함께 앞세워 길을 나서 보시겠습니까?"
+ui.requests-data.L254.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:254,뜨거운 불빛 아래서도 당신의 자리만큼은 가장 안전하게 지켜 내겠습니다.
+ui.requests-data.L255,src/preview/requests-data.js,시스템,src/preview/requests-data.js:255,거센 화염 속에서도 중심을 잡아 주시는 당신의 지휘가 유독 돋보였습니다.
+ui.requests-data.L255.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:255,"든든한 전우와 마음을 터놓을 친우가 모두 곁에 있으니, 오늘 밤 잔은 유달리 달겠군요."
+ui.requests-data.L255.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:255,분수대 물안개에 살짝 적셔 싱그러움을 살려 두었습니다. 당신을 위한 마음입니다.
+ui.requests-data.L256,src/preview/requests-data.js,시스템,src/preview/requests-data.js:256,열 걸음 너머
+ui.requests-data.L256.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:256,베놈을 편성해 원정 1번 클리어
+ui.requests-data.L257,src/preview/requests-data.js,시스템,src/preview/requests-data.js:257,…오늘도 열 걸음 밖에서 멈추지 않고 제 곁까지 걸어와 주셨군요.
+ui.requests-data.L257.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:257,바람 아래쪽엔 제가 서 있을게요. 그러니 저도 당신과 같은 길을 걷게 해 주시겠어요?
+ui.requests-data.L257.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:257,누구도 시들지 않도록 숨결 하나까지 조심하며 따라갈게요.
+ui.requests-data.L258,src/preview/requests-data.js,시스템,src/preview/requests-data.js:258,아무것도 시들지 않은 채 당신과 나란히 돌아왔어요… 아직 꿈을 꾸는 것만 같아요.
+ui.requests-data.L258.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:258,제 그림자를 피하지 않고 보폭을 맞춰 준 사람은 오직 당신 한 분뿐이니까요.
+ui.requests-data.L258.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:258,독기가 안 닿게 유리병에 밀봉해 둔 달콤한 거예요. 손바닥 위에 조심히 놓아 드릴게요.
+ui.requests-data.L259,src/preview/requests-data.js,시스템,src/preview/requests-data.js:259,조심스러운 독의 빛
+ui.requests-data.L259.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:259,플래이그 2번 사용
+ui.requests-data.L260,src/preview/requests-data.js,시스템,src/preview/requests-data.js:260,제 몸에 감도는 초록빛 안개가 주위를 해칠까 봐 늘 손끝을 숨기고 살았어요.
+ui.requests-data.L260.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:260,이 독기조차 적들에게만 향한다면… 당신을 지키는 방패가 될 수 있을까요?
+ui.requests-data.L260.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:260,…피하지 말고 지켜봐 주시겠어요? 당신 시선이 닿아 있으면 독맥이 요동치지 않아요.
+ui.requests-data.L261,src/preview/requests-data.js,시스템,src/preview/requests-data.js:261,안개가 자욱하게 번지는 순간에도 당신은 한 발짝도 물러서지 않으셨군요.
+ui.requests-data.L261.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:261,제 힘을 두려워하지 않는 그 눈동자를 보며 비로소 길게 숨을 내쉴 수 있었어요.
+ui.requests-data.L261.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:261,쓴맛 대신 달콤함만 남은 결정이에요. 당신 앞에서는 이런 걸 건넬 수 있어 기뻐요.
+ui.requests-data.L262,src/preview/requests-data.js,시스템,src/preview/requests-data.js:262,놓지 않는 용기
+ui.requests-data.L262.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:262,베놈을 편성해 보스 1체 격파
+ui.requests-data.L263,src/preview/requests-data.js,시스템,src/preview/requests-data.js:263,"숨이 막힐 만큼 거대한 위협을 마주하면, 사실 저도 손끝이 차갑게 떨려요."
+ui.requests-data.L263.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:263,"그래도 이번만큼은 당신 등 뒤에 숨지 않고, 제 나비들로 그 앞을 가로막고 싶어요."
+ui.requests-data.L263.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:263,당신이 다치지 않도록… 제게 가장 험한 길목을 맡겨 주시겠어요?
+ui.requests-data.L264,src/preview/requests-data.js,시스템,src/preview/requests-data.js:264,…끝났군요. 당신 옷깃 하나 상하지 않아서 정말 다행이에요.
+ui.requests-data.L264.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:264,겁이 날 때마다 지난번 제 손을 감싸 주셨던 그 체온을 떠올리며 버텼어요.
+ui.requests-data.L264.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:264,"오늘의 작은 답례예요. …그리고 실례가 안 된다면, 일 분만 다시 손을 잡아도 될까요?"
+ui.requests-data.L265,src/preview/requests-data.js,시스템,src/preview/requests-data.js:265,파트너와 한 걸음
+ui.requests-data.L265.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:265,베히모스를 편성해 원정 1번 클리어
+ui.requests-data.L266,src/preview/requests-data.js,시스템,src/preview/requests-data.js:266,"왔는가, 파트너! 봉인에서 풀려난 몸인데 가만히 서 있기만 하니 어깨가 굳는군."
+ui.requests-data.L266.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:266,나와 정원 너머 대지를 밟으러 가자. 땅이 얼마나 단단한지 발끝으로 재 보는 거다!
+ui.requests-data.L266.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:266,"흐하하, 네 등 뒤는 내 그림자만으로도 든든히 가려질 테니 걱정 마라!"
+ui.requests-data.L267,src/preview/requests-data.js,시스템,src/preview/requests-data.js:267,"상쾌한 행군이었다, 파트너! 햇살 아래서 땅을 밟는 감각은 언제나 새롭군."
+ui.requests-data.L267.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:267,"사슬을 풀고 처음 맞았던 그 아침처럼, 네 옆을 걸으면 숨통이 탁 트인다."
+ui.requests-data.L267.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:267,펜대가 내 손엔 영 이쑤시개 같아서 종이가 살짝 구겨졌다만… 진심이니 받아 두어라!
+ui.requests-data.L268,src/preview/requests-data.js,시스템,src/preview/requests-data.js:268,땅을 울리는 주먹
+ui.requests-data.L268.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:268,대지분쇄 2번 사용
+ui.requests-data.L269,src/preview/requests-data.js,시스템,src/preview/requests-data.js:269,태초의 괴수라 불리던 주먹을 너무 아껴 두었더니 피가 식을 지경이다!
+ui.requests-data.L269.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:269,대지를 시원하게 갈라 적들의 기세를 단숨에 눌러 버릴 참이니 길을 터 다오.
+ui.requests-data.L269.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:269,"파트너, 넌 먼지가 안 튀는 내 반걸음 뒤에서 이 베히모스의 진가를 똑똑히 보아라!"
+ui.requests-data.L270,src/preview/requests-data.js,시스템,src/preview/requests-data.js:270,쿵 울리던 진동이 아직 주먹 끝에 남았군! 막혔던 체증이 단번에 내려가는 기분이다!
+ui.requests-data.L270.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:270,"힘을 해방해도 폭주하지 않는 건, 돌아갈 자리에 네가 서 있기 때문이겠지. 흐하하!"
+ui.requests-data.L270.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:270,오늘의 호쾌한 울림만큼 큼직한 글씨로 적어 왔다. 호탕하게 웃으며 읽어 봐라!
+ui.requests-data.L271,src/preview/requests-data.js,시스템,src/preview/requests-data.js:271,큰 어깨의 약속
+ui.requests-data.L271.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:271,베히모스를 편성해 보스 1체 격파
+ui.requests-data.L272,src/preview/requests-data.js,시스템,src/preview/requests-data.js:272,"파트너, 저기 지평선 끝에서 제법 덩치 값을 하는 녀석이 기어 나오는 모양이군."
+ui.requests-data.L272.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:272,거대한 상대일수록 이 베히모스가 정면에서 뿔을 맞대고 꺾어 주어야 제맛이지!
+ui.requests-data.L272.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:272,한바탕 치르고 나면 절벽 바위에서 운해나 보자. 네가 기댈 왼쪽 어깨는 비워 두마.
+ui.requests-data.L273,src/preview/requests-data.js,시스템,src/preview/requests-data.js:273,흐하하! 산을 흔들던 놈도 우리 둘의 호흡 앞에서는 무릎을 꿇는군!
+ui.requests-data.L273.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:273,약속대로 내 어깨를 내어주지. 먼 길 지휘하느라 고단했을 테니 잠시 눈을 붙여도 좋다.
+ui.requests-data.L273.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:273,네가 숨을 고르는 동안 바위 위에서 끄적인 짧은 글이다. 주머니에 챙겨 두어라.
+ui.requests-data.L274,src/preview/requests-data.js,시스템,src/preview/requests-data.js:274,두 번째 외출
+ui.requests-data.L274.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:274,골드드래곤을 편성해 원정 1번 클리어
+ui.requests-data.L275,src/preview/requests-data.js,시스템,src/preview/requests-data.js:275,"그대여, 동전 다섯 닢의 빚을 갚으러 왔단다. 약속한 다음번 외출이지."
+ui.requests-data.L275.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:275,"그대가 골라 준 노을빛 머리끈도 단정히 매었으니, 오늘은 어디로 걸음을 옮겨 볼까?"
+ui.requests-data.L275.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:275,행선지는 그대가 정하렴. 황금보다 귀한 건 그대와 나란히 걷는 시간 자체니까.
+ui.requests-data.L276,src/preview/requests-data.js,시스템,src/preview/requests-data.js:276,"후후, 오늘 외출도 무사히 마쳤으니 장부에서 한 줄을 지워야 할 텐데…"
+ui.requests-data.L276.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:276,"헌데 돌아오는 길에 그대가 웃었으니, 내 셈법으론 빚이 오히려 하나 늘었단다."
+ui.requests-data.L276.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:276,오늘치 이자라고 생각하고 받으렴. 금화보다 그대 두 손에 훨씬 잘 어울리는 빛깔이구나.
+ui.requests-data.L277,src/preview/requests-data.js,시스템,src/preview/requests-data.js:277,금괴 대신 치르는 것
+ui.requests-data.L277.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:277,얼티밋브레스 2번 사용
+ui.requests-data.L278,src/preview/requests-data.js,시스템,src/preview/requests-data.js:278,"금괴도 보석도 사양하던 그대이니, 오늘은 용의 군주의 황금빛 숨결을 보여 주마."
+ui.requests-data.L278.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:278,하늘을 가르는 찬란한 빛줄기가 그대의 앞길을 어떻게 밝히는지 지켜보아 주겠느냐?
+ui.requests-data.L278.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:278,그대가 눈을 떼지 않고 보아 주어야 오늘의 셈이 비로소 맞아떨어진단다.
+ui.requests-data.L279,src/preview/requests-data.js,시스템,src/preview/requests-data.js:279,눈부신 빛 속에서도 그대는 내 모습을 놓치지 않고 바라보고 있었구나.
+ui.requests-data.L279.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:279,"…큰일이군. 빚을 갚으려 한 일인데, 그대 눈빛을 보니 내가 또 빚을 진 기분이다."
+ui.requests-data.L279.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:279,"거스름돈 걱정 없이 건넬 수 있는 봄의 보물이란다. 가까이서 향기를 맡아 보렴, 후후."
+ui.requests-data.L280,src/preview/requests-data.js,시스템,src/preview/requests-data.js:280,맡겨 둔 등
+ui.requests-data.L280.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:280,골드드래곤을 편성해 보스 2체 격파
+ui.requests-data.L281,src/preview/requests-data.js,시스템,src/preview/requests-data.js:281,그대와 걷는 한가로운 산책길에 눈치 없는 거물들이 그림자를 드리운 모양이구나.
+ui.requests-data.L281.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:281,"감히 내 채권자의 발걸음을 방해하다니, 용의 위엄으로 길목을 말끔히 치워 두어야겠지."
+ui.requests-data.L281.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:281,오늘은 그대에게 내 등을 맡기마. 곁에서 함께 호흡을 맞추어 주겠느냐?
+ui.requests-data.L282,src/preview/requests-data.js,시스템,src/preview/requests-data.js:282,방해꾼들은 모두 물러갔다. 이제 다시 느긋하게 남은 외출 횟수를 헤아릴 수 있겠구나.
+ui.requests-data.L282.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:282,누군가에게 온전히 등을 맡긴 것이 몇백 년 만인지… 생각보다 참 아늑한 일이구나.
+ui.requests-data.L282.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:282,오늘은 내가 그대에게 기댄 답례란다. 다 갚을 생각은 아직도 없지만 말이지.
+ui.requests-data.L283,src/preview/requests-data.js,시스템,src/preview/requests-data.js:283,짧은 하루의 동행
+ui.requests-data.L283.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:283,시간의지배자를 편성해 원정 1번 클리어
+ui.requests-data.L284,src/preview/requests-data.js,시스템,src/preview/requests-data.js:284,후아암… 영겁의 서고에만 앉아 있었더니 모래 흐르는 소리도 단조롭구나.
+ui.requests-data.L284.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:284,그대의 오늘을 조금 나누어 주겠느냐? 필멸자의 보폭으로 정원 밖을 거닐고 싶구나.
+ui.requests-data.L284.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:284,"다녀오거든 찻물이 식기 전에 마주 앉아, 그 찰나가 얼마나 달콤했는지 되새겨 보자."
+ui.requests-data.L285,src/preview/requests-data.js,시스템,src/preview/requests-data.js:285,"수천 년은 덧없이 흐르더니, 그대와 걷는 한 시간은 유독 아쉬울 만큼 빠르구나."
+ui.requests-data.L285.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:285,찻잔에 김이 가장 예쁘게 오를 때다. 이리 가까이 앉으렴.
+ui.requests-data.L285.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:285,접시 옆에 작은 단것을 놓아 두었다. 그대의 시간처럼 서서히 녹는 맛이 좋더구나.
+ui.requests-data.L286,src/preview/requests-data.js,시스템,src/preview/requests-data.js:286,순간의 틈
+ui.requests-data.L286.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:286,아직 오지 않은 순간 2번 사용
+ui.requests-data.L287,src/preview/requests-data.js,시스템,src/preview/requests-data.js:287,"세상의 시곗바늘을 잠시 묶어 두고, 우리 둘만 숨 쉬는 고요한 틈을 열어 보이마."
+ui.requests-data.L287.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:287,몰아치던 적들조차 박제된 풍경 속에서 그대가 어떤 표정을 짓는지 가까이서 보고 싶구나.
+ui.requests-data.L287.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:287,염려 마라. 그대의 소중한 내일을 깎아 먹는 금기가 아니니.
+ui.requests-data.L288,src/preview/requests-data.js,시스템,src/preview/requests-data.js:288,"모두가 멈춰 선 정적 속에서도, 그대의 눈동자만큼은 흔들림 없이 나를 비추고 있었구나."
+ui.requests-data.L288.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:288,수만 번의 세계선을 굽어보았어도 그 모습만큼은 도무지 싫증이 나지 않는단다.
+ui.requests-data.L288.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:288,멈춘 시간의 여운을 닮은 설탕 결정이다. 깨물지 말고 천천히 굴려 먹으렴.
+ui.requests-data.L289,src/preview/requests-data.js,시스템,src/preview/requests-data.js:289,쌓여 가는 모래
+ui.requests-data.L289.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:289,시간의지배자를 3성까지 합성
+ui.requests-data.L290,src/preview/requests-data.js,시스템,src/preview/requests-data.js:290,후아암… 모래시계의 아래쪽이 차오를수록 시간의 밀도는 한층 깊고 무거워지는 법이지.
+ui.requests-data.L290.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:290,그대의 손으로 내 모래시계에 더 짙은 권능을 채워 보겠느냐?
+ui.requests-data.L290.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:290,조급해할 것 없다. 영원을 다스리는 내게 기다림만큼 흔한 것도 없으니.
+ui.requests-data.L291,src/preview/requests-data.js,시스템,src/preview/requests-data.js:291,호오… 차오른 황금빛 모래가 이토록 영롱하게 빛날 줄은 미처 몰랐구나.
+ui.requests-data.L291.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:291,아마 그대와 나눈 사소한 인사들이 모래알마다 스며든 덕분이겠지.
+ui.requests-data.L291.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:291,"영겁에 비하면 티끌만 한 크기이나, 오늘 내가 가장 아끼는 단맛이란다. 받으렴."
+ui.requests-data.L292,src/preview/requests-data.js,시스템,src/preview/requests-data.js:292,별바다의 동행
+ui.requests-data.L292.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:292,은하고래를 편성해 원정 1번 클리어
+ui.requests-data.L293,src/preview/requests-data.js,시스템,src/preview/requests-data.js:293,수억 광년의 성운을 유영해 오늘도 당신이 서 있는 이 정원에 닻을 내렸습니다.
+ui.requests-data.L293.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:293,이번 항해에는 당신과 나란히 발을 맞추어 지상 너머의 길을 걸어 보고 싶군요.
+ui.requests-data.L293.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:293,돌아오는 길에는 밤하늘에서 가장 오래된 별자리의 노래를 들려드리겠습니다.
+ui.requests-data.L294,src/preview/requests-data.js,시스템,src/preview/requests-data.js:294,당신과 나란히 새긴 오늘의 궤적을 제 성도 맨 앞장에 기록해 두겠습니다.
+ui.requests-data.L294.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:294,차갑고 아득한 우주 너머에서도 오늘 맞잡은 이 온기만큼은 잊히지 않겠지요.
+ui.requests-data.L294.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:294,손바닥을 펼쳐 보시겠어요? 손끝을 태우지 않는 작고 달콤한 별 조각을 올려 드릴게요.
+ui.requests-data.L295,src/preview/requests-data.js,시스템,src/preview/requests-data.js:295,모여드는 별의 자리
+ui.requests-data.L295.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:295,별바다의 중심 2번 사용
+ui.requests-data.L296,src/preview/requests-data.js,시스템,src/preview/requests-data.js:296,흩어진 별빛들을 한가운데로 불러 모아 밤바다의 소용돌이를 일으키려 합니다.
+ui.requests-data.L296.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:296,어둠 속에서 길 잃은 빛들이 어떻게 서로를 끌어당기는지 곁에서 지켜봐 주시겠습니까?
+ui.requests-data.L296.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:296,당신이 등대처럼 서 계셔 주신다면 파도가 길을 헤매지 않을 겁니다.
+ui.requests-data.L297,src/preview/requests-data.js,시스템,src/preview/requests-data.js:297,깊은 밤하늘이 열렸다가 고요히 가라앉았습니다. 참으로 평온한 파장이었지요.
+ui.requests-data.L297.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:297,당신이 곁을 지켜 주신 덕분에 별바다의 윤슬이 평소보다 한결 포근하게 빛났습니다.
+ui.requests-data.L297.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:297,은하의 포말이 굳어 만들어진 듯한 작은 결정입니다. 달콤한 여운을 음미해 보세요.
+ui.requests-data.L298,src/preview/requests-data.js,시스템,src/preview/requests-data.js:298,성광을 따라가는 항해
+ui.requests-data.L298.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:298,은하고래·은토끼를 함께 편성해 원정 1번 클리어
+ui.requests-data.L299,src/preview/requests-data.js,시스템,src/preview/requests-data.js:299,은토끼가 새벽마다 올리는 맑은 성광은 까마득한 성운 끝에서도 고요히 관측되곤 합니다.
+ui.requests-data.L299.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:299,지상의 기도 소리와 밤하늘의 물결이 나란히 흐르도록 저희 둘을 이끌어 주시겠습니까?
+ui.requests-data.L299.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:299,당신과 함께 그 잔잔한 빛의 항로를 거닐어 보고 싶습니다.
+ui.requests-data.L300,src/preview/requests-data.js,시스템,src/preview/requests-data.js:300,작은 촛불 같은 기도와 광활한 은하가 어우러져 잊지 못할 밤길이 되었습니다.
+ui.requests-data.L300.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:300,"수천억 별자리를 지나왔어도, 이토록 다정한 빛들이 모이는 곳은 언제나 당신 곁이군요."
+ui.requests-data.L300.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:300,오늘 항해의 작은 별 조각입니다. 당신의 밤이 늘 이처럼 달콤하고 평온하기를 바랍니다.
+ui.requests-data.L301,src/preview/requests-data.js,시스템,src/preview/requests-data.js:301,돌아올 문 앞
+ui.requests-data.L301.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:301,둠을 편성해 원정 1번 클리어
+ui.requests-data.L302,src/preview/requests-data.js,시스템,src/preview/requests-data.js:302,…외출할 거면 혼자 나서지 말고 날 불러.
+ui.requests-data.L302.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:302,눈 떼면 어디서 또 경계심도 없이 꾸벅꾸벅 졸고 있을지 알 수가 없으니.
+ui.requests-data.L302.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:302,사각지대와 퇴로는 내가 전부 맡는다. 넌 앞만 똑바로 보고 걸어.
+ui.requests-data.L303,src/preview/requests-data.js,시스템,src/preview/requests-data.js:303,귀환 완료. 창문 걸쇠랑 문단속까지 이미 확인해 뒀다.
+ui.requests-data.L303.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:303,네가 긁힌 데 없이 돌아온 것만 보면 돼. 내 쪽 일은 굳이 캐묻지 마라.
+ui.requests-data.L303.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:303,책상 모서리에 접어 둔 쪽지다. 잠들기 전에 읽고 등불은 꼭 꺼라.
+ui.requests-data.L304,src/preview/requests-data.js,시스템,src/preview/requests-data.js:304,거래 뒤의 침묵
+ui.requests-data.L304.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:304,왕궁의 암거래 2번 사용
+ui.requests-data.L305,src/preview/requests-data.js,시스템,src/preview/requests-data.js:305,정원 바깥의 시끄러운 놈들은 물밑 방식으로 조용히 정리할 생각이다.
+ui.requests-data.L305.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:305,깨끗한 일 처리는 아니지만… 네 손에 먼지 하나 안 묻히고 끝내기엔 가장 빠르지.
+ui.requests-data.L305.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:305,"그림자 속에서 오가는 거래는 내가 처리할 테니, 넌 내 등 뒤만 지켜."
+ui.requests-data.L306,src/preview/requests-data.js,시스템,src/preview/requests-data.js:306,소음 정리 끝났다. 이제 당분간은 밤공기가 조용할 거다.
+ui.requests-data.L306.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:306,네가 망설임 없이 내 뒤를 맡아 준 덕에 한 번도 뒤돌아볼 필요가 없었군.
+ui.requests-data.L306.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:306,암호문도 지령서도 아니니까 미간 찌푸리지 말고 그냥 읽어. …너한테 쓴 거다.
+ui.requests-data.L307,src/preview/requests-data.js,시스템,src/preview/requests-data.js:307,서로 다른 시선
+ui.requests-data.L307.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:307,둠·명탐정을 함께 편성해 원정 1번 클리어
+ui.requests-data.L308,src/preview/requests-data.js,시스템,src/preview/requests-data.js:308,이번 일엔 명탐정도 같이 붙여라. 달갑진 않지만 눈썰미 하나는 확실한 남자니까.
+ui.requests-data.L308.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:308,"그자가 밝은 빛 아래의 단서를 짚는 동안, 난 빛이 안 닿는 어둠 속을 훑겠다."
+ui.requests-data.L308.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:308,양쪽 모두 빈틈을 지워 두면 네가 돌아올 길은 완벽히 안전해지겠지.
+ui.requests-data.L309,src/preview/requests-data.js,시스템,src/preview/requests-data.js:309,"탐정의 추리, 소문대로 집요하더군. 덕분에 쥐새끼 한 마리 놓치지 않았다."
+ui.requests-data.L309.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:309,너도 털끝 하나 안 다쳤고. …오늘 임무는 그걸로 백 점이다.
+ui.requests-data.L309.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:309,남의 손에 들어가기 전에 네가 직접 챙겨. 다 읽으면 서랍 깊숙이 넣어 두고.
+ui.requests-data.L310,src/preview/requests-data.js,시스템,src/preview/requests-data.js:310,함께 만드는 기적
+ui.requests-data.L310.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:310,신데렐라를 편성해 원정 1번 클리어
+ui.requests-data.L311,src/preview/requests-data.js,시스템,src/preview/requests-data.js:311,"누군가가 걸어 주는 마법을 기다리는 대신, 오늘은 제 발로 기적을 만들러 가 볼까요?"
+ui.requests-data.L311.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:311,저도 함께 데려가 주세요. 유리구두 끈도 풀리지 않게 단단히 고쳐 묶었답니다.
+ui.requests-data.L311.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:311,마지막까지 포기하지 않고 당신 옆자리를 지켜 보일게요!
+ui.requests-data.L312,src/preview/requests-data.js,시스템,src/preview/requests-data.js:312,해냈어요! 당신이 나란히 뛰어 주셔서 숨이 차는 줄도 몰랐네요.
+ui.requests-data.L312.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:312,구두 굽도 멀쩡해요! …그래도 돌아가는 길엔 팔 조금만 빌려주실래요?
+ui.requests-data.L312.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:312,오늘 우리가 직접 일궈 낸 기적의 증표로 꺾은 꽃이에요. 유리구두 옆에 두려다 당신께 드려요.
+ui.requests-data.L313,src/preview/requests-data.js,시스템,src/preview/requests-data.js:313,종이 울리는 순간
+ui.requests-data.L313.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:313,자정의 기적 2번 사용
+ui.requests-data.L314,src/preview/requests-data.js,시스템,src/preview/requests-data.js:314,예전엔 열두 시 종소리만 들려도 모든 게 사라질까 봐 심장이 내려앉곤 했어요.
+ui.requests-data.L314.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:314,하지만 이제는 그 종소리를 오히려 모두를 깨우는 희망의 신호로 바꾸어 울려 보려 해요.
+ui.requests-data.L314.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:314,"종이 울려 퍼지는 순간에 제가 도망치지 않도록, 당신이 눈을 맞춰 주실래요?"
+ui.requests-data.L315,src/preview/requests-data.js,시스템,src/preview/requests-data.js:315,종소리가 길게 울려 퍼졌는데도 두 발이 조금도 떨리지 않았어요!
+ui.requests-data.L315.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:315,"돌아볼 필요 없이 당신이 바로 옆에 서 계시니까, 자정이 와도 이제 무섭지 않네요."
+ui.requests-data.L315.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:315,마법이 풀린 뒤에도 시들지 않는 생화예요. 오늘 밤을 오래 기억하고 싶어서요.
+ui.requests-data.L316,src/preview/requests-data.js,시스템,src/preview/requests-data.js:316,조금 더 높은 별
+ui.requests-data.L316.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:316,신데렐라를 3성까지 합성
+ui.requests-data.L317,src/preview/requests-data.js,시스템,src/preview/requests-data.js:317,동화 속 주인공처럼 보호만 받는 자리에 머물고 싶지는 않아요.
+ui.requests-data.L317.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:317,"당신이 기댈 수 있도록, 저를 한층 더 단단하고 눈부신 모습으로 이끌어 주시겠어요?"
+ui.requests-data.L317.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:317,포기하지 않는 마음 끝에는 분명 진짜 기적이 기다리고 있을 테니까요!
+ui.requests-data.L318,src/preview/requests-data.js,시스템,src/preview/requests-data.js:318,어깨 위로 별빛이 쏟아져요. 이제 어떤 험한 길에서도 당신을 에스코트할 수 있겠어요!
+ui.requests-data.L318.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:318,넘어질 뻔한 순간마다 손을 잡아 일으켜 주신 당신이 제게는 진짜 기적이에요.
+ui.requests-data.L318.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:318,감사의 마음을 담아 꽃을 한가득 묶었어요. 앞으로의 자정도 늘 저와 보폭을 맞춰 걸어요!
+ui.requests-data.L319,src/preview/requests-data.js,시스템,src/preview/requests-data.js:319,한 조각의 약속
+ui.requests-data.L319.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:319,하모니어스를 편성해 원정 1번 클리어
+ui.requests-data.L320,src/preview/requests-data.js,시스템,src/preview/requests-data.js:320,스위트-! 오븐 예열해 두고 딱 당신을 기다리고 있었어요!
+ui.requests-data.L320.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:320,바깥바람 쐬고 오실래요? 걸으면서 새 파르페 층을 어떻게 쌓을지 구상하고 싶거든요.
+ui.requests-data.L320.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:320,둘이서 마주 앉아 떠먹을 수 있게 가장 큰 유리잔으로 준비해 둘게요!
+ui.requests-data.L321,src/preview/requests-data.js,시스템,src/preview/requests-data.js:321,"다녀왔어요! 자, 테이블 한가운데 유리잔 내려놓을게요."
+ui.requests-data.L321.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:321,맨 위 체리랑 첫 한 입은 무조건 당신 먼저예요. 웃는 얼굴을 봐야 맛이 딱 완성되거든요!
+ui.requests-data.L321.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:321,입가심으로 반짝이는 설탕 알맹이도 챙겼어요. 마지막 한 알까지 나눠야 진짜 하모니죠!
+ui.requests-data.L322,src/preview/requests-data.js,시스템,src/preview/requests-data.js:322,달콤한 앙상블
+ui.requests-data.L322.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:322,디저트 앙상블 2번 사용
+ui.requests-data.L323,src/preview/requests-data.js,시스템,src/preview/requests-data.js:323,각자 다른 맛을 내는 재료도 박자만 잘 맞추면 놀라운 레시피가 되거든요!
+ui.requests-data.L323.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:323,제 지휘봉 끝에서 달콤한 화음이 어떻게 부풀어 오르는지 바로 옆에서 봐 주세요.
+ui.requests-data.L323.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:323,당신이 미소 지어 주시면 크림이 두 배는 더 폭신하게 올라올 거예요!
+ui.requests-data.L324,src/preview/requests-data.js,시스템,src/preview/requests-data.js:324,스위트-! 모두의 발걸음이 한 조각 케이크처럼 부드럽게 어우러졌어요!
+ui.requests-data.L324.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:324,당신이 곁에서 리듬을 맞춰 주셔서 끝맛까지 깔끔했답니다.
+ui.requests-data.L324.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:324,손바닥 내밀어 보세요. 오늘 최고의 관객에게 드리는 달콤한 보너스예요!
+ui.requests-data.L325,src/preview/requests-data.js,시스템,src/preview/requests-data.js:325,사과와 크림
+ui.requests-data.L325.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:325,하모니어스·토피애플을 함께 편성해 원정 1번 클리어
+ui.requests-data.L326,src/preview/requests-data.js,시스템,src/preview/requests-data.js:326,토피애플의 톡톡 튀는 사과 시럽이랑 제 생크림을 합치면 어떤 맛이 날까요?
+ui.requests-data.L326.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:326,오늘은 저희 둘을 나란히 데리고 나가 주세요! 달콤한 신메뉴 개발이에요!
+ui.requests-data.L326.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:326,다녀오면 사탕 조각을 콕콕 올린 특제 디저트를 세 사람 접시에 나눠 담을게요.
+ui.requests-data.L327,src/preview/requests-data.js,시스템,src/preview/requests-data.js:327,"세상에, 새콤달콤하게 터지는 사과 맛을 크림이 폭 감싸 주네요! 대성공이에요!"
+ui.requests-data.L327.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:327,토피애플도 뾰로통한 척하면서 접시를 싹 비웠어요. 당신이 이어 준 하모니 덕분이죠!
+ui.requests-data.L327.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:327,기념으로 알록달록한 사탕 병도 열었어요. 우리 셋이 하나씩 입에 물고 건배해요!
+ui.requests-data.L328,src/preview/requests-data.js,시스템,src/preview/requests-data.js:328,옥좌 밖의 행차
+ui.requests-data.L328.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:328,혹한의마녀를 편성해 원정 1번 클리어
+ui.requests-data.L329,src/preview/requests-data.js,시스템,src/preview/requests-data.js:329,빙궁 안쪽만 지키고 있자니 바깥 기온이 얼마나 떨어졌는지 알 수가 없군.
+ui.requests-data.L329.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:329,네가 앞장서서 안내해라. 내 시찰 동선에서 반걸음 이상 멀어지는 건 불허한다.
+ui.requests-data.L329.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:329,…바람이 차가워지면 옆에 바짝 붙어도 좋다. 보좌관의 체온 유지도 관리 대상이니.
+ui.requests-data.L330,src/preview/requests-data.js,시스템,src/preview/requests-data.js:330,시찰 종료. 네가 보폭을 맞춘 덕에 얼음 구두 끝에 흙 한 점 안 묻었군.
+ui.requests-data.L330.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:330,아까부터 왜 자꾸 내 귀 끝을 보는 거냐. 바깥 찬 바람 때문이지 다른 이유는 없다.
+ui.requests-data.L330.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:330,냉기 속에서도 얼지 않도록 결계를 씌워 둔 생화다. 사양하지 말고 받아 두거라.
+ui.requests-data.L331,src/preview/requests-data.js,시스템,src/preview/requests-data.js:331,겨울 왕국의 칙령
+ui.requests-data.L331.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:331,빙궁의 칙령 2번 사용
+ui.requests-data.L332,src/preview/requests-data.js,시스템,src/preview/requests-data.js:332,소란스러운 적들의 열기를 단숨에 얼려 잠재우는 진짜 겨울의 법도를 집행할 참이다.
+ui.requests-data.L332.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:332,서리 결정이 전장을 뒤덮는 순간에도 네 자리만은 한기가 비켜 가도록 조율해 두었다.
+ui.requests-data.L332.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:332,"…대신 마력을 쓰고 나면 손끝이 시려지니, 끝나는 즉시 네 손을 대령하도록."
+ui.requests-data.L333,src/preview/requests-data.js,시스템,src/preview/requests-data.js:333,"보았느냐. 숨소리 하나 남기지 않고 얼어붙은 설원, 이것이 내 빙궁의 권능이다."
+ui.requests-data.L333.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:333,"자, 약속한 사후 검수 시간이다. 손 내밀어라. …온도가 같아질 때까지 빼지 마라."
+ui.requests-data.L333.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:333,창가에 두면 서리꽃 대신 봄 향기가 날 물건이다. 수령 확인은 맞잡은 이 손으로 대신하지.
+ui.requests-data.L334,src/preview/requests-data.js,시스템,src/preview/requests-data.js:334,겨울의 두 손님
+ui.requests-data.L334.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:334,혹한의마녀·산타를 함께 편성해 원정 1번 클리어
+ui.requests-data.L335,src/preview/requests-data.js,시스템,src/preview/requests-data.js:335,"산타라 불리는 저 작은 아이, 한겨울 눈보라 속에서도 무거운 자루를 끌고 다닌다지."
+ui.requests-data.L335.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:335,기특한 겨울의 일꾼이니 오늘 행차에는 나와 그 아이를 함께 내보내 보거라.
+ui.requests-data.L335.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:335,"너까지 셋이 걸으면… 뭐, 빙궁 복도를 혼자 걸을 때보단 덜 적막하겠군."
+ui.requests-data.L336,src/preview/requests-data.js,시스템,src/preview/requests-data.js:336,작은 체구로도 종소리를 울리며 끝까지 달리는 모습이 제법 대견하더군.
+ui.requests-data.L336.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:336,네가 가운데 서 준 덕에 내 냉기가 그 아이의 선물 자루를 얼리지도 않았고.
+ui.requests-data.L336.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:336,오늘 행차의 포상이다. …돌아가는 길엔 네 주머니 속 핫팩도 압수할 테니 알아 둬라.
+ui.requests-data.L337,src/preview/requests-data.js,시스템,src/preview/requests-data.js:337,선명한 발소리
+ui.requests-data.L337.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:337,조커를 편성해 원정 1번 클리어
+ui.requests-data.L338,src/preview/requests-data.js,시스템,src/preview/requests-data.js:338,"있잖아, 오늘 길바닥 위에서 네 발소리가 무슨 색으로 튀는지 들으러 갈래?"
+ui.requests-data.L338.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:338,소란스러운 날에도 내 귀엔 네 걸음 박자만 물감처럼 또렷하거든.
+ui.requests-data.L338.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:338,돌아올 때 소나기 내리면… 우산 반쪽은 내 자리로 남겨 줘!
+ui.requests-data.L339,src/preview/requests-data.js,시스템,src/preview/requests-data.js:339,"히히, 오늘 네 발소리는 햇볕 머금은 레몬색이었어!"
+ui.requests-data.L339.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:339,내 그림자도 그 색이 좋았나 봐. 아까부터 네 구두 끝만 졸졸 따라다니네.
+ui.requests-data.L339.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:339,짜잔! 방금 들은 색이 바래기 전에 종이에 옮겨 적었어. 주머니에 꼭 넣어 둬!
+ui.requests-data.L340,src/preview/requests-data.js,시스템,src/preview/requests-data.js:340,색을 돌리는 손
+ui.requests-data.L340.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:340,레인보우 룰렛 2번 사용
+ui.requests-data.L341,src/preview/requests-data.js,시스템,src/preview/requests-data.js:341,손끝에서 카드가 돌기 시작하면 주변 공기 색깔까지 휙휙 뒤섞이거든!
+ui.requests-data.L341.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:341,오늘은 어떤 빛깔이 터져 나올지 나도 몰라. 그래서 더 두근거리지?
+ui.requests-data.L341.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:341,패가 뒤집히는 찰나에 네 눈동자가 무슨 색으로 물드는지 내가 맞혀 볼게!
+ui.requests-data.L342,src/preview/requests-data.js,시스템,src/preview/requests-data.js:342,맞혔다! 무지갯빛이 번질 때마다 네 눈가에 다정한 금빛이 어렸어.
+ui.requests-data.L342.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:342,승패보다 그 색을 한 번 더 보고 싶어서 괜히 카드를 천천히 뽑았지롱.
+ui.requests-data.L342.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:342,방금 본 빛깔들을 글자로 눌러 담았어. 심심할 때 펼치면 내 목소리가 들릴걸? 히히.
+ui.requests-data.L343,src/preview/requests-data.js,시스템,src/preview/requests-data.js:343,큰 발소리의 색
+ui.requests-data.L343.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:343,조커를 편성해 보스 1체 격파
+ui.requests-data.L344,src/preview/requests-data.js,시스템,src/preview/requests-data.js:344,"저 멀리서 쿵쾅거리는 거대한 발소리, 잿빛 안개처럼 귀가 먹먹해."
+ui.requests-data.L344.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:344,같이 지우러 가자! 네가 옆에서 박자를 잡아 주면 내 손끝이 안 흔들리거든.
+ui.requests-data.L344.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:344,대신 소리가 너무 거칠어지면 내 우산 안쪽으로 바짝 들어와야 해?
+ui.requests-data.L345,src/preview/requests-data.js,시스템,src/preview/requests-data.js:345,싱겁네! 저렇게 큰 녀석도 무너질 때 소리는 의외로 새하얀 색이더라.
+ui.requests-data.L345.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:345,그래도 처음부터 끝까지 제일 선명했던 건 내 옆에서 뛰던 네 숨소리였어. 히히.
+ui.requests-data.L345.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:345,오늘의 감상 카드야! 모서리에 별표 쳐 둔 줄은… 혼자 있을 때만 읽어 봐.
+ui.requests-data.L346,src/preview/requests-data.js,시스템,src/preview/requests-data.js:346,햇살 따라 한 바퀴
+ui.requests-data.L346.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:346,해바라기를 편성해 원정 1번 클리어
+ui.requests-data.L347,src/preview/requests-data.js,시스템,src/preview/requests-data.js:347,흐아암… 창가 볕만 쬐었더니 줄기 끝이 좀 나른하네.
+ui.requests-data.L347.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:347,"바람 쐬러 한 바퀴 돌고 올래? 양지바른 길 말고, 그냥 따뜻한 네 곁에 붙어서."
+ui.requests-data.L347.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:347,발걸음 너무 빨리 떼지 마. 덩굴이 네 손목 놓치면 서운해서 감아 버릴지도 몰라.
+ui.requests-data.L348,src/preview/requests-data.js,시스템,src/preview/requests-data.js:348,바깥 햇살도 나쁘지 않았지만… 역시 네 곁이 제일 노곤하네.
+ui.requests-data.L348.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:348,약속대로 잠깐 옆에 앉아 봐. 어깨에 턱 좀 괴어도 되지?
+ui.requests-data.L348.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:348,"아까부터 녹지 않게 그늘에 챙겨 둔 단 거야. 자, 입 벌려 볼래? 후후."
+ui.requests-data.L349,src/preview/requests-data.js,시스템,src/preview/requests-data.js:349,햇빛을 모아서
+ui.requests-data.L349.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:349,솔라플레어 2번 사용
+ui.requests-data.L350,src/preview/requests-data.js,시스템,src/preview/requests-data.js:350,오후 내내 햇볕을 머금었더니 꽃잎 끝이 간질간질하게 달아올랐어.
+ui.requests-data.L350.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:350,"모아 둔 열기를 한꺼번에 환하게 피워 올릴 건데, 눈부셔도 시선 돌리기 없기야."
+ui.requests-data.L350.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:350,너무 눈이 시리면 내 쪽으로 바짝 붙어. 덩굴로 눈가만 살며시 가려 줄게.
+ui.requests-data.L351,src/preview/requests-data.js,시스템,src/preview/requests-data.js:351,"후우, 이제야 속이 좀 개운하네. 열기가 빠지니까 금세 졸려 온다."
+ui.requests-data.L351.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:351,"빛이 터질 때 나를 올려다보던 네 눈빛, 햇살보다 훨씬 마음에 들었어."
+ui.requests-data.L351.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:351,구경하느라 수고한 상이야. 깨물지 말고 혀끝에서 천천히 굴려 먹어야 해?
+ui.requests-data.L352,src/preview/requests-data.js,시스템,src/preview/requests-data.js:352,햇살과 별바다
+ui.requests-data.L352.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:352,해바라기·은하고래를 함께 편성해 원정 1번 클리어
+ui.requests-data.L353,src/preview/requests-data.js,시스템,src/preview/requests-data.js:353,은하고래가 품고 다니는 밤하늘 빛은 낮의 햇살이랑 온도가 얼마나 다를까?
+ui.requests-data.L353.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:353,오늘은 우리 둘을 나란히 데리고 나가 줘. 넌 딱 그 한가운데 서 있고.
+ui.requests-data.L353.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:353,"뭐, 하늘에 별이 수천 개 떠도 해바라기가 고개 돌릴 곳은 너 하나뿐이지만. 후후."
+ui.requests-data.L354,src/preview/requests-data.js,시스템,src/preview/requests-data.js:354,별바다 빛은 서늘하고 고요하더라. 덕분에 네 손등 온도가 유독 선명하게 느껴졌어.
+ui.requests-data.L354.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:354,"봐, 내 덩굴도 별빛 대신 네 소매 끝을 칭칭 감고 안 놓잖아."
+ui.requests-data.L354.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:354,오늘은 얌전히 손바닥 위에 올려 줄게. 달콤한 여운은 똑같을걸?
+ui.requests-data.L355,src/preview/requests-data.js,시스템,src/preview/requests-data.js:355,하루의 관측
+ui.requests-data.L355.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:355,엔트로피를 편성해 원정 1번 클리어
+ui.requests-data.L356,src/preview/requests-data.js,시스템,src/preview/requests-data.js:356,…오늘도 마모되지 않은 채 제 앞에 서 계시는군요. 다행입니다.
+ui.requests-data.L356.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:356,동행을 허락해 주십시오. 흩어질 하루라도 당신의 보폭은 기록해 두고 싶으니까요.
+ui.requests-data.L356.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:356,반걸음 옆에서 당신의 호흡과 그림자까지 조용히 눈에 담아 두겠습니다.
+ui.requests-data.L357,src/preview/requests-data.js,시스템,src/preview/requests-data.js:357,무사히 원점으로 귀환하셨군요. …제 연산보다 훨씬 단단한 생명력입니다.
+ui.requests-data.L357.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:357,짧게 스쳐 간 바람과 당신의 옆모습을 제 손바닥의 구체 속에 갈무리해 두었습니다.
+ui.requests-data.L357.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:357,언젠가 시들 운명이기에 지금 가장 눈부신 개체들입니다. 당신의 방에 두세요.
+ui.requests-data.L358,src/preview/requests-data.js,시스템,src/preview/requests-data.js:358,비워 낸 자리
+ui.requests-data.L358.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:358,노바레퀴엠 2번 사용
+ui.requests-data.L359,src/preview/requests-data.js,시스템,src/preview/requests-data.js:359,모든 형체와 소란을 백색의 여백으로 되돌리는 것이 본래 제 권능입니다.
+ui.requests-data.L359.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:359,혼탁한 전장을 순백으로 지워 내는 순간을 당신께서 직접 관측해 주시겠습니까?
+ui.requests-data.L359.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:359,모두 비워 낸 자리에도 끝내 지우고 싶지 않은 존재가 남는지… 확인해 보고 싶군요.
+ui.requests-data.L360,src/preview/requests-data.js,시스템,src/preview/requests-data.js:360,"눈부신 소멸의 빛이 걷힌 뒤에도, 당신의 윤곽만큼은 흐려지지 않고 또렷이 남아 있었습니다."
+ui.requests-data.L360.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:360,…기이한 일입니다. 텅 빈 공허가 전처럼 서늘하게 느껴지지 않는군요.
+ui.requests-data.L360.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:360,사라지는 것에도 마음을 줄 수 있다는 걸 가르쳐 주신 답례입니다. 받아 주세요.
+ui.requests-data.L361,src/preview/requests-data.js,시스템,src/preview/requests-data.js:361,관측되는 쪽
+ui.requests-data.L361.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:361,엔트로피를 3성까지 합성
+ui.requests-data.L362,src/preview/requests-data.js,시스템,src/preview/requests-data.js:362,지금까지는 늘 제가 높은 첨탑 위에서 당신을 내려다보며 기록하는 쪽이었습니다.
+ui.requests-data.L362.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:362,오늘은 당신의 손길로 제 본질이 한층 더 선명하게 응집되는 과정을 이끌어 주십시오.
+ui.requests-data.L362.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:362,…관측자의 자리에서 내려와 당신의 시선 안에 들어가는 감각이 어떨지 궁금하군요.
+ui.requests-data.L363,src/preview/requests-data.js,시스템,src/preview/requests-data.js:363,출력 임계 도달. 당신의 시선에는 방금 제 변화가 어떤 형태로 기록되었습니까?
+ui.requests-data.L363.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:363,누군가에게 이토록 깊이 관측당하는 일도… 상대가 당신이라면 썩 나쁘지 않군요.
+ui.requests-data.L363.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:363,오늘의 상호 관측이 풍화되지 않도록 향기로운 표본을 남깁니다. 오래 기억해 주세요.
+ui.requests-data.L364,src/preview/requests-data.js,시스템,src/preview/requests-data.js:364,전속 실험대
+ui.requests-data.L364.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:364,토피애플을 편성해 원정 1번 클리어
+ui.requests-data.L365,src/preview/requests-data.js,시스템,src/preview/requests-data.js:365,"딱 맞춰 왔네, 내 전속 실험대! 지금 바로 나랑 바깥바람 쐬러 나가자."
+ui.requests-data.L365.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:365,밤새 졸인 사과 시럽이 굳을 동안 걸으면서 새 배합 비율 좀 계산해야 하거든.
+ui.requests-data.L365.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:365,슬쩍 발 빼도 소용없어! 네 입맛에 맞춘 첫 시식용은 벌써 따로 빼 놨으니까!
+ui.requests-data.L366,src/preview/requests-data.js,시스템,src/preview/requests-data.js:366,"아하하, 끝까지 군말 없이 따라오네? 이제 나랑 호흡이 아주 척척이야."
+ui.requests-data.L366.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:366,새 사탕은 아직 냄비에서 식히는 중이니까 그렇게 기대하는 눈으로 쳐다보지 마!
+ui.requests-data.L366.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:366,기다리는 동안 입 심심하지 않게 이거나 물고 있어. 내 비밀 병에서 꺼낸 특등품이야.
+ui.requests-data.L367,src/preview/requests-data.js,시스템,src/preview/requests-data.js:367,사과의 짜릿함
+ui.requests-data.L367.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:367,애플봄 2번 사용
+ui.requests-data.L368,src/preview/requests-data.js,시스템,src/preview/requests-data.js:368,달콤하기만 한 사탕은 금방 물리잖아? 혀끝이 찌릿해야 기억에 오래 남지!
+ui.requests-data.L368.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:368,새빨간 설탕 코팅이 톡 터질 때 얼마나 화려한지 바로 옆에서 똑똑히 봐 둬.
+ui.requests-data.L368.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:368,불꽃이 튈 때랑 내 사탕 깨물 때 중에 어느 쪽이 더 심장 뛰는지 비교해 봐!
+ui.requests-data.L369,src/preview/requests-data.js,시스템,src/preview/requests-data.js:369,"봤지, 방금 그 톡톡 터지는 소리?! 네 눈동자까지 덩달아 반짝이던데!"
+ui.requests-data.L369.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:369,그 표정 딱 마음에 들었어. 다음 시럽 레시피 노트에 그대로 적어 둬야지.
+ui.requests-data.L369.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:369,"자, 입가심 처방이야. 도중에 깨물면 반칙이고 다 녹을 때까지 기다려♡"
+ui.requests-data.L370,src/preview/requests-data.js,시스템,src/preview/requests-data.js:370,큰 실험 대상
+ui.requests-data.L370.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:370,토피애플을 편성해 보스 1체 격파
+ui.requests-data.L371,src/preview/requests-data.js,시스템,src/preview/requests-data.js:371,"저기 길 막고 선 덩치 큰 녀석, 내 매운맛 시럽을 시험하기에 딱 좋은 표적인데?"
+ui.requests-data.L371.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:371,단단한 상대한테도 이 짜릿한 배합이 먹히는지 같이 확인하러 가 줘.
+ui.requests-data.L371.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:371,걱정 마! 내 소중한 전속 시식가는 설탕 파편 하나 안 튀게 내 뒤에 세워 둘 테니까!
+ui.requests-data.L372,src/preview/requests-data.js,시스템,src/preview/requests-data.js:372,"실험 대성공! 아하하, 덩치만 요란했지 달콤하고 매콤한 한 방엔 꼼짝 못 하네!"
+ui.requests-data.L372.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:372,네가 뒤에서 지켜봐 주니까 연구 발표회 하는 기분이라 손놀림이 더 신났어.
+ui.requests-data.L372.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:372,오늘치 조교 수당이야! 다른 사람 안 주고 네 주머니에만 찔러 넣어 주는 거다♡
+ui.requests-data.L373,src/preview/requests-data.js,시스템,src/preview/requests-data.js:373,뒷골목 실력 확인
+ui.requests-data.L373.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:373,언더독을 편성해 보스 1체 격파
+ui.requests-data.L374,src/preview/requests-data.js,시스템,src/preview/requests-data.js:374,"보스, 요즘 판이 너무 얌전하지 않아?"
+ui.requests-data.L374.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:374,덩치 큰 놈 하나 골라 줘. 몸이 근질근질해서 말이야.
+ui.requests-data.L374.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:374,"내가 아직 녹슬지 않았다는 거, 네 눈으로 직접 확인해 둬."
+ui.requests-data.L375,src/preview/requests-data.js,시스템,src/preview/requests-data.js:375,봤냐? 덩치만 컸지 별거 없더라.
+ui.requests-data.L375.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:375,"…뭐, 네가 뒤에서 판을 잘 깔아 준 덕도 있고."
+ui.requests-data.L375.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:375,이건 전리품. 꽃이 왜 나왔냐고? 묻지 마라.
+ui.requests-data.L376,src/preview/requests-data.js,시스템,src/preview/requests-data.js:376,노멀의 자존심
+ui.requests-data.L376.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:376,C 동료만으로 원정 1번 클리어
+ui.requests-data.L377,src/preview/requests-data.js,시스템,src/preview/requests-data.js:377,귀족 놈들이 또 떠들더라. 노멀은 노멀끼리 모여 봐야 노멀이라고.
+ui.requests-data.L377.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:377,"하. 그래서 말인데, 보스."
+ui.requests-data.L377.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:377,우리끼리만 나가서 한 판 깨고 오자. 별 하나짜리들의 진짜 실력을 보여 주자고.
+ui.requests-data.L378,src/preview/requests-data.js,시스템,src/preview/requests-data.js:378,어때. 노멀끼리도 끝까지 서 있었지?
+ui.requests-data.L378.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:378,다들 겉으론 투덜대도 꽤 신나 하더라. 나도 좀… 그랬고.
+ui.requests-data.L378.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:378,이건 그 녀석들 몫까지 챙긴 거야. 받아 둬.
+ui.requests-data.L379,src/preview/requests-data.js,시스템,src/preview/requests-data.js:379,자이언트킬 리허설
+ui.requests-data.L379.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:379,자이언트킬 2번 사용
+ui.requests-data.L380,src/preview/requests-data.js,시스템,src/preview/requests-data.js:380,"내 무대 말인데, 화약이 워낙 세니까 옆에 선 녀석들까지 귀가 먹먹해지잖아."
+ui.requests-data.L380.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:380,"다들 속으로 날 원망할까 봐… 아, 아니, 신경 쓰는 건 아니고."
+ui.requests-data.L380.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:380,보스 네가 사인만 딱 주면 눈치 안 보고 시원하게 터뜨릴게. 판 짜 줘.
+ui.requests-data.L381,src/preview/requests-data.js,시스템,src/preview/requests-data.js:381,…아무도 화 안 내더라. 오히려 박수 치더라고.
+ui.requests-data.L381.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:381,네가 타이밍을 잘 잡아 줘서 그래. 그건 인정.
+ui.requests-data.L381.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:381,이건 공연 끝난 배우가 주는 꽃이다. 웃지 마.
+ui.requests-data.L382,src/preview/requests-data.js,시스템,src/preview/requests-data.js:382,마왕의 나들이
+ui.requests-data.L382.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:382,마왕을 편성해 원정 1번 클리어
+ui.requests-data.L383,src/preview/requests-data.js,시스템,src/preview/requests-data.js:383,정원 담벼락만 무대로 쓰자니 슬슬 새로운 배경이 필요해졌어.
+ui.requests-data.L383.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:383,길 안내는 네가 맡아. 내 전속 관객이 다치지 않게 에스코트하는 건 내가 할 테니까.
+ui.requests-data.L383.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:383,돌아가면 바로 홍차 물 올려 둬. 노을 지기 전에 마셔야 향이 살거든.
+ui.requests-data.L384,src/preview/requests-data.js,시스템,src/preview/requests-data.js:384,산책 코스로 제법 나쁘지 않았어. 발밑을 따라오는 그림자 결도 매끄러웠고.
+ui.requests-data.L384.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:384,차가 알맞게 우러났네. 옥좌보다 네 맞은편 의자가 훨씬 편하다는 건… 비밀이야.
+ui.requests-data.L384.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:384,오늘 외출의 짧은 감상평을 적어 뒀어. 찻잔 내려놓고 천천히 펼쳐 봐.
+ui.requests-data.L385,src/preview/requests-data.js,시스템,src/preview/requests-data.js:385,검은 손의 솜씨
+ui.requests-data.L385.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:385,데스핸드 2번 사용
+ui.requests-data.L386,src/preview/requests-data.js,시스템,src/preview/requests-data.js:386,"저번에 토끼 귀 만들어 준 것만 보고, 내 흑마법을 손장난쯤으로 여기는 건 아니겠지?"
+ui.requests-data.L386.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:386,진짜 심연의 손길이 전장을 어떻게 쓸어 담는지 특등석에서 보여 줄게.
+ui.requests-data.L386.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:386,박수는 막이 다 내린 뒤에 쳐. 네 시선이 흔들리면 연출 각도가 어긋나니까.
+ui.requests-data.L387,src/preview/requests-data.js,시스템,src/preview/requests-data.js:387,"어때, 군더더기 하나 없는 암흑의 곡선이었지? 이 정도 미학을 빚는 건 마계에서도 나뿐이거든."
+ui.requests-data.L387.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:387,정원 화분은 털끝도 안 건드렸으니까 그런 눈으로 점검하지 마. 프로 연출가라고.
+ui.requests-data.L387.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:387,오늘 무대의 프로그램 노트야. 책갈피 사이에 끼워 두고 내 솜씨를 복습해 둬.
+ui.requests-data.L388,src/preview/requests-data.js,시스템,src/preview/requests-data.js:388,커지는 그림자
+ui.requests-data.L388.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:388,마왕을 3성까지 합성
+ui.requests-data.L389,src/preview/requests-data.js,시스템,src/preview/requests-data.js:389,석양이 깊어질수록 내 그림자도 훨씬 짙고 우아하게 길어지는 법이지.
+ui.requests-data.L389.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:389,내 마력을 끝까지 끌어올려 봐. 담벼락 하나로는 어림도 없는 대작을 무대에 올려 줄 테니까.
+ui.requests-data.L389.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:389,물론 객석은 단 한 자리뿐이야. 다른 구경꾼은 사절이거든.
+ui.requests-data.L390,src/preview/requests-data.js,시스템,src/preview/requests-data.js:390,"봐, 지평선 끝까지 그림자가 닿을 것 같지? 마력이 손끝에 착 감기네."
+ui.requests-data.L390.2,src/preview/requests-data.js,시스템,src/preview/requests-data.js:390,"이만한 출력으로 다음에 뭘 빚어 줄까… 후후, 네가 원하는 모양이면 뭐든 주문해 봐."
+ui.requests-data.L390.3,src/preview/requests-data.js,시스템,src/preview/requests-data.js:390,다음 야간 공연의 단독 초대장이야. 양도는 절대 불가니까 품에 잘 챙겨 둬.
+ui.requests-data.L394,src/preview/requests-data.js,시스템,src/preview/requests-data.js:394,배달 없는 저녁
+ui.requests-data.L395,src/preview/requests-data.js,시스템,src/preview/requests-data.js:395,"야영지에 다시 저녁이 내려앉았다. 당신이 텐트 앞에 의자 두 개와 우유를 놓자, 익숙한 바람 소리가 가까워졌다."
+ui.requests-data.L396,src/preview/requests-data.js,시스템,src/preview/requests-data.js:396,별똥별소년은 이번에는 먼지를 일으키지 않으려고 일찍 속도를 줄였다. 그래도 발끝이 바닥에 닿는 순간 작은 별빛이 폴짝 튀었다.
+ui.requests-data.L397,src/preview/requests-data.js,시스템,src/preview/requests-data.js:397,"“띵동! 오늘은 빈손 배달이야. 아, 별사탕은 어제 형아한테 줬으니까 같이 먹으면 되지!”"
+ui.requests-data.L398,src/preview/requests-data.js,시스템,src/preview/requests-data.js:398,당신이 우유에 별사탕을 띄우자 소년은 의자에 앉아 잔을 두 손으로 감쌌다. 한 모금 마신 뒤에도 그는 출발할 생각을 하지 않았다.
+ui.requests-data.L399,src/preview/requests-data.js,시스템,src/preview/requests-data.js:399,"“형아, 이제 다시 돌아올 핑계 안 찾아도 돼? 그냥 보고 싶으면 와도 되는 거지?” 당신이 고개를 끄덕이자, 소년은 가장 느긋한 속도로 웃었다."
+ui.requests-data.L401,src/preview/requests-data.js,시스템,src/preview/requests-data.js:401,식지 않는 오후
+ui.requests-data.L402,src/preview/requests-data.js,시스템,src/preview/requests-data.js:402,얼음성 응접실에 페퍼민트 향이 은은하게 퍼졌다. 눈토끼는 데워 둔 찻잔 세 개를 은쟁반에 가지런히 올렸다. 창밖에는 눈이 고요히 내리고 있었다.
+ui.requests-data.L403,src/preview/requests-data.js,시스템,src/preview/requests-data.js:403,"지난번처럼 주전자가 얼지는 않을까, 눈토끼는 귀를 쫑긋 세우고 복도 쪽을 살폈다. 메이드는 두 손을 등 뒤로 감춘 채 조심조심 걸어왔다."
+ui.requests-data.L404,src/preview/requests-data.js,시스템,src/preview/requests-data.js:404,"“손님, 이번에는 차가 식기 전에 드릴 수 있겠어요!” 눈토끼가 당신 앞에 잔을 내려놓자 메이드가 안도의 숨을 내쉬었다."
+ui.requests-data.L405,src/preview/requests-data.js,시스템,src/preview/requests-data.js:405,"돌아오는 길마다 함께 걸어 준 덕에 연습할 용기가 났다고, 눈토끼는 작은 목소리로 덧붙였다. 손편지를 쓸 때보다 찻잔을 나를 때 더 떨렸다며 살짝 웃었다."
+ui.requests-data.L406,src/preview/requests-data.js,시스템,src/preview/requests-data.js:406,메이드가 잔을 들고 웃자 눈토끼도 따라 웃었다. 세 사람의 찻잔 위로 따뜻한 김이 오래도록 흔들렸다.
+ui.requests-data.L408,src/preview/requests-data.js,시스템,src/preview/requests-data.js:408,촛불이 남긴 비밀
+ui.requests-data.L409,src/preview/requests-data.js,시스템,src/preview/requests-data.js:409,새벽의 대성당 계단에 촛불 두 개가 나란히 놓였다. 은토끼는 베일을 정돈하며 당신이 올라오기를 기다렸다. 함께 걸은 길에서 주운 작은 꽃잎이 촛불 옆에 놓여 있었다.
+ui.requests-data.L410,src/preview/requests-data.js,시스템,src/preview/requests-data.js:410,“오늘은 불량 신도가 늦지 않았네요.” 그가 입술에 손가락을 대고 웃었다. “그래도 벌은 그대로예요.”
+ui.requests-data.L411,src/preview/requests-data.js,시스템,src/preview/requests-data.js:411,"당신이 곁에 무릎을 꿇자, 그는 두 손을 모았다. 창으로 들어온 첫 빛이 나란히 놓인 손등을 천천히 비추었다."
+ui.requests-data.L412,src/preview/requests-data.js,시스템,src/preview/requests-data.js:412,한참 뒤 눈을 뜬 은토끼가 조용히 속삭였다. “함께 걸었던 날들도 기도에 담았어요. 당신이 무사히 돌아온 날마다요.”
+ui.requests-data.L413,src/preview/requests-data.js,시스템,src/preview/requests-data.js:413,기도의 나머지는 여전히 비밀이었다. 다만 그는 촛불이 다 타도록 당신의 곁을 떠나지 않았다. 불빛이 흔들릴 때마다 모은 두 손이 당신 쪽으로 조금씩 가까워졌다.
+ui.requests-data.L415,src/preview/requests-data.js,시스템,src/preview/requests-data.js:415,달을 돌려주는 시간
+ui.requests-data.L416,src/preview/requests-data.js,시스템,src/preview/requests-data.js:416,새벽 세 시. 이번에는 당신이 먼저 눈을 떴다. 침대 옆이 비어 있었다.
+ui.requests-data.L417,src/preview/requests-data.js,시스템,src/preview/requests-data.js:417,창가에 밤토끼가 앉아 있었다. 무릎에는 정원에서 주워 모은 조약돌과 마른 꽃잎이 한 줌 놓여 있었다.
+ui.requests-data.L418,src/preview/requests-data.js,시스템,src/preview/requests-data.js:418,"“…깼어? 나 안 갔어. 여기 있어.” 그는 손바닥을 펴서 보여 주었다. “이거, 다 너랑 걸었던 밤에 주운 거야. 이제 혼자 있어도 안 추워. 이게 있으니까.”"
+ui.requests-data.L419,src/preview/requests-data.js,시스템,src/preview/requests-data.js:419,"당신이 이불을 들춰 빈자리를 두드리자, 밤토끼는 잠깐 망설이다가 조약돌을 창틀에 가지런히 올려놓고 돌아왔다."
+ui.requests-data.L420,src/preview/requests-data.js,시스템,src/preview/requests-data.js:420,“…그래도 너 옆이 제일 따뜻해. 그건 안 변해.”
+ui.requests-data.L422,src/preview/requests-data.js,시스템,src/preview/requests-data.js:422,항구에 남은 후렴
+ui.requests-data.L423,src/preview/requests-data.js,시스템,src/preview/requests-data.js:423,"수리 조선소에 다시 찾아간 날, 세이렌은 부두 끝에서 소라고둥 마이크를 꼭 쥐었다. 망치 소리가 멎자 그녀의 어깨가 움찔했다."
+ui.requests-data.L424,src/preview/requests-data.js,시스템,src/preview/requests-data.js:424,그러나 선원 하나가 무기를 드는 대신 손을 흔들었다. 다른 선원도 다친 손을 보여 주며 노래를 부탁했다.
+ui.requests-data.L425,src/preview/requests-data.js,시스템,src/preview/requests-data.js:425,세이렌은 당신을 돌아보았다. 당신이 고개를 끄덕이자 조개껍데기 머리핀을 고쳐 꽂고 한 걸음 앞으로 나섰다.
+ui.requests-data.L426,src/preview/requests-data.js,시스템,src/preview/requests-data.js:426,"“오늘은 제목도 정했어요! 여러 사람이 같이 부르는 노래니까, 후렴은 따라 해 주세요!”"
+ui.requests-data.L427,src/preview/requests-data.js,시스템,src/preview/requests-data.js:427,"목소리들이 파도 소리 위로 겹쳤다. 세이렌은 당신을 향해 눈을 찡긋하고, 아무도 놓치지 않도록 마지막 소절을 한 번 더 불렀다."
+ui.requests-data.L429,src/preview/requests-data.js,시스템,src/preview/requests-data.js:429,버섯 피는 옆자리
+ui.requests-data.L430,src/preview/requests-data.js,시스템,src/preview/requests-data.js:430,"당신이 머쉬룸킹의 은신처를 다시 찾았을 때, 그루터기 옆에는 차를 놓을 만한 납작한 돌이 놓여 있었다."
+ui.requests-data.L431,src/preview/requests-data.js,시스템,src/preview/requests-data.js:431,"머쉬룸킹은 누가 가져다 놓았는지 묻기도 전에 고개를 돌렸다. “흥, 찻잔을 바닥에 두면 어린 버섯들이 놀랄 테니까.”"
+ui.requests-data.L432,src/preview/requests-data.js,시스템,src/preview/requests-data.js:432,당신이 잔을 내려놓고 앉자 낙엽 사이에서 푸른 불빛이 하나씩 켜졌다. 전에 보았던 야광버섯들이 오늘도 조용히 밤을 맞고 있었다.
+ui.requests-data.L433,src/preview/requests-data.js,시스템,src/preview/requests-data.js:433,머쉬룸킹은 꽃다발을 쥐여 주던 손으로 찻잔을 감쌌다. 둘은 한동안 말없이 불빛이 번지는 모습을 지켜보았다. 왕이 내어 준 옆자리는 지난번보다 조금 가까웠다.
+ui.requests-data.L434,src/preview/requests-data.js,시스템,src/preview/requests-data.js:434,"“인간, 다음에도 네 자리쯤은 남겨 두마. 차가 식기 전에 오든가.” 당신이 고개를 끄덕이자, 왕은 입꼬리를 슬쩍 올렸다."
+ui.requests-data.L436,src/preview/requests-data.js,시스템,src/preview/requests-data.js:436,열어 둔 서랍
+ui.requests-data.L437,src/preview/requests-data.js,시스템,src/preview/requests-data.js:437,"늦은 저녁, 명탐정의 사무소 책상에는 얼마 전 받았던 생일 선물이 놓여 있었다. 벨벳 리본은 서랍 안에 가지런히 접혀 있었다."
+ui.requests-data.L438,src/preview/requests-data.js,시스템,src/preview/requests-data.js:438,그가 당신을 보더니 손가락 끝에 묻은 잉크를 가리켰다. 금방이라도 추리를 시작할 얼굴이었다.
+ui.requests-data.L439,src/preview/requests-data.js,시스템,src/preview/requests-data.js:439,"“의뢰인 씨, 오늘도 숨기는 게 있으시군요. 하지만 이번에는 직접 말씀하실 때까지 기다리겠습니다.”"
+ui.requests-data.L440,src/preview/requests-data.js,시스템,src/preview/requests-data.js:440,"당신이 조용히 손편지를 내밀자 그는 봉투를 오래 살핀 뒤, 서랍을 닫지 않은 채 편지를 천천히 펼쳤다. 읽는 동안 그의 귀가 조금 붉어졌다."
+ui.requests-data.L441,src/preview/requests-data.js,시스템,src/preview/requests-data.js:441,“이런 답은 맞히는 것보다 듣는 편이 훨씬 좋군요.”
+ui.requests-data.L443,src/preview/requests-data.js,시스템,src/preview/requests-data.js:443,바위가 쉬는 자리
+ui.requests-data.L444,src/preview/requests-data.js,시스템,src/preview/requests-data.js:444,비가 그친 세계수 숲길에서 당신과 가디언은 예전에 낙석을 내려놓았던 곳을 다시 지나게 되었다.
+ui.requests-data.L445,src/preview/requests-data.js,시스템,src/preview/requests-data.js:445,바위 아래에는 개미들이 오가는 가느다란 길이 나 있었다. 가디언은 쪼그려 앉아 그 길을 한참 바라보다가 토란잎을 당신 쪽으로 기울였다.
+ui.requests-data.L446,src/preview/requests-data.js,시스템,src/preview/requests-data.js:446,"“여행자, 저번에 내가 백 년 동안 들고 있겠다고 했지? 개미 친구들 이사는 그보다 훨씬 빨리 끝났어.”"
+ui.requests-data.L447,src/preview/requests-data.js,시스템,src/preview/requests-data.js:447,"당신이 그때 조심해서 내려놓아 주어 다행이었다고 말하자, 가디언은 두 손을 무릎 위에 얌전히 올리고 환하게 웃었다."
+ui.requests-data.L448,src/preview/requests-data.js,시스템,src/preview/requests-data.js:448,"“오늘은 바위도 쉬고, 우리도 쉬자. 여행자 옆에 앉아서 개미들이 지나가는 거 볼래.” 젖은 잎 끝에서 물방울이 천천히 떨어졌다."
+ui.requests-data.L450,src/preview/requests-data.js,시스템,src/preview/requests-data.js:450,연못가의 느린 걸음
+ui.requests-data.L451,src/preview/requests-data.js,시스템,src/preview/requests-data.js:451,저녁 일과가 끝나자 메이드는 다시 얼어붙은 연못으로 향했다. 이번에는 눈토끼가 따뜻한 차를 들고 뒤따라왔다. 연못가의 눈은 달빛 아래 푸르게 빛났다.
+ui.requests-data.L452,src/preview/requests-data.js,시스템,src/preview/requests-data.js:452,메이드는 빙판 위에서 우아하게 한 바퀴를 돈 뒤 당신 앞에 멈춰 섰다. 지난번 넘어진 자리를 보고는 귀까지 붉어졌다.
+ui.requests-data.L453,src/preview/requests-data.js,시스템,src/preview/requests-data.js:453,"“주인님, 오늘은 천천히 손을 잡을게요. 아까 함께 걸었을 때처럼요.”"
+ui.requests-data.L454,src/preview/requests-data.js,시스템,src/preview/requests-data.js:454,당신이 손을 내밀자 그녀는 조심스레 잡고 한 발씩 미끄러졌다. 연못가에서 눈토끼가 차를 쏟지 않으려 쟁반을 꼭 붙들었다.
+ui.requests-data.L455,src/preview/requests-data.js,시스템,src/preview/requests-data.js:455,"“히이익, 또 넘어질 뻔했어요!” 그래도 이번에는 두 사람이 함께 웃으며 균형을 잡았다. 눈토끼의 박수 소리도 빙판 너머에서 경쾌하게 울려 퍼졌다. 차가운 저녁이 조금 따뜻해졌다."
+ui.requests-data.L457,src/preview/requests-data.js,시스템,src/preview/requests-data.js:457,자루 맨 아래의 시간
+ui.requests-data.L458,src/preview/requests-data.js,시스템,src/preview/requests-data.js:458,"산타가 커다란 자루의 입구를 활짝 벌렸다. 기다리던 특별한 선물을 꺼내려는지, 작은 두 손이 맨 밑을 더듬었다."
+ui.requests-data.L459,src/preview/requests-data.js,시스템,src/preview/requests-data.js:459,“찾았다! 조금만 기다려 주세요.” 산타가 정성껏 접은 손편지를 꺼내 당신에게 내밀었다.
+ui.requests-data.L460,src/preview/requests-data.js,시스템,src/preview/requests-data.js:460,편지에는 함께 걸었던 날과 무사히 돌아온 순간이 서툰 글씨로 적혀 있었다. 산타는 구겨진 모서리를 펴며 쑥스럽게 웃었다. 자루에서 함께 나온 리본을 당신 손목에 조심히 묶어 주기도 했다.
+ui.requests-data.L461,src/preview/requests-data.js,시스템,src/preview/requests-data.js:461,"“선물은 전해 드리고 싶었고, 이 시간은 저도 갖고 싶었어요. 일 년 내내 기다렸거든요.”"
+ui.requests-data.L462,src/preview/requests-data.js,시스템,src/preview/requests-data.js:462,당신이 자리를 내어 주자 산타는 자루를 옆에 내려놓고 바짝 다가앉았다. 산타는 당신 손목의 리본을 한 번 더 반듯하게 고쳤다. 그날은 배달을 서두르지 않아도 되었다.
+ui.requests-data.L464,src/preview/requests-data.js,시스템,src/preview/requests-data.js:464,둥지 앞의 불판
+ui.requests-data.L465,src/preview/requests-data.js,시스템,src/preview/requests-data.js:465,해가 기울자 용의 둥지 앞에서 다시 고기 굽는 냄새가 났다. 레드드래곤은 불판 옆에 앉아 불꽃의 크기를 뚫어지게 보고 있었다.
+ui.requests-data.L466,src/preview/requests-data.js,시스템,src/preview/requests-data.js:466,“시찰이야. 저번처럼 겉만 태우면 곤란하니까.” 그렇게 말하는 동안에도 그녀의 배에서는 작은 소리가 났다.
+ui.requests-data.L467,src/preview/requests-data.js,시스템,src/preview/requests-data.js:467,당신이 집게를 건네자 그녀는 조심스럽게 고기를 뒤집었다. 불길은 너무 세지도 약하지도 않게 그 아래에서 흔들렸다.
+ui.requests-data.L468,src/preview/requests-data.js,시스템,src/preview/requests-data.js:468,잘 익은 한 점을 당신에게 먼저 내밀고서야 그녀는 자기 몫을 집었다. 입가에 묻은 양념을 당신이 닦아 주자 귀가 빨개졌다.
+ui.requests-data.L469,src/preview/requests-data.js,시스템,src/preview/requests-data.js:469,“이만하면 시찰 보조쯤은 합격이야. 내일도 와. 둥지가 식기 전에.”
+ui.requests-data.L471,src/preview/requests-data.js,시스템,src/preview/requests-data.js:471,구름 아래의 박수
+ui.requests-data.L472,src/preview/requests-data.js,시스템,src/preview/requests-data.js:472,풀밭 벤치 앞에서 당신은 발에 걸릴 만한 돌멩이들을 한쪽으로 치웠다. 구름 위를 바라보자 아우로라가 손거울을 접으며 사뿐히 내려오고 있었다.
+ui.requests-data.L473,src/preview/requests-data.js,시스템,src/preview/requests-data.js:473,그녀는 맨발로 풀을 디디고는 양팔을 가볍게 펼쳤다. “보셨죠? 흔들림 하나 없는 착지였으니 오늘은 시작부터 백 점이에요!”
+ui.requests-data.L474,src/preview/requests-data.js,시스템,src/preview/requests-data.js:474,"당신이 느긋하게 박수를 치며 신발은 여전히 싫으냐고 묻자, 아우로라는 지난번 당신의 품으로 미끄러져 내려앉았던 일을 떠올린 듯 뺨을 붉혔다."
+ui.requests-data.L475,src/preview/requests-data.js,시스템,src/preview/requests-data.js:475,벤치에 나란히 앉은 그녀가 매끄러운 발끝으로 풀잎을 톡 건드렸다. 그 곁에는 당신에게 건넸던 꽃의 향기가 아직 은은하게 머물고 있었다.
+ui.requests-data.L476,src/preview/requests-data.js,시스템,src/preview/requests-data.js:476,"“구두보다 당신 팔이 훨씬 안전한걸요. …다음에 또 예고 없이 내려가면, 그때도 구십오 점 이상으로 받아 줄 거죠?” 대답을 들은 그녀의 눈매가 초승달처럼 휘어졌다."
+ui.requests-data.L478,src/preview/requests-data.js,시스템,src/preview/requests-data.js:478,풍향계 옆의 휴식
+ui.requests-data.L479,src/preview/requests-data.js,시스템,src/preview/requests-data.js:479,마을 시계탑의 풍향계가 천천히 돌고 있었다. 당신이 지붕 위로 올라가자 폭풍의현자가 옆의 빈자리를 손으로 툭 쳤다.
+ui.requests-data.L480,src/preview/requests-data.js,시스템,src/preview/requests-data.js:480,아래에서는 꼬마들이 풍차 곁을 뛰어다녔다. 전처럼 옥수수 냄새가 올라오자 현자는 하품을 하면서도 코끝을 씰룩였다.
+ui.requests-data.L481,src/preview/requests-data.js,시스템,src/preview/requests-data.js:481,“오늘은 내가 안 건드렸어. 바람이 알아서 불어 주는 날도 있어야지.” 현자는 풀잎을 입에서 빼고 당신에게 자리를 더 내주었다.
+ui.requests-data.L482,src/preview/requests-data.js,시스템,src/preview/requests-data.js:482,"당신이 주머니에서 함께 먹으려고 챙긴 별사탕을 꺼내자, 현자는 하나를 집어 들고 풍향계가 가리키는 곳을 바라보았다."
+ui.requests-data.L483,src/preview/requests-data.js,시스템,src/preview/requests-data.js:483,"“뭐, 가끔은 일하고 돌아와서 쉬는 것도 괜찮네. 네가 옆에 있으니까.” 바람이 두 사람 사이를 지나가고도, 현자는 한동안 눈을 감지 않았다."
+ui.requests-data.L485,src/preview/requests-data.js,시스템,src/preview/requests-data.js:485,이름 곁의 온기
+ui.requests-data.L486,src/preview/requests-data.js,시스템,src/preview/requests-data.js:486,폐허가 된 집무실 창가에 화염의현자가 앉아 있었다. 반쯤 그을린 명부가 식지 않은 커피잔 옆에 펼쳐져 있었다. 깨진 창틈으로 저녁 바람이 스며들었다.
+ui.requests-data.L487,src/preview/requests-data.js,시스템,src/preview/requests-data.js:487,그는 손가락으로 읽을 수 있는 이름을 하나씩 짚었다. 지워진 부분 앞에서는 억지로 글자를 채우지 않고 잠시 손을 멈추었다. 입술이 소리 없이 이름들을 따라 움직였다.
+ui.requests-data.L488,src/preview/requests-data.js,시스템,src/preview/requests-data.js:488,"“꼬맹아, 내 불을 끝까지 지켜봤지. 이 불이 아직 쓸모가 있는지도.” 당신이 내민 잔을 그는 두 손으로 감쌌다."
+ui.requests-data.L489,src/preview/requests-data.js,시스템,src/preview/requests-data.js:489,"작은 불꽃이 잔 아래에서 조용히 흔들렸다. 종이에는 닿지 않을 만큼 떨어져 있었고, 커피의 향만 천천히 방에 퍼졌다."
+ui.requests-data.L490,src/preview/requests-data.js,시스템,src/preview/requests-data.js:490,"“이름은 내가 기억하마. 넌 커피가 식기 전에 마셔.” 투박한 말 끝에, 그는 당신 쪽으로 의자를 조금 당겨 놓았다."
+ui.requests-data.L492,src/preview/requests-data.js,시스템,src/preview/requests-data.js:492,일곱 도의 여백
+ui.requests-data.L493,src/preview/requests-data.js,시스템,src/preview/requests-data.js:493,연구서 한가운데 남색 책갈피가 여전히 꽂혀 있었다. 금색 매듭은 왼쪽으로 일곱 도 기운 그대로였다.
+ui.requests-data.L494,src/preview/requests-data.js,시스템,src/preview/requests-data.js:494,번개의현자는 당신과 함께한 날들을 기록하다가 펜을 멈췄다. 종이 한쪽에 비뚤어진 선이 생겼지만 그는 지우지 않았다. 당신이 놓고 간 차 한 잔도 기록 옆에 있었다. 그는 잉크가 번지지 않도록 잔을 조심히 옮겼다.
+ui.requests-data.L495,src/preview/requests-data.js,시스템,src/preview/requests-data.js:495,"“네가 본 섬광에 대한 기록이다. 내 계산과는 다르지만, 어느 쪽도 틀린 건 아니겠지.”"
+ui.requests-data.L496,src/preview/requests-data.js,시스템,src/preview/requests-data.js:496,당신이 책갈피를 가리키자 그는 붉어진 귀를 숨기듯 고개를 돌렸다. 손끝은 무의식중에 매듭을 매만졌다. 당신은 말없이 그 곁에서 책장을 넘겼다.
+ui.requests-data.L497,src/preview/requests-data.js,시스템,src/preview/requests-data.js:497,“그대로 둘 거다. 네가 내 생각을 하며 묶은 모양이니까.” 책을 덮는 손길은 그 어느 때보다 조심스러웠다.
+ui.requests-data.L499,src/preview/requests-data.js,시스템,src/preview/requests-data.js:499,새벽을 건너는 소리
+ui.requests-data.L500,src/preview/requests-data.js,시스템,src/preview/requests-data.js:500,새벽의 시계 수리점에서는 괘종시계가 고르게 울렸다. 시간의마술사는 문가에 서서 그 소리를 끝까지 듣고 있었다.
+ui.requests-data.L501,src/preview/requests-data.js,시스템,src/preview/requests-data.js:501,장인은 떨리는 손으로 시계 유리를 닦았다. 마술사는 촛불이 꺼지지 않도록 손을 둥글게 모아 바람을 막아 주었다.
+ui.requests-data.L502,src/preview/requests-data.js,시스템,src/preview/requests-data.js:502,당신이 그 옆에 서자 그는 깨진 회중시계를 주머니에서 꺼냈다. 비어 있는 초침 자리 너머로 아직 따뜻한 불빛이 비쳤다.
+ui.requests-data.L503,src/preview/requests-data.js,시스템,src/preview/requests-data.js:503,“고쳐지지 않은 것도 있지. 그래도 저 시계는 자기 힘으로 가고 있어.”
+ui.requests-data.L504,src/preview/requests-data.js,시스템,src/preview/requests-data.js:504,함께 지나온 시간이 떠오른 듯 그는 시계를 천천히 닫았다. 당신과 나란히 가게를 나서는 그의 발걸음에 새벽의 째깍임이 따라왔다.
+ui.requests-data.L506,src/preview/requests-data.js,시스템,src/preview/requests-data.js:506,샘가에 남긴 쉼표
+ui.requests-data.L507,src/preview/requests-data.js,시스템,src/preview/requests-data.js:507,고대 숲의 바위틈에서는 여전히 차고 맑은 물이 솟고 있었다. 당신이 오래된 지도를 펼치자 에인션트드래곤이 비췻빛 날개를 접고 나란히 앉았다.
+ui.requests-data.L508,src/preview/requests-data.js,시스템,src/preview/requests-data.js:508,지도에 그려진 호수는 컸지만 눈앞의 샘은 작았다. 당신은 옛 푸른 선을 지우지 않고 그 옆에 작은 점 하나를 조심스레 찍었다.
+ui.requests-data.L509,src/preview/requests-data.js,시스템,src/preview/requests-data.js:509,"“옛 호수 자리를 지우지 않았네, 꼬마 나그네.” 용의 연녹금빛 눈동자가 종이 위에 포근히 머물렀다. “헤매며 지나온 시간도 다 네 길이니까.”"
+ui.requests-data.L510,src/preview/requests-data.js,시스템,src/preview/requests-data.js:510,당신은 샘물을 한 모금 마시고 용에게 다음에 걷고 싶은 능선을 짚어 보였다. 에인션트드래곤은 나뭇잎 사이로 스미는 물소리를 들으며 나지막이 웃었다.
+ui.requests-data.L511,src/preview/requests-data.js,시스템,src/preview/requests-data.js:511,“좋아. 걷다가 숨이 차면 언제든 이 그늘을 떠올려. 함께 돌아와 쉴 샘이 있다는 것만으로도 발걸음은 훨씬 가벼워지거든.”
+ui.requests-data.L513,src/preview/requests-data.js,시스템,src/preview/requests-data.js:513,다섯 번째 문틈
+ui.requests-data.L514,src/preview/requests-data.js,시스템,src/preview/requests-data.js:514,악몽의 미로에 늘어선 보랏빛 문들 사이로 팬텀이 둥실 떠올랐다. 다섯 번째 문 앞에 멈춰 선 팬텀이 두 팔을 활짝 벌렸다.
+ui.requests-data.L515,src/preview/requests-data.js,시스템,src/preview/requests-data.js:515,“인간! 오늘은 이 몸이 특별히 허락하는 거다. 네가 내 힘을 잘 봐 줬으니까 말이지.”
+ui.requests-data.L516,src/preview/requests-data.js,시스템,src/preview/requests-data.js:516,문 안에는 여전히 딸기맛 롤리팝과 딸기 우유가 쌓여 있었다. 작은 토끼 인형은 간식 더미 위에 얌전히 앉아 있었다.
+ui.requests-data.L517,src/preview/requests-data.js,시스템,src/preview/requests-data.js:517,팬텀은 사탕 하나를 당신에게 내밀고 얼른 시선을 돌렸다. 당신이 고맙다고 하자 작은 배에서 삑 소리가 났다. 팬텀은 움찔하고는 괜히 망토 깃을 코끝까지 바짝 세웠다.
+ui.requests-data.L518,src/preview/requests-data.js,시스템,src/preview/requests-data.js:518,“크큭... 지옥의 괴물이 인사한 거다!” 팬텀은 인형을 슬쩍 품에 안았다. 둘은 열린 문 앞에서 사탕을 천천히 녹여 먹었다.
+ui.requests-data.L520,src/preview/requests-data.js,시스템,src/preview/requests-data.js:520,레몬 향이 남은 밤
+ui.requests-data.L521,src/preview/requests-data.js,시스템,src/preview/requests-data.js:521,"야영지의 불이 잦아든 뒤, 큐어마스터가 따뜻한 레몬티 두 잔을 들고 당신을 찾아왔다. 낮처럼 환한 미소였다."
+ui.requests-data.L522,src/preview/requests-data.js,시스템,src/preview/requests-data.js:522,그녀가 잔을 내려놓을 때 치마 뒤로 유리빛이 잠깐 스쳤다. 당신이 눈길을 주자 그녀는 아무렇지 않은 듯 잔을 밀어 주었다. 당신이 한 모금 마시는 것을 지켜본 뒤에야 자신의 잔을 들었다.
+ui.requests-data.L523,src/preview/requests-data.js,시스템,src/preview/requests-data.js:523,“오늘도 무사하셔서 다행이에요♡ 아픈 곳은 제가 전부 살펴드릴게요.” 그녀의 손끝이 전에 다쳤던 팔을 조심히 짚었다.
+ui.requests-data.L524,src/preview/requests-data.js,시스템,src/preview/requests-data.js:524,당신이 괜찮다고 말하자 그녀는 그제야 손을 거두었다. 서늘하던 눈빛이 레몬티의 김 너머에서 천천히 누그러졌다.
+ui.requests-data.L525,src/preview/requests-data.js,시스템,src/preview/requests-data.js:525,“우리 비밀은 아직 지켜 주시는 거죠?” 큐어마스터는 미소 지었다. 그녀가 놓아둔 찻잔은 오래도록 따뜻했다.
+ui.requests-data.L527,src/preview/requests-data.js,시스템,src/preview/requests-data.js:527,타지 않는 손
+ui.requests-data.L528,src/preview/requests-data.js,시스템,src/preview/requests-data.js:528,애쉬가 창틀에 걸터앉아 손끝에 작은 불꽃을 피웠다 껐다를 반복하고 있었다.
+ui.requests-data.L529,src/preview/requests-data.js,시스템,src/preview/requests-data.js:529,"“계약자. 손 줘 봐.” 당신이 손을 내밀자, 그녀는 불꽃을 당신의 손바닥 위로 옮겨 놓았다. 뜨겁지 않았다."
+ui.requests-data.L530,src/preview/requests-data.js,시스템,src/preview/requests-data.js:530,"“…태우지 않는 법, 연습했어. 네 영혼 관리하려고. 그것뿐이야.” 붉은 눈이 잠깐 당신의 얼굴을 살폈다."
+ui.requests-data.L531,src/preview/requests-data.js,시스템,src/preview/requests-data.js:531,"불꽃은 당신의 손 위에서 금빛으로 작게 흔들렸다. 그녀는 그걸 한참 바라보다가, 깍지를 끼듯 손을 겹쳤다."
+ui.requests-data.L532,src/preview/requests-data.js,시스템,src/preview/requests-data.js:532,“흥. 다들 내가 무서운 줄만 알지. 이 온도는 너만 아는 거야. 계속 그렇게 둬.”
+ui.requests-data.L534,src/preview/requests-data.js,시스템,src/preview/requests-data.js:534,꽃향기가 가리키는 곳
+ui.requests-data.L535,src/preview/requests-data.js,시스템,src/preview/requests-data.js:535,당신의 자리 곁에는 미라클라바가 모아 둔 꽃다발이 여전히 많았다. 그는 시든 꽃을 골라 내고 새로 핀 꽃을 그 사이에 끼워 넣었다.
+ui.requests-data.L536,src/preview/requests-data.js,시스템,src/preview/requests-data.js:536,나뭇가지에 걸렸던 후드 끈을 당신이 살펴 주자 미라클라바는 웃으며 끈 끝을 손에 쥐었다. 이번에는 혼자서도 잘 풀렸다.
+ui.requests-data.L537,src/preview/requests-data.js,시스템,src/preview/requests-data.js:537,“어떤 날개가 생겨도 알아봐 줬지? 나도 이제 돌아오는 길을 잘 알 것 같아.”
+ui.requests-data.L538,src/preview/requests-data.js,시스템,src/preview/requests-data.js:538,그는 꽃 한 송이를 당신의 옷깃에 꽂았다. 햇빛을 받은 꽃잎 아래로 함께 걸었던 정원 길이 환하게 이어졌다.
+ui.requests-data.L539,src/preview/requests-data.js,시스템,src/preview/requests-data.js:539,“꽃이 여기 있어서 좋은 것도 맞아. 그런데 네가 기다려 주는 자리가 제일 좋아.” 그는 빈자리를 두드리며 당신을 불렀다.
+ui.requests-data.L541,src/preview/requests-data.js,시스템,src/preview/requests-data.js:541,서로에게 닿는 편지
+ui.requests-data.L542,src/preview/requests-data.js,시스템,src/preview/requests-data.js:542,주둔지 우편마차 정류장에 들른 지크는 빈 우편함을 바라보다가 당신이 오는 발소리에 고개를 돌렸다.
+ui.requests-data.L543,src/preview/requests-data.js,시스템,src/preview/requests-data.js:543,“오늘도 편지는 없더라. 그래도 약속은 그대로야. 돌아올 왕국을 지킨다는 거 말이지.” 그는 웃었지만 손끝은 잠시 우편함 위에 머물렀다.
+ui.requests-data.L544,src/preview/requests-data.js,시스템,src/preview/requests-data.js:544,"당신이 곁에 서서 그의 어깨를 두드리자, 지크는 품에서 접힌 종이 한 장을 꺼냈다. 세 번이나 고쳐 쓴 자국이 남은 손편지였다."
+ui.requests-data.L545,src/preview/requests-data.js,시스템,src/preview/requests-data.js:545,“네 덕분에 지키는 동안에도 즐거운 날이 있다는 걸 알았어. 이런 말은 직접 하려니 영 쑥스러워서 말이야!”
+ui.requests-data.L546,src/preview/requests-data.js,시스템,src/preview/requests-data.js:546,당신은 편지를 소중히 접어 넣고 그의 주먹에 자신의 주먹을 맞댔다. 지크는 이제 텅 빈 길이 아니라 함께 돌아갈 당신을 바라보며 웃었다.
+ui.requests-data.L548,src/preview/requests-data.js,시스템,src/preview/requests-data.js:548,두 사람의 박자
+ui.requests-data.L549,src/preview/requests-data.js,시스템,src/preview/requests-data.js:549,무도회가 끝난 대기실에 조용한 달빛이 들었다. 복도에는 이제 발소리도 드물었다. 루나는 거울 앞에서 드레스 자락을 정리하다 두 번 울리는 노크 소리에 고개를 들었다.
+ui.requests-data.L550,src/preview/requests-data.js,시스템,src/preview/requests-data.js:550,“들어와. 문 두드리는 박자만 들어도 네 손인 줄 알겠네.” 그녀는 부채를 접어 내려놓고 당신을 향해 빈손을 내밀었다.
+ui.requests-data.L551,src/preview/requests-data.js,시스템,src/preview/requests-data.js:551,돌아오는 길마다 반걸음 곁을 지켰던 당신의 손은 생각보다 따뜻했다. 루나는 잠시 숨을 고르더니 장갑 너머로 손가락을 살며시 맞잡았다.
+ui.requests-data.L552,src/preview/requests-data.js,시스템,src/preview/requests-data.js:552,악단은 이미 떠났지만 두 사람은 달빛에 맞추어 천천히 보폭을 맞추었다. 드레스 끝이 구두에 스치자 짧게 시선을 내렸던 그녀의 입가에 옅은 미소가 번졌다.
+ui.requests-data.L553,src/preview/requests-data.js,시스템,src/preview/requests-data.js:553,“음악이 없어도 호흡은 안 틀리네. …다음에도 파트너 자리가 비면 제일 먼저 말해.” 루나는 손을 놓기 전에 반걸음 더 가까이 다가섰다.
+ui.requests-data.L555,src/preview/requests-data.js,시스템,src/preview/requests-data.js:555,초상 곁의 쉼표
+ui.requests-data.L556,src/preview/requests-data.js,시스템,src/preview/requests-data.js:556,자스민은 공식 초상화 앞에 작은 의자를 놓았다. 캔버스 구석에는 루나의 보랏빛 머리끈이 여전히 묶여 있었다.
+ui.requests-data.L557,src/preview/requests-data.js,시스템,src/preview/requests-data.js:557,당신이 들어서자 그녀는 완벽하게 웃으려다 그만두고 옆자리를 가리켰다. 찻잔 두 개에서 가느다란 김이 올랐다. 방 안에는 화가도 수행원도 없었다. 자스민은 잔을 쥔 손의 힘을 천천히 풀었다.
+ui.requests-data.L558,src/preview/requests-data.js,시스템,src/preview/requests-data.js:558,“함께 나가 달라고 부탁하기까지 오래 망설였어요. 루나에게 제 마음이 너무 쉽게 들킬까 봐요.”
+ui.requests-data.L559,src/preview/requests-data.js,시스템,src/preview/requests-data.js:559,그녀는 머리끈 끝을 살짝 만졌다. 초상화 속의 미소와 달리 지금의 얼굴에는 피곤함과 안도감이 함께 어려 있었다. 그 모습이 초상보다 편안해 보였다.
+ui.requests-data.L560,src/preview/requests-data.js,시스템,src/preview/requests-data.js:560,"“당신 앞에서는 이래도 괜찮겠죠?” 대답을 들은 자스민은 의자에 등을 기대고, 차가 식을 때까지 조용히 쉬었다."
+ui.requests-data.L562,src/preview/requests-data.js,시스템,src/preview/requests-data.js:562,돌 곁에 놓인 장미
+ui.requests-data.L563,src/preview/requests-data.js,시스템,src/preview/requests-data.js:563,옥좌의 팔걸이에는 국경에서 가져온 그을린 돌이 여전히 놓여 있었다. 크림슨 퀸은 그 옆에 시들기 시작한 장미 한 송이를 내려놓았다.
+ui.requests-data.L564,src/preview/requests-data.js,시스템,src/preview/requests-data.js:564,당신이 들어오자 그녀는 돌을 손끝으로 짚었다. 차가운 감촉은 처음 그것을 받았던 날과 다르지 않았다.
+ui.requests-data.L565,src/preview/requests-data.js,시스템,src/preview/requests-data.js:565,“그대가 보여 준 것을 잊지 않았다. 짐이 지켜야 할 왕국에는 그 폐허도 들어 있으니.”
+ui.requests-data.L566,src/preview/requests-data.js,시스템,src/preview/requests-data.js:566,"당신이 아무 말 없이 서 있자, 여왕은 옥좌에서 내려와 같은 높이에서 당신을 바라보았다."
+ui.requests-data.L567,src/preview/requests-data.js,시스템,src/preview/requests-data.js:567,"“앞으로도 보고 들은 것을 숨기지 마라. 전쟁의 끝을 지켜보겠다던 그 눈으로, 짐이 외면하는 것까지 말해 다오.”"
+ui.requests-data.L569,src/preview/requests-data.js,시스템,src/preview/requests-data.js:569,토끼 별의 지도
+ui.requests-data.L570,src/preview/requests-data.js,시스템,src/preview/requests-data.js:570,언덕배기에 앉은 루미가 다시 양피지 지도를 펼쳤다. 당신이 옆에 앉자 루미는 보랏빛 구슬을 조심스럽게 옮겨 달빛이 비치지 않게 했다.
+ui.requests-data.L571,src/preview/requests-data.js,시스템,src/preview/requests-data.js:571,"“이번엔 진짜 별이랑 구슬을 잘 구별할 거야!” 루미가 힘주어 말했지만, 지도 한쪽에는 작고 동그란 토끼가 그려져 있었다."
+ui.requests-data.L572,src/preview/requests-data.js,시스템,src/preview/requests-data.js:572,당신이 그 그림을 가리키자 루미는 모자 챙을 잡고 얼굴을 살짝 가렸다. “그건 안 지웠어. 형아가 웃어 줬던 날이니까.”
+ui.requests-data.L573,src/preview/requests-data.js,시스템,src/preview/requests-data.js:573,"루미는 토끼 옆에 별 두 개를 그리고 손가락으로 가리켰다. 하나는 당신, 하나는 루미라고 설명하는 목소리가 조금씩 밝아졌다."
+ui.requests-data.L574,src/preview/requests-data.js,시스템,src/preview/requests-data.js:574,“틀린 별도 우리 지도에 있으면 안 돼?” 당신이 좋다고 하자 루미는 어깨에 기대어 하늘을 올려다보았다. 이번에는 구슬을 숨기지 않았다.
+ui.requests-data.L576,src/preview/requests-data.js,시스템,src/preview/requests-data.js:576,분수 곁의 마지막 춤
+ui.requests-data.L577,src/preview/requests-data.js,시스템,src/preview/requests-data.js:577,축제의 소리가 멀어진 정원에서 분수의 물소리만 조용히 이어졌다. 체리프린스는 당신 옆에 잔을 내려놓았다. 잔에 담긴 빛이 물결을 따라 흔들렸다.
+ui.requests-data.L578,src/preview/requests-data.js,시스템,src/preview/requests-data.js:578,"“친우여, 함께 걸었던 길들이 자꾸 떠오르는군요. 덕분에 검을 내려놓는 순간도 기다려지게 되었습니다.”"
+ui.requests-data.L579,src/preview/requests-data.js,시스템,src/preview/requests-data.js:579,그는 난간에 기대어 잠시 달을 올려다보았다. 연회의 주인공이 아닌 한 사람의 검사로 숨을 고르는 얼굴이 한결 편안해 보였다. 그는 말없이 당신의 옆자리를 비워 두었다.
+ui.requests-data.L580,src/preview/requests-data.js,시스템,src/preview/requests-data.js:580,당신이 손을 내밀자 체리프린스는 정중히 그 손을 잡았다. 물소리에 박자를 맞추어 두 사람은 분수 곁을 천천히 돌았다.
+ui.requests-data.L581,src/preview/requests-data.js,시스템,src/preview/requests-data.js:581,“오늘 밤에도 마지막 춤을 허락해 주시는군요.” 그의 미소 위로 체리빛 꽃잎이 내려앉았다. 그는 서둘러 춤을 끝내지 않았다.
+ui.requests-data.L583,src/preview/requests-data.js,시스템,src/preview/requests-data.js:583,피안화 곁의 약속
+ui.requests-data.L584,src/preview/requests-data.js,시스템,src/preview/requests-data.js:584,녹색 오로라가 밤의 공터 위로 흘렀다. 검은 피안화 아래 선 베놈은 다가오는 당신을 보고도 물러서지 않았다.
+ui.requests-data.L585,src/preview/requests-data.js,시스템,src/preview/requests-data.js:585,그녀의 곁에서 독나비들이 날개를 접었다 폈다 했다. 베놈은 혹시 바람이 바뀔까 살피다가 당신이 내민 손을 바라보았다.
+ui.requests-data.L586,src/preview/requests-data.js,시스템,src/preview/requests-data.js:586,“다른 분들 곁에서는 아직 조심해야 해요. 하지만 당신 손을 잡을 때면 제 독맥이 잠잠해지는 게 느껴져요.”
+ui.requests-data.L587,src/preview/requests-data.js,시스템,src/preview/requests-data.js:587,당신의 손이 검은 덩굴 사이로 들어가자 그녀의 손끝이 조심스럽게 감겨 왔다. 피안화의 꽃잎에 연녹색 빛이 번졌다. 당신도 손길이 풀리지 않도록 손가락을 가볍게 마주 감았다.
+ui.requests-data.L588,src/preview/requests-data.js,시스템,src/preview/requests-data.js:588,“오늘도 놓지 말아 주세요. 제가 먼저 용기를 낼 수 있을 때까지요.” 그녀는 오랫동안 그 온기를 확인하듯 손을 잡고 있었다.
+ui.requests-data.L590,src/preview/requests-data.js,시스템,src/preview/requests-data.js:590,운해 위의 아침
+ui.requests-data.L591,src/preview/requests-data.js,시스템,src/preview/requests-data.js:591,정원 외곽의 절벽에 다시 아침이 왔다. 베히모스는 바위 위에 앉아 운해를 바라보며 목에 남은 사슬 자국을 가볍게 문질렀다.
+ui.requests-data.L592,src/preview/requests-data.js,시스템,src/preview/requests-data.js:592,당신이 그의 부러진 오른쪽 뿔을 살피자 그는 몸을 낮췄다. 밝은 햇살이 거친 단면과 잔잔해진 연둣빛 오라를 비췄다.
+ui.requests-data.L593,src/preview/requests-data.js,시스템,src/preview/requests-data.js:593,"“파트너, 그렇게 걱정하지 않아도 된다. 다만 네 손이 닿으니 오래된 상처도 조용해지는 기분이군.”"
+ui.requests-data.L594,src/preview/requests-data.js,시스템,src/preview/requests-data.js:594,그는 넓은 어깨를 다시 툭 두드렸다. 먼 길의 피로가 남은 당신이 기대자 바위 위에 긴 그림자 둘이 나란히 놓였다.
+ui.requests-data.L595,src/preview/requests-data.js,시스템,src/preview/requests-data.js:595,“잠깐 눈을 붙여라. 네가 깨어나면 이 눈부신 아침을 함께 보자.”
+ui.requests-data.L597,src/preview/requests-data.js,시스템,src/preview/requests-data.js:597,줄지 않는 빚
+ui.requests-data.L598,src/preview/requests-data.js,시스템,src/preview/requests-data.js:598,"축제가 끝나고 한참 지난 저녁, 골드드래곤이 정원 문 앞에서 당신을 기다리고 있었다. 노을빛 머리끈이 바람에 살짝 흔들렸다."
+ui.requests-data.L599,src/preview/requests-data.js,시스템,src/preview/requests-data.js:599,“오늘로 몇 번째 외출인지 세어 보았단다.” 그녀는 손가락을 꼽다가 멈칫했다. 함께 나섰던 날들을 하나씩 떠올릴수록 손가락이 모자랐다.
+ui.requests-data.L600,src/preview/requests-data.js,시스템,src/preview/requests-data.js:600,"당신이 남은 횟수를 묻자, 골드드래곤은 진지한 얼굴로 소매에서 작은 장부를 꺼냈다. 맨 앞장에는 구리 동전 다섯 닢이 또박또박 적혀 있었고, 그 아래로 고쳐 쓴 숫자가 줄지어 있었다."
+ui.requests-data.L601,src/preview/requests-data.js,시스템,src/preview/requests-data.js:601,"“그대가 웃을 때마다, 나를 기다려 줄 때마다 하나씩 늘렸지. 용의 셈은 원래 정확한데… 그대 앞에서는 도무지 맞지가 않구나.”"
+ui.requests-data.L602,src/preview/requests-data.js,시스템,src/preview/requests-data.js:602,"그녀는 장부를 덮고 당신의 팔짱을 지그시 꼈다. “그러니 오늘도 갚으러 가자. 다 갚을 생각은 없으니, 천천히.”"
+ui.requests-data.L604,src/preview/requests-data.js,시스템,src/preview/requests-data.js:604,흘러가는 차 한 잔
+ui.requests-data.L605,src/preview/requests-data.js,시스템,src/preview/requests-data.js:605,시간의 도서관 알현실에서 황금빛 모래시계들이 조용히 돌아가고 있었다. 당신이 받은 작은 모래시계도 탁자 위에 놓여 있었다. 태엽 소리는 멀리서 낮게 울렸다.
+ui.requests-data.L606,src/preview/requests-data.js,시스템,src/preview/requests-data.js:606,시간의지배자는 홍차를 한 모금 마시고 길게 숨을 내쉬었다. 지난번의 시끄러운 청원서가 있던 자리에는 찻잔 두 개가 나란했다.
+ui.requests-data.L607,src/preview/requests-data.js,시스템,src/preview/requests-data.js:607,“그대는 내 곁에서 참 많은 순간을 건네주었지. 이렇게 마주 앉는 시간까지 허락해 줄 줄은 몰랐구나.” 그녀가 나른하게 웃었다.
+ui.requests-data.L608,src/preview/requests-data.js,시스템,src/preview/requests-data.js:608,당신이 잔에 차를 더 따르자 모래 한 알이 아래로 떨어졌다. 그녀는 시간을 되돌리자고 하지 않고 그 소리를 가만히 들었다.
+ui.requests-data.L609,src/preview/requests-data.js,시스템,src/preview/requests-data.js:609,"“후후, 조금 달라진 맛도 좋구나. 다음 모래가 떨어질 때까지는 이대로 있어 주렴.” 찻잔 사이로 따뜻한 김이 올랐다."
+ui.requests-data.L611,src/preview/requests-data.js,시스템,src/preview/requests-data.js:611,일등성이 머무는 손
+ui.requests-data.L612,src/preview/requests-data.js,시스템,src/preview/requests-data.js:612,밤하늘 아래 은하고래가 당신의 손을 다시 펼쳐 보았다. 전에 건네준 일등성을 기억하느냐고 묻는 눈이 고요히 빛났다.
+ui.requests-data.L613,src/preview/requests-data.js,시스템,src/preview/requests-data.js:613,"당신이 그 따뜻함을 기억한다고 하자, 은하고래는 지팡이 끝으로 하늘의 작은 별들을 가리켰다. 멀리서도 그 빛은 선명했다."
+ui.requests-data.L614,src/preview/requests-data.js,시스템,src/preview/requests-data.js:614,"“당신과 걸은 길에도 빛이 많았습니다. 성광도, 돌아오는 길에 본 별도 모두 아름다웠지요.”"
+ui.requests-data.L615,src/preview/requests-data.js,시스템,src/preview/requests-data.js:615,"은하고래는 작은 손으로 당신의 손을 감쌌다. 새로운 별을 내려놓는 대신, 이번에는 두 손 사이의 온기를 가만히 나누었다. 먼 곳에서 도착한 빛과 지금 곁에 있는 온기가 한순간 겹쳐 보였다."
+ui.requests-data.L616,src/preview/requests-data.js,시스템,src/preview/requests-data.js:616,“수천억 별자리를 지나도 제가 돌아올 곳은 여기입니다.” 밤의 은하수는 두 사람 머리 위에서 잔잔하게 흘렀다.
+ui.requests-data.L618,src/preview/requests-data.js,시스템,src/preview/requests-data.js:618,남겨 둔 망토
+ui.requests-data.L619,src/preview/requests-data.js,시스템,src/preview/requests-data.js:619,"깊은 밤, 당신은 책상에 엎드린 채 눈을 떴다. 어깨에는 전에 덮여 있던 것과 같은 망토가 조용히 놓여 있었다."
+ui.requests-data.L620,src/preview/requests-data.js,시스템,src/preview/requests-data.js:620,왕실 회담의 초대장은 여전히 책상 위에 있었다. 창가의 둠은 닫힌 창문을 확인하고도 한동안 그 자리를 떠나지 않았다.
+ui.requests-data.L621,src/preview/requests-data.js,시스템,src/preview/requests-data.js:621,당신이 망토를 돌려주려 하자 그는 고개를 저었다. 당신의 손이 아직 차가운 것을 본 듯했다.
+ui.requests-data.L622,src/preview/requests-data.js,시스템,src/preview/requests-data.js:622,“그대로 둬. 또 잠들면 감기 걸린다.” 짧게 말한 그는 초대장 쪽으로 향하던 시선을 거두었다.
+ui.requests-data.L623,src/preview/requests-data.js,시스템,src/preview/requests-data.js:623,당신이 의자를 하나 더 끌어오자 둠은 잠시 망설이다 앉았다. 그는 지령 대신 조용한 방의 숨소리를 한참 듣고 있었다.
+ui.requests-data.L625,src/preview/requests-data.js,시스템,src/preview/requests-data.js:625,종이 울린 뒤의 걸음
+ui.requests-data.L626,src/preview/requests-data.js,시스템,src/preview/requests-data.js:626,당신과 신데렐라는 다시 시내를 걷다가 지난번 유리구두 굽이 끼었던 보도블록 앞에 섰다. 그는 걸음을 멈추고 틈을 내려다보았다.
+ui.requests-data.L627,src/preview/requests-data.js,시스템,src/preview/requests-data.js:627,“오늘은 보고 피할 수 있어요.” 신데렐라가 조심스럽게 건너더니 돌아보며 웃었다. “그래도 그때 잡아 주셔서 정말 다행이었어요.”
+ui.requests-data.L628,src/preview/requests-data.js,시스템,src/preview/requests-data.js:628,"당신이 팔을 내밀자 그는 잠깐 눈을 동그랗게 뜨고는 가볍게 손을 얹었다. 발이 아파서가 아니라 함께 걷고 싶어서라고, 작게 덧붙였다."
+ui.requests-data.L629,src/preview/requests-data.js,시스템,src/preview/requests-data.js:629,길모퉁이의 시계가 종을 울렸다. 신데렐라는 서두르지 않고 당신과 보폭을 맞춘 채 울림이 잦아들 때까지 걸었다.
+ui.requests-data.L630,src/preview/requests-data.js,시스템,src/preview/requests-data.js:630,“자정이 와도 이렇게 걸을 수 있겠죠? 이번에는 제가 당신이 걸려 넘어질 곳도 살펴볼게요.” 그의 손이 당신의 팔을 조금 더 꼭 잡았다.
+ui.requests-data.L632,src/preview/requests-data.js,시스템,src/preview/requests-data.js:632,함께 붙인 이름
+ui.requests-data.L633,src/preview/requests-data.js,시스템,src/preview/requests-data.js:633,"디저트 킹덤의 품평회가 끝난 뒤, 하모니어스는 작은 접시 두 개를 창가에 놓았다. 비밀 파르페 위에 크림이 나란히 흔들렸다."
+ui.requests-data.L634,src/preview/requests-data.js,시스템,src/preview/requests-data.js:634,“스위트-! 이번에는 누구의 이름을 붙일지 싸우지 않아도 되겠죠?” 그녀가 당신에게 긴 숟가락 하나를 건넸다. 창밖의 품평회 정리 소리도 잦아들고 있었다.
+ui.requests-data.L635,src/preview/requests-data.js,시스템,src/preview/requests-data.js:635,당신이 토피애플과 나누었던 사과 사탕의 맛을 이야기하자 그녀는 설탕 가루를 솔솔 뿌렸다. 하얀 가루가 두 접시에 고르게 내려앉았다.
+ui.requests-data.L636,src/preview/requests-data.js,시스템,src/preview/requests-data.js:636,멀리서 아까 화해한 두 장인이 같은 쟁반을 들고 지나갔다. 하모니어스는 그 모습을 보고 뿅망치 지팡이를 살짝 흔들었다.
+ui.requests-data.L637,src/preview/requests-data.js,시스템,src/preview/requests-data.js:637,“이 파르페는 우리 둘만 아는 이름으로 해요. 한 입씩 나눠 먹으면서 천천히 정해요!” 그녀가 먼저 웃으며 숟가락을 들었다.
+ui.requests-data.L639,src/preview/requests-data.js,시스템,src/preview/requests-data.js:639,옥좌 곁의 빈자리
+ui.requests-data.L640,src/preview/requests-data.js,시스템,src/preview/requests-data.js:640,빙하 궁전의 얼음 옥좌 바로 옆에 작은 자리가 하나 새로 마련되어 있었다. 혹한의마녀는 당신이 그것을 발견하자 무심한 얼굴로 턱 끝을 살짝 들었다.
+ui.requests-data.L641,src/preview/requests-data.js,시스템,src/preview/requests-data.js:641,“보좌관 전용 지정석이다. 냉기가 올라오지 않게 처리해 두었으니 이의는 기각하겠다.” 그녀의 한 손에는 지난번 압수해 간 핫팩이 단단히 쥐여 있었다.
+ui.requests-data.L642,src/preview/requests-data.js,시스템,src/preview/requests-data.js:642,"당신이 식어 가던 핫팩을 두 손으로 문질러 다시 데워 건네자, 마녀는 눈썹 하나 까딱하지 않고 그것을 받아 쥐었다. 다만 청백색 머리카락 사이로 드러난 귀 끝이 붉었다."
+ui.requests-data.L643,src/preview/requests-data.js,시스템,src/preview/requests-data.js:643,“추워서 받는 게 아니다. 반입된 열원을 안전하게 보관하는 것도 궁전 주인의 책무일 뿐이지.”
+ui.requests-data.L644,src/preview/requests-data.js,시스템,src/preview/requests-data.js:644,당신이 옆자리에 앉자 마녀는 시선을 정면에 둔 채 슬쩍 반대쪽 빈손을 내밀었다. “검수가 끝났다고는 하지 않았다. 양손 온도가 똑같아질 때까지 얌전히 붙잡고 있거라. …칙령이다.”
+ui.requests-data.L646,src/preview/requests-data.js,시스템,src/preview/requests-data.js:646,빗소리가 머문 자리
+ui.requests-data.L647,src/preview/requests-data.js,시스템,src/preview/requests-data.js:647,비가 그친 정원에서 조커가 우산을 접었다 폈다 하고 있었다. 빗방울은 처마 끝에서만 가끔씩 떨어졌다. 그는 웅덩이 앞에서 한동안 발을 멈추었다.
+ui.requests-data.L648,src/preview/requests-data.js,시스템,src/preview/requests-data.js:648,“오늘 빗소리는 쉬는 중인가 봐. 대신 네 발소리가 들려.” 그는 당신을 발견하고 우산을 반쯤 펼쳤다.
+ui.requests-data.L649,src/preview/requests-data.js,시스템,src/preview/requests-data.js:649,당신이 빈자리로 들어가자 마른 천 위로 늦은 물방울 하나가 톡 떨어졌다. 조커는 그것을 손끝으로 받아 한참 들여다보았다. 우산 속에는 두 사람의 숨소리만 남았다.
+ui.requests-data.L650,src/preview/requests-data.js,시스템,src/preview/requests-data.js:650,“같이 걸을 때마다 네 발소리를 들었잖아. 이젠 멀리 있어도 알아.” 그의 그림자가 발밑에서 살짝 흔들렸다. 그는 우산을 당신 쪽으로 조금 더 기울였다.
+ui.requests-data.L651,src/preview/requests-data.js,시스템,src/preview/requests-data.js:651,"그는 우산을 어깨에 기댄 채 웃었다. “히히, 오늘 소리는 주황색이야. 비가 안 와도 따뜻하네.”"
+ui.requests-data.L653,src/preview/requests-data.js,시스템,src/preview/requests-data.js:653,창가에 머문 빛
+ui.requests-data.L654,src/preview/requests-data.js,시스템,src/preview/requests-data.js:654,오후 세 시의 햇살이 다시 창가 침대에 길게 누웠다. 해바라기는 한쪽 부츠를 벗은 채 빈자리를 가리키며 당신에게 손짓했다.
+ui.requests-data.L655,src/preview/requests-data.js,시스템,src/preview/requests-data.js:655,당신이 앉자 연두색 덩굴이 손목을 느슨하게 감았다. 밖에서 함께 쬐었던 빛이 아직 남은 것처럼 그녀의 꽃잎은 따뜻했다.
+ui.requests-data.L656,src/preview/requests-data.js,시스템,src/preview/requests-data.js:656,“오늘은 안 끌어당길게. 네가 알아서 왔잖아.” 해바라기는 만족스럽게 웃으며 어깨를 당신 쪽으로 기울였다. 덩굴 끝이 소매에 닿자 그녀가 간지럽냐며 눈을 가늘게 접었다.
+ui.requests-data.L657,src/preview/requests-data.js,시스템,src/preview/requests-data.js:657,창문 틈으로 바람이 불자 꽃송이들이 잠깐 흔들렸다. 그녀는 그중 하나를 쓰다듬다가 다시 당신을 올려다보았다.
+ui.requests-data.L658,src/preview/requests-data.js,시스템,src/preview/requests-data.js:658,"“별빛도 예뻤지만, 난 여기서 네 옆에 있을래.” 덩굴은 조금도 조르지 않은 채 두 사람의 손목 사이에 머물렀다. 당신은 곁에서 잠깐 눈을 감았다."
+ui.requests-data.L660,src/preview/requests-data.js,시스템,src/preview/requests-data.js:660,마모되지 않는 오늘
+ui.requests-data.L661,src/preview/requests-data.js,시스템,src/preview/requests-data.js:661,정원의 높은 첨탑에 다시 밤이 내렸다. 엔트로피의 손바닥 위에서 작은 빛의 구체가 조용히 회전했다.
+ui.requests-data.L662,src/preview/requests-data.js,시스템,src/preview/requests-data.js:662,"그 안에는 당신과 함께 걸은 길과 돌아온 뒤의 짧은 순간들이 더해져 있었다. 엔트로피는 당신에게 구체를 감추지 않았다. 소리 없는 당신의 웃음이 선명하게 지나가자, 엔트로피는 한동안 그 자리에서 시선을 떼지 못했다."
+ui.requests-data.L663,src/preview/requests-data.js,시스템,src/preview/requests-data.js:663,“오늘도 기록했습니다. 사라질 것을 알면서도 남기고 싶은 날이 이렇게 많을 줄은 몰랐군요.”
+ui.requests-data.L664,src/preview/requests-data.js,시스템,src/preview/requests-data.js:664,당신이 구체 가까이 손을 대자 빛이 손끝에 어렸다. 엔트로피는 조심스럽게 그 아래에 자신의 손을 포갰다.
+ui.requests-data.L665,src/preview/requests-data.js,시스템,src/preview/requests-data.js:665,“모든 것이 사라져도 이 시간만큼은 마모되지 않게 하겠습니다.” 첨탑 위에 두 사람의 그림자가 나란히 놓였다.
+ui.requests-data.L667,src/preview/requests-data.js,시스템,src/preview/requests-data.js:667,두 번째 한 입
+ui.requests-data.L668,src/preview/requests-data.js,시스템,src/preview/requests-data.js:668,정원 주방의 구리 냄비에서 달콤한 냄새가 났다. 토피애플은 국자를 내려놓고 막 굳힌 사과 사탕을 들여다보았다.
+ui.requests-data.L669,src/preview/requests-data.js,시스템,src/preview/requests-data.js:669,“이번엔 팝핑 캔디를 딱 알맞게 넣었어. 아마도.” 그녀는 말끝을 흐리더니 당신에게 사탕 하나를 불쑥 내밀었다. 밤새 휘저은 시럽이 유리처럼 반짝였다.
+ui.requests-data.L670,src/preview/requests-data.js,시스템,src/preview/requests-data.js:670,당신이 한 입 베어 물자 작은 소리가 톡톡 터졌다. 이제는 짜릿한 맛에도 놀라지 않는다는 듯 당신은 웃으며 고개를 끄덕였다.
+ui.requests-data.L671,src/preview/requests-data.js,시스템,src/preview/requests-data.js:671,토피애플은 안도한 얼굴을 들키기 싫은지 냄비 뒤로 반쯤 숨었다. 코끝에는 시럽을 끓이다 묻힌 그을음이 남아 있었다. 당신이 가리키자 그녀는 괜히 볼만 부풀렸다.
+ui.requests-data.L672,src/preview/requests-data.js,시스템,src/preview/requests-data.js:672,"“아하하, 역시 내 전속 실험대야! 다음에도 제일 먼저 맛봐야 해.” 그녀는 남은 사탕 하나를 제 입에도 넣었다."
+ui.requests-data.L674,src/preview/requests-data.js,시스템,src/preview/requests-data.js:674,지붕 위의 박수
+ui.requests-data.L675,src/preview/requests-data.js,시스템,src/preview/requests-data.js:675,"정원 지붕 위. 언더독이 빈 포도주병을 굴리며 별을 보고 있었다. 오늘은 땡땡이가 아니라 축하라고, 그는 굳이 고쳐 말했다."
+ui.requests-data.L676,src/preview/requests-data.js,시스템,src/preview/requests-data.js:676,“보스. 노멀 녀석들이 나한테 고맙다더라. 덕분에 처음으로 끝까지 서 있어 봤다고.”
+ui.requests-data.L677,src/preview/requests-data.js,시스템,src/preview/requests-data.js:677,"그는 코끝을 문지르며 시선을 피했다. “웃기지. 맨날 바닥에서 버티기만 하던 놈이, 누굴 일으켜 세웠다는 게.”"
+ui.requests-data.L678,src/preview/requests-data.js,시스템,src/preview/requests-data.js:678,"당신이 그의 어깨를 툭 치자, 언더독은 피식 웃으며 병을 높이 들어 올렸다."
+ui.requests-data.L679,src/preview/requests-data.js,시스템,src/preview/requests-data.js:679,"“다음 판도 네가 짜. 무대가 어디든, 끝까지 서 있는 건 내가 할 테니까.”"
+ui.requests-data.L681,src/preview/requests-data.js,시스템,src/preview/requests-data.js:681,노을의 다음 공연
+ui.requests-data.L682,src/preview/requests-data.js,시스템,src/preview/requests-data.js:682,"검은 안개 숲에 노을이 번질 무렵, 마왕은 정원의 빈 벽 앞에 홍차 두 잔을 나란히 놓았다. 당신이 특등석에 앉자 마왕이 가볍게 손목을 풀었다."
+ui.requests-data.L683,src/preview/requests-data.js,시스템,src/preview/requests-data.js:683,붉은 석양을 등진 손끝에서 다시 정교한 토끼 귀가 피어났다. 지난번보다 한쪽 귀가 살짝 접혀 있어 당신이 소리 죽여 웃음을 흘렸다.
+ui.requests-data.L684,src/preview/requests-data.js,시스템,src/preview/requests-data.js:684,“웃지 마. 내 전속 관객한테만 무료로 올리는 프라이빗 리허설이니까.”
+ui.requests-data.L685,src/preview/requests-data.js,시스템,src/preview/requests-data.js:685,"그림자 토끼 옆으로 날렵한 새 한 마리가 날아들었다. 마왕은 날개 끝이 담벼락 모서리에 닿을 때까지 우아하게 각도를 조율하고는, 식어 가는 찻잔을 당신 쪽으로 밀어 주었다."
+ui.requests-data.L686,src/preview/requests-data.js,시스템,src/preview/requests-data.js:686,"“다음 막의 주제는 네가 골라 봐. 객석을 통째로 비워 둔 유일한 관객이니, 그 정도 특권은 줄게.”"
+ui.twin.L7,src/preview/twin.js,시스템,src/preview/twin.js:7,은빛 별길
+ui.twin.L7.2,src/preview/twin.js,시스템,src/preview/twin.js:7,은빛
+ui.twin.L7.3,src/preview/twin.js,시스템,src/preview/twin.js:7,금빛 별길
+ui.twin.L7.4,src/preview/twin.js,시스템,src/preview/twin.js:7,금빛
+ui.twin.L22,src/preview/twin.js,시스템,src/preview/twin.js:22,은빛·금빛에 서로 다른 동료 ${TEAM_SIZE}명씩 필요합니다.
+ui.twin.L23,src/preview/twin.js,시스템,src/preview/twin.js:23,보유한 서로 다른 유물을 별길마다 3개까지 장착할 수 있습니다.
+ui.twin.L26,src/preview/twin.js,시스템,src/preview/twin.js:26,같은 동료를 두 별길에 편성할 수 없습니다.
+ui.twin.L27,src/preview/twin.js,시스템,src/preview/twin.js:27,같은 유물을 두 별길에 장착할 수 없습니다.
+ui.profile.L50,src/profile.js,시스템,src/profile.js:50,원정 1회 완료
+ui.profile.L50.2,src/profile.js,시스템,src/profile.js:50,전투에서 합성 5회
+ui.profile.L50.3,src/profile.js,시스템,src/profile.js:50,별똥별 수집
+ui.profile.L326,src/profile.js,시스템,src/profile.js:326,지금 열려 있는 이벤트가 아니에요.
+ui.profile.L328,src/profile.js,시스템,src/profile.js:328,스테이지 ${TIERS.easy.unlock} 클리어 시 해금됩니다.
+ui.profile.L329,src/profile.js,시스템,src/profile.js:329,${TIERS[tier]?.name||'난이도'}는 스테이지 ${TIERS[tier]?.unlock??TIERS.easy.unlock} 클리어 후 열립니다.
+ui.profile.L332,src/profile.js,시스템,src/profile.js:332,서로 다른 동료 ${TEAM_SIZE}명이 필요합니다.
+ui.profile.L340,src/profile.js,시스템,src/profile.js:340,별길을 확인하세요.
+ui.profile.L357,src/profile.js,시스템,src/profile.js:357,이벤트를 확인하세요.
+ui.profile.L359,src/profile.js,시스템,src/profile.js:359,튜토리얼 정보를 확인하세요.
+ui.profile.L366,src/profile.js,시스템,src/profile.js:366,보상을 받을 수 없습니다.
+ui.profile.L368,src/profile.js,시스템,src/profile.js:368,동료를 선택하세요.
+ui.profile.L385,src/profile.js,시스템,src/profile.js:385,호감도 10에서 인연 이야기가 열립니다.
+ui.profile.L390,src/profile.js,시스템,src/profile.js:390,소환 정보를 확인하세요.
+ui.profile.L391,src/profile.js,시스템,src/profile.js:391,첫 10회 소환을 확인하세요.
+ui.profile.L393,src/profile.js,시스템,src/profile.js:393,오늘의 무료 소환은 이미 사용했습니다.
+ui.profile.L394,src/profile.js,시스템,src/profile.js:394,꿈의결정이 부족합니다. (${cost} 필요)
+ui.profile.L409,src/profile.js,시스템,src/profile.js:409,알 수 없는 화단입니다.
+ui.profile.L410,src/profile.js,시스템,src/profile.js:410,스테이지 ${TUNING.beds[id].unlock} 클리어 후 열립니다.
+ui.profile.L411,src/profile.js,시스템,src/profile.js:411,별가루가 부족합니다.
+ui.profile.L414,src/profile.js,시스템,src/profile.js:414,보유한 동료나 유물만 강화할 수 있습니다.
+ui.profile.L414.2,src/profile.js,시스템,src/profile.js:414,중복 ${args.kind==='relic'?'유물':'동료'}이 ${cost}개 필요합니다.
+ui.profile.L414.3,src/profile.js,시스템,src/profile.js:414,강화 +${e.enhance} 달성
+ui.profile.L416,src/profile.js,시스템,src/profile.js:416,아직 획득하지 못한 동료입니다.
+ui.profile.L417,src/profile.js,시스템,src/profile.js:417,오늘 인사는 이미 완료했습니다.
+ui.profile.L417.2,src/profile.js,시스템,src/profile.js:417,인사 완료 · 꿈의결정 +40${hearts?' · 호감도 상승!':''}
+ui.profile.L419,src/profile.js,시스템,src/profile.js:419,선물할 수 없습니다.
+ui.profile.L419.2,src/profile.js,시스템,src/profile.js:419,"${josa(GIFTS[gift].name,'이/가')} 없습니다."
+ui.profile.L419.3,src/profile.js,시스템,src/profile.js:419,호감도가 이미 최고예요.
+ui.profile.L423,src/profile.js,시스템,src/profile.js:423,호감도 10에서 메모리얼을 메인 화면으로 쓸 수 있습니다.
+ui.profile.L425,src/profile.js,시스템,src/profile.js:425,서로 다른 동료 ${TEAM_SIZE}명을 선택하세요.
+ui.profile.L425.2,src/profile.js,시스템,src/profile.js:425,편성을 저장했습니다.
+ui.profile.L430,src/profile.js,시스템,src/profile.js:430,보유한 서로 다른 동료 ${TEAM_SIZE}명과 유물 3개까지 프리셋에 저장할 수 있습니다.
+ui.profile.L431,src/profile.js,시스템,src/profile.js:431,프리셋 ${slot+1}에 저장했습니다.
+ui.profile.L434,src/profile.js,시스템,src/profile.js:434,보유한 서로 다른 유물을 3개까지 장착할 수 있습니다.
+ui.profile.L434.2,src/profile.js,시스템,src/profile.js:434,유물 장착을 저장했습니다.
+ui.profile.L437,src/profile.js,시스템,src/profile.js:437,보유한 유물만 장착할 수 있습니다.
+ui.profile.L437.2,src/profile.js,시스템,src/profile.js:437,유물은 최대 3개까지 장착할 수 있습니다.
+ui.profile.L440,src/profile.js,시스템,src/profile.js:440,스테이지 ${UNLOCKS.dispatch} 클리어 시 해금됩니다.
+ui.profile.L441,src/profile.js,시스템,src/profile.js:441,사용 가능한 파견 슬롯을 선택하세요.
+ui.profile.L442,src/profile.js,시스템,src/profile.js:442,이미 파견 중인 동료이거나 보유하지 않은 동료입니다.
+ui.profile.L444,src/profile.js,시스템,src/profile.js:444,파견 출발 · ${TUNING.dispatchHours}시간 후 귀환
+ui.profile.L447,src/profile.js,시스템,src/profile.js:447,아직 파견 중입니다.
+ui.profile.L448,src/profile.js,시스템,src/profile.js:448,파견 보상 · ${dust?
+ui.profile.L448.2,src/profile.js,시스템,src/profile.js:448,:''}꿈의결정 +${fmtN(d.reward)}
+ui.profile.L450,src/profile.js,시스템,src/profile.js:450,아직 모인 별똥별이 없습니다.
+ui.profile.L450.2,src/profile.js,시스템,src/profile.js:450,별가루 +${fmtN(reward)}
+ui.profile.L452,src/profile.js,시스템,src/profile.js:452,아직 선물이 준비되지 않았어요.
+ui.profile.L455,src/profile.js,시스템,src/profile.js:455,선물 ${ready}개를 받았어요
+ui.profile.L458,src/profile.js,시스템,src/profile.js:458,교환할 수 없는 소환입니다.
+ui.profile.L459,src/profile.js,시스템,src/profile.js:459,소환 ${TUNING.pity[banner]}회마다 교환할 수 있어요.
+ui.profile.L460,src/profile.js,시스템,src/profile.js:460,교환할 수 있는 동료를 골라 주세요.
+ui.profile.L462,src/profile.js,시스템,src/profile.js:462,"${josa(HERO[args.id].name,'은/는')} 스테이지 ${LATE_UNLOCK_STAGE} 클리어 후에 교환할 수 있어요."
+ui.profile.L464,src/profile.js,시스템,src/profile.js:464,"${josa(HERO[args.id].name,'을/를')} 데려왔어요"
+ui.profile.L467,src/profile.js,시스템,src/profile.js:467,아직 받을 수 없는 보상입니다.
+ui.profile.L467.2,src/profile.js,시스템,src/profile.js:467,꿈의결정 +${reward}${all?' · 모두 완료 보너스 포함':''}
+ui.profile.L470,src/profile.js,시스템,src/profile.js:470,진행 중인 원정을 먼저 이어하세요.
+ui.profile.L472,src/profile.js,시스템,src/profile.js:472,원정 종류를 확인하세요.
+ui.profile.L473,src/profile.js,시스템,src/profile.js:473,서로 다른 동료 ${TEAM_SIZE}명이 필요합니다.
+ui.profile.L474,src/profile.js,시스템,src/profile.js:474,이전 스테이지를 먼저 클리어하세요.
+ui.profile.L475,src/profile.js,시스템,src/profile.js:475,스테이지 ${TIERS.easy.unlock} 클리어 시 해금됩니다.
+ui.profile.L476,src/profile.js,시스템,src/profile.js:476,${TIERS[tier]?.name||'난이도'}는 스테이지 ${TIERS[tier]?.unlock??TIERS.easy.unlock} 클리어 후 열립니다.
+ui.profile.L477,src/profile.js,시스템,src/profile.js:477,이번 드래프트의 입장 횟수를 모두 사용했습니다.
+ui.profile.L484,src/profile.js,시스템,src/profile.js:484,제시된 두 후보 중에서 선택하세요.
+ui.profile.L485,src/profile.js,시스템,src/profile.js:485,선택할 수 없는 동료입니다.
+ui.profile.L490,src/profile.js,시스템,src/profile.js:490,이미 정산한 원정입니다.
+ui.profile.L506,src/profile.js,시스템,src/profile.js:506,전투 기록을 확인하세요.
+ui.profile.L527,src/profile.js,시스템,src/profile.js:527,현재 만월 토벌전 최고 기록을 확인하세요.
+ui.profile.L529,src/profile.js,시스템,src/profile.js:529,이번 토벌전 기록 보상은 이미 받았습니다.
+ui.profile.L531,src/profile.js,시스템,src/profile.js:531,만월 토벌전 기록 보상 · 꿈의결정 +${reward}
+ui.profile.L535,src/profile.js,시스템,src/profile.js:535,ID를 확인하세요.
+ui.profile.L538,src/profile.js,시스템,src/profile.js:538,화질을 확인하세요.
+ui.profile.L538.2,src/profile.js,시스템,src/profile.js:538,설정 값을 확인하세요.
+ui.profile.L540,src/profile.js,시스템,src/profile.js:540,진행 중인 쌍성 원정을 먼저 마치세요.
+ui.profile.L562,src/profile.js,시스템,src/profile.js:562,부탁을 찾을 수 없습니다.
+ui.profile.L565,src/profile.js,시스템,src/profile.js:565,부탁을 찾을 수 없습니다.
+ui.profile.L565.2,src/profile.js,시스템,src/profile.js:565,이미 끝낸 부탁은 거절할 수 없습니다.
+ui.profile.L569,src/profile.js,시스템,src/profile.js:569,부탁을 찾을 수 없습니다.
+ui.profile.L569.2,src/profile.js,시스템,src/profile.js:569,아직 끝나지 않은 부탁입니다.
+ui.profile.L577,src/profile.js,시스템,src/profile.js:577,아직 후기를 볼 수 없습니다.
+ui.profile.L580,src/profile.js,시스템,src/profile.js:580,사용할 수 없는 동작입니다.
+ui.profile.L580.2,src/profile.js,시스템,src/profile.js:580,알 수 없는 테스트 도구입니다.
+ui.profile.L581,src/profile.js,시스템,src/profile.js:581,사용할 수 없는 동작입니다.
+ui.profile.L588,src/profile.js,시스템,src/profile.js:588,저장 데이터가 손상되었습니다. 백업을 불러오세요.
+ui.profile.L588.2,src/profile.js,시스템,src/profile.js:588,저장 공간을 사용할 수 없습니다. 브라우저 저장 권한을 확인하세요.
+ui.profile.L592,src/profile.js,시스템,src/profile.js:592,다른 창에서 저장 내용이 바뀌었습니다. 이 창을 새로고침하세요.
+ui.profile.L594,src/profile.js,시스템,src/profile.js:594,다른 창에서 저장 내용이 바뀌었습니다. 이 창을 새로고침하세요.
+ui.profile.L598,src/profile.js,시스템,src/profile.js:598,저장하지 못해 동작을 취소했습니다. 저장 공간을 확인하세요.
+ui.profile.L604,src/profile.js,시스템,src/profile.js:604,올바른 백업 파일이 아닙니다.
+ui.profile.L604.2,src/profile.js,시스템,src/profile.js:604,백업을 저장할 공간이 부족합니다.
+ui.public-session.L54,src/public-session.js,시스템,src/public-session.js:54,"게임 개선을 위해 진행 단계·전투 결과·소요 시간 구간을 날짜별 건수로 합산합니다. 사용자·기기·세션 ID, IP, 쿠키, 세이브 원문, 자유 입력, 화면 녹화는 수집 기록에 저장하지 않습니다."
+ui.public-session.L54.2,src/public-session.js,시스템,src/public-session.js:54,이번 빌드는 플레이 로그를 수집하지 않습니다.
+ui.public-session.L55,src/public-session.js,시스템,src/public-session.js:55,"<section class=""analytics-settings""><h3>플레이 통계</h3><p class=""fineprint"">${text}</p><p class=""fineprint"">버전 ${config?.buildId||''}</p></section>"
+ui.ranking-view.L6,src/ranking-view.js,시스템,src/ranking-view.js:6,스테이지
+ui.ranking-view.L6.2,src/ranking-view.js,시스템,src/ranking-view.js:6,유성 드래프트
+ui.ranking-view.L6.3,src/ranking-view.js,시스템,src/ranking-view.js:6,만월 토벌전
+ui.ranking-view.L7,src/ranking-view.js,시스템,src/ranking-view.js:7,아직 등록된 기록이 없어요.
+ui.ranking-view.L7.2,src/ranking-view.js,시스템,src/ranking-view.js:7,심연 난이도 기록만 올라와요. 심연은 스테이지 ${MAX_STAGE} 클리어 후 열려요.
+ui.ranking-view.L7.3,src/ranking-view.js,시스템,src/ranking-view.js:7,심연 난이도 기록만 올라와요. 심연은 스테이지 ${MAX_STAGE} 클리어 후 열려요.
+ui.ranking-view.L8,src/ranking-view.js,시스템,src/ranking-view.js:8,이미 쓰고 있는 ID예요. 다른 ID를 입력해 주세요.
+ui.ranking-view.L8.2,src/ranking-view.js,시스템,src/ranking-view.js:8,ID는 한글·영문·숫자·_ 2~12자로 입력해 주세요.
+ui.ranking-view.L8.3,src/ranking-view.js,시스템,src/ranking-view.js:8,이 ID의 등록이 풀렸어요. 다시 등록해 주세요.
+ui.ranking-view.L9,src/ranking-view.js,시스템,src/ranking-view.js:9,게임이 업데이트됐어요. 새로고침한 뒤 다시 시도해 주세요.
+ui.ranking-view.L9.2,src/ranking-view.js,시스템,src/ranking-view.js:9,지금은 요청이 많아요. 잠시 뒤 다시 시도해 주세요.
+ui.ranking-view.L9.3,src/ranking-view.js,시스템,src/ranking-view.js:9,랭킹을 잠시 쉬고 있어요.
+ui.ranking-view.L9.4,src/ranking-view.js,시스템,src/ranking-view.js:9,랭킹에 연결하지 못했어요.
+ui.ranking-view.L13,src/ranking-view.js,시스템,src/ranking-view.js:13,스테이지 ${row.cleared}
+ui.ranking-view.L13.2,src/ranking-view.js,시스템,src/ranking-view.js:13,퍼펙트 ${row.perfect}
+ui.ranking-view.L14,src/ranking-view.js,시스템,src/ranking-view.js:14,웨이브
+ui.ranking-view.L14.2,src/ranking-view.js,시스템,src/ranking-view.js:14,보스
+ui.ranking-view.L15,src/ranking-view.js,시스템,src/ranking-view.js:15,완주
+ui.ranking-view.L30,src/ranking-view.js,시스템,src/ranking-view.js:30,"<p class=""empty rank-wait"">불러오는 중이에요.</p>"
+ui.ranking-view.L37,src/ranking-view.js,시스템,src/ranking-view.js:37,<small>심연</small>
+ui.ranking-view.L38,src/ranking-view.js,시스템,src/ranking-view.js:38,"<form class=""rank-join"" id=""rank-form""><label for=""rank-id"">랭킹에 표시할 ID</label><div><input id=""rank-id"" maxlength=""12"" autocomplete=""off"" spellcheck=""false"" placeholder=""2~12자"" value=""${escapeText(draft)}""><button class=""primary"" type=""submit"" ${joining?'disabled':''}>등록</button></div>
+      <p class=""${error?'rank-error':''}"" role=""status"">${escapeText(error||'등록하면 ID와 최고 기록이 모두에게 보여요. 그다음부터는 기록이 자동으로 올라가요.')}</p></form>"
+ui.ranking-view.L40,src/ranking-view.js,시스템,src/ranking-view.js:40,"<p class=""rank-error"" role=""status"">${escapeText(error)} 아래는 이전에 받은 순위예요.</p>"
+ui.ranking-view.L44,src/ranking-view.js,시스템,src/ranking-view.js:44,랭킹
+ui.ranking-view.L44.2,src/ranking-view.js,시스템,src/ranking-view.js:44,내 ID · ${id}
+ui.ranking-view.L44.3,src/ranking-view.js,시스템,src/ranking-view.js:44,"<div class=""dialog-buttons"">${id?'<button class=""secondary"" data-action=""rank-leave-ask"">등록 취소</button>':''}<button class=""primary"" data-action=""close"">확인</button></div>"
+ui.ranking-view.L93,src/ranking-view.js,시스템,src/ranking-view.js:93,랭킹 등록을 취소할까요?
+ui.ranking-view.L93.2,src/ranking-view.js,시스템,src/ranking-view.js:93,"<p class=""subtext"">랭킹에서 내 ID와 기록이 지워져요. 게임 진행은 그대로예요.</p>"
+ui.ranking-view.L93.3,src/ranking-view.js,시스템,src/ranking-view.js:93,"<div class=""dialog-buttons""><button class=""secondary"" data-action=""ranking"">돌아가기</button><button class=""primary danger"" data-action=""rank-leave"">등록 취소</button></div>"
+ui.ranking-view.L99,src/ranking-view.js,시스템,src/ranking-view.js:99,랭킹 등록을 취소했어요
+ui.ranking-view.L109,src/ranking-view.js,시스템,src/ranking-view.js:109,${NAMES[b]} 랭킹 ${data.mine[b].rank}위
+ui.roles.L12,src/roles.js,시스템,src/roles.js:12,단일
+ui.roles.L12.2,src/roles.js,시스템,src/roles.js:12,범위
+ui.roles.L12.3,src/roles.js,시스템,src/roles.js:12,주변
+ui.roles.L12.4,src/roles.js,시스템,src/roles.js:12,관통
+ui.roles.L12.5,src/roles.js,시스템,src/roles.js:12,십자
+ui.roles.L12.6,src/roles.js,시스템,src/roles.js:12,연쇄
+ui.roles.L12.7,src/roles.js,시스템,src/roles.js:12,장판
+ui.test-unlock.L26,src/test-unlock.js,시스템,src/test-unlock.js:26,이벤트 바꾸기
+ui.test-unlock.L27,src/test-unlock.js,시스템,src/test-unlock.js:27,다음 접속일로
+ui.test-unlock.L28,src/test-unlock.js,시스템,src/test-unlock.js:28,시간 1시간 앞으로
+ui.test-unlock.L29,src/test-unlock.js,시스템,src/test-unlock.js:29,튜토리얼 처음부터
+ui.test-unlock.L30,src/test-unlock.js,시스템,src/test-unlock.js:30,"꿈의결정·별가루 +10,000"
+ui.test-unlock.L31,src/test-unlock.js,시스템,src/test-unlock.js:31,"꿈의결정 +100,000"
+ui.test-unlock.L32,src/test-unlock.js,시스템,src/test-unlock.js:32,"별가루 +1,000,000"
+ui.test-unlock.L33,src/test-unlock.js,시스템,src/test-unlock.js:33,스테이지 ${MID_STAGE}까지 클리어
+ui.test-unlock.L34,src/test-unlock.js,시스템,src/test-unlock.js:34,스테이지 ${MAIN_STAGES}까지 클리어
+ui.test-unlock.L35,src/test-unlock.js,시스템,src/test-unlock.js:35,제2정원 소프트캡까지
+ui.test-unlock.L36,src/test-unlock.js,시스템,src/test-unlock.js:36,제2정원 처음으로
+ui.test-unlock.L37,src/test-unlock.js,시스템,src/test-unlock.js:37,유성 드래프트 초기화
+ui.test-unlock.L38,src/test-unlock.js,시스템,src/test-unlock.js:38,만월 토벌전 초기화
+ui.test-unlock.L39,src/test-unlock.js,시스템,src/test-unlock.js:39,부탁 바로 도착
+ui.test-unlock.L40,src/test-unlock.js,시스템,src/test-unlock.js:40,서약·쌍성 시즌 초기화
+ui.test-unlock.L45,src/test-unlock.js,시스템,src/test-unlock.js:45,이벤트를 바꿨어요.
+ui.test-unlock.L46,src/test-unlock.js,시스템,src/test-unlock.js:46,다음 접속일로 이동했어요.
+ui.test-unlock.L52,src/test-unlock.js,시스템,src/test-unlock.js:52,시간을 1시간 앞당겼어요.
+ui.test-unlock.L54,src/test-unlock.js,시스템,src/test-unlock.js:54,튜토리얼을 초기화했어요.
+ui.test-unlock.L55,src/test-unlock.js,시스템,src/test-unlock.js:55,"테스트 지급: 꿈의결정·별가루 +10,000"
+ui.test-unlock.L56,src/test-unlock.js,시스템,src/test-unlock.js:56,"테스트 지급: 꿈의결정 +100,000"
+ui.test-unlock.L57,src/test-unlock.js,시스템,src/test-unlock.js:57,"테스트 지급: 별가루 +1,000,000"
+ui.test-unlock.L58,src/test-unlock.js,시스템,src/test-unlock.js:58,스테이지 ${MID_STAGE}까지 클리어한 상태로 바꿨어요
+ui.test-unlock.L59,src/test-unlock.js,시스템,src/test-unlock.js:59,스테이지 ${MAIN_STAGES}까지 클리어한 상태로 바꿨어요
+ui.test-unlock.L60,src/test-unlock.js,시스템,src/test-unlock.js:60,제2정원을 소프트캡까지 키웠어요
+ui.test-unlock.L61,src/test-unlock.js,시스템,src/test-unlock.js:61,제2정원을 처음 상태로 되돌렸어요
+ui.test-unlock.L62,src/test-unlock.js,시스템,src/test-unlock.js:62,유성 드래프트를 다시 입장할 수 있게 했어요
+ui.test-unlock.L63,src/test-unlock.js,시스템,src/test-unlock.js:63,만월 토벌전 기록과 보상을 초기화했어요
+ui.test-unlock.L67,src/test-unlock.js,시스템,src/test-unlock.js:67,동료의 부탁이 바로 도착할 수 있게 했어요
+ui.test-unlock.L72,src/test-unlock.js,시스템,src/test-unlock.js:72,서약·쌍성 시즌 기록을 초기화했어요
