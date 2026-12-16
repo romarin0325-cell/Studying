@@ -1,4 +1,29 @@
 ﻿키,파일,화자,화면 위치,한국어
+blessing.arrival.name,src/data.js,시스템,축복 데이터(보상 화면),빛나는 초대장
+blessing.arrival.category,src/data.js,시스템,축복 데이터(보상 화면),즉시
+blessing.arrival.text,src/data.js,시스템,축복 데이터(보상 화면),편성 동료 한 명이 2성으로 합류합니다. 빈칸이 없으면 자리가 날 때 합류합니다.
+blessing.surge.name,src/data.js,시스템,축복 데이터(보상 화면),내일의 새벽검
+blessing.surge.category,src/data.js,시스템,축복 데이터(보상 화면),다음 웨이브
+blessing.surge.text,src/data.js,시스템,축복 데이터(보상 화면),다음 웨이브 동안 모든 동료의 공격력이 25% 오릅니다.
+blessing.training.name,src/data.js,시스템,축복 데이터(보상 화면),동행의 지혜
+blessing.training.category,src/data.js,시스템,축복 데이터(보상 화면),성장
+blessing.training.text,src/data.js,시스템,축복 데이터(보상 화면),이번 원정의 훈련 비용이 10%p 줄어듭니다(최대 50%).
+blessing.oath.name,src/data.js,시스템,축복 데이터(보상 화면),별들의 약속
+blessing.oath.category,src/data.js,시스템,축복 데이터(보상 화면),영구
+blessing.oath.text,src/data.js,시스템,축복 데이터(보상 화면),이번 원정 동안 모든 동료의 공격력이 6%p 오릅니다.
+blessing.purse.name,src/data.js,시스템,축복 데이터(보상 화면),여행자의 보급
+blessing.purse.category,src/data.js,시스템,축복 데이터(보상 화면),즉시
+blessing.purse.text,src/data.js,시스템,축복 데이터(보상 화면),골드 35를 즉시 얻습니다.
+blessing.mend.name,src/data.js,시스템,축복 데이터(보상 화면),다시 피는 꽃
+blessing.mend.category,src/data.js,시스템,축복 데이터(보상 화면),회복
+blessing.mend.text,src/data.js,시스템,축복 데이터(보상 화면),코어 생명력 3을 회복하고 별빛을 20 채웁니다.
+stage.theme.0.name,src/data.js,시스템,스테이지 테마(스테이지 목록),달빛 정원
+stage.theme.1.name,src/data.js,시스템,스테이지 테마(스테이지 목록),잠든 숲의 노래
+stage.theme.2.name,src/data.js,시스템,스테이지 테마(스테이지 목록),푸른 심연
+stage.theme.3.name,src/data.js,시스템,스테이지 테마(스테이지 목록),황혼의 왕좌
+stage.theme.4.name,src/data.js,시스템,스테이지 테마(스테이지 목록),뇌명의 첨탑
+stage.theme.5.name,src/data.js,시스템,스테이지 테마(스테이지 목록),전쟁신의 성채
+stage.theme.6.name,src/data.js,시스템,스테이지 테마(스테이지 목록),창세의 성원
 ui.app.L48,src/app.js,시스템,src/app.js:48,유성 드래프트
 ui.app.L48.2,src/app.js,시스템,src/app.js:48,만월 토벌전
 ui.app.L48.3,src/app.js,시스템,src/app.js:48,별빛 서약

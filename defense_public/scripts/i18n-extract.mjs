@@ -74,6 +74,8 @@ async function main() {
   for (const hero of data.HEROES) collect(hero, `hero.${hero.id}`, hero.id, 'src/data.js', {id: 'B0', where: '영웅 데이터'}, rows);
   for (const artifact of data.ARTIFACTS) collect(artifact, `artifact.${artifact.id}`, '시스템', 'src/data.js', {id: 'B0', where: '유물 데이터'}, rows);
   for (const [id, boss] of Object.entries(data.BOSSES)) collect(boss, `boss.${id}`, id, 'src/data.js', {id: 'B0', where: '보스 데이터'}, rows);
+  for (const blessing of data.BLESSINGS) collect(blessing, `blessing.${blessing.id}`, '시스템', 'src/data.js', {id: 'B1', where: '축복 데이터(보상 화면)'}, rows);
+  data.STAGE_THEMES.forEach((theme, i) => collect(theme, `stage.theme.${i}`, '시스템', 'src/data.js', {id: 'B1', where: '스테이지 테마(스테이지 목록)'}, rows));
 
   const lines = await import(pathToFileURL(path.join(SRC, 'lines.js')).href);
   for (const [name, obj] of Object.entries(lines)) {

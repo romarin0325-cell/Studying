@@ -118,8 +118,10 @@ export function lintEntry(key, ja, info, ctx) {
   if (/[가-힣]/.test(ja)) add('error', 'hangul', '일본어 값에 한글이 남아 있음');
   if (tokens(ko).join('|') !== tokens(ja).join('|')) add('error', 'tokens', `변수·태그가 다름: 원문 ${tokens(ko).join(' ') || '없음'} / 일본어 ${tokens(ja).join(' ') || '없음'}`);
   for (const b of ctx.banned) if (b.term && ja.includes(b.term)) add('error', 'banned', `금지 표기 "${b.term}" (대신 ${b.instead})`);
-  for (const term of ctx.forced) {
-    if (!ko.includes(term.ko)) continue;
+  // A longer glossary phrase consumes the shorter terms inside it (동료 소환 must not also require 소환 → 召喚).
+  const matched = ctx.forced.filter(t => ko.includes(t.ko));
+  const active = matched.filter(t => !matched.some(u => u !== t && u.ko.length > t.ko.length && u.ko.includes(t.ko)));
+  for (const term of active) {
     if (!term.allowed.some(a => ja.includes(a))) add('error', 'glossary', `용어 "${term.ko}"는 "${term.rec}"를 써야 함`);
   }
   if (info.batch === 'B3' && ctx.voice.has(info.speakerId)) {
@@ -132,7 +134,8 @@ export function lintEntry(key, ja, info, ctx) {
     for (const s of new Set(others)) if (ja.includes(s)) add('hold', 'second-person', `${v.name}의 호칭이 아닌 "${s}"가 있음 (효식님 확인)`);
   }
   if (info.kind === 'ui' && [...ko].length > 0 && [...ja].length / [...ko].length > 1.5) add('error', 'length', `UI 길이 ${(([...ja].length / [...ko].length)).toFixed(2)}배 (상한 1.5)`);
-  if (ja.includes('"')) add('error', 'punct', 'ASCII 큰따옴표 대신 「」를 씀');
+  // Quotes inside HTML tags are markup, not prose; only check the text outside tags.
+  if (ja.replace(/<[^>]*>/g, '').includes('"')) add('error', 'punct', 'ASCII 큰따옴표 대신 「」를 씀');
   if (/[!?]/.test(ja)) add('hold', 'punct', 'ASCII 느낌표·물음표 대신 全角(！？)를 확인');
   const missing = [...new Set([...ja].filter(ch => !/\s/.test(ch) && !ctx.charset.has(ch)))];
   if (missing.length) add('error', 'font', `글꼴 범위 밖 글자: ${missing.join('')} (scripts/i18n-font-subset.py 다시 실행)`);

@@ -57,3 +57,15 @@ test('the table, voice and csv readers handle escaped pipes and quoted commas', 
   assert.equal(readGlossary('| 한국어 | 추천 |\n| --- | --- |\n| 소환(뽑기) | 召喚 |').forced[0].ko, '소환');
   assert.equal(readVoice('| id | 캐릭터 | 一人称 | 주인공 호칭 |\n| --- | --- | --- | --- |\n| x | 테스트 (소년) | 我(われ) | お前(親しい人) |').get('x').first[0], '我');
 });
+
+test('a longer glossary phrase consumes the shorter term inside it (동료 소환 requires 配置, not 召喚)', () => {
+  const info = {ko: '동료 소환', batch: 'B0', speaker: '시스템', kind: 'ui'};
+  assert.equal(lintEntry('hero.santa.role', '仲間の配置', info, ctx).filter(i => i.code === 'glossary').length, 0);
+  assert.ok(lintEntry('hero.santa.role', '仲間の召喚', info, ctx).some(i => i.code === 'glossary'));
+});
+
+test('quotes inside HTML attributes are markup, not a punctuation error', () => {
+  const info = {ko: '<b class="x">루미</b>', batch: 'B1', speaker: '시스템', kind: 'ui'};
+  assert.equal(lintEntry('ui.app.L1', '<b class="x">ルミ</b>', info, ctx).filter(i => i.code === 'punct').length, 0);
+  assert.ok(lintEntry('ui.app.L2', '「ルミ"です」', {ko: '루미', batch: 'B1', speaker: '시스템', kind: 'ui'}, ctx).some(i => i.code === 'punct'));
+});
