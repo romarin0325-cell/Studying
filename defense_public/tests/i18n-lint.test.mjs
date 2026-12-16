@@ -70,11 +70,19 @@ test('quotes inside HTML attributes are markup, not a punctuation error', () => 
   assert.ok(lintEntry('ui.app.L2', '「ルミ"です」', {ko: '루미', batch: 'B1', speaker: '시스템', kind: 'ui'}, ctx).some(i => i.code === 'punct'));
 });
 
-test('a glossary term whose text uses another term form is held for review, not refused', () => {
-  const info = {ko: '소환·합성된 웨이브', batch: 'B0', speaker: '시스템', kind: 'ui'};
-  const issues = lintEntry('hero.time_ruler.trait.text', '配置・合成されたウェーブ', info, ctx);
-  assert.equal(issues.filter(i => i.code === 'glossary' && i.level === 'error').length, 0);
-  assert.ok(issues.some(i => i.code === 'glossary' && i.level === 'hold'));
+test('소환 in a battle sentence (웨이브 or 전장) may be placement 配置, the confirmed 동료 소환 term', () => {
+  const info = {ko: '소환·합성된 웨이브에는 공격력이 기본의 75%', batch: 'B0', speaker: '시스템', kind: 'ui'};
+  const issues = lintEntry('hero.time_ruler.trait.text', '配置・合成されたウェーブでは攻撃力が基本値の75%', info, ctx);
+  assert.equal(issues.filter(i => i.code === 'glossary').length, 0);
+});
+
+test('소환 in a draw sentence must stay 召喚 (no battle exception)', () => {
+  const info = {ko: '동료를 소환하면 25% 확률로 리본을 단 2성으로 나옵니다.', batch: 'B0', speaker: '시스템', kind: 'ui'};
+  const isSummon = i => i.code === 'glossary' && i.message.includes('"소환"');
+  const wrong = lintEntry('artifact.gift_ribbon.text', '仲間を配置すると、25%の確率で登場します。', info, ctx);
+  assert.ok(wrong.some(isSummon), "the battle form in a draw sentence is refused");
+  const right = lintEntry('artifact.gift_ribbon.text', '仲間を召喚すると、25%の確率で登場します。', info, ctx);
+  assert.equal(right.filter(isSummon).length, 0);
 });
 
 test('a long proper name is held for layout review, not refused', () => {

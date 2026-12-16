@@ -123,9 +123,11 @@ export function lintEntry(key, ja, info, ctx) {
   const active = matched.filter(t => !matched.some(u => u !== t && u.ko.length > t.ko.length && u.ko.includes(t.ko)));
   for (const term of active) {
     if (term.allowed.some(a => ja.includes(a))) continue;
-    // Another glossary term's form in the text: the Korean word may mean a different thing in this context (e.g. 소환 as battle placement). Ask, do not refuse.
-    const sibling = ctx.forced.some(o => o.ko !== term.ko && o.allowed.some(a => ja.includes(a) && !term.allowed.includes(a)));
-    add(sibling ? 'hold' : 'error', 'glossary', `용어 "${term.ko}"는 "${term.rec}"를 써야 함${sibling ? ' (다른 용어로 옮겨짐: 문맥 확인 필요)' : ''}`);
+    // Narrow exception: 소환 in a battle sentence (웨이브 or 전장) is the placement of a companion, 配置 (the confirmed 동료 소환 term).
+    // The draw term 소환(뽑기) stays 召喚 everywhere else.
+    const placement = ctx.forced.find(t => t.ko === '동료 소환');
+    if (term.ko === '소환' && /웨이브|전장/.test(info.ko) && placement && placement.allowed.some(a => ja.includes(a))) continue;
+    add('error', 'glossary', `용어 "${term.ko}"는 "${term.rec}"를 써야 함`);
   }
   if (info.batch === 'B3' && ctx.voice.has(info.speakerId)) {
     const v = ctx.voice.get(info.speakerId);
