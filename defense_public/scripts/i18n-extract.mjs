@@ -5,10 +5,11 @@
 //   B1 app.js screen text (scanned)            B2 battle and combat files (scanned)
 //   B3 companion lobby lines (lines.js)         B4 memorial text (memorial.js)
 //   B5 other source files (scanned; beginner.js is the tutorial, so its speaker is 루미)
-// Scanned strings get keys `ui.<file>.L<line>`; PR 2 replaces them with grouped keys.
+// app.js strings get keys `ui.app.<group>.<n>` (grouped by top-level declaration); other scanned strings get `ui.<file>.L<line>`.
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL, fileURLToPath} from 'node:url';
+import {planLiterals} from './i18n-js-scan.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, '..');
@@ -93,7 +94,14 @@ async function main() {
     const batch = name === 'app.js' ? 'B1' : (file.includes(`${path.sep}combat${path.sep}`) || name === 'battle.js') ? 'B2' : 'B5';
     const speaker = name === 'beginner.js' ? 'rumi' : '시스템';
     const found = [];
-    scan(file, batch, speaker, found);
+    if (file === path.join(SRC, 'app.js')) {
+      // Screen text of app.js: keys are grouped by the top-level declaration (ui.app.<group>.<n>), see i18n-js-scan.mjs.
+      for (const r of planLiterals(fs.readFileSync(file, 'utf8'))) {
+        found.push({key: r.key, file: rel(file), speaker, where: `${rel(file)}:${r.line}`, ko: r.body, batch: 'B1'});
+      }
+    } else {
+      scan(file, batch, speaker, found);
+    }
     rows.push(...found);
   }
 
