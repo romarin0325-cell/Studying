@@ -55,3 +55,10 @@
 ## 11장
 
 11장 확정분 전체는 이 저장소에 없습니다. 발췌에서 확인한 확정 항목은 다음과 같고, `GLOSSARY_JA.md`에 표시했습니다. 유물(遺物), 소환(뽑기)=召喚·배치(전투)=配置, 성급(★/星), 동료의 부탁(仲間のお願い), 성광(光の刻印), 별빛 서약(スターライトの誓約), 인연(絆ランク), 완주(防衛成功). 11장 전문을 받으면 이 절을 채웁니다.
+
+## 구현 도구 (구조 PR 1단계)
+
+- `node defense_public/scripts/i18n-extract.mjs`: 한국어 문자열을 묶음별 대조표 `docs/i18n/batches/B0.csv`~`B5.csv`로 뽑습니다(키·파일·화자·화면 위치·한국어). 묶음 기준: B0 이름·데이터, B1 app.js 화면 문구, B2 전투, B3 동료 대사, B4 메모리얼, B5 그 밖의 파일(`beginner.js`는 루미 튜토리얼이라 화자 루미).
+- `node defense_public/scripts/i18n-lint.mjs`: `src/i18n/ja.json`을 검사합니다. 한글 잔존, 변수·태그 보존, 용어집 강제어와 금지 표기, 말투표의 一人称(어긋나면 오류)과 호칭(보류), UI 길이 1.5배, 글꼴 범위. 빈 값은 건너뜁니다. 오류가 있으면 종료 코드 1, 보류는 효식님 판단입니다.
+- `python defense_public/scripts/i18n-font-subset.py <TTF 폴더>`: Zen Maru Gothic을 쓰는 글자만 남겨 `assets/i18n/`에 씁니다(개발 도구, 파이썬 `fonttools`·`brotli` 필요). 번역에 새 한자가 생기면 다시 실행합니다. 글자 목록은 `docs/i18n/font-charset.txt`입니다.
+- 키 규칙(PR 2에서 적용): `hero.<id>.name`, `lines.<id>.talk.<n>`, `memorial.<id>.p.<n>`처럼 id 기반 키를 쓰고, `app.js` 문구는 완성 문장 하나를 키 하나로 묶으며 변수는 `{name}`으로 씁니다.
