@@ -110,6 +110,11 @@ export function readCharset(text) {
 const tokens = s => [...new Set([...String(s).matchAll(/\{\w+\}|<\/?[a-zA-Z][^>]*>/g)].map(m => m[0]))].sort();
 const normalizeKo = s => String(s).replace(/\$\{(\w+)\}/g, '{$1}');
 
+// Battle summons whose sentence has no 웨이브·전장, checked in the code (defense_public/src/combat/engine.js):
+// - artifact.gift_ribbon: summon() places a companion only in combat or intermission, and rolls the ribbon on that companion.
+// - artifact.twin: the twin echo repeats damage only; the buff and santa's ultimate placement (gift → place) are not repeated.
+const BATTLE_SUMMON_KEYS = new Set(['artifact.gift_ribbon.text', 'artifact.twin.text']);
+
 // Checks one Japanese value. Returns issues: {level: 'error' | 'hold', code, message}.
 export function lintEntry(key, ja, info, ctx) {
   const issues = [];
@@ -122,7 +127,15 @@ export function lintEntry(key, ja, info, ctx) {
   const matched = ctx.forced.filter(t => ko.includes(t.ko));
   const active = matched.filter(t => !matched.some(u => u !== t && u.ko.length > t.ko.length && u.ko.includes(t.ko)));
   for (const term of active) {
-    if (!term.allowed.some(a => ja.includes(a))) add('error', 'glossary', `용어 "${term.ko}"는 "${term.rec}"를 써야 함`);
+    // 소환 in a battle sentence is the placement of a companion: 配置, the confirmed 동료 소환(전투) term.
+    // A battle sentence names 웨이브 or 전장, or its key is listed in BATTLE_SUMMON_KEYS. The draw 소환(뽑기) stays 召喚 elsewhere.
+    if (term.ko === '소환' && (/웨이브|전장/.test(info.ko) || BATTLE_SUMMON_KEYS.has(key))) {
+      const placement = ctx.forced.find(t => t.ko === '동료 소환');
+      if (!placement || !placement.allowed.some(a => ja.includes(a))) add('error', 'glossary', '전투 중 소환은 동료 소환(전투) 용어 "配置"를 써야 함');
+      continue;
+    }
+    if (term.allowed.some(a => ja.includes(a))) continue;
+    add('error', 'glossary', `용어 "${term.ko}"는 "${term.rec}"를 써야 함`);
   }
   if (info.batch === 'B3' && ctx.voice.has(info.speakerId)) {
     const v = ctx.voice.get(info.speakerId);
@@ -133,7 +146,7 @@ export function lintEntry(key, ja, info, ctx) {
     const others = [...ctx.voice.entries()].filter(([id]) => id !== info.speakerId).flatMap(([, x]) => x.second).filter(s => !v.second.includes(s) && s.length > 1);
     for (const s of new Set(others)) if (ja.includes(s)) add('hold', 'second-person', `${v.name}의 호칭이 아닌 "${s}"가 있음 (효식님 확인)`);
   }
-  if (info.kind === 'ui' && [...ko].length > 0 && [...ja].length / [...ko].length > 1.5) add('error', 'length', `UI 길이 ${(([...ja].length / [...ko].length)).toFixed(2)}배 (상한 1.5)`);
+  if (info.kind === 'ui' && [...ko].length > 0 && [...ja].length / [...ko].length > 1.5) add(key.endsWith('.name') ? 'hold' : 'error', 'length', `UI 길이 ${(([...ja].length / [...ko].length)).toFixed(2)}배 (상한 1.5)`);
   // Quotes inside HTML tags are markup, not prose; only check the text outside tags.
   if (ja.replace(/<[^>]*>/g, '').includes('"')) add('error', 'punct', 'ASCII 큰따옴표 대신 「」를 씀');
   if (/[!?]/.test(ja)) add('hold', 'punct', 'ASCII 느낌표·물음표 대신 全角(！？)를 확인');

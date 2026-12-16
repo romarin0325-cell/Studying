@@ -69,3 +69,28 @@ test('quotes inside HTML attributes are markup, not a punctuation error', () => 
   assert.equal(lintEntry('ui.app.L1', '<b class="x">ルミ</b>', info, ctx).filter(i => i.code === 'punct').length, 0);
   assert.ok(lintEntry('ui.app.L2', '「ルミ"です」', {ko: '루미', batch: 'B1', speaker: '시스템', kind: 'ui'}, ctx).some(i => i.code === 'punct'));
 });
+
+test('소환 in a battle sentence (웨이브 or 전장) may be placement 配置, the confirmed 동료 소환 term', () => {
+  const info = {ko: '소환·합성된 웨이브에는 공격력이 기본의 75%', batch: 'B0', speaker: '시스템', kind: 'ui'};
+  const issues = lintEntry('hero.time_ruler.trait.text', '配置・合成されたウェーブでは攻撃力が基本値の75%', info, ctx);
+  assert.equal(issues.filter(i => i.code === 'glossary').length, 0);
+});
+
+test('소환 in a draw sentence stays 召喚; the battle keys (gift ribbon, twin) must be 配置', () => {
+  const glossaryErrors = issues => issues.filter(i => i.code === 'glossary').length;
+  const draw = {ko: '소환 확률은 10회마다 올라갑니다.', batch: 'B0', speaker: '시스템', kind: 'ui'};
+  assert.equal(glossaryErrors(lintEntry('ui.app.L1416', '召喚確率は10回ごとに上がります。', draw, ctx)), 0);
+  assert.ok(glossaryErrors(lintEntry('ui.app.L1416', '配置確率は10回ごとに上がります。', draw, ctx)) > 0, 'the battle form in a draw sentence is refused');
+  const ribbon = {ko: '동료를 소환하면 25% 확률로 리본을 단 2성으로 나옵니다.', batch: 'B0', speaker: '시스템', kind: 'ui'};
+  assert.equal(glossaryErrors(lintEntry('artifact.gift_ribbon.text', '仲間を配置すると、25%の確率でリボン付きの星2で登場します。', ribbon, ctx)), 0);
+  assert.ok(glossaryErrors(lintEntry('artifact.gift_ribbon.text', '仲間を召喚すると、25%の確率でリボン付きの星2で登場します。', ribbon, ctx)) > 0, 'a battle summon in 召喚 is refused');
+  const twin = {ko: '필살기 피해가 적중하고 1.5초 뒤 120%로 한 번 더 들어갑니다. 버프와 소환은 반복되지 않습니다.', batch: 'B0', speaker: '시스템', kind: 'ui'};
+  assert.equal(glossaryErrors(lintEntry('artifact.twin.text', '必殺技のダメージが命中した1.5秒後、120%のダメージがもう一度入ります。バフと仲間の配置は繰り返されません。', twin, ctx)), 0);
+  assert.ok(glossaryErrors(lintEntry('artifact.twin.text', '必殺技のダメージが命中した1.5秒後、120%のダメージがもう一度入ります。バフと召喚は繰り返されません。', twin, ctx)) > 0);
+});
+
+test('a long proper name is held for layout review, not refused', () => {
+  const info = {ko: '둠', batch: 'B0', speaker: 'doom', kind: 'ui'};
+  const issues = lintEntry('hero.doom.name', 'ドゥーム', info, ctx);
+  assert.equal(issues.filter(i => i.code === 'length' && i.level === 'error').length, 0);
+});
