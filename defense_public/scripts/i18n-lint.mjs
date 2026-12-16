@@ -110,6 +110,11 @@ export function readCharset(text) {
 const tokens = s => [...new Set([...String(s).matchAll(/\{\w+\}|<\/?[a-zA-Z][^>]*>/g)].map(m => m[0]))].sort();
 const normalizeKo = s => String(s).replace(/\$\{(\w+)\}/g, '{$1}');
 
+// Battle summons whose sentence has no 웨이브·전장, checked in the code (defense_public/src/combat/engine.js):
+// - artifact.gift_ribbon: summon() places a companion only in combat or intermission, and rolls the ribbon on that companion.
+// - artifact.twin: the twin echo repeats damage only; the buff and santa's ultimate placement (gift → place) are not repeated.
+const BATTLE_SUMMON_KEYS = new Set(['artifact.gift_ribbon.text', 'artifact.twin.text']);
+
 // Checks one Japanese value. Returns issues: {level: 'error' | 'hold', code, message}.
 export function lintEntry(key, ja, info, ctx) {
   const issues = [];
@@ -122,11 +127,14 @@ export function lintEntry(key, ja, info, ctx) {
   const matched = ctx.forced.filter(t => ko.includes(t.ko));
   const active = matched.filter(t => !matched.some(u => u !== t && u.ko.length > t.ko.length && u.ko.includes(t.ko)));
   for (const term of active) {
+    // 소환 in a battle sentence is the placement of a companion: 配置, the confirmed 동료 소환(전투) term.
+    // A battle sentence names 웨이브 or 전장, or its key is listed in BATTLE_SUMMON_KEYS. The draw 소환(뽑기) stays 召喚 elsewhere.
+    if (term.ko === '소환' && (/웨이브|전장/.test(info.ko) || BATTLE_SUMMON_KEYS.has(key))) {
+      const placement = ctx.forced.find(t => t.ko === '동료 소환');
+      if (!placement || !placement.allowed.some(a => ja.includes(a))) add('error', 'glossary', '전투 중 소환은 동료 소환(전투) 용어 "配置"를 써야 함');
+      continue;
+    }
     if (term.allowed.some(a => ja.includes(a))) continue;
-    // Narrow exception: 소환 in a battle sentence (웨이브 or 전장) is the placement of a companion, 配置 (the confirmed 동료 소환 term).
-    // The draw term 소환(뽑기) stays 召喚 everywhere else.
-    const placement = ctx.forced.find(t => t.ko === '동료 소환');
-    if (term.ko === '소환' && /웨이브|전장/.test(info.ko) && placement && placement.allowed.some(a => ja.includes(a))) continue;
     add('error', 'glossary', `용어 "${term.ko}"는 "${term.rec}"를 써야 함`);
   }
   if (info.batch === 'B3' && ctx.voice.has(info.speakerId)) {

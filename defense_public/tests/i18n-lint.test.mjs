@@ -76,13 +76,17 @@ test('소환 in a battle sentence (웨이브 or 전장) may be placement 配置,
   assert.equal(issues.filter(i => i.code === 'glossary').length, 0);
 });
 
-test('소환 in a draw sentence must stay 召喚 (no battle exception)', () => {
-  const info = {ko: '동료를 소환하면 25% 확률로 리본을 단 2성으로 나옵니다.', batch: 'B0', speaker: '시스템', kind: 'ui'};
-  const isSummon = i => i.code === 'glossary' && i.message.includes('"소환"');
-  const wrong = lintEntry('artifact.gift_ribbon.text', '仲間を配置すると、25%の確率で登場します。', info, ctx);
-  assert.ok(wrong.some(isSummon), "the battle form in a draw sentence is refused");
-  const right = lintEntry('artifact.gift_ribbon.text', '仲間を召喚すると、25%の確率で登場します。', info, ctx);
-  assert.equal(right.filter(isSummon).length, 0);
+test('소환 in a draw sentence stays 召喚; the battle keys (gift ribbon, twin) must be 配置', () => {
+  const glossaryErrors = issues => issues.filter(i => i.code === 'glossary').length;
+  const draw = {ko: '소환 확률은 10회마다 올라갑니다.', batch: 'B0', speaker: '시스템', kind: 'ui'};
+  assert.equal(glossaryErrors(lintEntry('ui.app.L1416', '召喚確率は10回ごとに上がります。', draw, ctx)), 0);
+  assert.ok(glossaryErrors(lintEntry('ui.app.L1416', '配置確率は10回ごとに上がります。', draw, ctx)) > 0, 'the battle form in a draw sentence is refused');
+  const ribbon = {ko: '동료를 소환하면 25% 확률로 리본을 단 2성으로 나옵니다.', batch: 'B0', speaker: '시스템', kind: 'ui'};
+  assert.equal(glossaryErrors(lintEntry('artifact.gift_ribbon.text', '仲間を配置すると、25%の確率でリボン付きの星2で登場します。', ribbon, ctx)), 0);
+  assert.ok(glossaryErrors(lintEntry('artifact.gift_ribbon.text', '仲間を召喚すると、25%の確率でリボン付きの星2で登場します。', ribbon, ctx)) > 0, 'a battle summon in 召喚 is refused');
+  const twin = {ko: '필살기 피해가 적중하고 1.5초 뒤 120%로 한 번 더 들어갑니다. 버프와 소환은 반복되지 않습니다.', batch: 'B0', speaker: '시스템', kind: 'ui'};
+  assert.equal(glossaryErrors(lintEntry('artifact.twin.text', '必殺技のダメージが命中した1.5秒後、120%のダメージがもう一度入ります。バフと仲間の配置は繰り返されません。', twin, ctx)), 0);
+  assert.ok(glossaryErrors(lintEntry('artifact.twin.text', '必殺技のダメージが命中した1.5秒後、120%のダメージがもう一度入ります。バフと召喚は繰り返されません。', twin, ctx)) > 0);
 });
 
 test('a long proper name is held for layout review, not refused', () => {
