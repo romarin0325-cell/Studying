@@ -2,17 +2,17 @@
 export const MANUAL_BALANCE = {
   "schema": 1,
   "sources": {
-    "engine.js": "784f726d14d44e2874a8dfc261126faaa9feab7b2102ae4777c944f8602d3ca3",
-    "arsenal.js": "16385706197fdec5d72cb3c1a8aa1b7b1bb919ba578b66fcf861c13ed2114c11",
+    "engine.js": "fb40cef9105d256ea17a307dc0f01c9d36fdd4d5292e4f5415715d7d72418ca4",
+    "arsenal.js": "1bae26e4e1e6abd0c7235220818afe20cdbaad958b8104e9507fcdd8dbdda7bc",
     "traits.js": "ec89181cd90f68706b670d3648c4af8b343d976c6fcd3f417c7eab9e64215b57",
     "danmaku.js": "1886667f4bfc674c4b605509df3e07612e3d4676c87cdedff48b63a5f164092b",
     "waves.js": "9e31cb701b09b5a787ca26d9f71b7f1dcd9a3bff64b3982380e5630b044716fe",
-    "spells.js": "6884bf996f4886a276e8933a19c501d05e381e2e1fe1a82ff609155ce4212697",
+    "spells.js": "4e2b2adedff3867a2583be0484ea24455c69982e34de9148489750ee6d5477b4",
     "spells-event.js": "1697fb35bc52da491eaba7b8ef9ae587f83ce947ffa86e341d93c8528044161b",
-    "content.js": "da155d1091a09b57f242c25f375525b136ee9336ccb2d50de6af9260b756cf92",
+    "content.js": "7e4fb07397cba0036ad79ed7b670e3a57bd2033d115fbea607745f7fa2c5053f",
     "meta.js": "3161405fa78f88b7c0f14ea6f2c87cf14ac2bd1ca4a456654acdd9e54bc8f8f3",
     "docs/generate-manual.mjs": "6fe8f341336d21ae653b42398b2ffd3faef1fe5dbae1098f1559b8d60ff545ed",
-    "docs/manual-content.js": "bc29e25aa3f78f1419ffb0826cdab84e8ee536911f4b18c7ee03a3d3529bbb53"
+    "docs/manual-content.js": "98acee7eae9e6e9e85a25585f0f0c9b410510bc097895c6083356a863b8ef57a"
   },
   "fixture": {
     "hz": 60,

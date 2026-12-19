@@ -1,4 +1,4 @@
-import { instrument } from './helpers.mjs';
+import { instrument, settled } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -29,11 +29,11 @@ try {
   }
   const shards=page=>page.evaluate(()=>__tutorFlow.profile.dreamShards);
   const enter=async page=>{await page.locator('#library').click();await page.locator('#library-tutor').click();};
-  const geometry=page=>page.evaluate(()=>{
+  const geometry=async page=>(await settled(page),page.evaluate(()=>{
     const panel=document.querySelector('.panel'),r=panel.getBoundingClientRect();
     return {scroll:document.documentElement.scrollWidth,width:innerWidth,left:r.left,right:r.right,bottom:r.bottom,height:innerHeight,
       contentOverflow:[...panel.querySelectorAll('.tutor-reading,.tutor-key-form')].some(el=>el.scrollWidth>el.clientWidth+1)};
-  });
+  }));
   for(const [width,height] of [[320,568],[390,844],[430,932],[844,390]]) {
     const {context,page}=await setup({width,height});const calls=[];page.on('request',r=>{if(/^https?:/.test(r.url()))calls.push(r.url());});
     await page.locator('#library').click();await page.screenshot({path:fileURLToPath(new URL(`library-${width}.png`,output))});
@@ -48,7 +48,7 @@ try {
     assert.equal(await page.evaluate(()=>{const caption=document.querySelector('.tutor-mentor-caption').getBoundingClientRect(),mentor=document.querySelector('.tutor-mentor').getBoundingClientRect();return caption.bottom<=mentor.bottom+1;}),true,'Mentor caption must not be clipped');
     await page.screenshot({path:fileURLToPath(new URL(`lesson-${width}.png`,output))});viewports.push({width,height,geometry:g});
     await page.locator('#tutor-next').click();await page.locator('#tutor-basic').click();assert.equal(await shards(page),8);
-    await page.locator('#tutor-close').click();await page.locator('#library-close').click();assert.match(await page.locator('#shop small').innerText(),/8/);
+    await page.locator('#tutor-close').click();await page.locator('#library-close').click();assert.match(await page.locator('#wallet-shards').innerText(),/8/);
     assert.deepEqual(calls,[]);await context.close();
   }
   checks.push('Four mobile/landscape layouts: masked key popup only on entry, offline lessons, daily shard, and refreshed shop balance');

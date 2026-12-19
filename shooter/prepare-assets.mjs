@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import { availableParallelism } from 'node:os';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
 import { COSTUMES } from './meta.js';
 
@@ -14,9 +16,9 @@ const EVENT_ASSETS = ['harmonious', 'gold-dragon', 'ancient-soul', 'behemoth', '
 const FX_SHEETS = ['combat-fx', 'spell-fx', 'spell-backdrops'];
 // Painted on black like the others, but stored with brightness as transparency, so the same
 // picture can be added as light and also laid down as a dark shade under that light.
-const CLEAR_FX_SHEETS = ['luna-fx', 'hero-fx'];
+const CLEAR_FX_SHEETS = ['luna-fx', 'hero-fx', 'night-fx', 'dream-fx'];
 const ASSET_INPUTS = [...FX_SHEETS, ...CLEAR_FX_SHEETS, 'heroes', 'bosses', 'enemies', 'worlds', 'companions', 'secrets', 'sentinels', 'relics', 'tides', 'bloom-fx', 'tide-worlds', 'tide-relics', 'shield-relics', 'astea', 'celestial-relics', 'celestial-world', 'balance-relics', 'astral-relics', 'holy-flame', 'wardrobe-veil', 'shop-items', 'dark-fairy', 'costume-tickets', ...COSTUMES.map(costume=>`costumes/${costume.id}`), ...EVENT_ASSETS.flatMap(name => [name, `${name}-world`])];
-const OUTPUT_COUNT = 141;
+const OUTPUT_COUNT = 149;
 const ART_WEBP = { quality: 88, alphaQuality: 100, effort: 6 };
 const WORLD_WEBP = { quality: 84, alphaQuality: 100, effort: 6 };
 const CHARACTER_KINDS = new Set(['heroes', 'companions', 'secrets']);
@@ -474,6 +476,45 @@ async function qualityProbe() {
   return probes;
 }
 
+// Every sheet is cut on its own, so the sheets are spread over a few worker threads. The list of
+// outputs keeps the order below, whichever sheet happens to finish first.
+const STEPS = [
+  ...['heroes', 'bosses', 'enemies', 'companions', 'secrets', 'sentinels', 'relics', 'tides', 'bloom-fx', 'astea', ...EVENT_ASSETS].map(name => ['sprite', name]),
+  ['costumes'], ['world', 'worlds', 4], ['world', 'tide-worlds', 2], ['world', 'celestial-world', 1], ...EVENT_ASSETS.map(name => ['world', `${name}-world`, 1]),
+  ['tideRelics'], ['shieldRelics'],
+  ['small', 'celestial-relics', 2, 2, [[0,0,.5,.455],[.5,0,.5,.455],[.008,.455,.484,.484],[.5,.455,.5,.545]]],
+  ['small', 'balance-relics', 3, 2, Array.from({length:6}, (_,index) => [index%3/3,index<3?0:.485,1/3,index<3?.485:.515])],
+  ['small', 'shop-items', 3, 1], ['small', 'costume-tickets', 2, 2], ['small', 'astral-relics', 3, 2],
+  ['effect', 'holy-flame'], ['effect', 'wardrobe-veil'],
+  ...FX_SHEETS.map(name => ['fx', name, false]), ...CLEAR_FX_SHEETS.map(name => ['fx', name, true])
+];
+async function runStep([kind, name, ...rest], directory) {
+  const outputs = [];
+  if (kind === 'sprite') await processSpriteSheet(name, directory, outputs);
+  else if (kind === 'costumes') await processCostumes(directory, outputs);
+  else if (kind === 'world') await processWorldAtlas(name, rest[0], directory, outputs);
+  else if (kind === 'tideRelics') await processTideRelics(directory, outputs);
+  else if (kind === 'shieldRelics') await processShieldRelics(directory, outputs);
+  else if (kind === 'small') await processSmallRelics(name, rest[0], rest[1], directory, outputs, rest[2] || null);
+  else if (kind === 'effect') await processEffect(name, directory, outputs);
+  else if (kind === 'fx') await processFxSheet(name, directory, outputs, rest[0]);
+  else throw new Error(`Unknown asset step: ${kind}`);
+  return outputs;
+}
+async function runSteps(directory) {
+  const results = [], queue = STEPS.map((_, index) => index), threads = Math.max(1, Math.min(6, availableParallelism() - 2));
+  await Promise.all(Array.from({ length: threads }, async () => {
+    while (queue.length) {
+      const index = queue.shift();
+      results[index] = await new Promise((resolve, reject) => {
+        const worker = new Worker(new URL(import.meta.url), { workerData: { assetStep: index, directory } });
+        worker.once('message', resolve); worker.once('error', reject); worker.once('exit', code => { if (code) reject(new Error(`Asset step ${STEPS[index].slice(0, 2).join(' ')} stopped (${code})`)); });
+      });
+    }
+  }));
+  return results.flat();
+}
+
 export async function prepareAssets({ outputDirectory = GENERATED_ASSETS, writeReport: shouldWriteReport = false, requireCache = false } = {}) {
   const cacheDirectory = path.resolve(outputDirectory);
   if (!cacheDirectory.startsWith(`${root}${path.sep}`)) throw new Error(`Asset cache must stay inside shooter/: ${cacheDirectory}`);
@@ -488,24 +529,7 @@ export async function prepareAssets({ outputDirectory = GENERATED_ASSETS, writeR
   }
   if (requireCache) throw new Error('Committed WebP cache is missing or stale; run npm run build --prefix shooter and commit generated-assets');
   await fs.rm(cacheDirectory, { recursive: true, force: true });
-  const outputs = [];
-  for (const name of ['heroes', 'bosses', 'enemies', 'companions', 'secrets', 'sentinels', 'relics', 'tides', 'bloom-fx', 'astea', ...EVENT_ASSETS]) await processSpriteSheet(name, cacheDirectory, outputs);
-  await processCostumes(cacheDirectory, outputs);
-  await processWorldAtlas('worlds', 4, cacheDirectory, outputs);
-  await processWorldAtlas('tide-worlds', 2, cacheDirectory, outputs);
-  await processWorldAtlas('celestial-world', 1, cacheDirectory, outputs);
-  for (const name of EVENT_ASSETS) await processWorldAtlas(`${name}-world`, 1, cacheDirectory, outputs);
-  await processTideRelics(cacheDirectory, outputs);
-  await processShieldRelics(cacheDirectory, outputs);
-  await processSmallRelics('celestial-relics', 2, 2, cacheDirectory, outputs, [[0,0,.5,.455],[.5,0,.5,.455],[.008,.455,.484,.484],[.5,.455,.5,.545]]);
-  await processSmallRelics('balance-relics', 3, 2, cacheDirectory, outputs, Array.from({length:6}, (_,index) => [index%3/3,index<3?0:.485,1/3,index<3?.485:.515]));
-  await processSmallRelics('shop-items', 3, 1, cacheDirectory, outputs);
-  await processSmallRelics('costume-tickets', 2, 2, cacheDirectory, outputs);
-  await processSmallRelics('astral-relics', 3, 2, cacheDirectory, outputs);
-  await processEffect('holy-flame', cacheDirectory, outputs);
-  await processEffect('wardrobe-veil', cacheDirectory, outputs);
-  for (const name of FX_SHEETS) await processFxSheet(name, cacheDirectory, outputs);
-  for (const name of CLEAR_FX_SHEETS) await processFxSheet(name, cacheDirectory, outputs, true);
+  const outputs = await runSteps(cacheDirectory);
   const sourceBytes = source.reduce((total, item) => total + item.bytes, 0), outputBytes = outputs.reduce((total, item) => total + item.bytes, 0);
   const report = {
     source: { fileCount: source.length, bytes: sourceBytes, files: source },
@@ -519,7 +543,8 @@ export async function prepareAssets({ outputDirectory = GENERATED_ASSETS, writeR
   return result;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (!isMainThread && workerData?.assetStep !== undefined) parentPort.postMessage(await runStep(STEPS[workerData.assetStep], workerData.directory));
+else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const report = await prepareAssets({ writeReport: true });
   console.log(JSON.stringify({ sourceBytes: report.source.bytes, outputBytes: report.output.bytes, reductionPercent: report.reduction.percent, files: report.output.fileCount, cacheHit: report.cache.hit }, null, 2));
 }

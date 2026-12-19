@@ -5,7 +5,7 @@ export const HEROES = [
   ] },
   { id: 'luna', name: '루나', title: '달그림자의 암살자', en: 'LUNA', color: '#c7a4ff', quote: '눈을 감아. 그림자는 내가 벨 테니까.', description: '달빛을 삼킨 칼날로 관통 공격과 근접전을 펼치는 수호자.', bomb: '이클립스', bombInfo: '시간이 멈춘 사이 베기 선을 긋고, 다시 흐르는 순간 한꺼번에 베어요. 2.6초간 무적이에요.', weapons: [
     { id: 'dagger', name: '루나틱 위치', tag: '관통 · 고속형', description: '쌍둥이 칼날이 대열을 꿰뚫고 다섯 번째마다 초승달이 날아요. 탄을 스칠수록 손이 빨라져요.' },
-    { id: 'melee', name: '어쌔신', tag: '근접 · 고위험', description: '그림자가 가장 가까운 적에게 뛰어들어 베어요. 가까울수록 깊게 베고, 앞의 탄도 별로 잘라내요.' }
+    { id: 'melee', name: '어쌔신', tag: '근접 · 고위험', description: '달빛 호가 닿는 적을 모두 베어요. 가까울수록 깊게 베고, 탄을 스치면 더 빨라져요.' }
   ] },
     { id: 'zeke', radius: 6, speed: 1100, name: '지크', title: '새벽을 여는 화염검사', en: 'ZEKE', color: '#ffb27e', quote: '길이 없다면, 내가 먼저 열겠어.', description: '불꽃을 두른 대검으로 넓은 화염과 관통 공격을 펼치는 수호자.', bomb: '샤이닝플레임', bombInfo: '불사조가 아래에서 위로 전장을 휩쓸며 적을 태우고 탄을 지워요. 3초간 화력이 올라가요.', weapons: [
     { id: 'spread', name: '프레임 윙', tag: '3웨이 · 광역형', description: '불꽃이 천천히 떠났다가 거세게 앞으로 치솟아요. 파워 3부터 양 날개 불꽃이 휘어 들어와요.' },

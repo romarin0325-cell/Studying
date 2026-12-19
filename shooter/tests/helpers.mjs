@@ -63,3 +63,7 @@ export function instrument(html, code) {
   if (!html.includes(marker)) throw new Error('Missing diagnostics in the release bundle');
   return html.replace(marker, () => code + '\n' + marker);
 }
+
+// Menus slide in for a moment. Positions are measured once every finite animation has ended.
+export const settled = page => page.evaluate(() => Promise.all(document.getAnimations()
+  .filter(a => a.effect?.getComputedTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))).then(() => {}));

@@ -29,8 +29,8 @@ test('piercing blades hit a column; chain reaches a second target', () => {
   }
 });
 test('melee clears nearby projectiles and has much stronger close damage', () => {
-  // 2026-12-11: the shadow lunges to the target and cuts a beat later (.06 s).
-  const g = fixture(1, 1); shoot(g, 225, 320, Math.PI / 2, 0); g.fire(1 / 60);
+  // 2026-12-20: one arc of a fixed size; enemies and bullets are cut a beat after the swing starts (.05 s).
+  const g = fixture(1, 1); shoot(g, 225, 320, Math.PI / 2, 0); g.fire(1 / 60); tick(g, .06);
   assert.equal(liveBullets(g).length, 0); assert.ok(g.stats.cancelled >= 1);
   tick(g, .1); assert.ok(g.stats.damage > 35);
   const far = fixture(1, 1); far.enemies[0].y = 125; far.player.fire = 0; far.fire(1 / 60); tick(far, .1);

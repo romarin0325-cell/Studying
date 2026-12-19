@@ -112,8 +112,9 @@ test('golden magnet attracts items beyond ordinary range and respects pickup bou
 });
 test('Luna slashes every .6 s, leaving a window for incoming bullets',()=>{
   const g=combat({hero:1,weapon:1}),alive=()=>g.bullets.filter(b=>!b.dead).length;target(g,225,320);g.fire(.001);assert.equal(g.player.fire,.6);
-  shoot(g, 225,360,0,0);g.fire(.28);assert.equal(alive(),1);
-  g.fire(.33);assert.equal(alive(),0);
+  const land=()=>{for(const t of g.timers.splice(0))t.fn();}; // the blade lands .05 s after the swing starts
+  land();shoot(g, g.player.x,g.player.y-70,0,0);g.fire(.28);assert.equal(alive(),1);land();assert.equal(alive(),1);
+  g.fire(.33);land();assert.equal(alive(),0);
 });
 test('laser reaches top of viewport in both damage and all rendered layers',()=>{
   const g=combat({weapon:1}),e=target(g,225,2);g.fire(.01);assert.ok(e.hp<e.maxHp);

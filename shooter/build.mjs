@@ -31,8 +31,8 @@ for (const [key, val] of Object.entries(manifest)) {
   }
 }
 
-if (requiredUrls.size !== 141) {
-  throw new Error(`Manifest mismatch: expected 141 unique URLs, got ${requiredUrls.size}`);
+if (requiredUrls.size !== 149) {
+  throw new Error(`Manifest mismatch: expected 149 unique URLs, got ${requiredUrls.size}`);
 }
 
 const embeddedMap = {};
@@ -56,8 +56,8 @@ for (const fileInfo of assetReport.output.files) {
   embeddedMap[logicalPath] = dataUrl;
 }
 
-if (Object.keys(embeddedMap).length !== 141) {
-  throw new Error(`Expected exactly 141 embedded assets, but got ${Object.keys(embeddedMap).length}`);
+if (Object.keys(embeddedMap).length !== 149) {
+  throw new Error(`Expected exactly 149 embedded assets, but got ${Object.keys(embeddedMap).length}`);
 }
 
 for (const url of requiredUrls) {
@@ -75,8 +75,10 @@ const script = await bundle('app.js', { supported: { 'template-literal': false }
 
 // 5. Assemble single-file HTML document.
 let html = await fs.readFile(path.join(root, 'index.html'), 'utf8');
-const css = await fs.readFile(path.join(root, 'style.css'), 'utf8');
-html = html.replace('<link rel="stylesheet" href="style.css">', `<style>${css}</style>`)
+const fontFile = await fs.readFile(path.join(root, 'assets/fonts/NotoSansKR-ui.woff2'));
+const css = (await fs.readFile(path.join(root, 'style.css'), 'utf8')).replace('url(assets/fonts/NotoSansKR-ui.woff2)', () => 'url(data:font/woff2;base64,' + fontFile.toString('base64') + ')');
+if (!css.includes('data:font/woff2')) throw new Error('The interface font was not embedded');
+html = html.replace('<link rel="stylesheet" href="style.css">', () => `<style>${css}</style>`)
   .replace('<script type="module" src="app.js"></script>', () => `<script>${embeddedAssetsScript}globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>${script}</script>`);
 
 // Verify no raw PNG images leaked into the distribution build.

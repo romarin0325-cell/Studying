@@ -346,7 +346,6 @@ export class Game {
       this.player.lives--; this.maskUses++; paidWithLife = true;
     }
     else return false;
-    if (this.boss && this.phase === 'boss') this.failCard('bomb');
     this.timers = this.timers.filter(t => !t.bomb);
     if (this.artifacts.has('holyflame')) {
       this.bombs = 0; this.power = 1; this.powerPoints = 0;
@@ -379,7 +378,7 @@ export class Game {
   }
   hitPlayer() {
     const p = this.player; if (p.invincible > 0 || this.finished || !['wave', 'boss'].includes(this.phase)) return false;
-    if (traitRewind(this)) return true; // undone, so it costs neither a life nor the card bonus
+    if (traitRewind(this)) return true; // undone, so it costs neither a life nor the perfect bonus
     if (this.boss && this.phase === 'boss') this.failCard('hit');
     if (p.barrier) {
       p.barrier = false; p.invincible = this.artifacts.has('cloak') ? 4 : 2.5;
@@ -450,8 +449,9 @@ export class Game {
     b.invuln = 1.7; b.startAt = this.bossClock + 1.5; b.started = false;
     this.bossPattern = index; this.bossMove(225, 150, .9);
     this.emit('pattern', { phase: index, name: spell.name });
-    this.emit('spellDeclare', { phase: index, name: spell.name, sign: spell.sign, declare: spell.declare, color: this.stage.color });
+    this.emit('spellDeclare', { phase: index, total: this.stageSpells.length, name: spell.name, declare: spell.declare, color: this.stage.color });
   }
+  // A phase is perfect until the player is hit or the clock runs out. Bombs are allowed.
   failCard(reason) { const b = this.boss; if (!b || b.spellFailed || b.card < 0) return; b.spellFailed = true; this.emit('bonusFailed', { reason }); }
   captureCard(b, reason) {
     const spell = this.stageSpells[b.card];
@@ -484,7 +484,6 @@ export class Game {
     if (!b.started) {
       if (this.bossClock < b.startAt) return;
       b.started = true; b.cardTime = 0; b.invuln = 0; spell.start?.(this, b, b.cardState);
-      if (this.bombTime > 0) this.failCard('bomb'); // a bomb still burning from before the declaration counts as used here
     }
     b.cardTime += dt;
     if (b.cardTime >= (spell.time ?? SPELL_TIME)) {

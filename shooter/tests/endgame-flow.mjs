@@ -1,4 +1,4 @@
-import { instrument } from './helpers.mjs';
+import { instrument, settled } from './helpers.mjs';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
@@ -20,7 +20,7 @@ try{
  await shot('random-lobby');checks.push('Character scroll persists and random keeps the weapon slot dimensions at 320px');
  await click('#equipment');
  for(const size of [{width:320,height:568},{width:390,height:844},{width:430,height:932},{width:844,height:390}]){
-  await page.setViewportSize(size);const draw=await page.locator('#draw-ticket').boundingBox(),done=await page.locator('#equipment-done').boundingBox();assert.ok(done.y>=0&&done.y+done.height<=size.height);assert.ok(draw.x+draw.width+7<=done.x&&Math.abs(draw.y-done.y)<2);
+  await page.setViewportSize(size);await settled(page);const draw=await page.locator('#draw-ticket').boundingBox(),done=await page.locator('#equipment-done').boundingBox();assert.ok(done.y>=0&&done.y+done.height<=size.height);assert.ok(draw.x+draw.width+7<=done.x&&Math.abs(draw.y-done.y)<2);
   assert.deepEqual(await page.locator('.relic-section').evaluateAll(sections=>sections.map(section=>section.getAttribute('aria-label'))),['일반 아티팩트','레어 아티팩트','에픽 아티팩트']);await page.locator('.equipment-list').evaluate(el=>el.scrollTop=el.scrollHeight);const next=await page.locator('#equipment-done').boundingBox();assert.equal(done.y,next.y);
  }
  await page.setViewportSize({width:390,height:844});await shot('relics');await click('#equipment-done');

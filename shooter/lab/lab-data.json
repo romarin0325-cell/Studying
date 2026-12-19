@@ -1,14 +1,14 @@
 {
  "version": 2,
  "sources": {
-  "engine.js": "784f726d14d44e2874a8dfc261126faaa9feab7b2102ae4777c944f8602d3ca3",
-  "arsenal.js": "16385706197fdec5d72cb3c1a8aa1b7b1bb919ba578b66fcf861c13ed2114c11",
+  "engine.js": "fb40cef9105d256ea17a307dc0f01c9d36fdd4d5292e4f5415715d7d72418ca4",
+  "arsenal.js": "1bae26e4e1e6abd0c7235220818afe20cdbaad958b8104e9507fcdd8dbdda7bc",
   "traits.js": "ec89181cd90f68706b670d3648c4af8b343d976c6fcd3f417c7eab9e64215b57",
   "danmaku.js": "1886667f4bfc674c4b605509df3e07612e3d4676c87cdedff48b63a5f164092b",
   "waves.js": "9e31cb701b09b5a787ca26d9f71b7f1dcd9a3bff64b3982380e5630b044716fe",
-  "spells.js": "6884bf996f4886a276e8933a19c501d05e381e2e1fe1a82ff609155ce4212697",
+  "spells.js": "4e2b2adedff3867a2583be0484ea24455c69982e34de9148489750ee6d5477b4",
   "spells-event.js": "1697fb35bc52da491eaba7b8ef9ae587f83ce947ffa86e341d93c8528044161b",
-  "content.js": "da155d1091a09b57f242c25f375525b136ee9336ccb2d50de6af9260b756cf92",
+  "content.js": "7e4fb07397cba0036ad79ed7b670e3a57bd2033d115fbea607745f7fa2c5053f",
   "meta.js": "3161405fa78f88b7c0f14ea6f2c87cf14ac2bd1ca4a456654acdd9e54bc8f8f3",
   "lab/measure.mjs": "26c9d91a0c6837b32aa4f2cdd1a1c373b5bdd7bf101964128f13627cb3cc017f",
   "sim/dodge-bot.mjs": "e4f0e09606c9d4632b44c1cfc57e3962d586797716e549939c2c29ce4222145b"
@@ -168,7 +168,7 @@
      "id": "melee",
      "name": "어쌔신",
      "tag": "근접 · 고위험",
-     "text": "그림자가 가장 가까운 적에게 뛰어들어 베어요. 가까울수록 깊게 베고, 앞의 탄도 별로 잘라내요.",
+     "text": "달빛 호가 닿는 적을 모두 베어요. 가까울수록 깊게 베고, 탄을 스치면 더 빨라져요.",
      "power": [
       259.9,
       311.8,
@@ -180,13 +180,13 @@
      "mid": 363.8,
      "boss": 15,
      "moving": 353.6,
-     "crowd": 364.4,
-     "firstHit": 0.08,
+     "crowd": 1064.4,
+     "firstHit": 0.07,
      "battle": {
-      "dps": 305.8,
+      "dps": 282.7,
       "hits": 0.67,
-      "graze": 39.9,
-      "cancelled": 690.3
+      "graze": 29.9,
+      "cancelled": 469.1
      }
     }
    ]

@@ -1,4 +1,4 @@
-import { instrument } from './helpers.mjs';
+import { instrument, settled } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +23,7 @@ try {
     const shot=name=>page.screenshot({path:fileURLToPath(new URL(`artifacts/ui-${name}-${width}.png`,root)),animations:'disabled'});
     const profile=()=>page.evaluate(()=>JSON.parse(JSON.stringify(__costumes.profile)));
     const checkFrame=async()=>{
+      await settled(page);
       const geometry=await page.evaluate(()=>{
         const rect=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom};};
         const p=document.querySelector('.menu-panel');
@@ -68,7 +69,7 @@ try {
     assert.deepEqual([(await profile()).dreamShards,(await profile()).costumesEquipped[6],(await profile()).costumesEquipped[1]],[23,'night-pajama','luna-gothic']);
     assert.equal(await page.locator('#wardrobe-hotspot').innerText(),'');
     await click('#wardrobe-hotspot');await checkFrame();
-    assert.equal(await page.locator('.wardrobe-panel img').count(),2);assert.equal(await page.locator('[data-preview]').count(),3);
+    assert.equal(await page.locator('.wardrobe-panel img:not([src])').count(),1,'only the leaving outfit waits without a picture');assert.equal(await page.locator('[data-preview]').count(),3);
     await click('[data-wardrobe-hero="6"]');assert.equal(await page.locator('[data-preview="night-pajama"]').getAttribute('aria-pressed'),'true');
     await shot('wardrobe');await click('[data-preview="night-longcoat"]');
     assert.equal(await page.locator('#wardrobe-equip').innerText(),'상점에서 만나기');
@@ -126,7 +127,7 @@ try {
       await click('#dungeons');await click('[data-difficulty="abyss"]');await click('#dungeon-done');await click('#launch');
       await page.waitForFunction(()=>__costumes.game);const shards=(await profile()).dreamShards;
       await page.evaluate(()=>__costumes.finish(true));assert.equal((await profile()).dreamShards,shards+3);
-      assert.match(await page.locator('.panel').innerText(),/심연 업적 완료! 꿈의결정 3개/);
+      assert.match(await page.locator('.panel').innerText(),/심연 업적도 달성해서 꿈의결정 3개를 받았어요/);
       await page.evaluate(()=>__costumes.finish(true));assert.equal((await profile()).dreamShards,shards+3);
       await click('#sortie-return');await click('#achievements');assert.equal(await page.locator('.achievement.complete').count(),1);await click('#achievements-close');
       // Both direct and chosen purchases must fully roll back if saving fails.

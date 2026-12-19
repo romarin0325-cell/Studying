@@ -52,6 +52,23 @@ export class AudioDirector {
     try { await this.context.resume(); } catch { return; }
     if (!this.timer) { this.next = this.context.currentTime + .08; this.timer = setInterval(() => this.schedule(), 25); }
   }
+  // Menu sounds: short and quiet. They may open the audio, but never start the music.
+  async ui(name, tone = '') {
+    if (!this.enabled) return;
+    if (!this.context) { const Audio = globalThis.AudioContext || globalThis.webkitAudioContext; if (!Audio) return; this.init(new Audio()); }
+    if (this.context.state !== 'running') try { await this.context.resume(); } catch { return; }
+    if (!this.ready() || !this.throttle(`ui ${name}`, .03)) return;
+    const t = this.context.currentTime + .005;
+    if (name === 'tap') { this.osc('sine', 1320, t, .07, .07, { end: 1760 }); return; }
+    if (name === 'back') { this.osc('sine', 1180, t, .08, .06, { end: 780 }); return; }
+    if (name === 'go') { this.hiss(t, .28, .12, { freq: 700, end: 5200, q: 1.2, attack: .1 }); [784, 1175, 1568].forEach((f, i) => this.osc('triangle', f, t + i * .05, .22, .08)); return; }
+    if (name === 'dress') { this.hiss(t, .22, .1, { type: 'highpass', freq: 3200, end: 7800, attack: .05 }); [1568, 2093, 2637].forEach((f, i) => this.osc('sine', f, t + .04 + i * .045, .2, .045)); return; }
+    if (name === 'reveal') {
+      const notes = { epic: [523, 659, 784, 1047, 1319, 1568], rare: [587, 740, 880, 1175, 1480] }[tone] || [659, 831, 988, 1319];
+      this.hiss(t, .4, .14, { freq: 500, end: 6000, q: 1, attack: .25 });
+      notes.forEach((f, i) => { this.osc('triangle', f, t + .16 + i * .055, .42, .08); this.osc('sine', f * 2, t + .18 + i * .055, .3, .03); });
+    }
+  }
   // Builds the mixer on any context; the review page passes an OfflineAudioContext.
   init(c) {
     {

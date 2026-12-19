@@ -37,7 +37,7 @@ try{
  await page.clock.runFor(100);assert.ok(await page.locator('#barrier-status').isVisible());await shot('barrier-active');
  const before=await page.evaluate(()=>{const g=__shields.game;return [g.player.lives,g.bombs,g.power];});
  await page.evaluate(()=>{const g=__shields.game;__shields.shoot(g,g.player.x,g.player.y,0,0);__shields.shoot(g,100,300,0,0);});
- await page.clock.runFor(100);assert.ok(!(await page.locator('#barrier-status').isVisible()));
+ await page.clock.runFor(100);await page.locator('#barrier-status').waitFor({state:'hidden',timeout:2000}); // the HUD is refreshed every 85 ms
  const after=await page.evaluate(()=>{const g=__shields.game;return {resources:[g.player.lives,g.bombs,g.power],bullets:g.bullets.length,immune:g.player.invincible};});
  // A breaking barrier sweeps the bullets around the player; the distant one stays.
  assert.deepEqual(after.resources,before);assert.equal(after.bullets,1);assert.ok(after.immune>2.3);await shot('barrier-break');

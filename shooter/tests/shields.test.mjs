@@ -116,7 +116,7 @@ test('projectile weapons use their table coefficient at every power, with one fi
 });
 test('all remaining weapon components use their table coefficients',()=>{
  const atPower=(hero,weapon,power=1)=>{const g=game({hero,weapon});g.power=power;g.player.fire=0;g.fire(.001);return g;};
- // Assassin: the shadow cut lands .06 s later; targets within 135 px are cut 35% deeper.
+ // Assassin: the arc cuts .05 s later; targets within 135 px are cut 35% deeper.
  for(const [y,close] of [[520,1.35],[400,1]]){
   const melee=game({hero:1,weapon:1});target(melee,{},225,y);melee.player.fire=0;melee.fire(.001);near(melee.shots[0].damage,12.5*C.moon);
   assert.equal(melee.stats.damage,0);melee.shots=[];melee.player.fire=999;tick(melee,.1);near(melee.stats.damage,12.5*C.melee*close);

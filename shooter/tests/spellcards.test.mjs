@@ -7,7 +7,7 @@ import { spawnFormation } from '../waves.js';
 import { startCard, waitForCard, breakCurrentCard, defeatBoss } from './helpers.mjs';
 
 // The contract of the 2026-12-11 boss overhaul: every boss fights with three
-// named spell cards. What a card looks like is free to change; that it warns,
+// named phases ("cards"). What a card looks like is free to change; that it warns,
 // stays inside the limits and pays its bonus is not.
 const stages = DUNGEONS.map(d => d.id);
 
@@ -16,7 +16,7 @@ test('every boss owns three complete spell cards and every dungeon has a sentine
   for (const stage of stages) {
     assert.equal(SPELLS[stage].length, 3);
     for (const card of SPELLS[stage]) {
-      for (const key of ['name', 'sign', 'declare']) assert.ok(card[key]?.length > 1, `${stage} ${card.name} ${key}`);
+      for (const key of ['name', 'declare']) assert.ok(card[key]?.length > 1, `${stage} ${card.name} ${key}`);
       assert.equal(typeof card.tick, 'function'); assert.ok((card.time ?? 40) >= 30 && (card.time ?? 40) <= 60);
     }
     assert.equal(new Set(SPELLS[stage].map(c => c.name)).size, 3);
@@ -61,11 +61,15 @@ test('a card breaks once, pays its bonus, and a huge hit never skips the next ca
   assert.equal(g.stats.spellsCaptured, 3); assert.equal(g.stats.bossKills, 1);
 });
 
-test('getting hit, bombing or running out of time loses the bonus; the last card cannot be waited out', () => {
-  for (const reason of ['hit', 'bomb']) {
-    const g = startCard(Game, { stage: 0 }, 0);
-    if (reason === 'bomb') g.bomb(); else { g.player.invincible = 0; g.hitPlayer(); g.player.invincible = 1e9; }
-    assert.equal(g.boss.spellFailed, true); const score = g.spellBonusTotal; breakCurrentCard(g); assert.equal(g.spellBonusTotal, score, reason);
+test('a phase passed unhurt pays the perfect bonus, with or without a bomb; a hit or the clock loses it', () => {
+  const hurt = startCard(Game, { stage: 0 }, 0);
+  hurt.player.invincible = 0; hurt.hitPlayer(); hurt.player.invincible = 1e9;
+  assert.equal(hurt.boss.spellFailed, true); breakCurrentCard(hurt); assert.equal(hurt.spellBonusTotal, 0);
+  for (const artifacts of [[], ['sun'], ['holyflame']]) {
+    const g = startCard(Game, { stage: 0, artifacts }, 0);
+    assert.ok(g.bomb()); assert.equal(g.boss.spellFailed, false, `bomb ${artifacts}`);
+    if (g.boss.card === 0) breakCurrentCard(g);
+    assert.ok(g.spellBonusTotal >= 4000, `bomb ${artifacts} keeps the bonus`); assert.equal(g.stats.spellsCaptured, 1);
   }
   const late = startCard(Game, { stage: 0 }, 0); late.boss.cardTime = 39.99;
   for (let i = 0; i < 240 && late.boss.card !== 1; i++) { late.player.fire = 1e9; late.update(1 / 60); }

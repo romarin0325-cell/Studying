@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "sourceHash": "d17836e3c05639c02783974f73f315b21985d8e4bb54dfe631d22f065a2779a1",
-  "processorHash": "969a620bb1dc1801f3173924f383e2a614a156ce0bb9d0ebc1e97bfb56dd7c55",
+  "sourceHash": "474e1e04c4f32a1a512281512d319e9f5562589eff9b99c2df2932ae926dc5a0",
+  "processorHash": "edb180363de3c0e4aee48dcc199b7a327154cdcf580ea07232adba416476a611",
   "report": {
     "source": {
-      "fileCount": 50,
-      "bytes": 89649791,
+      "fileCount": 52,
+      "bytes": 99814102,
       "files": [
         {
           "file": "combat-fx.png",
@@ -31,6 +31,16 @@
           "file": "hero-fx.png",
           "bytes": 2732862,
           "sha256": "2ec1843d386f3cfed34d9c1d421959cc8170bab350295e3f7777b205426180f3"
+        },
+        {
+          "file": "night-fx.png",
+          "bytes": 6681003,
+          "sha256": "1702c048c94370eff93acf17f5b86b4a6ac4a706a51b2783b11aa9eb7ee9ac72"
+        },
+        {
+          "file": "dream-fx.png",
+          "bytes": 3483308,
+          "sha256": "87bf799c9acfcfc15b9d6117118718bbdf72fd48649e1d60ac503355e0a06ae3"
         },
         {
           "file": "heroes.png",
@@ -260,8 +270,8 @@
       ]
     },
     "output": {
-      "fileCount": 141,
-      "bytes": 7305378,
+      "fileCount": 149,
+      "bytes": 8045440,
       "format": "webp",
       "files": [
         {
@@ -1502,12 +1512,68 @@
           "width": 512,
           "height": 512,
           "sha256": "938cfde074c427bdd5c30a00f4d12438f20d3ae991a5f9865b12f5c0f0541987"
+        },
+        {
+          "file": "night-fx/0.webp",
+          "bytes": 120556,
+          "width": 512,
+          "height": 512,
+          "sha256": "d8f657f4103033a7ea0b3a8d6544bbd14dbd083e7a4205658cba07b8bc99d322"
+        },
+        {
+          "file": "night-fx/1.webp",
+          "bytes": 121332,
+          "width": 512,
+          "height": 512,
+          "sha256": "8845e9d4074dd24465441a6bf3f8438904a5d2578355c0a74b705082c22c65ae"
+        },
+        {
+          "file": "night-fx/2.webp",
+          "bytes": 139272,
+          "width": 512,
+          "height": 512,
+          "sha256": "886bd2b9a7de0ef989c8c2073f824afd517bb317104afc93b7b7bcf49b913881"
+        },
+        {
+          "file": "night-fx/3.webp",
+          "bytes": 139084,
+          "width": 512,
+          "height": 512,
+          "sha256": "ae364b57d277aaf381933a88ec582e66c0d2853b8d800cb23bbda0c16981adc6"
+        },
+        {
+          "file": "dream-fx/0.webp",
+          "bytes": 42512,
+          "width": 512,
+          "height": 512,
+          "sha256": "6cb76ce6b7a40be2c4e9c9cdb76665ec586f0db2ce937a2b976f2aa2b7762f3c"
+        },
+        {
+          "file": "dream-fx/1.webp",
+          "bytes": 43476,
+          "width": 512,
+          "height": 512,
+          "sha256": "ddc0e5ff42c97c598221bbca4cdffa357b407fe11d107916394e96c6a8541a34"
+        },
+        {
+          "file": "dream-fx/2.webp",
+          "bytes": 79584,
+          "width": 512,
+          "height": 512,
+          "sha256": "ca9f34fead1ebab4b42df4fcffd18e33f40915044615ade2ffb7c17bd1ba2c1e"
+        },
+        {
+          "file": "dream-fx/3.webp",
+          "bytes": 54246,
+          "width": 512,
+          "height": 512,
+          "sha256": "cc736b1d52736dfa461160909c5a7f36f9149cd7f51d6f1b973183956f004f93"
         }
       ]
     },
     "reduction": {
-      "bytes": 82344413,
-      "percent": 91.85
+      "bytes": 91768662,
+      "percent": 91.94
     },
     "qualityProbes": [
       {
