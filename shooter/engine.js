@@ -738,6 +738,7 @@ export class Game {
   updateBullets(dt) {
     const p = this.player;
     for (const b of this.bullets) {
+      if (b.dead) continue; // cut since the last step (a blade, the stopwatch, a ward): it must not burst any more
       const live = stepBullet(this, b, dt);
       if (b.dead || !live) continue;
       // Invulnerability suppresses hits and grazes, but the petal ward still works.

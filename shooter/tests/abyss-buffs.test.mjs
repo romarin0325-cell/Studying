@@ -7,12 +7,13 @@ import { HEROES } from '../content.js';
 // letters that pause, a moon that drops, clock hands that stop and tick forward together ...). Damage was
 // then fitted back to the old manual at P3 / 200 px (the assassin was raised for her risk), so this table pins both the
 // new totals and the new cadence. Rows: P1/P3/P5 at gaps 80/200, three seconds of
-// warmup, then 15 seconds at 60 Hz, seed 41, no artifacts.
+// warmup, then 15 seconds at 60 Hz, seed 41, no artifacts. The assassin's blade (redesigned
+// 2026-12-20) throws nothing at these gaps: both are within its reach.
 const baseline = [
   ['homing', [116.495, 116.495, 245.821333, 244.6395, 422.421, 419.382], [168, 168, 252, 252, 336, 336]],
   ['laser', [282.923625, 282.923625, 396.093075, 396.093075, 509.262525, 509.262525], [0, 0, 0, 0, 0, 0]],
   ['dagger', [256.821667, 223.161667, 359.550333, 312.426333, 462.279, 401.691], [434, 434, 434, 434, 434, 434]],
-  ['melee', [347.8, 259.870833, 486.92, 363.819167, 626.04, 467.7675], [29, 29, 29, 29, 29, 29]],
+  ['melee', [306, 306, 428.4, 428.4, 550.8, 550.8], [0, 0, 0, 0, 0, 0]],
   ['spread', [371.745, 371.745, 674.289, 520.443, 866.943, 669.141], [324, 324, 540, 540, 540, 540]],
   ['lance', [237.25625, 237.25625, 332.15875, 332.15875, 427.06125, 427.06125], [35, 35, 35, 35, 35, 35]],
   ['chain', [143.313333, 143.313333, 200.638667, 200.638667, 257.964, 257.964], [0, 0, 0, 0, 0, 0]],

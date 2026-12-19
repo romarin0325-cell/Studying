@@ -2,17 +2,17 @@
 export const MANUAL_BALANCE = {
   "schema": 1,
   "sources": {
-    "engine.js": "704cd381d4b95148627cd08cb0d587a743e13242d6d923b1f21b2841334ac3e9",
-    "arsenal.js": "46402e324213bbcd94641ba89ea93cd67efcc86d2e01834b7d6db0c4dd1aff03",
+    "engine.js": "59b63b83ea4ba174eca036fd2d2a23d2ee98e99ebabe5de01912d204e9317452",
+    "arsenal.js": "f2e2a0cf8c2d0d6bebf7c7f109fb0febe91f2a9a79955aa33e960981d0840d59",
     "traits.js": "ec89181cd90f68706b670d3648c4af8b343d976c6fcd3f417c7eab9e64215b57",
     "danmaku.js": "1886667f4bfc674c4b605509df3e07612e3d4676c87cdedff48b63a5f164092b",
     "waves.js": "9e31cb701b09b5a787ca26d9f71b7f1dcd9a3bff64b3982380e5630b044716fe",
     "spells.js": "4e2b2adedff3867a2583be0484ea24455c69982e34de9148489750ee6d5477b4",
     "spells-event.js": "1697fb35bc52da491eaba7b8ef9ae587f83ce947ffa86e341d93c8528044161b",
-    "content.js": "7e4fb07397cba0036ad79ed7b670e3a57bd2033d115fbea607745f7fa2c5053f",
+    "content.js": "a15e16ce7617f1e201b1b1e63c67dbe18ba7f19d245a88c0e6298df864b88d46",
     "meta.js": "3161405fa78f88b7c0f14ea6f2c87cf14ac2bd1ca4a456654acdd9e54bc8f8f3",
     "docs/generate-manual.mjs": "6fe8f341336d21ae653b42398b2ffd3faef1fe5dbae1098f1559b8d60ff545ed",
-    "docs/manual-content.js": "98acee7eae9e6e9e85a25585f0f0c9b410510bc097895c6083356a863b8ef57a"
+    "docs/manual-content.js": "750ae721aee6e0d305a8dda90f5c62be62b89287f85bd004625121bcbf4264f2"
   },
   "fixture": {
     "hz": 60,
@@ -139,11 +139,11 @@ export const MANUAL_BALANCE = {
         {
           "id": "melee",
           "dps": {
-            "1": 259.9,
-            "3": 363.8,
-            "5": 467.8
+            "1": 306,
+            "3": 428.4,
+            "5": 550.8
           },
-          "closeDps": 486.9
+          "closeDps": 428.4
         }
       ],
       "bomb": {

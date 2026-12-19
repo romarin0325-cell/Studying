@@ -559,7 +559,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
     ] },
     { id: "luna", name: "루나", title: "달그림자의 암살자", en: "LUNA", color: "#c7a4ff", quote: "눈을 감아. 그림자는 내가 벨 테니까.", description: "달빛을 삼킨 칼날로 관통 공격과 근접전을 펼치는 수호자.", bomb: "이클립스", bombInfo: "시간이 멈춘 사이 베기 선을 긋고, 다시 흐르는 순간 한꺼번에 베어요. 2.6초간 무적이에요.", weapons: [
       { id: "dagger", name: "루나틱 위치", tag: "관통 · 고속형", description: "쌍둥이 칼날이 대열을 꿰뚫고 다섯 번째마다 초승달이 날아요. 탄을 스칠수록 손이 빨라져요." },
-      { id: "melee", name: "어쌔신", tag: "근접 · 고위험", description: "달빛 호가 닿는 적을 모두 베어요. 가까울수록 깊게 베고, 탄을 스치면 더 빨라져요." }
+      { id: "melee", name: "어쌔신", tag: "근접 · 고위험", description: "칼이 닿는 적을 하나, 둘, 셋 박자로 베어요. 셋째가 가장 강하고, 칼에 닿은 탄은 별이 돼요." }
     ] },
     { id: "zeke", radius: 6, speed: 1100, name: "지크", title: "새벽을 여는 화염검사", en: "ZEKE", color: "#ffb27e", quote: "길이 없다면, 내가 먼저 열겠어.", description: "불꽃을 두른 대검으로 넓은 화염과 관통 공격을 펼치는 수호자.", bomb: "샤이닝플레임", bombInfo: "불사조가 아래에서 위로 전장을 휩쓸며 적을 태우고 탄을 지워요. 3초간 화력이 올라가요.", weapons: [
       { id: "spread", name: "프레임 윙", tag: "3웨이 · 광역형", description: "불꽃이 천천히 떠났다가 거세게 앞으로 치솟아요. 파워 3부터 양 날개 불꽃이 휘어 들어와요." },
@@ -607,7 +607,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
   var EVENT_DUNGEONS = DUNGEONS.filter((dungeon) => dungeon.event);
   var heroTraits = [
     ["별자리", "적을 쓰러뜨리거나 탄을 스치면 별이 남아요. 다섯 개가 이어지면 별자리 선이 적을 때리고 탄을 지워요."],
-    ["달그림자 걸음", "탄을 스칠 때마다 걸음이 쌓여 손이 빨라지고, 다섯 걸음이면 그림자 칼날이 함께 날아요."],
+    ["달그림자 걸음", "탄을 스칠 때마다 걸음이 쌓여 손이 빨라지고, 다섯 걸음이면 달그림자가 함께 공격해요."],
     ["역경의 불꽃", "맞으면 불길이 터져 주변 적을 태워요. 생명이 하나 남으면 화력이 20% 올라가요."],
     ["꽃의 기도", "보물 40개를 모으면 보호막이 피어나요."],
     ["고요한 설원", "천천히 움직이면 서리 원이 펼쳐져, 그 안의 탄이 느려져요."],
@@ -3780,9 +3780,9 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
     dagger: 0.893,
     crescent: 0.748,
     flurry: 0.664,
-    melee: 12.5,
-    meleeShadow: 4.2,
-    moon: 0.515,
+    melee: 7.2,
+    meleeShadow: 14.4,
+    moon: 2.1,
     spreadMid: 2.074,
     spreadSide: 1.216,
     wing: 0.666,
@@ -3833,45 +3833,61 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
     return n;
   }
   var strongest = (g) => g.enemies.filter((e) => e.hp > 0 && !(e.boss && g.phase !== "boss") && e.y > -20).sort((a, b) => (b.boss ? 3 : b.miniboss ? 2 : b.elite ? 1 : 0) - (a.boss ? 3 : a.miniboss ? 2 : a.elite ? 1 : 0) || b.hp - a.hp);
-  var MELEE = { turn: 0.11, swing: 0.6, deep: 135, ahead: 60, below: 0.34, quick: 0.04 };
-  var meleeReach = (g) => 240 + g.power * 5;
-  var meleeGuard = (g) => 105 + g.power * 5;
+  var MELEE = { back: 20, half: 0.84, reach: 180, turn: 0.09, hit: 0.05, rest: [0.27, 0.27, 0.8], force: [1, 1, 3], cover: 0.42, toss: 0.3, quick: 0.04 };
+  var meleeReach = (g) => MELEE.reach + g.power * 5;
   var inMeleeArc = (g, e, reach = meleeReach(g)) => {
-    const p = g.player, dx = Math.abs(e.x - p.x), dy = e.y - (p.y - MELEE.ahead);
-    if (dy <= dx * MELEE.below) return Math.hypot(dx, dy) < reach + e.r;
-    const k = Math.hypot(1, MELEE.below), ex = 1 / k, ey = MELEE.below / k, along = clamp(dx * ex + dy * ey, 0, reach);
-    return Math.hypot(dx - along * ex, dy - along * ey) < e.r;
+    const p = g.player, dx = Math.abs(e.x - p.x), up = p.y + MELEE.back - e.y, side = Math.sin(MELEE.half), ahead = Math.cos(MELEE.half);
+    if (up > 0 && dx * ahead <= up * side) return Math.hypot(dx, up) < reach + e.r;
+    const along = clamp(dx * side + up * ahead, 0, reach);
+    return Math.hypot(dx - along * side, up - along * ahead) < e.r;
   };
-  function meleeSwing(g, p, amount, ws, shadow) {
-    const reach = meleeReach(g), side = (ws.cut = (ws.cut || 0) + 1) % 2;
-    g.effect("slash", { x: p.x, y: p.y, follow: p, radius: reach, guard: shadow ? 0 : meleeGuard(g), life: 0.34, alternate: side, shadow, color: g.hero.color });
-    g.later(0.05, () => {
+  var meleeTarget = (g, e, reach) => e.hp > 0 && !(e.age < 0) && !(e.spawnInvincible > 0) && !(e.invuln > 0) && !(e.boss && g.phase !== "boss") && e.y > -e.r && e.x > -e.r && e.x < 450 + e.r && inMeleeArc(g, e, reach);
+  function meleeSwing(g, p, amount, beat, shadow = false) {
+    const heavy = beat === 2, reach = meleeReach(g);
+    g.effect("slash", { x: p.x, y: p.y, follow: p, radius: reach, life: heavy || shadow ? 0.36 : 0.24, beat, shadow, color: g.hero.color });
+    g.later(MELEE.hit, () => {
       if (!live(g)) return;
-      const hit = g.enemies.filter((e) => e.hp > 0 && !(e.boss && g.phase !== "boss") && inMeleeArc(g, e, reach));
+      const hit = g.enemies.filter((e) => meleeTarget(g, e, reach));
+      let cut = 0;
       for (const [i, e] of hit.entries()) {
-        const deep = Math.hypot(e.x - p.x, e.y - p.y) < MELEE.deep, turn = Math.atan2(e.x - p.x, p.y - MELEE.ahead - e.y);
-        if (i < 10) g.effect("wound", { x: e.x, y: e.y, follow: e, radius: clamp(e.r, 24, 46) * (deep ? 2.1 : 1.7), delay: (side ? 0.5 - turn / 4 : 0.5 + turn / 4) * MELEE.turn, life: deep ? 0.42 : 0.34, angle: turn + (side ? -1 : 1) * 0.5, deep, shadow, color: "#d9c4ff" });
-        g.damage(e, amount * (deep ? 1.35 : 1), e.x, e.y, "attack", { heavy: !shadow, spark: shadow ? "#d58cff" : "#e8dcff", push: 2 });
+        if (i < 10) g.effect("wound", { x: e.x, y: e.y, follow: e, radius: clamp(e.r, 24, 46) * (heavy ? 2.1 : 1.5), delay: 0, life: heavy ? 0.42 : 0.28, angle: Math.atan2(e.x - p.x, p.y - e.y) + (beat % 2 ? -0.6 : 0.6), deep: heavy, shadow, color: "#d9c4ff" });
+        g.damage(e, amount, e.x, e.y, "attack", { heavy: heavy || shadow, spark: shadow ? "#d58cff" : "#e8dcff", push: heavy ? 3 : 1 });
       }
-      if (!shadow) {
-        let cut = 0;
-        const guard = meleeGuard(g);
-        for (const b of g.bullets) if (!b.dead && b.y < p.y && Math.hypot(b.x - p.x, b.y - p.y) < guard) {
-          b.dead = true;
-          cut++;
-          g.turnToStar(b, "#cdb5ff", (g.fxRandom() - 0.5) * 60, -40);
-        }
-        if (cut) {
-          g.stats.cancelled += cut;
-          g.emit("cancel", { count: cut });
+      for (const b of g.bullets) if (!b.dead && inMeleeArc(g, b, reach)) {
+        b.dead = true;
+        cut++;
+        g.turnToStar(b, "#cdb5ff", (g.fxRandom() - 0.5) * 60, -40);
+      }
+      if (cut) {
+        g.stats.cancelled += cut;
+        g.emit("cancel", { count: cut });
+        if (heavy) {
+          g.ws.step = Math.min(5, (g.ws.step || 0) + 1);
+          g.ws.stepTime = 1.6;
         }
       }
       if (hit.length) {
-        g.hitStop(0.025);
-        g.shake(shadow ? 1.2 : 2.5);
+        g.hitStop(heavy ? 0.045 : 0.015);
+        g.shake(heavy ? 3.5 : 1.2);
       }
     });
-    g.sfx("slash");
+    g.sfx("slash", { heavy });
+  }
+  function bladeWork(g, p, ws, dt) {
+    ws.rest = Math.max(0, (ws.rest || 0) - dt);
+    ws.beatTime = Math.max(0, (ws.beatTime || 0) - dt);
+    if (!live(g) || !g.enemies.some((e) => meleeTarget(g, e))) return false;
+    if (ws.rest > 0) return true;
+    const steps = ws.step || 0, pace = 1 - steps * MELEE.quick, beat = ws.beatTime > 0 ? ws.beat : 0, d = weaponDamageBase(g);
+    ws.rest = MELEE.rest[beat] * pace;
+    ws.beat = (beat + 1) % 3;
+    ws.beatTime = ws.rest + 0.5;
+    meleeSwing(g, p, d * C.melee * MELEE.force[beat], beat);
+    if (beat === 2 && steps >= 5) g.later(MELEE.cover * pace, () => {
+      if (live(g) && g.enemies.some((e) => meleeTarget(g, e))) meleeSwing(g, p, d * C.meleeShadow, 1, true);
+    });
+    p.recoil = 1;
+    return true;
   }
   var WEAPONS = {
     // Star letters are tossed backwards, hang for a breath, then streak to a target.
@@ -3919,17 +3935,10 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
       if (ws.vol % 5 === 0) for (const i of [-2, -1, 1, 2]) g.shot(i * 0.15, d * C.crescent, "crescent", { speed: 900, pierce: true, r: 9 });
       if (st >= 5) for (const s of [-1, 1]) g.shot(s * 0.2, d * C.flurry, "shadowknife", { x: p.x + s * 30, y: p.y + 14, speed: 980, pierce: true, r: 8 });
     },
-    // Assassin: a wide moonlit arc that cuts every enemy it passes. Closer ones are cut deeper;
-    // bullets right in front of her are sliced into stars. Grazed steps quicken her hand, and at
-    // five steps her moon shadow steps out and swings the same arc back the other way.
-    melee(g, p, d, ws) {
-      const st = ws.step || 0;
-      p.fire = MELEE.swing * (1 - st * MELEE.quick);
-      meleeSwing(g, p, d * C.melee, ws, false);
-      if (st >= 5) g.later(0.15, () => {
-        if (live(g)) meleeSwing(g, p, d * C.meleeShadow, ws, true);
-      });
-      g.shot(0, d * C.moon, "moon", { vx: 0, vy: -470, r: 15 });
+    // Assassin, out of reach: a small crescent straight ahead. Her blade is bladeWork above.
+    melee(g, p, d) {
+      p.fire = MELEE.toss;
+      g.shot(0, d * C.moon, "moon", { vx: 0, vy: -620, r: 15 });
     },
     // Wing flames leave slowly and roar forward; at power 3 two side wings curl in.
     spread(g, p, d) {
@@ -4170,6 +4179,10 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
       }
     }
     if (g.weapon === "stillhand") tickStillHands(g, ws, dt);
+    if (g.weapon === "melee" && bladeWork(g, p, ws, dt)) {
+      p.fire = Math.max(p.fire, 0.12);
+      return;
+    }
     p.fire -= dt;
     if (p.fire > 0) return;
     const d = weaponDamageBase(g);
@@ -6229,6 +6242,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
     updateBullets(dt) {
       const p = this.player;
       for (const b of this.bullets) {
+        if (b.dead) continue;
         const live2 = stepBullet(this, b, dt);
         if (b.dead || !live2) continue;
         const ward = this.weapon === "petal" && this.ws.ward > 0 ? this.ws.wardRadius : 0;
@@ -6491,8 +6505,8 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
   // render.js
   var UNDER = /* @__PURE__ */ new Set(["rewind", "pillar", "blanket", "phoenix", "midnightclock", "eclipse", "constellation", "infinity", "detonation", "ward"]);
   var BEHIND = /* @__PURE__ */ new Set(["blanket"]);
-  var SLASH_ART = { x: 0.495, y: 0.61, rx: 0.421, ry: 0.381 };
-  var REACH_H = 344;
+  var SLASH_ART = { x: 0.495, y: 0.61, rx: 0.421, ry: 0.381, half: 1.87 };
+  var FAN_BOX = { left: -0.86, top: -1.2, w: 1.72, h: 0.98 };
   var HAND_COLORS = { flying: "#bcd8ff", frozen: "#f6c2f2", released: "#ffffff" };
   var SPECIAL_MARKS = ["", "Ⅲ", "", "✿", "↔", "◇"];
   var BOSS_PRESENTATION = [
@@ -6559,7 +6573,8 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
   var LUNA_SHADE = "#1a0838";
   var LUNA_SHADOW = "#8d2bff";
   var SHADED = ["slash", "streak", "shatter"];
-  var SWEEPS = 5;
+  var SWEEPS = 8;
+  var OPENED = 3;
   var FONT = '"Astral Sans","Noto Sans KR",sans-serif';
   var ease2 = (q) => 1 - Math.pow(1 - clamp(q, 0, 1), 3);
   var hash = (n) => {
@@ -6803,8 +6818,8 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
           this.sleeper();
         }
         if (g.weapon === "melee") {
-          this.reachArt();
-          for (const look of ["light", "shade", "shadow"]) for (let i = 0; i <= SWEEPS; i++) this.blade(look, i);
+          this.edgeArt();
+          for (const look of ["thin", "thin-shade", "full", "full-shade", "full-shadow"]) for (let i = 0; i <= SWEEPS; i++) this.blade(look, i);
         }
         const busy = () => g.bombTime > 0 || this.cutin || g.timers.some((timer) => timer.bomb);
         for (let i = 0, wave = 0; i < 600 && wave < 240; i++) {
@@ -6916,41 +6931,82 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
       bySize.set(size, out);
       return out;
     }
-    // The part of the slash picture that is painted, on a 1/64 grid so it is whole pixels at any size.
-    slashBox() {
-      return (this.fxBox("slash") || [0, 0, 1, 1]).map((v, i) => clamp((i < 2 ? Math.floor(v * 64) - 1 : Math.ceil(v * 64) + 1) / 64, 0, 1));
-    }
-    // The slash ready to draw, baked once for each look and step and cut down to its painted part.
-    // 'light' holds all of its light in one picture: the art, the art again and a trailing edge
-    // just inside. 'shade' and 'shadow' are one flat colour. While it opens (step < SWEEPS) the
-    // leading end fades out along the arc, so a half-drawn blade never ends in a blunt edge.
-    blade(look, step = SWEEPS) {
+    // One cut of the Assassin's blade, baked once for each look and step. The slash picture is a half
+    // moon; here it is bent onto her fan slice by slice, so its rim is exactly her reach. It is thin
+    // where the cut begins and swells towards where it ends: a stroke, not a dome. The blade runs
+    // ahead until OPENED, then the trail follows it out. 'thin' is a quick cut, 'full' the heavy
+    // one; '-shade' and '-shadow' are one flat colour.
+    blade(look, step) {
       if (!this.fxImage("slash")) return null;
-      let byName = this.tints.get("slash");
-      if (!byName) this.tints.set("slash", byName = /* @__PURE__ */ new Map());
-      const key = "".concat(look, " ").concat(step), size = step < SWEEPS || look === "shade" ? 256 : 512;
-      if (byName.has(key)) return byName.get(key).get(size);
-      const art2 = this.art2d("slash", size, { shade: LUNA_SHADE, shadow: LUNA_SHADOW }[look]), whole = canvas(size, size), c = whole.getContext("2d");
+      let byName = this.tints.get("blade");
+      if (!byName) this.tints.set("blade", byName = /* @__PURE__ */ new Map());
+      const key = "".concat(look, " ").concat(step);
+      if (byName.has(key)) return byName.get(key).get(0);
+      const [shape, flat] = look.split("-"), R = flat === "shade" ? 120 : 230, N = 56, slice = MELEE.half * 2 / N, bend = SLASH_ART.half / MELEE.half, deep = shape === "thin" ? 0.95 : 1.55, soft = 0.2;
+      const lead = (step + 1) / (OPENED + 1) * (1 + soft), tail = Math.max(0, step - OPENED) / (SWEEPS - OPENED + 1) * (1 + soft) - soft;
+      const out = canvas(Math.ceil(FAN_BOX.w * R), Math.ceil(FAN_BOX.h * R)), c = out.getContext("2d"), art2 = this.art2d("slash", 512), w = R / SLASH_ART.rx, h = R / SLASH_ART.ry, half = Math.tan(slice / 2);
+      const box = [1, 1, -1, -1], cover = (x, y) => {
+        box[0] = Math.min(box[0], x);
+        box[1] = Math.min(box[1], y);
+        box[2] = Math.max(box[2], x);
+        box[3] = Math.max(box[3], y);
+      };
       c.globalCompositeOperation = "lighter";
-      for (const [k, alpha] of look === "light" ? [[1, 1], [1, 0.8], [0.93, 0.35]] : [[1, 1]]) {
-        c.globalAlpha = alpha;
-        c.drawImage(art2, size * SLASH_ART.x * (1 - k), size * SLASH_ART.y * (1 - k), size * k, size * k);
+      for (let i = 0; i < N; i++) {
+        const at = (i + 0.5) / N, seen = clamp((lead - at) / soft, 0, 1) * clamp((at - tail) / soft, 0, 1), a = (at * 2 - 1) * MELEE.half;
+        if (!seen) continue;
+        const belly = Math.pow(at / 0.7, 0.95) * Math.pow((1 - at) / 0.3, 0.41), thick = deep * (0.1 + 0.9 * belly), inner = R * Math.max(0, 1 - thick * 0.8);
+        for (const r of [inner / R, 1.2]) cover(Math.sin(a) * r, -Math.cos(a) * r);
+        for (const alpha of flat ? [1] : [1, 0.8, 0.5 * belly]) {
+          c.save();
+          c.translate(-FAN_BOX.left * R, -FAN_BOX.top * R);
+          c.rotate(a);
+          c.beginPath();
+          for (const [x, y] of [[-1, inner], [-1, R * 1.2], [1, R * 1.2], [1, inner]]) c.lineTo(x * half * y, -y);
+          c.clip();
+          c.translate(0, -R);
+          c.scale(1 / bend, thick);
+          c.translate(0, R);
+          c.rotate(-a * bend);
+          c.globalAlpha = seen * alpha;
+          c.drawImage(art2, -w * SLASH_ART.x, -h * SLASH_ART.y, w, h);
+          c.restore();
+        }
       }
-      c.globalAlpha = 1;
-      if (step < SWEEPS && c.createConicGradient) {
-        const mask = c.createConicGradient(Math.PI * 0.8, size / 2, size * 0.711), lead = (step + 1) / (SWEEPS + 1) * 0.7;
-        mask.addColorStop(0, "#000");
-        mask.addColorStop(Math.max(0, lead - 0.2), "#000");
-        mask.addColorStop(lead, "rgba(0,0,0,0)");
-        mask.addColorStop(1, "rgba(0,0,0,0)");
-        c.globalCompositeOperation = "destination-in";
-        c.fillStyle = mask;
-        c.fillRect(0, 0, size, size);
+      if (flat) {
+        c.globalAlpha = 1;
+        c.globalCompositeOperation = "source-atop";
+        c.fillStyle = flat === "shade" ? LUNA_SHADE : LUNA_SHADOW;
+        c.fillRect(0, 0, out.width, out.height);
       }
-      const [x0, y0, x1, y1] = this.slashBox().map((v) => v * size), out = canvas(x1 - x0, y1 - y0);
-      out.getContext("2d").drawImage(whole, -x0, -y0);
-      byName.set(key, /* @__PURE__ */ new Map([[size, out]]));
+      const x0 = Math.floor((Math.max(box[0] - 0.03, FAN_BOX.left) - FAN_BOX.left) * R), y0 = Math.floor((Math.max(box[1], FAN_BOX.top) - FAN_BOX.top) * R);
+      const x1 = Math.min(out.width, Math.ceil((box[2] + 0.03 - FAN_BOX.left) * R)), y1 = Math.min(out.height, Math.ceil((box[3] + 0.02 - FAN_BOX.top) * R));
+      const cut = canvas(Math.max(1, x1 - x0), Math.max(1, y1 - y0));
+      cut.getContext("2d").drawImage(out, -x0, -y0);
+      cut.box = { left: FAN_BOX.left + x0 / R, top: FAN_BOX.top + y0 / R, w: cut.width / R, h: cut.height / R };
+      byName.set(key, /* @__PURE__ */ new Map([[0, cut]]));
+      return cut;
+    }
+    // Her moon shadow: herself, steeped in violet but still with a face and a dress.
+    moonShadow(image) {
+      if (!image || typeof image !== "object") return null;
+      let byName = this.tints.get("moonshadow");
+      if (!byName) this.tints.set("moonshadow", byName = /* @__PURE__ */ new Map());
+      if (byName.has(image)) return byName.get(image).get(0);
+      const out = canvas(256, 256), c = out.getContext("2d");
+      c.drawImage(image, 0, 0, 256, 256);
+      c.globalCompositeOperation = "source-atop";
+      c.fillStyle = "rgba(84,24,190,.68)";
+      c.fillRect(0, 0, 256, 256);
+      byName.set(image, /* @__PURE__ */ new Map([[0, out]]));
       return out;
+    }
+    // Draws something baked for FAN_BOX with its rim on this radius around the origin.
+    fanArt(r, image, alpha) {
+      if (!image || alpha <= 0) return;
+      const box = image.box || FAN_BOX;
+      this.c.globalAlpha = Math.min(1, alpha);
+      this.c.drawImage(image, box.left * r, box.top * r, box.w * r, box.h * r);
     }
     // One of the Night Rabbit's pictures centred on the current origin. They are solid paintings
     // (dark parts see-through), so they keep their colour over a bright world; `light` adds shine.
@@ -6994,58 +7050,41 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
       this.tints.set("sleeper", /* @__PURE__ */ new Map([["own", /* @__PURE__ */ new Map([[736, out]])]]));
       return out;
     }
-    // A baked blade with its outer edge lying on a circle of this radius around the origin.
-    slashArc(r, image, alpha) {
-      if (!image || alpha <= 0) return;
-      const w = r / SLASH_ART.rx, h = r / SLASH_ART.ry, [x0, y0, x1, y1] = this.slashBox();
-      this.c.globalAlpha = Math.min(1, alpha);
-      this.c.drawImage(image, w * (x0 - SLASH_ART.x), h * (y0 - SLASH_ART.y), w * (x1 - x0), h * (y1 - y0));
-    }
-    // Her reach, painted once: a breath of violet that gathers into a fine bright rim, with the
-    // phases of the moon set along it, open at the bottom exactly where the arc ends.
-    reachArt() {
-      let byName = this.tints.get("reach");
-      if (!byName) this.tints.set("reach", byName = /* @__PURE__ */ new Map());
-      if (byName.has("own")) return byName.get("own").get(512);
-      const out = canvas(512, REACH_H), c = out.getContext("2d"), R = 240, end = Math.PI / 2 + Math.atan(MELEE.below);
-      const fade = c.createRadialGradient(256, 256, R * 0.7, 256, 256, R + 4);
-      for (const [at, a] of [[0, 0], [0.62, 0.1], [0.93, 0.34], [0.965, 0.95], [0.985, 0.5], [1, 0]]) fade.addColorStop(at, "rgba(199,164,255,".concat(a, ")"));
-      c.fillStyle = fade;
-      c.fillRect(0, 0, 512, 512);
-      for (let i = -3; i <= 3; i++) {
-        const a = i * end / 3.6, x = 256 + Math.sin(a) * (R - 5), y = 256 - Math.cos(a) * (R - 5), r = i ? 4.6 - Math.abs(i) * 0.5 : 5;
-        c.fillStyle = "#f4ecff";
-        c.beginPath();
-        c.arc(x, y, r, 0, TAU);
-        c.fill();
-        if (i) {
-          c.globalCompositeOperation = "destination-out";
+    // How far the blade will reach: three short marks on the rim of her fan, one ahead and one at
+    // each end. They come up only while an enemy is close but not yet within it.
+    edgeArt() {
+      let byName = this.tints.get("edge");
+      if (byName) return byName.get("own").get(0);
+      this.tints.set("edge", byName = /* @__PURE__ */ new Map());
+      const R = 340, out = canvas(Math.ceil(FAN_BOX.w * R), Math.ceil(FAN_BOX.h * R)), c = out.getContext("2d");
+      c.translate(-FAN_BOX.left * R, -FAN_BOX.top * R);
+      c.lineCap = "round";
+      for (const [width, alpha, color] of [[12, 0.14, "#a96bff"], [6, 0.3, "#c7a4ff"], [2.6, 1, "#f3ebff"]]) {
+        c.globalAlpha = alpha;
+        c.strokeStyle = color;
+        c.lineWidth = width;
+        for (const [a, arm] of [[-MELEE.half + 0.1, 0.1], [0, 0.07], [MELEE.half - 0.1, 0.1]]) {
           c.beginPath();
-          c.arc(x - Math.sign(i) * r * (1.35 - Math.abs(i) * 0.3), y, r, 0, TAU);
-          c.fill();
-          c.globalCompositeOperation = "source-over";
+          c.arc(0, 0, R - 2, a - arm - Math.PI / 2, a + arm - Math.PI / 2);
+          c.stroke();
         }
       }
-      if (c.createConicGradient) {
-        const mask = c.createConicGradient(Math.PI / 2, 256, 256), open = 0.5 - end / TAU;
-        for (const [at, a] of [[0, 0], [open, 0], [open + 0.12, 1], [1 - open - 0.12, 1], [1 - open, 0], [1, 0]]) mask.addColorStop(at, "rgba(0,0,0,".concat(a, ")"));
-        c.globalCompositeOperation = "destination-in";
-        c.fillStyle = mask;
-        c.fillRect(0, 0, 512, 512);
-      }
-      byName.set("own", /* @__PURE__ */ new Map([[512, out]]));
+      byName.set("own", /* @__PURE__ */ new Map([[0, out]]));
       return out;
     }
-    // Always there and always the same size. It only brightens while something is inside it.
     drawReach(g, dt) {
-      const inside = g.enemies.some((e) => e.hp > 0 && inMeleeArc(g, e));
-      this.reachGlow = (this.reachGlow || 0) + ((inside ? 1 : 0) - (this.reachGlow || 0)) * Math.min(1, dt * 9);
-      const c = this.c, p = g.player, size = meleeReach(g) / 240 * 512;
+      const p = g.player, R = meleeReach(g);
+      let near2 = 0;
+      for (const e of g.enemies) if (e.hp > 0 && e.y < p.y) near2 = Math.max(near2, clamp(1.15 - (Math.hypot(e.x - p.x, e.y - p.y - MELEE.back) - e.r - R) / 130, 0, 1));
+      if (g.enemies.some((e) => meleeTarget(g, e))) near2 = 0;
+      this.reachGlow = (this.reachGlow || 0) + (near2 - (this.reachGlow || 0)) * Math.min(1, dt * 12);
+      if (this.reachGlow < 0.02) return;
+      const c = this.c;
+      c.save();
+      c.translate(p.x, p.y + MELEE.back);
       c.globalCompositeOperation = "lighter";
-      c.globalAlpha = 0.2 + 0.34 * this.reachGlow;
-      c.drawImage(this.reachArt(), p.x - size / 2, p.y - MELEE.ahead - size / 2, size, size * REACH_H / 512);
-      c.globalAlpha = 1;
-      c.globalCompositeOperation = "source-over";
+      this.fanArt(R, this.edgeArt(), this.reachGlow * 0.8);
+      c.restore();
     }
     // One of Luna's pictures centred on the current origin: its shade first, then its light.
     lunaArt(name, w, h, alpha, shade = 0) {
@@ -8311,7 +8350,8 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
         this.glowAt(color, p.x, p.y - 34, 22 + (p.muzzle || 0) * 120, 0.5 + (p.muzzle || 0) * 3);
         c.globalCompositeOperation = "source-over";
       }
-      this.sprite(image, p.x, p.y, size, p.tilt, 1, opacity);
+      const lean = g.weapon === "melee" && g.ws.rest > 0 ? [0.34, -0.34, 0.5][(g.ws.beat + 2) % 3] * (p.recoil || 0) : 0;
+      this.sprite(image, p.x, p.y, size, p.tilt + lean, 1, opacity);
       if (p.barrier) this.sprite(this.art.barrier, p.x, p.y, 118 + Math.sin(t * 3) * 3, t * 0.12, 1, 0.9);
       if (p.invincible > 0) {
         c.strokeStyle = rgba(color, 0.6);
@@ -8789,31 +8829,34 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
           break;
         }
         case "slash": {
-          const side = f.alternate ? -1 : 1, sweep = clamp(f.age / MELEE.turn, 0, 1), gone = clamp(1 - (f.age - 0.1) / (f.life - 0.1), 0, 1), step = Math.floor(sweep * SWEEPS);
-          c.translate(x, y - MELEE.ahead);
-          c.scale(side, 1);
+          const heavy = f.beat === 2, R = f.radius, out = clamp((f.age - MELEE.turn) / (f.life - MELEE.turn), 0, 0.999), gone = 1 - out * out * 0.6;
+          const step = f.age < MELEE.turn ? Math.floor(f.age / MELEE.turn * (OPENED + 1)) : OPENED + Math.floor(out * (SWEEPS - OPENED + 1));
+          c.translate(x, y + MELEE.back);
           if (f.shadow) {
-            const body = this.silhouette(this.art.costumes[g.costumeIndex] || this.art.heroes[g.heroIndex], "#8a3dff");
+            const dart = ease2(q * 3), body = this.moonShadow(this.art.costumes[g.costumeIndex] || this.art.heroes[g.heroIndex]), fade2 = clamp((1 - q) * 2.2, 0, 1);
+            for (let i = 3; i >= 0; i--) {
+              const k = Math.max(0, dart - i * 0.16);
+              this.sprite(body, 50 * k, -MELEE.back - 62 * k, 82, 0.22, 1, (i ? 0.16 : 0.85) * fade2);
+            }
+            c.scale(-1, 1);
             c.globalCompositeOperation = "lighter";
-            this.sprite(body, 34 * ease2(q * 2.4), 8 + MELEE.ahead, 84, 0.14, 1, 0.7 * gone);
-            c.save();
-            c.translate(0, MELEE.ahead);
-            c.rotate(q);
-            this.lunaArt("shadowburst", 130, 130, gone * 0.6);
-            c.restore();
-            c.globalCompositeOperation = "lighter";
-            this.slashArc(f.radius, this.blade("shadow", step), gone * 0.8);
+            this.fanArt(R, this.blade("full-shadow", step), gone);
+            this.fanArt(R, this.blade("thin", step), gone);
             break;
           }
+          c.save();
+          c.scale(f.beat === 1 ? -1 : 1, 1);
+          const look = heavy ? "full" : "thin";
           c.globalCompositeOperation = "source-over";
-          this.slashArc(f.radius, this.blade("shade", step), 0.62 * gone);
+          this.fanArt(R, this.blade(look + "-shade", step), (heavy ? 0.7 : 0.55) * gone);
           c.globalCompositeOperation = "lighter";
-          const light = this.blade("light", step);
-          this.slashArc(f.radius, light, gone);
-          if (f.guard) {
-            c.translate(0, MELEE.ahead);
-            c.scale(-1, 1);
-            this.slashArc(f.guard, light, gone * 0.33);
+          this.fanArt(R, this.blade(look, step), gone);
+          c.restore();
+          if (heavy) for (const side of [-1, 1]) {
+            const age = f.age - (side > 0 ? 0.01 : 0.06), open = ease2(age / 0.09), shut = ease2((age - 0.12) / 0.16);
+            if (age <= 0 || shut >= 1) continue;
+            const x0 = -side * R * 0.42, y0 = -R * 0.2, dx = side * R * 1, dy = -R * 0.58;
+            this.lunaStreak(x0 + dx * shut, y0 + dy * shut, x0 + dx * open, y0 + dy * open, 40 * (1 - shut) + 5, 1, 0.8);
           }
           break;
         }
@@ -10784,7 +10827,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
       const t = this.context.currentTime, type = event.type, rnd = () => 0.94 + noiseRandom() * 0.12;
       switch (type) {
         case "shot": {
-          const heavy = event.heavy || ["lance", "melee", "nightfall", "darkglass"].includes(event.weapon);
+          const heavy = event.heavy || ["lance", "nightfall", "darkglass"].includes(event.weapon);
           if (!this.throttle("shot", heavy ? 0.09 : 0.075)) return;
           if (heavy) {
             this.osc("sine", 190, t, 0.14, 0.2, { end: 60 });
@@ -11037,8 +11080,9 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
           return;
         case "slash":
           if (this.throttle("slash", 0.04)) {
-            this.hiss(t, 0.14, 0.3, { freq: 2600 * rnd(), end: 900, q: 1.8 });
-            this.osc("sawtooth", 900, t, 0.07, 0.05, { end: 300, filter: 3e3 });
+            const heavy = event.heavy !== false;
+            this.hiss(t, heavy ? 0.2 : 0.09, heavy ? 0.3 : 0.17, { freq: (heavy ? 2300 : 3600) * rnd(), end: heavy ? 700 : 1700, q: 1.8 });
+            this.osc("sawtooth", heavy ? 760 : 1250, t, heavy ? 0.1 : 0.05, heavy ? 0.06 : 0.03, { end: heavy ? 220 : 600, filter: 3e3 });
           }
           return;
         case "tick":

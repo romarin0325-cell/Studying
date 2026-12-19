@@ -189,7 +189,7 @@ export class AudioDirector {
     const t = this.context.currentTime, type = event.type, rnd = () => .94 + noiseRandom() * .12;
     switch (type) {
       case 'shot': {
-        const heavy = event.heavy || ['lance', 'melee', 'nightfall', 'darkglass'].includes(event.weapon);
+        const heavy = event.heavy || ['lance', 'nightfall', 'darkglass'].includes(event.weapon);
         if (!this.throttle('shot', heavy ? .09 : .075)) return;
         if (heavy) { this.osc('sine', 190, t, .14, .2, { end: 60 }); this.hiss(t, .08, .14, { freq: 900, end: 300 }); }
         else if (event.weapon === 'laser') this.osc('sawtooth', 330 * rnd(), t, .06, .07, { filter: 1800 });
@@ -317,7 +317,9 @@ export class AudioDirector {
       case 'lullaby': [1046, 880, 784, 659, 784, 880].forEach((f, i) => this.osc('sine', f, t + i * .2, .5, .06)); this.muffle(2.6); return;
       case 'pop': if (this.throttle('pop', .05)) this.osc('sine', 700 * rnd(), t, .08, .1, { end: 1400 }); return;
       case 'roar': this.duck(.3, .6); this.osc('sawtooth', 70, t, .9, .2, { filter: 700, filterEnd: 200 }); this.hiss(t, .8, .3, { type: 'lowpass', freq: 900, end: 200 }); return;
-      case 'slash': if (this.throttle('slash', .04)) { this.hiss(t, .14, .3, { freq: 2600 * rnd(), end: 900, q: 1.8 }); this.osc('sawtooth', 900, t, .07, .05, { end: 300, filter: 3000 }); } return;
+      case 'slash': if (this.throttle('slash', .04)) { // the third, heavy cut is lower and longer than the two before it
+        const heavy = event.heavy !== false; this.hiss(t, heavy ? .2 : .09, heavy ? .3 : .17, { freq: (heavy ? 2300 : 3600) * rnd(), end: heavy ? 700 : 1700, q: 1.8 }); this.osc('sawtooth', heavy ? 760 : 1250, t, heavy ? .1 : .05, heavy ? .06 : .03, { end: heavy ? 220 : 600, filter: 3000 });
+      } return;
       case 'tick': if (this.throttle('tick', .03)) this.osc('square', 2400 * rnd(), t, .025, .04, { filter: 5000 }); return;
       case 'whoosh': if (this.throttle('whoosh', .08)) this.hiss(t, .35, .22, { freq: 500, end: 3200, q: 1, attack: .12 }); return;
       case 'zap': this.osc('sawtooth', 1400, t, .12, .08, { end: 200, filter: 4000 }); this.hiss(t, .1, .12, { type: 'highpass', freq: 3000 }); return;

@@ -1,14 +1,14 @@
 {
  "version": 2,
  "sources": {
-  "engine.js": "704cd381d4b95148627cd08cb0d587a743e13242d6d923b1f21b2841334ac3e9",
-  "arsenal.js": "46402e324213bbcd94641ba89ea93cd67efcc86d2e01834b7d6db0c4dd1aff03",
+  "engine.js": "59b63b83ea4ba174eca036fd2d2a23d2ee98e99ebabe5de01912d204e9317452",
+  "arsenal.js": "f2e2a0cf8c2d0d6bebf7c7f109fb0febe91f2a9a79955aa33e960981d0840d59",
   "traits.js": "ec89181cd90f68706b670d3648c4af8b343d976c6fcd3f417c7eab9e64215b57",
   "danmaku.js": "1886667f4bfc674c4b605509df3e07612e3d4676c87cdedff48b63a5f164092b",
   "waves.js": "9e31cb701b09b5a787ca26d9f71b7f1dcd9a3bff64b3982380e5630b044716fe",
   "spells.js": "4e2b2adedff3867a2583be0484ea24455c69982e34de9148489750ee6d5477b4",
   "spells-event.js": "1697fb35bc52da491eaba7b8ef9ae587f83ce947ffa86e341d93c8528044161b",
-  "content.js": "7e4fb07397cba0036ad79ed7b670e3a57bd2033d115fbea607745f7fa2c5053f",
+  "content.js": "a15e16ce7617f1e201b1b1e63c67dbe18ba7f19d245a88c0e6298df864b88d46",
   "meta.js": "3161405fa78f88b7c0f14ea6f2c87cf14ac2bd1ca4a456654acdd9e54bc8f8f3",
   "lab/measure.mjs": "26c9d91a0c6837b32aa4f2cdd1a1c373b5bdd7bf101964128f13627cb3cc017f",
   "sim/dodge-bot.mjs": "e4f0e09606c9d4632b44c1cfc57e3962d586797716e549939c2c29ce4222145b"
@@ -121,7 +121,7 @@
    "hidden": false,
    "trait": {
     "name": "달그림자 걸음",
-    "text": "탄을 스칠 때마다 걸음이 쌓여 손이 빨라지고, 다섯 걸음이면 그림자 칼날이 함께 날아요."
+    "text": "탄을 스칠 때마다 걸음이 쌓여 손이 빨라지고, 다섯 걸음이면 달그림자가 함께 공격해요."
    },
    "bombName": "이클립스",
    "bombText": "시간이 멈춘 사이 베기 선을 긋고, 다시 흐르는 순간 한꺼번에 베어요. 2.6초간 무적이에요.",
@@ -168,25 +168,25 @@
      "id": "melee",
      "name": "어쌔신",
      "tag": "근접 · 고위험",
-     "text": "달빛 호가 닿는 적을 모두 베어요. 가까울수록 깊게 베고, 탄을 스치면 더 빨라져요.",
+     "text": "칼이 닿는 적을 하나, 둘, 셋 박자로 베어요. 셋째가 가장 강하고, 칼에 닿은 탄은 별이 돼요.",
      "power": [
-      259.9,
-      311.8,
-      363.8,
-      415.8,
-      467.8
+      82.3,
+      98.7,
+      115.2,
+      131.6,
+      148.1
      ],
-     "near": 486.9,
-     "mid": 363.8,
-     "boss": 15,
-     "moving": 353.6,
-     "crowd": 1064.4,
-     "firstHit": 0.07,
+     "near": 428.4,
+     "mid": 115.2,
+     "boss": 115.2,
+     "moving": 31.9,
+     "crowd": 115.2,
+     "firstHit": 0.3,
      "battle": {
-      "dps": 282.7,
-      "hits": 0.67,
-      "graze": 29.9,
-      "cancelled": 469.1
+      "dps": 356.2,
+      "hits": 0.53,
+      "graze": 32.4,
+      "cancelled": 492.7
      }
     }
    ]
