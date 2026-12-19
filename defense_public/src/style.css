@@ -1,4 +1,9 @@
 @font-face{font-family:Garden;src:url('__FONT__') format('woff2');font-display:swap}
+@font-face{font-family:GardenJa;src:url('__FONT_JA_REGULAR__') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:GardenJa;src:url('__FONT_JA_BOLD__') format('woff2');font-weight:700;font-display:swap}
+/* Japanese UI (html[lang=ja], set by src/i18n.js). Korean screens keep the Garden / Jua stack. */
+html[lang="ja"]{--display:GardenJa,Garden,sans-serif;--body:GardenJa,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+
 
 /* ───────── Tokens ─────────
    Starlit Garden: deep indigo night, moonlight blue and starlight gold.
