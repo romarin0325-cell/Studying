@@ -505,7 +505,7 @@ export class Game {
   setMaxPower() {
     this.powerPoints = 0;
     if (this.power >= 5) return false;
-    this.power = 5; this.emit('powerup'); return true;
+    this.power = 5; this.emit('powerup', { power: 5 }); return true;
   }
   completeQuiz(reward = null) {
     if (this.phase !== 'quiz' || !(this.room === 2 ? [null,'score'] : [null,'life','bomb']).includes(reward)) return false;
@@ -822,7 +822,7 @@ export class Game {
     retain(this.particles, alive, this.free.particles);
   }
   collect(type) {
-    if (type === 'power') { if (this.power < 5 && ++this.powerPoints >= this.powerRequirement) { this.power++; this.powerPoints = 0; this.emit('powerup'); this.fxRing(this.player.x, this.player.y, this.hero.color, 90, .5, 5); this.fxPopup(this.player.x, this.player.y - 50, `POWER ${this.power}`, this.hero.color, true); } else if (this.power >= 5) this.score += 250; }
+    if (type === 'power') { if (this.power < 5 && ++this.powerPoints >= this.powerRequirement) { this.power++; this.powerPoints = 0; this.emit('powerup', { power: this.power }); this.fxRing(this.player.x, this.player.y, this.hero.color, 90, .5, 5); this.fxPopup(this.player.x, this.player.y - 50, `POWER ${this.power}`, this.hero.color, true); } else if (this.power >= 5) this.score += 250; }
     if (type === 'life') { this.player.lives = Math.min(this.maxLife, this.player.lives + 1); this.emit('heal'); }
     if (type === 'score') this.score += 50 * this.multiplier * (this.artifacts.has('goldcoin') ? 2 : 1);
     traitPickup(this); this.emit('pickup', { item: type });

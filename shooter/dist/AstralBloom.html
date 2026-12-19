@@ -522,7 +522,7 @@ button:focus-visible{outline:3px solid var(--sun-2);outline-offset:2px}
   .library-tutor{height:52px;margin:8px 18px 0;padding-left:84px}.library-tutor-art img{width:84px;height:84px}.library-tutor-copy b{font-size:15px;line-height:1.25}.library-toolbar{min-height:38px;padding:3px 18px}#library-list{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:6px;align-content:start;padding:0 18px 6px}.library-entry{margin:0}
   .achievement-list{grid-template-columns:1fr 1fr}.tutor-layout{flex-direction:row}.tutor-mentor{width:210px;min-height:0}.tutor-mentor>img{left:28px;bottom:auto;top:-4px}.tutor-mentor-caption{margin:146px 12px 8px}.tutor-mentor-caption p{font-size:12px}.tutor-connect-copy{display:none}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}#spell-banner.visible{animation:none!important;opacity:1;transform:skewY(-3deg)}}
 </style>
 </head>
 <body>
@@ -1522,7 +1522,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
           this.save();
           render();
         });
-        $("practice").disabled = tab === "mistakes" && !(l.mistakes || []).length;
+        $("practice").disabled = tab === "mistakes" && !reviewableMistakes(this.profile).length;
         if ($("mistakes-reset")) $("mistakes-reset").disabled = !(l.mistakes || []).length;
         const count = reviewableMistakes(this.profile).length;
         $("library-tutor").disabled = count === 0;
@@ -1573,7 +1573,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
         };
       };
       $("practice").onclick = () => {
-        const q = tab === "mistakes" ? l.mistakes[0] : null;
+        const q = tab === "mistakes" ? reviewableMistakes(this.profile)[0] : null;
         this.quiz(q?.kind || tab, "연습", () => this.library(tab), q, tab === "mistakes");
       };
     }
@@ -1611,8 +1611,10 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
         b.setAttribute("aria-pressed", String(selected));
         b.querySelector("em").textContent = selected ? "착용 중" : "보유";
         document.querySelector(".equipment-panel .menu-heading p").textContent = summary();
-        document.querySelector(".relic-slots").innerHTML = slots();
+        const row2 = document.querySelector(".relic-slots"), held = row2.contains(document.activeElement);
+        row2.innerHTML = slots();
         bindSlots();
+        if (held) b.focus({ preventScroll: true });
       };
       const bindSlots = () => all("[data-slot]", (b) => b.onclick = () => toggle(b.dataset.slot));
       bindSlots();
@@ -3835,8 +3837,10 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
   var meleeReach = (g) => 240 + g.power * 5;
   var meleeGuard = (g) => 105 + g.power * 5;
   var inMeleeArc = (g, e, reach = meleeReach(g)) => {
-    const p = g.player, dx = e.x - p.x, dy = e.y - (p.y - MELEE.ahead), d = Math.hypot(dx, dy);
-    return d < reach + e.r && dy < 10 + d * MELEE.below;
+    const p = g.player, dx = Math.abs(e.x - p.x), dy = e.y - (p.y - MELEE.ahead);
+    if (dy <= dx * MELEE.below) return Math.hypot(dx, dy) < reach + e.r;
+    const k = Math.hypot(1, MELEE.below), ex = 1 / k, ey = MELEE.below / k, along = clamp(dx * ex + dy * ey, 0, reach);
+    return Math.hypot(dx - along * ex, dy - along * ey) < e.r;
   };
   function meleeSwing(g, p, amount, ws, shadow) {
     const reach = meleeReach(g), side = (ws.cut = (ws.cut || 0) + 1) % 2;
@@ -5830,7 +5834,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
       this.powerPoints = 0;
       if (this.power >= 5) return false;
       this.power = 5;
-      this.emit("powerup");
+      this.emit("powerup", { power: 5 });
       return true;
     }
     completeQuiz(reward = null) {
@@ -6380,7 +6384,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
         if (this.power < 5 && ++this.powerPoints >= this.powerRequirement) {
           this.power++;
           this.powerPoints = 0;
-          this.emit("powerup");
+          this.emit("powerup", { power: this.power });
           this.fxRing(this.player.x, this.player.y, this.hero.color, 90, 0.5, 5);
           this.fxPopup(this.player.x, this.player.y - 50, "POWER ".concat(this.power), this.hero.color, true);
         } else if (this.power >= 5) this.score += 250;
@@ -6488,6 +6492,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
   var UNDER = /* @__PURE__ */ new Set(["rewind", "pillar", "blanket", "phoenix", "midnightclock", "eclipse", "constellation", "infinity", "detonation", "ward"]);
   var BEHIND = /* @__PURE__ */ new Set(["blanket"]);
   var SLASH_ART = { x: 0.495, y: 0.61, rx: 0.421, ry: 0.381 };
+  var REACH_H = 344;
   var HAND_COLORS = { flying: "#bcd8ff", frozen: "#f6c2f2", released: "#ffffff" };
   var SPECIAL_MARKS = ["", "Ⅲ", "", "✿", "↔", "◇"];
   var BOSS_PRESENTATION = [
@@ -6664,6 +6669,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
         urls.sigil,
         urls.companions[3],
         urls.darkFairy,
+        urls.dreamFx[1],
         urls.holyFlame,
         ...urls.bloomFx,
         ...urls.combatFx,
@@ -6792,15 +6798,13 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
           this.art2d(name, LUNA_ART[name]);
           if (SHADED.includes(name)) this.art2d(name, 256, LUNA_SHADE);
         }
-        if (g.heroIndex === 6) for (const name of Object.keys(NIGHT_ART)) this.art2d(name, NIGHT_ART[name]);
+        if (g.heroIndex === 6) {
+          for (const name of Object.keys(NIGHT_ART)) this.art2d(name, NIGHT_ART[name]);
+          this.sleeper();
+        }
         if (g.weapon === "melee") {
           this.reachArt();
-          this.art2d("slash", 512, LUNA_SHADOW);
-        }
-        if (g.weapon === "melee") for (let i = 0; i < SWEEPS; i++) {
-          this.slashSweep(i);
-          this.slashSweep(i, LUNA_SHADE);
-          this.slashSweep(i, LUNA_SHADOW);
+          for (const look of ["light", "shade", "shadow"]) for (let i = 0; i <= SWEEPS; i++) this.blade(look, i);
         }
         const busy = () => g.bombTime > 0 || this.cutin || g.timers.some((timer) => timer.bomb);
         for (let i = 0, wave = 0; i < 600 && wave < 240; i++) {
@@ -6912,24 +6916,40 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
       bySize.set(size, out);
       return out;
     }
-    // The slash while it is still opening, in SWEEPS steps from left to right. The leading end
-    // fades out along the arc, so a half-drawn blade never ends in a blunt edge.
-    slashSweep(step, shade = null) {
-      const whole = this.art2d("slash", 256, shade), key = "sweep ".concat(step, " ").concat(shade || "own");
-      if (!whole || !whole.getContext("2d").createConicGradient) return whole;
-      let byName = this.tints.get("slash"), bySize = byName.get(key);
-      if (bySize) return bySize.get(256);
-      const out = canvas(256, 256), c = out.getContext("2d"), from = Math.PI * 0.8, lead = (step + 1) / (SWEEPS + 1) * 0.7;
-      c.drawImage(whole, 0, 0);
-      const mask = c.createConicGradient(from, 128, 182);
-      mask.addColorStop(0, "#000");
-      mask.addColorStop(Math.max(0, lead - 0.2), "#000");
-      mask.addColorStop(lead, "rgba(0,0,0,0)");
-      mask.addColorStop(1, "rgba(0,0,0,0)");
-      c.globalCompositeOperation = "destination-in";
-      c.fillStyle = mask;
-      c.fillRect(0, 0, 256, 256);
-      byName.set(key, /* @__PURE__ */ new Map([[256, out]]));
+    // The part of the slash picture that is painted, on a 1/64 grid so it is whole pixels at any size.
+    slashBox() {
+      return (this.fxBox("slash") || [0, 0, 1, 1]).map((v, i) => clamp((i < 2 ? Math.floor(v * 64) - 1 : Math.ceil(v * 64) + 1) / 64, 0, 1));
+    }
+    // The slash ready to draw, baked once for each look and step and cut down to its painted part.
+    // 'light' holds all of its light in one picture: the art, the art again and a trailing edge
+    // just inside. 'shade' and 'shadow' are one flat colour. While it opens (step < SWEEPS) the
+    // leading end fades out along the arc, so a half-drawn blade never ends in a blunt edge.
+    blade(look, step = SWEEPS) {
+      if (!this.fxImage("slash")) return null;
+      let byName = this.tints.get("slash");
+      if (!byName) this.tints.set("slash", byName = /* @__PURE__ */ new Map());
+      const key = "".concat(look, " ").concat(step), size = step < SWEEPS || look === "shade" ? 256 : 512;
+      if (byName.has(key)) return byName.get(key).get(size);
+      const art2 = this.art2d("slash", size, { shade: LUNA_SHADE, shadow: LUNA_SHADOW }[look]), whole = canvas(size, size), c = whole.getContext("2d");
+      c.globalCompositeOperation = "lighter";
+      for (const [k, alpha] of look === "light" ? [[1, 1], [1, 0.8], [0.93, 0.35]] : [[1, 1]]) {
+        c.globalAlpha = alpha;
+        c.drawImage(art2, size * SLASH_ART.x * (1 - k), size * SLASH_ART.y * (1 - k), size * k, size * k);
+      }
+      c.globalAlpha = 1;
+      if (step < SWEEPS && c.createConicGradient) {
+        const mask = c.createConicGradient(Math.PI * 0.8, size / 2, size * 0.711), lead = (step + 1) / (SWEEPS + 1) * 0.7;
+        mask.addColorStop(0, "#000");
+        mask.addColorStop(Math.max(0, lead - 0.2), "#000");
+        mask.addColorStop(lead, "rgba(0,0,0,0)");
+        mask.addColorStop(1, "rgba(0,0,0,0)");
+        c.globalCompositeOperation = "destination-in";
+        c.fillStyle = mask;
+        c.fillRect(0, 0, size, size);
+      }
+      const [x0, y0, x1, y1] = this.slashBox().map((v) => v * size), out = canvas(x1 - x0, y1 - y0);
+      out.getContext("2d").drawImage(whole, -x0, -y0);
+      byName.set(key, /* @__PURE__ */ new Map([[size, out]]));
       return out;
     }
     // One of the Night Rabbit's pictures centred on the current origin. They are solid paintings
@@ -6947,12 +6967,39 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
         c.drawImage(image, -w / 2, -h / 2, w, h);
       }
     }
-    // The crescent with its outer edge lying on a circle of this radius around the origin.
+    // The rabbit asleep on its moon with the beams behind it, baked into one picture: two layers
+    // this large would each cost as much as the whole quilt. The beams are painted on black, so
+    // their brightness becomes their opacity.
+    sleeper() {
+      let byName = this.tints.get("sleeper");
+      if (byName) return byName.get("own").get(736);
+      const rabbit = this.art2d("moonrabbit", 512), rays = this.tint("godrays", "#b27dff", 512);
+      if (!rabbit || !rays) return rabbit;
+      const out = canvas(736, 736), c = out.getContext("2d"), soft = canvas(256, 256), s = soft.getContext("2d", { willReadFrequently: true });
+      try {
+        s.drawImage(rays, 0, 0, 256, 256);
+        const image = s.getImageData(0, 0, 256, 256), px = image.data;
+        for (let i = 0; i < px.length; i += 4) {
+          const top = Math.max(px[i], px[i + 1], px[i + 2]);
+          if (top) for (let k = 0; k < 3; k++) px[i + k] = px[i + k] * 255 / top;
+          px[i + 3] = px[i + 3] * top / 255;
+        }
+        s.putImageData(image, 0, 0);
+        c.globalAlpha = 0.6;
+        c.drawImage(soft, 0, 0, 736, 736);
+        c.globalAlpha = 1;
+      } catch {
+      }
+      c.drawImage(rabbit, 112, 112);
+      this.tints.set("sleeper", /* @__PURE__ */ new Map([["own", /* @__PURE__ */ new Map([[736, out]])]]));
+      return out;
+    }
+    // A baked blade with its outer edge lying on a circle of this radius around the origin.
     slashArc(r, image, alpha) {
       if (!image || alpha <= 0) return;
-      const w = r / SLASH_ART.rx, h = r / SLASH_ART.ry;
+      const w = r / SLASH_ART.rx, h = r / SLASH_ART.ry, [x0, y0, x1, y1] = this.slashBox();
       this.c.globalAlpha = Math.min(1, alpha);
-      this.c.drawImage(image, -w * SLASH_ART.x, -h * SLASH_ART.y, w, h);
+      this.c.drawImage(image, w * (x0 - SLASH_ART.x), h * (y0 - SLASH_ART.y), w * (x1 - x0), h * (y1 - y0));
     }
     // Her reach, painted once: a breath of violet that gathers into a fine bright rim, with the
     // phases of the moon set along it, open at the bottom exactly where the arc ends.
@@ -6960,7 +7007,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
       let byName = this.tints.get("reach");
       if (!byName) this.tints.set("reach", byName = /* @__PURE__ */ new Map());
       if (byName.has("own")) return byName.get("own").get(512);
-      const out = canvas(512, 512), c = out.getContext("2d"), R = 240, end = Math.PI / 2 + Math.atan(MELEE.below);
+      const out = canvas(512, REACH_H), c = out.getContext("2d"), R = 240, end = Math.PI / 2 + Math.atan(MELEE.below);
       const fade = c.createRadialGradient(256, 256, R * 0.7, 256, 256, R + 4);
       for (const [at, a] of [[0, 0], [0.62, 0.1], [0.93, 0.34], [0.965, 0.95], [0.985, 0.5], [1, 0]]) fade.addColorStop(at, "rgba(199,164,255,".concat(a, ")"));
       c.fillStyle = fade;
@@ -6996,7 +7043,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
       const c = this.c, p = g.player, size = meleeReach(g) / 240 * 512;
       c.globalCompositeOperation = "lighter";
       c.globalAlpha = 0.2 + 0.34 * this.reachGlow;
-      c.drawImage(this.reachArt(), p.x - size / 2, p.y - MELEE.ahead - size / 2, size, size);
+      c.drawImage(this.reachArt(), p.x - size / 2, p.y - MELEE.ahead - size / 2, size, size * REACH_H / 512);
       c.globalAlpha = 1;
       c.globalCompositeOperation = "source-over";
     }
@@ -7872,7 +7919,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
       c.translate(z.x, z.y);
       c.save();
       c.rotate(t * 0.35);
-      this.nightArt("dreamfield", size * beat, size * beat, a * 0.9, 0.08);
+      this.nightArt("dreamfield", size * beat, size * beat, a * 0.95);
       c.restore();
       c.save();
       c.rotate(-t * 0.55);
@@ -8742,7 +8789,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
           break;
         }
         case "slash": {
-          const side = f.alternate ? -1 : 1, sweep = clamp(f.age / MELEE.turn, 0, 1), gone = clamp(1 - (f.age - 0.1) / (f.life - 0.1), 0, 1);
+          const side = f.alternate ? -1 : 1, sweep = clamp(f.age / MELEE.turn, 0, 1), gone = clamp(1 - (f.age - 0.1) / (f.life - 0.1), 0, 1), step = Math.floor(sweep * SWEEPS);
           c.translate(x, y - MELEE.ahead);
           c.scale(side, 1);
           if (f.shadow) {
@@ -8754,24 +8801,19 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
             c.rotate(q);
             this.lunaArt("shadowburst", 130, 130, gone * 0.6);
             c.restore();
-            this.c.globalCompositeOperation = "lighter";
-            const violet = this.art2d("slash", 512, LUNA_SHADOW);
-            if (sweep < 1) this.slashArc(f.radius, this.slashSweep(Math.floor(sweep * SWEEPS), LUNA_SHADOW), 0.8);
-            else this.slashArc(f.radius, violet, gone * 0.8);
+            c.globalCompositeOperation = "lighter";
+            this.slashArc(f.radius, this.blade("shadow", step), gone * 0.8);
             break;
           }
-          const step = Math.floor(sweep * SWEEPS), open = sweep < 1;
           c.globalCompositeOperation = "source-over";
-          this.slashArc(f.radius, open ? this.slashSweep(step, LUNA_SHADE) : this.art2d("slash", 256, LUNA_SHADE), 0.62 * gone);
+          this.slashArc(f.radius, this.blade("shade", step), 0.62 * gone);
           c.globalCompositeOperation = "lighter";
-          const light = open ? this.slashSweep(step) : this.art2d("slash", LUNA_ART.slash);
+          const light = this.blade("light", step);
           this.slashArc(f.radius, light, gone);
-          this.slashArc(f.radius, light, gone * 0.8);
-          this.slashArc(f.radius * 0.93, light, gone * 0.35);
           if (f.guard) {
             c.translate(0, MELEE.ahead);
             c.scale(-1, 1);
-            this.slashArc(f.guard, light, gone * 0.7);
+            this.slashArc(f.guard, light, gone * 0.33);
           }
           break;
         }
@@ -9118,22 +9160,13 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
           }
           const come = clamp((f.age - 0.22) / 0.55, 0, 1), pop = come <= 0 ? 0 : 1 + 1.9 * (come - 1) ** 3 + 0.9 * (come - 1) ** 2, cy = h * 0.3 + Math.sin(t * 1.9) * 7 - (1 - ease2(come)) * 120, hug = 1 + 0.05 * Math.max(0, Math.sin(f.age * TAU)) + lift * 0.2;
           if (pop > 0) {
+            const image = this.sleeper(), size = (image?.width === 736 ? 560 : 390) * pop * hug;
             c.translate(225, cy);
-            const rays = this.tint("godrays", "#b27dff", 512);
-            if (rays) {
-              c.save();
-              c.rotate(t * 0.22);
-              c.globalCompositeOperation = "lighter";
-              c.globalAlpha = a * 0.26 * ease2(come);
-              this.fxDraw("godrays", rays, -330, -330, 660, 660);
-              c.restore();
-            }
-            c.save();
-            c.rotate(-t * 0.3);
-            this.nightArt("dreamburst", 470 * pop, 470 * pop, a * 0.3);
-            c.restore();
             c.rotate(Math.sin(t * 1.5) * 0.045);
-            this.nightArt("moonrabbit", 390 * pop * hug, 390 * pop * hug, a);
+            if (image) {
+              c.globalAlpha = a;
+              c.drawImage(image, -size / 2, -size / 2, size, size);
+            }
           }
           break;
         }
@@ -9141,7 +9174,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
           c.translate(x, y);
           const size = f.radius * 2 * (0.45 + 0.85 * ease2(q * 1.3));
           c.rotate(q * 0.9 + f.x);
-          this.nightArt("dreamburst", size, size, (1 - q * q) * 0.95, 0.2);
+          this.nightArt("dreamburst", size, size, 1 - q * q);
           c.globalCompositeOperation = "lighter";
           this.glowAt("#c48bff", 0, 0, size * 0.8, (1 - q) * 0.35);
           break;
@@ -9149,22 +9182,13 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
         case "dreamfinale": {
           c.translate(x, y);
           const size = 260 + 720 * ease2(q * 1.15);
-          const rays = this.tint("godrays", "#e2c2ff", 512);
-          if (rays) {
-            c.save();
-            c.rotate(q * 0.5);
-            c.globalCompositeOperation = "lighter";
-            c.globalAlpha = (1 - q) * 0.45;
-            this.fxDraw("godrays", rays, -size * 0.8, -size * 0.8, size * 1.6, size * 1.6);
-            c.restore();
-          }
           c.save();
           c.rotate(q * 1.1);
-          this.nightArt("dreamburst", size, size, clamp((1 - q) * 1.6, 0, 1), 0.12);
+          this.nightArt("dreamburst", size, size, clamp((1 - q) * 1.6, 0, 1));
           c.restore();
           c.save();
           c.rotate(-q * 1.4 + 0.5);
-          this.nightArt("dreamburst", size * 0.6, size * 0.6, (1 - q) * 0.9, 0.35);
+          this.nightArt("dreamburst", size * 0.6, size * 0.6, 1 - q);
           c.restore();
           const wave = this.tint("shockwave", "#f0dcff", 512);
           if (wave) {
@@ -11132,11 +11156,13 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
     modal.querySelector(".panel").focus({ preventScroll: true });
   }
   function closeModal() {
+    if (modal.hidden) return;
     modal.hidden = true;
     modal.innerHTML = "";
     modal.classList.remove("menu-modal");
     delete modal.dataset.menuKind;
     if (modalOpener?.isConnected) modalOpener.focus({ preventScroll: true });
+    modalOpener = null;
   }
   modal.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
@@ -11337,7 +11363,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
     const row2 = (name, title, text) => "<div><em>".concat(icon(name), "</em><span><b>").concat(title, "</b>").concat(text, "</span></div>");
     setModal(popup({
       title: "플레이 방법",
-      body: '<div class="help-list">'.concat(row2("finger", "아무 데나 누르고 드래그", "움직인 만큼 따라와요. 공격은 자동이에요.")).concat(row2("core", "가운데 작은 빛만 지켜요", "머리와 옷은 맞아도 괜찮아요. 탄을 아슬아슬하게 스치면 점수가 올라요.")).concat(row2("bloom", bombTitle, bombInfo)).concat(chosenRandom ? "" : row2("star", "특성 · ".concat(HEROES[chosenHero].trait.name), HEROES[chosenHero].trait.text)).concat(row2("power", "화력과 보물 모으기", "P ".concat(["", "한", "두", "세", "네"][powerNeeded(chosenHero, profile.equipped.includes("dew"))], " 개마다 화력이 올라요. 화면 위쪽으로 가면 보물이 모여들어요."))).concat(row2("trophy", "보스는 퍼펙트로", "페이즈를 한 번도 맞지 않고 넘기면 퍼펙트 보너스를 받아요. 봄은 써도 괜찮아요."), '</div>\n    <p class="tiny-note">던전은 3스테이지예요. 스테이지가 끝날 때 나오는 퀴즈는 건너뛰어도 되고, 맞히면 생명이나 봄을 회복해요. 마지막 퀴즈는 점수를 10% 올려요.<br>키보드: 방향키·WASD 이동, Shift 천천히, Space 봄, Esc 일시정지</p>'),
+      body: '<div class="help-list">'.concat(row2("finger", "아무 데나 누르고 드래그", "움직인 만큼 따라와요. 공격은 자동이에요.")).concat(row2("core", "가운데 작은 빛만 지켜요", "머리와 옷은 맞아도 괜찮아요. 탄을 아슬아슬하게 스치면 점수가 올라요.")).concat(row2("bloom", bombTitle, bombInfo)).concat(chosenRandom ? "" : row2("star", "특성 · ".concat(HEROES[chosenHero].trait.name), HEROES[chosenHero].trait.text)).concat(row2("power", "화력과 보물 모으기", "P ".concat(["", "한", "두", "세", "네"][powerNeeded(chosenHero, profile.equipped.includes("dew"))], " 개마다 화력이 올라요. 화면 위쪽으로 가면 보물이 모여들어요."))).concat(row2("trophy", "보스는 퍼펙트로", "페이즈를 시간 안에, 한 번도 맞지 않고 넘기면 퍼펙트 보너스를 받아요. 봄은 써도 괜찮아요."), '</div>\n    <p class="tiny-note">던전은 3스테이지예요. 스테이지가 끝날 때 나오는 퀴즈는 건너뛰어도 되고, 맞히면 생명이나 봄을 회복해요. 마지막 퀴즈는 점수를 10% 올려요.<br>키보드: 방향키·WASD 이동, Shift 천천히, Space 봄, Esc 일시정지</p>'),
       actions: '<button class="primary" id="help-done">'.concat(launchAfter ? chosenRandom ? "수호자 만나기" : "준비됐어요 · 출격" : "알겠어요", "</button>")
     }));
     $2("help-done").onclick = () => {
@@ -11450,7 +11476,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
     if (event.type === "spellDeclare") declareSpell(event);
     if (event.type === "bomb") announce("", event.holyflame ? "홀리플레임" : event.corona ? "코로나" : HEROES[event.hero].bomb, "", 1150, "bomb-announcement");
     buzz(event);
-    if (event.type === "powerup") toast("화력 ".concat(game.power));
+    if (event.type === "powerup") toast("화력 ".concat(event.power));
     if (event.type === "heal") toast("생명 회복");
     if (event.type === "bossDefeated") {
       audio.boss = false;
@@ -11646,10 +11672,27 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
     bombPointerId = null;
     raf = requestAnimationFrame(frame);
   }
-  async function resolveStageQuiz(reward = null) {
-    if (game.challenge && game.room === 2 && game.stageIndex < 6) await art.ensureStage(game.stageIndex + 1);
-    game.completeQuiz(reward);
-    if (!game.finished) continueFlight();
+  async function enterDungeon(stage, go) {
+    try {
+      await art.ensureStage(stage);
+    } catch {
+      setModal(popup({ title: "그림을 불러오지 못했어요", body: '<p class="intro-copy">다시 시도하면 이어서 날 수 있어요.</p>', actions: '<button class="secondary" id="load-leave">출격 준비로</button><button class="primary" id="load-retry">다시 시도</button>' }));
+      $2("load-retry").onclick = () => {
+        closeModal();
+        void enterDungeon(stage, go);
+      };
+      $2("load-leave").onclick = showSortie;
+      return;
+    }
+    go();
+  }
+  function resolveStageQuiz(reward = null) {
+    const go = () => {
+      game.completeQuiz(reward);
+      if (!game.finished) continueFlight();
+    };
+    if (game.challenge && game.room === 2 && game.stageIndex < 6) void enterDungeon(game.stageIndex + 1, go);
+    else go();
   }
   function showStageQuiz(kind) {
     hideAnnouncement();
@@ -11659,14 +11702,11 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
     const relicReward = game.challenge && game.room === 2 && game.stageIndex < 6;
     menus.offerQuiz("퀴즈에 도전할까요?", relicReward ? "맞히면 유물 세 개 중 하나를 골라 이번 챌린지에 더해요." : game.room === 2 ? "맞히면 최종 점수가 10% 올라가요." : "맞히면 생명 1이나 봄 1을 회복해요. 건너뛰면 바로 다음 스테이지로 가요.", () => menus.quiz(kind, "퀴즈", (correct) => {
       if (!correct) {
-        void resolveStageQuiz();
+        resolveStageQuiz();
         return;
       }
       if (relicReward) {
-        menus.challengeReward(game, async () => {
-          await art.ensureStage(game.stageIndex);
-          continueFlight();
-        });
+        menus.challengeReward(game, () => enterDungeon(game.stageIndex, continueFlight));
         return;
       }
       if (game.room === 2) {
@@ -11674,9 +11714,9 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
         return;
       }
       setModal(popup({ tone: "good", title: "무엇을 회복할까요?", body: '<p class="intro-copy">생명 '.concat(game.player.lives, "/").concat(game.maxLife, " · 봄 ").concat(game.bombs, "/").concat(game.maxBombs, "</p>"), actions: '<button class="secondary" id="reward-bomb">봄 1 회복</button><button class="primary" id="reward-life">생명 1 회복</button>' }));
-      $2("reward-life").onclick = () => void resolveStageQuiz("life");
-      $2("reward-bomb").onclick = () => void resolveStageQuiz("bomb");
-    }), () => void resolveStageQuiz());
+      $2("reward-life").onclick = () => resolveStageQuiz("life");
+      $2("reward-bomb").onclick = () => resolveStageQuiz("bomb");
+    }), () => resolveStageQuiz());
   }
   function offerRevive() {
     hideAnnouncement();
@@ -11799,8 +11839,8 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script><script>(() => {
     if (!game) return;
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ", "Shift"].includes(event.key)) event.preventDefault();
     if (event.key === "Escape") {
-      if (paused) resumeGame();
-      else pauseGame();
+      if (!paused) pauseGame();
+      else if (!assetLoadPending) ($2("resume") || $2("run-artifacts-back"))?.click();
       return;
     }
     if (paused || !modal.hidden) return;

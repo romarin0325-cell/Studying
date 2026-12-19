@@ -9,6 +9,6 @@
     "test": "node --test tests/*.test.mjs",
     "check:dist": "node build.mjs --check",
     "measure": "node docs/generate-manual.mjs && node lab/measure.mjs",
-    "verify": "node sync-learning.mjs --check && npm test && npm run build && node verify.mjs && node tests/tools-flow.mjs && node tests/combat-render-flow.mjs && node tests/flow.mjs && node tests/patch-flow.mjs && node tests/endgame-flow.mjs && node tests/shields-flow.mjs && node tests/challenge-flow.mjs && node tests/events-flow.mjs && node tests/patch-input-flow.mjs && node tests/abyss-shop-flow.mjs && node tests/costumes-flow.mjs && node tests/menu-manual-flow.mjs && node tests/relics-wardrobe-flow.mjs && node tests/tutoring-flow.mjs && node tests/boss-relics-flow.mjs"
+    "verify": "node sync-learning.mjs --check && npm test && npm run build && node verify.mjs && node tests/tools-flow.mjs && node tests/combat-render-flow.mjs && node tests/flow.mjs && node tests/patch-flow.mjs && node tests/endgame-flow.mjs && node tests/shields-flow.mjs && node tests/challenge-flow.mjs && node tests/events-flow.mjs && node tests/patch-input-flow.mjs && node tests/abyss-shop-flow.mjs && node tests/costumes-flow.mjs && node tests/menu-manual-flow.mjs && node tests/relics-wardrobe-flow.mjs && node tests/tutoring-flow.mjs && node tests/boss-relics-flow.mjs && node tests/recovery-flow.mjs"
   }
 }

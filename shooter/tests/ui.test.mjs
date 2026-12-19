@@ -51,6 +51,19 @@ test('the Assassin cuts everything inside the arc she shows, and nothing outside
     }
   }
 });
+test('the two lower ends of the arc cut only bodies that touch them', () => {
+  // The drawn end is a line from the centre of the arc, MELEE.below down for each step out.
+  const k = Math.hypot(1, MELEE.below), out = [MELEE.below / k, -1 / k];
+  for (const power of [1, 3, 5]) for (const side of [-1, 1]) for (const r of [8, 12, 40]) for (const along of [.3, .7, .97]) for (const [gap, inside] of [[-1, true], [1, false]]) {
+    const g = assassin(power), d = meleeReach(g) * along, away = r + gap;
+    dummy(g, 225 + side * (d / k - out[0] * away), 600 - MELEE.ahead + d * MELEE.below / k - out[1] * away, r); const e = g.enemies[0];
+    swing(g); assert.equal(e.hp < e.maxHp, inside, `P${power} side ${side} r ${r} at ${along} of the edge, ${gap} from touching`);
+  }
+});
+test('power raised while a run is being built announces its own number', () => {
+  const powers = []; new Game({ challenge: true, artifacts: ['resurgence'], onEvent: e => { if (e.type === 'powerup') powers.push(e.power); } });
+  assert.deepEqual(powers, [5]);
+});
 test('an enemy coming close never shrinks the Assassin\'s reach', () => {
   const g = assassin(); dummy(g, 225, 600 - MELEE.ahead - meleeReach(g) + 10); const far = g.enemies[0];
   const alone = swing(g); const first = far.maxHp - far.hp; assert.ok(first > 0);

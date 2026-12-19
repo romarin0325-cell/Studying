@@ -92,7 +92,7 @@ export class CampaignUI {
       list.scrollTop=0;
       list.querySelectorAll('[data-lecture]').forEach(b=>b.onclick=()=>this.lecture(LIBRARY.grammar[Number(b.dataset.lecture)],()=>this.library('grammar',query,page)));
       list.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{l.mistakes.splice(Number(b.dataset.delete),1);this.save();render();});
-      $('practice').disabled=tab==='mistakes'&&!(l.mistakes||[]).length;
+      $('practice').disabled=tab==='mistakes'&&!reviewableMistakes(this.profile).length; // an old save may hold ids without the question
       if($('mistakes-reset'))$('mistakes-reset').disabled=!(l.mistakes||[]).length;
       const count=reviewableMistakes(this.profile).length;
       $('library-tutor').disabled=count===0;
@@ -112,7 +112,7 @@ export class CampaignUI {
         body:'<div class="confirmation-copy"><p>저장된 오답 <b>'+(l.mistakes||[]).length+'개</b>를 삭제해요.</p><small>정답 기록과 읽은 강의는 그대로예요.</small></div>',footer:'<button class="primary danger" id="reset-confirm">모두 삭제</button>'});
       $('reset-confirm').onclick=()=>{l.mistakes=[];this.save();this.library('mistakes');};
     };
-    $('practice').onclick=()=>{const q=tab==='mistakes'?l.mistakes[0]:null;this.quiz(q?.kind||tab,'연습',()=>this.library(tab),q,tab==='mistakes');};
+    $('practice').onclick=()=>{const q=tab==='mistakes'?reviewableMistakes(this.profile)[0]:null;this.quiz(q?.kind||tab,'연습',()=>this.library(tab),q,tab==='mistakes');};
   }
   equipment(refresh) {
     const p=this.profile,scroll=document.querySelector('.equipment-list')?.scrollTop||0;
@@ -136,7 +136,8 @@ export class CampaignUI {
       b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected));
       b.querySelector('em').textContent=selected?'착용 중':'보유';
       document.querySelector('.equipment-panel .menu-heading p').textContent=summary();
-      document.querySelector('.relic-slots').innerHTML=slots();bindSlots();
+      const row=document.querySelector('.relic-slots'),held=row.contains(document.activeElement);
+      row.innerHTML=slots();bindSlots();if(held)b.focus({preventScroll:true}); // the slot that was pressed is gone
     };
     const bindSlots=()=>all('[data-slot]',b=>b.onclick=()=>toggle(b.dataset.slot));
     bindSlots();

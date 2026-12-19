@@ -501,17 +501,18 @@ async function runStep([kind, name, ...rest], directory) {
   else throw new Error(`Unknown asset step: ${kind}`);
   return outputs;
 }
+const inWorker = (index, directory) => new Promise((resolve, reject) => {
+  const worker = new Worker(new URL(import.meta.url), { workerData: { assetStep: index, directory } }); let outputs;
+  worker.once('message', value => { outputs = value; }); worker.once('error', reject);
+  worker.once('exit', code => code || !outputs ? reject(new Error(`Asset step ${STEPS[index].slice(0, 2).join(' ')} stopped (${code})`)) : resolve(outputs));
+});
+// Every thread has ended when this returns or throws, so nothing still writes into the folder.
 async function runSteps(directory) {
   const results = [], queue = STEPS.map((_, index) => index), threads = Math.max(1, Math.min(6, availableParallelism() - 2));
-  await Promise.all(Array.from({ length: threads }, async () => {
-    while (queue.length) {
-      const index = queue.shift();
-      results[index] = await new Promise((resolve, reject) => {
-        const worker = new Worker(new URL(import.meta.url), { workerData: { assetStep: index, directory } });
-        worker.once('message', resolve); worker.once('error', reject); worker.once('exit', code => { if (code) reject(new Error(`Asset step ${STEPS[index].slice(0, 2).join(' ')} stopped (${code})`)); });
-      });
-    }
+  const lanes = await Promise.allSettled(Array.from({ length: threads }, async () => {
+    while (queue.length) { const index = queue.shift(); try { results[index] = await inWorker(index, directory); } catch (error) { queue.length = 0; throw error; } }
   }));
+  const failed = lanes.find(lane => lane.status === 'rejected'); if (failed) throw failed.reason;
   return results.flat();
 }
 

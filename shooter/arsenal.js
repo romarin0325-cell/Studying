@@ -54,9 +54,13 @@ const strongest = g => g.enemies.filter(e => e.hp > 0 && !(e.boss && g.phase !==
 export const MELEE = { turn: .11, swing: .6, deep: 135, ahead: 60, below: .34, quick: .04 };
 export const meleeReach = g => 240 + g.power * 5;
 export const meleeGuard = g => 105 + g.power * 5;
+// True when an enemy's body touches the arc: past its rim by less than the body, or past one of
+// its two lower ends (the line from the centre to the last drawn point) by less than the body.
 export const inMeleeArc = (g, e, reach = meleeReach(g)) => {
-  const p = g.player, dx = e.x - p.x, dy = e.y - (p.y - MELEE.ahead), d = Math.hypot(dx, dy);
-  return d < reach + e.r && dy < 10 + d * MELEE.below;
+  const p = g.player, dx = Math.abs(e.x - p.x), dy = e.y - (p.y - MELEE.ahead);
+  if (dy <= dx * MELEE.below) return Math.hypot(dx, dy) < reach + e.r;
+  const k = Math.hypot(1, MELEE.below), ex = 1 / k, ey = MELEE.below / k, along = clamp(dx * ex + dy * ey, 0, reach);
+  return Math.hypot(dx - along * ex, dy - along * ey) < e.r;
 };
 function meleeSwing(g, p, amount, ws, shadow) {
   const reach = meleeReach(g), side = (ws.cut = (ws.cut || 0) + 1) % 2;

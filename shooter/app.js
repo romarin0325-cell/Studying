@@ -59,7 +59,12 @@ function setModal(html, { menuKind = '', compact = false } = {}) {
   modal.innerHTML = `<section class="panel${classes}" role="dialog" aria-modal="true" tabindex="-1">${html}</section>`;
   modal.hidden = false; modal.querySelector('.panel').focus({preventScroll:true});
 }
-function closeModal() { modal.hidden = true; modal.innerHTML = ''; modal.classList.remove('menu-modal'); delete modal.dataset.menuKind; if(modalOpener?.isConnected)modalOpener.focus({preventScroll:true}); }
+function closeModal() {
+  if(modal.hidden)return;
+  modal.hidden = true; modal.innerHTML = ''; modal.classList.remove('menu-modal'); delete modal.dataset.menuKind;
+  if(modalOpener?.isConnected)modalOpener.focus({preventScroll:true});
+  modalOpener=null;
+}
 modal.addEventListener('keydown',event=>{
   if(event.key==='Escape'){const dismiss=modal.querySelector('[data-dismiss]');if(dismiss){event.preventDefault();dismiss.click();}return;}
   if(event.key!=='Tab')return;
@@ -166,7 +171,7 @@ function showHelp(launchAfter) {
   const bombTitle = chosenRandom ? '랜덤으로 만나는 수호자' : hero.bomb;
   const bombInfo = chosenRandom ? '누구를 만나는지에 따라 필살기가 달라요. 출격하기 전에 효과를 보여 드려요.' : hero.bombInfo;
   const row = (name, title, text) => `<div><em>${icon(name)}</em><span><b>${title}</b>${text}</span></div>`;
-  setModal(popup({ title: '플레이 방법', body: `<div class="help-list">${row('finger', '아무 데나 누르고 드래그', '움직인 만큼 따라와요. 공격은 자동이에요.')}${row('core', '가운데 작은 빛만 지켜요', '머리와 옷은 맞아도 괜찮아요. 탄을 아슬아슬하게 스치면 점수가 올라요.')}${row('bloom', bombTitle, bombInfo)}${chosenRandom ? '' : row('star', `특성 · ${HEROES[chosenHero].trait.name}`, HEROES[chosenHero].trait.text)}${row('power', '화력과 보물 모으기', `P ${['','한','두','세','네'][powerNeeded(chosenHero, profile.equipped.includes('dew'))]} 개마다 화력이 올라요. 화면 위쪽으로 가면 보물이 모여들어요.`)}${row('trophy', '보스는 퍼펙트로', '페이즈를 한 번도 맞지 않고 넘기면 퍼펙트 보너스를 받아요. 봄은 써도 괜찮아요.')}</div>
+  setModal(popup({ title: '플레이 방법', body: `<div class="help-list">${row('finger', '아무 데나 누르고 드래그', '움직인 만큼 따라와요. 공격은 자동이에요.')}${row('core', '가운데 작은 빛만 지켜요', '머리와 옷은 맞아도 괜찮아요. 탄을 아슬아슬하게 스치면 점수가 올라요.')}${row('bloom', bombTitle, bombInfo)}${chosenRandom ? '' : row('star', `특성 · ${HEROES[chosenHero].trait.name}`, HEROES[chosenHero].trait.text)}${row('power', '화력과 보물 모으기', `P ${['','한','두','세','네'][powerNeeded(chosenHero, profile.equipped.includes('dew'))]} 개마다 화력이 올라요. 화면 위쪽으로 가면 보물이 모여들어요.`)}${row('trophy', '보스는 퍼펙트로', '페이즈를 시간 안에, 한 번도 맞지 않고 넘기면 퍼펙트 보너스를 받아요. 봄은 써도 괜찮아요.')}</div>
     <p class="tiny-note">던전은 3스테이지예요. 스테이지가 끝날 때 나오는 퀴즈는 건너뛰어도 되고, 맞히면 생명이나 봄을 회복해요. 마지막 퀴즈는 점수를 10% 올려요.<br>키보드: 방향키·WASD 이동, Shift 천천히, Space 봄, Esc 일시정지</p>`,
     actions: `<button class="primary" id="help-done">${launchAfter ? (chosenRandom ? '수호자 만나기' : '준비됐어요 · 출격') : '알겠어요'}</button>` }));
   $('help-done').onclick = () => { saved.tutorial = true; save(); closeModal(); if (launchAfter) startGame(); };
@@ -221,7 +226,7 @@ function handleEvent(event) {
   if (event.type === 'spellDeclare') declareSpell(event);
   if (event.type === 'bomb') announce('', event.holyflame?'홀리플레임':event.corona?'코로나':HEROES[event.hero].bomb, '', 1150, 'bomb-announcement');
   buzz(event);
-  if (event.type === 'powerup') toast(`화력 ${game.power}`);
+  if (event.type === 'powerup') toast(`화력 ${event.power}`);
   if (event.type === 'heal') toast('생명 회복');
   if (event.type === 'bossDefeated') { audio.boss = false; announce('보스 격파', '하늘을 되찾았어요', game.stage.outro, 3000); }
   if (event.type === 'sentinel') announce('중간 보스',event.name,'관문을 지키는 수호자예요.',2000,'warning');
@@ -322,20 +327,28 @@ function pauseGame(reason) {
 }
 function resumeGame() { if (!game || !paused) return; paused = false; closeModal(); audio.start(); last = 0; accumulator = 0; raf = requestAnimationFrame(frame); }
 function continueFlight() {closeModal();audio.start();renderHud();last=0;accumulator=0;keys.clear();pointer=null;bombPointerId=null;raf=requestAnimationFrame(frame);}
-async function resolveStageQuiz(reward=null){
-  if(game.challenge&&game.room===2&&game.stageIndex<6)await art.ensureStage(game.stageIndex+1);
-  game.completeQuiz(reward);if(!game.finished)continueFlight();
+// The next dungeon's pictures. If they cannot be loaded the run waits and can be picked up again.
+async function enterDungeon(stage,go){
+  try{await art.ensureStage(stage);}catch{
+    setModal(popup({title:'그림을 불러오지 못했어요',body:'<p class="intro-copy">다시 시도하면 이어서 날 수 있어요.</p>',actions:'<button class="secondary" id="load-leave">출격 준비로</button><button class="primary" id="load-retry">다시 시도</button>'}));
+    $('load-retry').onclick=()=>{closeModal();void enterDungeon(stage,go);};$('load-leave').onclick=showSortie;return;
+  }
+  go();
+}
+function resolveStageQuiz(reward=null){
+  const go=()=>{game.completeQuiz(reward);if(!game.finished)continueFlight();};
+  if(game.challenge&&game.room===2&&game.stageIndex<6)void enterDungeon(game.stageIndex+1,go);else go();
 }
 function showStageQuiz(kind) {
   hideAnnouncement();keys.clear();pointer=null;bombPointerId=null;
   const relicReward=game.challenge && game.room===2 && game.stageIndex<6;
   menus.offerQuiz('퀴즈에 도전할까요?', relicReward?'맞히면 유물 세 개 중 하나를 골라 이번 챌린지에 더해요.':game.room===2?'맞히면 최종 점수가 10% 올라가요.':'맞히면 생명 1이나 봄 1을 회복해요. 건너뛰면 바로 다음 스테이지로 가요.', ()=>menus.quiz(kind,'퀴즈',correct=>{
-    if(!correct){void resolveStageQuiz();return;}
-    if(relicReward){menus.challengeReward(game,async()=>{await art.ensureStage(game.stageIndex);continueFlight();});return;}
+    if(!correct){resolveStageQuiz();return;}
+    if(relicReward){menus.challengeReward(game,()=>enterDungeon(game.stageIndex,continueFlight));return;}
     if(game.room===2){resolveStageQuiz('score');return;}
     setModal(popup({tone:'good',title:'무엇을 회복할까요?',body:`<p class="intro-copy">생명 ${game.player.lives}/${game.maxLife} · 봄 ${game.bombs}/${game.maxBombs}</p>`,actions:'<button class="secondary" id="reward-bomb">봄 1 회복</button><button class="primary" id="reward-life">생명 1 회복</button>'}));
-    $('reward-life').onclick=()=>void resolveStageQuiz('life');$('reward-bomb').onclick=()=>void resolveStageQuiz('bomb');
-  }),()=>void resolveStageQuiz());
+    $('reward-life').onclick=()=>resolveStageQuiz('life');$('reward-bomb').onclick=()=>resolveStageQuiz('bomb');
+  }),()=>resolveStageQuiz());
 }
 function offerRevive() {
   hideAnnouncement();if(game.reviveRemaining<=0)return finish(false);
@@ -406,7 +419,10 @@ for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) world.a
 document.addEventListener('keydown', event => {
   if (!game) return;
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Shift'].includes(event.key)) event.preventDefault();
-  if (event.key === 'Escape') { if (paused) resumeGame(); else pauseGame(); return; }
+  if (event.key === 'Escape') { // only the pause menu itself resumes: another dialog may already have changed the next run
+    if (!paused) pauseGame(); else if (!assetLoadPending) ($('resume') || $('run-artifacts-back'))?.click();
+    return;
+  }
   if (paused || !modal.hidden) return;
   if (event.key === ' ' && !event.repeat) activateBomb(); keys.add(event.key.length === 1 ? event.key.toLowerCase() : event.key);
 });
