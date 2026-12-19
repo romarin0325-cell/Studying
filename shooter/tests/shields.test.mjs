@@ -116,11 +116,10 @@ test('projectile weapons use their table coefficient at every power, with one fi
 });
 test('all remaining weapon components use their table coefficients',()=>{
  const atPower=(hero,weapon,power=1)=>{const g=game({hero,weapon});g.power=power;g.player.fire=0;g.fire(.001);return g;};
- // Assassin: the shadow cut lands .06 s later; targets within 135 px are cut 35% deeper.
- for(const [y,close] of [[520,1.35],[400,1]]){
-  const melee=game({hero:1,weapon:1});target(melee,{},225,y);melee.player.fire=0;melee.fire(.001);near(melee.shots[0].damage,12.5*C.moon);
-  assert.equal(melee.stats.damage,0);melee.shots=[];melee.player.fire=999;tick(melee,.1);near(melee.stats.damage,12.5*C.melee*close);
- }
+ // Assassin: out of reach she tosses a crescent; within it three cuts land, the third three times as deep.
+ const toss=game({hero:1,weapon:1});target(toss,{},225,200);toss.player.fire=0;toss.fire(.001);near(toss.shots[0].damage,12.5*C.moon);assert.equal(toss.effects.some(f=>f.type==='slash'),false);
+ const melee=game({hero:1,weapon:1});target(melee,{},225,500);melee.fire(.001);assert.equal(melee.shots.length,0);assert.equal(melee.stats.damage,0);
+ tick(melee,.1);near(melee.stats.damage,12.5*C.melee);tick(melee,.27);near(melee.stats.damage,12.5*C.melee*2);tick(melee,.35);near(melee.stats.damage,12.5*C.melee*5);tick(melee,.4);near(melee.stats.damage,12.5*C.melee*5);
  const spread=atPower(2,0);spread.shots.forEach((s,i)=>near(s.damage,12.5*1.1*(i===1?C.spreadMid:C.spreadSide)));assert.equal(spread.shots.length,3);assert.equal(atPower(2,0,3).shots.length,5);
  const chain=game({hero:3});target(chain,{},225,300);chain.player.fire=0;chain.fire(.001);near(chain.stats.damage,12.5*C.chainFirst);
  for(const power of [1,5]){

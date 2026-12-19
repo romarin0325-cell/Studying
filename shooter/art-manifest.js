@@ -45,6 +45,8 @@ export function createArtUrls(root = 'assets') {
   // GPT attack art (2026-12-12): slash, streak, moon, shatter / knife, sunflare, shadowburst, eclipse.
   const lunaFx = numbered(root, 'luna-fx', 4);
   const heroFx = numbered(root, 'hero-fx', 4);
+  const nightFx = numbered(root, 'night-fx', 4);
+  const dreamFx = numbered(root, 'dream-fx', 4);
 
   const renderedBosses = [bosses[0], bosses[1], bosses[2], tides[0], tides[1], bosses[3], asteaUrl, ...eventBosses];
   const renderedEnemies = [enemies[0], enemies[1], enemies[2], tides[2], tides[3], enemies[3], enemies[1]];
@@ -81,6 +83,8 @@ export function createArtUrls(root = 'assets') {
     spellBackdrops,
     lunaFx,
     heroFx,
+    nightFx,
+    dreamFx,
     urls: {
       heroes: renderedHeroes,
       bosses: renderedBosses,

@@ -29,12 +29,11 @@ test('piercing blades hit a column; chain reaches a second target', () => {
   }
 });
 test('melee clears nearby projectiles and has much stronger close damage', () => {
-  // 2026-12-11: the shadow lunges to the target and cuts a beat later (.06 s).
-  const g = fixture(1, 1); shoot(g, 225, 320, Math.PI / 2, 0); g.fire(1 / 60);
-  assert.equal(liveBullets(g).length, 0); assert.ok(g.stats.cancelled >= 1);
-  tick(g, .1); assert.ok(g.stats.damage > 35);
-  const far = fixture(1, 1); far.enemies[0].y = 125; far.player.fire = 0; far.fire(1 / 60); tick(far, .1);
-  assert.ok(g.stats.damage > far.stats.damage * 1.25, `close ${g.stats.damage} far ${far.stats.damage}`);
+  // 2026-12-20: the blade moves only while an enemy is within it, and lands .05 s after each cut starts.
+  const g = fixture(1, 1); shoot(g, 225, 320, Math.PI / 2, 0); g.fire(1 / 60); tick(g, .07);
+  assert.equal(liveBullets(g).length, 0); assert.ok(g.stats.cancelled >= 1); tick(g, 1.4);
+  const far = fixture(1, 1); far.enemies[0].y = 125; far.fire(1 / 60); tick(far, 1.47);
+  assert.ok(far.stats.damage > 0, 'she is not helpless from afar'); assert.ok(g.stats.damage > far.stats.damage * 3, `close ${g.stats.damage} far ${far.stats.damage}`);
 });
 test('player hitbox is five logical pixels, with a real invulnerability window', () => {
   const g = fixture(); g.enemies.length = 0; g.player.invincible = 0;

@@ -14,7 +14,9 @@ export const FX_SHEETS = {
   'spell-fx': ['spellcircle', 'dangersigil', 'godrays', 'beam'],
   'spell-backdrops': ['prism', 'petals', 'nebula', 'clockwork'],
   'luna-fx': ['slash', 'streak', 'moon', 'shatter'],
-  'hero-fx': ['knife', 'sunflare', 'shadowburst', 'eclipse']
+  'hero-fx': ['knife', 'sunflare', 'shadowburst', 'eclipse'],
+  'night-fx': ['dreamfield', 'moonrabbit', 'quilt', 'dreamburst'],
+  'dream-fx': ['dreamseed', 'lullstar', 'sleepmoon', 'sleepmark']
 };
 
 const [source, flag, recordPath] = process.argv.slice(2);

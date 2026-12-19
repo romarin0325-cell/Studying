@@ -34,7 +34,7 @@ try {
     await page.evaluate(()=>{
       __patch.profile.costumesEquipped[1]='luna-gothic';globalThis.__wardrobeAnimations=0;
       const animate=Element.prototype.animate;
-      Element.prototype.animate=function(...args){if(this.matches('.wardrobe-preview img'))__wardrobeAnimations++;return animate.apply(this,args);};
+      Element.prototype.animate=function(...args){if(this.matches('.wardrobe-preview .anchored-art,.wardrobe-preview .wardrobe-veil'))__wardrobeAnimations++;return animate.apply(this,args);};
     });
     const previewState=(hero,id='')=>page.evaluate(({hero,id,costumeIndex})=>{
       const portrait=document.querySelector('.wardrobe-preview'),image=portrait.querySelector('.anchored-art'),veil=portrait.querySelector('.wardrobe-veil');
@@ -51,7 +51,7 @@ try {
     await click('[data-wardrobe-hero="1"]');await checkImmediate(1,'luna-gothic',0);
     await click('[data-wardrobe-hero="0"]');await checkImmediate(0,'',0);
     await click('[data-preview=""]');await checkImmediate(0,'',0);
-    // A character change cancels a costume swap before its 560 ms source switch.
+    // A character change cancels a costume swap at any moment.
     await click('[data-preview="rumi-school"]');await page.waitForFunction(()=>document.querySelector('.wardrobe-preview').hasAttribute('aria-busy'));
     await click('[data-wardrobe-hero="1"]');await checkImmediate(1,'luna-gothic',2);
     await page.waitForTimeout(650);await checkImmediate(1,'luna-gothic',2);
@@ -70,22 +70,19 @@ try {
       __observer.observe(__image,{attributes:true,attributeFilter:['src']});
     });
     await shot('before');await click('[data-preview="rumi-school"]');
-    await page.waitForFunction(()=>document.querySelector('.wardrobe-preview').getAttribute('aria-busy')==='true');
-    const timing=await page.evaluate(()=>{
-      const animations=[...__image.getAnimations(),...__portrait.querySelector('.wardrobe-veil').getAnimations()];
-      animations.forEach(a=>a.pause());globalThis.__animations=animations;
-      return animations.map(a=>a.effect.getTiming().duration);
-    });
-    assert.deepEqual(timing,[1600,1600]);
-    assert.equal(await page.evaluate(()=>__image.src===__oldSrc),true,'the source must stay stable when selection starts');
-    await page.evaluate(()=>__animations.forEach(a=>a.currentTime=560));
-    await page.waitForFunction(()=>__swap.length===1);
-    const swap=await page.evaluate(()=>__swap[0]);
-    assert.equal(swap.opacity,0,'the character must be concealed when its source changes');
-    assert.ok(swap.ms>=500,`source changed too early: ${swap.ms}`);
-    const cover=await page.evaluate(()=>Number(getComputedStyle(__portrait.querySelector('.wardrobe-veil')).opacity));
-    assert.ok(cover>.9);await shot('covered');
-    await page.evaluate(()=>__animations.forEach(a=>a.currentTime=1440));await shot('revealing');
+    // 2026-12-20: light and quick. The outfit changes at once, everything is over in under half a
+    // second, and the character is on screen in every frame of it.
+    const timing=await page.waitForFunction(()=>{
+      const all=__portrait.getAnimations({subtree:true});if(!__image.getAnimations().length)return null;
+      all.forEach(a=>a.pause());globalThis.__animations=all;
+      return all.map(a=>{const t=a.effect.getTiming();return t.duration+(t.delay||0);});
+    },null,{polling:'raf'}).then(handle=>handle.jsonValue());
+    assert.ok(timing.length>=3);assert.ok(Math.max(...timing)<=500,`the change takes ${Math.max(...timing)} ms`);
+    assert.equal(await page.evaluate(()=>__swap.length===1&&__image.src!==__oldSrc),true,'the new outfit is there from the first frame');
+    for(const at of [0,60,120,240,400]){
+      const seen=await page.evaluate(at=>{__animations.forEach(a=>a.currentTime=at);return Number(getComputedStyle(__image).opacity)+Number(getComputedStyle(__portrait.querySelector('.wardrobe-leaving')).opacity);},at);
+      assert.ok(seen>=.7,`the character fades out at ${at} ms (${seen})`);if(at===120)await shot('changing');
+    }
     await page.evaluate(()=>__animations.forEach(a=>a.finish()));
     await page.waitForFunction(()=>!document.querySelector('.wardrobe-preview').hasAttribute('aria-busy'));
     assert.deepEqual(await page.evaluate(()=>({samePanel:__panel===document.querySelector('.menu-panel'),samePortrait:__portrait===document.querySelector('.wardrobe-preview'),opacity:getComputedStyle(__image).opacity,veil:getComputedStyle(__portrait.querySelector('.wardrobe-veil')).opacity})),{samePanel:true,samePortrait:true,opacity:'1',veil:'0'});
@@ -116,8 +113,8 @@ try {
     assert.deepEqual(flame,{damage:20000,bombs:0,power:1,points:0,kind:'holyflame',invincible:2,label:'홀리플레임'});
     await shot('holyflame');
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-    results.push({width,height,characterSwitchAnimations:0,cancelBeforeAndAfterSwap:true,swapMs:Math.round(swap.ms),coverOpacity:cover,flame});
-    await context.close();console.log(`Relics, immediate character switch/cancellation, concealed 1.6s costume swap, rapid selection/close and 20000 holy flame: ${width}×${height} PASS`);
+    results.push({width,height,characterSwitchAnimations:0,cancelBeforeAndAfterSwap:true,changeMs:Math.max(...timing),flame});
+    await context.close();console.log(`Relics, immediate character switch/cancellation, light costume change under 0.5 s, rapid selection/close and 20000 holy flame: ${width}×${height} PASS`);
   }
 } finally {await browser.close();}
 await fs.writeFile(new URL('results.json',review),JSON.stringify(results,null,2)+'\n');

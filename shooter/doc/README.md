@@ -13,4 +13,4 @@
 
 ## 변경 이력
 
-[도입 당시 사양과 검증 기록](../docs/history/)은 해당 시기의 자료다. 추가 배경은 [학습 확장](../docs/LEARNING_EXPANSION.md), [의상과 유물](../docs/RELICS_WARDROBE_PATCH.md), [전투 개편](../docs/FUN_REDESIGN.md)에 있다.
+[도입 당시 사양과 검증 기록](../docs/history/)은 해당 시기의 자료다. 추가 배경은 [학습 확장](../docs/LEARNING_EXPANSION.md), [의상과 유물](../docs/RELICS_WARDROBE_PATCH.md), [전투 개편](../docs/FUN_REDESIGN.md), [화면 개편](../docs/UI_REDESIGN.md)에 있다.

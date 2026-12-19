@@ -1,0 +1,92 @@
+{
+  "dreamfield": {
+    "sheet": "night-fx",
+    "cell": 0,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1726290,
+      "sha256": "77994679ddfdb23c5d8a5b9a0a7857960b4772bb1d2362e832f828d301b1cf4f"
+    }
+  },
+  "moonrabbit": {
+    "sheet": "night-fx",
+    "cell": 1,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1515382,
+      "sha256": "f8fa741056c9c82ca482cdb734fb45e8ab2fb0b9d0170b7a36108a5f51ed1c52"
+    }
+  },
+  "quilt": {
+    "sheet": "night-fx",
+    "cell": 2,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1772395,
+      "sha256": "4a7c89f4b0f6c11c1441d874cfab85787f41b6ef0920cd4f35289dd6d586aa48"
+    }
+  },
+  "dreamburst": {
+    "sheet": "night-fx",
+    "cell": 3,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1359820,
+      "sha256": "bc3d1f6214d4c082b155cefe517109a8a3442d825b63985dd14ea003a4265a6e"
+    }
+  },
+  "night-fx": {
+    "file": "assets/night-fx.png",
+    "bytes": 6681003,
+    "sha256": "1702c048c94370eff93acf17f5b86b4a6ac4a706a51b2783b11aa9eb7ee9ac72"
+  },
+  "dreamseed": {
+    "sheet": "dream-fx",
+    "cell": 0,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 520779,
+      "sha256": "d1146012069f8ebcc7ddcf3402d8ceba02da9351949aa7304d44955f00859652"
+    }
+  },
+  "lullstar": {
+    "sheet": "dream-fx",
+    "cell": 1,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 642810,
+      "sha256": "56aeb8728c9cf1c15934e080217e0fd0ef9439a1cc1956457ace66d4c6d172dd"
+    }
+  },
+  "sleepmoon": {
+    "sheet": "dream-fx",
+    "cell": 2,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1312268,
+      "sha256": "7e69ba835b05c68332370319cc31cdc564b5569245d73e4e46996b1b4fb87f98"
+    }
+  },
+  "sleepmark": {
+    "sheet": "dream-fx",
+    "cell": 3,
+    "raw": {
+      "width": 1024,
+      "height": 1024,
+      "bytes": 769493,
+      "sha256": "34a8276fd9529d991402eb5aec39033b15c6a7872204cd7fc82d8b55fde8164c"
+    }
+  },
+  "dream-fx": {
+    "file": "assets/dream-fx.png",
+    "bytes": 3483308,
+    "sha256": "87bf799c9acfcfc15b9d6117118718bbdf72fd48649e1d60ac503355e0a06ae3"
+  }
+}

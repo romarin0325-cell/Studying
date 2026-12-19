@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b1526">
+  <meta name="theme-color" content="#17244d">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="description" content="별의 잔향 — 네 명의 수호자와 떠나는 네 개의 하늘. 오프라인 판타지 슈팅게임.">
   <title>별의 잔향 · ASTRAL BLOOM</title>
@@ -16,18 +16,22 @@
     <div id="screen"></div>
     <div id="hud" hidden>
       <div class="hud-top">
-        <div class="score-block"><small id="stage-label">01 / AZURE RUINS</small><strong id="score">000000</strong><div id="lives" aria-label="남은 생명"></div></div>
-        <div class="hud-actions"><button class="round-button" id="run-artifacts" aria-label="현재 적용 유물" hidden>◇</button><button class="round-button sound-toggle" aria-label="소리 끄기">♪</button><button class="round-button" id="pause" aria-label="일시정지">Ⅱ</button></div>
+        <div class="score-block"><small id="stage-label"></small><strong id="score">000000</strong><div id="lives" aria-label="남은 생명"></div></div>
+        <div class="hud-actions"><button class="round-button" id="run-artifacts" aria-label="현재 적용 유물" hidden></button><button class="round-button sound-toggle" aria-label="소리 끄기"></button><button class="round-button" id="pause" aria-label="일시정지"></button></div>
       </div>
-      <div class="boss-hud" id="boss-hud" hidden><div><span><span id="boss-name"></span><span id="boss-stars" aria-hidden="true"></span></span><span id="boss-phase"></span></div><div class="boss-track"><i id="boss-health"></i></div><div class="spell-line"><small id="spell-sign"></small><small id="pattern-name"></small><small id="spell-bonus"></small></div></div>
+      <div class="boss-hud" id="boss-hud" hidden>
+        <div class="boss-head"><span><span id="boss-name"></span><span id="boss-stars" aria-hidden="true"></span></span><span id="boss-phase"></span></div>
+        <div class="boss-track"><i id="boss-trail"></i><i id="boss-health"></i></div>
+        <div class="spell-line"><span id="spell-sign"></span><span id="pattern-name"></span><span id="spell-bonus"></span></div>
+      </div>
       <div class="combo-hud" id="combo-hud"><b id="combo"></b><span id="multiplier"></span><i id="combo-meter"></i><small id="hold-note" hidden>남은 엘리트를 처치하세요</small></div>
-      <div class="bottom-hud"><div class="power-block"><small>SHOT POWER</small><div id="power"></div><span id="weapon-label"></span><span id="barrier-status" hidden></span></div><div class="bomb-wrap"><span id="bomb-label"></span><button id="bomb" aria-label="봄 사용"><span>❖</span><b>BLOOM</b><small id="bomb-count">3</small></button></div></div>
+      <div class="bottom-hud"><div class="power-block"><small>화력</small><div id="power"></div><span id="weapon-label"></span><span id="barrier-status" hidden></span></div><div class="bomb-wrap"><span id="bomb-label"></span><button id="bomb" aria-label="봄 사용"><small id="bomb-count">3</small></button></div></div>
     </div>
     <div id="announcement" aria-live="polite"></div>
     <div id="spell-banner" aria-live="polite"></div>
     <div id="toast" role="status"></div>
     <div id="modal" hidden></div>
-    <div id="loading"><div class="loading-sigil">✧</div><h1>ASTRAL BLOOM</h1><p>별빛을 모으는 중</p></div>
+    <div id="loading"><div class="loading-sigil"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800c.5 0 .9.3 1 .8l1.600 5.900c.1.400.4.700.8.800l5.900 1.600c1.100.3 1.100 1.800 0 2.100l-5.900 1.600c-.4.1-.7.4-.8.8L13 21.300c-.3 1.100-1.800 1.100-2.100 0l-1.600-5.900a1.100 1.100 0 0 0-.8-.8L2.700 13c-1.100-.3-1.100-1.800 0-2.100l5.900-1.600c.4-.1.7-.4.8-.8L11 2.600c.1-.5.500-.8 1-.8Z"/></svg></div><h1>별의 잔향</h1><p>별빛을 모으는 중</p></div>
   </main>
   <script type="module" src="app.js"></script>
 </body>

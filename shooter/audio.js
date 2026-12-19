@@ -52,6 +52,23 @@ export class AudioDirector {
     try { await this.context.resume(); } catch { return; }
     if (!this.timer) { this.next = this.context.currentTime + .08; this.timer = setInterval(() => this.schedule(), 25); }
   }
+  // Menu sounds: short and quiet. They may open the audio, but never start the music.
+  async ui(name, tone = '') {
+    if (!this.enabled) return;
+    if (!this.context) { const Audio = globalThis.AudioContext || globalThis.webkitAudioContext; if (!Audio) return; this.init(new Audio()); }
+    if (this.context.state !== 'running') try { await this.context.resume(); } catch { return; }
+    if (!this.ready() || !this.throttle(`ui ${name}`, .03)) return;
+    const t = this.context.currentTime + .005;
+    if (name === 'tap') { this.osc('sine', 1320, t, .07, .07, { end: 1760 }); return; }
+    if (name === 'back') { this.osc('sine', 1180, t, .08, .06, { end: 780 }); return; }
+    if (name === 'go') { this.hiss(t, .28, .12, { freq: 700, end: 5200, q: 1.2, attack: .1 }); [784, 1175, 1568].forEach((f, i) => this.osc('triangle', f, t + i * .05, .22, .08)); return; }
+    if (name === 'dress') { this.hiss(t, .22, .1, { type: 'highpass', freq: 3200, end: 7800, attack: .05 }); [1568, 2093, 2637].forEach((f, i) => this.osc('sine', f, t + .04 + i * .045, .2, .045)); return; }
+    if (name === 'reveal') {
+      const notes = { epic: [523, 659, 784, 1047, 1319, 1568], rare: [587, 740, 880, 1175, 1480] }[tone] || [659, 831, 988, 1319];
+      this.hiss(t, .4, .14, { freq: 500, end: 6000, q: 1, attack: .25 });
+      notes.forEach((f, i) => { this.osc('triangle', f, t + .16 + i * .055, .42, .08); this.osc('sine', f * 2, t + .18 + i * .055, .3, .03); });
+    }
+  }
   // Builds the mixer on any context; the review page passes an OfflineAudioContext.
   init(c) {
     {
@@ -172,7 +189,7 @@ export class AudioDirector {
     const t = this.context.currentTime, type = event.type, rnd = () => .94 + noiseRandom() * .12;
     switch (type) {
       case 'shot': {
-        const heavy = event.heavy || ['lance', 'melee', 'nightfall', 'darkglass'].includes(event.weapon);
+        const heavy = event.heavy || ['lance', 'nightfall', 'darkglass'].includes(event.weapon);
         if (!this.throttle('shot', heavy ? .09 : .075)) return;
         if (heavy) { this.osc('sine', 190, t, .14, .2, { end: 60 }); this.hiss(t, .08, .14, { freq: 900, end: 300 }); }
         else if (event.weapon === 'laser') this.osc('sawtooth', 330 * rnd(), t, .06, .07, { filter: 1800 });
@@ -300,7 +317,9 @@ export class AudioDirector {
       case 'lullaby': [1046, 880, 784, 659, 784, 880].forEach((f, i) => this.osc('sine', f, t + i * .2, .5, .06)); this.muffle(2.6); return;
       case 'pop': if (this.throttle('pop', .05)) this.osc('sine', 700 * rnd(), t, .08, .1, { end: 1400 }); return;
       case 'roar': this.duck(.3, .6); this.osc('sawtooth', 70, t, .9, .2, { filter: 700, filterEnd: 200 }); this.hiss(t, .8, .3, { type: 'lowpass', freq: 900, end: 200 }); return;
-      case 'slash': if (this.throttle('slash', .04)) { this.hiss(t, .14, .3, { freq: 2600 * rnd(), end: 900, q: 1.8 }); this.osc('sawtooth', 900, t, .07, .05, { end: 300, filter: 3000 }); } return;
+      case 'slash': if (this.throttle('slash', .04)) { // the third, heavy cut is lower and longer than the two before it
+        const heavy = event.heavy !== false; this.hiss(t, heavy ? .2 : .09, heavy ? .3 : .17, { freq: (heavy ? 2300 : 3600) * rnd(), end: heavy ? 700 : 1700, q: 1.8 }); this.osc('sawtooth', heavy ? 760 : 1250, t, heavy ? .1 : .05, heavy ? .06 : .03, { end: heavy ? 220 : 600, filter: 3000 });
+      } return;
       case 'tick': if (this.throttle('tick', .03)) this.osc('square', 2400 * rnd(), t, .025, .04, { filter: 5000 }); return;
       case 'whoosh': if (this.throttle('whoosh', .08)) this.hiss(t, .35, .22, { freq: 500, end: 3200, q: 1, attack: .12 }); return;
       case 'zap': this.osc('sawtooth', 1400, t, .12, .08, { end: 200, filter: 4000 }); this.hiss(t, .1, .12, { type: 'highpass', freq: 3000 }); return;

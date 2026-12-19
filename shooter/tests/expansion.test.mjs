@@ -110,10 +110,12 @@ test('golden magnet attracts items beyond ordinary range and respects pickup bou
   assert.ok(magnet.pickups[0].y>plain.pickups[0].y+10);
   const p=magnet.powerPoints;tick(magnet,1);assert.ok(magnet.powerPoints>p);
 });
-test('Luna slashes every .6 s, leaving a window for incoming bullets',()=>{
-  const g=combat({hero:1,weapon:1}),alive=()=>g.bullets.filter(b=>!b.dead).length;target(g,225,320);g.fire(.001);assert.equal(g.player.fire,.6);
-  shoot(g, 225,360,0,0);g.fire(.28);assert.equal(alive(),1);
-  g.fire(.33);assert.equal(alive(),0);
+test('Luna cuts in a beat of three, then breathes and leaves a window for incoming bullets',()=>{
+  const g=combat({hero:1,weapon:1}),at=[];target(g,225,g.player.y-120);const effect=g.effect.bind(g);let t=0;
+  g.effect=(type,o)=>{if(type==='slash')at.push([t,o.beat]);return effect(type,o);};
+  for(;t<2.9;t+=1/120){g.fire(1/120);for(const e of g.timers.splice(0))e.fn();}
+  assert.deepEqual(at.map(a=>a[1]),[0,1,2,0,1,2,0]);
+  const gaps=at.slice(1).map((a,i)=>a[0]-at[i][0]);gaps.forEach((gap,i)=>assert.ok(Math.abs(gap-[.27,.27,.8][i%3])<.02,`gap ${i}: ${gap}`));
 });
 test('laser reaches top of viewport in both damage and all rendered layers',()=>{
   const g=combat({weapon:1}),e=target(g,225,2);g.fire(.01);assert.ok(e.hp<e.maxHp);

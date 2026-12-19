@@ -40,7 +40,7 @@ try {
   }
   checks.push('Fullscreen achievements and eight destination cards align at four mobile/landscape sizes; actions remain stable and cards scroll into view');
   await page.setViewportSize({width:390,height:844});await click('#dungeons');await click('#challenge-mode');await click('#challenge-done');
-  assert.match(await page.locator('#dungeons').innerText(),/챌린지[\s\S]*챌린지/);assert.ok((await page.locator('#dungeons').evaluate(el=>getComputedStyle(el).backgroundImage)).includes('.webp') || (await page.locator('#dungeons').evaluate(el=>getComputedStyle(el).backgroundImage)).includes('image/webp'));await shot('challenge-lobby');
+  assert.match(await page.locator('#dungeons').innerText(),/챌린지[\s\S]*일곱 하늘/);assert.ok((await page.locator('#dungeons').evaluate(el=>getComputedStyle(el).backgroundImage)).includes('.webp') || (await page.locator('#dungeons').evaluate(el=>getComputedStyle(el).backgroundImage)).includes('image/webp'));await shot('challenge-lobby');
   await click('#launch');if(await page.locator('#help-done').count())await click('#help-done');
   await page.waitForFunction(()=>__challenge.game?.phase==='wave');await page.clock.runFor(2700);assert.equal(await page.evaluate(()=>__challenge.game.challenge),true);
   const profileBefore=await page.evaluate(()=>JSON.stringify({owned:__challenge.profile.owned,equipped:__challenge.profile.equipped,clears:__challenge.profile.clears,best:__challenge.saved.best}));
@@ -62,7 +62,7 @@ try {
     }
   }
   assert.equal(await page.evaluate(()=>__challenge.game.artifacts.size),9);assert.equal(await page.evaluate(()=>__challenge.game.phase),'victory');
-  assert.match(await page.locator('.panel').innerText(),/보스 타임어택 총합/);assert.match(await page.locator('.panel').innerText(),/RANK/);
+  assert.match(await page.locator('.panel').innerText(),/보스 타임어택 총합/);assert.match(await page.locator('.panel').innerText(),/랭크/);
   const profileAfter=await page.evaluate(()=>JSON.stringify({owned:__challenge.profile.owned,equipped:__challenge.profile.equipped,clears:__challenge.profile.clears,best:__challenge.saved.best}));
   const expectedProfile=JSON.parse(profileBefore);expectedProfile.clears['0:0:normal:6']=true;
   assert.deepEqual(JSON.parse(profileAfter),expectedProfile);assert.equal(await page.evaluate(()=>__challenge.profile.tickets.length),ticketsBefore+1);await shot('victory');

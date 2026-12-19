@@ -1,4 +1,4 @@
-import { instrument } from './helpers.mjs';
+import { instrument, settled } from './helpers.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -26,9 +26,10 @@ try {
     await page.locator('#shop').click();
     assert.match(await page.locator('.shop-balance').innerText(), /꿈의결정\s*12/);
     assert.equal(await page.locator('.shop-product').count(), 6);
+    await settled(page);
     const layout = await page.evaluate(() => {
       const panel = document.querySelector('.shop-panel');
-      const images = [...panel.querySelectorAll('img')].map(img => ({ loaded: img.complete && img.naturalWidth === 192 && img.naturalHeight === 192, embedded: img.src.startsWith('data:image/webp;base64,'), fit: getComputedStyle(img).objectFit }));
+      const images = [...panel.querySelectorAll('img')].map(img => ({ loaded: img.complete && img.naturalWidth === img.naturalHeight && [192, 512].includes(img.naturalWidth), embedded: img.src.startsWith('data:image/webp;base64,'), fit: getComputedStyle(img).objectFit }));
       const cards = [...panel.querySelectorAll('.shop-product')].map(card => ({left:card.getBoundingClientRect().left,right:card.getBoundingClientRect().right}));
       return { images, panelWidth:panel.clientWidth, scrollWidth:panel.scrollWidth, viewportWidth:innerWidth, docWidth:document.documentElement.scrollWidth, cards };
     });
@@ -42,6 +43,7 @@ try {
     await page.locator('[data-difficulty="abyss"]').click();
     assert.equal(await page.locator('[data-difficulty="abyss"]').getAttribute('aria-pressed'), 'true');
     assert.match(await page.locator('.dungeon-card.selected em').innerText(), /뽑기권 2장/);
+    await settled(page);
     const difficulty = await page.evaluate(() => {
       const buttons = [...document.querySelectorAll('[data-difficulty]')].map(el => el.getBoundingClientRect());
       return { buttons: buttons.map(box => ({ left:box.left, right:box.right, width:box.width })), width:innerWidth };

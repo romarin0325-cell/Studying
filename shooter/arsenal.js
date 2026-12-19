@@ -3,13 +3,14 @@
 // coefficients in WEAPON_COEF are tuned by the balance lab so every hero lands
 // in the same damage band while moving completely differently.
 import { TAU } from './danmaku.js';
+import { clamp } from './content.js';
 
 // Per-projectile multipliers of weaponDamageBase(). Calibrated with
 // `node docs/generate-manual.mjs` (single target, boss fixture).
 export const WEAPON_COEF = {
   homing: 1.013, laser: 0.979, laserFlare: 3.776,
   dagger: 0.893, crescent: 0.748, flurry: 0.664,
-  melee: 12.5, meleeGuard: 5.976, moon: 0.515,
+  melee: 7.2, meleeShadow: 14.4, moon: 2.1,
   spreadMid: 2.074, spreadSide: 1.216, wing: 0.666,
   lance: 5.67, scar: 3.255,
   chainFirst: 3.071, chainHop: 1.869,
@@ -46,6 +47,55 @@ export function cutBullets(g, x, y, radius, color = '#ffffff') {
   return n;
 }
 const strongest = g => g.enemies.filter(e => e.hp > 0 && !(e.boss && g.phase !== 'boss') && e.y > -20).sort((a, b) => (b.boss ? 3 : b.miniboss ? 2 : b.elite ? 1 : 0) - (a.boss ? 3 : a.miniboss ? 2 : a.elite ? 1 : 0) || b.hp - a.hp);
+
+// The Assassin's blade: a short fan in front of her, always the same size and in the same place.
+// She aims it by flying. It moves only while an enemy is within it, in one fixed beat: two quick
+// cuts, a heavy one, then a breath. Every cut also turns the bullets it touches into stars, so
+// flying in opens a way and the breath is when she must slip aside. With five moon-shadow steps
+// her shadow cuts during the breath. Out of reach she only tosses small crescents.
+// The renderer draws exactly this fan, so what she seems to reach is what she reaches.
+export const MELEE = { back: 20, half: .84, reach: 180, turn: .09, hit: .05, rest: [.27, .27, .8], force: [1, 1, 3], cover: .42, toss: .3, quick: .04 };
+// Measured from the point the blade turns around, `back` behind her.
+export const meleeReach = g => MELEE.reach + g.power * 5;
+// True when a body (an enemy or a bullet) touches the fan.
+export const inMeleeArc = (g, e, reach = meleeReach(g)) => {
+  const p = g.player, dx = Math.abs(e.x - p.x), up = p.y + MELEE.back - e.y, side = Math.sin(MELEE.half), ahead = Math.cos(MELEE.half);
+  if (up > 0 && dx * ahead <= up * side) return Math.hypot(dx, up) < reach + e.r;
+  const along = clamp(dx * side + up * ahead, 0, reach); return Math.hypot(dx - along * side, up - along * ahead) < e.r;
+};
+// Whom the blade answers to: only enemies that can be seen and hurt right now.
+export const meleeTarget = (g, e, reach) => e.hp > 0 && !(e.age < 0) && !(e.spawnInvincible > 0) && !(e.invuln > 0) && !(e.boss && g.phase !== 'boss')
+  && e.y > -e.r && e.x > -e.r && e.x < 450 + e.r && inMeleeArc(g, e, reach);
+function meleeSwing(g, p, amount, beat, shadow = false) {
+  const heavy = beat === 2, reach = meleeReach(g);
+  g.effect('slash', { x: p.x, y: p.y, follow: p, radius: reach, life: heavy || shadow ? .36 : .24, beat, shadow, color: g.hero.color });
+  g.later(MELEE.hit, () => {
+    if (!live(g)) return;
+    const hit = g.enemies.filter(e => meleeTarget(g, e, reach)); let cut = 0;
+    for (const [i, e] of hit.entries()) {
+      if (i < 10) g.effect('wound', { x: e.x, y: e.y, follow: e, radius: clamp(e.r, 24, 46) * (heavy ? 2.1 : 1.5), delay: 0, life: heavy ? .42 : .28, angle: Math.atan2(e.x - p.x, p.y - e.y) + (beat % 2 ? -.6 : .6), deep: heavy, shadow, color: '#d9c4ff' });
+      g.damage(e, amount, e.x, e.y, 'attack', { heavy: heavy || shadow, spark: shadow ? '#d58cff' : '#e8dcff', push: heavy ? 3 : 1 });
+    }
+    for (const b of g.bullets) if (!b.dead && inMeleeArc(g, b, reach)) { b.dead = true; cut++; g.turnToStar(b, '#cdb5ff', (g.fxRandom() - .5) * 60, -40); }
+    if (cut) {
+      g.stats.cancelled += cut; g.emit('cancel', { count: cut });
+      if (heavy) { g.ws.step = Math.min(5, (g.ws.step || 0) + 1); g.ws.stepTime = 1.6; } // bullets she cuts can no longer be grazed
+    }
+    if (hit.length) { g.hitStop(heavy ? .045 : .015); g.shake(heavy ? 3.5 : 1.2); }
+  });
+  g.sfx('slash', { heavy });
+}
+// True while an enemy is within the fan; she tosses nothing then.
+function bladeWork(g, p, ws, dt) {
+  ws.rest = Math.max(0, (ws.rest || 0) - dt); ws.beatTime = Math.max(0, (ws.beatTime || 0) - dt);
+  if (!live(g) || !g.enemies.some(e => meleeTarget(g, e))) return false;
+  if (ws.rest > 0) return true;
+  const steps = ws.step || 0, pace = 1 - steps * MELEE.quick, beat = ws.beatTime > 0 ? ws.beat : 0, d = weaponDamageBase(g);
+  ws.rest = MELEE.rest[beat] * pace; ws.beat = (beat + 1) % 3; ws.beatTime = ws.rest + .5; // left alone for half a second, she starts over
+  meleeSwing(g, p, d * C.melee * MELEE.force[beat], beat);
+  if (beat === 2 && steps >= 5) g.later(MELEE.cover * pace, () => { if (live(g) && g.enemies.some(e => meleeTarget(g, e))) meleeSwing(g, p, d * C.meleeShadow, 1, true); });
+  p.recoil = 1; return true;
+}
 
 // ---------------------------------------------------------------- weapons
 const WEAPONS = {
@@ -84,32 +134,9 @@ const WEAPONS = {
     if (ws.vol % 5 === 0) for (const i of [-2, -1, 1, 2]) g.shot(i * .15, d * C.crescent, 'crescent', { speed: 900, pierce: true, r: 9 });
     if (st >= 5) for (const s of [-1, 1]) g.shot(s * .2, d * C.flurry, 'shadowknife', { x: p.x + s * 30, y: p.y + 14, speed: 980, pierce: true, r: 8 });
   },
-  // Assassin: her shadow lunges to the nearest enemy and cuts through it.
-  // Closer targets are cut deeper; nearby bullets are sliced into stars.
-  melee(g, p, d, ws) {
-    p.fire = .6; const reach = 150 + g.power * 8;
-    const target = g.nearest(p.x, p.y - 60, 270);
-    if (target && target.y < p.y + 30) {
-      const tx = target.x, ty = target.y, close = Math.hypot(tx - p.x, ty - p.y) < 135;
-      g.effect('lunge', { x: p.x, y: p.y - 12, tx, ty, life: .32, color: '#c7a4ff' });
-      g.later(.06, () => {
-        if (!live(g)) return;
-        const cx = target.hp > 0 ? target.x : tx, cy = target.hp > 0 ? target.y : ty;
-        g.effect('slash', { x: cx, y: cy, radius: 62 + target.r, life: .44, color: '#d9c4ff', cut: true, angle: Math.atan2(cx - p.x, p.y - cy), alternate: (ws.cut = (ws.cut || 0) + 1) % 2 });
-        near(g, cx, cy, 62, e => g.damage(e, d * C.melee * (close ? 1.35 : 1), e.x, e.y, 'attack', { heavy: e === target, spark: '#e8dcff', push: 2 }));
-        cutBullets(g, cx, cy, 80, '#cdb5ff'); g.hitStop(.025); g.shake(2.5); g.sfx('slash');
-      });
-    } else {
-      g.effect('slash', { x: p.x, y: p.y, radius: reach, life: .34, color: g.hero.color, alternate: (ws.cut = (ws.cut || 0) + 1) % 2 });
-      for (const e of [...g.enemies]) if (e.hp > 0 && e.y < p.y + 20 && Math.hypot(e.x - p.x, e.y - p.y) < reach + e.r) g.damage(e, d * C.meleeGuard, e.x, e.y, 'attack', { heavy: true, spark: '#e8dcff' });
-      g.sfx('slash');
-    }
-    // Her guard: bullets in front of her are cut on every swing.
-    const before = g.bullets.length; let cut = 0;
-    for (const b of g.bullets) if (!b.dead && b.y < p.y && Math.hypot(b.x - p.x, b.y - p.y) < reach * .6) { b.dead = true; cut++; g.turnToStar(b, '#cdb5ff', (g.fxRandom() - .5) * 60, -40); }
-    if (cut) { g.stats.cancelled += cut; g.emit('cancel', { count: cut }); }
-    void before;
-    g.shot(0, d * C.moon, 'moon', { vx: 0, vy: -470, r: 15 });
+  // Assassin, out of reach: a small crescent straight ahead. Her blade is bladeWork above.
+  melee(g, p, d) {
+    p.fire = MELEE.toss; g.shot(0, d * C.moon, 'moon', { vx: 0, vy: -620, r: 15 });
   },
   // Wing flames leave slowly and roar forward; at power 3 two side wings curl in.
   spread(g, p, d) {
@@ -188,7 +215,7 @@ const WEAPONS = {
   nightfall(g, p, d) {
     p.fire = .5;
     g.shot(0, d * C.nightmoon, 'nightmoon', { r: 28.8 + (g.power === 5 ? 10 : 0), vx: 0, vy: -90, accel: 1500, maxSpeed: 980, heavy: true, spark: '#e5c6ff',
-      onHit: (g2, s, e) => { g2.fxExplosion(e.x, e.y, 90, '#cfa3ff'); g2.shake(2.5); g2.hitStop(.02); near(g2, e.x, e.y, 70, o => { if (o !== e) g2.damage(o, d * C.crater, o.x, o.y, 'attack', { spark: '#e5c6ff' }); }); } });
+      onHit: (g2, s, e) => { g2.effect('dreampulse', { x: e.x, y: e.y, radius: 74, life: .4, color: '#cfa3ff' }); g2.shake(2.5); g2.hitStop(.02); near(g2, e.x, e.y, 70, o => { if (o !== e) g2.damage(o, d * C.crater, o.x, o.y, 'attack', { spark: '#e5c6ff' }); }); } });
   },
   dreamfield(g, p, d) {
     p.fire = .18; g.shot(0, d * C.nightstar, 'nightstar', { r: 7, vx: 0, vy: -620 });
@@ -240,6 +267,7 @@ export function fireWeapon(g, dt) {
     if (ws.wardCd <= 0) { ws.wardCd = 2.2; ws.ward = .45; ws.wardRadius = 72 + g.power * 4; g.effect('ward', { x: p.x, y: p.y, radius: ws.wardRadius, life: .45, color: '#ffe9b0', follow: p }); g.emit('ward'); }
   }
   if (g.weapon === 'stillhand') tickStillHands(g, ws, dt);
+  if (g.weapon === 'melee' && bladeWork(g, p, ws, dt)) { p.fire = Math.max(p.fire, .12); return; }
   p.fire -= dt; if (p.fire > 0) return;
   const d = weaponDamageBase(g);
   if (g.heroIndex === 8 && g.usesHeroBomb && g.bombTime > 0 && g.bombKind === 'hero') {
@@ -341,7 +369,7 @@ export function startHeroBomb(g, { paidWithLife = false } = {}) {
       g.power = Math.max(1, g.power - 1); g.powerPoints = 0; g.lull = 3; g.cancelBullets(true);
       for (const e of g.enemies) if (!e.boss) e.sleep = 4;
       g.effect('blanket', { x: 225, y: 0, life: 3, color: '#dcadff' }); g.sfx('lullaby');
-      bombTimer(g, 2.9, () => { g.flashScreen('#efdcff', .5); g.shake(7); for (const e of everyone(g)) bombHit(g, e, spec.finale, '#dcadff'); });
+      bombTimer(g, 2.9, () => { g.flashScreen('#b98cff', .3); g.shake(8); g.effect('dreamfinale', { x: 225, y: g.height * .3, life: 1, color: '#dcadff' }); for (const e of everyone(g)) bombHit(g, e, spec.finale, '#dcadff'); });
       break;
     case 'sisters': {
       const t = strongest(g)[0]; st.cx = t ? t.x : 225; st.cy = t ? t.y : Math.min(260, g.height * .3);
@@ -387,7 +415,7 @@ export function updateHeroBomb(g, dt) {
     if (!st.final && t >= 2.85) { st.final = true; g.flashScreen('#fffbe8', .6); g.shake(9); g.sfx('boom'); g.cancelBullets(true); for (const e of everyone(g)) bombHit(g, e, spec.finale, '#fff1c8'); }
   }
   if (spec.id === 'snow' && (st.tick = (st.tick ?? .25) - dt) <= 0) { st.tick += .25; for (const e of everyone(g)) bombHit(g, e, spec.blizzard, '#dff7ff', false); }
-  if (spec.id === 'night' && (st.tick = (st.tick ?? .5) - dt) <= 0) { st.tick += .5; g.cancelBullets(true); for (const e of everyone(g)) { bombHit(g, e, spec.pulse, '#dcadff', false); g.fxRing(e.x, e.y, '#efdcff', 50, .4, 3); } }
+  if (spec.id === 'night' && (st.tick = (st.tick ?? .5) - dt) <= 0) { st.tick += .5; g.cancelBullets(true); for (const e of everyone(g)) { bombHit(g, e, spec.pulse, '#dcadff', false); g.effect('dreampulse', { x: e.x, y: e.y, radius: clamp(e.r, 22, 60) * 1.7, life: .46, color: '#efdcff' }); } }
   if (spec.id === 'sisters') {
     // Two lights trace a figure of eight through the strongest enemy.
     for (const phase of [0, Math.PI]) {

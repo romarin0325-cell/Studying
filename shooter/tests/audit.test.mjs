@@ -18,12 +18,12 @@ test('a card whose time is up pays nothing for brushing bullets or collecting th
   assert.ok(g.graze >= 2, 'brushing still counts for traits and relics');
 });
 
-test('a bomb lit before a card begins spends that card\'s bonus', () => {
+test('a bomb still burning when a phase begins does not cost its perfect bonus', () => {
   const g = new Game({ stage: 1, hero: 0, weapon: 1, height: 900 });
   g.startStage(1, 2); g.player.invincible = 1e9; g.spawnBoss();
   for (let i = 0; i < 900 && !(g.boss.card >= 0); i++) g.update(DT);
   g.bombTime = g.bombDuration = 60; g.bombElapsed = 0; g.bombKind = 'corona';
-  assert.ok(waitForCard(g)); assert.equal(g.boss.spellFailed, true);
+  assert.ok(waitForCard(g)); assert.equal(g.boss.spellFailed, false);
 });
 
 test('a sniper\'s sight never burns, and every sentinel beam warns for nine tenths of a second', () => {

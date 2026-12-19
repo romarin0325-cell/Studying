@@ -168,7 +168,7 @@ function buildBoss() {
   const start = () => {
     const w = byKey(state.bossHero);
     a.start({ hero: w.hero, weapon: w.weapon, power: state.power, scene: 'card', stage: state.stage, card: state.card, mode: state.mode });
-    $('b-info').innerHTML = `<section class="card" style="margin-top:0"><h3>${esc(DUNGEONS[state.stage].boss)}의 스펠카드</h3><div class="controls" style="margin-top:8px">${SPELLS[state.stage].map((c, i) => `<button class="btn${i === state.card ? ' primary' : ''}" data-card="${i}">${i + 1}. ${esc(c.name)}</button>`).join('')}</div>${SPELLS[state.stage].map((c, i) => `<p style="margin:10px 0"><b>${esc(c.sign)} 「${esc(c.name)}」</b><br>“${esc(c.declare)}”<br>${esc(spellMotions[state.stage]?.[i])}<br><span style="color:var(--ink3)">제한 ${c.time ?? SPELL_TIME}초 · 보통 난이도 체력 ${num(bossCardHp(state.stage, i))}</span></p>`).join('')}</section>`;
+    $('b-info').innerHTML = `<section class="card" style="margin-top:0"><h3>${esc(DUNGEONS[state.stage].boss)}의 페이즈</h3><div class="controls" style="margin-top:8px">${SPELLS[state.stage].map((c, i) => `<button class="btn${i === state.card ? ' primary' : ''}" data-card="${i}">${i + 1}. ${esc(c.name)}</button>`).join('')}</div>${SPELLS[state.stage].map((c, i) => `<p style="margin:10px 0"><b>페이즈 ${i + 1} · ${esc(c.name)}</b><br>“${esc(c.declare)}”<br>${esc(spellMotions[state.stage]?.[i])}<br><span style="color:var(--ink3)">제한 ${c.time ?? SPELL_TIME}초 · 보통 난이도 체력 ${num(bossCardHp(state.stage, i))}</span></p>`).join('')}</section>`;
     $('b-info').querySelectorAll('[data-card]').forEach(b => { b.onclick = () => { state.card = Number(b.dataset.card); start(); }; });
   };
   $('b-stage').onchange = e => { state.stage = Number(e.target.value); state.card = 0; start(); };
@@ -182,8 +182,8 @@ function buildBoss() {
 // ---------------------------------------------------------------- before / after tab
 const CHANGES = [
   ['위험 표시', '배경에 묻히는 옅은 띠와 얇은 점선이었어요.', '빗금이 찬 경고판이 차오르고, 다 차는 순간 터져요. 광선은 터지기 전에 가는 선으로 길을 먼저 그려요.'],
-  ['보스', '체력이 줄면 탄을 쏘는 방식만 조용히 바뀌었어요.', '보스마다 이름 있는 스펠카드 3장을 선언해요. 카드마다 피하는 법이 달라요.'],
-  ['공격', '날아가는 모양이 비슷하고 숫자 차이가 컸어요.', '별은 뒤로 튀었다가 날아가고, 시곗바늘은 멈췄다가 되돌아오고, 그림자는 적에게 뛰어들어요.'],
+  ['보스', '체력이 줄면 탄을 쏘는 방식만 조용히 바뀌었어요.', '보스마다 이름 있는 공격을 페이즈 3개로 나눠 써요. 페이즈마다 피하는 법이 달라요.'],
+  ['공격', '날아가는 모양이 비슷하고 숫자 차이가 컸어요.', '별은 뒤로 튀었다가 날아가고, 시곗바늘은 멈췄다가 되돌아오고, 루나는 다가가 세 박자로 베어요.'],
   ['타격감', '맞은 적이 잠깐 하얘질 뿐, 맞는 소리나 밀림이 없었어요.', '맞은 적이 밀리고 번쩍여요. 큰 적이 쓰러질 때는 화면이 멈칫하고 파편과 피해 숫자가 튀어요.'],
   ['캐릭터', '공격 두 가지와 수치가 차이의 거의 전부였어요.', '캐릭터마다 고유 특성이 하나씩 있고, 필살기마다 컷인과 움직임이 달라요.'],
   ['음악', '여린 멜로디와 저음이 작은 소리로 이어졌어요.', '드럼·베이스·멜로디가 있는 곡이 스테이지와 보스마다 따로 나와요.']
@@ -199,7 +199,7 @@ async function buildCompare() {
     const w = byKey(state.cmpHero), stage = state.cmpStage; $('c-card-label').hidden = state.cmpScene !== 'card';
     for (const a of arenas) a.start({ hero: w.hero, weapon: w.weapon, power: state.power, scene: state.cmpScene, stage, card: state.cmpCard, mode: 'normal', gap: 380 });
     const card = SPELLS[stage][state.cmpCard];
-    $('c-old').textContent = state.cmpScene === 'card' ? OLD_DUNGEONS.length && oldPattern(stage, state.cmpCard) : ''; $('c-new').innerHTML = state.cmpScene === 'card' ? `<b>${esc(card.sign)} 「${esc(card.name)}」</b> ${esc(spellMotions[stage]?.[state.cmpCard])}` : '';
+    $('c-old').textContent = state.cmpScene === 'card' ? OLD_DUNGEONS.length && oldPattern(stage, state.cmpCard) : ''; $('c-new').innerHTML = state.cmpScene === 'card' ? `<b>${esc(card.name)}</b> ${esc(spellMotions[stage]?.[state.cmpCard])}` : '';
     if (sound) tune();
   };
   for (const [id, key, parse] of [['c-scene', 'cmpScene', String], ['c-stage', 'cmpStage', Number], ['c-card', 'cmpCard', Number], ['c-hero', 'cmpHero', String], ['c-speed', 'speed', Number]]) $(id).onchange = e => { state[key] = parse(e.target.value); if (id !== 'c-speed') start(); };
