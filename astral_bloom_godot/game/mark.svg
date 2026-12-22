@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+<radialGradient id="sky" cx=".5" cy=".42" r=".7"><stop stop-color="#1f6075"/><stop offset=".68" stop-color="#102444"/><stop offset="1" stop-color="#060d22"/></radialGradient>
+<linearGradient id="oro" x2=".53" y2="1"><stop stop-color="#fff7cc"/><stop offset=".54" stop-color="#ffdb92"/><stop offset="1" stop-color="#e88b52"/></linearGradient>
+</defs>
+<rect width="256" height="256" rx="55" fill="url(#sky)"/>
+<g fill="none" stroke="url(#oro)">
+<circle cx="128" cy="128" r="87" stroke-width="4"/>
+<circle cx="128" cy="128" r="78" stroke-width="1.9" stroke-dasharray="2 6"/>
+</g>
+<g transform="rotate(0 128 128)">
+<path fill="#8dede1" d="M128 112 Q99 66 66 66 Q66 99 112 128 L86 127 Q48 121 48 48 Q121 48 127 86 Z" />
+<path fill="url(#oro)" d="M128 15 L141 83 L165 91 L142 113 L128 128 L113 113 L91 91 L115 83 Z"/>
+<path fill="#fffae8" d="M40 26 L44 36 L54 40 L44 44 L40 54 L36 44 L26 40 L36 36 Z"/>
+</g>
+<g transform="rotate(90 128 128)">
+<path fill="#8dede1" d="M128 112 Q99 66 66 66 Q66 99 112 128 L86 127 Q48 121 48 48 Q121 48 127 86 Z" />
+<path fill="url(#oro)" d="M128 15 L141 83 L165 91 L142 113 L128 128 L113 113 L91 91 L115 83 Z"/>
+<path fill="#fffae8" d="M40 26 L44 36 L54 40 L44 44 L40 54 L36 44 L26 40 L36 36 Z"/>
+</g>
+<g transform="rotate(180 128 128)">
+<path fill="#8dede1" d="M128 112 Q99 66 66 66 Q66 99 112 128 L86 127 Q48 121 48 48 Q121 48 127 86 Z" />
+<path fill="url(#oro)" d="M128 15 L141 83 L165 91 L142 113 L128 128 L113 113 L91 91 L115 83 Z"/>
+<path fill="#fffae8" d="M40 26 L44 36 L54 40 L44 44 L40 54 L36 44 L26 40 L36 36 Z"/>
+</g>
+<g transform="rotate(270 128 128)">
+<path fill="#8dede1" d="M128 112 Q99 66 66 66 Q66 99 112 128 L86 127 Q48 121 48 48 Q121 48 127 86 Z" />
+<path fill="url(#oro)" d="M128 15 L141 83 L165 91 L142 113 L128 128 L113 113 L91 91 L115 83 Z"/>
+<path fill="#fffae8" d="M40 26 L44 36 L54 40 L44 44 L40 54 L36 44 L26 40 L36 36 Z"/>
+</g>
+<path fill="#0d203e" d="M128 63 Q132 121 193 128 Q132 135 128 193 Q124 135 63 128 Q124 121 128 63"/>
+<path fill="#fff7ce" d="M128 87 Q135 121 169 128 Q135 135 128 169 Q121 135 87 128 Q121 121 128 87"/>
+<path fill="#58d7d1" d="M128 115 L138 128 L128 141 L118 128Z"/>
+</svg>

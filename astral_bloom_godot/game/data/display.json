@@ -1,0 +1,410 @@
+{
+  "res://art/ancient-soul/0.png": [
+    "res://display/ancient-soul/0.res",
+    "b2e2f64368ac9a6f75bf2deb7f8c895c279cfc31d88cc2613807e418016d4aa1"
+  ],
+  "res://art/astea/0.png": [
+    "res://display/astea/0.res",
+    "f2778a77a6f43fba3f5a40a03350efcc2aa0d575ed45e9a34b339c28ac7872cd"
+  ],
+  "res://art/astral-relics/0.png": [
+    "res://display/astral-relics/0.res",
+    "43039ee7b473f947979991ee65708c4777f036701cea910d3a0ab33ed78857b6"
+  ],
+  "res://art/astral-relics/1.png": [
+    "res://display/astral-relics/1.res",
+    "252d967ca67a90cbe224ee503358e2768b2a42fa32d77ad222c51ac7ebf7082c"
+  ],
+  "res://art/astral-relics/2.png": [
+    "res://display/astral-relics/2.res",
+    "b49ca09d5d87b102d0a89076fdce1bf5bb45c8fdaedd9eb05b1bcddbd6336ecc"
+  ],
+  "res://art/astral-relics/3.png": [
+    "res://display/astral-relics/3.res",
+    "251ab2ef16c2861ea88d29ad0bc37d6ce5313910920b6838d97286e6ce4555e6"
+  ],
+  "res://art/astral-relics/4.png": [
+    "res://display/astral-relics/4.res",
+    "8cba9fe3f2b22477348fad83233a5eedaf5ec69e4f494dbdff1390c89f38a37b"
+  ],
+  "res://art/astral-relics/5.png": [
+    "res://display/astral-relics/5.res",
+    "f5bbfbb085f8ee2a997a79bc843f1a3da0ca0a3b566580588150d9bde878856d"
+  ],
+  "res://art/balance-relics/0.png": [
+    "res://display/balance-relics/0.res",
+    "17b00a09a26422d28e7b409b5afdac4267ac433f352b777c9631a568cade2f6d"
+  ],
+  "res://art/balance-relics/1.png": [
+    "res://display/balance-relics/1.res",
+    "45c151f6b7fdf2b391f9aa31ddcbb3b34a43213229c1ca707980b7069bff6656"
+  ],
+  "res://art/balance-relics/2.png": [
+    "res://display/balance-relics/2.res",
+    "1dde3efef95558ff853c6035fc92c31530b9f7217efff40086b37600742ab394"
+  ],
+  "res://art/balance-relics/3.png": [
+    "res://display/balance-relics/3.res",
+    "40eabb18051df991115989cd92da48a3ba6877b142d632989ab8832278890f83"
+  ],
+  "res://art/balance-relics/4.png": [
+    "res://display/balance-relics/4.res",
+    "852666983aea31c2372bd5d59b55f0c373d69f11b77bc0f75186924ac7a3e2be"
+  ],
+  "res://art/balance-relics/5.png": [
+    "res://display/balance-relics/5.res",
+    "48cdf441c6b5b8f39dd586d90d78795a9e0975ce4f2f72d22d04ad87280c4992"
+  ],
+  "res://art/behemoth/0.png": [
+    "res://display/behemoth/0.res",
+    "e9261d8362c32c8942744c334a6969a57bb6259658d53e5c609be5092b50f066"
+  ],
+  "res://art/bosses/0.png": [
+    "res://display/bosses/0.res",
+    "7ebe2e1423ed12db49579160d5f0caf3c973918914951fc34b5e3dfa15a93fea"
+  ],
+  "res://art/bosses/1.png": [
+    "res://display/bosses/1.res",
+    "bf097bdbc692170061af8623c20ac460a8ddda9904b045ca1dada31c6c4ceae2"
+  ],
+  "res://art/bosses/2.png": [
+    "res://display/bosses/2.res",
+    "6bee749cf504dba384a350023ef21b78dff59eb68ab9fa7588a1a87866d69d95"
+  ],
+  "res://art/bosses/3.png": [
+    "res://display/bosses/3.res",
+    "afce18b8d00320cdb3114a7f1aad330f74319b2fd2c3cbd85f325217e2615201"
+  ],
+  "res://art/celestial-relics/0.png": [
+    "res://display/celestial-relics/0.res",
+    "8631c3d7d47a891f8b19fe245b33e91929b46b081bc651804557da7d2575f37a"
+  ],
+  "res://art/celestial-relics/1.png": [
+    "res://display/celestial-relics/1.res",
+    "e192a92f624bca85bd7b1be1903a1fee4bff215f23174feed537dfbd5e13fbcc"
+  ],
+  "res://art/celestial-relics/2.png": [
+    "res://display/celestial-relics/2.res",
+    "2bd1e8c14bfb92c00280e68bc896af222dc5bdb0060ced048b9bf269059f6bdc"
+  ],
+  "res://art/celestial-relics/3.png": [
+    "res://display/celestial-relics/3.res",
+    "e353a3b57bebc4d7a5d1cd6835334dae6e350e1401cfc94dafc3260f32a4ed16"
+  ],
+  "res://art/companions/0.png": [
+    "res://display/companions/0.res",
+    "1d8b341a50769fc3bdd4c4cd87280e88e5afc1d515a7a638d7bec2a86edaa5b5"
+  ],
+  "res://art/companions/1.png": [
+    "res://display/companions/1.res",
+    "81b088fc027439ce5f4a483802eabf47b213182ea266bd2dbb2cd8bce3945250"
+  ],
+  "res://art/companions/2.png": [
+    "res://display/companions/2.res",
+    "d84fb997201b6c19cea98632208718b7f4935b43430864c7d6c7c606a59f8163"
+  ],
+  "res://art/companions/3.png": [
+    "res://display/companions/3.res",
+    "8dad49ffed185ed6d114e09965d2412009453a60afc56dfdb018e21f700188c0"
+  ],
+  "res://art/companions/dark-fairy.png": [
+    "res://display/companions/dark-fairy.res",
+    "88be03332f1305f944db1fcbe2807389c0cef4fe4b6448ce218e2eef127fc37e"
+  ],
+  "res://art/costume-tickets/0.png": [
+    "res://display/costume-tickets/0.res",
+    "6d4c7bc1a936ab6f929c150e6b6ad17733c8334b6b47fb15056c67bff12e2f35"
+  ],
+  "res://art/costume-tickets/1.png": [
+    "res://display/costume-tickets/1.res",
+    "d1f0ac962839ad677d09d80fa91529d56f66b5b1cb545e44ea32800a0e3ddf04"
+  ],
+  "res://art/costume-tickets/2.png": [
+    "res://display/costume-tickets/2.res",
+    "a5af33092f0710cb69fe665d1b3cb5f5a3855e771ebcc69815e4fa48094d2c1b"
+  ],
+  "res://art/costume-tickets/3.png": [
+    "res://display/costume-tickets/3.res",
+    "1f94661ae482f437c523b2afdc73b0c78463954587adec2be28b081b7eedb54a"
+  ],
+  "res://art/costumes/0.png": [
+    "res://display/costumes/0.res",
+    "a4d9a897d44df3282675ba1009681a65e39671b8bfa14a454fe8a5813dbb370a"
+  ],
+  "res://art/costumes/1.png": [
+    "res://display/costumes/1.res",
+    "a5354f3933c54fcba67d8c0b2b27940f14c772463779605d7bf588c2c4b43020"
+  ],
+  "res://art/costumes/10.png": [
+    "res://display/costumes/10.res",
+    "c897ab3a04fc2eb5358d048bccd1ef811a9407dc824cb2b6d20a8fd02df03efe"
+  ],
+  "res://art/costumes/11.png": [
+    "res://display/costumes/11.res",
+    "1a17655f117d9abd76c3a8daeec7c0aca232d2cdcca69ab72c20f687c62a954e"
+  ],
+  "res://art/costumes/2.png": [
+    "res://display/costumes/2.res",
+    "2a510bdc42c2697dbf7d5d126758e1f592bd5c2b3fa55ba534d1a3fdf4af8e30"
+  ],
+  "res://art/costumes/3.png": [
+    "res://display/costumes/3.res",
+    "289774972e53accf5903664394ad68804bf998ba554446fcff11085588af41c3"
+  ],
+  "res://art/costumes/4.png": [
+    "res://display/costumes/4.res",
+    "800a2c59063c3a3c478cae9878a78b08d17bcd3d787b9187b633d3316605c320"
+  ],
+  "res://art/costumes/5.png": [
+    "res://display/costumes/5.res",
+    "7bb595a66c195ba32906bbd6af2a2505ab1c0550ef903b06f50187257e454a10"
+  ],
+  "res://art/costumes/6.png": [
+    "res://display/costumes/6.res",
+    "8eda7793ae23acac221857ef0ce2552efccf0818e5c4a5c3b8b08905de97a65d"
+  ],
+  "res://art/costumes/7.png": [
+    "res://display/costumes/7.res",
+    "024ae037ec9b1c8c78a88887bfd1cedfe93a5e94e66d25913a203da8509e954c"
+  ],
+  "res://art/costumes/8.png": [
+    "res://display/costumes/8.res",
+    "bb27c19185b2f99aadb9b800668a9ecb1607dfc64c1f7c3b1166781af56dab44"
+  ],
+  "res://art/costumes/9.png": [
+    "res://display/costumes/9.res",
+    "46e093f63758da106d70dcfd00b219416767e51edc9fd992dea98e94b9003c9e"
+  ],
+  "res://art/enemies/0.png": [
+    "res://display/enemies/0.res",
+    "060ec8e394d4887671aa757d39791213ac2f7724e1aa0dd95f9c69c70afea88f"
+  ],
+  "res://art/enemies/1.png": [
+    "res://display/enemies/1.res",
+    "32eadf4ee5792314ff7d5e28e7de99237526a374c043c774722e7f445c1b4c79"
+  ],
+  "res://art/enemies/2.png": [
+    "res://display/enemies/2.res",
+    "75bc4a1c5286331c383ba51fda4038afeb2e14031f73c06e3eff329b23cc340d"
+  ],
+  "res://art/enemies/3.png": [
+    "res://display/enemies/3.res",
+    "947f7a84cd8027ec9ace2f508c22ce5a5963a6d248adf2c8ef124845d2727e78"
+  ],
+  "res://art/gold-dragon/0.png": [
+    "res://display/gold-dragon/0.res",
+    "ea6245fdc1eab52512a61694b6eaf2fff83ba0903269024d44b976ed38e5cc31"
+  ],
+  "res://art/harmonious/0.png": [
+    "res://display/harmonious/0.res",
+    "238fcc0e6c0a1a0c34bc8e506de983e8b9e4f00a494aef454159cd7f504ff6a8"
+  ],
+  "res://art/heroes/0.png": [
+    "res://display/heroes/0.res",
+    "51e8d88b534026ba34b324a02ef91538feafb397e771495897821189d41d5704"
+  ],
+  "res://art/heroes/1.png": [
+    "res://display/heroes/1.res",
+    "a5386d223caede77eb02622422c981e6cb381763d976413d71cf06c656920c65"
+  ],
+  "res://art/heroes/2.png": [
+    "res://display/heroes/2.res",
+    "8fcb19588875012e33191d96c4a0cbdea02c5a786e660858761c4f3f78b7e6c2"
+  ],
+  "res://art/heroes/3.png": [
+    "res://display/heroes/3.res",
+    "dbef5a7f923241e480f115908cddfe0466c532be2b280bccac24c93b8b86c3dd"
+  ],
+  "res://art/relics/0.png": [
+    "res://display/relics/0.res",
+    "91a4b2e9a5304ebd9d506b99de9b7c45f207e059023df8a05f0524bd3936f97b"
+  ],
+  "res://art/relics/1.png": [
+    "res://display/relics/1.res",
+    "8b86459f96f2500c737edb50585aba028dd6747cf49bba176e055d2b69dc10a6"
+  ],
+  "res://art/relics/10.png": [
+    "res://display/relics/10.res",
+    "943cf0285f6a1578b803060eb82da2467e204930e01c9b27a1da117b06495c8e"
+  ],
+  "res://art/relics/11.png": [
+    "res://display/relics/11.res",
+    "ea8a7252cb69598d31cd1a775bf6edece038c069eccb3e8aea699480a4331475"
+  ],
+  "res://art/relics/12.png": [
+    "res://display/relics/12.res",
+    "57de2db00dc9a47ccf8bc8d49f5b886e6aa474025c6c865db6fe11317f0c7b82"
+  ],
+  "res://art/relics/13.png": [
+    "res://display/relics/13.res",
+    "64dac956da79dd343edd2742e33850a7285482d13bef4e476ad3a8f13a6a07c8"
+  ],
+  "res://art/relics/14.png": [
+    "res://display/relics/14.res",
+    "37547821f616128b96d42771e16b623d0d29cf81dbe4070e111a30a8f01b1e49"
+  ],
+  "res://art/relics/2.png": [
+    "res://display/relics/2.res",
+    "f3bcd6cb6ebb74479c36af8902e410cbd292f835e6e1abbaf8c4cadaa95d80ee"
+  ],
+  "res://art/relics/3.png": [
+    "res://display/relics/3.res",
+    "b60a5b213a6f91350258e1cf01b3f428ea01015ae3b4cf062f647a6e87189f16"
+  ],
+  "res://art/relics/4.png": [
+    "res://display/relics/4.res",
+    "76bc43c32a9a1c9a0d93494e96f43ae677cfa99db3800e022c40b858a4eb3059"
+  ],
+  "res://art/relics/5.png": [
+    "res://display/relics/5.res",
+    "579aef13f02cb44d95558fd52c7e57a115b0ca4d1c7e4af509e512a13b4229f3"
+  ],
+  "res://art/relics/6.png": [
+    "res://display/relics/6.res",
+    "994c24b5a4f4679ac60d50eb02b70f84dcc6cd3016d6a42a4cb9df1a7dc66ddc"
+  ],
+  "res://art/relics/7.png": [
+    "res://display/relics/7.res",
+    "950bf0dd9dfa0e8a649db9316a8604524f3cd8ba9e2efcb477d76fdcd2155395"
+  ],
+  "res://art/relics/8.png": [
+    "res://display/relics/8.res",
+    "4ddc93f06579f08dcc1ee4e20c52efa0ef90ce6dd3990883b101ca6bdd1e8e51"
+  ],
+  "res://art/relics/9.png": [
+    "res://display/relics/9.res",
+    "40d3b36f57eaa5e120aea40ac39f41ca0f62377b3e6c70c15d6e992515cf112d"
+  ],
+  "res://art/secrets/0.png": [
+    "res://display/secrets/0.res",
+    "3de2905da7f5691f7939d9aaa3be4f216137b6da1ef8413e66ff7dad35fd81bf"
+  ],
+  "res://art/secrets/1.png": [
+    "res://display/secrets/1.res",
+    "34d069b1467b1ebbf543767cc5c2fd421d8cc67e0b9b2e85781e722799bebfd9"
+  ],
+  "res://art/secrets/2.png": [
+    "res://display/secrets/2.res",
+    "a310cfdf5d875da60c47379df3392ca77a955cfb94722de4e3564bfa383292ab"
+  ],
+  "res://art/secrets/3.png": [
+    "res://display/secrets/3.res",
+    "355ce448630df976b0843c5b05eaecb3c332d0bd0b7b1ac2bd3b2af5e8e2776b"
+  ],
+  "res://art/sentinels/0.png": [
+    "res://display/sentinels/0.res",
+    "251b728e48a2ad61b240420a50fcce8a2f758a5a45d99b48f9a77743f95ffa87"
+  ],
+  "res://art/sentinels/1.png": [
+    "res://display/sentinels/1.res",
+    "8f5ce704006b9866dd882015dab77559c4cc50fdcd72e67a83347de12ec7cf55"
+  ],
+  "res://art/sentinels/2.png": [
+    "res://display/sentinels/2.res",
+    "3f27e372247e36c9f95a34e7284cd73d8d4fa8b038b18b57f22d2f25c1bcb263"
+  ],
+  "res://art/sentinels/3.png": [
+    "res://display/sentinels/3.res",
+    "bd4db82557bb4115c4b3ec5337d19730621f5c8e77202aaa2020aad2b2549d08"
+  ],
+  "res://art/shield-relics/0.png": [
+    "res://display/shield-relics/0.res",
+    "c55da65f14072a78fd23a64052fd13ab1b2e4863c921e439287161f38f144d70"
+  ],
+  "res://art/shield-relics/1.png": [
+    "res://display/shield-relics/1.res",
+    "84b5c96b7244be971a1d4708f7e4a82edd7f537a8433c2ff9edf0131967de9aa"
+  ],
+  "res://art/shield-relics/10.png": [
+    "res://display/shield-relics/10.res",
+    "7902e0ba25a10bdc705d0dc22a4b116280ab1b491a8269c4a72aa5a4aa27baf8"
+  ],
+  "res://art/shield-relics/2.png": [
+    "res://display/shield-relics/2.res",
+    "4f155d5088a3a5973f7b50b5ade38caa948bf40fe7b5c8b23878f8129e97e079"
+  ],
+  "res://art/shield-relics/3.png": [
+    "res://display/shield-relics/3.res",
+    "d27d41a16bf62d3395399f9144731ee272e9d4035d36fe45e23a4ca24405fbd9"
+  ],
+  "res://art/shield-relics/4.png": [
+    "res://display/shield-relics/4.res",
+    "a1fa70ec95442202468b25787b38ddeccaba55b324b57f37a739c970c1eff8f1"
+  ],
+  "res://art/shield-relics/5.png": [
+    "res://display/shield-relics/5.res",
+    "37336fecc2559515d0bf3cf0aae56be45f9391553e252ea63896d17cb2876683"
+  ],
+  "res://art/shield-relics/6.png": [
+    "res://display/shield-relics/6.res",
+    "a9dba0b0a5e8ea95fca92e922989bfe693b5f3853e09f28bcce1444f216a0bf5"
+  ],
+  "res://art/shield-relics/7.png": [
+    "res://display/shield-relics/7.res",
+    "f81f0f34712ef52d9ab800b97ac461652df7bae7f165a93485598ad060e392bf"
+  ],
+  "res://art/shield-relics/8.png": [
+    "res://display/shield-relics/8.res",
+    "aa5b3d876e5e1ac1d9909b86e6450ac62ff3629c4ff4963f6e646cec41cae923"
+  ],
+  "res://art/shield-relics/9.png": [
+    "res://display/shield-relics/9.res",
+    "255fa31982a61b0b3086eb18bc1a29a99a37186e23b4a535b340d97ccd9ce710"
+  ],
+  "res://art/shop-items/0.png": [
+    "res://display/shop-items/0.res",
+    "3d17547f3d358064853e2f69f9f247223ecb1214de025475aba2c8d2a4e6fb3d"
+  ],
+  "res://art/shop-items/1.png": [
+    "res://display/shop-items/1.res",
+    "0b6aa8daabb31a800acab152b1dec19b17098cd8a385b81075298e92eaf761bf"
+  ],
+  "res://art/shop-items/2.png": [
+    "res://display/shop-items/2.res",
+    "92ee75085b4273b8ed97d47bed516d2ca443007676ab5f3afe47a05578324bdb"
+  ],
+  "res://art/tide-relics/0.png": [
+    "res://display/tide-relics/0.res",
+    "994511391bb67b56f0b8439723e356e155ac9ee58cb0958848e4928aebc8d8f5"
+  ],
+  "res://art/tide-relics/1.png": [
+    "res://display/tide-relics/1.res",
+    "9316e47d381797e5d73619f752fe1dfd3e8d3a920ce164a3c409ee8911b5fc1b"
+  ],
+  "res://art/tide-relics/2.png": [
+    "res://display/tide-relics/2.res",
+    "ad75f7d42f627db9e2b47de67f93ed7287af9df6e910d352f1a7f28f397d3500"
+  ],
+  "res://art/tide-relics/3.png": [
+    "res://display/tide-relics/3.res",
+    "ea291d1829ff461296654946b79fa4111a46749a736e4db4372f956d56600d75"
+  ],
+  "res://art/tide-relics/4.png": [
+    "res://display/tide-relics/4.res",
+    "e43a9522e4db79e802ad8972c5637e66e4afb7ce30570436cfc40cbf0e04d424"
+  ],
+  "res://art/tide-relics/5.png": [
+    "res://display/tide-relics/5.res",
+    "1fea326209e27712c8b1c1f82e415af104e054946b032b0f05f378e36a780382"
+  ],
+  "res://art/tides/0.png": [
+    "res://display/tides/0.res",
+    "3615ae302b6c84f0267bd5be50d42bff7e5955d6a5759960444d9d30af55a88e"
+  ],
+  "res://art/tides/1.png": [
+    "res://display/tides/1.res",
+    "983cb6373e4daadf4eb541a8c9fda40125531e4ad59d39674cb96e7f061213d0"
+  ],
+  "res://art/tides/2.png": [
+    "res://display/tides/2.res",
+    "51cc8ee3f6f5f53815720d5ad36f65bbf1ab563d263dd3602d66d3429c9f4c40"
+  ],
+  "res://art/tides/3.png": [
+    "res://display/tides/3.res",
+    "bf797b63d1615071303e165237fee89badd620bbc73473b2add3376c65b1d5ed"
+  ],
+  "res://art/time-ruler/0.png": [
+    "res://display/time-ruler/0.res",
+    "e8a52e960b418498a1239605bb03eb27847db3cc6323819b875f87b90f3f41a9"
+  ]
+}
