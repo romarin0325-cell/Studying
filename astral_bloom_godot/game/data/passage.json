@@ -1,0 +1,74 @@
+{
+  "0": {
+    "art": "res://view/passage/belfry.svg",
+    "sun": "b2d7ff",
+    "lean": -0.37,
+    "pace": 117
+  },
+  "1": {
+    "art": "res://view/passage/trellis.svg",
+    "sun": "ffc599",
+    "lean": 0.42,
+    "pace": 89
+  },
+  "2": {
+    "art": "res://view/passage/shackle.svg",
+    "sun": "bc92ff",
+    "lean": 0.2,
+    "pace": 107
+  },
+  "3": {
+    "art": "res://view/passage/branch.svg",
+    "sun": "b1ffcc",
+    "lean": -0.24,
+    "pace": 94
+  },
+  "4": {
+    "art": "res://view/passage/reef.svg",
+    "sun": "85fff5",
+    "lean": 0.18,
+    "pace": 76
+  },
+  "5": {
+    "art": "res://view/passage/crag.svg",
+    "sun": "ff784c",
+    "lean": -0.12,
+    "pace": 143
+  },
+  "6": {
+    "art": "res://view/passage/seraph.svg",
+    "sun": "fff3c1",
+    "lean": -0.4,
+    "pace": 126
+  },
+  "7": {
+    "art": "res://view/passage/sugar.svg",
+    "sun": "ffcca4",
+    "lean": -0.18,
+    "pace": 96
+  },
+  "8": {
+    "art": "res://view/passage/fang.svg",
+    "sun": "ffc677",
+    "lean": 0.3,
+    "pace": 146
+  },
+  "9": {
+    "art": "res://view/passage/geode.svg",
+    "sun": "96abff",
+    "lean": -0.34,
+    "pace": 90
+  },
+  "10": {
+    "art": "res://view/passage/seal.svg",
+    "sun": "c7f3a8",
+    "lean": 0.39,
+    "pace": 85
+  },
+  "11": {
+    "art": "res://view/passage/dial.svg",
+    "sun": "dacb94",
+    "lean": -0.24,
+    "pace": 110
+  }
+}

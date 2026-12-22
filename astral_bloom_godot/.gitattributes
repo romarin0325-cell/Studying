@@ -1,0 +1,5 @@
+# Preserve the verified project bytes on Windows and Unix checkouts.
+game/** -text
+README.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

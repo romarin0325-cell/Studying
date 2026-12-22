@@ -1,0 +1,106 @@
+{
+  "prism": [
+    0,
+    "8fe9ff",
+    "c79bff",
+    0.052,
+    850,
+    "prism"
+  ],
+  "rose": [
+    1,
+    "ff8fbc",
+    "ffd6e3",
+    -0.115,
+    1000,
+    "petals"
+  ],
+  "glass": [
+    0,
+    "d193fc",
+    "f98fbd",
+    0.034,
+    936,
+    "glass"
+  ],
+  "garden": [
+    1,
+    "ffc492",
+    "84ebbe",
+    0.092,
+    1030,
+    "petals"
+  ],
+  "sea": [
+    2,
+    "5fc7ff",
+    "71e6ce",
+    0.023,
+    1010,
+    "sea"
+  ],
+  "abyss": [
+    2,
+    "b98bff",
+    "6f82ff",
+    0.026,
+    1120,
+    "stars"
+  ],
+  "dawn": [
+    4,
+    "ffe8ab",
+    "ffc189",
+    0.032,
+    1132,
+    "horizon"
+  ],
+  "candy": [
+    1,
+    "ffb7ec",
+    "a4e7ff",
+    0.124,
+    1003,
+    "petals"
+  ],
+  "gold": [
+    4,
+    "ffd489",
+    "fee5b4",
+    0.042,
+    1000,
+    "stars"
+  ],
+  "ember": [
+    4,
+    "ff7943",
+    "ffeab1",
+    -0.038,
+    1120,
+    "embers"
+  ],
+  "earth": [
+    2,
+    "be984b",
+    "cdd592",
+    0.012,
+    1100,
+    "earth"
+  ],
+  "clock": [
+    3,
+    "9facf7",
+    "e4f7ff",
+    0.05,
+    775,
+    "time"
+  ],
+  "stars": [
+    2,
+    "9fc1ff",
+    "e2cfff",
+    0.018,
+    1140,
+    "stars"
+  ]
+}

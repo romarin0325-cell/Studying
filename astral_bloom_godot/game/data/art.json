@@ -1,0 +1,226 @@
+{
+  "heroes": [
+    "res://art/heroes/0.png",
+    "res://art/heroes/1.png",
+    "res://art/heroes/2.png",
+    "res://art/heroes/3.png",
+    "res://art/companions/0.png",
+    "res://art/companions/1.png",
+    "res://art/companions/2.png",
+    "res://art/secrets/0.png",
+    "res://art/secrets/1.png"
+  ],
+  "bosses": [
+    "res://art/bosses/0.png",
+    "res://art/bosses/1.png",
+    "res://art/bosses/2.png",
+    "res://art/tides/0.png",
+    "res://art/tides/1.png",
+    "res://art/bosses/3.png",
+    "res://art/astea/0.png",
+    "res://art/harmonious/0.png",
+    "res://art/gold-dragon/0.png",
+    "res://art/ancient-soul/0.png",
+    "res://art/behemoth/0.png",
+    "res://art/time-ruler/0.png"
+  ],
+  "enemies": [
+    "res://art/enemies/0.png",
+    "res://art/enemies/1.png",
+    "res://art/enemies/2.png",
+    "res://art/tides/2.png",
+    "res://art/tides/3.png",
+    "res://art/enemies/3.png",
+    "res://art/enemies/1.png"
+  ],
+  "worlds": [
+    "res://art/worlds/0.png",
+    "res://art/worlds/1.png",
+    "res://art/worlds/2.png",
+    "res://art/tide-worlds/0.png",
+    "res://art/tide-worlds/1.png",
+    "res://art/worlds/3.png",
+    "res://art/celestial-world/0.png",
+    "res://art/harmonious-world/0.png",
+    "res://art/gold-dragon-world/0.png",
+    "res://art/ancient-soul-world/0.png",
+    "res://art/behemoth-world/0.png",
+    "res://art/time-ruler-world/0.png"
+  ],
+  "companions": [
+    "res://art/companions/0.png",
+    "res://art/companions/1.png",
+    "res://art/companions/2.png",
+    "res://art/companions/3.png"
+  ],
+  "secrets": [
+    "res://art/secrets/0.png",
+    "res://art/secrets/1.png",
+    "res://art/secrets/2.png",
+    "res://art/secrets/3.png"
+  ],
+  "sentinels": [
+    "res://art/sentinels/0.png",
+    "res://art/sentinels/1.png",
+    "res://art/sentinels/2.png",
+    "res://art/tides/2.png",
+    "res://art/tides/3.png",
+    "res://art/sentinels/3.png",
+    "res://art/sentinels/1.png"
+  ],
+  "relics": [
+    "res://art/relics/0.png",
+    "res://art/relics/1.png",
+    "res://art/relics/2.png",
+    "res://art/relics/3.png",
+    "res://art/relics/4.png",
+    "res://art/relics/5.png",
+    "res://art/relics/6.png",
+    "res://art/relics/7.png",
+    "res://art/relics/8.png",
+    "res://art/relics/9.png",
+    "res://art/relics/10.png",
+    "res://art/relics/11.png",
+    "res://art/relics/12.png",
+    "res://art/relics/13.png",
+    "res://art/relics/14.png",
+    "res://art/shield-relics/10.png",
+    "res://art/tide-relics/0.png",
+    "res://art/tide-relics/1.png",
+    "res://art/tide-relics/2.png",
+    "res://art/tide-relics/3.png",
+    "res://art/tide-relics/4.png",
+    "res://art/tide-relics/5.png",
+    "res://art/shield-relics/0.png",
+    "res://art/shield-relics/1.png",
+    "res://art/shield-relics/2.png",
+    "res://art/shield-relics/3.png",
+    "res://art/shield-relics/4.png",
+    "res://art/shield-relics/5.png",
+    "res://art/shield-relics/6.png",
+    "res://art/shield-relics/7.png",
+    "res://art/shield-relics/8.png",
+    "res://art/shield-relics/9.png",
+    "res://art/celestial-relics/0.png",
+    "res://art/celestial-relics/1.png",
+    "res://art/celestial-relics/2.png",
+    "res://art/celestial-relics/3.png",
+    "res://art/balance-relics/0.png",
+    "res://art/balance-relics/1.png",
+    "res://art/balance-relics/2.png",
+    "res://art/balance-relics/3.png",
+    "res://art/balance-relics/4.png",
+    "res://art/balance-relics/5.png",
+    "res://art/astral-relics/0.png",
+    "res://art/astral-relics/1.png",
+    "res://art/astral-relics/2.png",
+    "res://art/astral-relics/3.png",
+    "res://art/astral-relics/4.png",
+    "res://art/astral-relics/5.png"
+  ],
+  "baseRelics": [
+    "res://art/relics/0.png",
+    "res://art/relics/1.png",
+    "res://art/relics/2.png",
+    "res://art/relics/3.png",
+    "res://art/relics/4.png",
+    "res://art/relics/5.png",
+    "res://art/relics/6.png",
+    "res://art/relics/7.png",
+    "res://art/relics/8.png",
+    "res://art/relics/9.png",
+    "res://art/relics/10.png",
+    "res://art/relics/11.png",
+    "res://art/relics/12.png",
+    "res://art/relics/13.png",
+    "res://art/relics/14.png",
+    "res://art/relics/15.png"
+  ],
+  "shopItems": [
+    "res://art/shop-items/0.png",
+    "res://art/shop-items/1.png",
+    "res://art/shop-items/2.png"
+  ],
+  "costumes": [
+    "res://art/costumes/0.png",
+    "res://art/costumes/1.png",
+    "res://art/costumes/2.png",
+    "res://art/costumes/3.png",
+    "res://art/costumes/4.png",
+    "res://art/costumes/5.png",
+    "res://art/costumes/6.png",
+    "res://art/costumes/7.png",
+    "res://art/costumes/8.png",
+    "res://art/costumes/9.png",
+    "res://art/costumes/10.png",
+    "res://art/costumes/11.png"
+  ],
+  "costumeTickets": [
+    "res://art/costume-tickets/0.png",
+    "res://art/costume-tickets/1.png",
+    "res://art/costume-tickets/2.png",
+    "res://art/costume-tickets/3.png"
+  ],
+  "tides": [
+    "res://art/tides/0.png",
+    "res://art/tides/1.png",
+    "res://art/tides/2.png",
+    "res://art/tides/3.png"
+  ],
+  "bloomFx": [
+    "res://art/bloom-fx/0.png",
+    "res://art/bloom-fx/1.png",
+    "res://art/bloom-fx/2.png",
+    "res://art/bloom-fx/3.png"
+  ],
+  "astea": [
+    "res://art/astea/0.png"
+  ],
+  "dark": "res://art/secrets/2.png",
+  "sigil": "res://art/secrets/3.png",
+  "darkFairy": "res://art/companions/dark-fairy.png",
+  "holyFlame": "res://art/holy-flame/0.png",
+  "wardrobeFx": "res://art/wardrobe-veil/0.png",
+  "combatFx": [
+    "res://art/combat-fx/0.png",
+    "res://art/combat-fx/1.png",
+    "res://art/combat-fx/2.png",
+    "res://art/combat-fx/3.png"
+  ],
+  "spellFx": [
+    "res://art/spell-fx/0.png",
+    "res://art/spell-fx/1.png",
+    "res://art/spell-fx/2.png",
+    "res://art/spell-fx/3.png"
+  ],
+  "spellBackdrops": [
+    "res://art/spell-backdrops/0.png",
+    "res://art/spell-backdrops/1.png",
+    "res://art/spell-backdrops/2.png",
+    "res://art/spell-backdrops/3.png"
+  ],
+  "lunaFx": [
+    "res://art/luna-fx/0.png",
+    "res://art/luna-fx/1.png",
+    "res://art/luna-fx/2.png",
+    "res://art/luna-fx/3.png"
+  ],
+  "heroFx": [
+    "res://art/hero-fx/0.png",
+    "res://art/hero-fx/1.png",
+    "res://art/hero-fx/2.png",
+    "res://art/hero-fx/3.png"
+  ],
+  "nightFx": [
+    "res://art/night-fx/0.png",
+    "res://art/night-fx/1.png",
+    "res://art/night-fx/2.png",
+    "res://art/night-fx/3.png"
+  ],
+  "dreamFx": [
+    "res://art/dream-fx/0.png",
+    "res://art/dream-fx/1.png",
+    "res://art/dream-fx/2.png",
+    "res://art/dream-fx/3.png"
+  ]
+}

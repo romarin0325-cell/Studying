@@ -1,0 +1,40 @@
+; Astral Bloom | Native
+config_version=5
+
+[application]
+config/name="Astral Bloom"
+config/icon="res://mark.svg"
+boot_splash/show_image=true
+boot_splash/image="res://compass.png"
+boot_splash/bg_color=Color(0.031373,0.062745,0.137255,1)
+boot_splash/fullsize=true
+boot_splash/use_filter=true
+config/version="1.0"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/auto_accept_quit=false
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=768
+window/size/window_width_override=1280
+window/size/window_height_override=768
+window/stretch/mode="disabled"
+window/handheld/orientation=1
+window/vsync/vsync_mode=1
+
+[rendering]
+limits/opengl/max_renderable_lights.android=1
+limits/opengl/max_lights_per_object.android=1
+limits/opengl/max_decals.android=1
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.021,0.041,0.084,1)
+
+[input_devices]
+pointing/emulate_mouse_from_touch=false
+pointing/emulate_touch_from_mouse=false
+
+[debug]
+gdscript/warnings/enable=false
