@@ -1,0 +1,3587 @@
+{
+  "edition": "53f13be8b5272ac2a67e0fbbafbddd622a9e20bf / defense_public",
+  "records": [
+    {
+      "key": "unit-gold_dragon",
+      "source": "defense/docs/art/gold-dragon-20261029/sd/gold_dragon.png",
+      "originalSHA256": "dfc6eff672c67173c852e3d56e35f5fe096e129c3774928b6499fa65714a1b7e",
+      "asset": "art/cast/gold_dragon.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "dfc6eff672c67173c852e3d56e35f5fe096e129c3774928b6499fa65714a1b7e"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/gold_dragon.webp",
+        "bytes": 90054,
+        "sha256": "7c5b931ac19ec284f39d4986ed890d7ba80672adaecfe3ca9145c60a77d4a51d",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.281695405386048
+    },
+    {
+      "key": "unit-demon_king",
+      "source": "defense_public/assets/cast-v2/demon_king.png",
+      "originalSHA256": "a119bb6b13ced91bf94bf78673a2e44b24b3f63197a0ee07a7f715e0622420ca",
+      "asset": "art/cast/demon_king.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "a119bb6b13ced91bf94bf78673a2e44b24b3f63197a0ee07a7f715e0622420ca"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/demon_king.webp",
+        "bytes": 72144,
+        "sha256": "b74a2508f584e0231a15e321a736c7b9b6be887a0a0456d6c3756e834b355553",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.2853994579638397
+    },
+    {
+      "key": "unit-miracle_larva",
+      "source": "defense_public/assets/cast-v2/miracle_larva.png",
+      "originalSHA256": "36ba8433aa28c2fa41b73a40478bb8fd938cd11c985630a6c07ac63e2618c150",
+      "asset": "art/cast/miracle_larva.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "36ba8433aa28c2fa41b73a40478bb8fd938cd11c985630a6c07ac63e2618c150"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/miracle_larva.webp",
+        "bytes": 68706,
+        "sha256": "3017501da2de9fa14c5d692e1b0cbfff96b93dc37431465c4ee7aa7ee820ec65",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.421566897320392
+    },
+    {
+      "key": "unit-miracle_cocoon",
+      "source": "defense_public/assets/cast-v2/miracle_cocoon.png",
+      "originalSHA256": "e00c31f4d7d2aafc793a3ca1f361ef942f42882c32e5f85d3f57f20fb173a570",
+      "asset": "art/cast/miracle_cocoon.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "e00c31f4d7d2aafc793a3ca1f361ef942f42882c32e5f85d3f57f20fb173a570"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/miracle_cocoon.webp",
+        "bytes": 88400,
+        "sha256": "22c1816ce30edeae237f9f50f9e61a398aebe1015c8fa2bbf46c4799f29af3cb",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.522759783770761
+    },
+    {
+      "key": "unit-miracle_wing",
+      "source": "defense_public/assets/cast-v2/miracle_wing.png",
+      "originalSHA256": "c2a685223d43592c1648b347aabf2ee376f2f9e282aaaaac42cddd3a9ab5109e",
+      "asset": "art/cast/miracle_wing.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "c2a685223d43592c1648b347aabf2ee376f2f9e282aaaaac42cddd3a9ab5109e"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/miracle_wing.webp",
+        "bytes": 81608,
+        "sha256": "80f12ae4431dc4fddff52f7540c8d36ead71cdc27f207cca2290516b98b45cca",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.334480025270134
+    },
+    {
+      "key": "unit-abyss_wing",
+      "source": "defense_public/assets/cast-v2/abyss_wing.png",
+      "originalSHA256": "7b2ac937c08989721cbd3149d2ce58d1fd78edcb462afceee0af157878805162",
+      "asset": "art/cast/abyss_wing.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "7b2ac937c08989721cbd3149d2ce58d1fd78edcb462afceee0af157878805162"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/abyss_wing.webp",
+        "bytes": 82580,
+        "sha256": "1ac0bf266e837b92a65b07aef67fff6ea289717dec55d2b09b96950019bf2ba9",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 4.098374066749105
+    },
+    {
+      "key": "gold-breath",
+      "source": "defense/docs/art/gold-dragon-20261029/vfx/generation.png",
+      "originalSHA256": "aafc70725c4e8e45995cd99ea0a2a9c6d6ecb922a1c9ee8f0e8a802059e6c45d",
+      "asset": "art/vfx/gold-breath.webp",
+      "installed": {
+        "width": 1536,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "27e115a3e001489607126e61188f696740ed405e5c86d16abb7c07cb73b93047"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/gold-breath.webp",
+        "bytes": 509144,
+        "sha256": "9f545b6a1fc7f137c75fc9de80b7dff1cf385414141eac60c72bea88204f5a11",
+        "metadata": {
+          "width": 1536,
+          "height": 1024,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "priorSource": "defense_public/./assets/merge/gold-breath.webp",
+      "priorSHA256": "aeb0480954dd19eb2ad8770f7472a92763a389526613dde0ef8d99574ebccb3a",
+      "mode": "PNG without q95 final encoding. Original 20px gutters, lossless RGBA WebP"
+    },
+    {
+      "key": "effects-sol-sweet",
+      "source": "defense_public/assets/merge/effects-sol-sweet.webp",
+      "originalSHA256": "b12c695409fbac3439cbb3ea126618bb6d4db4373a9480b404a25d6a61830054",
+      "archived": "Opaque Sol effect sprites, replaced in pass 15 by effects-companion-sweet; kept as the approved source."
+    },
+    {
+      "key": "effects-sol-twilight",
+      "source": "defense_public/assets/merge/effects-sol-twilight.webp",
+      "originalSHA256": "3dc2127b0b13d714b05bb3946e7c126a305bbce6f4059f0fba84cf6a3d90f461",
+      "archived": "Opaque Sol effect sprites, replaced in pass 15 by effects-companion-twilight; kept as the approved source."
+    },
+    {
+      "key": "effects-companion-sweet",
+      "source": "defense_public/assets/merge/effects-companion-sweet.webp",
+      "originalSHA256": "8c994c86550e4f1b0f02113d447ec205e1e5d8b7c11edfc40d5a7cfe00cb67db",
+      "asset": "art/vfx/effects-companion-sweet.webp",
+      "installed": {
+        "width": 1024,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "8c994c86550e4f1b0f02113d447ec205e1e5d8b7c11edfc40d5a7cfe00cb67db"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects-companion-sweet.webp",
+        "bytes": 301972,
+        "sha256": "f4f2a60236ddf97a493bf74f6c86ad037171729b7b5ea0cdc6f56b975dc81779",
+        "metadata": {
+          "width": 1024,
+          "height": 512,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "effects-companion-twilight",
+      "source": "defense_public/assets/merge/effects-companion-twilight.webp",
+      "originalSHA256": "82b8ed9b08ab332e90679aad86fe4b23a08cc6fb1a9b7154b96425ca1f3a5e3b",
+      "asset": "art/vfx/effects-companion-twilight.webp",
+      "installed": {
+        "width": 1024,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "82b8ed9b08ab332e90679aad86fe4b23a08cc6fb1a9b7154b96425ca1f3a5e3b"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects-companion-twilight.webp",
+        "bytes": 254214,
+        "sha256": "46682d85c74ce35573da2817ec89469efa42ae4448567ec19b0156cceae4f79c",
+        "metadata": {
+          "width": 1024,
+          "height": 512,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "ultimates-extra-a",
+      "source": "defense_public/assets/merge/ultimates-extra-a.webp",
+      "originalSHA256": "09989e11e29fb07202f3e3256f1c164b0bc6124ee672a64f0c99ad2f0e24e58e",
+      "asset": "art/vfx/ultimates-extra-a.webp",
+      "installed": {
+        "width": 1024,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "09989e11e29fb07202f3e3256f1c164b0bc6124ee672a64f0c99ad2f0e24e58e"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/ultimates-extra-a.webp",
+        "bytes": 394112,
+        "sha256": "4406ba71a9c689b5ec1232d1e9be097bd35dadcbdb73ff2c4ea770b5e71b3570",
+        "metadata": {
+          "width": 1024,
+          "height": 512,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "ultimates-extra-b",
+      "source": "defense_public/assets/merge/ultimates-extra-b.webp",
+      "originalSHA256": "b211393672c5a73f47c7e0b4b22b3054e99db9492a3c7e34d6c3ceb1995fe9fa",
+      "asset": "art/vfx/ultimates-extra-b.webp",
+      "installed": {
+        "width": 768,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "b211393672c5a73f47c7e0b4b22b3054e99db9492a3c7e34d6c3ceb1995fe9fa"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/ultimates-extra-b.webp",
+        "bytes": 316800,
+        "sha256": "017142b1444c2b93e923c9f8cb56141bb5f3edd55b8ba738ed1cee535ae7380f",
+        "metadata": {
+          "width": 768,
+          "height": 512,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "unit-zeke",
+      "source": "defense_public/assets/cast-v2/zeke-shoulder.png",
+      "originalSHA256": "0bf9ea60600851e4b78fddb097c15ea9b0b8bf71b29689502cac2f40c48c8ea9",
+      "asset": "art/cast/zeke.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "0bf9ea60600851e4b78fddb097c15ea9b0b8bf71b29689502cac2f40c48c8ea9"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/zeke-shoulder.webp",
+        "bytes": 108172,
+        "sha256": "6fb9abbf86c5748cf4060fdde0c8fcd8a9fdef6848ec9ef97d3ac7f79403d86d",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 4.124287180107889
+    },
+    {
+      "key": "unit-rumi",
+      "source": "defense_public/assets/cast-v2/rumi.png",
+      "originalSHA256": "efcb04b1cf12642059b7e85d9aa94500978be0cc390cda8d4c26ed19e84c9420",
+      "asset": "art/cast/rumi.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "efcb04b1cf12642059b7e85d9aa94500978be0cc390cda8d4c26ed19e84c9420"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/rumi.webp",
+        "bytes": 75392,
+        "sha256": "9dc96f350695a00e683670e1892accf9a98617de3409618464d0aee1204781dd",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.4458064117054956
+    },
+    {
+      "key": "unit-luna",
+      "source": "defense_public/assets/cast-selected-20261108/luna.png",
+      "originalSHA256": "9989d6ceaf278f454498b63b3529d50beb4ff2e262e5980f92a5176c4f7c35bd",
+      "asset": "art/cast/luna.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "9989d6ceaf278f454498b63b3529d50beb4ff2e262e5980f92a5176c4f7c35bd"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-selected-20261108/luna.webp",
+        "bytes": 67264,
+        "sha256": "46c8705fc9e6c4ecd53d2be463edc474e099500ff7b07e6d52225ea97ef773f5",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 0
+    },
+    {
+      "key": "unit-cinderella",
+      "source": "defense_public/assets/cast-v2/cinderella.png",
+      "originalSHA256": "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2",
+      "asset": "art/cast/cinderella.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/cinderella.webp",
+        "bytes": 91954,
+        "sha256": "2f56e42eacd74fbecc10084b0288b248124851d50ecba7f42ff3bc3af566f8d2",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.249388447905746
+    },
+    {
+      "key": "unit-snow_rabbit",
+      "source": "defense_public/assets/cast-v2/snow_rabbit.png",
+      "originalSHA256": "47df83cc095f80f489fc35cf63f625c4fc4685d54a4ba92788fd7d8a6bd28f95",
+      "asset": "art/cast/snow_rabbit.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "47df83cc095f80f489fc35cf63f625c4fc4685d54a4ba92788fd7d8a6bd28f95"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/snow_rabbit.webp",
+        "bytes": 58190,
+        "sha256": "ea433e7cd71a69318d0da615fafbe6c7a10f2d8cdcaa67ac2d2f98735f1d703a",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.5921404758411706
+    },
+    {
+      "key": "unit-avalanche_maid",
+      "source": "defense_public/assets/cast-v2/avalanche_maid.png",
+      "originalSHA256": "566312d69b85bf577a38c95ff803c9ab40b9c645f500c5e15d3510fe2b3776ff",
+      "asset": "art/cast/avalanche_maid.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "566312d69b85bf577a38c95ff803c9ab40b9c645f500c5e15d3510fe2b3776ff"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/avalanche_maid.webp",
+        "bytes": 92574,
+        "sha256": "6b0d5d2b4fcfea2f2f844a7d3672bbe78a903dbf892e26c2820d8e754ba6a40e",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.8944218332782037
+    },
+    {
+      "key": "unit-night_rabbit",
+      "source": "defense_public/assets/cast-v2/night_rabbit.png",
+      "originalSHA256": "ce19100514b4efb6f676b70e956d9a04761c1b4141a5a4e14c30d17deaeb64ac",
+      "asset": "art/cast/night_rabbit.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "ce19100514b4efb6f676b70e956d9a04761c1b4141a5a4e14c30d17deaeb64ac"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/night_rabbit.webp",
+        "bytes": 61004,
+        "sha256": "3e62c0dd4213571a2cbeb99c6f5758d68d43e5481360da70425eda64ec8971da",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.1440238718988556
+    },
+    {
+      "key": "unit-guardian",
+      "source": "defense_public/assets/cast-v2/guardian.png",
+      "originalSHA256": "fe7076c42d6ddd58cca90967fa477e8194e7e797701ebdef5d9afc318562555d",
+      "asset": "art/cast/guardian.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "fe7076c42d6ddd58cca90967fa477e8194e7e797701ebdef5d9afc318562555d"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/guardian.webp",
+        "bytes": 76952,
+        "sha256": "ae478af38c2995bb55638b728c5d27359e7745b17f719ffb2b5d29b88e05c25d",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.9828641571530157
+    },
+    {
+      "key": "unit-storm_sage",
+      "source": "defense_public/assets/cast-v2/storm_sage.png",
+      "originalSHA256": "4e1ff51e98dc88c9b8dfc6880a4ae78864e48038a3facd22ddb453dc3e071422",
+      "asset": "art/cast/storm_sage.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "4e1ff51e98dc88c9b8dfc6880a4ae78864e48038a3facd22ddb453dc3e071422"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/storm_sage.webp",
+        "bytes": 73530,
+        "sha256": "a2aec6207865010b895e5d950366d0633894e88c1c0b79dc67f95816fc8c7199",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.6981805094805646
+    },
+    {
+      "key": "unit-lightning_sage",
+      "source": "defense_public/assets/cast-turnaround-20261120/lightning_sage.png",
+      "originalSHA256": "65694e129790428f246a1f4979a7c02dce4cc696d8b6a3e5001dbb1fafd8bee8",
+      "asset": "art/cast/lightning_sage.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "65694e129790428f246a1f4979a7c02dce4cc696d8b6a3e5001dbb1fafd8bee8"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-turnaround-20261120/lightning_sage.webp",
+        "bytes": 182412,
+        "sha256": "db9f0e94c824eb02e62b3243033208d1c0b221848b8070a3bea6eed3828ec616",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.95061838798816
+    },
+    {
+      "key": "unit-red_dragon",
+      "source": "defense_public/assets/cast-selected-20261108/red_dragon.png",
+      "originalSHA256": "6c55bc6d2a4733e27514f6176b36d7e22fdbd04f33e6197c37459f20898c47b8",
+      "asset": "art/cast/red_dragon.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "6c55bc6d2a4733e27514f6176b36d7e22fdbd04f33e6197c37459f20898c47b8"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-selected-20261108/red_dragon.webp",
+        "bytes": 100964,
+        "sha256": "aff7cf3cacca6fb21cde1fa2d7daebdd0cab4802332f0c462161301d02951bdd",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 0
+    },
+    {
+      "key": "unit-flame_sage",
+      "source": "defense_public/assets/cast-v2/flame_sage.png",
+      "originalSHA256": "78637d67593a768beb9f1274b935629396841dd2dcc3c912382a84c0712cfc1d",
+      "asset": "art/cast/flame_sage.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "78637d67593a768beb9f1274b935629396841dd2dcc3c912382a84c0712cfc1d"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/flame_sage.webp",
+        "bytes": 78614,
+        "sha256": "203f5aa0be1b60f958b5425cafa67bf853330a5e94b6c4ba1b7a9c202a71e6cd",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.9173734097379893
+    },
+    {
+      "key": "unit-mushroom_king",
+      "source": "defense_public/assets/cast-v2/mushroom_king.png",
+      "originalSHA256": "5639f57e010a671480e09a92e66aefc3d4ce613eea5315f9bb01c313a6383253",
+      "asset": "art/cast/mushroom_king.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "5639f57e010a671480e09a92e66aefc3d4ce613eea5315f9bb01c313a6383253"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/mushroom_king.webp",
+        "bytes": 73282,
+        "sha256": "712f0eec2f45c268183f1ec5062b61eef21458fc70d703b44330eec7e4f94dff",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.1754308732556464
+    },
+    {
+      "key": "unit-great_detective",
+      "source": "defense_public/assets/cast-v2/great_detective.png",
+      "originalSHA256": "1f072df8db4df147f9ebcb3dc31e7a5fc79cfdd1406dd8e750e0bcda7ab5dc15",
+      "asset": "art/cast/great_detective.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "1f072df8db4df147f9ebcb3dc31e7a5fc79cfdd1406dd8e750e0bcda7ab5dc15"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/great_detective.webp",
+        "bytes": 63326,
+        "sha256": "49430d9b0bf8c63ded2441117a54051ff80658a1c13da5ec330fd37db39462b4",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.512332221062185
+    },
+    {
+      "key": "unit-siren",
+      "source": "defense_public/assets/cast-selected-20261108/siren.png",
+      "originalSHA256": "71975199d648cd346cfaece5da837ef28a9ccf5f80074dcbccc59f38f102f2db",
+      "asset": "art/cast/siren.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "71975199d648cd346cfaece5da837ef28a9ccf5f80074dcbccc59f38f102f2db"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-selected-20261108/siren.webp",
+        "bytes": 71280,
+        "sha256": "06dc07a7c2004fe4a381a79ef07e5018769200b59ec8ef559ca810724152e619",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 0
+    },
+    {
+      "key": "unit-phantom",
+      "source": "defense_public/assets/cast-turnaround-20261120/phantom.png",
+      "originalSHA256": "9eae3bf6da53b86d96ccd4e98a1a75a2c428e388e0f3b26d5925c5fffc89a9dd",
+      "asset": "art/cast/phantom.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "9eae3bf6da53b86d96ccd4e98a1a75a2c428e388e0f3b26d5925c5fffc89a9dd"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-turnaround-20261120/phantom.webp",
+        "bytes": 144896,
+        "sha256": "787708892948c96449697dc8795a307e4b5e81db5fbb6231a0d62af215a7d326",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.4031344652435807
+    },
+    {
+      "key": "unit-queen",
+      "source": "defense_public/assets/cast-v2/queen.png",
+      "originalSHA256": "5119f493a79b37566b67af0ec855f0106e8d9b49cad8a573b467a22bdb4aca46",
+      "asset": "art/cast/queen.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "5119f493a79b37566b67af0ec855f0106e8d9b49cad8a573b467a22bdb4aca46"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/queen.webp",
+        "bytes": 92524,
+        "sha256": "4004d49d9d945e8282c2470a7c290b4389b388d8ecfabc758f0c9b008be3d3d2",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.491415743540923
+    },
+    {
+      "key": "unit-galaxy_whale",
+      "source": "defense_public/assets/cast-v2/galaxy_whale.png",
+      "originalSHA256": "044d4d765f6555ba7560fe34692ec0768f54939ac03b6bd956b7b1bf1b27b701",
+      "asset": "art/cast/galaxy_whale.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "044d4d765f6555ba7560fe34692ec0768f54939ac03b6bd956b7b1bf1b27b701"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/galaxy_whale.webp",
+        "bytes": 83500,
+        "sha256": "86c31c5be2ecaa5c2ef574cd5b7da38eb764bc8f30c2713c4b9772a572dbf3cb",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.7679656418211454
+    },
+    {
+      "key": "unit-silver_rabbit",
+      "source": "defense_public/assets/cast-v2/silver_rabbit.png",
+      "originalSHA256": "5e63b73f8c01b69564620efed33699f192bd83d3f252d0831e8a55e5cb418837",
+      "asset": "art/cast/silver_rabbit.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "5e63b73f8c01b69564620efed33699f192bd83d3f252d0831e8a55e5cb418837"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/silver_rabbit.webp",
+        "bytes": 63210,
+        "sha256": "24322c22e11672391d3deecf5fcda279aa236cbc08287b408857a061a0f4bf1a",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.5964559293780365
+    },
+    {
+      "key": "unit-ancient_dragon",
+      "source": "defense_public/assets/cast-v2/ancient_dragon.png",
+      "originalSHA256": "2c72691d1f4fde3d65ef624fb34d8dc120282fa71f59ea751cfec6f42eb9d781",
+      "asset": "art/cast/ancient_dragon.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "2c72691d1f4fde3d65ef624fb34d8dc120282fa71f59ea751cfec6f42eb9d781"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/ancient_dragon.webp",
+        "bytes": 84216,
+        "sha256": "2058ce87350473aca012adc79c2b51a6ac9c74bd3a959f781cf623f33dfadff0",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.694633430647919
+    },
+    {
+      "key": "unit-time_ruler",
+      "source": "defense_public/assets/cast-v2/time_ruler.png",
+      "originalSHA256": "4e8e3c3f7f1f630385cc098c0811c03fe502215795ce58405b5de175fa01579c",
+      "asset": "art/cast/time_ruler.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "4e8e3c3f7f1f630385cc098c0811c03fe502215795ce58405b5de175fa01579c"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/time_ruler.webp",
+        "bytes": 79036,
+        "sha256": "62ecba151b107b1310769c8c0d8f5813c94e8061d7182cc144101eb19a72355e",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 1.8391175519317244
+    },
+    {
+      "key": "unit-doom",
+      "source": "defense_public/assets/cast-selected-20261108/doom.png",
+      "originalSHA256": "bd487025d518e156d2ae3fac4a080e2fb56c5bc0320da1894801c79c10934fe5",
+      "asset": "art/cast/doom.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "bd487025d518e156d2ae3fac4a080e2fb56c5bc0320da1894801c79c10934fe5"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-selected-20261108/doom.webp",
+        "bytes": 55976,
+        "sha256": "3b0505f8e8e08cf544e9cb858775dfaf86fb05de6d025767c9928931de01f6e2",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 0
+    },
+    {
+      "key": "unit-santa",
+      "source": "defense_public/assets/cast-v2/santa.png",
+      "originalSHA256": "d7108d2192ad897eff0046bfb0e867156f4295177dcafa66160fcaf9a8c61bea",
+      "asset": "art/cast/santa.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "d7108d2192ad897eff0046bfb0e867156f4295177dcafa66160fcaf9a8c61bea"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/santa.webp",
+        "bytes": 73292,
+        "sha256": "9f0c8419508ba0ffdcf0189644eecd3c839decc717ef60ead4bec8974364ecb6",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.867661518482445
+    },
+    {
+      "key": "unit-jasmine",
+      "source": "defense_public/assets/cast-v2/jasmine.png",
+      "originalSHA256": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0",
+      "asset": "art/cast/jasmine.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/jasmine.webp",
+        "bytes": 91286,
+        "sha256": "ac9b3a1f8d8f53dd1a76b8259f5860f0a4c3e0a051a4d349086c04b1733c2add",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.9978050439436736
+    },
+    {
+      "key": "unit-star_boy",
+      "source": "defense_public/assets/cast-v2/star_boy.png",
+      "originalSHA256": "484cc16ca5cc65c4f54db462411d89b1a4374fda3625b2366df82346fa3b115a",
+      "asset": "art/cast/star_boy.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "484cc16ca5cc65c4f54db462411d89b1a4374fda3625b2366df82346fa3b115a"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/star_boy.webp",
+        "bytes": 71286,
+        "sha256": "a39e687f2b33ea3f7a0ddef6b32452c2438c483157614ce7b7de21cbdadac29c",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 4.588967706731485
+    },
+    {
+      "key": "unit-time_magician",
+      "source": "defense_public/assets/cast-turnaround-20261120/time_magician.png",
+      "originalSHA256": "497d5c23d1562209842d0573f51485dabcf559606253cdbf7031efb463a663a1",
+      "asset": "art/cast/time_magician.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "497d5c23d1562209842d0573f51485dabcf559606253cdbf7031efb463a663a1"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-turnaround-20261120/time_magician.webp",
+        "bytes": 194366,
+        "sha256": "b78d281aea0902efd8ffaf61e917d4363ed406f8dffb00af006992b61901edec",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.8596564814344063
+    },
+    {
+      "key": "unit-cherry_prince",
+      "source": "defense_public/assets/cast-selected-20261108/cherry_prince-A-corrected-20261204.png",
+      "originalSHA256": "eeebc0856088727a2cfe8134e146f38a33f5e89cd20357927da41e3f6e4a86b9",
+      "asset": "art/cast/cherry_prince.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "eeebc0856088727a2cfe8134e146f38a33f5e89cd20357927da41e3f6e4a86b9"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-selected-20261108/cherry_prince-A-corrected-20261204.webp",
+        "bytes": 60676,
+        "sha256": "2115574c67c33a568e4b44a82aa954df631d6e76f2f311ce948d96d5e9fef006",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 0
+    },
+    {
+      "key": "unit-frost_witch",
+      "source": "defense_public/assets/cast-v2/frost_witch.png",
+      "originalSHA256": "94d170ffeda2c6bf2d168771278d77cdf9d15d9a94a91022de0dcb2fa8deabf8",
+      "asset": "art/cast/frost_witch.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "94d170ffeda2c6bf2d168771278d77cdf9d15d9a94a91022de0dcb2fa8deabf8"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/frost_witch.webp",
+        "bytes": 84012,
+        "sha256": "3af14457cb4bb7557346f1d50e16abff62f381a42474417533628b89ee1c7a17",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.3703713201667136
+    },
+    {
+      "key": "unit-harmonious",
+      "source": "defense_public/assets/cast-v2/harmonious.png",
+      "originalSHA256": "0b29f34ec4224dc0464fdafcbfdcfdcb93398877892fa74f97e2290ac87360a6",
+      "asset": "art/cast/harmonious.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "0b29f34ec4224dc0464fdafcbfdcfdcb93398877892fa74f97e2290ac87360a6"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/harmonious.webp",
+        "bytes": 100756,
+        "sha256": "55a0918c5b037b1c11118c4c166db09209a5ab040b99ab4b28988f3ebab18ac8",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 4.3022525130317115
+    },
+    {
+      "key": "unit-aurora",
+      "source": "defense_public/assets/cast-v2/aurora.png",
+      "originalSHA256": "4c9471e73172626b3549628a82413aca67db2ffc898c679aa8e10e169c5e7f8c",
+      "asset": "art/cast/aurora.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "4c9471e73172626b3549628a82413aca67db2ffc898c679aa8e10e169c5e7f8c"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/aurora.webp",
+        "bytes": 87448,
+        "sha256": "94d52832f6c37fe30377b5e6bd0674503676026dacf9cd87b31ae06bbed7b4bc",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.0599436073362702
+    },
+    {
+      "key": "unit-behemoth",
+      "source": "defense_public/assets/cast-v2/behemoth.png",
+      "originalSHA256": "884bb310a1194114179c14af2619840887c3eb75bd7ec2ce10cee59f022a7baa",
+      "asset": "art/cast/behemoth.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "884bb310a1194114179c14af2619840887c3eb75bd7ec2ce10cee59f022a7baa"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/behemoth.webp",
+        "bytes": 82558,
+        "sha256": "6a32497d381e69cf15e59c2f68317c8b1838803d2a10865a2f4320ed5e9cfd7f",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.3395110636060803
+    },
+    {
+      "key": "unit-underdog",
+      "source": "defense_public/assets/cast-v2/underdog.png",
+      "originalSHA256": "3dbe8276c48d34d6d8c5a11c3952082ac3f274306e7b0151a2b440004881b117",
+      "asset": "art/cast/underdog.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "3dbe8276c48d34d6d8c5a11c3952082ac3f274306e7b0151a2b440004881b117"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/underdog.webp",
+        "bytes": 61922,
+        "sha256": "edfe01a6fe7af7bcca67223f054ebfc3980d60177492aa42988aa1a24d7296cd",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.0536877667418287
+    },
+    {
+      "key": "unit-toffee_apple",
+      "source": "defense_public/assets/cast-v2/toffee-apple-lean.png",
+      "originalSHA256": "99dcd643135744929683ea2d3ec65be9297c069ecd0293147622134af774f6dd",
+      "asset": "art/cast/toffee_apple.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "99dcd643135744929683ea2d3ec65be9297c069ecd0293147622134af774f6dd"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/toffee-apple-lean.webp",
+        "bytes": 76520,
+        "sha256": "0f56bb45c7835b83935164f87f43845c5a73647e445cdc5e0319228ed10c20b7",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 4.084571386968926
+    },
+    {
+      "key": "unit-joker",
+      "source": "defense_public/assets/cast-v2/joker.png",
+      "originalSHA256": "08cbf5ed35ec73bd7a9a1380360870ffc58b68faf8cbe9fe4b3bbe66edf1c779",
+      "asset": "art/cast/joker.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "08cbf5ed35ec73bd7a9a1380360870ffc58b68faf8cbe9fe4b3bbe66edf1c779"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/joker.webp",
+        "bytes": 96572,
+        "sha256": "18b6bfead7113ad7026077cff8c688fb1d323f1606a06f571140a23491a1125e",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.3021218259125082
+    },
+    {
+      "key": "unit-sunflower",
+      "source": "defense_public/assets/cast-v2/sunflower.png",
+      "originalSHA256": "b05ca114b97ebabe0a777ed6049c89400b681b701cd81f79129555e3336ca8a8",
+      "asset": "art/cast/sunflower.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "b05ca114b97ebabe0a777ed6049c89400b681b701cd81f79129555e3336ca8a8"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/sunflower.webp",
+        "bytes": 63958,
+        "sha256": "0f402ca6e95ad05601dfc947e910ff57f8ae4cf29ab17c083cfc339b5a7317ea",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.772334817465459
+    },
+    {
+      "key": "unit-antropy",
+      "source": "defense_public/assets/cast-v2/antropy.png",
+      "originalSHA256": "84bb740689d5698475a70cf357cbd646e3ebde9af05b0d29b65a51ef8101751a",
+      "asset": "art/cast/antropy.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "84bb740689d5698475a70cf357cbd646e3ebde9af05b0d29b65a51ef8101751a"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/antropy.webp",
+        "bytes": 73718,
+        "sha256": "302009877c0654654286f8a937dc075a08454616a60637ca81e17014d0eeddbd",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.3904665162899783
+    },
+    {
+      "key": "unit-cure_master",
+      "source": "defense_public/assets/cast-v2/cure_master.png",
+      "originalSHA256": "9895b3bda44407146e23e12fd2020953c4d56e0fa460e7af32e27961a9c0b370",
+      "asset": "art/cast/cure_master.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "9895b3bda44407146e23e12fd2020953c4d56e0fa460e7af32e27961a9c0b370"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/cure_master.webp",
+        "bytes": 84394,
+        "sha256": "e1f5d27033e7e1c2667400ed5299e928753735f6f634616b8711c1c7f10fe80a",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 3.3060993426653518
+    },
+    {
+      "key": "unit-ash",
+      "source": "defense_public/assets/cast-v2/ash.png",
+      "originalSHA256": "0b7b4e2eb7f26458786b33e3692510d21d4330e74a746cd050fd678c33ac7499",
+      "asset": "art/cast/ash.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "0b7b4e2eb7f26458786b33e3692510d21d4330e74a746cd050fd678c33ac7499"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/ash.webp",
+        "bytes": 85224,
+        "sha256": "b701501dd525f53ae6e4bc597a2885a8470741f9165d007ce202e33bd793e686",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.743170065230595
+    },
+    {
+      "key": "unit-venom",
+      "source": "defense_public/assets/cast-v2/venom.png",
+      "originalSHA256": "1874c815ceba1eab42abb61c92cdb92eb78686adf73827045c8e612005e34319",
+      "asset": "art/cast/venom.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "1874c815ceba1eab42abb61c92cdb92eb78686adf73827045c8e612005e34319"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/venom.webp",
+        "bytes": 106200,
+        "sha256": "3eb84935434a3b96650129ec097d9794585ffe30b9760ccafcd41cdd4ba4b23a",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.946882115040687
+    },
+    {
+      "key": "garden",
+      "source": "defense_public/assets/merge/garden.webp",
+      "originalSHA256": "2cf5196e183d4029562fe58ed52e53fe77df54983fb7d5be32ecf399a549546c",
+      "asset": "art/world/garden.webp",
+      "installed": {
+        "width": 1100,
+        "height": 1100,
+        "hasAlpha": false,
+        "sha256": "2cf5196e183d4029562fe58ed52e53fe77df54983fb7d5be32ecf399a549546c"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/garden.webp",
+        "bytes": 223138,
+        "sha256": "9e51b6088d13865f1c0e7fa85f4932b1db830d75734b460dac6f4760857fb893",
+        "metadata": {
+          "width": 1100,
+          "height": 1100,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "summon-altar",
+      "source": "defense_public/assets/merge/summon-altar.webp",
+      "originalSHA256": "b8923879377378b2391eb683c4280e0102f49cb5d42f53c973049df0105c5c93",
+      "asset": "art/world/summon-altar.webp",
+      "installed": {
+        "width": 720,
+        "height": 1290,
+        "hasAlpha": false,
+        "sha256": "b8923879377378b2391eb683c4280e0102f49cb5d42f53c973049df0105c5c93"
+      },
+      "web": {
+        "path": "./assets/merge/summon-altar.webp",
+        "bytes": 115026,
+        "sha256": "b8923879377378b2391eb683c4280e0102f49cb5d42f53c973049df0105c5c93",
+        "metadata": {
+          "width": 720,
+          "height": 1290,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "event-oath",
+      "source": "defense/docs/art/event-key-visuals/exec-8ca4b6d8-96d6-48b1-aacd-0aaac28be766.png",
+      "originalSHA256": "26e7533b2c280e35f55e6084282c72066b6c1beb13ed89ad0dd70c4427802bf9",
+      "asset": "art/world/event-oath.webp",
+      "installed": {
+        "width": 1983,
+        "height": 793,
+        "hasAlpha": false,
+        "sha256": "6dbb229982d9eff8c8044b80c15f0776fa19ec32c78565a2f1dda6b1ec451816"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/event-oath.webp",
+        "bytes": 42972,
+        "sha256": "9ee49cdaab3bd686f4789336269dde4b2090e1043f172eeb40f8a03fca27710f",
+        "metadata": {
+          "width": 1050,
+          "height": 420,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      },
+      "priorSource": "defense_public/./assets/merge/event-oath.webp",
+      "priorSHA256": "6eda51fef76df4bf73520a147dfe7805b1280bfe124e92a4e3c6ab995e8feb5f",
+      "mode": "PNG, lossless RGB WebP"
+    },
+    {
+      "key": "event-twin",
+      "source": "defense/docs/art/event-key-visuals/exec-39b0ec9c-6cad-473a-90a1-b8d8c173e732.png",
+      "originalSHA256": "a49ab01bb86cc5a2651728d2306c6c6a64c7724b5b18ae769e04eccb28a73e4a",
+      "asset": "art/world/event-twin.webp",
+      "installed": {
+        "width": 1983,
+        "height": 793,
+        "hasAlpha": false,
+        "sha256": "648199eac186639cea5d7935fdebb94ff774af6e6991a979e9387a5820f1c432"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/event-twin.webp",
+        "bytes": 41170,
+        "sha256": "1a963b3b4bdc95066fb780293e7f10f3c0a6359d398f8e2c8fa91d15ee1f8991",
+        "metadata": {
+          "width": 1050,
+          "height": 420,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      },
+      "priorSource": "defense_public/./assets/merge/event-twin.webp",
+      "priorSHA256": "a96ede20d7bf57675204b7e9382cb4d781e3d210b89a3318d53b27d33044c349",
+      "mode": "PNG, lossless RGB WebP"
+    },
+    {
+      "key": "greenhouse",
+      "source": "defense_public/assets/merge/greenhouse.webp",
+      "originalSHA256": "15176cc961a0935db67a9afbe75ecaef7339d3cbb1f190ac266a0220dabedcbc",
+      "asset": "art/world/greenhouse.webp",
+      "installed": {
+        "width": 720,
+        "height": 1290,
+        "hasAlpha": false,
+        "sha256": "15176cc961a0935db67a9afbe75ecaef7339d3cbb1f190ac266a0220dabedcbc"
+      },
+      "web": {
+        "path": "./assets/merge/greenhouse.webp",
+        "bytes": 103268,
+        "sha256": "15176cc961a0935db67a9afbe75ecaef7339d3cbb1f190ac266a0220dabedcbc",
+        "metadata": {
+          "width": 720,
+          "height": 1290,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "greenhouse-beds",
+      "source": "defense_public/assets/merge/greenhouse-beds.webp",
+      "originalSHA256": "708d2dc9e9c2c4928ed87cbe557580c8b0e008d0db412f1a2ab3c58a5be41ef5",
+      "asset": "art/world/greenhouse-beds.webp",
+      "installed": {
+        "width": 768,
+        "height": 576,
+        "hasAlpha": false,
+        "sha256": "708d2dc9e9c2c4928ed87cbe557580c8b0e008d0db412f1a2ab3c58a5be41ef5"
+      },
+      "web": {
+        "path": "./assets/merge/greenhouse-beds.webp",
+        "bytes": 93768,
+        "sha256": "708d2dc9e9c2c4928ed87cbe557580c8b0e008d0db412f1a2ab3c58a5be41ef5",
+        "metadata": {
+          "width": 768,
+          "height": 576,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "greenhouse-dawn",
+      "source": "defense_public/assets/merge/greenhouse-dawn.webp",
+      "originalSHA256": "95a817eacd276c220d749ed561a019f474c8c66e0d7451eca98962b779edc369",
+      "asset": "art/world/greenhouse-dawn.webp",
+      "installed": {
+        "width": 720,
+        "height": 1290,
+        "hasAlpha": false,
+        "sha256": "95a817eacd276c220d749ed561a019f474c8c66e0d7451eca98962b779edc369"
+      },
+      "web": {
+        "path": "./assets/merge/greenhouse-dawn.webp",
+        "bytes": 101146,
+        "sha256": "95a817eacd276c220d749ed561a019f474c8c66e0d7451eca98962b779edc369",
+        "metadata": {
+          "width": 720,
+          "height": 1290,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "greenhouse-beds-dawn",
+      "source": "defense_public/assets/merge/greenhouse-beds-dawn.webp",
+      "originalSHA256": "2885c94a3246a61cd979f6ae612a3ac96e51ac2f2e81b5a30d8c70442e206775",
+      "asset": "art/world/greenhouse-beds-dawn.webp",
+      "installed": {
+        "width": 768,
+        "height": 576,
+        "hasAlpha": false,
+        "sha256": "2885c94a3246a61cd979f6ae612a3ac96e51ac2f2e81b5a30d8c70442e206775"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/greenhouse-beds-dawn.webp",
+        "bytes": 77412,
+        "sha256": "aee2fff75262fb797074e7eeefe6880ed99af847afa4d334959afeac91c6a06c",
+        "metadata": {
+          "width": 768,
+          "height": 576,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "gifts",
+      "source": "defense_public/assets/merge/gifts.webp",
+      "originalSHA256": "c0a3e57c8aa7f7a8a0d97e1dbea448839091a875740aa924ffbce241ffeeafaf",
+      "asset": "art/items/gifts.webp",
+      "installed": {
+        "width": 768,
+        "height": 256,
+        "hasAlpha": true,
+        "sha256": "c0a3e57c8aa7f7a8a0d97e1dbea448839091a875740aa924ffbce241ffeeafaf"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/gifts.webp",
+        "bytes": 44254,
+        "sha256": "0b132c494522109159ce46e1055c7ef40b83710ac9357df5e70fd8c18f064f5b",
+        "metadata": {
+          "width": 768,
+          "height": 256,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "fx-emblems",
+      "source": "defense_public/assets/merge/fx-emblems.webp",
+      "originalSHA256": "d9ec70d8fb8a555051177b657ed93762e403013e8cea71eb1d2d484d33536450",
+      "asset": "art/vfx/fx-emblems.webp",
+      "installed": {
+        "width": 1536,
+        "height": 512,
+        "hasAlpha": false,
+        "sha256": "d9ec70d8fb8a555051177b657ed93762e403013e8cea71eb1d2d484d33536450"
+      },
+      "web": {
+        "path": "./assets/merge/fx-emblems.webp",
+        "bytes": 124798,
+        "sha256": "d9ec70d8fb8a555051177b657ed93762e403013e8cea71eb1d2d484d33536450",
+        "metadata": {
+          "width": 1536,
+          "height": 512,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "bosses",
+      "source": "defense_public/assets/moonlit/realm-bosses.webp",
+      "originalSHA256": "d26e27ba3ca5092766316523c151bbedcb68e0c07304b0d6aeadc71fd7ade085",
+      "asset": "art/items/bosses.webp",
+      "installed": {
+        "width": 1536,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "d26e27ba3ca5092766316523c151bbedcb68e0c07304b0d6aeadc71fd7ade085"
+      },
+      "web": {
+        "path": "./assets/optimized/moonlit/realm-bosses.webp",
+        "bytes": 334480,
+        "sha256": "061b81490fd042e3526f56268cc6e2865082ed4cda8d702ff88a44e08ef8b2b1",
+        "metadata": {
+          "width": 1536,
+          "height": 1024,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "creatures",
+      "source": "defense_public/assets/moonlit/creatures.webp",
+      "originalSHA256": "15a07ee511f0a16ec75b7cef56b6c9fc55468c0d62c0327afc3f117394480490",
+      "asset": "art/items/creatures.webp",
+      "installed": {
+        "width": 1408,
+        "height": 1408,
+        "hasAlpha": true,
+        "sha256": "6c90a229cd6b2f95c0ee5d28825b1a4203dbc831438482777b8e7354db60be94"
+      },
+      "web": {
+        "path": "./assets/optimized/moonlit/creatures.webp",
+        "bytes": 323632,
+        "sha256": "f362e177fcbca5d004857defaa4ee660ea5d445a3b78b5920ccfda0b1c3fedb5",
+        "metadata": {
+          "width": 1254,
+          "height": 1254,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "preCompression": {
+        "file": "defense/assets/moonlit/creatures.png",
+        "commit": "13fe78af",
+        "blob": "bdc48d4df1e6a2f63b6df8efe581810661f9c94d",
+        "sha256": "e82bf71f8c4fc41338f52d029660febd4b91ab3c9c5bcd584a64905e22a9697c"
+      },
+      "recipe": "See audit/moonlit.json and Toolkit/recovery/creatures.cjs"
+    },
+    {
+      "key": "relics",
+      "source": "defense_public/assets/merge/relics.webp",
+      "originalSHA256": "7b6f7738062e5185843b82f56bd435df49b32b84c7efde10ab1fcc9049fa0120",
+      "archived": "GPT-default relic icons, replaced 2026-11-18 by relics-v2 (restyle to the cast art); kept as the approved source."
+    },
+    {
+      "key": "blessings",
+      "source": "defense_public/assets/merge/blessings.webp",
+      "originalSHA256": "8b06bb14d3b00896c374e3af44baa5c27474408c52f8d23f0c753af91c233b30",
+      "asset": "art/items/blessings.webp",
+      "installed": {
+        "width": 1536,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "8b06bb14d3b00896c374e3af44baa5c27474408c52f8d23f0c753af91c233b30"
+      },
+      "web": null
+    },
+    {
+      "key": "effects",
+      "source": "defense_public/assets/merge/effects.webp",
+      "originalSHA256": "4153276d72d2ce2edf37bb7b913f7353a87f3c17e852f7bd4e839d13648a583b",
+      "asset": "art/vfx/effects.webp",
+      "installed": {
+        "width": 1792,
+        "height": 768,
+        "hasAlpha": false,
+        "sha256": "4153276d72d2ce2edf37bb7b913f7353a87f3c17e852f7bd4e839d13648a583b"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects.webp",
+        "bytes": 132388,
+        "sha256": "8deba3e6d3aa8609c2a5c68679bdeb2e082f7470ee1e0a6cbe31a7b0435f9b34",
+        "metadata": {
+          "width": 1792,
+          "height": 768,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "unit-trauma",
+      "source": "defense_public/assets/cast-v2/trauma.png",
+      "originalSHA256": "9a1733cec33449bd856c17f4f7635b0edc471d8ab633cd4e1a92930084ff2714",
+      "asset": "art/cast/trauma.png",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "9a1733cec33449bd856c17f4f7635b0edc471d8ab633cd4e1a92930084ff2714"
+      },
+      "web": {
+        "path": "./assets/optimized/cast-v2/trauma.webp",
+        "bytes": 90440,
+        "sha256": "30175add41d044d63d9b85a49513f68a9a7e34683ddc04a849f799bbdec03a04",
+        "metadata": {
+          "width": 640,
+          "height": 640,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "alphaMismatch": 0,
+      "meanVisibleRGBvsSelectedWebP": 2.7110458339161654
+    },
+    {
+      "key": "effects-expansion",
+      "source": "defense_public/assets/merge/effects-expansion.webp",
+      "originalSHA256": "b752df529b96655a1bdb3df7c413394a5cf1a7f6359e17dd3d1a32bbe88f12b0",
+      "asset": "art/vfx/effects-expansion.webp",
+      "installed": {
+        "width": 1024,
+        "height": 768,
+        "hasAlpha": false,
+        "sha256": "b752df529b96655a1bdb3df7c413394a5cf1a7f6359e17dd3d1a32bbe88f12b0"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects-expansion.webp",
+        "bytes": 86088,
+        "sha256": "384204d42bb6c22bcd84f5b67930ec37acbe5ff2d10ce7f5fd7337806ece30e5",
+        "metadata": {
+          "width": 1024,
+          "height": 768,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "finishers",
+      "source": "defense_public/assets/merge/finishers.webp",
+      "originalSHA256": "9bacb4119fd38a8787e1bd088125ec655153bb8faea6617a92192d8c66a49d1b",
+      "asset": "art/vfx/finishers.webp",
+      "installed": {
+        "width": 1024,
+        "height": 768,
+        "hasAlpha": false,
+        "sha256": "9bacb4119fd38a8787e1bd088125ec655153bb8faea6617a92192d8c66a49d1b"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/finishers.webp",
+        "bytes": 99820,
+        "sha256": "b0a83d008677fb83de584d89841d8f10ccb800949bc3b448c816502b18d44803",
+        "metadata": {
+          "width": 1024,
+          "height": 768,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "relics-expansion",
+      "source": "defense_public/assets/merge/relics-expansion.webp",
+      "originalSHA256": "29bf885159d4f6a89f12154213911d20436a862b7fc9dc21f02d7dddbaf15c46",
+      "archived": "GPT-default relic icons, replaced 2026-11-18 by relics-v2 (restyle to the cast art); kept as the approved source."
+    },
+    {
+      "key": "bosses-expansion",
+      "source": "defense_public/assets/merge/bosses-expansion.webp",
+      "originalSHA256": "562a35ce80ba7f59a55b0d7a312b74edeb035d17c09ca3ac76188bb221e3f3ae",
+      "asset": "art/items/bosses-expansion.webp",
+      "installed": {
+        "width": 1536,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "562a35ce80ba7f59a55b0d7a312b74edeb035d17c09ca3ac76188bb221e3f3ae"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/bosses-expansion.webp",
+        "bytes": 173736,
+        "sha256": "13157f3685de819e68458e3bb02b43d282a3e2d70ca625e65aaabfdd1f0c1367",
+        "metadata": {
+          "width": 1536,
+          "height": 512,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "realms-expansion",
+      "source": "defense_public/assets/merge/realms-expansion.webp",
+      "originalSHA256": "5f7e4e9d4d7816f37e8ab62dd4f58f77d987c9ea7cbcb4b762f7e71e2a7bfd64",
+      "asset": "art/world/realms-expansion.webp",
+      "installed": {
+        "width": 3072,
+        "height": 1024,
+        "hasAlpha": false,
+        "sha256": "5b58d5b524d448a632916b7c3c897b0264c8ff782b8a85b5b25c64a9c6c1fbd0"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/realms-expansion.webp",
+        "bytes": 180808,
+        "sha256": "9d8e264d4021c458bb3ac7c26f276502054c45b56d6bb4373f1444976c7e1839",
+        "metadata": {
+          "width": 1536,
+          "height": 512,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      },
+      "mode": "Real-ESRGAN x4plus, ensemble of eight orientations, Lanczos reduction and source-guided detail projection. Isolated the central cell boundaries. No larger master identified.",
+      "estimateSHA256": "f6f8b67bd26f9bd95dbd45a5849cd011daf7d3a12dcdae43646e81812376922f",
+      "recipe": "Toolkit/recovery/terraces.cjs"
+    },
+    {
+      "key": "effects-trio",
+      "source": "defense_public/assets/merge/effects-trio.webp",
+      "originalSHA256": "66e9b71290e5326bf7b1f26990ed744da49975a926b5e67867ffd7aaa19dda17",
+      "asset": "art/vfx/effects-trio.webp",
+      "installed": {
+        "width": 768,
+        "height": 512,
+        "hasAlpha": false,
+        "sha256": "66e9b71290e5326bf7b1f26990ed744da49975a926b5e67867ffd7aaa19dda17"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects-trio.webp",
+        "bytes": 32088,
+        "sha256": "695d3ddeb7f4eb6595639338afce95653ba7209f7b587df39d2ac6c4ff7cff55",
+        "metadata": {
+          "width": 768,
+          "height": 512,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "effects-behemoth",
+      "source": "defense_public/assets/merge/effects-behemoth.webp",
+      "originalSHA256": "9757a945334ba05b54066bb188c58867b41221938bd88ecc4d1ba17e69f83f18",
+      "asset": "art/vfx/effects-behemoth.webp",
+      "installed": {
+        "width": 768,
+        "height": 256,
+        "hasAlpha": true,
+        "sha256": "9757a945334ba05b54066bb188c58867b41221938bd88ecc4d1ba17e69f83f18"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects-behemoth.webp",
+        "bytes": 100910,
+        "sha256": "ef6e2bf75eede66b306521afcbde85c4fd83a886a904db229da84ddaae350105",
+        "metadata": {
+          "width": 768,
+          "height": 256,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "effects-applebomb",
+      "source": "defense_public/assets/merge/effects-applebomb.webp",
+      "originalSHA256": "858287defd5620900aeb643ecd6d3db6d0a494c82a778115948a9c453110bad3",
+      "asset": "art/vfx/effects-applebomb.webp",
+      "installed": {
+        "width": 1024,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "858287defd5620900aeb643ecd6d3db6d0a494c82a778115948a9c453110bad3"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects-applebomb.webp",
+        "bytes": 117764,
+        "sha256": "7feab9b07c98947f01d5c490ca90a3ed983135902eeff1d4cba4d1e017fc62c7",
+        "metadata": {
+          "width": 1024,
+          "height": 512,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "effects-bigshow",
+      "source": "defense_public/assets/merge/effects-bigshow.webp",
+      "originalSHA256": "5bbadd4cca6df529575941727736e2bb9a4161a1a6c1d04e2b74fbbfb3a25f01",
+      "asset": "art/vfx/effects-bigshow.webp",
+      "installed": {
+        "width": 1024,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "5bbadd4cca6df529575941727736e2bb9a4161a1a6c1d04e2b74fbbfb3a25f01"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects-bigshow.webp",
+        "bytes": 140090,
+        "sha256": "e162962be2d29ef5d05219c643bae9d2e1da553764a7b283136b3fbd9648430a",
+        "metadata": {
+          "width": 1024,
+          "height": 512,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "ultimates",
+      "source": "defense_public/assets/merge/ultimates.webp",
+      "originalSHA256": "3e8f54fd40b53dec39d3fd16207452f4a9afcb52c9d9022005679a6f1f672cc7",
+      "asset": "art/vfx/ultimates.webp",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "3e8f54fd40b53dec39d3fd16207452f4a9afcb52c9d9022005679a6f1f672cc7"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/ultimates.webp",
+        "bytes": 662954,
+        "sha256": "da7b0534f9cde40b966bbab6e33388da6abfcedc79aa633b52c87f115e0daa6b",
+        "metadata": {
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "ancient-cross",
+      "source": "defense_public/assets/merge/ancient-cross.webp",
+      "originalSHA256": "3ade30167b6bf2ab88ebc7f07a2a0b4e22cd03ed9e2e9e194d1e130fee101239",
+      "asset": "art/vfx/ancient-cross.webp",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "3ade30167b6bf2ab88ebc7f07a2a0b4e22cd03ed9e2e9e194d1e130fee101239"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/ancient-cross.webp",
+        "bytes": 108670,
+        "sha256": "d141d4bb729b32ea7f7c2727919b2ffe7a96e3777854f2ef9b29a9271fc6fa81",
+        "metadata": {
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "zeke-cone",
+      "source": "defense_public/assets/merge/zeke-cone.webp",
+      "originalSHA256": "d40f2030646e9030f06e9dcb16d893bf9914a2a7bf17c1fe36216b4f6d82c7c0",
+      "asset": "art/vfx/zeke-cone.webp",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "d40f2030646e9030f06e9dcb16d893bf9914a2a7bf17c1fe36216b4f6d82c7c0"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/zeke-cone.webp",
+        "bytes": 180804,
+        "sha256": "15cdfb83715dbb91e8e08a420f7e1d7b5d145743c0b725cb67e0265f7f5b4397",
+        "metadata": {
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "zeke-slash",
+      "source": "defense_public/assets/merge/zeke-slash.webp",
+      "originalSHA256": "8304ec5a32aae89a03f7fa8893c5dac6dbe09a103935da1a73af555a3774b348",
+      "archived": "Zeke cleave slash, replaced in pass 18 by zeke-spin when his attack became a circle; kept as the approved source."
+    },
+    {
+      "key": "zeke-spin",
+      "source": "defense/docs/art/pass18-fx-20261026/gpt-zeke-spin.png",
+      "originalSHA256": "23eb3ef8b897fd184a11de4aa4582a284b98fa0c0b76eb138c214c0f590c9746",
+      "asset": "art/vfx/zeke-spin.webp",
+      "installed": {
+        "width": 1536,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "3d7cf99c33586adf35ffa0c917907565c76696862096227186e1a2fd3fc1b792"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/zeke-spin.webp",
+        "bytes": 210722,
+        "sha256": "3e7316345d8ad1c6cf145a0e15497e9e4f5fcede3eee9ef1fb2693c1052c3e70",
+        "metadata": {
+          "width": 1152,
+          "height": 384,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "priorSource": "defense_public/./assets/merge/zeke-spin.webp",
+      "priorSHA256": "34dc0802b014e056f18cd8a3dc8ef28f4e4a098bf8c8ba52c7d726c598eb5b9a",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP"
+    },
+    {
+      "key": "effects-demon-miracle",
+      "source": "defense_public/assets/merge/effects-demon-miracle.webp",
+      "originalSHA256": "8d504c6d702d95761aa53f72f8fe9dfcf30727ce85d0a3baa704aedc544634d0",
+      "asset": "art/vfx/effects-demon-miracle.webp",
+      "installed": {
+        "width": 1536,
+        "height": 768,
+        "hasAlpha": true,
+        "sha256": "8d504c6d702d95761aa53f72f8fe9dfcf30727ce85d0a3baa704aedc544634d0"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects-demon-miracle.webp",
+        "bytes": 504858,
+        "sha256": "bdd4f27730fcfa979e0acbc52f43e446adf68b3129ce858620847a57b9a1c714",
+        "metadata": {
+          "width": 1536,
+          "height": 768,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "effects-deathhand",
+      "source": "defense_public/assets/merge/effects-deathhand.webp",
+      "originalSHA256": "fa7cb9d8d55f4adfc33242fd66d007d11da56dcbb1907f1c7224444a37facdd7",
+      "asset": "art/vfx/effects-deathhand.webp",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "fa7cb9d8d55f4adfc33242fd66d007d11da56dcbb1907f1c7224444a37facdd7"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects-deathhand.webp",
+        "bytes": 378862,
+        "sha256": "e9c6ee43e9b5568d897520acac7b1de81bd0b7ff82ce30844794cd1c882ea87e",
+        "metadata": {
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "effects-eclose",
+      "source": "defense/docs/art/pass18-fx-20261026/gpt-eclose.png",
+      "originalSHA256": "544958d561b1b40b9107062d43e7381d71acd58aa30d5043fd736ac42147ee22",
+      "asset": "art/vfx/effects-eclose.webp",
+      "installed": {
+        "width": 1024,
+        "height": 1024,
+        "hasAlpha": true,
+        "sha256": "5d76028642f1beda8746c10de3b966f2a19df1ee5a6bb1862024f2d4250e2646"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects-eclose.webp",
+        "bytes": 446802,
+        "sha256": "ad03593be53f5cda08dd246e6345e362193c4f53055338183a7e3bbc0ef6cbad",
+        "metadata": {
+          "width": 768,
+          "height": 768,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "priorSource": "defense_public/./assets/merge/effects-eclose.webp",
+      "priorSHA256": "a174760aae47ee1c33fc6262f86f590647afae70e88b73fbbcd150f8e83d8f61",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP"
+    },
+    {
+      "key": "effects-joker-sun",
+      "source": "defense_public/assets/merge/effects-joker-sun.webp",
+      "originalSHA256": "fd265e6b09cd6af4271460858829958f7120ee6db209de5247c39bb28a44f315",
+      "asset": "art/vfx/effects-joker-sun.webp",
+      "installed": {
+        "width": 768,
+        "height": 384,
+        "hasAlpha": true,
+        "sha256": "fd265e6b09cd6af4271460858829958f7120ee6db209de5247c39bb28a44f315"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects-joker-sun.webp",
+        "bytes": 174554,
+        "sha256": "5c84739fcb77379875cf3efcfbf378f3e6b28731e8af3e46f5ad998edd8ae0a4",
+        "metadata": {
+          "width": 768,
+          "height": 384,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "effects-chaos-sun",
+      "source": "defense_public/assets/merge/effects-chaos-sun.webp",
+      "originalSHA256": "61c644bb5c794afaa10eeba490d32e6e03960d1ad3b2e12d980b4786cd1ec118",
+      "asset": "art/vfx/effects-chaos-sun.webp",
+      "installed": {
+        "width": 1024,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "61c644bb5c794afaa10eeba490d32e6e03960d1ad3b2e12d980b4786cd1ec118"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/effects-chaos-sun.webp",
+        "bytes": 361552,
+        "sha256": "ae55ddfd4bf625210df96d10230e825fd8ab13c477257717738113fc25c6f4b4",
+        "metadata": {
+          "width": 1024,
+          "height": 512,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "zeke-ragnarok",
+      "source": "defense_public/assets/merge/zeke-ragnarok.webp",
+      "originalSHA256": "87ecd911feb0ae5456b4587b8f683be4d102b9ca2fb41ce953382da6ff7a2518",
+      "asset": "art/vfx/zeke-ragnarok.webp",
+      "installed": {
+        "width": 1536,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "87ecd911feb0ae5456b4587b8f683be4d102b9ca2fb41ce953382da6ff7a2518"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/zeke-ragnarok.webp",
+        "bytes": 324424,
+        "sha256": "4f5ff473f0470d535f906495fa45f532a4ce960430b6cc4687fe276bb4edba91",
+        "metadata": {
+          "width": 1536,
+          "height": 512,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "ash-armageddon",
+      "source": "defense_public/assets/merge/ash-armageddon.webp",
+      "originalSHA256": "24b7bc1ee1051e2d216376ba759f12a3822f53dfb7130183ae1c5d7d005d171a",
+      "asset": "art/vfx/ash-armageddon.webp",
+      "installed": {
+        "width": 1024,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "24b7bc1ee1051e2d216376ba759f12a3822f53dfb7130183ae1c5d7d005d171a"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/ash-armageddon.webp",
+        "bytes": 245274,
+        "sha256": "8f6f1449d6689b578c050bceafb8a0f539339980df128b98515a8e2d0ee4a15d",
+        "metadata": {
+          "width": 1024,
+          "height": 512,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "luna-blade",
+      "source": "defense/docs/art/pass20-fx-20261028/gpt-luna.png",
+      "originalSHA256": "238922afbe334abc2c2a8bb7936576e7390fb29fb6e76c9a41bb3ea321f89eb9",
+      "asset": "art/vfx/luna-blade.webp",
+      "installed": {
+        "width": 1536,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "1a8e9d4a88e503dfcc63ac1f1dead20940b2a1eea941321a2ed5ecec84e5e077"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/luna-blade.webp",
+        "bytes": 88834,
+        "sha256": "5573a330122c3c12e5e436e5ca2388f0ea61e0febc12380b195372c7c8ea2bd1",
+        "metadata": {
+          "width": 768,
+          "height": 256,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "priorSource": "defense_public/./assets/merge/luna-blade.webp",
+      "priorSHA256": "275823077c9eb318a0a47ea63322cc2d6518f7193a359afd5e9c4c2991721f77",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP"
+    },
+    {
+      "key": "ur-kit",
+      "source": "defense/docs/art/ur-vfx-20261106/kit-pack.json",
+      "originalSHA256": "79faef4bed1764f4b38c4784f092c367c7e43f2eae5806d16e575c78dbb6206f",
+      "asset": "art/vfx/ur-kit.webp",
+      "installed": {
+        "width": 1536,
+        "height": 1152,
+        "hasAlpha": true,
+        "sha256": "84594658c2a51ea8447275bed6c83fedfea6a5703cc97c7dedabe279e89f86bb"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/ur-kit.webp",
+        "bytes": 153414,
+        "sha256": "19ff414c2080fe13f9bfca3d4c42db7a9f792fd6905ccc045d024dd730953e72",
+        "metadata": {
+          "width": 1024,
+          "height": 768,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "priorSource": "defense_public/./assets/merge/ur-kit.webp",
+      "priorSHA256": "d76b194810f8692d3efb4305dd44927dd5e4e40e9d1854c232f7abcab5a257dc",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP"
+    },
+    {
+      "key": "ur-sweets",
+      "source": "defense/docs/art/ur-vfx-20261106/sweets-pack.json",
+      "originalSHA256": "c54c0e68fb69eff5c4ca320f5f2890f08e707cab62be2e65ffbf3d7535687f39",
+      "asset": "art/vfx/ur-sweets.webp",
+      "installed": {
+        "width": 1536,
+        "height": 1152,
+        "hasAlpha": true,
+        "sha256": "4f53afe19deeb01211ca15d9bc59f4a9d7702f4cc91f75bc46c4511bfaeaa153"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/ur-sweets.webp",
+        "bytes": 202212,
+        "sha256": "c2998b9e9dbef65b45cfa126cbe4ae49f4ecd0e59870051909c6ef4ea2889cdf",
+        "metadata": {
+          "width": 1024,
+          "height": 768,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "priorSource": "defense_public/./assets/merge/ur-sweets.webp",
+      "priorSHA256": "33b666514a79a2b5f05fae39ee408455548e07c199b87bbbf084cbf5937d221d",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP"
+    },
+    {
+      "key": "ur-kit2",
+      "source": "defense/docs/art/ur-vfx2-20261106/kit2-pack.json",
+      "originalSHA256": "efcc077d867e03c78509c5755fe81e3b9cb467bbeb6e2e1d4a1bd2b43a3d266c",
+      "asset": "art/vfx/ur-kit2.webp",
+      "installed": {
+        "width": 1536,
+        "height": 1536,
+        "hasAlpha": true,
+        "sha256": "1c886142e0eacffabc2ca33b818265cf097c2801e063f452f16b096d00f0e21e"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/ur-kit2.webp",
+        "bytes": 212598,
+        "sha256": "49a9645dc6a845b09859eef13eb1df9c961f9a256f14f47fa56712f32134ca09",
+        "metadata": {
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "priorSource": "defense_public/./assets/merge/ur-kit2.webp",
+      "priorSHA256": "ceac0d26e0bf72ec125931e5bb430211dd0e147c38bab30589d213d411f29d99",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP"
+    },
+    {
+      "key": "ur-kit3",
+      "source": "defense/docs/art/ur-vfx3-20261106/kit3-pack.json",
+      "originalSHA256": "fa440928661645f221b779c166e0543d2a0727828b5a57f58db6a70216ade84d",
+      "asset": "art/vfx/ur-kit3.webp",
+      "installed": {
+        "width": 1536,
+        "height": 1536,
+        "hasAlpha": true,
+        "sha256": "b43c3bbd48bac296936379053f2d35e220beb2fde7ca2f3e10a87493739dbe7f"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/ur-kit3.webp",
+        "bytes": 187510,
+        "sha256": "5fbfdd7b5d4513a3719529d2862a2694a09d673e2497839b5914755bd9c0e614",
+        "metadata": {
+          "width": 1024,
+          "height": 1024,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "priorSource": "defense_public/./assets/merge/ur-kit3.webp",
+      "priorSHA256": "f5bdac60b078817194b27c68ec4974491b77d222bf256bd447548d5ddd5f6248",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP"
+    },
+    {
+      "key": "orbit-zone",
+      "source": "defense_public/assets/merge/orbit-zone.webp",
+      "originalSHA256": "8315be3a83dd1b99f15ba76ec888c8e489400dcb829df64750e01b39c17b46bf",
+      "archived": "Star Orbit zone drawn as a tilted opaque ellipse, replaced in pass 18 by the round orbit-sea; kept as the approved source."
+    },
+    {
+      "key": "orbit-sea",
+      "source": "defense/docs/art/pass18-fx-20261026/gpt-orbit-sea.png",
+      "originalSHA256": "c46e4b6a3b2863c4532fbb251c07a8f28ee32f4bd1de9d1607a36f84cb0f00e9",
+      "asset": "art/vfx/orbit-sea.webp",
+      "installed": {
+        "width": 1024,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "9a21f5ad0b8ef2fef4b267b24ded55faba5b2c9b15cd96175fe7f66830cdb78a"
+      },
+      "web": {
+        "path": "./assets/optimized/merge/orbit-sea.webp",
+        "bytes": 72324,
+        "sha256": "4fab5784919c8752c2c215043f359262b0575bcdf4d0518a8b04e8c342aac3a3",
+        "metadata": {
+          "width": 512,
+          "height": 256,
+          "hasAlpha": true,
+          "codec": "webp"
+        }
+      },
+      "priorSource": "defense_public/./assets/merge/orbit-sea.webp",
+      "priorSHA256": "65cb6d00cbc12bb87fad44e050c11d0055b94302402f0dbfaf31c518646aed3a",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP"
+    },
+    {
+      "key": "relics-new",
+      "source": "defense_public/assets/merge/relics-new.webp",
+      "originalSHA256": "d16c8091da229751d77c40c29e63d0bb0bed0e36800537ee2bb27b1458012c99",
+      "archived": "GPT-default relic icons, replaced 2026-11-18 by relics-v2 (restyle to the cast art); kept as the approved source."
+    },
+    {
+      "key": "relics-patch",
+      "source": "defense_public/assets/merge/relics-patch.webp",
+      "originalSHA256": "a4da7b50c669b953ea24c2fdf81aeb3e75bb854cb62d93b55a4c6fe3ff51fbf2",
+      "archived": "GPT-default relic icons, replaced 2026-11-18 by relics-v2 (restyle to the cast art); kept as the approved source."
+    },
+    {
+      "key": "relics-v2",
+      "source": "defense_public/assets/merge/relics-v2.webp",
+      "originalSHA256": "3a2489391e027f9cff538ba5d091a54fdae792e0b9c30e0b4219b22c5997153d",
+      "asset": "art/items/relics-v2.webp",
+      "installed": {
+        "width": 3072,
+        "height": 2560,
+        "hasAlpha": true,
+        "sha256": "3a2489391e027f9cff538ba5d091a54fdae792e0b9c30e0b4219b22c5997153d"
+      },
+      "web": null
+    },
+    {
+      "key": "bright-garden",
+      "source": "defense_public/assets/bright/garden.webp",
+      "originalSHA256": "39f5c449430f8d270b5b6419ef89a15cec51614e4a9337a963d118d6dbcb4450",
+      "asset": "art/world/bright-garden.webp",
+      "installed": {
+        "width": 1100,
+        "height": 1100,
+        "hasAlpha": false,
+        "sha256": "39f5c449430f8d270b5b6419ef89a15cec51614e4a9337a963d118d6dbcb4450"
+      },
+      "web": {
+        "path": "./assets/optimized/bright/garden.webp",
+        "bytes": 202870,
+        "sha256": "a27ffff9730bb091de0664de68a7391d85991487da48527234a0aa4371beb97b",
+        "metadata": {
+          "width": 1100,
+          "height": 1100,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "bright-summon-altar",
+      "source": "defense_public/assets/bright/summon-altar.webp",
+      "originalSHA256": "b2144bf1c418dcd21d5fa6896a75e2a9ff4773570de31e19baec48cc13fd15d0",
+      "asset": "art/world/bright-summon-altar.webp",
+      "installed": {
+        "width": 720,
+        "height": 1290,
+        "hasAlpha": false,
+        "sha256": "b2144bf1c418dcd21d5fa6896a75e2a9ff4773570de31e19baec48cc13fd15d0"
+      },
+      "web": {
+        "path": "./assets/optimized/bright/summon-altar.webp",
+        "bytes": 151328,
+        "sha256": "acee45c7814b40a8f3932935644a44db81417f2c088253230b9a32e516fb4f06",
+        "metadata": {
+          "width": 720,
+          "height": 1290,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "bright-greenhouse",
+      "source": "defense_public/assets/bright/greenhouse.webp",
+      "originalSHA256": "44f707768a8569afb3a9bcd9890a991917896eb4d2e8090e51f04aff1ce7f9b7",
+      "asset": "art/world/bright-greenhouse.webp",
+      "installed": {
+        "width": 720,
+        "height": 1290,
+        "hasAlpha": false,
+        "sha256": "44f707768a8569afb3a9bcd9890a991917896eb4d2e8090e51f04aff1ce7f9b7"
+      },
+      "web": {
+        "path": "./assets/optimized/bright/greenhouse.webp",
+        "bytes": 139930,
+        "sha256": "e17cbff188a8b259430db05a4e05a0e67d6727cabf591397d51abca4e186aed2",
+        "metadata": {
+          "width": 720,
+          "height": 1290,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "bright-lobby",
+      "source": "defense/docs/art/bright-lobby-20261025/lobby-calm.png",
+      "originalSHA256": "2534119d63ad447d9abe85fe7924c77973ceeeae7b1ff3eb9b22b8bae765c501",
+      "asset": "art/world/bright-lobby.webp",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "494f443dc337b25309f33690afd19ada8e8fbc5be2cdfa40a8a95c3aad211b3c"
+      },
+      "web": {
+        "path": "./assets/optimized/bright/lobby.webp",
+        "bytes": 90448,
+        "sha256": "59c3fe340e4da595efb774d723cf49dbc79ab86660478ef582ff150768ec70ae",
+        "metadata": {
+          "width": 1024,
+          "height": 1536,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      },
+      "priorSource": "defense_public/./assets/bright/lobby.webp",
+      "priorSHA256": "ec635978195ca7d23a03eb933f4e9986ecdbc3c2170581522c59e6079b201333",
+      "mode": "PNG, lossless RGB WebP"
+    },
+    {
+      "key": "library-boat",
+      "source": "defense_public/assets/library/boat.webp",
+      "originalSHA256": "ed2a624c5edbf18481437960c854e670c97190b13bf3f214dbd4f41d9182a3da",
+      "asset": "art/library/library-boat.webp",
+      "installed": {
+        "width": 720,
+        "height": 540,
+        "hasAlpha": false,
+        "sha256": "ed2a624c5edbf18481437960c854e670c97190b13bf3f214dbd4f41d9182a3da"
+      },
+      "web": {
+        "path": "./assets/optimized/library/boat.webp",
+        "bytes": 30820,
+        "sha256": "c101a71e3a786df7fe56b6036c22c171081f33eb72d38fc53e0205876c0d292b",
+        "metadata": {
+          "width": 720,
+          "height": 540,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "library-hat",
+      "source": "defense_public/assets/library/hat.webp",
+      "originalSHA256": "bdadaafeb5a5eb25560e86177d2359d3e29d79cfeb6317e44026bd356ee690a6",
+      "asset": "art/library/library-hat.webp",
+      "installed": {
+        "width": 608,
+        "height": 1080,
+        "hasAlpha": false,
+        "sha256": "bdadaafeb5a5eb25560e86177d2359d3e29d79cfeb6317e44026bd356ee690a6"
+      },
+      "web": {
+        "path": "./assets/optimized/library/hat.webp",
+        "bytes": 52760,
+        "sha256": "607ace3da151c7c5dcc79afed5039003ce12c67fe5b4199ebd0c70dd0c88a178",
+        "metadata": {
+          "width": 608,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "library-door",
+      "source": "defense_public/assets/library/door.webp",
+      "originalSHA256": "9ee71f3972bb10670a0d28d7eba61bd1f6c1a93b1c521d1a9bf61d0d92024fe1",
+      "asset": "art/library/library-door.webp",
+      "installed": {
+        "width": 720,
+        "height": 900,
+        "hasAlpha": false,
+        "sha256": "9ee71f3972bb10670a0d28d7eba61bd1f6c1a93b1c521d1a9bf61d0d92024fe1"
+      },
+      "web": {
+        "path": "./assets/optimized/library/door.webp",
+        "bytes": 49140,
+        "sha256": "71f4b6f7b7874a1776a412a39cf21ba298d05e36a473806e6293763efc9b415d",
+        "metadata": {
+          "width": 720,
+          "height": 900,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "library-window",
+      "source": "defense_public/assets/library/window.webp",
+      "originalSHA256": "53b308e6cdb80d41309e760818b436552852e57d6ac184234830ebab8519cb35",
+      "asset": "art/library/library-window.webp",
+      "installed": {
+        "width": 720,
+        "height": 720,
+        "hasAlpha": false,
+        "sha256": "53b308e6cdb80d41309e760818b436552852e57d6ac184234830ebab8519cb35"
+      },
+      "web": {
+        "path": "./assets/optimized/library/window.webp",
+        "bytes": 41552,
+        "sha256": "587f37c571aa6b455560529a497d89215c34b1f7b92abe97cc4ad60e696cb642",
+        "metadata": {
+          "width": 720,
+          "height": 720,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "library-letter",
+      "source": "defense_public/assets/library/letter.webp",
+      "originalSHA256": "6e6cf7de5bdc3fc6d305ca42afbed250dd068b24741bf800d707c6a4797f12d2",
+      "asset": "art/library/library-letter.webp",
+      "installed": {
+        "width": 614,
+        "height": 1080,
+        "hasAlpha": false,
+        "sha256": "6e6cf7de5bdc3fc6d305ca42afbed250dd068b24741bf800d707c6a4797f12d2"
+      },
+      "web": {
+        "path": "./assets/optimized/library/letter.webp",
+        "bytes": 72020,
+        "sha256": "9d5659949cc94bdf58060c2d0e392696a82e38055d2eba08e0de082eb70d043d",
+        "metadata": {
+          "width": 614,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "library-rabbit",
+      "source": "defense_public/assets/library/rabbit.webp",
+      "originalSHA256": "37e5d7afe154ed92b4a7982e9d59dd7e1278379f19f84f3be5d254214ef03172",
+      "asset": "art/library/library-rabbit.webp",
+      "installed": {
+        "width": 720,
+        "height": 900,
+        "hasAlpha": false,
+        "sha256": "37e5d7afe154ed92b4a7982e9d59dd7e1278379f19f84f3be5d254214ef03172"
+      },
+      "web": {
+        "path": "./assets/optimized/library/rabbit.webp",
+        "bytes": 60076,
+        "sha256": "0bfb1784575db02e8bd349dfdb8c9d2f7eb7f2a3390d8879a090ba397d2be615",
+        "metadata": {
+          "width": 720,
+          "height": 900,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "library-moon",
+      "source": "defense_public/assets/library/moon.webp",
+      "originalSHA256": "1634e2cff682062f1cbd1352b28838903ae023c77e027a0d6a24bde65da3f89c",
+      "asset": "art/library/library-moon.webp",
+      "installed": {
+        "width": 720,
+        "height": 720,
+        "hasAlpha": false,
+        "sha256": "1634e2cff682062f1cbd1352b28838903ae023c77e027a0d6a24bde65da3f89c"
+      },
+      "web": {
+        "path": "./assets/optimized/library/moon.webp",
+        "bytes": 59260,
+        "sha256": "8fbe2f2a11a61753d6052576b8e1cb957e2eb5c80ba9f55e85ae83c2950a2fb2",
+        "metadata": {
+          "width": 720,
+          "height": 720,
+          "hasAlpha": false,
+          "codec": "webp"
+        }
+      }
+    },
+    {
+      "key": "memory-star_boy",
+      "source": "defense_public/assets/memorial/star_boy.avif",
+      "originalSHA256": "1800a06fdd3da1c5ae7ad8576d51f27ff28f575472adf43eb1d66c9ed8be68f5",
+      "asset": "art/memory/star_boy.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "0a66c82d23c0aec951787e51bb10943876e8ca9c9776b5db0f3fcb921add403c"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/star_boy.avif",
+        "bytes": 32017,
+        "sha256": "4eb0b4080a315f7b5016a296814b647ba603535d49e17f0f6472c7e569cc9bd3",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/star_boy.webp",
+      "secondSHA256": "6c41dffb11c60b363ae594e5dee5155f91ba6386382016e9770872d540c1dadd"
+    },
+    {
+      "key": "memory-snow_rabbit",
+      "source": "defense_public/assets/memorial/snow_rabbit.avif",
+      "originalSHA256": "cb7be0c00c14018897539c586e7d3e80ea2b1a17051d4979d17aa3dfe536f24e",
+      "asset": "art/memory/snow_rabbit.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "5725f20689d2b96525cb30ca51d607ddfc281b6f8d0ea917f0f3a4bb3226ee05"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/snow_rabbit.avif",
+        "bytes": 23897,
+        "sha256": "71fb60b20049906bafa9ea105c59ad74e380f516d571768a8dd125b2d43e4179",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/snow_rabbit.webp",
+      "secondSHA256": "dbe385fdf0495d28d35fc8e9bace7db17190a828b2cdf5ac0aaff64d998b8ca3"
+    },
+    {
+      "key": "memory-silver_rabbit",
+      "source": "defense_public/assets/memorial/silver_rabbit.avif",
+      "originalSHA256": "311d1b32df01496ca947accd0349c603278b2df129c9a65a48a1f9644bf7cfcf",
+      "asset": "art/memory/silver_rabbit.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "ee05446195becb3f73a2aeeb7af763d1ab6e0e51ad282150a8c5cb4f110672ff"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/silver_rabbit.avif",
+        "bytes": 22310,
+        "sha256": "de152866b1404e1d7f893010422111133f6136db40c066f5acd5f77fbc730c18",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/silver_rabbit.webp",
+      "secondSHA256": "81e3d74230c042d38987feecc21709bb7d4003ae29c6e8aa4c5ad969d15d39d6"
+    },
+    {
+      "key": "memory-night_rabbit",
+      "source": "defense_public/assets/memorial/night_rabbit.avif",
+      "originalSHA256": "9f3850ffaee53557ed4fe0c2f6122eb87f5d34d0b186da8464ea271becd9a403",
+      "asset": "art/memory/night_rabbit.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "0c3a99496ab2710181dd2f21941be4b2c80ced155b9594f3f62a39eb1518ec1b"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/night_rabbit.avif",
+        "bytes": 27160,
+        "sha256": "7cc34f2f5f36f67e29c5bf201a77fecc19b9082a3129952e90803eaaf41abde3",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/night_rabbit.webp",
+      "secondSHA256": "b3e61b61d4a4c464cb09fd36c001745048f6406af552a4d1059d002bb9500709"
+    },
+    {
+      "key": "memory-siren",
+      "source": "defense_public/assets/memorial/siren.avif",
+      "originalSHA256": "7fa8310f9dad7e5af3a9e87767be1bd2bf7d63fbcfdabf8faf158b924ce5867b",
+      "asset": "art/memory/siren.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "9a21d8b35841e1c80c90b70fb4a9bf84359147d972482970da3d29b04422632d"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/siren.avif",
+        "bytes": 25931,
+        "sha256": "8e8c8c6e5038f08183fd139e7ca58f561d8e8be125254c3c5e285c479ea0824b",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/siren.webp",
+      "secondSHA256": "8a9707ce0628a7dda79ffe5c8bec10ff7ff4118561a5566904668ee8217c994c"
+    },
+    {
+      "key": "memory-mushroom_king",
+      "source": "defense_public/assets/memorial/mushroom_king.avif",
+      "originalSHA256": "73ea358e33e64d5ec0ecd9192e73464874c41a5041610a6cc932bbe38b7bca87",
+      "asset": "art/memory/mushroom_king.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "9e2dbff950c2a5a0b7083c6897d5a95166244b94e627a16073c0e115a245e5f4"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/mushroom_king.avif",
+        "bytes": 35769,
+        "sha256": "c56b41f3ac5e81f6b8c325b76ac3dfc13c109111c6385cee95b2bfe00efd3cca",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/mushroom_king.webp",
+      "secondSHA256": "13378ad2613ced6340beebb75169d05b917ce5c32978c0ae522621db65337161"
+    },
+    {
+      "key": "memory-underdog",
+      "source": "defense/assets/memorial-sources/underdog/4aa6da0136ef1b234f9da20d92ac37a04cefc37869ac8a0bf6b36dc26156ea14.png",
+      "originalSHA256": "4aa6da0136ef1b234f9da20d92ac37a04cefc37869ac8a0bf6b36dc26156ea14",
+      "asset": "art/memory/underdog.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "4aa6da0136ef1b234f9da20d92ac37a04cefc37869ac8a0bf6b36dc26156ea14"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/replacements/underdog/ec5e3347e27e2f5b24c8fe00df054c9644faea90c55fe39955577ec24d37cd97.avif",
+        "bytes": 31959,
+        "sha256": "0f1b98a2a1e85db6c8f911e1516b3344cce8abde9684ac82c622b2f1f796cb13",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "original PNG"
+    },
+    {
+      "key": "memory-joker",
+      "source": "defense/assets/memorial-sources/joker/107c4bc2794c537e4c253980ac2b4e8cb701deec62beadd7fd21987e52872c9e.png",
+      "originalSHA256": "107c4bc2794c537e4c253980ac2b4e8cb701deec62beadd7fd21987e52872c9e",
+      "asset": "art/memory/joker.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "107c4bc2794c537e4c253980ac2b4e8cb701deec62beadd7fd21987e52872c9e"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/replacements/joker/728fda8789e08c2286edb52c386f6d6c8662f9a9054750a96423c98afe19587e.avif",
+        "bytes": 37957,
+        "sha256": "59084a8e5f789847669ae1e7a68ba9892d475c81151a0cd11694a883cdb50b72",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "original PNG"
+    },
+    {
+      "key": "memory-sunflower",
+      "source": "defense/assets/memorial-sources/sunflower/2aba744ed4e21853841c69c25f86d851d5bb64de3ed29ca72f1ecac5c82693a5.png",
+      "originalSHA256": "2aba744ed4e21853841c69c25f86d851d5bb64de3ed29ca72f1ecac5c82693a5",
+      "asset": "art/memory/sunflower.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "2aba744ed4e21853841c69c25f86d851d5bb64de3ed29ca72f1ecac5c82693a5"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/replacements/sunflower/22ad0f0d04a59eae36cec44e56cb2183ec745839226b5e93eaddd2d507e703bf.avif",
+        "bytes": 28444,
+        "sha256": "35646eecfd3a26ad32790a27d5440a591505cf0e27691ddcaa96af7fdb2a634c",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "original PNG"
+    },
+    {
+      "key": "memory-great_detective",
+      "source": "defense_public/assets/memorial/great_detective.avif",
+      "originalSHA256": "05f879a26fae3fed9c20be4e9af8a881913e21f41c875e56ce2ff943b3e45118",
+      "asset": "art/memory/great_detective.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "b4b062fb1888224c76eefb242c0a5188770f92d1650f8fb9eb1d57ae7c175f5a"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/great_detective.avif",
+        "bytes": 33179,
+        "sha256": "6bd6e07ec446a9efb48213f19d259746403febfb8a5254ac94199972b5a5c8b0",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/great_detective.webp",
+      "secondSHA256": "7958dd96b1bc706a2057c54b7bc7fb4b5a1cd12e26fc5ee9988ddad4f5e21614"
+    },
+    {
+      "key": "memory-guardian",
+      "source": "defense_public/assets/memorial/guardian.avif",
+      "originalSHA256": "4befe6503713210f33f09abdd8fdb5efccb98dbee37d991116cb51dbb6672897",
+      "asset": "art/memory/guardian.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "627c861870a1a06811b935fe3e41222db068b55138db5f8b699384f4571b4e84"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/guardian.avif",
+        "bytes": 32172,
+        "sha256": "6c2f7e03b2f5f4c7344588b1b72eec72b844b97f947ebbc06472c501bcb69d7c",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/guardian.webp",
+      "secondSHA256": "923afd6d716fca0f3d7ff02147332578c5f2642efa426dfb755665fe8a7496ad"
+    },
+    {
+      "key": "memory-avalanche_maid",
+      "source": "defense_public/assets/memorial/avalanche_maid.avif",
+      "originalSHA256": "c35949d91c9f79a838afdeb1602ebb0839d6b69a786264c410437856f687ee0f",
+      "asset": "art/memory/avalanche_maid.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "6c2f7e0900e79c8bb8e17a2fc7a0ee6029c411109c296faa5e08952955b3e894"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/avalanche_maid.avif",
+        "bytes": 27174,
+        "sha256": "627b9b20a58a1ad25da541069bcb098db7fd4ffc8573694e81b3a43bbfeb632d",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/avalanche_maid.webp",
+      "secondSHA256": "a64c281f668e40e035791565ea7679cc31b05cc8920d12d0f8c12010c8a95cf3"
+    },
+    {
+      "key": "memory-santa",
+      "source": "defense_public/assets/memorial/santa.avif",
+      "originalSHA256": "9a069964ba7f75e732a1031f06c10b69e49f9c92dd3aade368038ff4e5ecfa25",
+      "asset": "art/memory/santa.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "fa5e3bdd2cb13c5e0e9f7b9273c5136f09b7978e3034ec29def7aa5cecad4059"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/santa.avif",
+        "bytes": 37862,
+        "sha256": "e9b1bf236d90b3329b3ca813c5edcea1e7af71400a2506298dbeaf74df23f6a9",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/santa.webp",
+      "secondSHA256": "4f1bca17d5378cfec36d483bc588416b2222b3f72bf208c4284d59dd69e60feb"
+    },
+    {
+      "key": "memory-red_dragon",
+      "source": "defense_public/assets/memorial/red_dragon.avif",
+      "originalSHA256": "38403a482ba4986349a4f4a7b7a001f4bb94bda08f4dc945732114b3bee2659e",
+      "asset": "art/memory/red_dragon.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "5235ae99926ecfa62d036a2341189697ff003d688ca13fd81406a3c272ae2fed"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/red_dragon.avif",
+        "bytes": 36566,
+        "sha256": "a7093a4880175ef1087e8e86f0763e3a56bfa400b63e5281672879402c9e9077",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/red_dragon.webp",
+      "secondSHA256": "9e80fa15178db815f1755fd4273876e9dddf18176f0f4940d35ab4c1fd0c47af"
+    },
+    {
+      "key": "memory-aurora",
+      "source": "defense_public/assets/memorial/aurora.avif",
+      "originalSHA256": "99116c6ee542692f615a74ccae0c54a7d67f8f94b9c9d57cbefb61f920168445",
+      "asset": "art/memory/aurora.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "7987dc49f91c0cc841129d583c8d5441a373039954af4feaa43455cd03cdea9e"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/aurora.avif",
+        "bytes": 35491,
+        "sha256": "4a23b761425e0778f3c7ad835f483a8c2f3d07b3046123f18226cececf438628",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/aurora.webp",
+      "secondSHA256": "0f327ba639993bd87a813fb6d1d0cb306626aa9aac68cdbd69ae5612c23c7cc0"
+    },
+    {
+      "key": "memory-toffee_apple",
+      "source": "defense/assets/memorial-sources/toffee_apple/94b029b01464f9c83bb34cda9c49ea705a15ea44c83e1c8d945d38687281a464.png",
+      "originalSHA256": "94b029b01464f9c83bb34cda9c49ea705a15ea44c83e1c8d945d38687281a464",
+      "asset": "art/memory/toffee_apple.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "94b029b01464f9c83bb34cda9c49ea705a15ea44c83e1c8d945d38687281a464"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/replacements/toffee_apple/59383b8cf127252dc623537c15cabefd5635922727999bc1f891b43977c69d2a.avif",
+        "bytes": 43342,
+        "sha256": "ffa624f9f144b80a84ae6a6b986bbf07ad56dfebb3f96c100f9f2ac1a0c2bc49",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "original PNG"
+    },
+    {
+      "key": "memory-antropy",
+      "source": "defense/assets/memorial-sources/antropy/438de12efc679863bafb5b23b895764662511bf2bc7a5256314edac18485962f.png",
+      "originalSHA256": "438de12efc679863bafb5b23b895764662511bf2bc7a5256314edac18485962f",
+      "asset": "art/memory/antropy.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "438de12efc679863bafb5b23b895764662511bf2bc7a5256314edac18485962f"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/replacements/antropy/ec6d3726ad7fc298ff10411a248c8122c83009aef678b0baa9caacd2114f3013.avif",
+        "bytes": 25787,
+        "sha256": "5fa4598b8d08758cbeb32939310fd0a9b57b456aa1ab5ae0c19d511d97ed7000",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "original PNG"
+    },
+    {
+      "key": "memory-demon_king",
+      "source": "defense/assets/memorial-sources/demon_king/dfa30635752d9b0ceac70083dad1b07fae071037edd6506380694a36d02c4519.png",
+      "originalSHA256": "dfa30635752d9b0ceac70083dad1b07fae071037edd6506380694a36d02c4519",
+      "asset": "art/memory/demon_king.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "dfa30635752d9b0ceac70083dad1b07fae071037edd6506380694a36d02c4519"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/replacements/demon_king/456374580ef86787dd2158c9d3d30e1913ac284c9ee9c5b303c1cbecc015a215.avif",
+        "bytes": 33534,
+        "sha256": "429ffaa8c795f6d9301e9d2ee1fd8b36262234c0e3d5e511198f553f7c1e50c6",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "original PNG"
+    },
+    {
+      "key": "memory-storm_sage",
+      "source": "defense_public/assets/memorial/storm_sage.avif",
+      "originalSHA256": "f60dffacb1e12b4234c48088d306e346896e1f3500abdf421a0ba19b92a8d004",
+      "asset": "art/memory/storm_sage.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "f48686113f339d79ecf78f36c8972f784d0c373e8d6cdee01282efe4eb1da5a4"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/storm_sage.avif",
+        "bytes": 31344,
+        "sha256": "2423b00f1bfb3c0668f513398e7b035f8a520532a998889d7be1c527ecd8d2e3",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/storm_sage.webp",
+      "secondSHA256": "f0faa6e0589e608a01dba3e36356eea01607c2ab01723b43d8587305f1fb85cf"
+    },
+    {
+      "key": "memory-flame_sage",
+      "source": "defense_public/assets/memorial/flame_sage.avif",
+      "originalSHA256": "e0f19769aea4e501dc20a307ce183af4a16a78cfa80b8949604726ad2e2a8266",
+      "asset": "art/memory/flame_sage.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "e89a5313f8c400e55b48182f93da382b2d91008abfe74891d873020ef5d81c7c"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/flame_sage.avif",
+        "bytes": 32081,
+        "sha256": "c622e8c33a018c7fb5a2b5862c9dec3a09ee9c37192d735a67b78040b98dd155",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/flame_sage.webp",
+      "secondSHA256": "f83e7dd252226ec1bda701235af7e51d2a9417d9fd8a05b01d2ce558c27281eb"
+    },
+    {
+      "key": "memory-lightning_sage",
+      "source": "defense_public/assets/memorial/lightning_sage.avif",
+      "originalSHA256": "336914bb73634f7371dc4ade3f2cd81fa6dd4201a446cf8c47b108b6aafcb63e",
+      "asset": "art/memory/lightning_sage.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "69dc693000761432e4c8c3456bb250ca8b8c884da3b61bcb332d12d6ccd1b774"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/lightning_sage.avif",
+        "bytes": 30065,
+        "sha256": "3e2cbc7c1d8ba241273986006e00751d1f1bcfc5338bb70d7107963420249c11",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/lightning_sage.webp",
+      "secondSHA256": "9238b74fed639ce7f232838094f95f29528d3239f0ea666b33917ac71b24e723"
+    },
+    {
+      "key": "memory-time_magician",
+      "source": "defense_public/assets/memorial/time_magician.avif",
+      "originalSHA256": "dd1221c02f1ddca41891609f7662ac5062b88b16c6cfc0c4cd6ab241bcbf265c",
+      "asset": "art/memory/time_magician.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "b5495692140670395881ad4e8e11107d47a0861790e7cd9ac443028b37e1e670"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/time_magician.avif",
+        "bytes": 33699,
+        "sha256": "82808e4fcd4897f5d07ad5fdbf5e3b565ae44cc43ab5b847ab7a9d6d9e940cdc",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/time_magician.webp",
+      "secondSHA256": "b42a90ab7f06a304d01c818d39ab046c9015a5df8fab8b8532e42a4c612847f8"
+    },
+    {
+      "key": "memory-ancient_dragon",
+      "source": "defense_public/assets/memorial/ancient_dragon.avif",
+      "originalSHA256": "aa83e8a8902ee1617b35830c17b6d102f53acd6a384279ad18893db1ad688688",
+      "asset": "art/memory/ancient_dragon.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "e5b5c16eb6a9b58e2559cd15212401856e0655dfdea08fe02ec1c4a5be9ff4be"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/ancient_dragon.avif",
+        "bytes": 31143,
+        "sha256": "4b7a07cab11939b8c88768b5fa6659e516183901badbd056adf965f90e9632f8",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/ancient_dragon.webp",
+      "secondSHA256": "52030a12be7335f8981e332d4cd0ffd9b8045058f886012af92eb8fb884b6ed9"
+    },
+    {
+      "key": "memory-phantom",
+      "source": "defense_public/assets/memorial/phantom.avif",
+      "originalSHA256": "407991a42dd8c71737d6a314f7c7fd81d949c2972bad67bd31ef2de79973d672",
+      "asset": "art/memory/phantom.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "b1f90961143efcd1ba9d27b7543e018dbc30aeba0134373e8c2a9b2ad3f21fc9"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/phantom.avif",
+        "bytes": 19953,
+        "sha256": "15402c719686200f0bbdb805e2808fc82da28b15af4cdb872b956db4b25f6e46",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/phantom.webp",
+      "secondSHA256": "b1ef0d414d0f5637a111af608e04f6f830a355ae7bb03e3f6c513b98af60d1c0"
+    },
+    {
+      "key": "memory-cure_master",
+      "source": "defense/assets/memorial-sources/cure_master/7a6795a954395fb022e258b315ee367e1fdd465bfc7e0564eecdceb4cdfeb9e2.png",
+      "originalSHA256": "7a6795a954395fb022e258b315ee367e1fdd465bfc7e0564eecdceb4cdfeb9e2",
+      "asset": "art/memory/cure_master.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "7a6795a954395fb022e258b315ee367e1fdd465bfc7e0564eecdceb4cdfeb9e2"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/replacements/cure_master/4405fd596aa312c04d310b4d66c7ca95292b0a85e677ea0f774e7ac1bb3e80a3.avif",
+        "bytes": 32789,
+        "sha256": "2bbb4f0e3b56d63cc2ee14346dedc4b11271eafa675517e84d5041389d3d3e3c",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "original PNG"
+    },
+    {
+      "key": "memory-ash",
+      "source": "defense_public/assets/memorial/ash.avif",
+      "originalSHA256": "19203d6f7791c47cd3179066d71b9c2147c4454ff3eca0533252808f3ea8e8a4",
+      "asset": "art/memory/ash.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "d12ac0538fc3b2bf38f722ecccf5fc81c5850a7d8daeb473f9ce816a29ac3ab3"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/ash.avif",
+        "bytes": 44481,
+        "sha256": "83694e27a9b6d45880ba184e0aa95c2d5ba25ac3f842a18e02bd1aeb67eb1d9b",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/ash.webp",
+      "secondSHA256": "fc1181154c5636e926e5d477c0c92573389fb30be9cd34aa5a98386859f78d14"
+    },
+    {
+      "key": "memory-miracle_larva",
+      "source": "defense/assets/memorial-sources/miracle_larva/674d4cdd255c808ebd16e2b7a8710da4ff2b5f9d66df44e7a847b2b493bd6f54.png",
+      "originalSHA256": "674d4cdd255c808ebd16e2b7a8710da4ff2b5f9d66df44e7a847b2b493bd6f54",
+      "asset": "art/memory/miracle_larva.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "674d4cdd255c808ebd16e2b7a8710da4ff2b5f9d66df44e7a847b2b493bd6f54"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/replacements/miracle_larva/d14d31263d2565ca46440cd90ae180ba38b3910578f60d59c42eabfae36b1b3b.avif",
+        "bytes": 39741,
+        "sha256": "52103912e0edbe01a69e9345e491219f1e08b57ef4c0ca3b63eaf8b85bfb9e18",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "original PNG"
+    },
+    {
+      "key": "memory-zeke",
+      "source": "defense_public/assets/memorial/zeke.avif",
+      "originalSHA256": "49d42a711712ce66ca4227d9e12464c30b7fd310a7a77c112355b094317cf9ca",
+      "asset": "art/memory/zeke.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "7ae0623e75dd96d80bbf2d506649aa6fd53cb314cc04043f2efbe345e479f758"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/zeke.avif",
+        "bytes": 35010,
+        "sha256": "0991b2714cb201d6a8a9347cb3af2097f34f30e8e364600d04f9361600c55e5e",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/zeke.webp",
+      "secondSHA256": "4e86b97b3414ab4d20a59381d315471b60c38222831c290ddb70dfa5c9dd4752"
+    },
+    {
+      "key": "memory-luna",
+      "source": "defense_public/assets/memorial/luna.avif",
+      "originalSHA256": "1bb311e12b3ee48e41221ddde8444205e0a3d056ec9164b7e89224efe4f09946",
+      "asset": "art/memory/luna.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "99c866053035dd28a6f6c58583339d1326866c9afaaec54f128e367d1a7257d7"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/luna.avif",
+        "bytes": 31200,
+        "sha256": "72c119249543ebeee9980b97b2119e10f7d7e000a0f9cb13ccbe58bfcc1379c2",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/luna.webp",
+      "secondSHA256": "dd35e79940115a2d9011ab73c5c3c9aa948a9159b012adb237034062a3fa54b2"
+    },
+    {
+      "key": "memory-jasmine",
+      "source": "defense_public/assets/memorial/jasmine.avif",
+      "originalSHA256": "c16dafd982a15063c12851786c7ff66195a21353ef560acade7158ae478f1000",
+      "asset": "art/memory/jasmine.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "b7bd284bcc48c6d1b7daece5718ae641fbb733ad20b379367c087bd13165aa53"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/jasmine.avif",
+        "bytes": 26667,
+        "sha256": "90db43d7ec28e2bdb23efdbc8e4caabc7cadd6a0c0b17bb0efe2ba58aaeff727",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/jasmine.webp",
+      "secondSHA256": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f"
+    },
+    {
+      "key": "memory-queen",
+      "source": "defense_public/assets/memorial/queen.avif",
+      "originalSHA256": "65a95d0043bccbd14ea5d17cac4932a47b8a1ac59f62bab444c6aac58f629a73",
+      "asset": "art/memory/queen.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "ad7b80b51bdf29ee123211de718e0a03032e4f41babd4457404d910c02626f14"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/queen.avif",
+        "bytes": 33726,
+        "sha256": "65fdcc15b208a8ca6d28a7afbcd4461432058d449e43b882d311e2336175ebb0",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/queen.webp",
+      "secondSHA256": "9fd6f23c9feac602caf9b8319ac42426913eb0df9034127c4e08ca97941e387e"
+    },
+    {
+      "key": "memory-rumi",
+      "source": "defense_public/assets/memorial/rumi.avif",
+      "originalSHA256": "f9f57c92b204ba4319642c945981317b6645b1c2066b0d83cbaf82232dd3b58a",
+      "asset": "art/memory/rumi.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "6b61e3a56dbd7e18d370ed40e877d0663b9304785e4ef1b30792f0eb3aa4faba"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/rumi.avif",
+        "bytes": 27940,
+        "sha256": "4a79161aba670447f3aab61ea9d83309bcd7f8b811ce64b58776b745d447375c",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/rumi.webp",
+      "secondSHA256": "809f741137f6b46400f8b6d9d16775d3081d82cea937891f648e48eaef6eac8c"
+    },
+    {
+      "key": "memory-cherry_prince",
+      "source": "defense_public/assets/memorial/cherry_prince.avif",
+      "originalSHA256": "b7a96447d4f60365c452e2f0eafa585d60d06c85f00e5dee8149dc09766157aa",
+      "asset": "art/memory/cherry_prince.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "c305a4fce35dc058c26faf3a3c208e8df29dce3dfe9ad5388e9673cb64a040df"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/cherry_prince.avif",
+        "bytes": 33434,
+        "sha256": "ce4597f585c11f3fdd599cac63a9ccbb7922a2115001d084ca6fe539b74b7f3a",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/cherry_prince.webp",
+      "secondSHA256": "aab03fde6bdf95a5bb37d504d120880f32f2b94f5dbdfc061a7f614697e142b8"
+    },
+    {
+      "key": "memory-venom",
+      "source": "defense/assets/memorial-sources/venom/092daf6ec9268f50d63b31ac97226e5199585e9598740409cd6cf36bab4d8e9e.png",
+      "originalSHA256": "092daf6ec9268f50d63b31ac97226e5199585e9598740409cd6cf36bab4d8e9e",
+      "asset": "art/memory/venom.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "092daf6ec9268f50d63b31ac97226e5199585e9598740409cd6cf36bab4d8e9e"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/replacements/venom/e3a6e8e7eeee3bfc6b659f7c7e225faded20cbbc4558e0f3f2c84940d1fc0f2c.avif",
+        "bytes": 48022,
+        "sha256": "84ea55d87465588a3731f05e4638188fcb6f8f0287d4cbfcfdaa365506e71864",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "original PNG"
+    },
+    {
+      "key": "memory-behemoth",
+      "source": "defense/assets/memorial-sources/behemoth/e986326ec77ee714df44533764101ae76a0983c1a70c01753de46561258280b4.png",
+      "originalSHA256": "e986326ec77ee714df44533764101ae76a0983c1a70c01753de46561258280b4",
+      "asset": "art/memory/behemoth.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "e986326ec77ee714df44533764101ae76a0983c1a70c01753de46561258280b4"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/replacements/behemoth/2009945576703373175c003471a9ffa56a1dc4557a626b4c0c75046eeddfbdea.avif",
+        "bytes": 33068,
+        "sha256": "e98e62c772f3a86f5cc9b8769b5d988787a1cae11fe9d149b6baa3d28ec7188b",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "original PNG"
+    },
+    {
+      "key": "memory-gold_dragon",
+      "source": "defense/assets/memorial-sources/gold_dragon/1e395f8cf33cc79c7723e5d91a194a05be9a0486d0c6bf54d711ce15cfb39e89.png",
+      "originalSHA256": "1e395f8cf33cc79c7723e5d91a194a05be9a0486d0c6bf54d711ce15cfb39e89",
+      "asset": "art/memory/gold_dragon.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "1e395f8cf33cc79c7723e5d91a194a05be9a0486d0c6bf54d711ce15cfb39e89"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/replacements/gold_dragon/446efdbf954dcfe8d22b4406c1535aad1e3a92176c948358e6aea8be604d245e.avif",
+        "bytes": 38785,
+        "sha256": "8a2a1896c46e9c3925529901e79e30aca731332adb78e010d6ba1e4b86f2d294",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "original PNG"
+    },
+    {
+      "key": "memory-time_ruler",
+      "source": "defense_public/assets/memorial/time_ruler.avif",
+      "originalSHA256": "e07725d08765d6267143901ac94953e22d562824b04a76bfd3fa6e64a2ff9de6",
+      "asset": "art/memory/time_ruler.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "74439a2e9e0b34be323356d70f46529594595f4371fd3fb92ddb09d5f167505c"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/time_ruler.avif",
+        "bytes": 32675,
+        "sha256": "efbc564145e3e9447aba8f1a21527508aa7e9719cbd6c8145639fefd29b50cd5",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/time_ruler.webp",
+      "secondSHA256": "8bf0b229aedb4b8bddce9948d55ee67f2a946d2b87ae0cdfe5b864f29c0fea2a"
+    },
+    {
+      "key": "memory-galaxy_whale",
+      "source": "defense_public/assets/memorial/galaxy_whale.avif",
+      "originalSHA256": "c03acecbb8421b6de612be0e95a48a59101b3967a464f0c4ae89a77c2279d9d1",
+      "asset": "art/memory/galaxy_whale.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "2536d3db3ce8068b783c40fde696205bddca44199a51b967bb27393649f2afb8"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/galaxy_whale.avif",
+        "bytes": 40148,
+        "sha256": "842d873cedea83d29f2be941e49cac7c5c38aed78caf7f3446e15b9e6c2cdab7",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/galaxy_whale.webp",
+      "secondSHA256": "247a91145c3efa696b68f13229966a25f2c92f8a4d6d00969763a23a8bb9f0ee"
+    },
+    {
+      "key": "memory-doom",
+      "source": "defense_public/assets/memorial/doom.avif",
+      "originalSHA256": "eaa2c2c0cd8bf0e0614d661299f6d5edec43c05526431f3d91bdda7037155e55",
+      "asset": "art/memory/doom.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "b6846d32018597d1826ee442891ae0ee4a0f0e8bcb19db2dd88b1f8fa8eb9893"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/doom.avif",
+        "bytes": 36769,
+        "sha256": "ac2d53c061d70b4c85ce3db37e2e71c73be5a271a5b3275a5ec4631fa8b998d2",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/doom.webp",
+      "secondSHA256": "995906b5a9c88dad17c52cc5f7bd785875289938a5c47eab3c254b6752a2bac5"
+    },
+    {
+      "key": "memory-cinderella",
+      "source": "defense_public/assets/memorial/cinderella.avif",
+      "originalSHA256": "a75efd967ed5cf4da0fc1f875bdfac280e26ebf00102350bbb3db7855e3d7649",
+      "asset": "art/memory/cinderella.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "b0ffd2a2fa5be9a03c09715938a5617adb16787243d461fcef334816598d4de7"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/cinderella.avif",
+        "bytes": 35922,
+        "sha256": "76901e3bb4739952480a49dfe9a60a500cee5b7200c0f3055ac90c258c9881f6",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/cinderella.webp",
+      "secondSHA256": "c22a63016e64196da000e33cf46e8c92a1a85608dccbb90bcda02105c27b7d70"
+    },
+    {
+      "key": "memory-harmonious",
+      "source": "defense_public/assets/memorial/harmonious.avif",
+      "originalSHA256": "034355d2f6b300eb9b6a381a1a147a766a7e278eec784144be63ddaf99087570",
+      "asset": "art/memory/harmonious.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "4f2b5f37653165d871565db0bdf9fd0be7577e36eb279f52b7eaacbfb65cc334"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/harmonious.avif",
+        "bytes": 38364,
+        "sha256": "e417bc13aea035026ee0cdf15d55f1d51add324e2e32d63caf4f5704265f6e7b",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/harmonious.webp",
+      "secondSHA256": "2b44a4b65e1b180e22da6330fd43e249ef29cd491ef571fc7938b487aa6859a5"
+    },
+    {
+      "key": "memory-frost_witch",
+      "source": "defense_public/assets/memorial/frost_witch.avif",
+      "originalSHA256": "81beb61c359894092ad2731e2919886c240c5573537c0612287c50430a681f8b",
+      "asset": "art/memory/frost_witch.png",
+      "installed": {
+        "width": 1024,
+        "height": 1536,
+        "hasAlpha": false,
+        "sha256": "6c29925c3b6e8c2507da0b217d807c27073b97abc9f485c053ea3861947cc335"
+      },
+      "web": {
+        "path": "./assets/optimized/memorial/frost_witch.avif",
+        "bytes": 43489,
+        "sha256": "a903253815e3dc6bc772cae971d262c274704eb5f122fea580bd8ce9df126c36",
+        "metadata": {
+          "width": 720,
+          "height": 1080,
+          "hasAlpha": false,
+          "codec": "avif"
+        }
+      },
+      "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
+      "secondSource": "defense_public/assets/memorial-webp/frost_witch.webp",
+      "secondSHA256": "be82b01f1e5cd48cfe34e92fe603d468fb5393be9d2fede5139295ced86afa8b"
+    }
+  ]
+}
