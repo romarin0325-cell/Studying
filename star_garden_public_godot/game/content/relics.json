@@ -1,0 +1,384 @@
+[
+  {
+    "id": "hourglass",
+    "name": "별모래 시계",
+    "text": "합성할 때마다 별빛을 10 더 얻습니다. 최대치를 넘친 별빛은 60까지 모아 두었다가 다음 필살기를 쓰면 돌려받습니다.",
+    "scale": [
+      "10"
+    ],
+    "icon": 0,
+    "atlas": "relics-v2",
+    "rarity": "C",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "ember",
+    "name": "불씨의 심장",
+    "text": "화상 피해가 70% 늘어납니다. 화상 입은 적이 쓰러지면 반경 90 안의 적에게 화상이 옮겨 붙습니다.",
+    "scale": [
+      "70%"
+    ],
+    "icon": 1,
+    "atlas": "relics-v2",
+    "rarity": "C",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "frost",
+    "name": "녹지 않는 꽃",
+    "text": "감속 중인 적에게 주는 피해가 22% 늘어납니다.",
+    "scale": [
+      "22%"
+    ],
+    "icon": 2,
+    "atlas": "relics-v2",
+    "rarity": "C",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "banner",
+    "name": "홀로 선 깃발",
+    "text": "상하좌우에 다른 동료가 없는 동료의 공격력이 21% 오릅니다.",
+    "scale": [
+      "21%"
+    ],
+    "icon": 3,
+    "atlas": "relics-v2",
+    "rarity": "C",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "chorus",
+    "name": "쌍둥이 음표",
+    "text": "같은 동료가 전장에 3명 이상이면 그 동료들의 공격 속도가 35% 오릅니다.",
+    "scale": [
+      "35%"
+    ],
+    "icon": 4,
+    "atlas": "relics-v2",
+    "rarity": "C",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "lens",
+    "name": "예리한 달조각",
+    "text": "보스에게 주는 피해가 30% 늘어납니다.",
+    "scale": [
+      "30%"
+    ],
+    "icon": 6,
+    "atlas": "relics-v2",
+    "rarity": "C",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "seed",
+    "name": "숨 쉬는 씨앗",
+    "text": "중독 피해가 50% 늘어납니다.",
+    "scale": [
+      "50%"
+    ],
+    "icon": 7,
+    "atlas": "relics-v2",
+    "rarity": "C",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "feather",
+    "name": "첫새벽의 깃털",
+    "text": "웨이브를 마칠 때마다 골드를 받습니다. 첫 웨이브 9G부터 웨이브마다 3G씩 늘어나 최대 60G입니다.",
+    "scale": [
+      {
+        "t": "9G",
+        "int": true
+      },
+      {
+        "t": "3G",
+        "int": true
+      },
+      {
+        "t": "60G",
+        "int": true
+      }
+    ],
+    "icon": 8,
+    "atlas": "relics-v2",
+    "rarity": "C",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "crown",
+    "name": "작은 왕관",
+    "text": "3성 이상 동료의 공격력이 16% 오릅니다.",
+    "scale": [
+      "16%"
+    ],
+    "icon": 9,
+    "atlas": "relics-v2",
+    "rarity": "C",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "sprout",
+    "name": "풋내기 훈장",
+    "text": "1·2성 동료의 공격력이 20% 오르고, 동료 소환 비용이 2G 줄어듭니다.",
+    "scale": [
+      "20%"
+    ],
+    "icon": 10,
+    "atlas": "relics-v2",
+    "rarity": "C",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "amulet",
+    "name": "수호자의 부적",
+    "text": "코어 가까이(경로 마지막 3분의 1) 온 적에게 주는 피해가 35% 늘어납니다. 코어가 피해를 입을 때마다 별빛을 5 얻습니다.",
+    "scale": [
+      "35%",
+      "5"
+    ],
+    "icon": 11,
+    "atlas": "relics-v2",
+    "rarity": "C",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "dream_crystal",
+    "name": "꿈의 조각",
+    "text": "원정을 시작할 때 별빛을 10 더 얻고, 루미의 공격력이 100% 오릅니다.",
+    "scale": [
+      {
+        "t": "10",
+        "int": true
+      },
+      "100%"
+    ],
+    "icon": 29,
+    "atlas": "relics-v2",
+    "rarity": "C",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "meteor",
+    "name": "떨어진 별",
+    "text": "동료의 12번째 공격마다 명중 지점에 운석이 떨어져, 반경 100 안의 적에게 그 공격 피해의 110%를 줍니다.",
+    "scale": [
+      "110%"
+    ],
+    "icon": 12,
+    "atlas": "relics-v2",
+    "rarity": "R",
+    "color": "#86c8ee"
+  },
+  {
+    "id": "prism",
+    "name": "천 갈래 프리즘",
+    "text": "밤토끼·번개의현자·폭풍의현자의 기본 공격이 다른 적에게 연쇄될 때, 연쇄 피해가 100% 늘어납니다.",
+    "scale": [
+      "100%"
+    ],
+    "icon": 13,
+    "atlas": "relics-v2",
+    "rarity": "R",
+    "color": "#86c8ee"
+  },
+  {
+    "id": "tide",
+    "name": "파도의 소라",
+    "text": "별빛을 100 이상 지니고 있으면 모든 동료의 공격력이 30% 오릅니다.",
+    "scale": [
+      "30%"
+    ],
+    "icon": 14,
+    "atlas": "relics-v2",
+    "rarity": "R",
+    "color": "#86c8ee"
+  },
+  {
+    "id": "roots",
+    "name": "영원의 뿌리",
+    "text": "장판의 지속 시간이 20%, 범위가 10% 늘어납니다.",
+    "scale": [
+      "20%",
+      "10%"
+    ],
+    "icon": 15,
+    "atlas": "relics-v2",
+    "rarity": "R",
+    "color": "#86c8ee"
+  },
+  {
+    "id": "guild",
+    "name": "동행의 악수",
+    "text": "지원 오라를 받는 동료의 공격력이 25% 오릅니다.",
+    "scale": [
+      "25%"
+    ],
+    "icon": 16,
+    "atlas": "relics-v2",
+    "rarity": "R",
+    "color": "#86c8ee"
+  },
+  {
+    "id": "phoenix",
+    "name": "돌아오는 새벽",
+    "text": "원정마다 한 번, 코어에 닿은 보스를 경로 절반 지점으로 되돌리고, 그 보스가 받는 피해를 20% 늘립니다.",
+    "scale": [
+      "20%"
+    ],
+    "icon": 17,
+    "atlas": "relics-v2",
+    "rarity": "R",
+    "color": "#86c8ee"
+  },
+  {
+    "id": "lantern",
+    "name": "꺼지지 않는 등불",
+    "text": "필살기를 쓰면 쓴 별빛의 20%를 돌려받습니다.",
+    "scale": [
+      "20%"
+    ],
+    "icon": 5,
+    "atlas": "relics-v2",
+    "rarity": "SR",
+    "color": "#bbd5cc"
+  },
+  {
+    "id": "constellation",
+    "name": "삼중 성좌",
+    "text": "상하좌우에 서로 다른 동료가 3종 있으면 공격력이 32%, 4종이면 50% 오릅니다.",
+    "scale": [
+      "32%",
+      "50%"
+    ],
+    "icon": 19,
+    "atlas": "relics-v2",
+    "rarity": "SR",
+    "color": "#c9a0f5"
+  },
+  {
+    "id": "orbit",
+    "name": "별바다의 궤도",
+    "text": "3성 이상 동료의 공격이 명중 지점에 2초 동안 별장판을 남깁니다. 별장판은 0.5초마다 그 공격 피해의 5%를 줍니다.",
+    "scale": [
+      "5%"
+    ],
+    "icon": 21,
+    "atlas": "relics-v2",
+    "rarity": "SR",
+    "color": "#c9a0f5"
+  },
+  {
+    "id": "tempo_bell",
+    "name": "이어지는 종",
+    "text": "웨이브를 넘길 때마다 모든 동료의 공격 속도가 4% 오릅니다(최대 36%).",
+    "scale": [
+      "4%"
+    ],
+    "icon": 22,
+    "atlas": "relics-v2",
+    "rarity": "SR",
+    "color": "#86c8ee"
+  },
+  {
+    "id": "spotlight",
+    "name": "스포트라이트",
+    "text": "전역 필살기의 공격력·공격 속도·추가 공격 버프가 시전 시 공격력이 가장 높은 동료 1기에게 100% 늘어 적용되고, 나머지에게는 50%만 적용됩니다.",
+    "scale": [
+      "100%"
+    ],
+    "icon": 27,
+    "atlas": "relics-v2",
+    "rarity": "SR",
+    "color": "#c9a0f5"
+  },
+  {
+    "id": "royal_crown",
+    "name": "로열 크라운",
+    "text": "코어가 받는 피해가 3배가 되고, 웨이브를 마칠 때마다 골드 30을 받습니다.",
+    "scale": [
+      {
+        "t": "30",
+        "int": true
+      }
+    ],
+    "icon": 28,
+    "atlas": "relics-v2",
+    "rarity": "SR",
+    "color": "#c9a0f5"
+  },
+  {
+    "id": "twin",
+    "name": "쌍성의 거울",
+    "text": "필살기 피해가 적중하고 1.5초 뒤 120%로 한 번 더 들어갑니다. 버프와 소환은 반복되지 않습니다.",
+    "scale": [
+      "120%"
+    ],
+    "icon": 18,
+    "atlas": "relics-v2",
+    "rarity": "UR",
+    "color": "#c9a0f5"
+  },
+  {
+    "id": "alchemy",
+    "name": "별빛 연금술",
+    "text": "합성으로 생긴 동료는 그 웨이브부터 2웨이브 동안 공격력이 60% 오릅니다.",
+    "scale": [
+      "60%"
+    ],
+    "icon": 20,
+    "atlas": "relics-v2",
+    "rarity": "UR",
+    "color": "#c9a0f5"
+  },
+  {
+    "id": "chalice",
+    "name": "독화의 성배",
+    "text": "화상과 중독 3중첩을 함께 가진 적이 받는 피해가 70% 늘어납니다.",
+    "scale": [
+      "70%"
+    ],
+    "icon": 23,
+    "atlas": "relics-v2",
+    "rarity": "UR",
+    "color": "#c9a0f5"
+  },
+  {
+    "id": "royal_seal",
+    "name": "결전의 인장",
+    "text": "보스가 나타날 때마다 별빛을 30 얻고, 보스에게 주는 피해가 40% 늘어납니다.",
+    "scale": [
+      "30",
+      "40%"
+    ],
+    "icon": 24,
+    "atlas": "relics-v2",
+    "rarity": "UR",
+    "color": "#86c8ee"
+  },
+  {
+    "id": "gift_ribbon",
+    "name": "기적의 리본",
+    "text": "동료를 소환하면 25% 확률로 리본을 단 2성으로 나옵니다.",
+    "scale": [
+      "25%"
+    ],
+    "icon": 25,
+    "atlas": "relics-v2",
+    "rarity": "UR",
+    "color": "#c9a0f5"
+  },
+  {
+    "id": "broken_clock",
+    "name": "시간의 보석",
+    "text": "버프 필살기와 트라우마 변신의 지속 시간이 100% 늘어납니다.",
+    "scale": [
+      "100%"
+    ],
+    "icon": 26,
+    "atlas": "relics-v2",
+    "rarity": "UR",
+    "color": "#c9a0f5"
+  }
+]
