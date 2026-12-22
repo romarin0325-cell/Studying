@@ -1,0 +1,1010 @@
+{
+  "star_boy": {
+    "stance": {"action": "flick", "strength": 0.91, "pins": [[-16, -21], [-18, -37], [-16, -24], [16, -24]]},
+    "motion": "falling_star",
+    "rot": 0,
+    "projectile": [
+      "effects-expansion",
+      3
+    ],
+    "contact": [
+      "effects-expansion",
+      7
+    ],
+    "emblem": [
+      "ultimates-extra-a",
+      0
+    ],
+    "skill": "starfall",
+    "strike": 0.29,
+    "life": 1.12,
+    "punch": 5,
+    "voice": "glass",
+    "portrait": [0.547, 0.497, 0.618, 0.887],
+    "accent": "#7eddfa"
+  },
+  "snow_rabbit": {
+    "stance": {"action": "hop", "strength": 1.0, "pins": [[0, -21], [10, -38], [-14, -24], [14, -24]]},
+    "motion": "snow",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      4
+    ],
+    "contact": [
+      "effects",
+      4
+    ],
+    "emblem": [
+      "ultimates-extra-a",
+      1
+    ],
+    "skill": "freeze",
+    "strike": 0.35,
+    "life": 1.04,
+    "punch": 4,
+    "voice": "ice",
+    "portrait": [0.58, 0.51, 0.617, 0.914],
+    "accent": "#9bdfef"
+  },
+  "silver_rabbit": {
+    "stance": {"action": "beam", "strength": 0.85, "pins": [[0, -24], [-20, -32], [-16, -26], [16, -26]]},
+    "motion": "comets",
+    "rot": 0.18,
+    "projectile": [
+      "effects",
+      18
+    ],
+    "contact": [
+      "effects",
+      18
+    ],
+    "emblem": [
+      "ultimates",
+      13
+    ],
+    "skill": "march",
+    "strike": 0.39,
+    "life": 1.25,
+    "punch": 2,
+    "voice": "glass",
+    "portrait": [0.527, 0.519, 0.671, 0.763],
+    "accent": "#c4e5df"
+  },
+  "night_rabbit": {
+    "stance": {"action": "hop", "strength": 0.86, "pins": [[13, -24], [17, -36], [-16, -25], [16, -25]]},
+    "motion": "leap",
+    "rot": -2.356194490192345,
+    "projectile": [
+      "effects",
+      6
+    ],
+    "contact": [
+      "effects",
+      6
+    ],
+    "emblem": [
+      "ultimates-extra-a",
+      2
+    ],
+    "skill": "flurry",
+    "strike": 0.2,
+    "life": 0.91,
+    "punch": 5,
+    "voice": "knife",
+    "portrait": [0.486, 0.532, 0.648, 0.823],
+    "accent": "#bd91e3"
+  },
+  "siren": {
+    "stance": {"action": "float", "strength": 1.08, "pins": [[-14, -24], [19, -39], [-13, -23], [13, -23]]},
+    "motion": "song",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      14
+    ],
+    "contact": [
+      "effects",
+      14
+    ],
+    "emblem": [
+      "ultimates",
+      12
+    ],
+    "skill": "haste",
+    "strike": 0.42,
+    "life": 1.32,
+    "punch": 2,
+    "voice": "tide",
+    "portrait": [0.479, 0.504, 0.704, 0.727],
+    "accent": "#91d8f7"
+  },
+  "mushroom_king": {
+    "stance": {"action": "throw", "strength": 0.73, "pins": [[-17, -30], [-18, -26], [-14, -29], [14, -29]]},
+    "motion": "spores",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      12
+    ],
+    "contact": [
+      "effects",
+      12
+    ],
+    "emblem": [
+      "ultimates-extra-a",
+      3
+    ],
+    "skill": "plague",
+    "strike": 0.37,
+    "life": 1.05,
+    "punch": 3,
+    "voice": "thorn",
+    "portrait": [0.49, 0.477, 0.904, 0.69],
+    "accent": "#baaf66"
+  },
+  "underdog": {
+    "stance": {"action": "throw", "strength": 0.94, "pins": [[15, -28], [18, -31], [-16, -28], [16, -28]]},
+    "motion": "stone",
+    "rot": 0,
+    "projectile": [
+      "effects-companion-sweet",
+      3
+    ],
+    "contact": [
+      "effects-companion-sweet",
+      7
+    ],
+    "emblem": [
+      "effects-companion-sweet",
+      7
+    ],
+    "skill": "bigshow",
+    "strike": 0.47,
+    "life": 1.27,
+    "punch": 12,
+    "voice": "stone",
+    "portrait": [0.552, 0.51, 0.702, 0.824],
+    "accent": "#d8bea0"
+  },
+  "joker": {
+    "stance": {"action": "flick", "strength": 1.19, "pins": [[-32, -56], [32, -56], [-24, -53], [24, -53]]},
+    "motion": "cards",
+    "rot": 0,
+    "projectile": [
+      "effects-companion-sweet",
+      1
+    ],
+    "contact": [
+      "effects-companion-sweet",
+      5
+    ],
+    "emblem": [
+      "effects-companion-sweet",
+      5
+    ],
+    "skill": "roulette",
+    "strike": 0.46,
+    "life": 1.3,
+    "punch": 5,
+    "voice": "chime",
+    "portrait": [0.536, 0.462, 0.671, 0.796],
+    "accent": "#f06aa8"
+  },
+  "sunflower": {
+    "stance": {"action": "chime", "strength": 0.99, "pins": [[-12, -28], [19, -43], [-15, -25], [15, -25]]},
+    "motion": "sunbeam",
+    "rot": 0,
+    "projectile": [
+      "effects-companion-sweet",
+      2
+    ],
+    "contact": [
+      "effects-companion-sweet",
+      6
+    ],
+    "emblem": [
+      "effects-companion-sweet",
+      6
+    ],
+    "skill": "solarflare",
+    "strike": 0.45,
+    "life": 1.25,
+    "punch": 6,
+    "voice": "flare",
+    "portrait": [0.504, 0.449, 0.644, 0.88],
+    "accent": "#ffd05b"
+  },
+  "great_detective": {
+    "stance": {"action": "aim", "strength": 1.0, "pins": [[-12, -32], [16, -37], [-17, -33], [17, -33]]},
+    "motion": "needle",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      13
+    ],
+    "contact": [
+      "effects",
+      13
+    ],
+    "emblem": [
+      "ultimates-extra-a",
+      4
+    ],
+    "skill": "expose",
+    "strike": 0.31,
+    "life": 0.95,
+    "punch": 3,
+    "voice": "glass",
+    "portrait": [0.526, 0.487, 0.678, 0.807],
+    "accent": "#f2d8a0"
+  },
+  "guardian": {
+    "stance": {"action": "slam", "strength": 0.92, "pins": [[0, -24], [0, -43], [-13, -25], [13, -25]]},
+    "motion": "quake",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      7
+    ],
+    "contact": [
+      "effects",
+      7
+    ],
+    "emblem": [
+      "ultimates-extra-a",
+      5
+    ],
+    "skill": "quake",
+    "strike": 0.31,
+    "life": 1.1,
+    "punch": 9,
+    "voice": "stone",
+    "portrait": [0.512, 0.484, 0.732, 0.742],
+    "accent": "#e2ba75"
+  },
+  "avalanche_maid": {
+    "stance": {"action": "chime", "strength": 1.04, "pins": [[8, -25], [23, -37], [-17, -24], [17, -24]]},
+    "motion": "icicles",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      5
+    ],
+    "contact": [
+      "effects",
+      5
+    ],
+    "emblem": [
+      "ultimates-extra-a",
+      6
+    ],
+    "skill": "avalanche",
+    "strike": 0.45,
+    "life": 1.2,
+    "punch": 6,
+    "voice": "ice",
+    "portrait": [0.498, 0.449, 0.822, 0.728],
+    "accent": "#9fc5f7"
+  },
+  "santa": {
+    "stance": {"action": "throw", "strength": 1.22, "pins": [[-18, -21], [18, -23], [-17, -25], [17, -25]]},
+    "motion": "present",
+    "rot": 0,
+    "projectile": [
+      "effects-expansion",
+      1
+    ],
+    "contact": [
+      "effects-expansion",
+      9
+    ],
+    "emblem": [
+      "ultimates",
+      4
+    ],
+    "skill": "gift",
+    "strike": 0.44,
+    "life": 1.46,
+    "punch": 2,
+    "voice": "chime",
+    "portrait": [0.53, 0.482, 0.656, 0.713],
+    "accent": "#f7b994"
+  },
+  "red_dragon": {
+    "stance": {"action": "wing", "strength": 1.14, "pins": [[14, -27], [26, -37], [-20, -35], [20, -35]]},
+    "motion": "dragon",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      10
+    ],
+    "contact": [
+      "effects",
+      10
+    ],
+    "emblem": [
+      "ultimates-extra-a",
+      7
+    ],
+    "skill": "dragon",
+    "strike": 0.36,
+    "life": 1.16,
+    "punch": 6,
+    "voice": "flare",
+    "portrait": [0.512, 0.467, 0.75, 0.716],
+    "accent": "#ff805c"
+  },
+  "aurora": {
+    "stance": {"action": "float", "strength": 0.87, "pins": [[12, -26], [-19, -47], [-15, -29], [15, -29]]},
+    "motion": "mirror_shard",
+    "rot": 0,
+    "projectile": [
+      "effects-trio",
+      2
+    ],
+    "contact": [
+      "effects-trio",
+      5
+    ],
+    "emblem": [
+      "ultimates-extra-b",
+      0
+    ],
+    "skill": "mirror",
+    "strike": 0.26,
+    "life": 1.34,
+    "punch": 4,
+    "voice": "glass",
+    "portrait": [0.533, 0.505, 0.699, 0.788],
+    "accent": "#d6befa"
+  },
+  "toffee_apple": {
+    "stance": {"action": "beam", "strength": 1.11, "pins": [[16, -27], [17, -30], [-16, -28], [16, -28]]},
+    "motion": "candy",
+    "rot": 0,
+    "projectile": [
+      "effects-companion-sweet",
+      0
+    ],
+    "contact": [
+      "effects-companion-sweet",
+      4
+    ],
+    "emblem": [
+      "effects-companion-sweet",
+      4
+    ],
+    "skill": "applebomb",
+    "strike": 0.31,
+    "life": 1.05,
+    "punch": 3,
+    "voice": "chime",
+    "portrait": [0.534, 0.518, 0.622, 0.89],
+    "accent": "#f26040"
+  },
+  "antropy": {
+    "stance": {"action": "float", "strength": 0.74, "pins": [[15, -26], [-20, -25], [-17, -27], [17, -27]]},
+    "motion": "ringshot",
+    "rot": 0,
+    "projectile": [
+      "effects-companion-twilight",
+      3
+    ],
+    "contact": [
+      "effects-companion-twilight",
+      7
+    ],
+    "emblem": [
+      "effects-companion-twilight",
+      7
+    ],
+    "skill": "requiem",
+    "strike": 0.44,
+    "life": 1.18,
+    "punch": 5,
+    "voice": "void",
+    "portrait": [0.496, 0.486, 0.686, 0.69],
+    "accent": "#e2d8ff"
+  },
+  "demon_king": {
+    "stance": {"action": "beam", "strength": 1.17, "pins": [[-17, -29], [25, -32], [-18, -27], [18, -27]]},
+    "motion": "deathbolt",
+    "rot": 0,
+    "projectile": [
+      "effects-demon-miracle",
+      0
+    ],
+    "contact": [
+      "effects-demon-miracle",
+      4
+    ],
+    "emblem": [
+      "effects-deathhand",
+      0
+    ],
+    "skill": "deathhand",
+    "strike": 0.56,
+    "life": 1.3,
+    "punch": 9,
+    "voice": "void",
+    "portrait": [0.483, 0.491, 0.681, 0.773],
+    "accent": "#b48be5"
+  },
+  "storm_sage": {
+    "stance": {"action": "wing", "strength": 0.82, "pins": [[12, -21], [-16, -39], [-18, -29], [18, -29]]},
+    "motion": "ribbon",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      8
+    ],
+    "contact": [
+      "effects",
+      8
+    ],
+    "emblem": [
+      "ultimates-extra-b",
+      1
+    ],
+    "skill": "vortex",
+    "strike": 0.4,
+    "life": 1.21,
+    "punch": 4,
+    "voice": "tide",
+    "portrait": [0.503, 0.485, 0.887, 0.69],
+    "accent": "#8dd2c4"
+  },
+  "flame_sage": {
+    "stance": {"action": "throw", "strength": 1.05, "pins": [[15, -30], [-16, -31], [-21, -32], [21, -32]]},
+    "motion": "embers",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      11
+    ],
+    "contact": [
+      "effects",
+      11
+    ],
+    "emblem": [
+      "ultimates-extra-b",
+      2
+    ],
+    "skill": "combust",
+    "strike": 0.37,
+    "life": 1.1,
+    "punch": 6,
+    "voice": "flare",
+    "portrait": [0.493, 0.486, 0.834, 0.69],
+    "accent": "#edab55"
+  },
+  "lightning_sage": {
+    "stance": {"action": "flick", "strength": 1.08, "pins": [[-26, -58], [26, -58], [-14, -59], [14, -59]]},
+    "motion": "bolt",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      9
+    ],
+    "contact": [
+      "effects",
+      9
+    ],
+    "emblem": [
+      "ultimates-extra-b",
+      3
+    ],
+    "skill": "thunder",
+    "strike": 0.32,
+    "life": 1.1,
+    "punch": 7,
+    "voice": "thunder",
+    "portrait": [0.506, 0.486, 0.759, 0.69],
+    "accent": "#f2db84"
+  },
+  "time_magician": {
+    "stance": {"action": "beam", "strength": 0.86, "pins": [[-17, -33], [18, -35], [-19, -33], [19, -33]], "forms": {"trauma": {"action": "flick", "strength": 1.0, "pins": [[14, -27], [-17, -36], [-16, -27], [16, -27]]}}},
+    "motion": "time_needle",
+    "rot": 0,
+    "projectile": [
+      "effects-expansion",
+      4
+    ],
+    "contact": [
+      "effects-expansion",
+      10
+    ],
+    "emblem": [
+      "ultimates",
+      15
+    ],
+    "skill": "trauma",
+    "strike": 0.56,
+    "life": 1.56,
+    "punch": 6,
+    "voice": "void",
+    "portrait": [0.492, 0.475, 0.725, 0.69],
+    "accent": "#e093df"
+  },
+  "ancient_dragon": {
+    "stance": {"action": "wing", "strength": 0.88, "pins": [[0, -29], [0, -69], [-20, -30], [20, -30]]},
+    "motion": "cross",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      19
+    ],
+    "contact": [
+      "effects",
+      19
+    ],
+    "emblem": [
+      "ultimates",
+      14
+    ],
+    "skill": "awaken",
+    "strike": 0.5,
+    "life": 1.46,
+    "punch": 3,
+    "voice": "glass",
+    "portrait": [0.487, 0.549, 0.727, 0.708],
+    "accent": "#e1c486"
+  },
+  "phantom": {
+    "stance": {"action": "flick", "strength": 0.95, "pins": [[2, -21], [14, -38], [-11, -21], [11, -21]]},
+    "motion": "claws",
+    "rot": 0.7853981633974483,
+    "projectile": [
+      "effects",
+      15
+    ],
+    "contact": [
+      "effects",
+      15
+    ],
+    "emblem": [
+      "fx-emblems",
+      0
+    ],
+    "skill": "nightmare",
+    "strike": 0.44,
+    "life": 1.33,
+    "punch": 6,
+    "voice": "void",
+    "portrait": [0.493, 0.475, 0.706, 0.74],
+    "accent": "#c9a0cb"
+  },
+  "cure_master": {
+    "stance": {"action": "chime", "strength": 0.95, "pins": [[0, -28], [17, -29], [-14, -28], [14, -28]]},
+    "motion": "syringe",
+    "rot": 0,
+    "projectile": [
+      "effects-companion-twilight",
+      0
+    ],
+    "contact": [
+      "effects-companion-twilight",
+      4
+    ],
+    "emblem": [
+      "effects-companion-twilight",
+      4
+    ],
+    "skill": "lemonade",
+    "strike": 0.36,
+    "life": 1.35,
+    "punch": 1,
+    "voice": "chime",
+    "portrait": [0.521, 0.478, 0.662, 0.718],
+    "accent": "#ffafd5"
+  },
+  "ash": {
+    "stance": {"action": "wing", "strength": 1.0, "pins": [[-20, -34], [31, -34], [-20, -34], [20, -34]]},
+    "motion": "blackfire",
+    "rot": 0,
+    "projectile": [
+      "effects-companion-twilight",
+      2
+    ],
+    "contact": [
+      "effects-companion-twilight",
+      6
+    ],
+    "emblem": [
+      "effects-companion-twilight",
+      6
+    ],
+    "skill": "armageddon",
+    "strike": 0.59,
+    "life": 1.44,
+    "punch": 10,
+    "voice": "flare",
+    "portrait": [0.52, 0.468, 0.691, 0.72],
+    "accent": "#ff995b"
+  },
+  "miracle_larva": {
+    "stance": {"action": "hop", "strength": 0.87, "pins": [[0, -23], [14, -37], [-13, -23], [13, -23]], "forms": {"miracle_cocoon": {"action": "chime", "strength": 0.68, "pins": [[0, -26], [0, -56], [-18, -33], [18, -33]]}, "miracle_wing": {"action": "wing", "strength": 1.0, "pins": [[0, -27], [21, -40], [-17, -31], [17, -31]]}, "abyss_wing": {"action": "wing", "strength": 1.08, "pins": [[0, -27], [-21, -40], [-17, -31], [17, -31]]}}},
+    "motion": "metamorphosis",
+    "rot": 0,
+    "projectile": [
+      "effects-demon-miracle",
+      1
+    ],
+    "contact": [
+      "effects-demon-miracle",
+      5
+    ],
+    "emblem": [
+      "effects-eclose",
+      2
+    ],
+    "skill": "miracle_eclose",
+    "strike": 0.52,
+    "life": 1.57,
+    "punch": 3,
+    "voice": "glass",
+    "portrait": [0.538, 0.49, 0.689, 0.787],
+    "accent": "#a9df9b"
+  },
+  "zeke": {
+    "stance": {"action": "cut", "strength": 1.15, "pins": [[-29, -36], [-29, -52], [-27, -42], [24, -40]]},
+    "motion": "crescent",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      0
+    ],
+    "contact": [
+      "effects",
+      0
+    ],
+    "emblem": [
+      "ultimates",
+      8
+    ],
+    "skill": "inferno",
+    "strike": 0.46,
+    "life": 1.47,
+    "punch": 9,
+    "voice": "flare",
+    "portrait": [0.519, 0.461, 0.738, 0.725],
+    "accent": "#ff995c"
+  },
+  "luna": {
+    "stance": {"action": "cut", "strength": 0.89, "pins": [[-18, -25], [19, -28], [-24, -24], [24, -24]]},
+    "motion": "daggers",
+    "rot": -0.7853981633974483,
+    "projectile": [
+      "luna-blade",
+      0
+    ],
+    "contact": [
+      "luna-blade",
+      1
+    ],
+    "emblem": [
+      "ultimates",
+      10
+    ],
+    "skill": "execute",
+    "strike": 0.24,
+    "life": 1.3,
+    "punch": 5,
+    "voice": "knife",
+    "portrait": [0.506, 0.516, 0.685, 0.829],
+    "accent": "#c5a0ff"
+  },
+  "jasmine": {
+    "stance": {"action": "chime", "strength": 0.83, "pins": [[26, -63], [-23, -64], [-21, -63], [21, -63]]},
+    "motion": "halo",
+    "rot": 0,
+    "projectile": [
+      "effects-expansion",
+      2
+    ],
+    "contact": [
+      "effects-expansion",
+      9
+    ],
+    "emblem": [
+      "ultimates",
+      5
+    ],
+    "skill": "goddess",
+    "strike": 0.52,
+    "life": 1.58,
+    "punch": 6,
+    "voice": "glass",
+    "portrait": [0.515, 0.485, 0.729, 0.71],
+    "accent": "#ffe6a5"
+  },
+  "queen": {
+    "stance": {"action": "flick", "strength": 0.71, "pins": [[-20, -37], [24, -39], [-19, -35], [19, -35]]},
+    "motion": "petals",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      16
+    ],
+    "contact": [
+      "effects",
+      16
+    ],
+    "emblem": [
+      "ultimates-extra-b",
+      4
+    ],
+    "skill": "dividend",
+    "strike": 0.48,
+    "life": 1.57,
+    "punch": 4,
+    "voice": "chime",
+    "portrait": [0.466, 0.478, 0.843, 0.69],
+    "accent": "#e9a5bb"
+  },
+  "rumi": {
+    "stance": {"action": "beam", "strength": 0.94, "pins": [[0, -24], [19, -41], [-14, -25], [14, -25]]},
+    "motion": "star",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      1
+    ],
+    "contact": [
+      "effects",
+      1
+    ],
+    "emblem": [
+      "ultimates",
+      9
+    ],
+    "skill": "echo",
+    "strike": 0.5,
+    "life": 1.41,
+    "punch": 2,
+    "voice": "glass",
+    "portrait": [0.482, 0.458, 0.71, 0.754],
+    "accent": "#7dddf1"
+  },
+  "cherry_prince": {
+    "stance": {"action": "cut", "strength": 0.96, "pins": [[12, -29], [-16, -34], [-16, -26], [16, -26]]},
+    "motion": "royal_blade",
+    "rot": 0,
+    "projectile": [
+      "effects-expansion",
+      5
+    ],
+    "contact": [
+      "effects-expansion",
+      8
+    ],
+    "emblem": [
+      "ultimates",
+      11
+    ],
+    "skill": "royal",
+    "strike": 0.29,
+    "life": 1.37,
+    "punch": 8,
+    "voice": "knife",
+    "portrait": [0.49, 0.496, 0.777, 0.69],
+    "accent": "#ffacc4"
+  },
+  "venom": {
+    "stance": {"action": "float", "strength": 0.91, "pins": [[13, -27], [-17, -34], [-16, -28], [16, -28]]},
+    "motion": "venomdrop",
+    "rot": 0,
+    "projectile": [
+      "effects-companion-twilight",
+      1
+    ],
+    "contact": [
+      "effects-companion-twilight",
+      5
+    ],
+    "emblem": [
+      "effects-companion-twilight",
+      5
+    ],
+    "skill": "venomplague",
+    "strike": 0.55,
+    "life": 1.58,
+    "punch": 6,
+    "voice": "thorn",
+    "portrait": [0.484, 0.523, 0.815, 0.71],
+    "accent": "#a1db6d"
+  },
+  "behemoth": {
+    "stance": {"action": "slam", "strength": 1.2, "pins": [[0, -24], [0, -51], [-17, -22], [17, -22]]},
+    "motion": "quake",
+    "rot": 0,
+    "projectile": [
+      "effects-behemoth",
+      0
+    ],
+    "contact": [
+      "effects-behemoth",
+      0
+    ],
+    "emblem": [
+      "effects-behemoth",
+      1
+    ],
+    "skill": "crush",
+    "strike": 0.25,
+    "life": 1.65,
+    "punch": 7,
+    "voice": "stone",
+    "portrait": [0.492, 0.482, 0.756, 0.724],
+    "accent": "#b9dd6a"
+  },
+  "gold_dragon": {
+    "stance": {"action": "wing", "strength": 1.12, "pins": [[0, -22], [0, -67], [-18, -25], [18, -25]]},
+    "motion": "cross",
+    "rot": 0,
+    "projectile": [
+      "gold-breath",
+      0
+    ],
+    "contact": [
+      "gold-breath",
+      3
+    ],
+    "emblem": [
+      "gold-breath",
+      4
+    ],
+    "skill": "ultimate_breath",
+    "strike": 0.4,
+    "life": 1.5,
+    "punch": 3,
+    "voice": "thunder",
+    "portrait": [0.51, 0.508, 0.709, 0.703],
+    "accent": "#efc466"
+  },
+  "time_ruler": {
+    "stance": {"action": "chime", "strength": 0.75, "pins": [[17, -25], [17, -25], [-18, -25], [18, -25]]},
+    "motion": "clock",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      20
+    ],
+    "contact": [
+      "effects",
+      20
+    ],
+    "emblem": [
+      "ultimates",
+      2
+    ],
+    "skill": "rewind",
+    "strike": 0.5,
+    "life": 1.56,
+    "punch": 4,
+    "voice": "glass",
+    "portrait": [0.499, 0.485, 0.725, 0.763],
+    "accent": "#c4bcf4"
+  },
+  "galaxy_whale": {
+    "stance": {"action": "float", "strength": 1.23, "pins": [[-20, -46], [21, -46], [-18, -43], [18, -43]]},
+    "motion": "planet",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      17
+    ],
+    "contact": [
+      "effects",
+      17
+    ],
+    "emblem": [
+      "ultimates",
+      1
+    ],
+    "skill": "singularity",
+    "strike": 0.79,
+    "life": 1.72,
+    "punch": 9,
+    "voice": "void",
+    "portrait": [0.495, 0.498, 0.694, 0.742],
+    "accent": "#90a9ec"
+  },
+  "doom": {
+    "stance": {"action": "beam", "strength": 0.71, "pins": [[14, -27], [-15, -37], [-17, -27], [17, -27]]},
+    "motion": "contract",
+    "rot": 0,
+    "projectile": [
+      "effects-expansion",
+      0
+    ],
+    "contact": [
+      "effects-expansion",
+      6
+    ],
+    "emblem": [
+      "ultimates",
+      3
+    ],
+    "skill": "fortune",
+    "strike": 0.47,
+    "life": 1.46,
+    "punch": 7,
+    "voice": "chime",
+    "portrait": [0.506, 0.479, 0.768, 0.69],
+    "accent": "#ad97da"
+  },
+  "cinderella": {
+    "stance": {"action": "hop", "strength": 0.86, "pins": [[11, -22], [-22, -38], [-16, -24], [16, -24]]},
+    "motion": "glass",
+    "rot": 0,
+    "projectile": [
+      "effects",
+      3
+    ],
+    "contact": [
+      "effects",
+      3
+    ],
+    "emblem": [
+      "ultimates",
+      0
+    ],
+    "skill": "glassfall",
+    "strike": 0.56,
+    "life": 1.69,
+    "punch": 8,
+    "voice": "glass",
+    "portrait": [0.489, 0.48, 0.645, 0.714],
+    "accent": "#f7a5cc"
+  },
+  "harmonious": {
+    "stance": {"action": "chime", "strength": 1.18, "pins": [[-17, -29], [16, -31], [-18, -27], [18, -27]]},
+    "motion": "harmony_bell",
+    "rot": 0,
+    "projectile": [
+      "effects-trio",
+      1
+    ],
+    "contact": [
+      "effects-trio",
+      4
+    ],
+    "emblem": [
+      "ultimates",
+      7
+    ],
+    "skill": "harmony",
+    "strike": 0.54,
+    "life": 1.65,
+    "punch": 3,
+    "voice": "chime",
+    "portrait": [0.516, 0.484, 0.679, 0.782],
+    "accent": "#9ce3c5"
+  },
+  "frost_witch": {
+    "stance": {"action": "beam", "strength": 0.85, "pins": [[-13, -27], [20, -37], [-18, -28], [18, -28]]},
+    "motion": "ice_lance",
+    "rot": 0,
+    "projectile": [
+      "effects-trio",
+      0
+    ],
+    "contact": [
+      "effects-trio",
+      3
+    ],
+    "emblem": [
+      "ultimates",
+      6
+    ],
+    "skill": "ice_court",
+    "strike": 0.43,
+    "life": 1.54,
+    "punch": 8,
+    "voice": "ice",
+    "portrait": [0.472, 0.508, 0.727, 0.73],
+    "accent": "#a8e4fa"
+  }
+}

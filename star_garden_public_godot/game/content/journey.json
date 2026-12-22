@@ -1,0 +1,1129 @@
+{
+  "BLESSINGS": [
+    {
+      "id": "arrival",
+      "name": "빛나는 초대장",
+      "category": "즉시",
+      "text": "편성 동료 한 명이 2성으로 합류합니다. 빈칸이 없으면 자리가 날 때 합류합니다.",
+      "icon": 0
+    },
+    {
+      "id": "surge",
+      "name": "내일의 새벽검",
+      "category": "다음 웨이브",
+      "text": "다음 웨이브 동안 모든 동료의 공격력이 25% 오릅니다.",
+      "icon": 1
+    },
+    {
+      "id": "training",
+      "name": "동행의 지혜",
+      "category": "성장",
+      "text": "이번 원정의 훈련 비용이 10%p 줄어듭니다(최대 50%).",
+      "icon": 2
+    },
+    {
+      "id": "oath",
+      "name": "별들의 약속",
+      "category": "영구",
+      "text": "이번 원정 동안 모든 동료의 공격력이 6%p 오릅니다.",
+      "icon": 3
+    },
+    {
+      "id": "purse",
+      "name": "여행자의 보급",
+      "category": "즉시",
+      "text": "골드 35를 즉시 얻습니다.",
+      "icon": 4
+    },
+    {
+      "id": "mend",
+      "name": "다시 피는 꽃",
+      "category": "회복",
+      "text": "코어 생명력 3을 회복하고 별빛을 20 채웁니다.",
+      "icon": 5
+    }
+  ],
+  "BOSSES": {
+    "artificial_demon": {
+      "name": "인조마신",
+      "color": "#8ee8ee",
+      "pattern": "seal",
+      "warning": "빛나는 한 행 2.4초 기절",
+      "exposeScale": 2,
+      "aura": 180,
+      "auraImmuneControl": "stun",
+      "trait": "한 행 기절 · 보스 주변 기절 무효 · 노출 효과 2배",
+      "frame": 0
+    },
+    "love_iris": {
+      "name": "아이리스",
+      "color": "#f7b6d4",
+      "pattern": "starlust",
+      "warning": "사랑의 시험 · 별빛이 가득 차 있으면 60 강탈",
+      "trait": "별빛이 가득 차 있으면 60 강탈",
+      "frame": 1
+    },
+    "curse_iris": {
+      "name": "저주받은 아이리스",
+      "color": "#bc8be0",
+      "pattern": "curse",
+      "warning": "저주 · 무작위 동료 한 명",
+      "trait": "무작위 동료 한 명에게 저주",
+      "frame": 2
+    },
+    "flora": {
+      "name": "플로라",
+      "color": "#c9dd8d",
+      "pattern": "stun1",
+      "warning": "꽃가루 폭풍 · 빛나는 1칸 2초 기절",
+      "immune": "poison",
+      "dotScale": {
+        "burn": 2
+      },
+      "aura": 180,
+      "trait": "한 칸 기절 · 보스 주변 중독 무효 · 화상 피해 2배",
+      "frame": 3
+    },
+    "poseidon": {
+      "name": "포세이돈",
+      "color": "#77c9e3",
+      "pattern": "stun1",
+      "warning": "해일의 일격 · 빛나는 1칸 2초 기절",
+      "immune": "burn",
+      "dotScale": {
+        "poison": 2
+      },
+      "aura": 180,
+      "trait": "한 칸 기절 · 보스 주변 화상 무효 · 중독 피해 2배",
+      "frame": 4
+    },
+    "beelzebub": {
+      "name": "벨제뷔트",
+      "color": "#dfa590",
+      "pattern": [
+        "warp",
+        "seal"
+      ],
+      "warning": "공간 붕괴 · 적이 앞으로 순간이동 (감속·기절·빙결 중이면 제외)",
+      "warnings": {
+        "warp": "공간 붕괴 · 적이 앞으로 순간이동 (감속·기절·빙결 중이면 제외)",
+        "seal": "붕괴의 문장 · 빛나는 한 행 2.4초 기절"
+      },
+      "trait": "한 행 기절 · 적을 앞으로 순간이동 (감속·기절·빙결 중이면 제외)",
+      "frame": 5
+    },
+    "thor": {
+      "name": "토르",
+      "color": "#a9dcff",
+      "pattern": "storm",
+      "warning": "신벌의 낙뢰 · 빛나는 3칸 기절, 별빛 감소",
+      "judgement": "천둥 기둥 · 빛나는 세로 3줄 3초 기절 (토르를 기절시키면 취소)",
+      "trait": "3칸 기절, 별빛 감소 · 길 중간에서 세로 3줄 기절 (토르를 기절시키면 취소)",
+      "atlas": "bosses-expansion",
+      "frame": 0
+    },
+    "ares": {
+      "name": "아레스",
+      "color": "#ffa88b",
+      "pattern": "shuffle",
+      "warning": "투신의 난무 · 모든 동료의 자리 뒤섞기",
+      "trait": "모든 동료의 자리 뒤섞기",
+      "atlas": "bosses-expansion",
+      "frame": 1
+    },
+    "astea": {
+      "name": "아스테아",
+      "color": "#e8d3ff",
+      "pattern": "judgement",
+      "warning": "천벌 · 빛나는 칸의 동료 소멸",
+      "basicScale": 0.5,
+      "deathWard": 180,
+      "trait": "한 칸의 동료 소멸 · 일반 공격·장판 피해 절반 · 보스 주변 즉사 무효",
+      "atlas": "bosses-expansion",
+      "frame": 2
+    }
+  },
+  "BOSS_ORDER": [
+    "artificial_demon",
+    "flora",
+    "love_iris",
+    "curse_iris",
+    "thor",
+    "poseidon",
+    "ares",
+    "beelzebub",
+    "astea"
+  ],
+  "CHALLENGE_WAVES": 18,
+  "CHAPTER_STAGES": 9,
+  "CLEAR_UNLOCKS": {},
+  "DEFAULT_DECK": [
+    "star_boy",
+    "snow_rabbit",
+    "night_rabbit",
+    "siren",
+    "great_detective"
+  ],
+  "GRID": 5,
+  "INTRO_STAGES": 9,
+  "LATE_COMPANIONS": [
+    "behemoth",
+    "underdog",
+    "toffee_apple",
+    "joker",
+    "sunflower",
+    "antropy",
+    "cure_master",
+    "ash",
+    "venom",
+    "demon_king",
+    "miracle_larva",
+    "gold_dragon"
+  ],
+  "LATE_UNLOCK_STAGE": 9,
+  "MAIN_STAGES": 36,
+  "MAX_RANK": 6,
+  "PARTS": [
+    {
+      "id": 1,
+      "name": "달빛의 별길",
+      "chapters": [
+        "별빛 산책",
+        "달빛 정원"
+      ],
+      "first": 1,
+      "last": 18,
+      "chapterAt": 0
+    },
+    {
+      "id": 2,
+      "name": "새벽의 별길",
+      "chapters": [
+        "새벽 정원",
+        "첫 햇살의 언덕"
+      ],
+      "first": 19,
+      "last": 36,
+      "chapterAt": 2
+    }
+  ],
+  "PART_STAGES": 18,
+  "PREVIOUS_MAIN_STAGES": 108,
+  "PREVIOUS_PART_STAGES": 54,
+  "RARITIES": [
+    "C",
+    "R",
+    "SR",
+    "UR"
+  ],
+  "RARITY": {
+    "C": {
+      "name": "커먼",
+      "color": "#88aaa3",
+      "motif": "잎"
+    },
+    "R": {
+      "name": "레어",
+      "color": "#68b8dd",
+      "motif": "물결"
+    },
+    "SR": {
+      "name": "슈퍼레어",
+      "color": "#bd95ed",
+      "motif": "별"
+    },
+    "UR": {
+      "name": "얼티밋레어",
+      "color": "#e6be6c",
+      "motif": "왕관"
+    }
+  },
+  "ROUTE": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      6,
+      16.5
+    ],
+    [
+      9,
+      21.5
+    ],
+    [
+      10,
+      27
+    ],
+    [
+      12,
+      31.5
+    ],
+    [
+      16,
+      40
+    ],
+    [
+      18,
+      43
+    ],
+    [
+      19,
+      47
+    ],
+    [
+      24,
+      55
+    ],
+    [
+      27,
+      58.5
+    ],
+    [
+      30,
+      63
+    ],
+    [
+      36,
+      70
+    ]
+  ],
+  "ROUTE_END": 70,
+  "TIERS": {
+    "easy": {
+      "name": "쉬움",
+      "unlock": 3,
+      "from": 1,
+      "to": 30,
+      "late": 1,
+      "lateAt": 6,
+      "boss": 1.05,
+      "weeklyLate": 0.4,
+      "rush": 9900,
+      "reward": 1.3
+    },
+    "hard": {
+      "name": "어려움",
+      "unlock": 18,
+      "from": 30,
+      "to": 70,
+      "late": 0.9,
+      "boss": 1.15,
+      "rush": 15200,
+      "reward": 2.3
+    },
+    "abyss": {
+      "name": "심연",
+      "unlock": 36,
+      "from": 70,
+      "to": 108,
+      "late": 1,
+      "boss": 1.25,
+      "rush": 22500,
+      "reward": 3.4
+    }
+  },
+  "TIER_IDS": [
+    "easy",
+    "hard",
+    "abyss"
+  ],
+  "TUNING": {
+    "heroDrawCost": 100,
+    "relicDrawCost": 80,
+    "heroRates": [
+      0.698,
+      0.25,
+      0.048,
+      0.004
+    ],
+    "pity": {
+      "normal": 200,
+      "season": 200
+    },
+    "basketHours": 0.25,
+    "basketMax": 8,
+    "dailyBonus": 30,
+    "duplicateGrowth": 1.58,
+    "enhanceStep": 0.05,
+    "levelStep": 0.04,
+    "levelCostBase": 90,
+    "levelCostGrowth": 1.12,
+    "specialStep": 0.1,
+    "specialEvery": 5,
+    "dispatchHours": 1,
+    "dispatchStageStep": 0.05,
+    "dispatchDust": 3,
+    "dispatchDreams": 0.6,
+    "idleHours": 4,
+    "idleDustPerHour": 168,
+    "idleDustStep": 24,
+    "firstClearBase": 160,
+    "firstClearStep": 10,
+    "challengeRewardScale": 3,
+    "beds": {
+      "rose": {
+        "unlock": 0,
+        "base": 120,
+        "growth": 1.05,
+        "knee": 25,
+        "steep": 1.09,
+        "knee2": 42,
+        "steep2": 1.2
+      },
+      "spring": {
+        "unlock": 7,
+        "base": 300,
+        "growth": 1.06,
+        "knee": 18,
+        "steep": 1.09,
+        "knee2": 28,
+        "steep2": 1.2
+      },
+      "seed": {
+        "unlock": 13,
+        "base": 700,
+        "growth": 1.06,
+        "knee": 12,
+        "steep": 1.09,
+        "knee2": 20,
+        "steep2": 1.2
+      },
+      "crit": {
+        "unlock": 18,
+        "base": 400,
+        "growth": 1.09,
+        "rise": 21,
+        "knee": 21,
+        "steep": 1.15,
+        "knee2": 30,
+        "steep2": 1.2,
+        "resampleFrom": 38,
+        "afterSoftCapPrice": 0.5,
+        "priceTransition": 12
+      },
+      "critDamage": {
+        "unlock": 18,
+        "base": 500,
+        "growth": 1.13,
+        "rise": 18,
+        "knee": 18,
+        "steep": 1.19,
+        "knee2": 25,
+        "steep2": 1.2
+      },
+      "stardust": {
+        "unlock": 24,
+        "base": 1200,
+        "growth": 1.05,
+        "rise": 34,
+        "knee": 34,
+        "steep": 1.11,
+        "knee2": 49,
+        "steep2": 1.2
+      }
+    },
+    "relicThresholdBase": 10,
+    "relicThresholdGrowth": 1.5,
+    "relicProbabilityHalf": 5
+  },
+  "VERSION": 2,
+  "STAGES": [
+    {
+      "name": "달빛 정원",
+      "color": "#7dbac1",
+      "world": 0,
+      "id": 0,
+      "caption": "1번째 별길 · 인조마신",
+      "bosses": [
+        "artificial_demon",
+        "artificial_demon",
+        "artificial_demon"
+      ],
+      "hp": 0.3,
+      "level": 0,
+      "cycle": 1,
+      "stage": 1,
+      "part": 1
+    },
+    {
+      "name": "잠든 숲의 노래",
+      "color": "#a9bd80",
+      "world": 3,
+      "id": 1,
+      "caption": "1번째 별길 · 플로라",
+      "bosses": [
+        "flora",
+        "flora",
+        "flora"
+      ],
+      "hp": 0.45499999999999996,
+      "level": 0,
+      "cycle": 1,
+      "stage": 2,
+      "part": 1
+    },
+    {
+      "name": "달빛 정원",
+      "color": "#7dbac1",
+      "world": 0,
+      "id": 2,
+      "caption": "1번째 별길 · 아이리스",
+      "bosses": [
+        "love_iris",
+        "love_iris",
+        "love_iris"
+      ],
+      "hp": 0.63,
+      "level": 0,
+      "cycle": 1,
+      "stage": 3,
+      "part": 1
+    },
+    {
+      "name": "황혼의 왕좌",
+      "color": "#c799ba",
+      "world": 5,
+      "id": 3,
+      "caption": "1번째 별길 · 저주받은 아이리스",
+      "bosses": [
+        "curse_iris",
+        "curse_iris",
+        "curse_iris"
+      ],
+      "hp": 0.9,
+      "level": 0,
+      "cycle": 1,
+      "stage": 4,
+      "part": 1
+    },
+    {
+      "name": "뇌명의 첨탑",
+      "color": "#96c9f3",
+      "world": 6,
+      "background": 0,
+      "id": 4,
+      "caption": "1번째 별길 · 토르",
+      "bosses": [
+        "thor",
+        "thor",
+        "thor"
+      ],
+      "hp": 1.1397290702671519,
+      "level": 3,
+      "cycle": 1,
+      "stage": 5,
+      "part": 1
+    },
+    {
+      "name": "푸른 심연",
+      "color": "#82aec7",
+      "world": 4,
+      "id": 5,
+      "caption": "1번째 별길 · 포세이돈",
+      "bosses": [
+        "poseidon",
+        "poseidon",
+        "poseidon"
+      ],
+      "hp": 2.039956361994471,
+      "level": 7,
+      "cycle": 1,
+      "stage": 6,
+      "part": 1
+    },
+    {
+      "name": "전쟁신의 성채",
+      "color": "#edab94",
+      "world": 7,
+      "background": 1,
+      "id": 6,
+      "caption": "1번째 별길 · 아레스",
+      "bosses": [
+        "ares",
+        "ares",
+        "ares"
+      ],
+      "hp": 2.529486093568531,
+      "level": 9,
+      "cycle": 1,
+      "stage": 7,
+      "part": 1
+    },
+    {
+      "name": "황혼의 왕좌",
+      "color": "#c799ba",
+      "world": 5,
+      "id": 7,
+      "caption": "1번째 별길 · 벨제뷔트",
+      "bosses": [
+        "beelzebub",
+        "beelzebub",
+        "beelzebub"
+      ],
+      "hp": 3.0965280022108814,
+      "level": 10,
+      "cycle": 1,
+      "stage": 8,
+      "part": 1
+    },
+    {
+      "name": "창세의 성원",
+      "color": "#dbc5fc",
+      "world": 8,
+      "background": 2,
+      "id": 8,
+      "caption": "1번째 별길 · 아스테아",
+      "bosses": [
+        "astea",
+        "astea",
+        "astea"
+      ],
+      "hp": 3.7365938049151928,
+      "level": 12,
+      "cycle": 1,
+      "stage": 9,
+      "part": 1
+    },
+    {
+      "name": "달빛 정원",
+      "color": "#7dbac1",
+      "world": 0,
+      "id": 9,
+      "caption": "2번째 별길 · 인조마신",
+      "bosses": [
+        "artificial_demon",
+        "artificial_demon",
+        "artificial_demon"
+      ],
+      "hp": 6.3125,
+      "level": 18,
+      "cycle": 2,
+      "stage": 10,
+      "part": 1
+    },
+    {
+      "name": "잠든 숲의 노래",
+      "color": "#a9bd80",
+      "world": 3,
+      "id": 10,
+      "caption": "2번째 별길 · 플로라",
+      "bosses": [
+        "flora",
+        "flora",
+        "flora"
+      ],
+      "hp": 7.015625,
+      "level": 20,
+      "cycle": 2,
+      "stage": 11,
+      "part": 1
+    },
+    {
+      "name": "달빛 정원",
+      "color": "#7dbac1",
+      "world": 0,
+      "id": 11,
+      "caption": "2번째 별길 · 아이리스",
+      "bosses": [
+        "love_iris",
+        "love_iris",
+        "love_iris"
+      ],
+      "hp": 7.71875,
+      "level": 22,
+      "cycle": 2,
+      "stage": 12,
+      "part": 1
+    },
+    {
+      "name": "황혼의 왕좌",
+      "color": "#c799ba",
+      "world": 5,
+      "id": 12,
+      "caption": "2번째 별길 · 저주받은 아이리스",
+      "bosses": [
+        "curse_iris",
+        "curse_iris",
+        "curse_iris"
+      ],
+      "hp": 8.3828125,
+      "level": 24,
+      "cycle": 2,
+      "stage": 13,
+      "part": 1
+    },
+    {
+      "name": "뇌명의 첨탑",
+      "color": "#96c9f3",
+      "world": 6,
+      "background": 0,
+      "id": 13,
+      "caption": "2번째 별길 · 토르",
+      "bosses": [
+        "thor",
+        "thor",
+        "thor"
+      ],
+      "hp": 9.046875,
+      "level": 26,
+      "cycle": 2,
+      "stage": 14,
+      "part": 1
+    },
+    {
+      "name": "푸른 심연",
+      "color": "#82aec7",
+      "world": 4,
+      "id": 14,
+      "caption": "2번째 별길 · 포세이돈",
+      "bosses": [
+        "poseidon",
+        "poseidon",
+        "poseidon"
+      ],
+      "hp": 9.7109375,
+      "level": 28,
+      "cycle": 2,
+      "stage": 15,
+      "part": 1
+    },
+    {
+      "name": "전쟁신의 성채",
+      "color": "#edab94",
+      "world": 7,
+      "background": 1,
+      "id": 15,
+      "caption": "2번째 별길 · 아레스",
+      "bosses": [
+        "ares",
+        "ares",
+        "ares"
+      ],
+      "hp": 10.375,
+      "level": 31,
+      "cycle": 2,
+      "stage": 16,
+      "part": 1
+    },
+    {
+      "name": "황혼의 왕좌",
+      "color": "#c799ba",
+      "world": 5,
+      "id": 16,
+      "caption": "2번째 별길 · 벨제뷔트",
+      "bosses": [
+        "beelzebub",
+        "beelzebub",
+        "beelzebub"
+      ],
+      "hp": 10.84375,
+      "level": 32,
+      "cycle": 2,
+      "stage": 17,
+      "part": 1
+    },
+    {
+      "name": "창세의 성원",
+      "color": "#dbc5fc",
+      "world": 8,
+      "background": 2,
+      "id": 17,
+      "caption": "2번째 별길 · 아스테아",
+      "bosses": [
+        "astea",
+        "astea",
+        "astea"
+      ],
+      "hp": 11.3125,
+      "level": 34,
+      "cycle": 2,
+      "stage": 18,
+      "part": 1
+    },
+    {
+      "name": "새벽 정원",
+      "color": "#7dbac1",
+      "world": 0,
+      "id": 18,
+      "caption": "3번째 별길 · 인조마신",
+      "bosses": [
+        "artificial_demon",
+        "artificial_demon",
+        "artificial_demon"
+      ],
+      "hp": 12.5625,
+      "level": 38,
+      "cycle": 3,
+      "stage": 19,
+      "part": 2
+    },
+    {
+      "name": "깨어난 숲의 노래",
+      "color": "#a9bd80",
+      "world": 3,
+      "id": 19,
+      "caption": "3번째 별길 · 플로라",
+      "bosses": [
+        "flora",
+        "flora",
+        "flora"
+      ],
+      "hp": 13.0625,
+      "level": 39,
+      "cycle": 3,
+      "stage": 20,
+      "part": 2
+    },
+    {
+      "name": "새벽 정원",
+      "color": "#7dbac1",
+      "world": 0,
+      "id": 20,
+      "caption": "3번째 별길 · 아이리스",
+      "bosses": [
+        "love_iris",
+        "love_iris",
+        "love_iris"
+      ],
+      "hp": 13.5625,
+      "level": 41,
+      "cycle": 3,
+      "stage": 21,
+      "part": 2
+    },
+    {
+      "name": "여명의 왕좌",
+      "color": "#c799ba",
+      "world": 5,
+      "id": 21,
+      "caption": "3번째 별길 · 저주받은 아이리스",
+      "bosses": [
+        "curse_iris",
+        "curse_iris",
+        "curse_iris"
+      ],
+      "hp": 14.0625,
+      "level": 42,
+      "cycle": 3,
+      "stage": 22,
+      "part": 2
+    },
+    {
+      "name": "벼락 새벽의 첨탑",
+      "color": "#96c9f3",
+      "world": 6,
+      "background": 0,
+      "id": 22,
+      "caption": "3번째 별길 · 토르",
+      "bosses": [
+        "thor",
+        "thor",
+        "thor"
+      ],
+      "hp": 14.5625,
+      "level": 44,
+      "cycle": 3,
+      "stage": 23,
+      "part": 2
+    },
+    {
+      "name": "맑은 심연",
+      "color": "#82aec7",
+      "world": 4,
+      "id": 23,
+      "caption": "3번째 별길 · 포세이돈",
+      "bosses": [
+        "poseidon",
+        "poseidon",
+        "poseidon"
+      ],
+      "hp": 15.0625,
+      "level": 46,
+      "cycle": 3,
+      "stage": 24,
+      "part": 2
+    },
+    {
+      "name": "잿불의 성채",
+      "color": "#edab94",
+      "world": 7,
+      "background": 1,
+      "id": 24,
+      "caption": "3번째 별길 · 아레스",
+      "bosses": [
+        "ares",
+        "ares",
+        "ares"
+      ],
+      "hp": 15.427083333333332,
+      "level": 47,
+      "cycle": 3,
+      "stage": 25,
+      "part": 2
+    },
+    {
+      "name": "여명의 왕좌",
+      "color": "#c799ba",
+      "world": 5,
+      "id": 25,
+      "caption": "3번째 별길 · 벨제뷔트",
+      "bosses": [
+        "beelzebub",
+        "beelzebub",
+        "beelzebub"
+      ],
+      "hp": 15.791666666666668,
+      "level": 48,
+      "cycle": 3,
+      "stage": 26,
+      "part": 2
+    },
+    {
+      "name": "재창세의 성원",
+      "color": "#dbc5fc",
+      "world": 8,
+      "background": 2,
+      "id": 26,
+      "caption": "3번째 별길 · 아스테아",
+      "bosses": [
+        "astea",
+        "astea",
+        "astea"
+      ],
+      "hp": 16.15625,
+      "level": 49,
+      "cycle": 3,
+      "stage": 27,
+      "part": 2
+    },
+    {
+      "name": "새벽 정원",
+      "color": "#7dbac1",
+      "world": 0,
+      "id": 27,
+      "caption": "4번째 별길 · 인조마신",
+      "bosses": [
+        "artificial_demon",
+        "artificial_demon",
+        "artificial_demon"
+      ],
+      "hp": 16.625,
+      "level": 51,
+      "cycle": 4,
+      "stage": 28,
+      "part": 2
+    },
+    {
+      "name": "깨어난 숲의 노래",
+      "color": "#a9bd80",
+      "world": 3,
+      "id": 28,
+      "caption": "4번째 별길 · 플로라",
+      "bosses": [
+        "flora",
+        "flora",
+        "flora"
+      ],
+      "hp": 17.09375,
+      "level": 52,
+      "cycle": 4,
+      "stage": 29,
+      "part": 2
+    },
+    {
+      "name": "새벽 정원",
+      "color": "#7dbac1",
+      "world": 0,
+      "id": 29,
+      "caption": "4번째 별길 · 아이리스",
+      "bosses": [
+        "love_iris",
+        "love_iris",
+        "love_iris"
+      ],
+      "hp": 17.5625,
+      "level": 54,
+      "cycle": 4,
+      "stage": 30,
+      "part": 2
+    },
+    {
+      "name": "여명의 왕좌",
+      "color": "#c799ba",
+      "world": 5,
+      "id": 30,
+      "caption": "4번째 별길 · 저주받은 아이리스",
+      "bosses": [
+        "curse_iris",
+        "curse_iris",
+        "curse_iris"
+      ],
+      "hp": 17.927083333333336,
+      "level": 55,
+      "cycle": 4,
+      "stage": 31,
+      "part": 2
+    },
+    {
+      "name": "벼락 새벽의 첨탑",
+      "color": "#96c9f3",
+      "world": 6,
+      "background": 0,
+      "id": 31,
+      "caption": "4번째 별길 · 토르",
+      "bosses": [
+        "thor",
+        "thor",
+        "thor"
+      ],
+      "hp": 18.291666666666664,
+      "level": 56,
+      "cycle": 4,
+      "stage": 32,
+      "part": 2
+    },
+    {
+      "name": "맑은 심연",
+      "color": "#82aec7",
+      "world": 4,
+      "id": 32,
+      "caption": "4번째 별길 · 포세이돈",
+      "bosses": [
+        "poseidon",
+        "poseidon",
+        "poseidon"
+      ],
+      "hp": 18.65625,
+      "level": 57,
+      "cycle": 4,
+      "stage": 33,
+      "part": 2
+    },
+    {
+      "name": "잿불의 성채",
+      "color": "#edab94",
+      "world": 7,
+      "background": 1,
+      "id": 33,
+      "caption": "4번째 별길 · 아레스",
+      "bosses": [
+        "ares",
+        "ares",
+        "ares"
+      ],
+      "hp": 19.020833333333336,
+      "level": 58,
+      "cycle": 4,
+      "stage": 34,
+      "part": 2
+    },
+    {
+      "name": "여명의 왕좌",
+      "color": "#c799ba",
+      "world": 5,
+      "id": 34,
+      "caption": "4번째 별길 · 벨제뷔트",
+      "bosses": [
+        "beelzebub",
+        "beelzebub",
+        "beelzebub"
+      ],
+      "hp": 19.385416666666664,
+      "level": 59,
+      "cycle": 4,
+      "stage": 35,
+      "part": 2
+    },
+    {
+      "name": "재창세의 성원",
+      "color": "#dbc5fc",
+      "world": 8,
+      "background": 2,
+      "id": 35,
+      "caption": "4번째 별길 · 아스테아",
+      "bosses": [
+        "astea",
+        "astea",
+        "astea"
+      ],
+      "hp": 19.75,
+      "level": 61,
+      "cycle": 4,
+      "stage": 36,
+      "part": 2
+    }
+  ],
+  "STAGE_THEMES": [
+    {
+      "name": "달빛 정원",
+      "color": "#7dbac1",
+      "world": 0
+    },
+    {
+      "name": "잠든 숲의 노래",
+      "color": "#a9bd80",
+      "world": 3
+    },
+    {
+      "name": "푸른 심연",
+      "color": "#82aec7",
+      "world": 4
+    },
+    {
+      "name": "황혼의 왕좌",
+      "color": "#c799ba",
+      "world": 5
+    },
+    {
+      "name": "뇌명의 첨탑",
+      "color": "#96c9f3",
+      "world": 6,
+      "background": 0
+    },
+    {
+      "name": "전쟁신의 성채",
+      "color": "#edab94",
+      "world": 7,
+      "background": 1
+    },
+    {
+      "name": "창세의 성원",
+      "color": "#dbc5fc",
+      "world": 8,
+      "background": 2
+    }
+  ],
+  "worlds": [
+    0,
+    1,
+    0,
+    3,
+    4,
+    2,
+    5,
+    3,
+    6
+  ],
+  "DAWN_NAMES": [
+    "새벽 정원",
+    "깨어난 숲의 노래",
+    "맑은 심연",
+    "여명의 왕좌",
+    "벼락 새벽의 첨탑",
+    "잿불의 성채",
+    "재창세의 성원"
+  ]
+}

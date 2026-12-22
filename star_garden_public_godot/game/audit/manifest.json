@@ -1,0 +1,4040 @@
+{
+  "files": {
+    "res://art/cast/abyss_wing.png": "7b2ac937c08989721cbd3149d2ce58d1fd78edcb462afceee0af157878805162",
+    "res://art/cast/ancient_dragon.png": "2c72691d1f4fde3d65ef624fb34d8dc120282fa71f59ea751cfec6f42eb9d781",
+    "res://art/cast/antropy.png": "84bb740689d5698475a70cf357cbd646e3ebde9af05b0d29b65a51ef8101751a",
+    "res://art/cast/ash.png": "0b7b4e2eb7f26458786b33e3692510d21d4330e74a746cd050fd678c33ac7499",
+    "res://art/cast/aurora.png": "4c9471e73172626b3549628a82413aca67db2ffc898c679aa8e10e169c5e7f8c",
+    "res://art/cast/avalanche_maid.png": "566312d69b85bf577a38c95ff803c9ab40b9c645f500c5e15d3510fe2b3776ff",
+    "res://art/cast/behemoth.png": "884bb310a1194114179c14af2619840887c3eb75bd7ec2ce10cee59f022a7baa",
+    "res://art/cast/cherry_prince.png": "eeebc0856088727a2cfe8134e146f38a33f5e89cd20357927da41e3f6e4a86b9",
+    "res://art/cast/cinderella.png": "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2",
+    "res://art/cast/cure_master.png": "9895b3bda44407146e23e12fd2020953c4d56e0fa460e7af32e27961a9c0b370",
+    "res://art/cast/demon_king.png": "a119bb6b13ced91bf94bf78673a2e44b24b3f63197a0ee07a7f715e0622420ca",
+    "res://art/cast/doom.png": "bd487025d518e156d2ae3fac4a080e2fb56c5bc0320da1894801c79c10934fe5",
+    "res://art/cast/flame_sage.png": "78637d67593a768beb9f1274b935629396841dd2dcc3c912382a84c0712cfc1d",
+    "res://art/cast/frost_witch.png": "94d170ffeda2c6bf2d168771278d77cdf9d15d9a94a91022de0dcb2fa8deabf8",
+    "res://art/cast/galaxy_whale.png": "044d4d765f6555ba7560fe34692ec0768f54939ac03b6bd956b7b1bf1b27b701",
+    "res://art/cast/gold_dragon.png": "dfc6eff672c67173c852e3d56e35f5fe096e129c3774928b6499fa65714a1b7e",
+    "res://art/cast/great_detective.png": "1f072df8db4df147f9ebcb3dc31e7a5fc79cfdd1406dd8e750e0bcda7ab5dc15",
+    "res://art/cast/guardian.png": "fe7076c42d6ddd58cca90967fa477e8194e7e797701ebdef5d9afc318562555d",
+    "res://art/cast/harmonious.png": "0b29f34ec4224dc0464fdafcbfdcfdcb93398877892fa74f97e2290ac87360a6",
+    "res://art/cast/jasmine.png": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0",
+    "res://art/cast/joker.png": "08cbf5ed35ec73bd7a9a1380360870ffc58b68faf8cbe9fe4b3bbe66edf1c779",
+    "res://art/cast/lightning_sage.png": "65694e129790428f246a1f4979a7c02dce4cc696d8b6a3e5001dbb1fafd8bee8",
+    "res://art/cast/luna.png": "9989d6ceaf278f454498b63b3529d50beb4ff2e262e5980f92a5176c4f7c35bd",
+    "res://art/cast/miracle_cocoon.png": "e00c31f4d7d2aafc793a3ca1f361ef942f42882c32e5f85d3f57f20fb173a570",
+    "res://art/cast/miracle_larva.png": "36ba8433aa28c2fa41b73a40478bb8fd938cd11c985630a6c07ac63e2618c150",
+    "res://art/cast/miracle_wing.png": "c2a685223d43592c1648b347aabf2ee376f2f9e282aaaaac42cddd3a9ab5109e",
+    "res://art/cast/mushroom_king.png": "5639f57e010a671480e09a92e66aefc3d4ce613eea5315f9bb01c313a6383253",
+    "res://art/cast/night_rabbit.png": "ce19100514b4efb6f676b70e956d9a04761c1b4141a5a4e14c30d17deaeb64ac",
+    "res://art/cast/phantom.png": "9eae3bf6da53b86d96ccd4e98a1a75a2c428e388e0f3b26d5925c5fffc89a9dd",
+    "res://art/cast/queen.png": "5119f493a79b37566b67af0ec855f0106e8d9b49cad8a573b467a22bdb4aca46",
+    "res://art/cast/red_dragon.png": "6c55bc6d2a4733e27514f6176b36d7e22fdbd04f33e6197c37459f20898c47b8",
+    "res://art/cast/rumi.png": "efcb04b1cf12642059b7e85d9aa94500978be0cc390cda8d4c26ed19e84c9420",
+    "res://art/cast/santa.png": "d7108d2192ad897eff0046bfb0e867156f4295177dcafa66160fcaf9a8c61bea",
+    "res://art/cast/silver_rabbit.png": "5e63b73f8c01b69564620efed33699f192bd83d3f252d0831e8a55e5cb418837",
+    "res://art/cast/siren.png": "71975199d648cd346cfaece5da837ef28a9ccf5f80074dcbccc59f38f102f2db",
+    "res://art/cast/snow_rabbit.png": "47df83cc095f80f489fc35cf63f625c4fc4685d54a4ba92788fd7d8a6bd28f95",
+    "res://art/cast/star_boy.png": "484cc16ca5cc65c4f54db462411d89b1a4374fda3625b2366df82346fa3b115a",
+    "res://art/cast/storm_sage.png": "4e1ff51e98dc88c9b8dfc6880a4ae78864e48038a3facd22ddb453dc3e071422",
+    "res://art/cast/sunflower.png": "b05ca114b97ebabe0a777ed6049c89400b681b701cd81f79129555e3336ca8a8",
+    "res://art/cast/time_magician.png": "497d5c23d1562209842d0573f51485dabcf559606253cdbf7031efb463a663a1",
+    "res://art/cast/time_ruler.png": "4e8e3c3f7f1f630385cc098c0811c03fe502215795ce58405b5de175fa01579c",
+    "res://art/cast/toffee_apple.png": "99dcd643135744929683ea2d3ec65be9297c069ecd0293147622134af774f6dd",
+    "res://art/cast/trauma.png": "9a1733cec33449bd856c17f4f7635b0edc471d8ab633cd4e1a92930084ff2714",
+    "res://art/cast/underdog.png": "3dbe8276c48d34d6d8c5a11c3952082ac3f274306e7b0151a2b440004881b117",
+    "res://art/cast/venom.png": "1874c815ceba1eab42abb61c92cdb92eb78686adf73827045c8e612005e34319",
+    "res://art/cast/zeke.png": "0bf9ea60600851e4b78fddb097c15ea9b0b8bf71b29689502cac2f40c48c8ea9",
+    "res://art/catalog/album.png": "fd61c24a6f3ee13fab08564ca10ac759f2bfbfd924bca9caa9427c882eb4af68",
+    "res://art/catalog/faces.png": "ca78df5c64e48d98cbf4a6cf8e448acde9c657edd9d8a691cde3acd6248795d8",
+    "res://art/catalog/figures.png": "92c6211f1cddeced03b9dac5c3e955b32fe39ae807d10291316a30a059294818",
+    "res://art/catalog/lids.png": "a43146995d7648ebb4e054342d8902056a1d197368513dd030fec832272d8c43",
+    "res://art/catalog/objects/realms-expansion-0.png": "809058076df1239ec00ab3bf93e562adcba421c3641e2d1403624588af8cf9ca",
+    "res://art/catalog/objects/realms-expansion-1.png": "9084ff1471e2e98b52c0d396fc86d8b8d7050461735c0776e4792ec3e32ead7f",
+    "res://art/catalog/objects/realms-expansion-2.png": "d153d195b2cda0a3572761b8307048ce23e0499af70b49ce0e2256f97d54733a",
+    "res://art/catalog/objects/relics-v2-0.png": "eecf36008b0d8c465b76827481752c5c762214cbe84d23d7e39ec924bb95ace0",
+    "res://art/catalog/objects/relics-v2-1.png": "a3e49aaeadbff81ed51f8f7f027654b72dfc82128d8d91dc4c744ecb654b6d73",
+    "res://art/catalog/objects/relics-v2-10.png": "dc45440ee9a05af21d0aa5c0339374a35789b09315e06aa728a430df64a9048f",
+    "res://art/catalog/objects/relics-v2-11.png": "8dc232afde3967f3712b0a2341627712e935a73e80320be5622371e3412fd04a",
+    "res://art/catalog/objects/relics-v2-12.png": "749fd1602db3d06152f0a4352926c88a5db154f04f25637be7f1db4a805167bb",
+    "res://art/catalog/objects/relics-v2-13.png": "768a6175554cd069c32a9b38de63f25596946a000ab68f0318d7bf01271a56d8",
+    "res://art/catalog/objects/relics-v2-14.png": "a54c3aea2c7cc4fd499b7147e3277c9a604c59e2667cdcbb07d03020b997adc8",
+    "res://art/catalog/objects/relics-v2-15.png": "f4d04992977acb2c6d8b499e2f2146ed110f327ace053cd6966b02f3a34a703c",
+    "res://art/catalog/objects/relics-v2-16.png": "8340594c182237a831a39727825904af6d01661fe00d003d8d68148ce90df58c",
+    "res://art/catalog/objects/relics-v2-17.png": "7f919403b0237fb10599a601a85da0654e90fe772b2f804aaec29a77607657e3",
+    "res://art/catalog/objects/relics-v2-18.png": "bc428ef0f27b3f01231c965531e46d2ae4d672f07e317c4544982f039e30ab2f",
+    "res://art/catalog/objects/relics-v2-19.png": "a206f4f50b7beea8ae63db9a9b09f8637249a4c1069746308dffdfebd458315a",
+    "res://art/catalog/objects/relics-v2-2.png": "3608f550bce67956e7a76c4314646f4b22febe7ce5eda0230b23a83e16b54981",
+    "res://art/catalog/objects/relics-v2-20.png": "e0c4c161f819f196becdcbfa012f9527841b99ed5e6765c2a3757c4a73ed828b",
+    "res://art/catalog/objects/relics-v2-21.png": "73c1402f149e3cfa68627b6090c701ede29057268d2f45d49521b453524c638b",
+    "res://art/catalog/objects/relics-v2-22.png": "02e084800f24d9f2f83f890fe4b2037eff67b16ca3e2adf5ddfba7da2af43673",
+    "res://art/catalog/objects/relics-v2-23.png": "a1cfbfa164a1101d2b98295d967984a714d79c951d163c675c10dffb14feb31f",
+    "res://art/catalog/objects/relics-v2-24.png": "cc4b96f27434f4f7a23e2a5331c76d27701ced7d9ff356f4d70e37280d47306f",
+    "res://art/catalog/objects/relics-v2-25.png": "9a865ef38cffd3acce264dcbf14fa6082d4b1c3c72153d58acb5bf884b8b441c",
+    "res://art/catalog/objects/relics-v2-26.png": "78739a8f3179ab1b0ae6191bd3ab577a6e4be0d877d24ed770b6f16588e03b42",
+    "res://art/catalog/objects/relics-v2-27.png": "78b1a807136c1aad1fc5a2f69436823d0e09a6ae57e57c35836e649cccd76cbd",
+    "res://art/catalog/objects/relics-v2-28.png": "64062c707c65255bb3e16daebbcb1ccf8e0dc794dec06db14de6103e067e383d",
+    "res://art/catalog/objects/relics-v2-29.png": "c192073f316ae04fc3655dbbb0af9c609c1734d218f4dcf44238b1602ca5d547",
+    "res://art/catalog/objects/relics-v2-3.png": "3e01ae3b6fe46f80994216c7e824415b641293db5c1a647da0e9698276827867",
+    "res://art/catalog/objects/relics-v2-4.png": "4ade4d5c7cb59bba669ee9dacc4a452307f9b937a2b3190c86c49733f1d88416",
+    "res://art/catalog/objects/relics-v2-5.png": "0d9c2386862e8a76caab0ada0624c9d1adc67af7e86a6bf09a5cbd731a242df8",
+    "res://art/catalog/objects/relics-v2-6.png": "78fb5a440ad5aa8410c7779d3dacf08a80590c8c60c43f32a50f56446e834497",
+    "res://art/catalog/objects/relics-v2-7.png": "7d0e9e527cafed5083f0b092e3ba3396ff90b3659a985e55d920af4b48ed074e",
+    "res://art/catalog/objects/relics-v2-8.png": "73ba51b75985d2ae2f3ebe5eed1ff495cceb3a7383dd61ca0ef87f24d6a53501",
+    "res://art/catalog/objects/relics-v2-9.png": "30de178df6777a51578c130663b1fd310ed6c79626c7e488fb3fe713b981ced8",
+    "res://art/catalog/relics.png": "069ce484cfbd9f82c03a459f409180e3889fedc0b4546ce93e1280fe0e1fe57b",
+    "res://art/catalog/royal.png": "4b9e51e9b93b1fb9bd6a0e0036ce3f852159e628297df2489abf1e9bda2ea8ae",
+    "res://art/eyes/ancient_dragon.png": "7db02a4db170fc3142598757b516c10fd1f381b4db298a14db5f1394e06dfa27",
+    "res://art/eyes/antropy.png": "1c30ff1b62aa81b1245d6c43ae69a3ec063e0a9d18d5d008fe44ee6ff28c2326",
+    "res://art/eyes/ash.png": "9b4a6d34c702b0686b0735474e549be5b119b4a1d40b7be81ba9f2346589b3d3",
+    "res://art/eyes/aurora.png": "08133582d0d8709daab1f7f92497777c7e6c40c6a1aa37d18564500f96d2e8bd",
+    "res://art/eyes/avalanche_maid.png": "6c5c5462a15be48bd5c7bcf46339fc7d3a22c463d78440387cdb1c14d4faf876",
+    "res://art/eyes/behemoth.png": "66f6f16776b11ab861692e49c0e7eff0a2477f1203027186b96a881cf0655dfe",
+    "res://art/eyes/cherry_prince.png": "91b08bb4a6e08646b769b8ea5b5aaf40c28ea86a9295d900277fbdbcb48e507e",
+    "res://art/eyes/cinderella.png": "09c46a9d2de976251783fe3e59d80bcdc958134b21565dfd9efb5c815852dafc",
+    "res://art/eyes/cure_master.png": "c554c0f41a4a2d968b31c741221079e2e360168c341fbf86ac2a74bd72cd5304",
+    "res://art/eyes/demon_king.png": "27ac6ebfeeb6c266d9276c6edb4fffef60fafee1cd691ed0c06123f65adebdd6",
+    "res://art/eyes/doom.png": "6d896ee4a175b036e2d47bae99b006306c85b160221b6ef00e4fea90da9375c6",
+    "res://art/eyes/flame_sage.png": "200de3024d02587d21d3e61977f89a5334e2311217ac3ca139f22d13f21e2b76",
+    "res://art/eyes/frost_witch.png": "3747769ad93d9c5c8fd4d92da06a892181d98c2bfdf9a1be4ece11f79e674ce7",
+    "res://art/eyes/galaxy_whale.png": "6e18db87ade3b8d687fbb3b1574c4bc6cdecb322fb43ee75f398c5220f64fe8d",
+    "res://art/eyes/gold_dragon.png": "d742a472c92ab700d6e986408ff28b451e6aa6d05d8ffe8b52eb5a6044c3b920",
+    "res://art/eyes/great_detective.png": "d164885ba3d4171fbd3037300b9fd8e0d2a4e2d67b1137c8f04a9ac987a1575f",
+    "res://art/eyes/guardian.png": "c9c86dc23c53ebcff21ca8944a144eb1b63de5be2410e59a3c828dd559ce888c",
+    "res://art/eyes/harmonious.png": "45dd2562ed784c896b815b142e217c01b6f5787b6974ea115f85e40a7a7ce0a4",
+    "res://art/eyes/jasmine.png": "05696b2b1693b70315629fd78bf0328c311c87e590aca264264a0de5363da6fa",
+    "res://art/eyes/joker.png": "c6d38765d7d035dc949a354326cb9a62d0ef9a4e2be9d76981c5722cb3236af0",
+    "res://art/eyes/lightning_sage.png": "655a361f2b3a43fb0317154fa7830c9d904f475af23e465ec1ffbbafaf194518",
+    "res://art/eyes/luna.png": "4fcd12642e3aa45b103f6b1a1a7164f5011142ef3d8624c31523dc8ec4f8c5b3",
+    "res://art/eyes/miracle_larva.png": "1455b462660844c94793816e758eab02fe9e0ca7356d778f31410a5bde88df49",
+    "res://art/eyes/mushroom_king.png": "fabdd52285571d4bd6143e9e056f239cc27e6b906c1463ad04a00e1d7fd1fec4",
+    "res://art/eyes/night_rabbit.png": "8d9ad1f3f26327bd49b55a23a22f849238748fb2c7c25a85689e531ea47e4218",
+    "res://art/eyes/phantom.png": "780cbf90d9597c7bdb2ef8bded4a6e334c20f9b234f61b433d34215b807ad51e",
+    "res://art/eyes/queen.png": "df194cef6921a4d38616d9b457332455f87386001bdc17b5748170238b933e2d",
+    "res://art/eyes/red_dragon.png": "b3c3f16c06044130dde1449ed822eb50e808de7e1929cc63b76c6cbc4ee4c877",
+    "res://art/eyes/rumi.png": "6dab037c76640e16049b2c0e9d8eb21c60515e0aeb54bf3fc62a2accd49ef1dc",
+    "res://art/eyes/santa.png": "5fd49fe1706707999546b4c6869777e58732b3a0129d1f07c3dc7a02d17c3847",
+    "res://art/eyes/silver_rabbit.png": "79756f104258a78ac7d6ef026cf456e2f20d61a409e2c63b72419e3e5aa4a6ae",
+    "res://art/eyes/siren.png": "1d638ff1680c5ba29de8e1bbf9720936dd0d8aa90cdffffb35dd2d6155746e17",
+    "res://art/eyes/snow_rabbit.png": "dcc8f9ee76e44fd1f970b40ffa5c70b3bcb4d0f19beda61cebb031052cb029aa",
+    "res://art/eyes/star_boy.png": "65b255104751ce4e0ec46b6e861f1888eff6ada50919cc33066afce7b9e6df52",
+    "res://art/eyes/storm_sage.png": "9ba504ec4af99c49c8c7ed697485b9487af6beabc8e54668426086512e2ff677",
+    "res://art/eyes/sunflower.png": "c20f12c939b06446f15f0785e275349a32120715e5594c11466c6be80e646f2c",
+    "res://art/eyes/time_magician.png": "6a8d9adcf6f0938a5057140dac758f9b7c1040e6012320ce6d8907d74c44ba4d",
+    "res://art/eyes/time_ruler.png": "ed9cc1fd7d47c08bdae6f300450edd2a0920437e893458d47efea16d5fb82842",
+    "res://art/eyes/toffee_apple.png": "c86f4acabd7dd10df35f3639e63d3ff753a78ab7bbbd6eca1fb2129b1af628f3",
+    "res://art/eyes/underdog.png": "bf44dd504287283fc5ee743f0e49371d4baf2ee0a278d8133d8fd699ea841aee",
+    "res://art/eyes/venom.png": "4bc4ddd918ef0b2277406710e38847799bf5e60b7b89fcc1efd74a5aa590d2bd",
+    "res://art/eyes/zeke.png": "3e62f440ed5b9725d27c85208438121bf33dcf42ef7d37d10d900e8e9cafec2b",
+    "res://art/items/blessings.webp": "8b06bb14d3b00896c374e3af44baa5c27474408c52f8d23f0c753af91c233b30",
+    "res://art/items/bosses-expansion.webp": "562a35ce80ba7f59a55b0d7a312b74edeb035d17c09ca3ac76188bb221e3f3ae",
+    "res://art/items/bosses.webp": "d26e27ba3ca5092766316523c151bbedcb68e0c07304b0d6aeadc71fd7ade085",
+    "res://art/items/creatures.webp": "6c90a229cd6b2f95c0ee5d28825b1a4203dbc831438482777b8e7354db60be94",
+    "res://art/items/gifts.webp": "c0a3e57c8aa7f7a8a0d97e1dbea448839091a875740aa924ffbce241ffeeafaf",
+    "res://art/items/relics-v2.webp": "3a2489391e027f9cff538ba5d091a54fdae792e0b9c30e0b4219b22c5997153d",
+    "res://art/library/library-boat.webp": "ed2a624c5edbf18481437960c854e670c97190b13bf3f214dbd4f41d9182a3da",
+    "res://art/library/library-door.webp": "9ee71f3972bb10670a0d28d7eba61bd1f6c1a93b1c521d1a9bf61d0d92024fe1",
+    "res://art/library/library-hat.webp": "bdadaafeb5a5eb25560e86177d2359d3e29d79cfeb6317e44026bd356ee690a6",
+    "res://art/library/library-letter.webp": "6e6cf7de5bdc3fc6d305ca42afbed250dd068b24741bf800d707c6a4797f12d2",
+    "res://art/library/library-moon.webp": "1634e2cff682062f1cbd1352b28838903ae023c77e027a0d6a24bde65da3f89c",
+    "res://art/library/library-rabbit.webp": "37e5d7afe154ed92b4a7982e9d59dd7e1278379f19f84f3be5d254214ef03172",
+    "res://art/library/library-window.webp": "53b308e6cdb80d41309e760818b436552852e57d6ac184234830ebab8519cb35",
+    "res://art/memory/ancient_dragon.png": "e5b5c16eb6a9b58e2559cd15212401856e0655dfdea08fe02ec1c4a5be9ff4be",
+    "res://art/memory/antropy.png": "438de12efc679863bafb5b23b895764662511bf2bc7a5256314edac18485962f",
+    "res://art/memory/ash.png": "d12ac0538fc3b2bf38f722ecccf5fc81c5850a7d8daeb473f9ce816a29ac3ab3",
+    "res://art/memory/aurora.png": "7987dc49f91c0cc841129d583c8d5441a373039954af4feaa43455cd03cdea9e",
+    "res://art/memory/avalanche_maid.png": "6c2f7e0900e79c8bb8e17a2fc7a0ee6029c411109c296faa5e08952955b3e894",
+    "res://art/memory/behemoth.png": "e986326ec77ee714df44533764101ae76a0983c1a70c01753de46561258280b4",
+    "res://art/memory/cherry_prince.png": "c305a4fce35dc058c26faf3a3c208e8df29dce3dfe9ad5388e9673cb64a040df",
+    "res://art/memory/cinderella.png": "b0ffd2a2fa5be9a03c09715938a5617adb16787243d461fcef334816598d4de7",
+    "res://art/memory/cure_master.png": "7a6795a954395fb022e258b315ee367e1fdd465bfc7e0564eecdceb4cdfeb9e2",
+    "res://art/memory/demon_king.png": "dfa30635752d9b0ceac70083dad1b07fae071037edd6506380694a36d02c4519",
+    "res://art/memory/doom.png": "b6846d32018597d1826ee442891ae0ee4a0f0e8bcb19db2dd88b1f8fa8eb9893",
+    "res://art/memory/flame_sage.png": "e89a5313f8c400e55b48182f93da382b2d91008abfe74891d873020ef5d81c7c",
+    "res://art/memory/frost_witch.png": "6c29925c3b6e8c2507da0b217d807c27073b97abc9f485c053ea3861947cc335",
+    "res://art/memory/galaxy_whale.png": "2536d3db3ce8068b783c40fde696205bddca44199a51b967bb27393649f2afb8",
+    "res://art/memory/gold_dragon.png": "1e395f8cf33cc79c7723e5d91a194a05be9a0486d0c6bf54d711ce15cfb39e89",
+    "res://art/memory/great_detective.png": "b4b062fb1888224c76eefb242c0a5188770f92d1650f8fb9eb1d57ae7c175f5a",
+    "res://art/memory/guardian.png": "627c861870a1a06811b935fe3e41222db068b55138db5f8b699384f4571b4e84",
+    "res://art/memory/harmonious.png": "4f2b5f37653165d871565db0bdf9fd0be7577e36eb279f52b7eaacbfb65cc334",
+    "res://art/memory/jasmine.png": "b7bd284bcc48c6d1b7daece5718ae641fbb733ad20b379367c087bd13165aa53",
+    "res://art/memory/joker.png": "107c4bc2794c537e4c253980ac2b4e8cb701deec62beadd7fd21987e52872c9e",
+    "res://art/memory/lightning_sage.png": "69dc693000761432e4c8c3456bb250ca8b8c884da3b61bcb332d12d6ccd1b774",
+    "res://art/memory/luna.png": "99c866053035dd28a6f6c58583339d1326866c9afaaec54f128e367d1a7257d7",
+    "res://art/memory/miracle_larva.png": "674d4cdd255c808ebd16e2b7a8710da4ff2b5f9d66df44e7a847b2b493bd6f54",
+    "res://art/memory/mushroom_king.png": "9e2dbff950c2a5a0b7083c6897d5a95166244b94e627a16073c0e115a245e5f4",
+    "res://art/memory/night_rabbit.png": "0c3a99496ab2710181dd2f21941be4b2c80ced155b9594f3f62a39eb1518ec1b",
+    "res://art/memory/phantom.png": "b1f90961143efcd1ba9d27b7543e018dbc30aeba0134373e8c2a9b2ad3f21fc9",
+    "res://art/memory/queen.png": "ad7b80b51bdf29ee123211de718e0a03032e4f41babd4457404d910c02626f14",
+    "res://art/memory/red_dragon.png": "5235ae99926ecfa62d036a2341189697ff003d688ca13fd81406a3c272ae2fed",
+    "res://art/memory/rumi.png": "6b61e3a56dbd7e18d370ed40e877d0663b9304785e4ef1b30792f0eb3aa4faba",
+    "res://art/memory/santa.png": "fa5e3bdd2cb13c5e0e9f7b9273c5136f09b7978e3034ec29def7aa5cecad4059",
+    "res://art/memory/silver_rabbit.png": "ee05446195becb3f73a2aeeb7af763d1ab6e0e51ad282150a8c5cb4f110672ff",
+    "res://art/memory/siren.png": "9a21d8b35841e1c80c90b70fb4a9bf84359147d972482970da3d29b04422632d",
+    "res://art/memory/snow_rabbit.png": "5725f20689d2b96525cb30ca51d607ddfc281b6f8d0ea917f0f3a4bb3226ee05",
+    "res://art/memory/star_boy.png": "0a66c82d23c0aec951787e51bb10943876e8ca9c9776b5db0f3fcb921add403c",
+    "res://art/memory/storm_sage.png": "f48686113f339d79ecf78f36c8972f784d0c373e8d6cdee01282efe4eb1da5a4",
+    "res://art/memory/sunflower.png": "2aba744ed4e21853841c69c25f86d851d5bb64de3ed29ca72f1ecac5c82693a5",
+    "res://art/memory/time_magician.png": "b5495692140670395881ad4e8e11107d47a0861790e7cd9ac443028b37e1e670",
+    "res://art/memory/time_ruler.png": "74439a2e9e0b34be323356d70f46529594595f4371fd3fb92ddb09d5f167505c",
+    "res://art/memory/toffee_apple.png": "94b029b01464f9c83bb34cda9c49ea705a15ea44c83e1c8d945d38687281a464",
+    "res://art/memory/underdog.png": "4aa6da0136ef1b234f9da20d92ac37a04cefc37869ac8a0bf6b36dc26156ea14",
+    "res://art/memory/venom.png": "092daf6ec9268f50d63b31ac97226e5199585e9598740409cd6cf36bab4d8e9e",
+    "res://art/memory/zeke.png": "7ae0623e75dd96d80bbf2d506649aa6fd53cb314cc04043f2efbe345e479f758",
+    "res://art/studio/atlas.png": "0401822cf88575ee7450e56a1d409fe0d82488b5d3bcae664fd243f6acf9cf8d",
+    "res://art/studio/background.png": "9f89bc343b5f1f0e88018477ecce34700f00c14d0261bb1a4b40e8e4166078bd",
+    "res://art/studio/folio.png": "d6369acd6d3ec1c571bd67296b9ec98c4023ac2e515d8b1bf385c5875711ffee",
+    "res://art/studio/foreground.png": "d933c9beba108da5a0c1024d7fc6a5c7e91b6b6d33b7437b8c60db6f77837cf7",
+    "res://art/studio/garden.ico": "b0f0f5a21503b1eea77af1477b8ff951b704cde11985745598181195bd265082",
+    "res://art/studio/garden.png": "6f448e9b45e9bfdac43743e27fe0ee1b1d3dbd48f7879295a9345ce830698587",
+    "res://art/studio/loading.png": "37896235227780c52d6ae044da381d381b81e1663c7157f93b9696fd84eca0eb",
+    "res://art/studio/phone.png": "8c89c0da9dc1aa3b84ab66e0b333036757f5029cd7de88c1904d80dbbe4bebd5",
+    "res://art/studio/silhouette.png": "412bfc3302dcf858fcfea4343b4d8c1ebf05cb3661e089d997e333e71d6a1694",
+    "res://art/studio/sky_court.png": "9959171441339292081a42a18ef2ba35563bb971cd14d61c89c5733c093dc04d",
+    "res://art/studio/sky_garden.png": "97f1bb3b801ff6088305b2d9803d36e629b031020ff8fca9766b4d54ef7eae90",
+    "res://art/studio/sky_grove.png": "f6adf6fa5f942c6afb0c36a47801bc18c2bba20982a0894e25c59efb9872a960",
+    "res://art/studio/sky_keep.png": "2c408f2480a201dfc6b2dd7406d8bebd70668755d93b327082361372e1b54485",
+    "res://art/studio/sky_sanctum.png": "53eee9984216f2a8c35d667cf8c97184877849160a1045a18c39d30047806fc2",
+    "res://art/studio/sky_spire.png": "34d89d8e58db00b2d8f02bce0e9c711338d355bb22c572c3a08d3515f181156d",
+    "res://art/studio/sky_tide.png": "5e0e92ac1866ce0124d88e4781a9f1585aec810b0ceec4f89dbeec1cca2472bc",
+    "res://art/studio/terrace.png": "32bd54e3fb2f888eb57f413117c29fdd4166bb6b4db7441347a94b78b4171080",
+    "res://art/studio/terrace_small.png": "8c4d691f2ed4b0cd79e7b6390cbbf4d6a569bd2dc903f4cd52ebbbe38a8c6640",
+    "res://art/ui/adventure.svg": "3860aa4cff5fa365dc66535f29bc1b4b51a921a38f40cc26b0e38659128bcb89",
+    "res://art/ui/arrow.svg": "e1921f85df76bf738d70f6d93dd2a485d17bc46f6adda8cb0edc873906607170",
+    "res://art/ui/aura.svg": "be28f0e3af44e98b34bd89adb29653598f3d81695795aff1aaef8f5a24502ed7",
+    "res://art/ui/auto.svg": "1e0198bd392f79054b419f7486b43c08f0edefca9813a5c4781f0ff76b69af14",
+    "res://art/ui/award.svg": "9a875601fb02cf7be693482826cf1af68c95f53998b13a51ec46f7e7ddcc8749",
+    "res://art/ui/back.svg": "d4e4c5392676d0fd8314b94bd59cf33e44c8a8ea1199009b3217b22787c9dbb3",
+    "res://art/ui/badge.svg": "3a068a9f5298ba530ada7d83b2ba964a751fab801203dd7e42d19e9894abba63",
+    "res://art/ui/boss.svg": "e328223c63d5628ffd27efaa0c4d4bfbb921f689c7cfe2d8da39e855edd2d7e6",
+    "res://art/ui/check.svg": "adc7b9fe465927c4094ed59f6c37213e02788b6f2aa283ff305fa7c5b0dbdd30",
+    "res://art/ui/close.svg": "ac5bb2c842b9d7625bf9dbc781cc27b66ad4d6285a602e5ec5087ee3633080df",
+    "res://art/ui/coin.svg": "b02e9ebec8fbf454979a82cbc173c24069c3c1c338eb47528f3d7422d565c15e",
+    "res://art/ui/collection.svg": "c36b8e0cb1d067234e4d66be36153f8ca64479b028197419ac216e6343067399",
+    "res://art/ui/conquest.svg": "9ff957e65d94cfbc76fba7c4db8533f053a4022f50b2fbac552b51ea8e466794",
+    "res://art/ui/copy.svg": "5717738c73da50e3a1f6b66c5463d215889f3dd757bb166f67224ad539e823a4",
+    "res://art/ui/crest.svg": "593a7d163677c0d83df8843ea267316a2860100f6a7b6a97465bca987f36c8c3",
+    "res://art/ui/crown.svg": "dfcbffc64035f51705a221ddc62cd03d0ceb3f85ef77688a67c9538d231f889d",
+    "res://art/ui/daily.svg": "762896ad3a77bea37eb92515491dde6db14b99e20c94e5a03be48ad5d75b8ff3",
+    "res://art/ui/defeat.svg": "05c02d04d938c510912c239d14a5f844f38ac31ae8a7454f2961533b20a49585",
+    "res://art/ui/dream.svg": "eb99db51ff90ae7d834a9db0aec0ccb5764b9be63f49b029a595219d6070749c",
+    "res://art/ui/dust.svg": "186777d1c11d37b7a9f8a796b25c3433c10bed4304b2350db8f64841599adcfb",
+    "res://art/ui/edit.svg": "190751935882a5da54a3dffdb4f8837847ed0578f79907b88bdc05adc865c032",
+    "res://art/ui/eye.svg": "55dbe1301154b4176f4f1d54ec449b8790256fe62dbf773252c15d93f70b7eef",
+    "res://art/ui/fast.svg": "d396763e264a4c19974b0409e70a7fe0b6233eea3519708f61ead1fb29bf6139",
+    "res://art/ui/filter.svg": "f754c72931f5786cb210366d0c22b09b192f5cc7d3a06c83a2b1470030eb592a",
+    "res://art/ui/flower.svg": "83107bedc41f5ab1a0511a963ba799fabe6cc45927931754ebbd1563166509ea",
+    "res://art/ui/full.svg": "7cc415d8791b7beece2247ac723d2d07b88fa8d864925444d413ac2d0468e1ee",
+    "res://art/ui/garden.svg": "9b1f7ab85182dd94d4f2654eb3dbeb83b15fb44ea15f99194ebca83b83e71d01",
+    "res://art/ui/gem.svg": "2f3be7c9ebc15b0a6e092f693ecc50c20890423b94fa1093e6059c4ed6f8e3c2",
+    "res://art/ui/gift.svg": "da29892839b2ebc19fc72384605ee59f6c665d940d3eec3c55860d62cd7fdba1",
+    "res://art/ui/heart.svg": "15bcefc556f7216ff6997df6dc3e3d4c983aa16abe4fa1957064134695d03413",
+    "res://art/ui/help.svg": "b81c0caf2065af483a2333cd23e0672759c87c0cf4e7dee2c0b4db6823618a5a",
+    "res://art/ui/history.svg": "dfc85a49bf7a5aac62d812529f7a50c0f76533e6857cf65e28e3149897c36dc4",
+    "res://art/ui/home.svg": "5d205803f2e1e6b5e808ca3947624ab7c8ce48c941abe57cbf4edec91dd803d7",
+    "res://art/ui/idle.svg": "4df13aa24c248b7f92fd3942e9fbeb1b91baa8c90d331d01a8ba84f7aaaaba75",
+    "res://art/ui/image.svg": "2a2eb324c9ff07fc352041092d821cd6d77789d4a913a0efa7f8e6d65916a6cb",
+    "res://art/ui/info.svg": "507c5433ed7438596f096cab32a693a7a07036707499b876446b4be83a364184",
+    "res://art/ui/leave.svg": "c5ac48b7afc57c10bc4175d76f46e7c9c9629b97cbb04b5566a8d5823658768a",
+    "res://art/ui/letter.svg": "78873099f86750c9d52a89cae5ebe869088e71486df3ee7cb9d6cbfbc97c8d86",
+    "res://art/ui/library.svg": "81972181e2aee7bba35f2c4687b1a8ff5bc8cfbb1e9078a5345e5ae37b41d291",
+    "res://art/ui/link.svg": "70b314f8161787b206681e1165772c7ff0d99549eab9c078dc4b2df6ba27b947",
+    "res://art/ui/list.svg": "1c67dfffce943f89c23685cfe5d411178e4f0d446684790ad5bba21c9f756170",
+    "res://art/ui/lock.svg": "8996fa653e0c06941b1d3e6c5d99ec383946d0d183c1ff12a4b5883470d6822e",
+    "res://art/ui/love.svg": "7fb91c27caea700456bf1b8c1bfd4925c74e0d35f526b9942181c132e34760b6",
+    "res://art/ui/map.svg": "a02d00b8cc7a53019fa0715967d5f6a10fdc707a776f798d50a13156a2968dad",
+    "res://art/ui/minus.svg": "1d77712066ec359149873139818aaff90ec3bd2ba559d64a9cd4039806a19afb",
+    "res://art/ui/moon.svg": "bd771acde3e88333456b428d836b0b7760fc6f13e999aaee19f9769d76938db2",
+    "res://art/ui/more.svg": "22ef5daf4dc20d946be3d16105b8ee61d23464cbae17c4a2375e058a3dd4815d",
+    "res://art/ui/next.svg": "657825a86b64355a9fda97ca5e94ab7ef4d2d323356418f3e0295b0974eeb0db",
+    "res://art/ui/open.svg": "a184490de108216b47641f9c43fb91262d0a5f186c0cdd511f3315b75c9678d2",
+    "res://art/ui/pause.svg": "99831cefaf47e02dac5bf0c47c3b494363e6229bf3684e59bd810b51aae79f0e",
+    "res://art/ui/people.svg": "beaf56c28249c3df12ea1e1c1c2a6326f2d0adf30489e89b3f2484d60531b9eb",
+    "res://art/ui/perfect.svg": "a131717cdeda9ef157f626da3e391c7b440804f33a185ee1d05a93a46e108118",
+    "res://art/ui/play.svg": "4f4c5ec2953191576ec614cec025aa24bb0362e78f13fd36641e948b58e5dfa0",
+    "res://art/ui/plus.svg": "8dc9b66c5f11d6bd25bfa6c4c183589658dd106f429042d8f965e3ae0a724770",
+    "res://art/ui/prev.svg": "7638e9139a5781fa4df2edc87c76edf42951c3467d3e5d0ed19793e1664c9e74",
+    "res://art/ui/quill.svg": "4b5b5bae8e55e0edd3d085fcc15ce7bc5fe00f60b81d625feebe7a0fdacd5aec",
+    "res://art/ui/relic.svg": "569a6240129f0db3447ff69f7abc181570512b8e96b803c3ced7ed5a922dce97",
+    "res://art/ui/reload.svg": "8601ded267afb5cf797d4aaf6ca9d2ae67e2ae93af00fa0194b08a4238cfed9d",
+    "res://art/ui/reset.svg": "2a855a04ab8d45aa2d4f7688aab3e1af239a40139bfd6a495828418960406837",
+    "res://art/ui/resolve.svg": "979bb1b27cbdce579e43002db1ff2d5b48243410513dfa22c87badb07f6d7f47",
+    "res://art/ui/save.svg": "2b7810843448c575f5085cd472f9ae134140630cd893f5fad837fea6e6bce105",
+    "res://art/ui/settings.svg": "d11a143cb2365eb725fa63d1e47f30eadeed0e30e369b419b1872f67e53b3f14",
+    "res://art/ui/shrink.svg": "eeee4e56813b9070592b5d80414b6d6dccf2dfc67005d93fdb03103be0d7dede",
+    "res://art/ui/skip.svg": "c372bde7766ca72e4fd83d27e7d5a879438c0439eb5d75e1771d3d376a1068e4",
+    "res://art/ui/sort.svg": "53dcf2db5e30436782c284df5433e64cc14025eb49b07e5811de6ae4eb45b63d",
+    "res://art/ui/sound.svg": "88c21c7fa4bcd22bcb3754a075b2fc35d20de7b328d0d6230977c8f398066ef4",
+    "res://art/ui/spark.svg": "810b866ab1e7808ebdb00736e7e25c24bcb2911e3af611417f99b19795c40bd1",
+    "res://art/ui/sprout.svg": "bb063e13a2b2fe3c6b11dfb36aaaca1c9cc46def7c56f7b58ea5c0b471dc8b4a",
+    "res://art/ui/star.svg": "f4ab0583ef5e92df2d0a30d0ffc94f412606e691a41b5e870da3b322c147dae4",
+    "res://art/ui/summon.svg": "a2b1b7277722ad7b0a56c731821e45dbe1c90570ac6789fc806613de479783ba",
+    "res://art/ui/sun.svg": "96585b7dd8c64707af57a80773fe88495f240977cdf5a33645fd04a802c91d2c",
+    "res://art/ui/swap.svg": "b596256b9feb6864c727d77b366fdb282efe676ae8060181f0d1bc3f07f2dbf7",
+    "res://art/ui/sword.svg": "130592828bbfcda6fff3fddfb0a8cc43f074fb26e07ab8eb4a40ab8772e028d6",
+    "res://art/ui/target.svg": "7cc6ec8ea0ba3bc95dee4967c60873a0a61deab56a4fefcb756ea1a098eea4f0",
+    "res://art/ui/ticket.svg": "3da27a441a5526ecd12cefa9928d7d88f8463f27b56546c15293232b7a6845a7",
+    "res://art/ui/time.svg": "77dbe7b44f836d1a2955d2355f2afd575cc31f79ac19859d914a8a0aedc6dfd9",
+    "res://art/ui/title.svg": "31642509e6d93121f3fb02323b55c7685b1c60883f6b0acbaad7e2f6065f0455",
+    "res://art/ui/up.svg": "21be2ad0b87c95642aacbe2ae4c1ac250ac584438ff19da0ad336b546339ee76",
+    "res://art/ui/upgrade.svg": "4ff67ba14eed8f516a3697dd4bd4669ff2e3bcd4628df0d0cff117c90a611e1e",
+    "res://art/ui/victory.svg": "c791213c507a985d6f5ac1846a74781db8819ec53105f2fe4d7b5126fcb65a7b",
+    "res://art/vfx/ancient-cross.webp": "3ade30167b6bf2ab88ebc7f07a2a0b4e22cd03ed9e2e9e194d1e130fee101239",
+    "res://art/vfx/ash-armageddon.webp": "24b7bc1ee1051e2d216376ba759f12a3822f53dfb7130183ae1c5d7d005d171a",
+    "res://art/vfx/effects-applebomb.webp": "858287defd5620900aeb643ecd6d3db6d0a494c82a778115948a9c453110bad3",
+    "res://art/vfx/effects-behemoth.webp": "9757a945334ba05b54066bb188c58867b41221938bd88ecc4d1ba17e69f83f18",
+    "res://art/vfx/effects-bigshow.webp": "5bbadd4cca6df529575941727736e2bb9a4161a1a6c1d04e2b74fbbfb3a25f01",
+    "res://art/vfx/effects-chaos-sun.webp": "61c644bb5c794afaa10eeba490d32e6e03960d1ad3b2e12d980b4786cd1ec118",
+    "res://art/vfx/effects-companion-sweet.webp": "8c994c86550e4f1b0f02113d447ec205e1e5d8b7c11edfc40d5a7cfe00cb67db",
+    "res://art/vfx/effects-companion-twilight.webp": "82b8ed9b08ab332e90679aad86fe4b23a08cc6fb1a9b7154b96425ca1f3a5e3b",
+    "res://art/vfx/effects-deathhand.webp": "fa7cb9d8d55f4adfc33242fd66d007d11da56dcbb1907f1c7224444a37facdd7",
+    "res://art/vfx/effects-demon-miracle.webp": "8d504c6d702d95761aa53f72f8fe9dfcf30727ce85d0a3baa704aedc544634d0",
+    "res://art/vfx/effects-eclose.webp": "5d76028642f1beda8746c10de3b966f2a19df1ee5a6bb1862024f2d4250e2646",
+    "res://art/vfx/effects-expansion.webp": "b752df529b96655a1bdb3df7c413394a5cf1a7f6359e17dd3d1a32bbe88f12b0",
+    "res://art/vfx/effects-joker-sun.webp": "fd265e6b09cd6af4271460858829958f7120ee6db209de5247c39bb28a44f315",
+    "res://art/vfx/effects-trio.webp": "66e9b71290e5326bf7b1f26990ed744da49975a926b5e67867ffd7aaa19dda17",
+    "res://art/vfx/effects.webp": "4153276d72d2ce2edf37bb7b913f7353a87f3c17e852f7bd4e839d13648a583b",
+    "res://art/vfx/finishers.webp": "9bacb4119fd38a8787e1bd088125ec655153bb8faea6617a92192d8c66a49d1b",
+    "res://art/vfx/fx-emblems.webp": "d9ec70d8fb8a555051177b657ed93762e403013e8cea71eb1d2d484d33536450",
+    "res://art/vfx/gold-breath.webp": "27e115a3e001489607126e61188f696740ed405e5c86d16abb7c07cb73b93047",
+    "res://art/vfx/luna-blade.webp": "1a8e9d4a88e503dfcc63ac1f1dead20940b2a1eea941321a2ed5ecec84e5e077",
+    "res://art/vfx/orbit-sea.webp": "9a21f5ad0b8ef2fef4b267b24ded55faba5b2c9b15cd96175fe7f66830cdb78a",
+    "res://art/vfx/ultimates-extra-a.webp": "09989e11e29fb07202f3e3256f1c164b0bc6124ee672a64f0c99ad2f0e24e58e",
+    "res://art/vfx/ultimates-extra-b.webp": "b211393672c5a73f47c7e0b4b22b3054e99db9492a3c7e34d6c3ceb1995fe9fa",
+    "res://art/vfx/ultimates.webp": "3e8f54fd40b53dec39d3fd16207452f4a9afcb52c9d9022005679a6f1f672cc7",
+    "res://art/vfx/ur-kit.webp": "84594658c2a51ea8447275bed6c83fedfea6a5703cc97c7dedabe279e89f86bb",
+    "res://art/vfx/ur-kit2.webp": "1c886142e0eacffabc2ca33b818265cf097c2801e063f452f16b096d00f0e21e",
+    "res://art/vfx/ur-kit3.webp": "b43c3bbd48bac296936379053f2d35e220beb2fde7ca2f3e10a87493739dbe7f",
+    "res://art/vfx/ur-sweets.webp": "4f53afe19deeb01211ca15d9bc59f4a9d7702f4cc91f75bc46c4511bfaeaa153",
+    "res://art/vfx/zeke-cone.webp": "d40f2030646e9030f06e9dcb16d893bf9914a2a7bf17c1fe36216b4f6d82c7c0",
+    "res://art/vfx/zeke-ragnarok.webp": "87ecd911feb0ae5456b4587b8f683be4d102b9ca2fb41ce953382da6ff7a2518",
+    "res://art/vfx/zeke-spin.webp": "3d7cf99c33586adf35ffa0c917907565c76696862096227186e1a2fd3fc1b792",
+    "res://art/wardrobe/ancient_dragon.png": "b1054b9354476209eac34e134466ade8d7687809daa1b2cd33261bfd1bed9167",
+    "res://art/wardrobe/antropy.png": "09547286fc63cd548086d6807d763021dc271700e5246f54644e2a639b98ac4a",
+    "res://art/wardrobe/ash.png": "4c50a98085114f74660c4c153870d57ead22d3fb3d18a63e43a571a3af9965fb",
+    "res://art/wardrobe/aurora.png": "a44c9901695b8b2d0193493d1f4a5079d0e455a6b46013b51d5b3b5ace6268a5",
+    "res://art/wardrobe/avalanche_maid.png": "76ec81f7e90548b7dafff18119c8ba3557ac01f602f733897abf04db570513ef",
+    "res://art/wardrobe/behemoth.png": "f50a1dd5097b87e5250a24493a38e29f7960514a3bcac2226fd4eefaecc54504",
+    "res://art/wardrobe/cherry_prince.png": "a43bca8b5155dafbeedfc325e0feb8fe1ec2e7e19366b47ac2fc19a136d08b18",
+    "res://art/wardrobe/cinderella.png": "9cfae7a3044396007f5931b8b986d457a8cdc24064fa63164c1d925b798d15cd",
+    "res://art/wardrobe/cure_master.png": "ad1dce6d08937f64f468224d1c03023f7019cc96cb128da04a6fa97115890ac5",
+    "res://art/wardrobe/demon_king.png": "c7232b98ed543d15908b3e972ab1dc5c696041747e1e3cbc18c2e25eeb89e64c",
+    "res://art/wardrobe/doom.png": "483d0c6c9bb3d53c840c6bd1969d2a40cd4210061b71473d14fc1052baee59a3",
+    "res://art/wardrobe/flame_sage.png": "5004e3b3b529f59a0771a1c5f2621d0f4caf55f5c36237734acf355c66816db4",
+    "res://art/wardrobe/frost_witch.png": "3373bbf483350b127279fab38f30391027dc44e9095e4469fee24e0c05454f89",
+    "res://art/wardrobe/galaxy_whale.png": "05a8474e95cf031177b531050ccbc45a418723a481b80daec1ac6f7fc8623518",
+    "res://art/wardrobe/gold_dragon.png": "5759c3a3bae3355a7425bf57005701484b8e164bebafb49022091dc70194083c",
+    "res://art/wardrobe/great_detective.png": "35185f1a4b49503cbc285124a1098cab936fd0281a0d82951fc324cb67d983b2",
+    "res://art/wardrobe/guardian.png": "33165e942293fc7f4aff4ceeaf076898e7261efb1618640be3f6607207316938",
+    "res://art/wardrobe/harmonious.png": "496107c53d75c9ac56d30890aed13282a9810dcc9c65c4040cffc4679da04324",
+    "res://art/wardrobe/jasmine.png": "2ce4835e0bb1befa1ec0144a66e3a3ff3a6ded03c9cefc8bf64e8a8f783178e9",
+    "res://art/wardrobe/joker.png": "d321707fb25b44e22ccfb16700576c7580c3023c4a95a9355e9ed50b2ea5ff55",
+    "res://art/wardrobe/lightning_sage.png": "3ffb47fda395b2ca1dc76b28b1043f10e79f96d7b0781be5db22a6bf2af6e4b3",
+    "res://art/wardrobe/luna.png": "d85f81b2c6bd4e769b8e8d72555d09ec0ac95d127c69bebbe8e63e313eb26135",
+    "res://art/wardrobe/miracle_larva.png": "8451f48c87dbec07233736616bb69e506ec3f9eb8cd781db059a20e7c90f22bb",
+    "res://art/wardrobe/mushroom_king.png": "4327f9561b508c8955ca49f96735f6939e7ea2219e05eca076dddab7aead0711",
+    "res://art/wardrobe/night_rabbit.png": "33f05ff972c3e156521c2d864b04097e2713e301c93876d00476e27fb0dba331",
+    "res://art/wardrobe/phantom.png": "7ff40d128cf329280ef1aa3e6fbd88addb04ddd1b44ae17a94cfd0698e5f5be2",
+    "res://art/wardrobe/queen.png": "cb826c81e12be6fa48a7ce0aee749e6fea954c0eae6686d5dcbbd9670a23ce2f",
+    "res://art/wardrobe/red_dragon.png": "cc0e8582d2f999b59f1fddf2b90e9e730ed610870971472e5acb87813b47e2be",
+    "res://art/wardrobe/rumi.png": "e1c360a1725bc35ad0145629ba20c164e9d97e7c4b3d5563b81495234361db2c",
+    "res://art/wardrobe/santa.png": "fd568d2e465123fe407e0272c373c19a8c1502381bf15ed52b6c92c374ba0b13",
+    "res://art/wardrobe/silver_rabbit.png": "b46b35f4516d7af9cd3b20cd22c7a8d330f11641061254240518ff638673a1ae",
+    "res://art/wardrobe/siren.png": "30a5c4e9704c1edb796b2e36087308f78945e54a423fb369ac19167ae79cfd5c",
+    "res://art/wardrobe/snow_rabbit.png": "2d6dcdee20cb7a59e962b1b6bbb5a6b7d72a0551a0dc23505b8e73854efa9da7",
+    "res://art/wardrobe/star_boy.png": "91450fe11b253502cd1b5b632ef2779e47c2b37a1dbd4bed8a3a98c15280e1db",
+    "res://art/wardrobe/storm_sage.png": "f68ca139fbe6bd64e922e572c4c5ffeec64b6c7b81ce54e07c27a86db698bcd0",
+    "res://art/wardrobe/sunflower.png": "d61fd3037f7c03dfe131d805a99bb0d8ab87219bab7b1ab613e33989790ae43f",
+    "res://art/wardrobe/time_magician.png": "528bb6318cc42fd16e9f7de3008c2b4c212d48fc4f0abfbd42a1445c42679bdf",
+    "res://art/wardrobe/time_ruler.png": "85d5d77e315ccd142f2f647c9ae9bc45e65a11b14039eda74cf646f3d8b44768",
+    "res://art/wardrobe/toffee_apple.png": "9168c8d4de2a7ad110c65d15c6fc64fe2eba7098e19034c654e40e1b577d42e2",
+    "res://art/wardrobe/underdog.png": "a1b87d1c19b7ae5ea5381f38dcad82c78bf2837b66e2c364000bd13b03e23f55",
+    "res://art/wardrobe/venom.png": "0de113f4089c1d116555d8a9330d5b0b7f92238bb05ff384deaa7d6bda187e6e",
+    "res://art/wardrobe/zeke.png": "35f599c4edfc28f21b4c41c6c74f219b41edacdb919cbe00eb4f688e3b0baf09",
+    "res://art/world/bright-garden.webp": "39f5c449430f8d270b5b6419ef89a15cec51614e4a9337a963d118d6dbcb4450",
+    "res://art/world/bright-greenhouse.webp": "44f707768a8569afb3a9bcd9890a991917896eb4d2e8090e51f04aff1ce7f9b7",
+    "res://art/world/bright-lobby.webp": "494f443dc337b25309f33690afd19ada8e8fbc5be2cdfa40a8a95c3aad211b3c",
+    "res://art/world/bright-summon-altar.webp": "b2144bf1c418dcd21d5fa6896a75e2a9ff4773570de31e19baec48cc13fd15d0",
+    "res://art/world/event-oath.webp": "6dbb229982d9eff8c8044b80c15f0776fa19ec32c78565a2f1dda6b1ec451816",
+    "res://art/world/event-twin.webp": "648199eac186639cea5d7935fdebb94ff774af6e6991a979e9387a5820f1c432",
+    "res://art/world/garden.webp": "2cf5196e183d4029562fe58ed52e53fe77df54983fb7d5be32ecf399a549546c",
+    "res://art/world/greenhouse-beds-dawn.webp": "2885c94a3246a61cd979f6ae612a3ac96e51ac2f2e81b5a30d8c70442e206775",
+    "res://art/world/greenhouse-beds.webp": "708d2dc9e9c2c4928ed87cbe557580c8b0e008d0db412f1a2ab3c58a5be41ef5",
+    "res://art/world/greenhouse-dawn.webp": "95a817eacd276c220d749ed561a019f474c8c66e0d7451eca98962b779edc369",
+    "res://art/world/greenhouse.webp": "15176cc961a0935db67a9afbe75ecaef7339d3cbb1f190ac266a0220dabedcbc",
+    "res://art/world/realms-expansion.webp": "5b58d5b524d448a632916b7c3c897b0264c8ff782b8a85b5b25c64a9c6c1fbd0",
+    "res://art/world/summon-altar.webp": "b8923879377378b2391eb683c4280e0102f49cb5d42f53c973049df0105c5c93",
+    "res://audio/battle.wav": "93b20fd47b0b57112f26fe5f2b9389bd378e94ef679baaf1a067aaddbc20c0cc",
+    "res://audio/boss.wav": "6c54a70cd09371bd7445a05a35d1df6f56e67f56b667ef94604dc62f4f32c7e3",
+    "res://audio/cues/ash.wav": "c683715ce329cc483d91d677b393345ae726207e0905995ec28a1cbdeaffcf0b",
+    "res://audio/cues/ash1.wav": "c3947da924a7f86f8c31946221483d8a94a7f199a150c9bb4ecf2a3a85b5b121",
+    "res://audio/cues/ash2.wav": "526291a26de1110b5bc739123862b8d82b98e397998f04b20dce508588ef7404",
+    "res://audio/cues/bell.wav": "898c0aae7353159acd72e9f38ca56598fdcc2332ac198867f66a1048c2a9df0d",
+    "res://audio/cues/blessing.wav": "169e43b5ee23525c15986a0968b82d47a2b753ff9fbe7089ef194b3872821811",
+    "res://audio/cues/bolt.wav": "ebb4275419e427d04a4e965d1e211733793422ef7dc725af8d3adde14b83301d",
+    "res://audio/cues/bolt1.wav": "d3fb0aeb203315bd84d41344e86f1cec1181e91406f9a6ff6b60506e113d0a5f",
+    "res://audio/cues/bolt2.wav": "7fef8491d90241aeed036f964cc965aa96e515e6dd9465656bc4c7b0b8e9c076",
+    "res://audio/cues/bomb.wav": "2594d3854699fe9c6bf54ea7b68c75ae94df1da89a2048e5fa4fc860cdda91ba",
+    "res://audio/cues/bond_up.wav": "65545d438c3bb6b33af0d228c051c24c0ae048c59c8f855003451609156c337f",
+    "res://audio/cues/boss.wav": "cb766946ea0ebb30df70f7bca8d4d3535985fbe30f6ca44b99d25baa589fe805",
+    "res://audio/cues/card.wav": "31c8d3bedf56f7620ef777b332da229668ceb0e47846e660fdd200b9d82102f7",
+    "res://audio/cues/chime.wav": "9c837bd377ad3e89fe938db1113d472b846f6c639abad7e42e1e8aa03b15dc7c",
+    "res://audio/cues/choose.wav": "73ea5287ef96eaa040cf8a1ebd1a0ddb900fc811371350bc4db3dcd3f6e112c1",
+    "res://audio/cues/clear.wav": "3c94b05f2b2c4c9e54c1e6df0f79eb514ee3397b39d7d5361c9b0506d6e00209",
+    "res://audio/cues/clock.wav": "b15918c8d6686dd4882bbef1b52bfcc1f1359e929e4a52ee963852ea99d1cb08",
+    "res://audio/cues/coin.wav": "4f36fcfaf1237b42cbdb031137e795120ddd797b6ff1885c80a9d0ab5da1d19e",
+    "res://audio/cues/collect.wav": "f0802f14b625933dccb0ffb263fea7141e191709ab8aba7f4e5a7be2013d54f2",
+    "res://audio/cues/comet.wav": "d962683b3a712f3dddf8cd2583c8f861204589633636c5a1c561d5bb75cb748d",
+    "res://audio/cues/comet1.wav": "efa160a12d1bd58723f25e5d86be3d58efc3d9822054cca432a92c3268b73c16",
+    "res://audio/cues/comet2.wav": "915995a4938d188a440c0a1d47cd78ac27c5aef38dd8e59e257b812be5b34f6c",
+    "res://audio/cues/confirm.wav": "020bf1a575ae742f3512c1915ca45df9d62a5587f2fe0653b1cec4c9711ee0e0",
+    "res://audio/cues/crit0.wav": "e917e0f12a9f370661a5b0ba35a4ff7e2a927d2600cafc0ce98f3b3e6cfc203a",
+    "res://audio/cues/crit1.wav": "8b066972a4cee6fae518c0e6d00aa1845dbf22d7d214f2d71717c7170dfc6fd7",
+    "res://audio/cues/crit2.wav": "cbe14e1cd5712019e95220a44cc53653b3519ffd79c357e7464efa49ab5d8105",
+    "res://audio/cues/crit3.wav": "602cde076504292867622683ac374f01b21f96c272cf6d70d1ecbff3c12e8712",
+    "res://audio/cues/curse.wav": "bcac3f47ae78d89c28a61cbf076ac3daa50932c8394fa834711afe63debe29fd",
+    "res://audio/cues/cut.wav": "c7ba9257e59fabf5756d6185efd9f2edcc18fa4717d4e81fad616d7ec5067c12",
+    "res://audio/cues/cut1.wav": "33265302707cb07a6397d14c7ddce356d3c8471c974ae5d848fdc6d8ff059b4f",
+    "res://audio/cues/cut2.wav": "b7d4c8a2353379226765bc9fc02f392f3ade132bad3bef098728a4939384eb37",
+    "res://audio/cues/dawn.wav": "78467f1ad796de168bc48b153ea70c1c9b68159be87a1d0b33d2342a51c718a9",
+    "res://audio/cues/defeat.wav": "f9dbf5e36bb09a523b1b0a9f0d97269e69f30790a6f8f8a4d6c62d518c26989a",
+    "res://audio/cues/deny.wav": "dfe23bb45583c3e1191e4375c69340d7dd450747bcb0bf0fff158a45b2203c5e",
+    "res://audio/cues/deploy.wav": "6b42b61cfcc9ded4e05103b3c7e6ed4add99a9498f251e2e1e55d23b4954f74e",
+    "res://audio/cues/dismiss.wav": "c555627590c6ab17de93c6a898622bd6dd93287170710f3f3dffb7511b9acb25",
+    "res://audio/cues/drop.wav": "e526168e0a77f7d5e3900ad050eccdccc2a1f6e4a403fcfce2c472b1d91cc514",
+    "res://audio/cues/drop1.wav": "87d62356f58e43f570ac9e16fef43ef6aab8db5a5ab9f025d518a9c4636ae8bc",
+    "res://audio/cues/drop2.wav": "d9b10336b7ab5248aeb951b33bed88ae346458421a8997d0f8cb511548f00346",
+    "res://audio/cues/dust.wav": "34d378cdeb043c7167ea3f3b9469779209cee4898f1a68bdcb9f0318230f6caf",
+    "res://audio/cues/dust1.wav": "523a73b985c0dd4ec5dcafdf5e3894fbb29f7c5c71f7b8f537213bee60a31009",
+    "res://audio/cues/dust2.wav": "4e3f66d728f1236fc52f1c9a695982b0d10759d3bba32ba5ce2a15c7cb7a36fd",
+    "res://audio/cues/edge.wav": "bc23882f06f0c88a830a50d9591faff81b34fad17c39f3e8e8a947372c0a222b",
+    "res://audio/cues/electric.wav": "9acacc2cb534da296dad0b5b5b8e9c33ea847f3e05ea41725a2f4ecbfffee222",
+    "res://audio/cues/electric1.wav": "c134058cdec4a98a2b607ff81cc7ab976f771f42cb4c77d3e80e350e4bfd8f71",
+    "res://audio/cues/electric2.wav": "502e915e0ecf47f32ef431b716858804e95c7467613a59a8d2cd0565060ea069",
+    "res://audio/cues/ember.wav": "b61b91b32c392c2dd30be0c204370d410e14ac5895bafd0d3f9f3d84c35c2356",
+    "res://audio/cues/ember1.wav": "76c71339c2c80a053dddd398cac1f48278edff30b741ded7ed39f6f480afb649",
+    "res://audio/cues/ember2.wav": "76ee1035fcfcff7550c787b501a3174c4a08755b546b672bf850eca93c979780",
+    "res://audio/cues/enhance.wav": "7a4c5b615d1f529ce0021c8346f18a4f9e4f93c8420bf1a3c044d7f4925ef3db",
+    "res://audio/cues/equip.wav": "9a515428ba3a4326759daa23761413b46ea48915e37a3fda9fcf879a166cde30",
+    "res://audio/cues/exchange.wav": "3b949538db275ef29d689803cd33b3bbb725a5601a70c5598447e3420760b78e",
+    "res://audio/cues/exchange1.wav": "0fa2176fd53677ea7d79caec28828cc0c30693aac94a06e0e287f5f88451de44",
+    "res://audio/cues/exchange2.wav": "403852df4a2e68973815f1a6bf89f073cdd6cc5e234bd4ba6dea9c0019f36114",
+    "res://audio/cues/flare.wav": "bfdca46fd77b71ea18733c195056b7195357037454c69130be330594fc7c1768",
+    "res://audio/cues/flower.wav": "b42258e8c95941068a5befe89394ddea24c409797aed8ed572da8dc33b8fcd9f",
+    "res://audio/cues/foil.wav": "b9d6f8d3c67bb2433c15fbe48671d7a276c2654829a19b643290d30cd5a47f5f",
+    "res://audio/cues/gate.wav": "d718f1c69c439329f788e46b790e3604c6e17048252b890949491df75d1b57af",
+    "res://audio/cues/glass.wav": "d481433bd8c8a4b8f407517fad6cf87b9b2f0bb83de94bcf852ba5dc07704150",
+    "res://audio/cues/greet.wav": "2499927da65181fa4a541f12a94a6e5fdf49be8ab25e067922cedf06ea94204e",
+    "res://audio/cues/harvest.wav": "e601fe98640cf684778cfa008dd2ab25217fb6fc166d1b11ea0595981362a74c",
+    "res://audio/cues/hint.wav": "3cefaaf9f83cc396f81d9ccc86f30dd5c904645632bea2139847dc5f6b294c4a",
+    "res://audio/cues/hit0.wav": "d76216feb5dc1eff96a731118a5155dcc9142d26fd48e2b033df7b2946797efb",
+    "res://audio/cues/hit1.wav": "4b3da6a961dcf6654b40fa41b52a8c031774e515763b306ae8661e637b9c47aa",
+    "res://audio/cues/hit2.wav": "811eb7a81e9412840992efc18f764bb1485feacec33901802551a59a234eae83",
+    "res://audio/cues/hit3.wav": "7e50f9d1e24311c430c62de508cd7afb7b11c08fa39fd43421f4c04eb2755a5a",
+    "res://audio/cues/howl.wav": "35089c98e417faba22ae1b26ea0802fc1d08da5d5269732b2ecb43463e297fba",
+    "res://audio/cues/ice.wav": "3ca944c6a9600c17b5455b8bc7214367f3427bb0f79f0695acfa05431ff66fee",
+    "res://audio/cues/join_c.wav": "960118a95a53f8fdce14c570141e0102a08d15fdb4ad031d3880c98ce43a5fb3",
+    "res://audio/cues/join_r.wav": "941b7ba4ad8a34e55212eeda42b7df2ae13991ccc0e6896bf8d3dcfae088b1df",
+    "res://audio/cues/join_sr.wav": "84b0851b323dfaf7ae9d4ec8af20c81cf4093f7c69a820aad47ab0d9b2e0efed",
+    "res://audio/cues/join_ur.wav": "cd1469c32c31d179749468fb4dafab3d8c4ff3712f674c6601c0724120295c95",
+    "res://audio/cues/joker.wav": "6fe84fbfd6f94c82fffedd00c3763c959dba98436a93dd01b9b98efeff609fe3",
+    "res://audio/cues/kill.wav": "60fadc2e7004ab4e1b1b68a6aa081c4e09acc685dac81ac48326f0bd9c6339e6",
+    "res://audio/cues/kill1.wav": "c055d15ee22370dbf582cac747e67950813ac98fa6e4f817460a3c5a64b3b4fe",
+    "res://audio/cues/kill2.wav": "d86fd15ff7968b6705e162d7468a137b1c44b9d495fa339c62a4edbaa86acd4e",
+    "res://audio/cues/knife.wav": "0e1ba3ce08af4b93aa4c74721ead9b6776fbc8ef5ea0b23fb54f94c1e4d29667",
+    "res://audio/cues/leak.wav": "e8e629d68fa67ff9826552ffa7b958966b9f07310848bf244a40c3312d6bc468",
+    "res://audio/cues/lift.wav": "f7322c95c109437498d3cdfcd9b19899fb3915a51fc33613660b7c7785d2c04b",
+    "res://audio/cues/lift1.wav": "8ae407b1a834ae59220272ef0d66917ca559fde1527233d7d4b8c5f892734561",
+    "res://audio/cues/lift2.wav": "14e48ee16eb404be5c9c522886575dc8c4cf61b7cf9c421a7e6ec3863df927f5",
+    "res://audio/cues/lucky.wav": "d0fb070d461a78c19b3ddc220cb7ec0cb452efad5e543f0182d1694318663781",
+    "res://audio/cues/magic.wav": "9678b8bb56f4134d6c90b8ccd3fd83e3106ff9c7fe346b16fce858002ee44cc9",
+    "res://audio/cues/map.wav": "7fea915c00ff5d6e4db4fcbfe0d3b850e79ba0ad06872b67e35dfabdb46cc739",
+    "res://audio/cues/merge2.wav": "61cc917dc460c7e63623f43d5fdb46fe265753a911f1767ec50f199d3e1ffa81",
+    "res://audio/cues/merge3.wav": "571f3456b0469d7d8fc0a05671fdb676cdeaf061c8a46d75654e60b403cd6899",
+    "res://audio/cues/merge4.wav": "a147c58d04ee4af0c4db52acbc736221340f99d78b780a341ab5eef44e546db1",
+    "res://audio/cues/merge5.wav": "be07ae25da7bee036312c108100daa51b4b58e76d7ec18e10236334ec7c75acc",
+    "res://audio/cues/merge6.wav": "e717e568bb1dd0ab43b29bc19815fe57153784e073193c69d8fe22e23da0bbed",
+    "res://audio/cues/meteor.wav": "17cd08aa8f2257efeba3953f2718e56f7646858c73ffdc175cbcb1f1b55635e3",
+    "res://audio/cues/move.wav": "16e2b7ab70f99584e1e55e62cd5ff75ab43018454a31065c61f0696e073c7bcc",
+    "res://audio/cues/move1.wav": "5f11997437a86e135fedcb6011d25e37700f1f506b57614fa108a068e0d9ff5e",
+    "res://audio/cues/move2.wav": "f171b830f2d3c8a99c12f8adc13dba74142d99bb928095ed519b543de5bfe85c",
+    "res://audio/cues/nav.wav": "f993fb4fa44a432ac880e59a5b45bd6cc375abcebb9b595e4b8db7aadcca13d3",
+    "res://audio/cues/notice.wav": "cde7ececf71d71fd277b9f3d13fe92080fa6959e4c35b82f60c164f8986372e2",
+    "res://audio/cues/page.wav": "1018adaa00e2d5ba7c7cfe0da3fcf508fe4c9aed6b4900844f426b66c08f7f4f",
+    "res://audio/cues/perfect.wav": "b58a1ceaf81537f22898e4cf59fadcb99d3cc77b2716ab8b1e067b3fe360458f",
+    "res://audio/cues/petal.wav": "a9c712b4110fbb3e3ada628426cd534dcaf1fb3922870a244d44b152943e28df",
+    "res://audio/cues/petal1.wav": "75ea969af2fee3dc16d97c19f25cf28f950f3f6b9c336cee1fe6f300d8d8cfe7",
+    "res://audio/cues/petal2.wav": "24df0a3cb0a0db25dfd3f4f669e528427005981f8682fd4cdcefd1210bd0a2e0",
+    "res://audio/cues/pin.wav": "34523edfb8823e69fc6f25ce64d2cb035103fd95de5fb8b6fa7d76f69f5f7e74",
+    "res://audio/cues/pin1.wav": "c6c862b2bcefe98cd87789dab5036e59d8d5876aa3d423a7f32e414f0139b1c7",
+    "res://audio/cues/pin2.wav": "bd65c997b8700109e8e7e8ad9055ef1426c63e37d51fc7a25ee5b08cad393804",
+    "res://audio/cues/result.wav": "6a0217d5e7547edcb726460e0bf2010761787b6da0a0ccc7daf2cfc38ea07a38",
+    "res://audio/cues/reward.wav": "10a0dae0eb5b5545579950ff0ad8d3b43e669e1bedfd0fd423b2a8385397068b",
+    "res://audio/cues/rime.wav": "f25fe4aa347731cb11fc4b827216e38c095814a62d55a13b62e24329458bbfb9",
+    "res://audio/cues/rime1.wav": "1f38dd3998701bdc395cc2814e28da9fc0dfeaa216d30e9ba81058e1796b2b74",
+    "res://audio/cues/rime2.wav": "b5792f8ec9903e612c7fa70be6168edb35ce1e760f7edbfcf04abb80318ebd59",
+    "res://audio/cues/rise.wav": "aa4fdcdacd2f2a20996afe05d17e0b0ff4b6d47612e2c63f34b07770d7993a7e",
+    "res://audio/cues/rising.wav": "c0ae562a09082537ccc7c30a6ada5bc1f46e9217dbd2dd79b7bffb99a1607864",
+    "res://audio/cues/select.wav": "9d7428e951b769f941bee852ac3bb04355d3ce677603b98f1ea5c78a50dfa3b6",
+    "res://audio/cues/star.wav": "86f5364df43ac117fceac6faee95bfe3f5534443cc619c0743f2537675d6b80c",
+    "res://audio/cues/star_chime.wav": "2a132cf863a92b155c0475ab02e0cd9cae7d6fa5f1dfe91c3c9a1d2a92baf8b6",
+    "res://audio/cues/stone.wav": "8fdf91d586bb08aacbe1102d7c63b85d257379fe36d645eba1958bda53d39ecc",
+    "res://audio/cues/summon.wav": "e174c675fd43d5c74b6cea23afa647bc6c9997a8158ab9f2c99d5215f364398f",
+    "res://audio/cues/tap.wav": "962a47bfcb9f0d3688246a98229d98f8e2f644bf1aeec1370d523f6e420f0e72",
+    "res://audio/cues/thorn.wav": "cfc444a1496acba745bcc10de2940451694126674f6b3a0b7c9d53e25134549b",
+    "res://audio/cues/thunder.wav": "184d8158488144429bf91494b9b37f73d6da77b57410fea9a16242634b89235b",
+    "res://audio/cues/tide.wav": "37ccd666844a4b886185e22225a002712f8c381b873589ed5f6015f44f93f4a9",
+    "res://audio/cues/touch.wav": "cedf068b2e53cbf767fe0d8dd6bf1a01baf56852ec8186ff84e4b229a8a8028e",
+    "res://audio/cues/train.wav": "41b99b5f3843bddaabe53859f0864373d8386f699aa4abd1c69083c619e1ee30",
+    "res://audio/cues/travel.wav": "32fa8235d1984be8039d16fab2f62fb022be1ea740fcd432687258657b2ae4e9",
+    "res://audio/cues/twig.wav": "ad447d7f3aa6fc852e146a015c564b9496bb583ec599cab5f58af4e1bc7d626f",
+    "res://audio/cues/twig1.wav": "4004b3f75cd95df668d8830fa5abf7a96cb0a54f1e3b40a485867ca7ed092faa",
+    "res://audio/cues/twig2.wav": "18b9ae367e8cc404eae159443cc525ccb4aad6b1b7429be5372dafabfd3a6176",
+    "res://audio/cues/unit.wav": "cb283e43895b1e03a661d4ab641455027c8fab4dc1283fe1c44bcb1836827512",
+    "res://audio/cues/vanish.wav": "633ca15f8f27d098fcb29a97cb12423bafba957c60d881b3cd14c13fdf6ce7c5",
+    "res://audio/cues/victory.wav": "7aa5aeaa748c808a4b66eb5ddd779b119eb155a308f7cc0d2a851b1be554abd7",
+    "res://audio/cues/void.wav": "427657d02792e89d83c20b3bdecaf264a3d7085dc6e601031b870a448e129d40",
+    "res://audio/cues/ward.wav": "69ffe1509fb68bc2dda70634524612ee1284a73b519d0d756201b41d8e7d3de9",
+    "res://audio/cues/warning.wav": "e0eaeb6ccdbcbd8e8f852d1e36e5667b01ad4919f3446e316f704c3e33119f28",
+    "res://audio/cues/water.wav": "caeb1ef4920a2ddff18034bb6b1fec2afe328ff71288dfc2a0bc8b40cbc6b1a1",
+    "res://audio/cues/weight0.wav": "b54b079eefa1b34257bb3bde86701def6071939bab79980d757359e660104274",
+    "res://audio/cues/weight1.wav": "63415d829f7cd879df4817877f86161ed77cf06d0a49b21308b4e016d992bbd8",
+    "res://audio/cues/weight2.wav": "274d94edcd5421676062d6dc20d17c9ced478653644736e1641278b47ac76ce4",
+    "res://audio/cues/weight3.wav": "701b221b52206b10354a0eab8a7865fe3013b8741074ebc388f2cb2b3caa5309",
+    "res://audio/lobby.wav": "fadf0599711e6177908b2303ec7aeb5c9ab5ff626b3187eecd5d6494a32eef01",
+    "res://default_bus_layout.tres": "2a235eac658bf9165d7498a0a503c5a281c2341bdf8d434a3290f8e86ba4ae15",
+    "res://fonts/Cinzel.ttf": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34",
+    "res://fonts/GowunBatang-Bold.ttf": "dbfcaa646e5831e7478524924f02906f550285a5050699b4e38c9950b3ec4b94",
+    "res://fonts/Jua-Regular.ttf": "769677aef240bfc3b9965f2b50748075bff885e6c6992fc591a3fb268279f898",
+    "res://fonts/PretendardVariable.ttf": "3090ccde0442bb347aa7685d9ba8b17436a60682df6e8f92a9a670de14056e22"
+  },
+  "sources": {
+    "ancient-cross": {
+      "file": "res://art/vfx/ancient-cross.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "3ade30167b6bf2ab88ebc7f07a2a0b4e22cd03ed9e2e9e194d1e130fee101239",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "ash-armageddon": {
+      "file": "res://art/vfx/ash-armageddon.webp",
+      "grid": [
+        2,
+        1
+      ],
+      "sha256": "24b7bc1ee1051e2d216376ba759f12a3822f53dfb7130183ae1c5d7d005d171a",
+      "size": [
+        1024,
+        512
+      ]
+    },
+    "blessings": {
+      "file": "res://art/items/blessings.webp",
+      "grid": [
+        3,
+        2
+      ],
+      "sha256": "8b06bb14d3b00896c374e3af44baa5c27474408c52f8d23f0c753af91c233b30",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "bosses": {
+      "file": "res://art/items/bosses.webp",
+      "grid": [
+        3,
+        2
+      ],
+      "sha256": "d26e27ba3ca5092766316523c151bbedcb68e0c07304b0d6aeadc71fd7ade085",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "bosses-expansion": {
+      "file": "res://art/items/bosses-expansion.webp",
+      "grid": [
+        3,
+        1
+      ],
+      "sha256": "562a35ce80ba7f59a55b0d7a312b74edeb035d17c09ca3ac76188bb221e3f3ae",
+      "size": [
+        1536,
+        512
+      ]
+    },
+    "bright-garden": {
+      "file": "res://art/world/bright-garden.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "39f5c449430f8d270b5b6419ef89a15cec51614e4a9337a963d118d6dbcb4450",
+      "size": [
+        1100,
+        1100
+      ]
+    },
+    "bright-greenhouse": {
+      "file": "res://art/world/bright-greenhouse.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "44f707768a8569afb3a9bcd9890a991917896eb4d2e8090e51f04aff1ce7f9b7",
+      "size": [
+        720,
+        1290
+      ]
+    },
+    "bright-lobby": {
+      "file": "res://art/world/bright-lobby.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "494f443dc337b25309f33690afd19ada8e8fbc5be2cdfa40a8a95c3aad211b3c",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "bright-summon-altar": {
+      "file": "res://art/world/bright-summon-altar.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "b2144bf1c418dcd21d5fa6896a75e2a9ff4773570de31e19baec48cc13fd15d0",
+      "size": [
+        720,
+        1290
+      ]
+    },
+    "creatures": {
+      "file": "res://art/items/creatures.webp",
+      "grid": [
+        4,
+        4
+      ],
+      "sha256": "6c90a229cd6b2f95c0ee5d28825b1a4203dbc831438482777b8e7354db60be94",
+      "size": [
+        1408,
+        1408
+      ]
+    },
+    "effects": {
+      "file": "res://art/vfx/effects.webp",
+      "grid": [
+        7,
+        3
+      ],
+      "sha256": "4153276d72d2ce2edf37bb7b913f7353a87f3c17e852f7bd4e839d13648a583b",
+      "size": [
+        1792,
+        768
+      ]
+    },
+    "effects-applebomb": {
+      "file": "res://art/vfx/effects-applebomb.webp",
+      "grid": [
+        2,
+        1
+      ],
+      "sha256": "858287defd5620900aeb643ecd6d3db6d0a494c82a778115948a9c453110bad3",
+      "size": [
+        1024,
+        512
+      ]
+    },
+    "effects-behemoth": {
+      "file": "res://art/vfx/effects-behemoth.webp",
+      "grid": [
+        3,
+        1
+      ],
+      "sha256": "9757a945334ba05b54066bb188c58867b41221938bd88ecc4d1ba17e69f83f18",
+      "size": [
+        768,
+        256
+      ]
+    },
+    "effects-bigshow": {
+      "file": "res://art/vfx/effects-bigshow.webp",
+      "grid": [
+        2,
+        1
+      ],
+      "sha256": "5bbadd4cca6df529575941727736e2bb9a4161a1a6c1d04e2b74fbbfb3a25f01",
+      "size": [
+        1024,
+        512
+      ]
+    },
+    "effects-chaos-sun": {
+      "file": "res://art/vfx/effects-chaos-sun.webp",
+      "grid": [
+        4,
+        2
+      ],
+      "sha256": "61c644bb5c794afaa10eeba490d32e6e03960d1ad3b2e12d980b4786cd1ec118",
+      "size": [
+        1024,
+        512
+      ]
+    },
+    "effects-companion-sweet": {
+      "file": "res://art/vfx/effects-companion-sweet.webp",
+      "grid": [
+        4,
+        2
+      ],
+      "sha256": "8c994c86550e4f1b0f02113d447ec205e1e5d8b7c11edfc40d5a7cfe00cb67db",
+      "size": [
+        1024,
+        512
+      ]
+    },
+    "effects-companion-twilight": {
+      "file": "res://art/vfx/effects-companion-twilight.webp",
+      "grid": [
+        4,
+        2
+      ],
+      "sha256": "82b8ed9b08ab332e90679aad86fe4b23a08cc6fb1a9b7154b96425ca1f3a5e3b",
+      "size": [
+        1024,
+        512
+      ]
+    },
+    "effects-deathhand": {
+      "file": "res://art/vfx/effects-deathhand.webp",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "fa7cb9d8d55f4adfc33242fd66d007d11da56dcbb1907f1c7224444a37facdd7",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "effects-demon-miracle": {
+      "file": "res://art/vfx/effects-demon-miracle.webp",
+      "grid": [
+        4,
+        2
+      ],
+      "sha256": "8d504c6d702d95761aa53f72f8fe9dfcf30727ce85d0a3baa704aedc544634d0",
+      "size": [
+        1536,
+        768
+      ]
+    },
+    "effects-eclose": {
+      "file": "res://art/vfx/effects-eclose.webp",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "5d76028642f1beda8746c10de3b966f2a19df1ee5a6bb1862024f2d4250e2646",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "effects-expansion": {
+      "file": "res://art/vfx/effects-expansion.webp",
+      "grid": [
+        4,
+        3
+      ],
+      "sha256": "b752df529b96655a1bdb3df7c413394a5cf1a7f6359e17dd3d1a32bbe88f12b0",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    "effects-joker-sun": {
+      "file": "res://art/vfx/effects-joker-sun.webp",
+      "grid": [
+        2,
+        1
+      ],
+      "sha256": "fd265e6b09cd6af4271460858829958f7120ee6db209de5247c39bb28a44f315",
+      "size": [
+        768,
+        384
+      ]
+    },
+    "effects-trio": {
+      "file": "res://art/vfx/effects-trio.webp",
+      "grid": [
+        3,
+        2
+      ],
+      "sha256": "66e9b71290e5326bf7b1f26990ed744da49975a926b5e67867ffd7aaa19dda17",
+      "size": [
+        768,
+        512
+      ]
+    },
+    "event-oath": {
+      "file": "res://art/world/event-oath.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "6dbb229982d9eff8c8044b80c15f0776fa19ec32c78565a2f1dda6b1ec451816",
+      "size": [
+        1983,
+        793
+      ]
+    },
+    "event-twin": {
+      "file": "res://art/world/event-twin.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "648199eac186639cea5d7935fdebb94ff774af6e6991a979e9387a5820f1c432",
+      "size": [
+        1983,
+        793
+      ]
+    },
+    "eyes-ancient_dragon": {
+      "file": "res://art/eyes/ancient_dragon.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "7db02a4db170fc3142598757b516c10fd1f381b4db298a14db5f1394e06dfa27",
+      "size": [
+        415,
+        158
+      ]
+    },
+    "eyes-antropy": {
+      "file": "res://art/eyes/antropy.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "1c30ff1b62aa81b1245d6c43ae69a3ec063e0a9d18d5d008fe44ee6ff28c2326",
+      "size": [
+        486,
+        185
+      ]
+    },
+    "eyes-ash": {
+      "file": "res://art/eyes/ash.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "9b4a6d34c702b0686b0735474e549be5b119b4a1d40b7be81ba9f2346589b3d3",
+      "size": [
+        446,
+        169
+      ]
+    },
+    "eyes-aurora": {
+      "file": "res://art/eyes/aurora.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "08133582d0d8709daab1f7f92497777c7e6c40c6a1aa37d18564500f96d2e8bd",
+      "size": [
+        478,
+        182
+      ]
+    },
+    "eyes-avalanche_maid": {
+      "file": "res://art/eyes/avalanche_maid.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "6c5c5462a15be48bd5c7bcf46339fc7d3a22c463d78440387cdb1c14d4faf876",
+      "size": [
+        553,
+        210
+      ]
+    },
+    "eyes-behemoth": {
+      "file": "res://art/eyes/behemoth.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "66f6f16776b11ab861692e49c0e7eff0a2477f1203027186b96a881cf0655dfe",
+      "size": [
+        399,
+        152
+      ]
+    },
+    "eyes-cherry_prince": {
+      "file": "res://art/eyes/cherry_prince.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "91b08bb4a6e08646b769b8ea5b5aaf40c28ea86a9295d900277fbdbcb48e507e",
+      "size": [
+        400,
+        152
+      ]
+    },
+    "eyes-cinderella": {
+      "file": "res://art/eyes/cinderella.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "09c46a9d2de976251783fe3e59d80bcdc958134b21565dfd9efb5c815852dafc",
+      "size": [
+        430,
+        163
+      ]
+    },
+    "eyes-cure_master": {
+      "file": "res://art/eyes/cure_master.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "c554c0f41a4a2d968b31c741221079e2e360168c341fbf86ac2a74bd72cd5304",
+      "size": [
+        544,
+        207
+      ]
+    },
+    "eyes-demon_king": {
+      "file": "res://art/eyes/demon_king.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "27ac6ebfeeb6c266d9276c6edb4fffef60fafee1cd691ed0c06123f65adebdd6",
+      "size": [
+        447,
+        170
+      ]
+    },
+    "eyes-doom": {
+      "file": "res://art/eyes/doom.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "6d896ee4a175b036e2d47bae99b006306c85b160221b6ef00e4fea90da9375c6",
+      "size": [
+        400,
+        152
+      ]
+    },
+    "eyes-flame_sage": {
+      "file": "res://art/eyes/flame_sage.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "200de3024d02587d21d3e61977f89a5334e2311217ac3ca139f22d13f21e2b76",
+      "size": [
+        430,
+        163
+      ]
+    },
+    "eyes-frost_witch": {
+      "file": "res://art/eyes/frost_witch.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "3747769ad93d9c5c8fd4d92da06a892181d98c2bfdf9a1be4ece11f79e674ce7",
+      "size": [
+        432,
+        164
+      ]
+    },
+    "eyes-galaxy_whale": {
+      "file": "res://art/eyes/galaxy_whale.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "6e18db87ade3b8d687fbb3b1574c4bc6cdecb322fb43ee75f398c5220f64fe8d",
+      "size": [
+        432,
+        164
+      ]
+    },
+    "eyes-gold_dragon": {
+      "file": "res://art/eyes/gold_dragon.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "d742a472c92ab700d6e986408ff28b451e6aa6d05d8ffe8b52eb5a6044c3b920",
+      "size": [
+        392,
+        149
+      ]
+    },
+    "eyes-great_detective": {
+      "file": "res://art/eyes/great_detective.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "d164885ba3d4171fbd3037300b9fd8e0d2a4e2d67b1137c8f04a9ac987a1575f",
+      "size": [
+        583,
+        222
+      ]
+    },
+    "eyes-guardian": {
+      "file": "res://art/eyes/guardian.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "c9c86dc23c53ebcff21ca8944a144eb1b63de5be2410e59a3c828dd559ce888c",
+      "size": [
+        438,
+        166
+      ]
+    },
+    "eyes-harmonious": {
+      "file": "res://art/eyes/harmonious.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "45dd2562ed784c896b815b142e217c01b6f5787b6974ea115f85e40a7a7ce0a4",
+      "size": [
+        1129,
+        429
+      ]
+    },
+    "eyes-jasmine": {
+      "file": "res://art/eyes/jasmine.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "05696b2b1693b70315629fd78bf0328c311c87e590aca264264a0de5363da6fa",
+      "size": [
+        447,
+        170
+      ]
+    },
+    "eyes-joker": {
+      "file": "res://art/eyes/joker.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "c6d38765d7d035dc949a354326cb9a62d0ef9a4e2be9d76981c5722cb3236af0",
+      "size": [
+        499,
+        190
+      ]
+    },
+    "eyes-lightning_sage": {
+      "file": "res://art/eyes/lightning_sage.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "655a361f2b3a43fb0317154fa7830c9d904f475af23e465ec1ffbbafaf194518",
+      "size": [
+        408,
+        155
+      ]
+    },
+    "eyes-luna": {
+      "file": "res://art/eyes/luna.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "4fcd12642e3aa45b103f6b1a1a7164f5011142ef3d8624c31523dc8ec4f8c5b3",
+      "size": [
+        431,
+        164
+      ]
+    },
+    "eyes-miracle_larva": {
+      "file": "res://art/eyes/miracle_larva.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "1455b462660844c94793816e758eab02fe9e0ca7356d778f31410a5bde88df49",
+      "size": [
+        666,
+        253
+      ]
+    },
+    "eyes-mushroom_king": {
+      "file": "res://art/eyes/mushroom_king.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "fabdd52285571d4bd6143e9e056f239cc27e6b906c1463ad04a00e1d7fd1fec4",
+      "size": [
+        492,
+        187
+      ]
+    },
+    "eyes-night_rabbit": {
+      "file": "res://art/eyes/night_rabbit.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "8d9ad1f3f26327bd49b55a23a22f849238748fb2c7c25a85689e531ea47e4218",
+      "size": [
+        580,
+        220
+      ]
+    },
+    "eyes-phantom": {
+      "file": "res://art/eyes/phantom.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "780cbf90d9597c7bdb2ef8bded4a6e334c20f9b234f61b433d34215b807ad51e",
+      "size": [
+        528,
+        201
+      ]
+    },
+    "eyes-queen": {
+      "file": "res://art/eyes/queen.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "df194cef6921a4d38616d9b457332455f87386001bdc17b5748170238b933e2d",
+      "size": [
+        481,
+        183
+      ]
+    },
+    "eyes-red_dragon": {
+      "file": "res://art/eyes/red_dragon.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "b3c3f16c06044130dde1449ed822eb50e808de7e1929cc63b76c6cbc4ee4c877",
+      "size": [
+        430,
+        163
+      ]
+    },
+    "eyes-rumi": {
+      "file": "res://art/eyes/rumi.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "6dab037c76640e16049b2c0e9d8eb21c60515e0aeb54bf3fc62a2accd49ef1dc",
+      "size": [
+        543,
+        206
+      ]
+    },
+    "eyes-santa": {
+      "file": "res://art/eyes/santa.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "5fd49fe1706707999546b4c6869777e58732b3a0129d1f07c3dc7a02d17c3847",
+      "size": [
+        544,
+        207
+      ]
+    },
+    "eyes-silver_rabbit": {
+      "file": "res://art/eyes/silver_rabbit.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "79756f104258a78ac7d6ef026cf456e2f20d61a409e2c63b72419e3e5aa4a6ae",
+      "size": [
+        486,
+        185
+      ]
+    },
+    "eyes-siren": {
+      "file": "res://art/eyes/siren.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "1d638ff1680c5ba29de8e1bbf9720936dd0d8aa90cdffffb35dd2d6155746e17",
+      "size": [
+        445,
+        169
+      ]
+    },
+    "eyes-snow_rabbit": {
+      "file": "res://art/eyes/snow_rabbit.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "dcc8f9ee76e44fd1f970b40ffa5c70b3bcb4d0f19beda61cebb031052cb029aa",
+      "size": [
+        576,
+        219
+      ]
+    },
+    "eyes-star_boy": {
+      "file": "res://art/eyes/star_boy.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "65b255104751ce4e0ec46b6e861f1888eff6ada50919cc33066afce7b9e6df52",
+      "size": [
+        522,
+        198
+      ]
+    },
+    "eyes-storm_sage": {
+      "file": "res://art/eyes/storm_sage.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "9ba504ec4af99c49c8c7ed697485b9487af6beabc8e54668426086512e2ff677",
+      "size": [
+        392,
+        149
+      ]
+    },
+    "eyes-sunflower": {
+      "file": "res://art/eyes/sunflower.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "c20f12c939b06446f15f0785e275349a32120715e5594c11466c6be80e646f2c",
+      "size": [
+        464,
+        176
+      ]
+    },
+    "eyes-time_magician": {
+      "file": "res://art/eyes/time_magician.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "6a8d9adcf6f0938a5057140dac758f9b7c1040e6012320ce6d8907d74c44ba4d",
+      "size": [
+        445,
+        169
+      ]
+    },
+    "eyes-time_ruler": {
+      "file": "res://art/eyes/time_ruler.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "ed9cc1fd7d47c08bdae6f300450edd2a0920437e893458d47efea16d5fb82842",
+      "size": [
+        445,
+        169
+      ]
+    },
+    "eyes-toffee_apple": {
+      "file": "res://art/eyes/toffee_apple.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "c86f4acabd7dd10df35f3639e63d3ff753a78ab7bbbd6eca1fb2129b1af628f3",
+      "size": [
+        1104,
+        420
+      ]
+    },
+    "eyes-underdog": {
+      "file": "res://art/eyes/underdog.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "bf44dd504287283fc5ee743f0e49371d4baf2ee0a278d8133d8fd699ea841aee",
+      "size": [
+        422,
+        160
+      ]
+    },
+    "eyes-venom": {
+      "file": "res://art/eyes/venom.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "4bc4ddd918ef0b2277406710e38847799bf5e60b7b89fcc1efd74a5aa590d2bd",
+      "size": [
+        392,
+        149
+      ]
+    },
+    "eyes-zeke": {
+      "file": "res://art/eyes/zeke.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "3e62f440ed5b9725d27c85208438121bf33dcf42ef7d37d10d900e8e9cafec2b",
+      "size": [
+        415,
+        158
+      ]
+    },
+    "finishers": {
+      "file": "res://art/vfx/finishers.webp",
+      "grid": [
+        4,
+        3
+      ],
+      "sha256": "9bacb4119fd38a8787e1bd088125ec655153bb8faea6617a92192d8c66a49d1b",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    "fx-emblems": {
+      "file": "res://art/vfx/fx-emblems.webp",
+      "grid": [
+        3,
+        1
+      ],
+      "sha256": "d9ec70d8fb8a555051177b657ed93762e403013e8cea71eb1d2d484d33536450",
+      "size": [
+        1536,
+        512
+      ]
+    },
+    "garden": {
+      "file": "res://art/world/garden.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "2cf5196e183d4029562fe58ed52e53fe77df54983fb7d5be32ecf399a549546c",
+      "size": [
+        1100,
+        1100
+      ]
+    },
+    "gifts": {
+      "file": "res://art/items/gifts.webp",
+      "grid": [
+        3,
+        1
+      ],
+      "sha256": "c0a3e57c8aa7f7a8a0d97e1dbea448839091a875740aa924ffbce241ffeeafaf",
+      "size": [
+        768,
+        256
+      ]
+    },
+    "gold-breath": {
+      "file": "res://art/vfx/gold-breath.webp",
+      "grid": [
+        3,
+        2
+      ],
+      "sha256": "27e115a3e001489607126e61188f696740ed405e5c86d16abb7c07cb73b93047",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "greenhouse": {
+      "file": "res://art/world/greenhouse.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "15176cc961a0935db67a9afbe75ecaef7339d3cbb1f190ac266a0220dabedcbc",
+      "size": [
+        720,
+        1290
+      ]
+    },
+    "greenhouse-beds": {
+      "file": "res://art/world/greenhouse-beds.webp",
+      "grid": [
+        4,
+        3
+      ],
+      "sha256": "708d2dc9e9c2c4928ed87cbe557580c8b0e008d0db412f1a2ab3c58a5be41ef5",
+      "size": [
+        768,
+        576
+      ]
+    },
+    "greenhouse-beds-dawn": {
+      "file": "res://art/world/greenhouse-beds-dawn.webp",
+      "grid": [
+        4,
+        3
+      ],
+      "sha256": "2885c94a3246a61cd979f6ae612a3ac96e51ac2f2e81b5a30d8c70442e206775",
+      "size": [
+        768,
+        576
+      ]
+    },
+    "greenhouse-dawn": {
+      "file": "res://art/world/greenhouse-dawn.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "95a817eacd276c220d749ed561a019f474c8c66e0d7451eca98962b779edc369",
+      "size": [
+        720,
+        1290
+      ]
+    },
+    "library-boat": {
+      "file": "res://art/library/library-boat.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "ed2a624c5edbf18481437960c854e670c97190b13bf3f214dbd4f41d9182a3da",
+      "size": [
+        720,
+        540
+      ]
+    },
+    "library-door": {
+      "file": "res://art/library/library-door.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "9ee71f3972bb10670a0d28d7eba61bd1f6c1a93b1c521d1a9bf61d0d92024fe1",
+      "size": [
+        720,
+        900
+      ]
+    },
+    "library-hat": {
+      "file": "res://art/library/library-hat.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "bdadaafeb5a5eb25560e86177d2359d3e29d79cfeb6317e44026bd356ee690a6",
+      "size": [
+        608,
+        1080
+      ]
+    },
+    "library-letter": {
+      "file": "res://art/library/library-letter.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "6e6cf7de5bdc3fc6d305ca42afbed250dd068b24741bf800d707c6a4797f12d2",
+      "size": [
+        614,
+        1080
+      ]
+    },
+    "library-moon": {
+      "file": "res://art/library/library-moon.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "1634e2cff682062f1cbd1352b28838903ae023c77e027a0d6a24bde65da3f89c",
+      "size": [
+        720,
+        720
+      ]
+    },
+    "library-rabbit": {
+      "file": "res://art/library/library-rabbit.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "37e5d7afe154ed92b4a7982e9d59dd7e1278379f19f84f3be5d254214ef03172",
+      "size": [
+        720,
+        900
+      ]
+    },
+    "library-window": {
+      "file": "res://art/library/library-window.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "53b308e6cdb80d41309e760818b436552852e57d6ac184234830ebab8519cb35",
+      "size": [
+        720,
+        720
+      ]
+    },
+    "luna-blade": {
+      "file": "res://art/vfx/luna-blade.webp",
+      "grid": [
+        3,
+        1
+      ],
+      "sha256": "1a8e9d4a88e503dfcc63ac1f1dead20940b2a1eea941321a2ed5ecec84e5e077",
+      "size": [
+        1536,
+        512
+      ]
+    },
+    "memory-ancient_dragon": {
+      "file": "res://art/memory/ancient_dragon.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "e5b5c16eb6a9b58e2559cd15212401856e0655dfdea08fe02ec1c4a5be9ff4be",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-antropy": {
+      "file": "res://art/memory/antropy.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "438de12efc679863bafb5b23b895764662511bf2bc7a5256314edac18485962f",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-ash": {
+      "file": "res://art/memory/ash.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "d12ac0538fc3b2bf38f722ecccf5fc81c5850a7d8daeb473f9ce816a29ac3ab3",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-aurora": {
+      "file": "res://art/memory/aurora.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "7987dc49f91c0cc841129d583c8d5441a373039954af4feaa43455cd03cdea9e",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-avalanche_maid": {
+      "file": "res://art/memory/avalanche_maid.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "6c2f7e0900e79c8bb8e17a2fc7a0ee6029c411109c296faa5e08952955b3e894",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-behemoth": {
+      "file": "res://art/memory/behemoth.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "e986326ec77ee714df44533764101ae76a0983c1a70c01753de46561258280b4",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-cherry_prince": {
+      "file": "res://art/memory/cherry_prince.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "c305a4fce35dc058c26faf3a3c208e8df29dce3dfe9ad5388e9673cb64a040df",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-cinderella": {
+      "file": "res://art/memory/cinderella.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "b0ffd2a2fa5be9a03c09715938a5617adb16787243d461fcef334816598d4de7",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-cure_master": {
+      "file": "res://art/memory/cure_master.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "7a6795a954395fb022e258b315ee367e1fdd465bfc7e0564eecdceb4cdfeb9e2",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-demon_king": {
+      "file": "res://art/memory/demon_king.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "dfa30635752d9b0ceac70083dad1b07fae071037edd6506380694a36d02c4519",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-doom": {
+      "file": "res://art/memory/doom.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "b6846d32018597d1826ee442891ae0ee4a0f0e8bcb19db2dd88b1f8fa8eb9893",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-flame_sage": {
+      "file": "res://art/memory/flame_sage.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "e89a5313f8c400e55b48182f93da382b2d91008abfe74891d873020ef5d81c7c",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-frost_witch": {
+      "file": "res://art/memory/frost_witch.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "6c29925c3b6e8c2507da0b217d807c27073b97abc9f485c053ea3861947cc335",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-galaxy_whale": {
+      "file": "res://art/memory/galaxy_whale.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "2536d3db3ce8068b783c40fde696205bddca44199a51b967bb27393649f2afb8",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-gold_dragon": {
+      "file": "res://art/memory/gold_dragon.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "1e395f8cf33cc79c7723e5d91a194a05be9a0486d0c6bf54d711ce15cfb39e89",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-great_detective": {
+      "file": "res://art/memory/great_detective.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "b4b062fb1888224c76eefb242c0a5188770f92d1650f8fb9eb1d57ae7c175f5a",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-guardian": {
+      "file": "res://art/memory/guardian.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "627c861870a1a06811b935fe3e41222db068b55138db5f8b699384f4571b4e84",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-harmonious": {
+      "file": "res://art/memory/harmonious.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "4f2b5f37653165d871565db0bdf9fd0be7577e36eb279f52b7eaacbfb65cc334",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-jasmine": {
+      "file": "res://art/memory/jasmine.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "b7bd284bcc48c6d1b7daece5718ae641fbb733ad20b379367c087bd13165aa53",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-joker": {
+      "file": "res://art/memory/joker.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "107c4bc2794c537e4c253980ac2b4e8cb701deec62beadd7fd21987e52872c9e",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-lightning_sage": {
+      "file": "res://art/memory/lightning_sage.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "69dc693000761432e4c8c3456bb250ca8b8c884da3b61bcb332d12d6ccd1b774",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-luna": {
+      "file": "res://art/memory/luna.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "99c866053035dd28a6f6c58583339d1326866c9afaaec54f128e367d1a7257d7",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-miracle_larva": {
+      "file": "res://art/memory/miracle_larva.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "674d4cdd255c808ebd16e2b7a8710da4ff2b5f9d66df44e7a847b2b493bd6f54",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-mushroom_king": {
+      "file": "res://art/memory/mushroom_king.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "9e2dbff950c2a5a0b7083c6897d5a95166244b94e627a16073c0e115a245e5f4",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-night_rabbit": {
+      "file": "res://art/memory/night_rabbit.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "0c3a99496ab2710181dd2f21941be4b2c80ced155b9594f3f62a39eb1518ec1b",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-phantom": {
+      "file": "res://art/memory/phantom.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "b1f90961143efcd1ba9d27b7543e018dbc30aeba0134373e8c2a9b2ad3f21fc9",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-queen": {
+      "file": "res://art/memory/queen.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "ad7b80b51bdf29ee123211de718e0a03032e4f41babd4457404d910c02626f14",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-red_dragon": {
+      "file": "res://art/memory/red_dragon.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "5235ae99926ecfa62d036a2341189697ff003d688ca13fd81406a3c272ae2fed",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-rumi": {
+      "file": "res://art/memory/rumi.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "6b61e3a56dbd7e18d370ed40e877d0663b9304785e4ef1b30792f0eb3aa4faba",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-santa": {
+      "file": "res://art/memory/santa.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "fa5e3bdd2cb13c5e0e9f7b9273c5136f09b7978e3034ec29def7aa5cecad4059",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-silver_rabbit": {
+      "file": "res://art/memory/silver_rabbit.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "ee05446195becb3f73a2aeeb7af763d1ab6e0e51ad282150a8c5cb4f110672ff",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-siren": {
+      "file": "res://art/memory/siren.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "9a21d8b35841e1c80c90b70fb4a9bf84359147d972482970da3d29b04422632d",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-snow_rabbit": {
+      "file": "res://art/memory/snow_rabbit.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "5725f20689d2b96525cb30ca51d607ddfc281b6f8d0ea917f0f3a4bb3226ee05",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-star_boy": {
+      "file": "res://art/memory/star_boy.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "0a66c82d23c0aec951787e51bb10943876e8ca9c9776b5db0f3fcb921add403c",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-storm_sage": {
+      "file": "res://art/memory/storm_sage.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "f48686113f339d79ecf78f36c8972f784d0c373e8d6cdee01282efe4eb1da5a4",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-sunflower": {
+      "file": "res://art/memory/sunflower.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "2aba744ed4e21853841c69c25f86d851d5bb64de3ed29ca72f1ecac5c82693a5",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-time_magician": {
+      "file": "res://art/memory/time_magician.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "b5495692140670395881ad4e8e11107d47a0861790e7cd9ac443028b37e1e670",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-time_ruler": {
+      "file": "res://art/memory/time_ruler.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "74439a2e9e0b34be323356d70f46529594595f4371fd3fb92ddb09d5f167505c",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-toffee_apple": {
+      "file": "res://art/memory/toffee_apple.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "94b029b01464f9c83bb34cda9c49ea705a15ea44c83e1c8d945d38687281a464",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-underdog": {
+      "file": "res://art/memory/underdog.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "4aa6da0136ef1b234f9da20d92ac37a04cefc37869ac8a0bf6b36dc26156ea14",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-venom": {
+      "file": "res://art/memory/venom.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "092daf6ec9268f50d63b31ac97226e5199585e9598740409cd6cf36bab4d8e9e",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "memory-zeke": {
+      "file": "res://art/memory/zeke.png",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "7ae0623e75dd96d80bbf2d506649aa6fd53cb314cc04043f2efbe345e479f758",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    "orbit-sea": {
+      "file": "res://art/vfx/orbit-sea.webp",
+      "grid": [
+        2,
+        1
+      ],
+      "sha256": "9a21f5ad0b8ef2fef4b267b24ded55faba5b2c9b15cd96175fe7f66830cdb78a",
+      "size": [
+        1024,
+        512
+      ]
+    },
+    "realms-expansion": {
+      "file": "res://art/world/realms-expansion.webp",
+      "grid": [
+        3,
+        1
+      ],
+      "sha256": "5b58d5b524d448a632916b7c3c897b0264c8ff782b8a85b5b25c64a9c6c1fbd0",
+      "size": [
+        3072,
+        1024
+      ]
+    },
+    "relics-v2": {
+      "file": "res://art/items/relics-v2.webp",
+      "grid": [
+        6,
+        5
+      ],
+      "sha256": "3a2489391e027f9cff538ba5d091a54fdae792e0b9c30e0b4219b22c5997153d",
+      "size": [
+        3072,
+        2560
+      ]
+    },
+    "summon-altar": {
+      "file": "res://art/world/summon-altar.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "b8923879377378b2391eb683c4280e0102f49cb5d42f53c973049df0105c5c93",
+      "size": [
+        720,
+        1290
+      ]
+    },
+    "ultimates": {
+      "file": "res://art/vfx/ultimates.webp",
+      "grid": [
+        4,
+        4
+      ],
+      "sha256": "3e8f54fd40b53dec39d3fd16207452f4a9afcb52c9d9022005679a6f1f672cc7",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "ultimates-extra-a": {
+      "file": "res://art/vfx/ultimates-extra-a.webp",
+      "grid": [
+        4,
+        2
+      ],
+      "sha256": "09989e11e29fb07202f3e3256f1c164b0bc6124ee672a64f0c99ad2f0e24e58e",
+      "size": [
+        1024,
+        512
+      ]
+    },
+    "ultimates-extra-b": {
+      "file": "res://art/vfx/ultimates-extra-b.webp",
+      "grid": [
+        3,
+        2
+      ],
+      "sha256": "b211393672c5a73f47c7e0b4b22b3054e99db9492a3c7e34d6c3ceb1995fe9fa",
+      "size": [
+        768,
+        512
+      ]
+    },
+    "unit-abyss_wing": {
+      "cels": [
+        [
+          76,
+          86,
+          351,
+          394
+        ],
+        [
+          102,
+          85,
+          329,
+          395
+        ],
+        [
+          123,
+          111,
+          266,
+          369
+        ],
+        [
+          118,
+          110,
+          265,
+          370
+        ]
+      ],
+      "file": "res://art/cast/abyss_wing.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "7b2ac937c08989721cbd3149d2ce58d1fd78edcb462afceee0af157878805162",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-ancient_dragon": {
+      "cels": [
+        [
+          77,
+          77,
+          353,
+          404
+        ],
+        [
+          79,
+          77,
+          364,
+          408
+        ],
+        [
+          161,
+          100,
+          262,
+          381
+        ],
+        [
+          88,
+          99,
+          268,
+          383
+        ]
+      ],
+      "file": "res://art/cast/ancient_dragon.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "2c72691d1f4fde3d65ef624fb34d8dc120282fa71f59ea751cfec6f42eb9d781",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-antropy": {
+      "cels": [
+        [
+          94,
+          83,
+          308,
+          398
+        ],
+        [
+          109,
+          83,
+          309,
+          399
+        ],
+        [
+          151,
+          101,
+          270,
+          379
+        ],
+        [
+          84,
+          102,
+          267,
+          380
+        ]
+      ],
+      "file": "res://art/cast/antropy.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "84bb740689d5698475a70cf357cbd646e3ebde9af05b0d29b65a51ef8101751a",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-ash": {
+      "cels": [
+        [
+          66,
+          86,
+          384,
+          395
+        ],
+        [
+          69,
+          90,
+          378,
+          391
+        ],
+        [
+          156,
+          103,
+          304,
+          378
+        ],
+        [
+          53,
+          102,
+          304,
+          379
+        ]
+      ],
+      "file": "res://art/cast/ash.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "0b7b4e2eb7f26458786b33e3692510d21d4330e74a746cd050fd678c33ac7499",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-aurora": {
+      "cels": [
+        [
+          91,
+          98,
+          338,
+          382
+        ],
+        [
+          79,
+          96,
+          338,
+          385
+        ],
+        [
+          156,
+          112,
+          280,
+          370
+        ],
+        [
+          77,
+          112,
+          278,
+          369
+        ]
+      ],
+      "file": "res://art/cast/aurora.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "4c9471e73172626b3549628a82413aca67db2ffc898c679aa8e10e169c5e7f8c",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-avalanche_maid": {
+      "cels": [
+        [
+          55,
+          86,
+          374,
+          395
+        ],
+        [
+          80,
+          86,
+          371,
+          396
+        ],
+        [
+          146,
+          100,
+          286,
+          382
+        ],
+        [
+          84,
+          100,
+          278,
+          382
+        ]
+      ],
+      "file": "res://art/cast/avalanche_maid.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "566312d69b85bf577a38c95ff803c9ab40b9c645f500c5e15d3510fe2b3776ff",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-behemoth": {
+      "cels": [
+        [
+          87,
+          92,
+          335,
+          391
+        ],
+        [
+          108,
+          94,
+          314,
+          390
+        ],
+        [
+          135,
+          98,
+          272,
+          382
+        ],
+        [
+          102,
+          100,
+          265,
+          381
+        ]
+      ],
+      "file": "res://art/cast/behemoth.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "884bb310a1194114179c14af2619840887c3eb75bd7ec2ce10cee59f022a7baa",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-cherry_prince": {
+      "cels": [
+        [
+          127,
+          72,
+          242,
+          410
+        ],
+        [
+          125,
+          73,
+          242,
+          409
+        ],
+        [
+          158,
+          72,
+          230,
+          411
+        ],
+        [
+          112,
+          71,
+          237,
+          412
+        ]
+      ],
+      "file": "res://art/cast/cherry_prince.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "eeebc0856088727a2cfe8134e146f38a33f5e89cd20357927da41e3f6e4a86b9",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-cinderella": {
+      "cels": [
+        [
+          47,
+          110,
+          383,
+          371
+        ],
+        [
+          71,
+          111,
+          379,
+          369
+        ],
+        [
+          152,
+          114,
+          282,
+          367
+        ],
+        [
+          62,
+          113,
+          280,
+          368
+        ]
+      ],
+      "file": "res://art/cast/cinderella.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-cure_master": {
+      "cels": [
+        [
+          52,
+          90,
+          378,
+          392
+        ],
+        [
+          75,
+          93,
+          372,
+          389
+        ],
+        [
+          164,
+          116,
+          273,
+          365
+        ],
+        [
+          69,
+          116,
+          275,
+          365
+        ]
+      ],
+      "file": "res://art/cast/cure_master.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "9895b3bda44407146e23e12fd2020953c4d56e0fa460e7af32e27961a9c0b370",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-demon_king": {
+      "cels": [
+        [
+          127,
+          90,
+          270,
+          390
+        ],
+        [
+          113,
+          90,
+          257,
+          390
+        ],
+        [
+          157,
+          89,
+          260,
+          392
+        ],
+        [
+          110,
+          89,
+          256,
+          391
+        ]
+      ],
+      "file": "res://art/cast/demon_king.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "a119bb6b13ced91bf94bf78673a2e44b24b3f63197a0ee07a7f715e0622420ca",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-doom": {
+      "cels": [
+        [
+          140,
+          86,
+          222,
+          396
+        ],
+        [
+          136,
+          86,
+          215,
+          397
+        ],
+        [
+          153,
+          87,
+          214,
+          393
+        ],
+        [
+          132,
+          86,
+          218,
+          396
+        ]
+      ],
+      "file": "res://art/cast/doom.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "bd487025d518e156d2ae3fac4a080e2fb56c5bc0320da1894801c79c10934fe5",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-flame_sage": {
+      "cels": [
+        [
+          110,
+          99,
+          266,
+          383
+        ],
+        [
+          143,
+          99,
+          255,
+          382
+        ],
+        [
+          148,
+          115,
+          254,
+          367
+        ],
+        [
+          81,
+          114,
+          280,
+          366
+        ]
+      ],
+      "file": "res://art/cast/flame_sage.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "78637d67593a768beb9f1274b935629396841dd2dcc3c912382a84c0712cfc1d",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-frost_witch": {
+      "cels": [
+        [
+          112,
+          73,
+          279,
+          409
+        ],
+        [
+          124,
+          73,
+          268,
+          409
+        ],
+        [
+          167,
+          89,
+          244,
+          392
+        ],
+        [
+          93,
+          89,
+          244,
+          392
+        ]
+      ],
+      "file": "res://art/cast/frost_witch.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "94d170ffeda2c6bf2d168771278d77cdf9d15d9a94a91022de0dcb2fa8deabf8",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-galaxy_whale": {
+      "cels": [
+        [
+          119,
+          100,
+          324,
+          381
+        ],
+        [
+          108,
+          102,
+          320,
+          379
+        ],
+        [
+          125,
+          109,
+          307,
+          372
+        ],
+        [
+          81,
+          109,
+          310,
+          371
+        ]
+      ],
+      "file": "res://art/cast/galaxy_whale.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "044d4d765f6555ba7560fe34692ec0768f54939ac03b6bd956b7b1bf1b27b701",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-gold_dragon": {
+      "cels": [
+        [
+          56,
+          76,
+          385,
+          407
+        ],
+        [
+          74,
+          77,
+          374,
+          404
+        ],
+        [
+          156,
+          88,
+          260,
+          393
+        ],
+        [
+          83,
+          88,
+          259,
+          393
+        ]
+      ],
+      "file": "res://art/cast/gold_dragon.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "dfc6eff672c67173c852e3d56e35f5fe096e129c3774928b6499fa65714a1b7e",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-great_detective": {
+      "cels": [
+        [
+          136,
+          91,
+          233,
+          390
+        ],
+        [
+          144,
+          91,
+          230,
+          389
+        ],
+        [
+          160,
+          102,
+          215,
+          379
+        ],
+        [
+          131,
+          103,
+          218,
+          378
+        ]
+      ],
+      "file": "res://art/cast/great_detective.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "1f072df8db4df147f9ebcb3dc31e7a5fc79cfdd1406dd8e750e0bcda7ab5dc15",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-guardian": {
+      "cels": [
+        [
+          84,
+          57,
+          350,
+          424
+        ],
+        [
+          79,
+          60,
+          360,
+          420
+        ],
+        [
+          114,
+          63,
+          333,
+          419
+        ],
+        [
+          65,
+          62,
+          332,
+          419
+        ]
+      ],
+      "file": "res://art/cast/guardian.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "fe7076c42d6ddd58cca90967fa477e8194e7e797701ebdef5d9afc318562555d",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-harmonious": {
+      "cels": [
+        [
+          65,
+          97,
+          366,
+          383
+        ],
+        [
+          77,
+          99,
+          364,
+          382
+        ],
+        [
+          149,
+          112,
+          294,
+          368
+        ],
+        [
+          69,
+          108,
+          289,
+          373
+        ]
+      ],
+      "file": "res://art/cast/harmonious.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "0b29f34ec4224dc0464fdafcbfdcfdcb93398877892fa74f97e2290ac87360a6",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-jasmine": {
+      "cels": [
+        [
+          102,
+          89,
+          345,
+          392
+        ],
+        [
+          86,
+          85,
+          336,
+          396
+        ],
+        [
+          89,
+          95,
+          330,
+          386
+        ],
+        [
+          60,
+          93,
+          324,
+          388
+        ]
+      ],
+      "file": "res://art/cast/jasmine.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-joker": {
+      "cels": [
+        [
+          30,
+          70,
+          381,
+          411
+        ],
+        [
+          77,
+          70,
+          399,
+          410
+        ],
+        [
+          95,
+          83,
+          326,
+          397
+        ],
+        [
+          96,
+          83,
+          324,
+          399
+        ]
+      ],
+      "file": "res://art/cast/joker.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "08cbf5ed35ec73bd7a9a1380360870ffc58b68faf8cbe9fe4b3bbe66edf1c779",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-lightning_sage": {
+      "cels": [
+        [
+          95,
+          102,
+          272,
+          380
+        ],
+        [
+          126,
+          108,
+          278,
+          374
+        ],
+        [
+          139,
+          110,
+          245,
+          370
+        ],
+        [
+          123,
+          110,
+          237,
+          370
+        ]
+      ],
+      "file": "res://art/cast/lightning_sage.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "65694e129790428f246a1f4979a7c02dce4cc696d8b6a3e5001dbb1fafd8bee8",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-luna": {
+      "cels": [
+        [
+          108,
+          77,
+          279,
+          407
+        ],
+        [
+          123,
+          77,
+          281,
+          407
+        ],
+        [
+          123,
+          73,
+          287,
+          411
+        ],
+        [
+          103,
+          73,
+          296,
+          411
+        ]
+      ],
+      "file": "res://art/cast/luna.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "9989d6ceaf278f454498b63b3529d50beb4ff2e262e5980f92a5176c4f7c35bd",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-miracle_cocoon": {
+      "cels": [
+        [
+          108,
+          86,
+          303,
+          398
+        ],
+        [
+          99,
+          86,
+          303,
+          398
+        ],
+        [
+          133,
+          77,
+          274,
+          404
+        ],
+        [
+          107,
+          77,
+          276,
+          404
+        ]
+      ],
+      "file": "res://art/cast/miracle_cocoon.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "e00c31f4d7d2aafc793a3ca1f361ef942f42882c32e5f85d3f57f20fb173a570",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-miracle_larva": {
+      "cels": [
+        [
+          106,
+          83,
+          269,
+          398
+        ],
+        [
+          146,
+          95,
+          253,
+          385
+        ],
+        [
+          111,
+          98,
+          262,
+          397
+        ],
+        [
+          132,
+          101,
+          263,
+          395
+        ]
+      ],
+      "file": "res://art/cast/miracle_larva.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "36ba8433aa28c2fa41b73a40478bb8fd938cd11c985630a6c07ac63e2618c150",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-miracle_wing": {
+      "cels": [
+        [
+          98,
+          82,
+          318,
+          399
+        ],
+        [
+          106,
+          83,
+          322,
+          397
+        ],
+        [
+          177,
+          94,
+          239,
+          387
+        ],
+        [
+          106,
+          94,
+          237,
+          388
+        ]
+      ],
+      "file": "res://art/cast/miracle_wing.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "c2a685223d43592c1648b347aabf2ee376f2f9e282aaaaac42cddd3a9ab5109e",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-mushroom_king": {
+      "cels": [
+        [
+          76,
+          44,
+          359,
+          437
+        ],
+        [
+          81,
+          44,
+          358,
+          438
+        ],
+        [
+          97,
+          48,
+          343,
+          435
+        ],
+        [
+          71,
+          48,
+          343,
+          434
+        ]
+      ],
+      "file": "res://art/cast/mushroom_king.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "5639f57e010a671480e09a92e66aefc3d4ce613eea5315f9bb01c313a6383253",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-night_rabbit": {
+      "cels": [
+        [
+          110,
+          42,
+          296,
+          439
+        ],
+        [
+          118,
+          43,
+          281,
+          438
+        ],
+        [
+          128,
+          68,
+          252,
+          413
+        ],
+        [
+          125,
+          71,
+          257,
+          411
+        ]
+      ],
+      "file": "res://art/cast/night_rabbit.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "ce19100514b4efb6f676b70e956d9a04761c1b4141a5a4e14c30d17deaeb64ac",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-phantom": {
+      "cels": [
+        [
+          124,
+          111,
+          242,
+          377
+        ],
+        [
+          140,
+          109,
+          242,
+          378
+        ],
+        [
+          146,
+          113,
+          231,
+          374
+        ],
+        [
+          135,
+          97,
+          239,
+          391
+        ]
+      ],
+      "file": "res://art/cast/phantom.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "9eae3bf6da53b86d96ccd4e98a1a75a2c428e388e0f3b26d5925c5fffc89a9dd",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-queen": {
+      "cels": [
+        [
+          110,
+          63,
+          300,
+          419
+        ],
+        [
+          107,
+          62,
+          302,
+          419
+        ],
+        [
+          137,
+          81,
+          266,
+          400
+        ],
+        [
+          105,
+          79,
+          268,
+          402
+        ]
+      ],
+      "file": "res://art/cast/queen.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "5119f493a79b37566b67af0ec855f0106e8d9b49cad8a573b467a22bdb4aca46",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-red_dragon": {
+      "cels": [
+        [
+          60,
+          47,
+          389,
+          438
+        ],
+        [
+          57,
+          47,
+          389,
+          438
+        ],
+        [
+          135,
+          62,
+          311,
+          421
+        ],
+        [
+          67,
+          62,
+          311,
+          421
+        ]
+      ],
+      "file": "res://art/cast/red_dragon.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "6c55bc6d2a4733e27514f6176b36d7e22fdbd04f33e6197c37459f20898c47b8",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-rumi": {
+      "cels": [
+        [
+          106,
+          74,
+          301,
+          406
+        ],
+        [
+          109,
+          74,
+          295,
+          406
+        ],
+        [
+          168,
+          88,
+          247,
+          392
+        ],
+        [
+          94,
+          88,
+          249,
+          393
+        ]
+      ],
+      "file": "res://art/cast/rumi.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "efcb04b1cf12642059b7e85d9aa94500978be0cc390cda8d4c26ed19e84c9420",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-santa": {
+      "cels": [
+        [
+          82,
+          71,
+          294,
+          410
+        ],
+        [
+          114,
+          73,
+          305,
+          408
+        ],
+        [
+          149,
+          97,
+          279,
+          385
+        ],
+        [
+          80,
+          97,
+          278,
+          383
+        ]
+      ],
+      "file": "res://art/cast/santa.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "d7108d2192ad897eff0046bfb0e867156f4295177dcafa66160fcaf9a8c61bea",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-silver_rabbit": {
+      "cels": [
+        [
+          93,
+          45,
+          311,
+          436
+        ],
+        [
+          114,
+          46,
+          297,
+          435
+        ],
+        [
+          144,
+          66,
+          269,
+          415
+        ],
+        [
+          90,
+          67,
+          257,
+          415
+        ]
+      ],
+      "file": "res://art/cast/silver_rabbit.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "5e63b73f8c01b69564620efed33699f192bd83d3f252d0831e8a55e5cb418837",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-siren": {
+      "cels": [
+        [
+          124,
+          86,
+          266,
+          398
+        ],
+        [
+          105,
+          86,
+          272,
+          398
+        ],
+        [
+          159,
+          78,
+          244,
+          405
+        ],
+        [
+          94,
+          79,
+          240,
+          404
+        ]
+      ],
+      "file": "res://art/cast/siren.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "71975199d648cd346cfaece5da837ef28a9ccf5f80074dcbccc59f38f102f2db",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-snow_rabbit": {
+      "cels": [
+        [
+          115,
+          66,
+          239,
+          416
+        ],
+        [
+          142,
+          69,
+          237,
+          412
+        ],
+        [
+          158,
+          66,
+          233,
+          416
+        ],
+        [
+          123,
+          67,
+          234,
+          414
+        ]
+      ],
+      "file": "res://art/cast/snow_rabbit.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "47df83cc095f80f489fc35cf63f625c4fc4685d54a4ba92788fd7d8a6bd28f95",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-star_boy": {
+      "cels": [
+        [
+          121,
+          97,
+          250,
+          384
+        ],
+        [
+          133,
+          96,
+          248,
+          385
+        ],
+        [
+          139,
+          95,
+          245,
+          386
+        ],
+        [
+          126,
+          95,
+          235,
+          385
+        ]
+      ],
+      "file": "res://art/cast/star_boy.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "484cc16ca5cc65c4f54db462411d89b1a4374fda3625b2366df82346fa3b115a",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-storm_sage": {
+      "cels": [
+        [
+          125,
+          92,
+          286,
+          390
+        ],
+        [
+          105,
+          97,
+          289,
+          384
+        ],
+        [
+          166,
+          110,
+          278,
+          372
+        ],
+        [
+          69,
+          110,
+          268,
+          371
+        ]
+      ],
+      "file": "res://art/cast/storm_sage.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "4e1ff51e98dc88c9b8dfc6880a4ae78864e48038a3facd22ddb453dc3e071422",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-sunflower": {
+      "cels": [
+        [
+          109,
+          84,
+          280,
+          398
+        ],
+        [
+          122,
+          102,
+          258,
+          378
+        ],
+        [
+          167,
+          94,
+          232,
+          386
+        ],
+        [
+          104,
+          94,
+          240,
+          386
+        ]
+      ],
+      "file": "res://art/cast/sunflower.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "b05ca114b97ebabe0a777ed6049c89400b681b701cd81f79129555e3336ca8a8",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-time_magician": {
+      "cels": [
+        [
+          86,
+          80,
+          313,
+          401
+        ],
+        [
+          115,
+          81,
+          297,
+          400
+        ],
+        [
+          29,
+          66,
+          397,
+          442
+        ],
+        [
+          126,
+          79,
+          243,
+          402
+        ]
+      ],
+      "file": "res://art/cast/time_magician.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "497d5c23d1562209842d0573f51485dabcf559606253cdbf7031efb463a663a1",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-time_ruler": {
+      "cels": [
+        [
+          107,
+          81,
+          322,
+          400
+        ],
+        [
+          97,
+          88,
+          318,
+          392
+        ],
+        [
+          134,
+          102,
+          300,
+          379
+        ],
+        [
+          87,
+          100,
+          297,
+          380
+        ]
+      ],
+      "file": "res://art/cast/time_ruler.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "4e8e3c3f7f1f630385cc098c0811c03fe502215795ce58405b5de175fa01579c",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-toffee_apple": {
+      "cels": [
+        [
+          108,
+          97,
+          298,
+          385
+        ],
+        [
+          96,
+          102,
+          304,
+          379
+        ],
+        [
+          147,
+          104,
+          246,
+          378
+        ],
+        [
+          131,
+          107,
+          250,
+          376
+        ]
+      ],
+      "file": "res://art/cast/toffee_apple.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "99dcd643135744929683ea2d3ec65be9297c069ecd0293147622134af774f6dd",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-trauma": {
+      "cels": [
+        [
+          73,
+          79,
+          358,
+          401
+        ],
+        [
+          92,
+          80,
+          357,
+          401
+        ],
+        [
+          161,
+          99,
+          264,
+          381
+        ],
+        [
+          74,
+          98,
+          265,
+          383
+        ]
+      ],
+      "file": "res://art/cast/trauma.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "9a1733cec33449bd856c17f4f7635b0edc471d8ab633cd4e1a92930084ff2714",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-underdog": {
+      "cels": [
+        [
+          134,
+          94,
+          258,
+          389
+        ],
+        [
+          119,
+          94,
+          253,
+          387
+        ],
+        [
+          90,
+          100,
+          252,
+          381
+        ],
+        [
+          159,
+          100,
+          251,
+          381
+        ]
+      ],
+      "file": "res://art/cast/underdog.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "3dbe8276c48d34d6d8c5a11c3952082ac3f274306e7b0151a2b440004881b117",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-venom": {
+      "cels": [
+        [
+          100,
+          87,
+          304,
+          394
+        ],
+        [
+          105,
+          80,
+          307,
+          401
+        ],
+        [
+          136,
+          85,
+          273,
+          395
+        ],
+        [
+          95,
+          85,
+          263,
+          396
+        ]
+      ],
+      "file": "res://art/cast/venom.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "1874c815ceba1eab42abb61c92cdb92eb78686adf73827045c8e612005e34319",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "unit-zeke": {
+      "cels": [
+        [
+          66,
+          57,
+          412,
+          427
+        ],
+        [
+          39,
+          56,
+          406,
+          427
+        ],
+        [
+          119,
+          74,
+          390,
+          409
+        ],
+        [
+          17,
+          71,
+          386,
+          412
+        ]
+      ],
+      "file": "res://art/cast/zeke.png",
+      "grid": [
+        2,
+        2
+      ],
+      "sha256": "0bf9ea60600851e4b78fddb097c15ea9b0b8bf71b29689502cac2f40c48c8ea9",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "ur-kit": {
+      "file": "res://art/vfx/ur-kit.webp",
+      "grid": [
+        4,
+        3
+      ],
+      "sha256": "84594658c2a51ea8447275bed6c83fedfea6a5703cc97c7dedabe279e89f86bb",
+      "size": [
+        1536,
+        1152
+      ]
+    },
+    "ur-kit2": {
+      "file": "res://art/vfx/ur-kit2.webp",
+      "grid": [
+        4,
+        4
+      ],
+      "sha256": "1c886142e0eacffabc2ca33b818265cf097c2801e063f452f16b096d00f0e21e",
+      "size": [
+        1536,
+        1536
+      ]
+    },
+    "ur-kit3": {
+      "file": "res://art/vfx/ur-kit3.webp",
+      "grid": [
+        4,
+        4
+      ],
+      "sha256": "b43c3bbd48bac296936379053f2d35e220beb2fde7ca2f3e10a87493739dbe7f",
+      "size": [
+        1536,
+        1536
+      ]
+    },
+    "ur-sweets": {
+      "file": "res://art/vfx/ur-sweets.webp",
+      "grid": [
+        4,
+        3
+      ],
+      "sha256": "4f53afe19deeb01211ca15d9bc59f4a9d7702f4cc91f75bc46c4511bfaeaa153",
+      "size": [
+        1536,
+        1152
+      ]
+    },
+    "zeke-cone": {
+      "file": "res://art/vfx/zeke-cone.webp",
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "d40f2030646e9030f06e9dcb16d893bf9914a2a7bf17c1fe36216b4f6d82c7c0",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "zeke-ragnarok": {
+      "file": "res://art/vfx/zeke-ragnarok.webp",
+      "grid": [
+        3,
+        1
+      ],
+      "sha256": "87ecd911feb0ae5456b4587b8f683be4d102b9ca2fb41ce953382da6ff7a2518",
+      "size": [
+        1536,
+        512
+      ]
+    },
+    "zeke-spin": {
+      "file": "res://art/vfx/zeke-spin.webp",
+      "grid": [
+        3,
+        1
+      ],
+      "sha256": "3d7cf99c33586adf35ffa0c917907565c76696862096227186e1a2fd3fc1b792",
+      "size": [
+        1536,
+        512
+      ]
+    }
+  },
+  "tables": {
+    "card_frames": {
+      "entries": 25,
+      "file": "res://content/card_frames.json",
+      "sha256": "a294458f97f353d415532a68ac822781bcd3189e2ea0666db7cfc107e8405582"
+    },
+    "combat": {
+      "entries": 65,
+      "file": "res://content/combat.json",
+      "sha256": "d66cf6924059be160b011c66bcbbf26fc77a6a307f444955b56df37c0d575bc9"
+    },
+    "companions": {
+      "entries": 42,
+      "file": "res://content/companions.json",
+      "sha256": "286d3cd3ce9d922172cefb11e16b054952ef2e8df12d42ca637c85194b57849c"
+    },
+    "compositions": {
+      "entries": 42,
+      "file": "res://content/compositions.json",
+      "sha256": "536d28296e77a2ab38a2a593e919c79ebf2441f6a3bca97e3f3bdbe0e5f88a34"
+    },
+    "cues": {
+      "entries": 135,
+      "file": "res://content/cues.json",
+      "sha256": "9565fb5361a782bc48bebbfa7cf6e8585186450dd23568d322d3d5ed52fbc524"
+    },
+    "dialogue": {
+      "entries": 6,
+      "file": "res://content/dialogue.json",
+      "sha256": "d394a163be7a3cc5d3fcf11eb75c3cb4c1d0f45f06e3ac3bf3f656ad8780c8ff"
+    },
+    "drape": {
+      "entries": 42,
+      "file": "res://content/drape.json",
+      "sha256": "f5ecffed80cd1acc7bd61da6709026b32dd9f02bd6aa375aef5d13cea8eb39f2"
+    },
+    "effects": {
+      "entries": 42,
+      "file": "res://content/effects.json",
+      "sha256": "102b2500e35aaf686f8813e592954cebe64ea4ad20bd0d503a789228f251560e"
+    },
+    "events": {
+      "entries": 21,
+      "file": "res://content/events.json",
+      "sha256": "f733641cd352281a3d341f1960da17b9b9b44ce51180edb99cfa577d621d2a01"
+    },
+    "garden": {
+      "entries": 40,
+      "file": "res://content/garden.json",
+      "sha256": "1d0bb84d7505c85e855a7771274c833f76ffc424b7013d0282fcd953d5c1507e"
+    },
+    "glossary": {
+      "entries": 3,
+      "file": "res://content/glossary.json",
+      "sha256": "c65bce74dd879dcbec5c3815279d485818728669ce2b59d0de5a2fb1cfd09bc5"
+    },
+    "journey": {
+      "entries": 29,
+      "file": "res://content/journey.json",
+      "sha256": "5d924909bdfd8ff4de3fd4abe6af39902564713dedaa548f6eaff57cc11a2974"
+    },
+    "lids": {
+      "entries": 42,
+      "file": "res://content/lids.json",
+      "sha256": "ea11d4e48091e14c9f777ee06deec9ac91bc0a018b34ad0710fef52a7e2ae161"
+    },
+    "memories": {
+      "entries": 42,
+      "file": "res://content/memories.json",
+      "sha256": "84caf880066cead04f551766653c2a059d645f282acf8a5bb70c70c59b3cb5d3"
+    },
+    "portrait_crops": {
+      "entries": 2,
+      "file": "res://content/portrait_crops.json",
+      "sha256": "831700c244bb6ebe713f415c17fd6c2f8443ed938a38f71c89651b67374c3b67"
+    },
+    "regions": {
+      "entries": 7,
+      "file": "res://content/regions.json",
+      "sha256": "eaec8c74be7507af69b44983f46eadc4f59a5a133d6351268f62c554dce7d56b"
+    },
+    "relics": {
+      "entries": 30,
+      "file": "res://content/relics.json",
+      "sha256": "0701b57d198c84d2d884353ac99e277c9c44d33ff38974ba46470358ca62b300"
+    },
+    "requests": {
+      "entries": 126,
+      "file": "res://content/requests.json",
+      "sha256": "3357d05ef48e421c718768f10e00c6bd1924f56b30f8c081569796011b867826"
+    },
+    "textures": {
+      "entries": 186,
+      "file": "res://content/textures.json",
+      "sha256": "415c2d31704eba4c14735a1b1985052395749e9498a314acc892cf0790edb619"
+    }
+  },
+  "version": 1
+}

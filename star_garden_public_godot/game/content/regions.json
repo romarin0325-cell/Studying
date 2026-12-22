@@ -1,0 +1,1473 @@
+{
+  "sheets": {
+    "faces": {
+      "file": "res://art/catalog/faces.png",
+      "frames": {
+        "gold_dragon": [
+          8,
+          8,
+          240,
+          240
+        ],
+        "demon_king": [
+          264,
+          8,
+          240,
+          240
+        ],
+        "miracle_larva": [
+          520,
+          8,
+          240,
+          240
+        ],
+        "zeke": [
+          776,
+          8,
+          240,
+          240
+        ],
+        "rumi": [
+          1032,
+          8,
+          240,
+          240
+        ],
+        "luna": [
+          1288,
+          8,
+          240,
+          240
+        ],
+        "cinderella": [
+          1544,
+          8,
+          240,
+          240
+        ],
+        "snow_rabbit": [
+          8,
+          264,
+          240,
+          240
+        ],
+        "avalanche_maid": [
+          264,
+          264,
+          240,
+          240
+        ],
+        "night_rabbit": [
+          520,
+          264,
+          240,
+          240
+        ],
+        "guardian": [
+          776,
+          264,
+          240,
+          240
+        ],
+        "storm_sage": [
+          1032,
+          264,
+          240,
+          240
+        ],
+        "lightning_sage": [
+          1288,
+          264,
+          240,
+          240
+        ],
+        "red_dragon": [
+          1544,
+          264,
+          240,
+          240
+        ],
+        "flame_sage": [
+          8,
+          520,
+          240,
+          240
+        ],
+        "mushroom_king": [
+          264,
+          520,
+          240,
+          240
+        ],
+        "great_detective": [
+          520,
+          520,
+          240,
+          240
+        ],
+        "siren": [
+          776,
+          520,
+          240,
+          240
+        ],
+        "phantom": [
+          1032,
+          520,
+          240,
+          240
+        ],
+        "queen": [
+          1288,
+          520,
+          240,
+          240
+        ],
+        "galaxy_whale": [
+          1544,
+          520,
+          240,
+          240
+        ],
+        "silver_rabbit": [
+          8,
+          776,
+          240,
+          240
+        ],
+        "ancient_dragon": [
+          264,
+          776,
+          240,
+          240
+        ],
+        "time_ruler": [
+          520,
+          776,
+          240,
+          240
+        ],
+        "doom": [
+          776,
+          776,
+          240,
+          240
+        ],
+        "santa": [
+          1032,
+          776,
+          240,
+          240
+        ],
+        "jasmine": [
+          1288,
+          776,
+          240,
+          240
+        ],
+        "star_boy": [
+          1544,
+          776,
+          240,
+          240
+        ],
+        "time_magician": [
+          8,
+          1032,
+          240,
+          240
+        ],
+        "cherry_prince": [
+          264,
+          1032,
+          240,
+          240
+        ],
+        "frost_witch": [
+          520,
+          1032,
+          240,
+          240
+        ],
+        "harmonious": [
+          776,
+          1032,
+          240,
+          240
+        ],
+        "aurora": [
+          1032,
+          1032,
+          240,
+          240
+        ],
+        "behemoth": [
+          1288,
+          1032,
+          240,
+          240
+        ],
+        "underdog": [
+          1544,
+          1032,
+          240,
+          240
+        ],
+        "toffee_apple": [
+          8,
+          1288,
+          240,
+          240
+        ],
+        "joker": [
+          264,
+          1288,
+          240,
+          240
+        ],
+        "sunflower": [
+          520,
+          1288,
+          240,
+          240
+        ],
+        "antropy": [
+          776,
+          1288,
+          240,
+          240
+        ],
+        "cure_master": [
+          1032,
+          1288,
+          240,
+          240
+        ],
+        "ash": [
+          1288,
+          1288,
+          240,
+          240
+        ],
+        "venom": [
+          1544,
+          1288,
+          240,
+          240
+        ]
+      }
+    },
+    "figures": {
+      "file": "res://art/catalog/figures.png",
+      "frames": {
+        "gold_dragon": [
+          8,
+          24,
+          272,
+          288
+        ],
+        "demon_king": [
+          321,
+          8,
+          222,
+          320
+        ],
+        "miracle_larva": [
+          612,
+          8,
+          216,
+          320
+        ],
+        "zeke": [
+          872,
+          27,
+          272,
+          282
+        ],
+        "rumi": [
+          1177,
+          8,
+          237,
+          320
+        ],
+        "luna": [
+          1474,
+          8,
+          219,
+          320
+        ],
+        "cinderella": [
+          1736,
+          36,
+          272,
+          263
+        ],
+        "snow_rabbit": [
+          52,
+          344,
+          184,
+          320
+        ],
+        "avalanche_maid": [
+          296,
+          360,
+          272,
+          287
+        ],
+        "night_rabbit": [
+          612,
+          344,
+          216,
+          320
+        ],
+        "guardian": [
+          876,
+          344,
+          264,
+          320
+        ],
+        "storm_sage": [
+          1178,
+          344,
+          235,
+          320
+        ],
+        "lightning_sage": [
+          1469,
+          344,
+          229,
+          320
+        ],
+        "red_dragon": [
+          1736,
+          351,
+          272,
+          306
+        ],
+        "flame_sage": [
+          33,
+          680,
+          222,
+          320
+        ],
+        "mushroom_king": [
+          300,
+          680,
+          263,
+          320
+        ],
+        "great_detective": [
+          624,
+          680,
+          191,
+          320
+        ],
+        "siren": [
+          901,
+          680,
+          214,
+          320
+        ],
+        "phantom": [
+          1193,
+          680,
+          205,
+          320
+        ],
+        "queen": [
+          1469,
+          680,
+          229,
+          320
+        ],
+        "galaxy_whale": [
+          1736,
+          680,
+          272,
+          320
+        ],
+        "silver_rabbit": [
+          30,
+          1016,
+          228,
+          320
+        ],
+        "ancient_dragon": [
+          296,
+          1020,
+          272,
+          311
+        ],
+        "time_ruler": [
+          591,
+          1016,
+          258,
+          320
+        ],
+        "doom": [
+          918,
+          1016,
+          179,
+          320
+        ],
+        "santa": [
+          1181,
+          1016,
+          229,
+          320
+        ],
+        "jasmine": [
+          1448,
+          1021,
+          272,
+          309
+        ],
+        "star_boy": [
+          1768,
+          1016,
+          208,
+          320
+        ],
+        "time_magician": [
+          19,
+          1352,
+          250,
+          320
+        ],
+        "cherry_prince": [
+          337,
+          1352,
+          189,
+          320
+        ],
+        "frost_witch": [
+          611,
+          1352,
+          218,
+          320
+        ],
+        "harmonious": [
+          872,
+          1369,
+          272,
+          285
+        ],
+        "aurora": [
+          1160,
+          1358,
+          272,
+          307
+        ],
+        "behemoth": [
+          1448,
+          1353,
+          272,
+          317
+        ],
+        "underdog": [
+          1766,
+          1352,
+          212,
+          320
+        ],
+        "toffee_apple": [
+          20,
+          1688,
+          248,
+          320
+        ],
+        "joker": [
+          296,
+          1701,
+          272,
+          293
+        ],
+        "sunflower": [
+          607,
+          1688,
+          225,
+          320
+        ],
+        "antropy": [
+          884,
+          1688,
+          248,
+          320
+        ],
+        "cure_master": [
+          1160,
+          1707,
+          272,
+          282
+        ],
+        "ash": [
+          1448,
+          1708,
+          272,
+          280
+        ],
+        "venom": [
+          1748,
+          1688,
+          247,
+          320
+        ]
+      }
+    },
+    "album": {
+      "file": "res://art/catalog/album.png",
+      "frames": {
+        "star_boy": [
+          8,
+          8,
+          208,
+          312
+        ],
+        "snow_rabbit": [
+          232,
+          8,
+          208,
+          312
+        ],
+        "silver_rabbit": [
+          456,
+          8,
+          208,
+          312
+        ],
+        "night_rabbit": [
+          680,
+          8,
+          208,
+          312
+        ],
+        "siren": [
+          904,
+          8,
+          208,
+          312
+        ],
+        "mushroom_king": [
+          1128,
+          8,
+          208,
+          312
+        ],
+        "underdog": [
+          1352,
+          8,
+          208,
+          312
+        ],
+        "joker": [
+          8,
+          336,
+          208,
+          312
+        ],
+        "sunflower": [
+          232,
+          336,
+          208,
+          312
+        ],
+        "great_detective": [
+          456,
+          336,
+          208,
+          312
+        ],
+        "guardian": [
+          680,
+          336,
+          208,
+          312
+        ],
+        "avalanche_maid": [
+          904,
+          336,
+          208,
+          312
+        ],
+        "santa": [
+          1128,
+          336,
+          208,
+          312
+        ],
+        "red_dragon": [
+          1352,
+          336,
+          208,
+          312
+        ],
+        "aurora": [
+          8,
+          664,
+          208,
+          312
+        ],
+        "toffee_apple": [
+          232,
+          664,
+          208,
+          312
+        ],
+        "antropy": [
+          456,
+          664,
+          208,
+          312
+        ],
+        "demon_king": [
+          680,
+          664,
+          208,
+          312
+        ],
+        "storm_sage": [
+          904,
+          664,
+          208,
+          312
+        ],
+        "flame_sage": [
+          1128,
+          664,
+          208,
+          312
+        ],
+        "lightning_sage": [
+          1352,
+          664,
+          208,
+          312
+        ],
+        "time_magician": [
+          8,
+          992,
+          208,
+          312
+        ],
+        "ancient_dragon": [
+          232,
+          992,
+          208,
+          312
+        ],
+        "phantom": [
+          456,
+          992,
+          208,
+          312
+        ],
+        "cure_master": [
+          680,
+          992,
+          208,
+          312
+        ],
+        "ash": [
+          904,
+          992,
+          208,
+          312
+        ],
+        "miracle_larva": [
+          1128,
+          992,
+          208,
+          312
+        ],
+        "zeke": [
+          1352,
+          992,
+          208,
+          312
+        ],
+        "luna": [
+          8,
+          1320,
+          208,
+          312
+        ],
+        "jasmine": [
+          232,
+          1320,
+          208,
+          312
+        ],
+        "queen": [
+          456,
+          1320,
+          208,
+          312
+        ],
+        "rumi": [
+          680,
+          1320,
+          208,
+          312
+        ],
+        "cherry_prince": [
+          904,
+          1320,
+          208,
+          312
+        ],
+        "venom": [
+          1128,
+          1320,
+          208,
+          312
+        ],
+        "behemoth": [
+          1352,
+          1320,
+          208,
+          312
+        ],
+        "gold_dragon": [
+          8,
+          1648,
+          208,
+          312
+        ],
+        "time_ruler": [
+          232,
+          1648,
+          208,
+          312
+        ],
+        "galaxy_whale": [
+          456,
+          1648,
+          208,
+          312
+        ],
+        "doom": [
+          680,
+          1648,
+          208,
+          312
+        ],
+        "cinderella": [
+          904,
+          1648,
+          208,
+          312
+        ],
+        "harmonious": [
+          1128,
+          1648,
+          208,
+          312
+        ],
+        "frost_witch": [
+          1352,
+          1648,
+          208,
+          312
+        ]
+      }
+    },
+    "royal": {
+      "file": "res://art/catalog/royal.png",
+      "frames": {
+        "artificial_demon": [
+          8,
+          8,
+          256,
+          256
+        ],
+        "love_iris": [
+          280,
+          8,
+          256,
+          256
+        ],
+        "curse_iris": [
+          552,
+          8,
+          256,
+          256
+        ],
+        "flora": [
+          8,
+          280,
+          256,
+          256
+        ],
+        "poseidon": [
+          280,
+          280,
+          256,
+          256
+        ],
+        "beelzebub": [
+          552,
+          280,
+          256,
+          256
+        ],
+        "thor": [
+          8,
+          552,
+          256,
+          256
+        ],
+        "ares": [
+          280,
+          552,
+          256,
+          256
+        ],
+        "astea": [
+          552,
+          552,
+          256,
+          256
+        ]
+      }
+    },
+    "relics": {
+      "file": "res://art/catalog/relics.png",
+      "frames": {
+        "hourglass": [
+          8,
+          8,
+          176,
+          176
+        ],
+        "ember": [
+          200,
+          8,
+          176,
+          176
+        ],
+        "frost": [
+          392,
+          8,
+          176,
+          176
+        ],
+        "banner": [
+          584,
+          8,
+          176,
+          176
+        ],
+        "chorus": [
+          776,
+          8,
+          176,
+          176
+        ],
+        "lens": [
+          968,
+          8,
+          176,
+          176
+        ],
+        "seed": [
+          8,
+          200,
+          176,
+          176
+        ],
+        "feather": [
+          200,
+          200,
+          176,
+          176
+        ],
+        "crown": [
+          392,
+          200,
+          176,
+          176
+        ],
+        "sprout": [
+          584,
+          200,
+          176,
+          176
+        ],
+        "amulet": [
+          776,
+          200,
+          176,
+          176
+        ],
+        "dream_crystal": [
+          968,
+          200,
+          176,
+          176
+        ],
+        "meteor": [
+          8,
+          392,
+          176,
+          176
+        ],
+        "prism": [
+          200,
+          392,
+          176,
+          176
+        ],
+        "tide": [
+          392,
+          392,
+          176,
+          176
+        ],
+        "roots": [
+          584,
+          392,
+          176,
+          176
+        ],
+        "guild": [
+          776,
+          392,
+          176,
+          176
+        ],
+        "phoenix": [
+          968,
+          392,
+          176,
+          176
+        ],
+        "lantern": [
+          8,
+          584,
+          176,
+          176
+        ],
+        "constellation": [
+          200,
+          584,
+          176,
+          176
+        ],
+        "orbit": [
+          392,
+          584,
+          176,
+          176
+        ],
+        "tempo_bell": [
+          584,
+          584,
+          176,
+          176
+        ],
+        "spotlight": [
+          776,
+          584,
+          176,
+          176
+        ],
+        "royal_crown": [
+          968,
+          584,
+          176,
+          176
+        ],
+        "twin": [
+          8,
+          776,
+          176,
+          176
+        ],
+        "alchemy": [
+          200,
+          776,
+          176,
+          176
+        ],
+        "chalice": [
+          392,
+          776,
+          176,
+          176
+        ],
+        "royal_seal": [
+          584,
+          776,
+          176,
+          176
+        ],
+        "gift_ribbon": [
+          776,
+          776,
+          176,
+          176
+        ],
+        "broken_clock": [
+          968,
+          776,
+          176,
+          176
+        ]
+      }
+    }
+  },
+  "figures": {
+    "gold_dragon": [
+      56,
+      76,
+      385,
+      407
+    ],
+    "demon_king": [
+      127,
+      90,
+      270,
+      390
+    ],
+    "miracle_larva": [
+      106,
+      83,
+      269,
+      398
+    ],
+    "miracle_cocoon": [
+      108,
+      86,
+      303,
+      398
+    ],
+    "miracle_wing": [
+      98,
+      82,
+      318,
+      399
+    ],
+    "abyss_wing": [
+      76,
+      86,
+      351,
+      394
+    ],
+    "zeke": [
+      66,
+      57,
+      412,
+      427
+    ],
+    "rumi": [
+      106,
+      74,
+      301,
+      406
+    ],
+    "luna": [
+      108,
+      77,
+      279,
+      407
+    ],
+    "cinderella": [
+      47,
+      110,
+      383,
+      371
+    ],
+    "snow_rabbit": [
+      115,
+      66,
+      239,
+      416
+    ],
+    "avalanche_maid": [
+      55,
+      86,
+      374,
+      395
+    ],
+    "night_rabbit": [
+      110,
+      42,
+      296,
+      439
+    ],
+    "guardian": [
+      84,
+      57,
+      350,
+      424
+    ],
+    "storm_sage": [
+      125,
+      92,
+      286,
+      390
+    ],
+    "lightning_sage": [
+      95,
+      102,
+      272,
+      380
+    ],
+    "red_dragon": [
+      60,
+      47,
+      389,
+      438
+    ],
+    "flame_sage": [
+      110,
+      99,
+      266,
+      383
+    ],
+    "mushroom_king": [
+      76,
+      44,
+      359,
+      437
+    ],
+    "great_detective": [
+      136,
+      91,
+      233,
+      390
+    ],
+    "siren": [
+      124,
+      86,
+      266,
+      398
+    ],
+    "phantom": [
+      124,
+      111,
+      242,
+      377
+    ],
+    "queen": [
+      110,
+      63,
+      300,
+      419
+    ],
+    "galaxy_whale": [
+      119,
+      100,
+      324,
+      381
+    ],
+    "silver_rabbit": [
+      93,
+      45,
+      311,
+      436
+    ],
+    "ancient_dragon": [
+      77,
+      77,
+      353,
+      404
+    ],
+    "time_ruler": [
+      107,
+      81,
+      322,
+      400
+    ],
+    "doom": [
+      140,
+      86,
+      222,
+      396
+    ],
+    "santa": [
+      82,
+      71,
+      294,
+      410
+    ],
+    "jasmine": [
+      102,
+      89,
+      345,
+      392
+    ],
+    "star_boy": [
+      121,
+      97,
+      250,
+      384
+    ],
+    "time_magician": [
+      86,
+      80,
+      313,
+      401
+    ],
+    "cherry_prince": [
+      127,
+      72,
+      242,
+      410
+    ],
+    "frost_witch": [
+      112,
+      73,
+      279,
+      409
+    ],
+    "harmonious": [
+      65,
+      97,
+      366,
+      383
+    ],
+    "aurora": [
+      91,
+      98,
+      338,
+      382
+    ],
+    "behemoth": [
+      87,
+      92,
+      335,
+      391
+    ],
+    "underdog": [
+      134,
+      94,
+      258,
+      389
+    ],
+    "toffee_apple": [
+      108,
+      97,
+      298,
+      385
+    ],
+    "joker": [
+      30,
+      70,
+      381,
+      411
+    ],
+    "sunflower": [
+      109,
+      84,
+      280,
+      398
+    ],
+    "antropy": [
+      94,
+      83,
+      308,
+      398
+    ],
+    "cure_master": [
+      52,
+      90,
+      378,
+      392
+    ],
+    "ash": [
+      66,
+      86,
+      384,
+      395
+    ],
+    "venom": [
+      100,
+      87,
+      304,
+      394
+    ],
+    "trauma": [
+      73,
+      79,
+      358,
+      401
+    ]
+  },
+  "face_source": {
+    "gold_dragon": "dfc6eff672c67173c852e3d56e35f5fe096e129c3774928b6499fa65714a1b7e",
+    "demon_king": "a119bb6b13ced91bf94bf78673a2e44b24b3f63197a0ee07a7f715e0622420ca",
+    "miracle_larva": "36ba8433aa28c2fa41b73a40478bb8fd938cd11c985630a6c07ac63e2618c150",
+    "miracle_cocoon": "e00c31f4d7d2aafc793a3ca1f361ef942f42882c32e5f85d3f57f20fb173a570",
+    "miracle_wing": "c2a685223d43592c1648b347aabf2ee376f2f9e282aaaaac42cddd3a9ab5109e",
+    "abyss_wing": "7b2ac937c08989721cbd3149d2ce58d1fd78edcb462afceee0af157878805162",
+    "zeke": "0bf9ea60600851e4b78fddb097c15ea9b0b8bf71b29689502cac2f40c48c8ea9",
+    "rumi": "efcb04b1cf12642059b7e85d9aa94500978be0cc390cda8d4c26ed19e84c9420",
+    "luna": "9989d6ceaf278f454498b63b3529d50beb4ff2e262e5980f92a5176c4f7c35bd",
+    "cinderella": "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2",
+    "snow_rabbit": "47df83cc095f80f489fc35cf63f625c4fc4685d54a4ba92788fd7d8a6bd28f95",
+    "avalanche_maid": "566312d69b85bf577a38c95ff803c9ab40b9c645f500c5e15d3510fe2b3776ff",
+    "night_rabbit": "ce19100514b4efb6f676b70e956d9a04761c1b4141a5a4e14c30d17deaeb64ac",
+    "guardian": "fe7076c42d6ddd58cca90967fa477e8194e7e797701ebdef5d9afc318562555d",
+    "storm_sage": "4e1ff51e98dc88c9b8dfc6880a4ae78864e48038a3facd22ddb453dc3e071422",
+    "lightning_sage": "65694e129790428f246a1f4979a7c02dce4cc696d8b6a3e5001dbb1fafd8bee8",
+    "red_dragon": "6c55bc6d2a4733e27514f6176b36d7e22fdbd04f33e6197c37459f20898c47b8",
+    "flame_sage": "78637d67593a768beb9f1274b935629396841dd2dcc3c912382a84c0712cfc1d",
+    "mushroom_king": "5639f57e010a671480e09a92e66aefc3d4ce613eea5315f9bb01c313a6383253",
+    "great_detective": "1f072df8db4df147f9ebcb3dc31e7a5fc79cfdd1406dd8e750e0bcda7ab5dc15",
+    "siren": "71975199d648cd346cfaece5da837ef28a9ccf5f80074dcbccc59f38f102f2db",
+    "phantom": "9eae3bf6da53b86d96ccd4e98a1a75a2c428e388e0f3b26d5925c5fffc89a9dd",
+    "queen": "5119f493a79b37566b67af0ec855f0106e8d9b49cad8a573b467a22bdb4aca46",
+    "galaxy_whale": "044d4d765f6555ba7560fe34692ec0768f54939ac03b6bd956b7b1bf1b27b701",
+    "silver_rabbit": "5e63b73f8c01b69564620efed33699f192bd83d3f252d0831e8a55e5cb418837",
+    "ancient_dragon": "2c72691d1f4fde3d65ef624fb34d8dc120282fa71f59ea751cfec6f42eb9d781",
+    "time_ruler": "4e8e3c3f7f1f630385cc098c0811c03fe502215795ce58405b5de175fa01579c",
+    "doom": "bd487025d518e156d2ae3fac4a080e2fb56c5bc0320da1894801c79c10934fe5",
+    "santa": "d7108d2192ad897eff0046bfb0e867156f4295177dcafa66160fcaf9a8c61bea",
+    "jasmine": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0",
+    "star_boy": "484cc16ca5cc65c4f54db462411d89b1a4374fda3625b2366df82346fa3b115a",
+    "time_magician": "497d5c23d1562209842d0573f51485dabcf559606253cdbf7031efb463a663a1",
+    "cherry_prince": "eeebc0856088727a2cfe8134e146f38a33f5e89cd20357927da41e3f6e4a86b9",
+    "frost_witch": "94d170ffeda2c6bf2d168771278d77cdf9d15d9a94a91022de0dcb2fa8deabf8",
+    "harmonious": "0b29f34ec4224dc0464fdafcbfdcfdcb93398877892fa74f97e2290ac87360a6",
+    "aurora": "4c9471e73172626b3549628a82413aca67db2ffc898c679aa8e10e169c5e7f8c",
+    "behemoth": "884bb310a1194114179c14af2619840887c3eb75bd7ec2ce10cee59f022a7baa",
+    "underdog": "3dbe8276c48d34d6d8c5a11c3952082ac3f274306e7b0151a2b440004881b117",
+    "toffee_apple": "99dcd643135744929683ea2d3ec65be9297c069ecd0293147622134af774f6dd",
+    "joker": "08cbf5ed35ec73bd7a9a1380360870ffc58b68faf8cbe9fe4b3bbe66edf1c779",
+    "sunflower": "b05ca114b97ebabe0a777ed6049c89400b681b701cd81f79129555e3336ca8a8",
+    "antropy": "84bb740689d5698475a70cf357cbd646e3ebde9af05b0d29b65a51ef8101751a",
+    "cure_master": "9895b3bda44407146e23e12fd2020953c4d56e0fa460e7af32e27961a9c0b370",
+    "ash": "0b7b4e2eb7f26458786b33e3692510d21d4330e74a746cd050fd678c33ac7499",
+    "venom": "1874c815ceba1eab42abb61c92cdb92eb78686adf73827045c8e612005e34319",
+    "trauma": "9a1733cec33449bd856c17f4f7635b0edc471d8ab633cd4e1a92930084ff2714"
+  },
+  "side": {
+    "gold_dragon": 512,
+    "demon_king": 512,
+    "miracle_larva": 512,
+    "miracle_cocoon": 512,
+    "miracle_wing": 512,
+    "abyss_wing": 512,
+    "zeke": 512,
+    "rumi": 512,
+    "luna": 512,
+    "cinderella": 512,
+    "snow_rabbit": 512,
+    "avalanche_maid": 512,
+    "night_rabbit": 512,
+    "guardian": 512,
+    "storm_sage": 512,
+    "lightning_sage": 512,
+    "red_dragon": 512,
+    "flame_sage": 512,
+    "mushroom_king": 512,
+    "great_detective": 512,
+    "siren": 512,
+    "phantom": 512,
+    "queen": 512,
+    "galaxy_whale": 512,
+    "silver_rabbit": 512,
+    "ancient_dragon": 512,
+    "time_ruler": 512,
+    "doom": 512,
+    "santa": 512,
+    "jasmine": 512,
+    "star_boy": 512,
+    "time_magician": 512,
+    "cherry_prince": 512,
+    "frost_witch": 512,
+    "harmonious": 512,
+    "aurora": 512,
+    "behemoth": 512,
+    "underdog": 512,
+    "toffee_apple": 512,
+    "joker": 512,
+    "sunflower": 512,
+    "antropy": 512,
+    "cure_master": 512,
+    "ash": 512,
+    "venom": 512,
+    "trauma": 512
+  },
+  "single": {
+    "relics-v2": {
+      "0": "res://art/catalog/objects/relics-v2-0.png",
+      "1": "res://art/catalog/objects/relics-v2-1.png",
+      "2": "res://art/catalog/objects/relics-v2-2.png",
+      "3": "res://art/catalog/objects/relics-v2-3.png",
+      "4": "res://art/catalog/objects/relics-v2-4.png",
+      "6": "res://art/catalog/objects/relics-v2-6.png",
+      "7": "res://art/catalog/objects/relics-v2-7.png",
+      "8": "res://art/catalog/objects/relics-v2-8.png",
+      "9": "res://art/catalog/objects/relics-v2-9.png",
+      "10": "res://art/catalog/objects/relics-v2-10.png",
+      "11": "res://art/catalog/objects/relics-v2-11.png",
+      "29": "res://art/catalog/objects/relics-v2-29.png",
+      "12": "res://art/catalog/objects/relics-v2-12.png",
+      "13": "res://art/catalog/objects/relics-v2-13.png",
+      "14": "res://art/catalog/objects/relics-v2-14.png",
+      "15": "res://art/catalog/objects/relics-v2-15.png",
+      "16": "res://art/catalog/objects/relics-v2-16.png",
+      "17": "res://art/catalog/objects/relics-v2-17.png",
+      "5": "res://art/catalog/objects/relics-v2-5.png",
+      "19": "res://art/catalog/objects/relics-v2-19.png",
+      "21": "res://art/catalog/objects/relics-v2-21.png",
+      "22": "res://art/catalog/objects/relics-v2-22.png",
+      "27": "res://art/catalog/objects/relics-v2-27.png",
+      "28": "res://art/catalog/objects/relics-v2-28.png",
+      "18": "res://art/catalog/objects/relics-v2-18.png",
+      "20": "res://art/catalog/objects/relics-v2-20.png",
+      "23": "res://art/catalog/objects/relics-v2-23.png",
+      "24": "res://art/catalog/objects/relics-v2-24.png",
+      "25": "res://art/catalog/objects/relics-v2-25.png",
+      "26": "res://art/catalog/objects/relics-v2-26.png"
+    },
+    "realms-expansion": {
+      "0": "res://art/catalog/objects/realms-expansion-0.png",
+      "1": "res://art/catalog/objects/realms-expansion-1.png",
+      "2": "res://art/catalog/objects/realms-expansion-2.png"
+    }
+  },
+  "inputs": "a8267a2cba7e4ec944cc5089961976d2b2c25783c07cf5059681d28f533e9bd7",
+  "outputs": {
+    "res://art/catalog/faces.png": "ca78df5c64e48d98cbf4a6cf8e448acde9c657edd9d8a691cde3acd6248795d8",
+    "res://art/catalog/figures.png": "92c6211f1cddeced03b9dac5c3e955b32fe39ae807d10291316a30a059294818",
+    "res://art/catalog/album.png": "fd61c24a6f3ee13fab08564ca10ac759f2bfbfd924bca9caa9427c882eb4af68",
+    "res://art/catalog/royal.png": "4b9e51e9b93b1fb9bd6a0e0036ce3f852159e628297df2489abf1e9bda2ea8ae",
+    "res://art/catalog/objects/relics-v2-0.png": "eecf36008b0d8c465b76827481752c5c762214cbe84d23d7e39ec924bb95ace0",
+    "res://art/catalog/objects/relics-v2-1.png": "a3e49aaeadbff81ed51f8f7f027654b72dfc82128d8d91dc4c744ecb654b6d73",
+    "res://art/catalog/objects/relics-v2-2.png": "3608f550bce67956e7a76c4314646f4b22febe7ce5eda0230b23a83e16b54981",
+    "res://art/catalog/objects/relics-v2-3.png": "3e01ae3b6fe46f80994216c7e824415b641293db5c1a647da0e9698276827867",
+    "res://art/catalog/objects/relics-v2-4.png": "4ade4d5c7cb59bba669ee9dacc4a452307f9b937a2b3190c86c49733f1d88416",
+    "res://art/catalog/objects/relics-v2-6.png": "78fb5a440ad5aa8410c7779d3dacf08a80590c8c60c43f32a50f56446e834497",
+    "res://art/catalog/objects/relics-v2-7.png": "7d0e9e527cafed5083f0b092e3ba3396ff90b3659a985e55d920af4b48ed074e",
+    "res://art/catalog/objects/relics-v2-8.png": "73ba51b75985d2ae2f3ebe5eed1ff495cceb3a7383dd61ca0ef87f24d6a53501",
+    "res://art/catalog/objects/relics-v2-9.png": "30de178df6777a51578c130663b1fd310ed6c79626c7e488fb3fe713b981ced8",
+    "res://art/catalog/objects/relics-v2-10.png": "dc45440ee9a05af21d0aa5c0339374a35789b09315e06aa728a430df64a9048f",
+    "res://art/catalog/objects/relics-v2-11.png": "8dc232afde3967f3712b0a2341627712e935a73e80320be5622371e3412fd04a",
+    "res://art/catalog/objects/relics-v2-29.png": "c192073f316ae04fc3655dbbb0af9c609c1734d218f4dcf44238b1602ca5d547",
+    "res://art/catalog/objects/relics-v2-12.png": "749fd1602db3d06152f0a4352926c88a5db154f04f25637be7f1db4a805167bb",
+    "res://art/catalog/objects/relics-v2-13.png": "768a6175554cd069c32a9b38de63f25596946a000ab68f0318d7bf01271a56d8",
+    "res://art/catalog/objects/relics-v2-14.png": "a54c3aea2c7cc4fd499b7147e3277c9a604c59e2667cdcbb07d03020b997adc8",
+    "res://art/catalog/objects/relics-v2-15.png": "f4d04992977acb2c6d8b499e2f2146ed110f327ace053cd6966b02f3a34a703c",
+    "res://art/catalog/objects/relics-v2-16.png": "8340594c182237a831a39727825904af6d01661fe00d003d8d68148ce90df58c",
+    "res://art/catalog/objects/relics-v2-17.png": "7f919403b0237fb10599a601a85da0654e90fe772b2f804aaec29a77607657e3",
+    "res://art/catalog/objects/relics-v2-5.png": "0d9c2386862e8a76caab0ada0624c9d1adc67af7e86a6bf09a5cbd731a242df8",
+    "res://art/catalog/objects/relics-v2-19.png": "a206f4f50b7beea8ae63db9a9b09f8637249a4c1069746308dffdfebd458315a",
+    "res://art/catalog/objects/relics-v2-21.png": "73c1402f149e3cfa68627b6090c701ede29057268d2f45d49521b453524c638b",
+    "res://art/catalog/objects/relics-v2-22.png": "02e084800f24d9f2f83f890fe4b2037eff67b16ca3e2adf5ddfba7da2af43673",
+    "res://art/catalog/objects/relics-v2-27.png": "78b1a807136c1aad1fc5a2f69436823d0e09a6ae57e57c35836e649cccd76cbd",
+    "res://art/catalog/objects/relics-v2-28.png": "64062c707c65255bb3e16daebbcb1ccf8e0dc794dec06db14de6103e067e383d",
+    "res://art/catalog/objects/relics-v2-18.png": "bc428ef0f27b3f01231c965531e46d2ae4d672f07e317c4544982f039e30ab2f",
+    "res://art/catalog/objects/relics-v2-20.png": "e0c4c161f819f196becdcbfa012f9527841b99ed5e6765c2a3757c4a73ed828b",
+    "res://art/catalog/objects/relics-v2-23.png": "a1cfbfa164a1101d2b98295d967984a714d79c951d163c675c10dffb14feb31f",
+    "res://art/catalog/objects/relics-v2-24.png": "cc4b96f27434f4f7a23e2a5331c76d27701ced7d9ff356f4d70e37280d47306f",
+    "res://art/catalog/objects/relics-v2-25.png": "9a865ef38cffd3acce264dcbf14fa6082d4b1c3c72153d58acb5bf884b8b441c",
+    "res://art/catalog/objects/relics-v2-26.png": "78739a8f3179ab1b0ae6191bd3ab577a6e4be0d877d24ed770b6f16588e03b42",
+    "res://art/catalog/relics.png": "069ce484cfbd9f82c03a459f409180e3889fedc0b4546ce93e1280fe0e1fe57b",
+    "res://art/catalog/objects/realms-expansion-0.png": "809058076df1239ec00ab3bf93e562adcba421c3641e2d1403624588af8cf9ca",
+    "res://art/catalog/objects/realms-expansion-1.png": "9084ff1471e2e98b52c0d396fc86d8b8d7050461735c0776e4792ec3e32ead7f",
+    "res://art/catalog/objects/realms-expansion-2.png": "d153d195b2cda0a3572761b8307048ce23e0499af70b49ce0e2256f97d54733a"
+  }
+}
