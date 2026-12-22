@@ -97,7 +97,7 @@ func show_leader():
 		txt(wrap,"원정 기록",Rect2(left,16,space_,39),23,CREAM,745,LEFT,"title",1)
 	var label=""
 	var glyph="crown" if r.perfect else "check" if r.won else "map"
-	if r.perfect:label="퍼펙트"
+	if r.perfect:label="퍼펙트 클리어"
 	elif r.won:label="스테이지 클리어" if regular else "완주"
 	elif r.mode=="monthly":label="보스 %d체 격파"%r.round
 	else:label="%d웨이브 완료"%r.round
