@@ -17,11 +17,11 @@ var header_rect
 var stage_label
 const CALLS={
 	"seal":"빛나는 가로줄을 비우세요",
-	"starlust":"별빛이 가득 차면 60 강탈",
+	"starlust":"별빛이 차면 필살기를 쓰세요",
 	"stun1":"빛나는 칸을 비우세요",
 	"warp":"적이 길의 15%만큼 전진",
-	"storm":"세 칸 기절 · 별빛 5씩 강탈",
-	"thunder":"토르 기절·빙결로 저지",
+	"storm":"낙뢰가 떨어질 칸을 비우세요",
+	"thunder":"토르를 기절시키거나 얼리세요",
 	"shuffle":"동료들의 위치가 뒤섞입니다",
 	"judgement":"빛나는 칸을 비우세요"
 }
@@ -252,12 +252,16 @@ func show_buffs():
 			danger_icon.modulate=Color.WHITE
 		danger_bar.color=A.MINT if clear else ROSE if remaining<=1. else GOLD
 		var title_=alerts.text.get_slice(" · ",0)
+		if alerts.pattern=="seal" and not " · " in alerts.text:title_="가로줄 기절"
 		var short_call=CALLS.get(alerts.pattern,alerts.text)
 		if clear:short_call="모두 안전  ·  이대로 유지" if not glance.protected else "현재 보호 중  ·  무효"
 		elif not strip_hotspot.visible and alerts.pattern in RoundBar.Tactics.AREA and glance.line:
 			short_call=glance.line
 		if danger_title.text!=title_ or short_call!=threat_text.text:
 			danger_title.text=title_
+			var head_px=16
+			while head_px>11 and A.measure(title_,head_px,850)>danger_title.size.x-2:head_px-=1
+			danger_title.add_theme_font_size_override("font_size",head_px)
 			threat_text.text=short_call
 			var px=16 if wide else 15
 			while px>11 and A.measure(threat_text.text,px,650)>threat_text.size.x:px-=1
