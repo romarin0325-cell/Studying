@@ -125,7 +125,11 @@ var budget=preload("res://core/field_budget.gd").new()
 var stream=preload("res://core/stream.gd").new()
 var type_cache=preload("res://core/type_cache.gd").new()
 
+var release_input
 func _ready():
+	if OS.has_feature("android"):
+		release_input=preload("res://core/touch_release.gd").new()
+		release_input.install()
 	get_tree().auto_accept_quit=false
 	get_tree().quit_on_go_back=false
 	if clock_override>=0:
