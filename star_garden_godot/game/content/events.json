@@ -1,0 +1,276 @@
+{
+  "MONTHLY_REWARDS": {
+    "base": 110,
+    "perBoss": 38,
+    "clear": 165
+  },
+  "WEEKLY_ENTRIES": 3,
+  "CHAIN_RULES": 5,
+  "CROSS_RULES": 4,
+  "OATHS": [
+    {
+      "id": "lowstar",
+      "group": "deck",
+      "points": 5,
+      "name": "낮은 별의 맹세",
+      "text": "C·R 동료만 편성할 수 있습니다.",
+      "exclusive": "rarity"
+    },
+    {
+      "id": "nobeam",
+      "group": "deck",
+      "points": 2,
+      "name": "곧은 길 봉인",
+      "text": "공격 타입이 관통인 동료는 편성할 수 없습니다.",
+      "exclusive": "beam"
+    },
+    {
+      "id": "rabbits",
+      "group": "deck",
+      "points": 4,
+      "name": "달토끼 원정대",
+      "text": "은토끼·눈토끼·밤토끼를 모두 편성해야 합니다.",
+      "exclusive": "beam"
+    },
+    {
+      "id": "shapes",
+      "group": "deck",
+      "points": 2,
+      "name": "서로 다른 궤도",
+      "text": "공격 타입(단일·범위·주변·관통·십자·연쇄·장판)이 4종 이상 섞여야 합니다."
+    },
+    {
+      "id": "crownless",
+      "group": "deck",
+      "points": 3,
+      "name": "왕관 없는 원정",
+      "text": "UR 동료를 편성할 수 없습니다.",
+      "exclusive": "rarity"
+    },
+    {
+      "id": "drought",
+      "group": "tempo",
+      "points": 3,
+      "name": "별빛 가뭄",
+      "text": "합성해도 별빛을 얻지 못하고, 전투 중 자연 수급이 절반입니다."
+    },
+    {
+      "id": "untrained",
+      "group": "tempo",
+      "points": 3,
+      "name": "수련 금지",
+      "text": "원정 중에 훈련할 수 없습니다."
+    },
+    {
+      "id": "afterglow",
+      "group": "tempo",
+      "points": 2,
+      "name": "짧은 잔광",
+      "text": "웨이브가 끝날 때 남은 별빛이 30을 넘으면 30이 됩니다."
+    },
+    {
+      "id": "heavy",
+      "group": "tempo",
+      "points": 2,
+      "name": "무거운 별빛",
+      "text": "모든 필살기의 별빛 비용이 20 늘어납니다."
+    },
+    {
+      "id": "purse",
+      "group": "tempo",
+      "points": 3,
+      "name": "빈 주머니",
+      "text": "원정을 시작할 때 골드가 절반입니다."
+    },
+    {
+      "id": "once",
+      "group": "tempo",
+      "points": 2,
+      "name": "단 한 번의 응답",
+      "text": "동료마다 필살기를 웨이브당 한 번만 쓸 수 있습니다."
+    },
+    {
+      "id": "ceiling",
+      "group": "tempo",
+      "points": 3,
+      "name": "낮은 천장",
+      "text": "동료는 3성까지만 오릅니다."
+    },
+    {
+      "id": "scatter",
+      "group": "board",
+      "points": 2,
+      "name": "흩어진 별자리",
+      "text": "배치 오라(에인션트드래곤·세이렌·하모니어스)의 효과가 절반입니다."
+    },
+    {
+      "id": "hollow",
+      "group": "board",
+      "points": 3,
+      "name": "닫힌 십자로",
+      "text": "전장 한가운데를 가로지르는 가로·세로 줄 9칸을 쓸 수 없습니다."
+    },
+    {
+      "id": "stiff",
+      "group": "board",
+      "points": 2,
+      "name": "굳은 발걸음",
+      "text": "전투 중 자리를 옮기면 8초 동안 다시 옮길 수 없습니다. 합성은 할 수 있습니다."
+    },
+    {
+      "id": "tough1",
+      "group": "pressure",
+      "points": 2,
+      "name": "단단한 밤",
+      "text": "적 체력 +25%",
+      "exclusive": "tough"
+    },
+    {
+      "id": "tough2",
+      "group": "pressure",
+      "points": 4,
+      "name": "더 단단한 밤",
+      "text": "적 체력 +50%",
+      "exclusive": "tough"
+    },
+    {
+      "id": "haste",
+      "group": "pressure",
+      "points": 2,
+      "name": "서두르는 발걸음",
+      "text": "적 이동 속도 +15%"
+    },
+    {
+      "id": "tyrant",
+      "group": "pressure",
+      "points": 2,
+      "name": "깨어난 군주",
+      "text": "보스 체력 +50%. 보스 패턴 대기 시간이 30% 줄어듭니다."
+    },
+    {
+      "id": "glass",
+      "group": "pressure",
+      "points": 4,
+      "name": "유리 코어",
+      "text": "코어 생명력이 10입니다."
+    }
+  ],
+  "OATH_BANDS": [
+    {
+      "score": 5,
+      "reward": 130
+    },
+    {
+      "score": 10,
+      "reward": 150
+    },
+    {
+      "score": 15,
+      "reward": 180
+    },
+    {
+      "score": 20,
+      "reward": 200
+    },
+    {
+      "score": 25,
+      "reward": 220
+    },
+    {
+      "score": 30,
+      "reward": 240
+    },
+    {
+      "score": 35,
+      "reward": 260
+    },
+    {
+      "score": 40,
+      "reward": 280
+    },
+    {
+      "score": 45,
+      "reward": 320
+    },
+    {
+      "score": 50,
+      "reward": 380
+    }
+  ],
+  "OATH_CLOSED": [
+    2,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    17,
+    22
+  ],
+  "OATH_GROUPS": {
+    "deck": "편성",
+    "tempo": "운영",
+    "board": "배치",
+    "pressure": "압박"
+  },
+  "OATH_RULES": 5,
+  "OATH_TIER_BASE": {
+    "easy": 0,
+    "hard": 12,
+    "abyss": 20
+  },
+  "OATH_WAVES": 9,
+  "TWIN_BANDS": [
+    {
+      "total": 4,
+      "base": 75
+    },
+    {
+      "total": 8,
+      "base": 95
+    },
+    {
+      "total": 12,
+      "base": 145
+    }
+  ],
+  "TWIN_SIDE": {
+    "left": {
+      "name": "은빛 별길",
+      "short": "은빛"
+    },
+    "right": {
+      "name": "금빛 별길",
+      "short": "금빛"
+    }
+  },
+  "TWIN_SIDES": [
+    "left",
+    "right"
+  ],
+  "TWIN_STAGE": {
+    "easy": 51,
+    "hard": 79,
+    "abyss": 99
+  },
+  "TWIN_WAVES": 6,
+  "REQUEST_FLAGS": [
+    "moonlit",
+    "spared"
+  ],
+  "REQUEST_GAP_MIN": 172800000,
+  "REQUEST_GAP_SPAN": 86400000,
+  "REQUEST_MAX": 3,
+  "REQUEST_REWARD": {
+    "gifts": 2,
+    "bond": 40
+  },
+  "DECK_WARNINGS": {
+    "lowstar": "낮은 별의 맹세: C·R 동료만 편성할 수 있습니다.",
+    "crownless": "왕관 없는 원정: UR 동료를 편성할 수 없습니다.",
+    "nobeam": "곧은 길 봉인: 공격 타입이 관통인 동료는 편성할 수 없습니다.",
+    "shapes": "서로 다른 궤도: 공격 타입이 4종 이상 섞여야 합니다.",
+    "rabbits": "달토끼 원정대: 은토끼·눈토끼·밤토끼를 모두 편성해야 합니다."
+  }
+}
