@@ -21,6 +21,9 @@ var preview
 func build():
 	if page_id=="laboratory_confirm":
 		frame("기록 변경","테스터 전용",483,472,{"icon":"settings"})
+		if vm.op=="edit":
+			prose("클리어   %d → %d\n꿈의결정   %s → %s\n별가루   %s → %s"%[p.cleared,vm.args.stage,P.fmt(p.dreams),P.fmt(vm.args.dreams),P.fmt(p.dust),P.fmt(vm.args.dust)],AQUA,17,LEFT,710)
+			divider()
 		prose(CONFIRM[vm.op],CREAM,18)
 		if vm.op in ["new","reset"]:prose("변경 전 기록은 진행 기록의 ‘교체 전 기록’에 보관됩니다.",MUTE,15)
 		actions(["cancel","취소",dismiss],["accept","적용",run_command.bind(vm.op,vm.args),"danger"])

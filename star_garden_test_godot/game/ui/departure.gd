@@ -104,7 +104,7 @@ func prepare():
 			icon(box,ico,mid*.55,22.5,20,AQUA if ico=="check" else Color.WHITE)
 			txt(box,cost,Rect2(mid*.61,0,mid*.37,45),16,SKY if ico=="dream" else GOLD,750)
 		y+=51
-		if not perfect:prose("코어 생명력을 잃지 않고 클리어하면 퍼펙트",MUTE,14,MID)
+		if not perfect:prose("코어 피해 없이 승리하면 퍼펙트 클리어",MUTE,14,MID)
 	if not weekly:
 		space(8)
 		txt(body,"출전 편성",Rect2(0,y,87,42),19,CREAM,750,LEFT)

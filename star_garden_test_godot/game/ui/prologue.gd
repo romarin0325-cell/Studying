@@ -80,7 +80,8 @@ func build():
 		glint(logo,tw*at[0],dim.y*at[1],tw*.043,Color(1.38,1.17,.83,.88),.65+at[0]*1.25)
 	start_prompt(Vector2(centre.x,H*(.672 if wide else .854)))
 	var v=str(ProjectSettings.get_setting("application/config/version"))
-	txt(self,"v"+v,Rect2(8,H-33,W-29,19),13,Color("b5c6dd"),550,RIGHT,"roman",1)
+	var edition="테스터판" if P.TESTER else P.Edition.TITLE
+	txt(self,edition+"   ·   v"+v,Rect2(8,H-36,W-29,22),15 if wide else 14,Color("f6d896") if P.TESTER else Color("cbd9ef"),660,RIGHT,"body",1)
 	var press=click(self,screen,"start",enter)
 	press.sound=""
 	if time==0. and not still:time=.01
