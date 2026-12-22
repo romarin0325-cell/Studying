@@ -1,0 +1,1120 @@
+{
+  "filters": "1b078cd7f6d0d2671c29b9f1e43f34240314dcefafb0364dcc26e6055a1caf9d",
+  "restored": [
+    {
+      "id": "star_boy",
+      "avif": "1800a06fdd3da1c5ae7ad8576d51f27ff28f575472adf43eb1d66c9ed8be68f5",
+      "webp": "6c41dffb11c60b363ae594e5dee5155f91ba6386382016e9770872d540c1dadd",
+      "webpFile": "./assets/memorial-webp/star_boy.webp",
+      "codecPairPSNR": 34.78762572596541,
+      "changeFromAVIF": {
+        "meanY": 0.04085575612380222,
+        "psnr": 34.825615587769576,
+        "luma": 35.31489391961103,
+        "color": 43.816213795597434,
+        "gradient": 32.67483064089767,
+        "edges": 24.691143054376802
+      },
+      "changeFromWebP": {
+        "meanY": -0.14875632476799383,
+        "psnr": 35.10045970499938,
+        "luma": 36.65416387407385,
+        "color": 39.86562451430241,
+        "gradient": 33.67348698423127,
+        "edges": 25.714038800627073
+      },
+      "sha256": "0a66c82d23c0aec951787e51bb10943876e8ca9c9776b5db0f3fcb921add403c"
+    },
+    {
+      "id": "snow_rabbit",
+      "avif": "cb7be0c00c14018897539c586e7d3e80ea2b1a17051d4979d17aa3dfe536f24e",
+      "webp": "dbe385fdf0495d28d35fc8e9bace7db17190a828b2cdf5ac0aaff64d998b8ca3",
+      "webpFile": "./assets/memorial-webp/snow_rabbit.webp",
+      "codecPairPSNR": 37.65641115705348,
+      "changeFromAVIF": {
+        "meanY": -0.005147347768199111,
+        "psnr": 36.64257707269568,
+        "luma": 36.90575543603431,
+        "color": 47.12123576044856,
+        "gradient": 34.494324476061024,
+        "edges": 24.898304103549208
+      },
+      "changeFromWebP": {
+        "meanY": -0.18395646921773576,
+        "psnr": 37.317261579768264,
+        "luma": 38.13915263192176,
+        "color": 44.09792947794366,
+        "gradient": 35.44665472990504,
+        "edges": 26.151010681170668
+      },
+      "sha256": "5725f20689d2b96525cb30ca51d607ddfc281b6f8d0ea917f0f3a4bb3226ee05"
+    },
+    {
+      "id": "silver_rabbit",
+      "avif": "311d1b32df01496ca947accd0349c603278b2df129c9a65a48a1f9644bf7cfcf",
+      "webp": "81e3d74230c042d38987feecc21709bb7d4003ae29c6e8aa4c5ad969d15d39d6",
+      "webpFile": "./assets/memorial-webp/silver_rabbit.webp",
+      "codecPairPSNR": 37.98059941862686,
+      "changeFromAVIF": {
+        "meanY": 0.032128105799346725,
+        "psnr": 36.25080535412217,
+        "luma": 36.47705389179469,
+        "color": 47.61657510854505,
+        "gradient": 33.94436962407451,
+        "edges": 25.144486932710546
+      },
+      "changeFromWebP": {
+        "meanY": -0.18146593093872984,
+        "psnr": 37.01116919537397,
+        "luma": 37.74379158104209,
+        "color": 44.68604467690618,
+        "gradient": 34.9458104965693,
+        "edges": 26.420318633130314
+      },
+      "sha256": "ee05446195becb3f73a2aeeb7af763d1ab6e0e51ad282150a8c5cb4f110672ff"
+    },
+    {
+      "id": "night_rabbit",
+      "avif": "9f3850ffaee53557ed4fe0c2f6122eb87f5d34d0b186da8464ea271becd9a403",
+      "webp": "b3e61b61d4a4c464cb09fd36c001745048f6406af552a4d1059d002bb9500709",
+      "webpFile": "./assets/memorial-webp/night_rabbit.webp",
+      "codecPairPSNR": 38.39577295200384,
+      "changeFromAVIF": {
+        "meanY": -0.012613474527993598,
+        "psnr": 37.51314972775567,
+        "luma": 37.682487746220225,
+        "color": 49.89111423756856,
+        "gradient": 35.40207032281628,
+        "edges": 26.53204940914317
+      },
+      "changeFromWebP": {
+        "meanY": -0.12927604738848836,
+        "psnr": 38.5708890409044,
+        "luma": 39.16861804281347,
+        "color": 46.71219333328524,
+        "gradient": 36.511770594174855,
+        "edges": 28.153198331684408
+      },
+      "sha256": "0c3a99496ab2710181dd2f21941be4b2c80ced155b9594f3f62a39eb1518ec1b"
+    },
+    {
+      "id": "siren",
+      "avif": "7fa8310f9dad7e5af3a9e87767be1bd2bf7d63fbcfdabf8faf158b924ce5867b",
+      "webp": "8a9707ce0628a7dda79ffe5c8bec10ff7ff4118561a5566904668ee8217c994c",
+      "webpFile": "./assets/memorial-webp/siren.webp",
+      "codecPairPSNR": 36.859482181604726,
+      "changeFromAVIF": {
+        "meanY": -0.0026068401336496005,
+        "psnr": 36.64602678487858,
+        "luma": 37.092619550865145,
+        "color": 45.57837420506854,
+        "gradient": 34.62137902932327,
+        "edges": 25.39240622472759
+      },
+      "changeFromWebP": {
+        "meanY": -0.20095454279560007,
+        "psnr": 37.13532277315464,
+        "luma": 38.48269725602524,
+        "color": 42.37985806047198,
+        "gradient": 35.71113223350271,
+        "edges": 26.55548436849385
+      },
+      "sha256": "9a21d8b35841e1c80c90b70fb4a9bf84359147d972482970da3d29b04422632d"
+    },
+    {
+      "id": "mushroom_king",
+      "avif": "73ea358e33e64d5ec0ecd9192e73464874c41a5041610a6cc932bbe38b7bca87",
+      "webp": "13378ad2613ced6340beebb75169d05b917ce5c32978c0ae522621db65337161",
+      "webpFile": "./assets/memorial-webp/mushroom_king.webp",
+      "codecPairPSNR": 36.976004767596955,
+      "changeFromAVIF": {
+        "meanY": -0.046881771723361165,
+        "psnr": 37.472662905651234,
+        "luma": 37.807122571893565,
+        "color": 48.54278384292005,
+        "gradient": 35.82396777518702,
+        "edges": 27.260902277890295
+      },
+      "changeFromWebP": {
+        "meanY": -0.10209076118445204,
+        "psnr": 38.43634788084317,
+        "luma": 39.55835554943009,
+        "color": 44.68536932933993,
+        "gradient": 37.08233098129102,
+        "edges": 29.010085035931898
+      },
+      "sha256": "9e2dbff950c2a5a0b7083c6897d5a95166244b94e627a16073c0e115a245e5f4"
+    },
+    {
+      "id": "great_detective",
+      "avif": "05f879a26fae3fed9c20be4e9af8a881913e21f41c875e56ce2ff943b3e45118",
+      "webp": "7958dd96b1bc706a2057c54b7bc7fb4b5a1cd12e26fc5ee9988ddad4f5e21614",
+      "webpFile": "./assets/memorial-webp/great_detective.webp",
+      "codecPairPSNR": 36.79960379139742,
+      "changeFromAVIF": {
+        "meanY": -0.061035209019926484,
+        "psnr": 35.71306979405622,
+        "luma": 35.92154441293482,
+        "color": 47.22805428877237,
+        "gradient": 33.5289471778937,
+        "edges": 25.397224365690207
+      },
+      "changeFromWebP": {
+        "meanY": -0.13234420712771175,
+        "psnr": 36.76414344687336,
+        "luma": 37.38993542297993,
+        "color": 44.72381987286835,
+        "gradient": 34.654288148262054,
+        "edges": 26.962743924407995
+      },
+      "sha256": "b4b062fb1888224c76eefb242c0a5188770f92d1650f8fb9eb1d57ae7c175f5a"
+    },
+    {
+      "id": "guardian",
+      "avif": "4befe6503713210f33f09abdd8fdb5efccb98dbee37d991116cb51dbb6672897",
+      "webp": "923afd6d716fca0f3d7ff02147332578c5f2642efa426dfb755665fe8a7496ad",
+      "webpFile": "./assets/memorial-webp/guardian.webp",
+      "codecPairPSNR": 36.10642035753066,
+      "changeFromAVIF": {
+        "meanY": 0.00127219963073725,
+        "psnr": 35.86294905355198,
+        "luma": 36.20287961809305,
+        "color": 45.82186162949394,
+        "gradient": 33.52566894041836,
+        "edges": 25.081070827476438
+      },
+      "changeFromWebP": {
+        "meanY": -0.18079345194484023,
+        "psnr": 36.45091981948178,
+        "luma": 37.64472364221498,
+        "color": 42.276836203392676,
+        "gradient": 34.633747787723486,
+        "edges": 26.468226142608394
+      },
+      "sha256": "627c861870a1a06811b935fe3e41222db068b55138db5f8b699384f4571b4e84"
+    },
+    {
+      "id": "avalanche_maid",
+      "avif": "c35949d91c9f79a838afdeb1602ebb0839d6b69a786264c410437856f687ee0f",
+      "webp": "a64c281f668e40e035791565ea7679cc31b05cc8920d12d0f8c12010c8a95cf3",
+      "webpFile": "./assets/memorial-webp/avalanche_maid.webp",
+      "codecPairPSNR": 37.10236713349411,
+      "changeFromAVIF": {
+        "meanY": -0.046589515050288355,
+        "psnr": 35.67250589120335,
+        "luma": 35.826712775066994,
+        "color": 47.342743827383785,
+        "gradient": 33.173477396574796,
+        "edges": 24.495980902219227
+      },
+      "changeFromWebP": {
+        "meanY": -0.1880251897174032,
+        "psnr": 36.94908307257514,
+        "luma": 37.50298537647704,
+        "color": 44.95505230852394,
+        "gradient": 34.47801023040489,
+        "edges": 26.309836949151144
+      },
+      "sha256": "6c2f7e0900e79c8bb8e17a2fc7a0ee6029c411109c296faa5e08952955b3e894"
+    },
+    {
+      "id": "santa",
+      "avif": "9a069964ba7f75e732a1031f06c10b69e49f9c92dd3aade368038ff4e5ecfa25",
+      "webp": "4f1bca17d5378cfec36d483bc588416b2222b3f72bf208c4284d59dd69e60feb",
+      "webpFile": "./assets/memorial-webp/santa.webp",
+      "codecPairPSNR": 36.25039738558472,
+      "changeFromAVIF": {
+        "meanY": -0.0011163330078056458,
+        "psnr": 35.51659763355949,
+        "luma": 35.77515144343079,
+        "color": 46.598865513894395,
+        "gradient": 33.29124403896888,
+        "edges": 25.69485053705773
+      },
+      "changeFromWebP": {
+        "meanY": -0.13363839213040457,
+        "psnr": 36.522767274622446,
+        "luma": 37.32697553874669,
+        "color": 43.75593897047439,
+        "gradient": 34.467452158728435,
+        "edges": 27.35496020775043
+      },
+      "sha256": "fa5e3bdd2cb13c5e0e9f7b9273c5136f09b7978e3034ec29def7aa5cecad4059"
+    },
+    {
+      "id": "red_dragon",
+      "avif": "38403a482ba4986349a4f4a7b7a001f4bb94bda08f4dc945732114b3bee2659e",
+      "webp": "9e80fa15178db815f1755fd4273876e9dddf18176f0f4940d35ab4c1fd0c47af",
+      "webpFile": "./assets/memorial-webp/red_dragon.webp",
+      "codecPairPSNR": 35.34641172343568,
+      "changeFromAVIF": {
+        "meanY": 0.003947836558008155,
+        "psnr": 35.246723029463965,
+        "luma": 35.65510858655189,
+        "color": 44.47813748607469,
+        "gradient": 33.29598505676258,
+        "edges": 25.64674353841034
+      },
+      "changeFromWebP": {
+        "meanY": -0.09906072362250767,
+        "psnr": 36.00859260076366,
+        "luma": 37.29323940032705,
+        "color": 41.49756896301025,
+        "gradient": 34.528846758718245,
+        "edges": 27.070235949172456
+      },
+      "sha256": "5235ae99926ecfa62d036a2341189697ff003d688ca13fd81406a3c272ae2fed"
+    },
+    {
+      "id": "aurora",
+      "avif": "99116c6ee542692f615a74ccae0c54a7d67f8f94b9c9d57cbefb61f920168445",
+      "webp": "0f327ba639993bd87a813fb6d1d0cb306626aa9aac68cdbd69ae5612c23c7cc0",
+      "webpFile": "./assets/memorial-webp/aurora.webp",
+      "codecPairPSNR": 35.71004964933369,
+      "changeFromAVIF": {
+        "meanY": -0.05168506749477819,
+        "psnr": 34.398944496528514,
+        "luma": 34.52877862354293,
+        "color": 45.52246571226168,
+        "gradient": 31.931285837845664,
+        "edges": 25.782820397786885
+      },
+      "changeFromWebP": {
+        "meanY": -0.23127873102807175,
+        "psnr": 35.61228462454428,
+        "luma": 36.19311761764335,
+        "color": 42.85022199270138,
+        "gradient": 33.263741961721934,
+        "edges": 27.474989385989662
+      },
+      "sha256": "7987dc49f91c0cc841129d583c8d5441a373039954af4feaa43455cd03cdea9e"
+    },
+    {
+      "id": "storm_sage",
+      "avif": "f60dffacb1e12b4234c48088d306e346896e1f3500abdf421a0ba19b92a8d004",
+      "webp": "f0faa6e0589e608a01dba3e36356eea01607c2ab01723b43d8587305f1fb85cf",
+      "webpFile": "./assets/memorial-webp/storm_sage.webp",
+      "codecPairPSNR": 36.31279678534719,
+      "changeFromAVIF": {
+        "meanY": -0.024890184402469668,
+        "psnr": 36.7909233281742,
+        "luma": 37.27316431126369,
+        "color": 45.929443452602115,
+        "gradient": 34.879355264977974,
+        "edges": 26.310927378694444
+      },
+      "changeFromWebP": {
+        "meanY": -0.1421914265949029,
+        "psnr": 37.21929151630236,
+        "luma": 38.78991256704853,
+        "color": 42.170987547262484,
+        "gradient": 36.01415724865894,
+        "edges": 27.742997964479695
+      },
+      "sha256": "f48686113f339d79ecf78f36c8972f784d0c373e8d6cdee01282efe4eb1da5a4"
+    },
+    {
+      "id": "flame_sage",
+      "avif": "e0f19769aea4e501dc20a307ce183af4a16a78cfa80b8949604726ad2e2a8266",
+      "webp": "f83e7dd252226ec1bda701235af7e51d2a9417d9fd8a05b01d2ce558c27281eb",
+      "webpFile": "./assets/memorial-webp/flame_sage.webp",
+      "codecPairPSNR": 37.029910301190924,
+      "changeFromAVIF": {
+        "meanY": -0.006413234710694307,
+        "psnr": 36.38274701344753,
+        "luma": 36.683838025129425,
+        "color": 46.941379024416456,
+        "gradient": 34.39286940604839,
+        "edges": 26.09018769893759
+      },
+      "changeFromWebP": {
+        "meanY": -0.09081409263596824,
+        "psnr": 37.01756940754841,
+        "luma": 37.99593473714838,
+        "color": 43.44688733747133,
+        "gradient": 35.36393214499722,
+        "edges": 27.406127223006575
+      },
+      "sha256": "e89a5313f8c400e55b48182f93da382b2d91008abfe74891d873020ef5d81c7c"
+    },
+    {
+      "id": "lightning_sage",
+      "avif": "336914bb73634f7371dc4ade3f2cd81fa6dd4201a446cf8c47b108b6aafcb63e",
+      "webp": "9238b74fed639ce7f232838094f95f29528d3239f0ea666b33917ac71b24e723",
+      "webpFile": "./assets/memorial-webp/lightning_sage.webp",
+      "codecPairPSNR": 36.89707847088604,
+      "changeFromAVIF": {
+        "meanY": -0.03605627441404046,
+        "psnr": 36.484324765942034,
+        "luma": 36.8083196588616,
+        "color": 47.01152489550148,
+        "gradient": 34.57710982078272,
+        "edges": 26.561419469320615
+      },
+      "changeFromWebP": {
+        "meanY": -0.13178200276673988,
+        "psnr": 37.361184749143206,
+        "luma": 38.33439939734849,
+        "color": 43.857721035554476,
+        "gradient": 35.72173017518102,
+        "edges": 28.06682888705364
+      },
+      "sha256": "69dc693000761432e4c8c3456bb250ca8b8c884da3b61bcb332d12d6ccd1b774"
+    },
+    {
+      "id": "time_magician",
+      "avif": "dd1221c02f1ddca41891609f7662ac5062b88b16c6cfc0c4cd6ab241bcbf265c",
+      "webp": "b42a90ab7f06a304d01c818d39ab046c9015a5df8fab8b8532e42a4c612847f8",
+      "webpFile": "./assets/memorial-webp/time_magician.webp",
+      "codecPairPSNR": 36.15092724395017,
+      "changeFromAVIF": {
+        "meanY": -0.010202423095702611,
+        "psnr": 36.295156820879406,
+        "luma": 36.653692314340645,
+        "color": 46.43695891309661,
+        "gradient": 34.46916662372389,
+        "edges": 26.742184575068926
+      },
+      "changeFromWebP": {
+        "meanY": -0.10635399691251894,
+        "psnr": 36.92819031273017,
+        "luma": 38.22874818380211,
+        "color": 42.54796634586117,
+        "gradient": 35.68018162254924,
+        "edges": 28.336337270647363
+      },
+      "sha256": "b5495692140670395881ad4e8e11107d47a0861790e7cd9ac443028b37e1e670"
+    },
+    {
+      "id": "ancient_dragon",
+      "avif": "aa83e8a8902ee1617b35830c17b6d102f53acd6a384279ad18893db1ad688688",
+      "webp": "52030a12be7335f8981e332d4cd0ffd9b8045058f886012af92eb8fb884b6ed9",
+      "webpFile": "./assets/memorial-webp/ancient_dragon.webp",
+      "codecPairPSNR": 35.81518372245025,
+      "changeFromAVIF": {
+        "meanY": 0.0005861384073855025,
+        "psnr": 34.88306552303426,
+        "luma": 35.12458939232313,
+        "color": 46.07658553035725,
+        "gradient": 32.48368522444356,
+        "edges": 25.098976205854754
+      },
+      "changeFromWebP": {
+        "meanY": -0.17851617876670453,
+        "psnr": 35.941419945488775,
+        "luma": 36.79001806884979,
+        "color": 42.8714156292738,
+        "gradient": 33.767992610672785,
+        "edges": 26.84438063509589
+      },
+      "sha256": "e5b5c16eb6a9b58e2559cd15212401856e0655dfdea08fe02ec1c4a5be9ff4be"
+    },
+    {
+      "id": "phantom",
+      "avif": "407991a42dd8c71737d6a314f7c7fd81d949c2972bad67bd31ef2de79973d672",
+      "webp": "b1ef0d414d0f5637a111af608e04f6f830a355ae7bb03e3f6c513b98af60d1c0",
+      "webpFile": "./assets/memorial-webp/phantom.webp",
+      "codecPairPSNR": 38.27427870797503,
+      "changeFromAVIF": {
+        "meanY": 0.019490619023665823,
+        "psnr": 37.305295951374056,
+        "luma": 37.49706081457583,
+        "color": 49.71349592971297,
+        "gradient": 35.07317955121402,
+        "edges": 25.488954907830326
+      },
+      "changeFromWebP": {
+        "meanY": -0.15177802530910092,
+        "psnr": 38.40156086492245,
+        "luma": 39.08594519665274,
+        "color": 46.61744309582552,
+        "gradient": 36.30840349438399,
+        "edges": 27.50270560630577
+      },
+      "sha256": "b1f90961143efcd1ba9d27b7543e018dbc30aeba0134373e8c2a9b2ad3f21fc9"
+    },
+    {
+      "id": "zeke",
+      "avif": "49d42a711712ce66ca4227d9e12464c30b7fd310a7a77c112355b094317cf9ca",
+      "webp": "4e86b97b3414ab4d20a59381d315471b60c38222831c290ddb70dfa5c9dd4752",
+      "webpFile": "./assets/memorial-webp/zeke.webp",
+      "codecPairPSNR": 35.06551707493313,
+      "changeFromAVIF": {
+        "meanY": 0.05577671368916742,
+        "psnr": 35.61754190970994,
+        "luma": 36.09906706738063,
+        "color": 44.60275379834091,
+        "gradient": 33.74872678584753,
+        "edges": 25.783572226624408
+      },
+      "changeFromWebP": {
+        "meanY": -0.1284164117176123,
+        "psnr": 35.775935389858,
+        "luma": 37.65665539562144,
+        "color": 40.098338261514996,
+        "gradient": 34.935104695775365,
+        "edges": 26.772304335724897
+      },
+      "sha256": "7ae0623e75dd96d80bbf2d506649aa6fd53cb314cc04043f2efbe345e479f758"
+    },
+    {
+      "id": "luna",
+      "avif": "1bb311e12b3ee48e41221ddde8444205e0a3d056ec9164b7e89224efe4f09946",
+      "webp": "dd35e79940115a2d9011ab73c5c3c9aa948a9159b012adb237034062a3fa54b2",
+      "webpFile": "./assets/memorial-webp/luna.webp",
+      "codecPairPSNR": 36.78546306543883,
+      "changeFromAVIF": {
+        "meanY": -0.025398542404142428,
+        "psnr": 35.904544192346954,
+        "luma": 36.121578790695416,
+        "color": 47.836006243958906,
+        "gradient": 33.83896679070507,
+        "edges": 26.045274224536776
+      },
+      "changeFromWebP": {
+        "meanY": -0.10516534741707179,
+        "psnr": 37.20822856462425,
+        "luma": 37.91124008445963,
+        "color": 44.83972847390429,
+        "gradient": 35.270903795137464,
+        "edges": 27.83184644842235
+      },
+      "sha256": "99c866053035dd28a6f6c58583339d1326866c9afaaec54f128e367d1a7257d7"
+    },
+    {
+      "id": "jasmine",
+      "avif": "c16dafd982a15063c12851786c7ff66195a21353ef560acade7158ae478f1000",
+      "webp": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f",
+      "webpFile": "./assets/memorial-webp/jasmine.webp",
+      "codecPairPSNR": 38.23489706013612,
+      "changeFromAVIF": {
+        "meanY": 0.011356566111244458,
+        "psnr": 37.287673548604864,
+        "luma": 37.49502834275234,
+        "color": 48.69816036568405,
+        "gradient": 35.295713451168524,
+        "edges": 26.790134145562405
+      },
+      "changeFromWebP": {
+        "meanY": -0.16458042780549215,
+        "psnr": 38.248761359635296,
+        "luma": 38.899632345716114,
+        "color": 46.01591212682274,
+        "gradient": 36.358062980975106,
+        "edges": 28.351856971001155
+      },
+      "sha256": "b7bd284bcc48c6d1b7daece5718ae641fbb733ad20b379367c087bd13165aa53"
+    },
+    {
+      "id": "queen",
+      "avif": "65a95d0043bccbd14ea5d17cac4932a47b8a1ac59f62bab444c6aac58f629a73",
+      "webp": "9fd6f23c9feac602caf9b8319ac42426913eb0df9034127c4e08ca97941e387e",
+      "webpFile": "./assets/memorial-webp/queen.webp",
+      "codecPairPSNR": 36.33915622698026,
+      "changeFromAVIF": {
+        "meanY": -0.03701063474016604,
+        "psnr": 34.11092830636393,
+        "luma": 34.23000609429781,
+        "color": 47.58792282530523,
+        "gradient": 31.693099784921472,
+        "edges": 24.66757077537237
+      },
+      "changeFromWebP": {
+        "meanY": -0.16161537043242472,
+        "psnr": 35.08020444567251,
+        "luma": 35.50400541196239,
+        "color": 44.485868195808855,
+        "gradient": 32.679471137151914,
+        "edges": 26.165107817669444
+      },
+      "sha256": "ad7b80b51bdf29ee123211de718e0a03032e4f41babd4457404d910c02626f14"
+    },
+    {
+      "id": "rumi",
+      "avif": "f9f57c92b204ba4319642c945981317b6645b1c2066b0d83cbaf82232dd3b58a",
+      "webp": "809f741137f6b46400f8b6d9d16775d3081d82cea937891f648e48eaef6eac8c",
+      "webpFile": "./assets/memorial-webp/rumi.webp",
+      "codecPairPSNR": 36.645218998409185,
+      "changeFromAVIF": {
+        "meanY": -0.02502810732523936,
+        "psnr": 35.62422754054878,
+        "luma": 35.97081209373586,
+        "color": 45.5364521659238,
+        "gradient": 33.185047486431586,
+        "edges": 24.520448190062925
+      },
+      "changeFromWebP": {
+        "meanY": -0.1644005285898227,
+        "psnr": 36.49909494598922,
+        "luma": 37.453060249447255,
+        "color": 42.93705236577223,
+        "gradient": 34.31744875122452,
+        "edges": 25.952193447755132
+      },
+      "sha256": "6b61e3a56dbd7e18d370ed40e877d0663b9304785e4ef1b30792f0eb3aa4faba"
+    },
+    {
+      "id": "cherry_prince",
+      "avif": "b7a96447d4f60365c452e2f0eafa585d60d06c85f00e5dee8149dc09766157aa",
+      "webp": "aab03fde6bdf95a5bb37d504d120880f32f2b94f5dbdfc061a7f614697e142b8",
+      "webpFile": "./assets/memorial-webp/cherry_prince.webp",
+      "codecPairPSNR": 36.786851043008056,
+      "changeFromAVIF": {
+        "meanY": -0.02145682207745134,
+        "psnr": 36.390026854918915,
+        "luma": 36.66470440534675,
+        "color": 47.15741675481132,
+        "gradient": 34.4403934139173,
+        "edges": 26.583931563065434
+      },
+      "changeFromWebP": {
+        "meanY": -0.15445770200075373,
+        "psnr": 37.45984982603659,
+        "luma": 38.289888026168924,
+        "color": 44.50793167107108,
+        "gradient": 35.670923763439,
+        "edges": 28.152504534404663
+      },
+      "sha256": "c305a4fce35dc058c26faf3a3c208e8df29dce3dfe9ad5388e9673cb64a040df"
+    },
+    {
+      "id": "time_ruler",
+      "avif": "e07725d08765d6267143901ac94953e22d562824b04a76bfd3fa6e64a2ff9de6",
+      "webp": "8bf0b229aedb4b8bddce9948d55ee67f2a946d2b87ae0cdfe5b864f29c0fea2a",
+      "webpFile": "./assets/memorial-webp/time_ruler.webp",
+      "codecPairPSNR": 36.64018991227559,
+      "changeFromAVIF": {
+        "meanY": -0.022761847813922275,
+        "psnr": 34.89247083944991,
+        "luma": 34.97460092902248,
+        "color": 49.07627109033912,
+        "gradient": 32.61400168409785,
+        "edges": 26.221671789220334
+      },
+      "changeFromWebP": {
+        "meanY": -0.13016887728346282,
+        "psnr": 35.9914920051275,
+        "luma": 36.409568360529036,
+        "color": 45.391354098378244,
+        "gradient": 33.71203427411566,
+        "edges": 27.804740609647215
+      },
+      "sha256": "74439a2e9e0b34be323356d70f46529594595f4371fd3fb92ddb09d5f167505c"
+    },
+    {
+      "id": "galaxy_whale",
+      "avif": "c03acecbb8421b6de612be0e95a48a59101b3967a464f0c4ae89a77c2279d9d1",
+      "webp": "247a91145c3efa696b68f13229966a25f2c92f8a4d6d00969763a23a8bb9f0ee",
+      "webpFile": "./assets/memorial-webp/galaxy_whale.webp",
+      "codecPairPSNR": 34.0022386027736,
+      "changeFromAVIF": {
+        "meanY": 0.03325330352778875,
+        "psnr": 33.4456844269796,
+        "luma": 33.82147842475584,
+        "color": 43.08024756558068,
+        "gradient": 31.261531127127004,
+        "edges": 24.81153907496988
+      },
+      "changeFromWebP": {
+        "meanY": -0.10639513969431247,
+        "psnr": 34.057869155559544,
+        "luma": 35.2822436583898,
+        "color": 39.66394619678867,
+        "gradient": 32.378421972238456,
+        "edges": 26.026306207568993
+      },
+      "sha256": "2536d3db3ce8068b783c40fde696205bddca44199a51b967bb27393649f2afb8"
+    },
+    {
+      "id": "doom",
+      "avif": "eaa2c2c0cd8bf0e0614d661299f6d5edec43c05526431f3d91bdda7037155e55",
+      "webp": "995906b5a9c88dad17c52cc5f7bd785875289938a5c47eab3c254b6752a2bac5",
+      "webpFile": "./assets/memorial-webp/doom.webp",
+      "codecPairPSNR": 35.698519015712506,
+      "changeFromAVIF": {
+        "meanY": -0.047125484466517036,
+        "psnr": 34.8785584761641,
+        "luma": 35.05325932801765,
+        "color": 48.00552462466274,
+        "gradient": 32.910864156536014,
+        "edges": 25.752470574169102
+      },
+      "changeFromWebP": {
+        "meanY": -0.05640636253351226,
+        "psnr": 36.47493002310906,
+        "luma": 37.23037644767152,
+        "color": 44.188296876358294,
+        "gradient": 34.72628555630881,
+        "edges": 27.868359832623902
+      },
+      "sha256": "b6846d32018597d1826ee442891ae0ee4a0f0e8bcb19db2dd88b1f8fa8eb9893"
+    },
+    {
+      "id": "cinderella",
+      "avif": "a75efd967ed5cf4da0fc1f875bdfac280e26ebf00102350bbb3db7855e3d7649",
+      "webp": "c22a63016e64196da000e33cf46e8c92a1a85608dccbb90bcda02105c27b7d70",
+      "webpFile": "./assets/memorial-webp/cinderella.webp",
+      "codecPairPSNR": 36.55067507117255,
+      "changeFromAVIF": {
+        "meanY": -0.03721917343142305,
+        "psnr": 35.44946493485082,
+        "luma": 35.686606503838746,
+        "color": 46.298924538326276,
+        "gradient": 33.15275138577537,
+        "edges": 25.695596962257014
+      },
+      "changeFromWebP": {
+        "meanY": -0.16014261054977,
+        "psnr": 36.395111863438146,
+        "luma": 37.139895386352194,
+        "color": 43.40312069798307,
+        "gradient": 34.28511865626598,
+        "edges": 27.12461388572363
+      },
+      "sha256": "b0ffd2a2fa5be9a03c09715938a5617adb16787243d461fcef334816598d4de7"
+    },
+    {
+      "id": "harmonious",
+      "avif": "034355d2f6b300eb9b6a381a1a147a766a7e278eec784144be63ddaf99087570",
+      "webp": "2b44a4b65e1b180e22da6330fd43e249ef29cd491ef571fc7938b487aa6859a5",
+      "webpFile": "./assets/memorial-webp/harmonious.webp",
+      "codecPairPSNR": 35.04665533947034,
+      "changeFromAVIF": {
+        "meanY": 0.006633719126388732,
+        "psnr": 34.47955539900513,
+        "luma": 34.89832261298885,
+        "color": 44.030739368104676,
+        "gradient": 32.37694969582324,
+        "edges": 25.079214728081347
+      },
+      "changeFromWebP": {
+        "meanY": -0.156770950317251,
+        "psnr": 35.54477058200039,
+        "luma": 36.61610398052999,
+        "color": 41.69273296858991,
+        "gradient": 33.73694069689285,
+        "edges": 26.57185899790242
+      },
+      "sha256": "4f2b5f37653165d871565db0bdf9fd0be7577e36eb279f52b7eaacbfb65cc334"
+    },
+    {
+      "id": "frost_witch",
+      "avif": "81beb61c359894092ad2731e2919886c240c5573537c0612287c50430a681f8b",
+      "webp": "be82b01f1e5cd48cfe34e92fe603d468fb5393be9d2fede5139295ced86afa8b",
+      "webpFile": "./assets/memorial-webp/frost_witch.webp",
+      "codecPairPSNR": 34.75203316585881,
+      "changeFromAVIF": {
+        "meanY": -0.059081369399998834,
+        "psnr": 35.329028410671,
+        "luma": 35.6203338187934,
+        "color": 45.398767826619235,
+        "gradient": 33.43651488639801,
+        "edges": 26.86149681883157
+      },
+      "changeFromWebP": {
+        "meanY": -0.09727525838208019,
+        "psnr": 36.1850201278265,
+        "luma": 37.42206854208186,
+        "color": 41.627740257686284,
+        "gradient": 34.754969958661206,
+        "edges": 28.48522021787246
+      },
+      "sha256": "6c29925c3b6e8c2507da0b217d807c27073b97abc9f485c053ea3861947cc335"
+    },
+    {
+      "id": "ash",
+      "avif": "19203d6f7791c47cd3179066d71b9c2147c4454ff3eca0533252808f3ea8e8a4",
+      "webp": "fc1181154c5636e926e5d477c0c92573389fb30be9cd34aa5a98386859f78d14",
+      "webpFile": "./assets/memorial-webp/ash.webp",
+      "codecPairPSNR": 35.06118779828676,
+      "changeFromAVIF": {
+        "meanY": -0.05690485954281455,
+        "psnr": 35.1023434927605,
+        "luma": 35.43326784165687,
+        "color": 45.908812161497025,
+        "gradient": 33.08156378112629,
+        "edges": 26.249844049907303
+      },
+      "changeFromWebP": {
+        "meanY": -0.07888375218696382,
+        "psnr": 35.912954541912185,
+        "luma": 36.88734615430762,
+        "color": 42.61599223186697,
+        "gradient": 34.19003410545205,
+        "edges": 27.74932171522281
+      },
+      "sha256": "d12ac0538fc3b2bf38f722ecccf5fc81c5850a7d8daeb473f9ce816a29ac3ab3"
+    }
+  ],
+  "repacked": [
+    {
+      "key": "bright-lobby",
+      "mode": "PNG, lossless RGB WebP",
+      "source": "defense/docs/art/bright-lobby-20261025/lobby-calm.png",
+      "originalSHA256": "2534119d63ad447d9abe85fe7924c77973ceeeae7b1ff3eb9b22b8bae765c501",
+      "webInput": "ec635978195ca7d23a03eb933f4e9986ecdbc3c2170581522c59e6079b201333",
+      "check": {
+        "meanY": -0.1254953479766817,
+        "psnr": 43.21120771853293,
+        "luma": 46.69642062653417,
+        "color": 45.54510114596422,
+        "gradient": 44.90853472970612,
+        "edges": 37.54881837470772
+      },
+      "comparison": "RGB after reduction to web authoring dimensions",
+      "exact": true,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "494f443dc337b25309f33690afd19ada8e8fbc5be2cdfa40a8a95c3aad211b3c"
+    },
+    {
+      "key": "event-oath",
+      "mode": "PNG, lossless RGB WebP",
+      "source": "defense/docs/art/event-key-visuals/exec-8ca4b6d8-96d6-48b1-aacd-0aaac28be766.png",
+      "originalSHA256": "26e7533b2c280e35f55e6084282c72066b6c1beb13ed89ad0dd70c4427802bf9",
+      "webInput": "6eda51fef76df4bf73520a147dfe7805b1280bfe124e92a4e3c6ab995e8feb5f",
+      "check": {
+        "meanY": -0.031441503826527835,
+        "psnr": 40.387430228444465,
+        "luma": 47.23205573398033,
+        "color": 41.35180316460168,
+        "gradient": 44.58651932135402,
+        "edges": 33.70317227884499
+      },
+      "comparison": "RGB after reduction to web authoring dimensions",
+      "exact": true,
+      "width": 1983,
+      "height": 793,
+      "sha256": "6dbb229982d9eff8c8044b80c15f0776fa19ec32c78565a2f1dda6b1ec451816"
+    },
+    {
+      "key": "event-twin",
+      "mode": "PNG, lossless RGB WebP",
+      "source": "defense/docs/art/event-key-visuals/exec-39b0ec9c-6cad-473a-90a1-b8d8c173e732.png",
+      "originalSHA256": "a49ab01bb86cc5a2651728d2306c6c6a64c7724b5b18ae769e04eccb28a73e4a",
+      "webInput": "a96ede20d7bf57675204b7e9382cb4d781e3d210b89a3318d53b27d33044c349",
+      "check": {
+        "meanY": -0.028908315051013482,
+        "psnr": 40.869702415391416,
+        "luma": 47.435217150191455,
+        "color": 41.869272720312665,
+        "gradient": 44.829115425193116,
+        "edges": 34.34851896730786
+      },
+      "comparison": "RGB after reduction to web authoring dimensions",
+      "exact": true,
+      "width": 1983,
+      "height": 793,
+      "sha256": "648199eac186639cea5d7935fdebb94ff774af6e6991a979e9387a5820f1c432"
+    },
+    {
+      "key": "gold-breath",
+      "mode": "PNG without q95 final encoding. Original 20px gutters, lossless RGBA WebP",
+      "source": "defense/docs/art/gold-dragon-20261029/vfx/generation.png",
+      "originalSHA256": "aafc70725c4e8e45995cd99ea0a2a9c6d6ecb922a1c9ee8f0e8a802059e6c45d",
+      "webInput": "aeb0480954dd19eb2ad8770f7472a92763a389526613dde0ef8d99574ebccb3a",
+      "reencodeVerified": true,
+      "alphaMismatch": 0,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "27e115a3e001489607126e61188f696740ed405e5c86d16abb7c07cb73b93047"
+    },
+    {
+      "key": "ur-kit",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP",
+      "source": "defense/docs/art/ur-vfx-20261106/kit-pack.json",
+      "originalSHA256": "79faef4bed1764f4b38c4784f092c367c7e43f2eae5806d16e575c78dbb6206f",
+      "webInput": "d76b194810f8692d3efb4305dd44927dd5e4e40e9d1854c232f7abcab5a257dc",
+      "reencodeVerified": true,
+      "rgbaVerified": true,
+      "alphaMAEAt256pxCell": 6.510099221226074,
+      "width": 1536,
+      "height": 1152,
+      "sha256": "84594658c2a51ea8447275bed6c83fedfea6a5703cc97c7dedabe279e89f86bb"
+    },
+    {
+      "key": "ur-sweets",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP",
+      "source": "defense/docs/art/ur-vfx-20261106/sweets-pack.json",
+      "originalSHA256": "c54c0e68fb69eff5c4ca320f5f2890f08e707cab62be2e65ffbf3d7535687f39",
+      "webInput": "33b666514a79a2b5f05fae39ee408455548e07c199b87bbbf084cbf5937d221d",
+      "reencodeVerified": true,
+      "rgbaVerified": true,
+      "alphaMAEAt256pxCell": 2.1160396621373487,
+      "width": 1536,
+      "height": 1152,
+      "sha256": "4f53afe19deeb01211ca15d9bc59f4a9d7702f4cc91f75bc46c4511bfaeaa153"
+    },
+    {
+      "key": "ur-kit2",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP",
+      "source": "defense/docs/art/ur-vfx2-20261106/kit2-pack.json",
+      "originalSHA256": "efcc077d867e03c78509c5755fe81e3b9cb467bbeb6e2e1d4a1bd2b43a3d266c",
+      "webInput": "ceac0d26e0bf72ec125931e5bb430211dd0e147c38bab30589d213d411f29d99",
+      "reencodeVerified": true,
+      "rgbaVerified": true,
+      "alphaMAEAt256pxCell": 7.66188780269167,
+      "width": 1536,
+      "height": 1536,
+      "sha256": "1c886142e0eacffabc2ca33b818265cf097c2801e063f452f16b096d00f0e21e"
+    },
+    {
+      "key": "ur-kit3",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP",
+      "source": "defense/docs/art/ur-vfx3-20261106/kit3-pack.json",
+      "originalSHA256": "fa440928661645f221b779c166e0543d2a0727828b5a57f58db6a70216ade84d",
+      "webInput": "f5bdac60b078817194b27c68ec4974491b77d222bf256bd447548d5ddd5f6248",
+      "reencodeVerified": true,
+      "rgbaVerified": true,
+      "alphaMAEAt256pxCell": 5.343355212875961,
+      "width": 1536,
+      "height": 1536,
+      "sha256": "b43c3bbd48bac296936379053f2d35e220beb2fde7ca2f3e10a87493739dbe7f"
+    },
+    {
+      "key": "orbit-sea",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP",
+      "source": "defense/docs/art/pass18-fx-20261026/gpt-orbit-sea.png",
+      "originalSHA256": "c46e4b6a3b2863c4532fbb251c07a8f28ee32f4bd1de9d1607a36f84cb0f00e9",
+      "webInput": "65cb6d00cbc12bb87fad44e050c11d0055b94302402f0dbfaf31c518646aed3a",
+      "reencodeVerified": true,
+      "rgbaVerified": true,
+      "alphaMAEAt256pxCell": 1.8824695027555887,
+      "width": 1024,
+      "height": 512,
+      "sha256": "9a21f5ad0b8ef2fef4b267b24ded55faba5b2c9b15cd96175fe7f66830cdb78a"
+    },
+    {
+      "key": "luna-blade",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP",
+      "source": "defense/docs/art/pass20-fx-20261028/gpt-luna.png",
+      "originalSHA256": "238922afbe334abc2c2a8bb7936576e7390fb29fb6e76c9a41bb3ea321f89eb9",
+      "webInput": "275823077c9eb318a0a47ea63322cc2d6518f7193a359afd5e9c4c2991721f77",
+      "reencodeVerified": true,
+      "rgbaVerified": true,
+      "alphaMAEAt256pxCell": 2.308611487293874,
+      "width": 1536,
+      "height": 512,
+      "sha256": "1a8e9d4a88e503dfcc63ac1f1dead20940b2a1eea941321a2ed5ecec84e5e077"
+    },
+    {
+      "key": "zeke-spin",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP",
+      "source": "defense/docs/art/pass18-fx-20261026/gpt-zeke-spin.png",
+      "originalSHA256": "23eb3ef8b897fd184a11de4aa4582a284b98fa0c0b76eb138c214c0f590c9746",
+      "webInput": "34dc0802b014e056f18cd8a3dc8ef28f4e4a098bf8c8ba52c7d726c598eb5b9a",
+      "reencodeVerified": true,
+      "rgbaVerified": true,
+      "alphaMAEAt256pxCell": 1.4470722456908514,
+      "width": 1536,
+      "height": 512,
+      "sha256": "3d7cf99c33586adf35ffa0c917907565c76696862096227186e1a2fd3fc1b792"
+    },
+    {
+      "key": "effects-eclose",
+      "mode": "Source cells packed at higher native density, lossless RGBA WebP",
+      "source": "defense/docs/art/pass18-fx-20261026/gpt-eclose.png",
+      "originalSHA256": "544958d561b1b40b9107062d43e7381d71acd58aa30d5043fd736ac42147ee22",
+      "webInput": "a174760aae47ee1c33fc6262f86f590647afae70e88b73fbbcd150f8e83d8f61",
+      "reencodeVerified": true,
+      "rgbaVerified": true,
+      "alphaMAEAt256pxCell": 2.6678450004978878,
+      "width": 1024,
+      "height": 1024,
+      "sha256": "5d76028642f1beda8746c10de3b966f2a19df1ee5a6bb1862024f2d4250e2646"
+    }
+  ],
+  "local": {
+    "fileSha256": "aee6c07c21b7f1da105463c188636debe93e4a030a4ad46a075d01ff29cafa8b",
+    "trained": [
+      "gold_dragon",
+      "miracle_larva",
+      "toffee_apple",
+      "underdog",
+      "joker",
+      "sunflower",
+      "cure_master"
+    ],
+    "hold": [
+      "demon_king",
+      "antropy",
+      "behemoth",
+      "venom"
+    ],
+    "prior": {
+      "star_boy": "c380b6ad290d9b4ae67ae1b1226617420fb1c9d712fed7f2cc28de0765b2097d",
+      "snow_rabbit": "54865e3e7fc307d737840e46659e024189ea628933771b59fcdd594b32112bb3",
+      "silver_rabbit": "408a8d62e2b334d5b9c8b58b5c8d21ccfe6467551fbd3e5e25de6ae32b001a88",
+      "night_rabbit": "0a0d9179c6a188f44b0370ce5d6a6c29e632f841dfa69c514fb976f3274c078c",
+      "siren": "bf6553578a0e87685512e887e6e245a0603731974554bb99df912e6506f73489",
+      "mushroom_king": "9b1786903c3aab6e978d1031f1b22e1cc36bfeb9bacccc16e2ac01b4a436a202",
+      "great_detective": "e9d773fc3f3abe5d0468bdf09e40ff141b85dbce6459d299545a4fd0d2f618b4",
+      "guardian": "fbb26413a919709a1213a858ce44c924d665b5419fd65e02f7e8bae6c279a5d6",
+      "avalanche_maid": "21c09f853b2fa9c6ac38b2a0f023921222f369bd5a34dc6e6474297e8c413e41",
+      "santa": "c257f0437d3b05ee23dfd426b7e0e1effd9349757b1a32444c07bd0edebbd953",
+      "red_dragon": "717ebf79d77df2c010269c4dfe4e8a2ef19844bca888c970fca10332b6535955",
+      "aurora": "1e77c472c6f40b16a9296cde8c0b9677c70a101b4444e8e2d35e68989bd127a4",
+      "storm_sage": "5149594b45874966973de92447ca111a6abf743c2b123caba26d25bc7c309315",
+      "flame_sage": "43e178b42538de4be75e11b2a51b8d58adf99a12a4c3b69a38a7b8261f09c303",
+      "lightning_sage": "99a7ff85756f26859db4cebf75abec57f97ba6f238db93a833a3841d0daa8ed1",
+      "time_magician": "5052c94473e9e82c543adfe9596ed812ceddee29c79340ff720498ddae0d2a60",
+      "ancient_dragon": "24870d5416c5c88fc728a940a738dcb9d59d40e847d6e6309eef8b841d4fb02c",
+      "phantom": "2d1afd12472990926fa10fcad4d39e7888db31cd9e0d4d066e4eb94f2c554f91",
+      "zeke": "3b87889597fe87b6cb9a84d773cf2b5ed1838534d040883b1d4697ead6e886be",
+      "luna": "1dc546737e956432188d96d3836f2199530819710ee57780d1ef3f1337a54a39",
+      "jasmine": "3a6d262af12fe36c24b67fb26ee912f2636554fe0552f06216b9f5fc4b62bdc1",
+      "queen": "6449a39176d32afb453a5f4a5ef66da6b95c14aad8e5b2b6d15ea8b79478d0c9",
+      "rumi": "3dc21465612fa0cf73b66d146a4e9e52391a73e0909c6e630eaafe20621f2240",
+      "cherry_prince": "aef7164edfac7de9e32b59386d16e319605b57d22a5902e170842ba498accf3c",
+      "time_ruler": "402be17086be3dd7fe19e6253e91b521dac44d2dfc952efe629228273a5f2b88",
+      "galaxy_whale": "1ad739e9dc4c23c0377591facb539c7e138e67c74849e1bb91ff1d0ee86fca16",
+      "doom": "ef6f11361417ae864ead1d2a047667a202b977b5e032cc06d09b524dba51a57c",
+      "cinderella": "d207007e420c17eccb2d158ac09e6d67099a3acaf575a6a1a3be2f080cf2e928",
+      "harmonious": "7661e45efa5a877af625f6222a9ebed9170b8c3c10fbb1a344befdffefae4bd6",
+      "frost_witch": "948e6cf278d2e5800f3736cf3a46b9e88f70ede73049a74152247c0ae4dcb99b",
+      "ash": "1aa5de0a0b2409ef9a02ff90ea267f328bd38b36fc54bd3fd4d9c1c1a08ae9d2"
+    },
+    "heldOut": {
+      "demon_king": {
+        "avif": {
+          "meanY": -0.03191158294680794,
+          "psnr": 33.21392621058331,
+          "luma": 33.880752896321155,
+          "color": 40.559231881182626,
+          "gradient": 31.47831311984721,
+          "edges": 23.105924699571165
+        },
+        "webp": {
+          "meanY": 0.09420572598765614,
+          "psnr": 33.96193228021276,
+          "luma": 35.14806069544183,
+          "color": 39.477596285820795,
+          "gradient": 32.41156925171655,
+          "edges": 24.44790531394755
+        },
+        "fir": {
+          "meanY": -0.01826986567180366,
+          "psnr": 36.59786711141275,
+          "luma": 37.713701459393405,
+          "color": 42.44273377968612,
+          "gradient": 35.131607615952085,
+          "edges": 27.152662677048795
+        },
+        "candidate": {
+          "meanY": -0.018352188110356795,
+          "psnr": 39.037578814847784,
+          "luma": 40.80726926834157,
+          "color": 43.245392623064554,
+          "gradient": 38.80211466279932,
+          "edges": 29.658728776686765
+        }
+      },
+      "antropy": {
+        "avif": {
+          "meanY": -0.07165921656299097,
+          "psnr": 35.38300253071182,
+          "luma": 35.877859993356665,
+          "color": 43.16576943845825,
+          "gradient": 33.635997590531225,
+          "edges": 25.07185352765804
+        },
+        "webp": {
+          "meanY": 0.05695443662003904,
+          "psnr": 35.907692344937104,
+          "luma": 36.85193064088586,
+          "color": 41.958734173043425,
+          "gradient": 34.39921555557441,
+          "edges": 26.04033695687226
+        },
+        "fir": {
+          "meanY": -0.059928436279381735,
+          "psnr": 38.067753015380106,
+          "luma": 38.86295220295195,
+          "color": 44.63647605934356,
+          "gradient": 36.560370910529294,
+          "edges": 28.556247487791502
+        },
+        "candidate": {
+          "meanY": -0.07313429069523733,
+          "psnr": 39.98056672998526,
+          "luma": 41.16516514506579,
+          "color": 45.091225762335476,
+          "gradient": 39.2366533828016,
+          "edges": 30.689492445097947
+        }
+      },
+      "behemoth": {
+        "avif": {
+          "meanY": -0.007182020187390354,
+          "psnr": 32.98552672612051,
+          "luma": 33.364360500053074,
+          "color": 41.53382649845799,
+          "gradient": 30.70814462489741,
+          "edges": 23.62694224011625
+        },
+        "webp": {
+          "meanY": 0.070995545705104,
+          "psnr": 33.62118337988176,
+          "luma": 34.44455581563939,
+          "color": 39.955480085800595,
+          "gradient": 31.516412545580877,
+          "edges": 24.67727847353284
+        },
+        "fir": {
+          "meanY": -0.019668464660643745,
+          "psnr": 35.79121686877582,
+          "luma": 36.4080038992273,
+          "color": 43.19220352300854,
+          "gradient": 33.585713173351614,
+          "edges": 26.89916368259123
+        },
+        "candidate": {
+          "meanY": -0.04610785357150788,
+          "psnr": 38.04978165455324,
+          "luma": 39.00521022941378,
+          "color": 43.825247783331385,
+          "gradient": 36.43741143906717,
+          "edges": 29.22337132063729
+        }
+      },
+      "venom": {
+        "avif": {
+          "meanY": 0.06191869417830397,
+          "psnr": 30.252645444144008,
+          "luma": 30.539697084557304,
+          "color": 38.68635202157162,
+          "gradient": 27.922161086067597,
+          "edges": 22.57408023069905
+        },
+        "webp": {
+          "meanY": 0.07604717127478992,
+          "psnr": 30.353513098416673,
+          "luma": 31.255624915291754,
+          "color": 36.298557358908745,
+          "gradient": 28.524347423872797,
+          "edges": 23.17928192803667
+        },
+        "fir": {
+          "meanY": 0.0385722465515409,
+          "psnr": 32.71173527716839,
+          "luma": 33.35413282823885,
+          "color": 39.8181293486378,
+          "gradient": 30.663465463721952,
+          "edges": 25.488939311612437
+        },
+        "candidate": {
+          "meanY": 0.028502211888666168,
+          "psnr": 34.569068584851856,
+          "luma": 35.58612260220845,
+          "color": 40.05869398127656,
+          "gradient": 33.156863555320896,
+          "edges": 27.310179630302326
+        }
+      }
+    },
+    "steps": 17400,
+    "parameters": 39971,
+    "linearChroma": 0.45,
+    "chroma": 0.55
+  }
+}

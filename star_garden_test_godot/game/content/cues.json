@@ -1,0 +1,1011 @@
+{
+  "touch": {
+    "gain": -14,
+    "group": "interface",
+    "gap": 37,
+    "detune": 0.031,
+    "priority": 3
+  },
+  "select": {
+    "gain": -13,
+    "group": "interface",
+    "gap": 44,
+    "detune": 0.027,
+    "priority": 3
+  },
+  "dismiss": {
+    "gain": -15,
+    "group": "interface",
+    "gap": 45,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "tap": {
+    "gain": -13,
+    "group": "interface",
+    "gap": 52,
+    "detune": 0.061,
+    "priority": 3
+  },
+  "deny": {
+    "gain": -12,
+    "group": "interface",
+    "gap": 230,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "nav": {
+    "gain": -14,
+    "group": "interface",
+    "gap": 76,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "confirm": {
+    "gain": -12,
+    "group": "interface",
+    "gap": 160,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "map": {
+    "gain": -14,
+    "group": "interface",
+    "gap": 45,
+    "detune": 0.03,
+    "priority": 3
+  },
+  "hint": {
+    "gain": -14,
+    "group": "interface",
+    "gap": 250,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "page": {
+    "gain": -15,
+    "group": "interface",
+    "gap": 45,
+    "detune": 0.065,
+    "priority": 3
+  },
+  "card": {
+    "gain": -15,
+    "group": "interface",
+    "gap": 34,
+    "detune": 0.07,
+    "priority": 3
+  },
+  "foil": {
+    "gain": -13,
+    "group": "interface",
+    "gap": 41,
+    "detune": 0.043,
+    "priority": 3
+  },
+  "choose": {
+    "gain": -10,
+    "group": "interface",
+    "gap": 159,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "equip": {
+    "gain": -11,
+    "group": "interface",
+    "gap": 90,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "notice": {
+    "gain": -10,
+    "group": "interface",
+    "gap": 200,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "water": {
+    "gain": -13,
+    "group": "interface",
+    "gap": 100,
+    "detune": 0.07,
+    "priority": 3
+  },
+  "flower": {
+    "gain": -10,
+    "group": "interface",
+    "gap": 240,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "greet": {
+    "gain": -12,
+    "group": "interface",
+    "gap": 195,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "bond_up": {
+    "gain": -10,
+    "group": "interface",
+    "gap": 320,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "collect": {
+    "gain": -13,
+    "group": "interface",
+    "gap": 72,
+    "detune": 0.038,
+    "priority": 3
+  },
+  "star": {
+    "gain": -13,
+    "group": "interface",
+    "gap": 81,
+    "detune": 0.031,
+    "priority": 3
+  },
+  "reward": {
+    "gain": -12,
+    "group": "interface",
+    "gap": 170,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "harvest": {
+    "gain": -10,
+    "group": "interface",
+    "gap": 243,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "enhance": {
+    "gain": -11,
+    "group": "interface",
+    "gap": 172,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "travel": {
+    "gain": -11,
+    "group": "interface",
+    "gap": 260,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "dawn": {
+    "gain": -9,
+    "group": "hero",
+    "gap": 690,
+    "detune": 0.0,
+    "priority": 7
+  },
+  "meteor": {
+    "gain": -10,
+    "group": "hero",
+    "gap": 300,
+    "detune": 0.0,
+    "priority": 5
+  },
+  "gate": {
+    "gain": -6,
+    "group": "hero",
+    "gap": 270,
+    "detune": 0.0,
+    "priority": 6
+  },
+  "rise": {
+    "gain": -13,
+    "group": "hero",
+    "gap": 280,
+    "detune": 0.0,
+    "priority": 4
+  },
+  "join_c": {
+    "gain": -10.0,
+    "group": "hero",
+    "gap": 165,
+    "detune": 0.0,
+    "priority": 6
+  },
+  "join_r": {
+    "gain": -8.54,
+    "group": "hero",
+    "gap": 165,
+    "detune": 0.0,
+    "priority": 7
+  },
+  "join_sr": {
+    "gain": -7.08,
+    "group": "hero",
+    "gap": 165,
+    "detune": 0.0,
+    "priority": 8
+  },
+  "join_ur": {
+    "gain": -5.62,
+    "group": "hero",
+    "gap": 165,
+    "detune": 0.0,
+    "priority": 9
+  },
+  "result": {
+    "gain": -11,
+    "group": "interface",
+    "gap": 150,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "lucky": {
+    "gain": -9,
+    "group": "interface",
+    "gap": 320,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "unit": {
+    "gain": -14,
+    "group": "interface",
+    "gap": 58,
+    "detune": 0.07,
+    "priority": 3
+  },
+  "lift": {
+    "gain": -17,
+    "group": "interface",
+    "gap": 47,
+    "detune": 0.019,
+    "priority": 3,
+    "alternates": [
+      "lift1",
+      "lift2"
+    ]
+  },
+  "move": {
+    "gain": -12.3,
+    "group": "interface",
+    "gap": 35,
+    "detune": 0.019,
+    "priority": 4,
+    "alternates": [
+      "move1",
+      "move2"
+    ]
+  },
+  "coin": {
+    "gain": -14,
+    "group": "interface",
+    "gap": 135,
+    "detune": 0.08,
+    "priority": 3
+  },
+  "summon": {
+    "gain": -12,
+    "group": "interface",
+    "gap": 88,
+    "detune": 0.018,
+    "priority": 4
+  },
+  "train": {
+    "gain": -13,
+    "group": "interface",
+    "gap": 95,
+    "detune": 0.014,
+    "priority": 3
+  },
+  "merge2": {
+    "gain": -11.02,
+    "group": "hero",
+    "gap": 52,
+    "detune": 0.01,
+    "priority": 5
+  },
+  "merge3": {
+    "gain": -10.030000000000001,
+    "group": "hero",
+    "gap": 52,
+    "detune": 0.01,
+    "priority": 5
+  },
+  "merge4": {
+    "gain": -9.04,
+    "group": "hero",
+    "gap": 52,
+    "detune": 0.01,
+    "priority": 5
+  },
+  "blessing": {
+    "gain": -10,
+    "group": "interface",
+    "gap": 163,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "clear": {
+    "gain": -13,
+    "group": "interface",
+    "gap": 590,
+    "detune": 0.0,
+    "priority": 3
+  },
+  "deploy": {
+    "gain": -10,
+    "group": "hero",
+    "gap": 510,
+    "detune": 0.0,
+    "priority": 6
+  },
+  "bell": {
+    "gain": -13,
+    "group": "hero",
+    "gap": 169,
+    "detune": 0.0,
+    "priority": 4
+  },
+  "hit0": {
+    "gain": -19,
+    "group": "strikes",
+    "gap": 75,
+    "detune": 0.145,
+    "priority": 1
+  },
+  "weight0": {
+    "gain": -17,
+    "group": "strikes",
+    "gap": 95,
+    "detune": 0.084,
+    "priority": 2
+  },
+  "crit0": {
+    "gain": -16,
+    "group": "strikes",
+    "gap": 120,
+    "detune": 0.057,
+    "priority": 2
+  },
+  "hit1": {
+    "gain": -19,
+    "group": "strikes",
+    "gap": 75,
+    "detune": 0.145,
+    "priority": 1
+  },
+  "weight1": {
+    "gain": -17,
+    "group": "strikes",
+    "gap": 95,
+    "detune": 0.084,
+    "priority": 2
+  },
+  "crit1": {
+    "gain": -16,
+    "group": "strikes",
+    "gap": 120,
+    "detune": 0.057,
+    "priority": 2
+  },
+  "hit2": {
+    "gain": -19,
+    "group": "strikes",
+    "gap": 75,
+    "detune": 0.145,
+    "priority": 1
+  },
+  "weight2": {
+    "gain": -17,
+    "group": "strikes",
+    "gap": 95,
+    "detune": 0.084,
+    "priority": 2
+  },
+  "crit2": {
+    "gain": -16,
+    "group": "strikes",
+    "gap": 120,
+    "detune": 0.057,
+    "priority": 2
+  },
+  "hit3": {
+    "gain": -19,
+    "group": "strikes",
+    "gap": 75,
+    "detune": 0.145,
+    "priority": 1
+  },
+  "weight3": {
+    "gain": -17,
+    "group": "strikes",
+    "gap": 95,
+    "detune": 0.084,
+    "priority": 2
+  },
+  "crit3": {
+    "gain": -16,
+    "group": "strikes",
+    "gap": 120,
+    "detune": 0.057,
+    "priority": 2
+  },
+  "kill": {
+    "gain": -18,
+    "group": "strikes",
+    "gap": 143,
+    "detune": 0.089,
+    "priority": 2,
+    "alternates": [
+      "kill1",
+      "kill2"
+    ]
+  },
+  "kill1": {
+    "gain": -18,
+    "group": "strikes",
+    "gap": 143,
+    "detune": 0.089,
+    "priority": 2
+  },
+  "kill2": {
+    "gain": -18,
+    "group": "strikes",
+    "gap": 143,
+    "detune": 0.089,
+    "priority": 2
+  },
+  "vanish": {
+    "gain": -9,
+    "group": "hero",
+    "gap": 340,
+    "detune": 0.0,
+    "priority": 6
+  },
+  "cut": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 65,
+    "detune": 0.114,
+    "priority": 1,
+    "alternates": [
+      "cut1",
+      "cut2"
+    ]
+  },
+  "cut1": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 65,
+    "detune": 0.114,
+    "priority": 1
+  },
+  "cut2": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 65,
+    "detune": 0.114,
+    "priority": 1
+  },
+  "bolt": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 78,
+    "detune": 0.16,
+    "priority": 1,
+    "alternates": [
+      "bolt1",
+      "bolt2"
+    ]
+  },
+  "bolt1": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 78,
+    "detune": 0.16,
+    "priority": 1
+  },
+  "bolt2": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 78,
+    "detune": 0.16,
+    "priority": 1
+  },
+  "petal": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 78,
+    "detune": 0.16,
+    "priority": 1,
+    "alternates": [
+      "petal1",
+      "petal2"
+    ]
+  },
+  "petal1": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 78,
+    "detune": 0.16,
+    "priority": 1
+  },
+  "petal2": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 78,
+    "detune": 0.16,
+    "priority": 1
+  },
+  "dust": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 77,
+    "detune": 0.119,
+    "priority": 1,
+    "alternates": [
+      "dust1",
+      "dust2"
+    ]
+  },
+  "dust1": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 77,
+    "detune": 0.119,
+    "priority": 1
+  },
+  "dust2": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 77,
+    "detune": 0.119,
+    "priority": 1
+  },
+  "comet": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 77,
+    "detune": 0.119,
+    "priority": 1,
+    "alternates": [
+      "comet1",
+      "comet2"
+    ]
+  },
+  "comet1": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 77,
+    "detune": 0.119,
+    "priority": 1
+  },
+  "comet2": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 77,
+    "detune": 0.119,
+    "priority": 1
+  },
+  "pin": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 68,
+    "detune": 0.129,
+    "priority": 1,
+    "alternates": [
+      "pin1",
+      "pin2"
+    ]
+  },
+  "pin1": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 68,
+    "detune": 0.129,
+    "priority": 1
+  },
+  "pin2": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 68,
+    "detune": 0.129,
+    "priority": 1
+  },
+  "ash": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 88,
+    "detune": 0.12,
+    "priority": 1,
+    "alternates": [
+      "ash1",
+      "ash2"
+    ]
+  },
+  "ash1": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 88,
+    "detune": 0.12,
+    "priority": 1
+  },
+  "ash2": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 88,
+    "detune": 0.12,
+    "priority": 1
+  },
+  "ember": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 88,
+    "detune": 0.12,
+    "priority": 1,
+    "alternates": [
+      "ember1",
+      "ember2"
+    ]
+  },
+  "ember1": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 88,
+    "detune": 0.12,
+    "priority": 1
+  },
+  "ember2": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 88,
+    "detune": 0.12,
+    "priority": 1
+  },
+  "drop": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 78,
+    "detune": 0.125,
+    "priority": 1,
+    "alternates": [
+      "drop1",
+      "drop2"
+    ]
+  },
+  "drop1": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 78,
+    "detune": 0.125,
+    "priority": 1
+  },
+  "drop2": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 78,
+    "detune": 0.125,
+    "priority": 1
+  },
+  "rime": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 78,
+    "detune": 0.125,
+    "priority": 1,
+    "alternates": [
+      "rime1",
+      "rime2"
+    ]
+  },
+  "rime1": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 78,
+    "detune": 0.125,
+    "priority": 1
+  },
+  "rime2": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 78,
+    "detune": 0.125,
+    "priority": 1
+  },
+  "twig": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 81,
+    "detune": 0.124,
+    "priority": 1,
+    "alternates": [
+      "twig1",
+      "twig2"
+    ]
+  },
+  "twig1": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 81,
+    "detune": 0.124,
+    "priority": 1
+  },
+  "twig2": {
+    "gain": -21,
+    "group": "shots",
+    "gap": 81,
+    "detune": 0.124,
+    "priority": 1
+  },
+  "electric": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 76,
+    "detune": 0.147,
+    "priority": 1,
+    "alternates": [
+      "electric1",
+      "electric2"
+    ]
+  },
+  "electric1": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 76,
+    "detune": 0.147,
+    "priority": 1
+  },
+  "electric2": {
+    "gain": -22,
+    "group": "shots",
+    "gap": 76,
+    "detune": 0.147,
+    "priority": 1
+  },
+  "leak": {
+    "gain": -8,
+    "group": "danger",
+    "gap": 181,
+    "detune": 0.023,
+    "priority": 7
+  },
+  "warning": {
+    "gain": -9,
+    "group": "danger",
+    "gap": 570,
+    "detune": 0.0,
+    "priority": 8
+  },
+  "boss": {
+    "gain": -6,
+    "group": "danger",
+    "gap": 720,
+    "detune": 0.0,
+    "priority": 9
+  },
+  "rising": {
+    "gain": -11,
+    "group": "hero",
+    "gap": 142,
+    "detune": 0.04,
+    "priority": 5
+  },
+  "glass": {
+    "gain": -8,
+    "group": "hero",
+    "gap": 126,
+    "detune": 0.016,
+    "priority": 6
+  },
+  "ice": {
+    "gain": -8,
+    "group": "hero",
+    "gap": 137,
+    "detune": 0.05,
+    "priority": 6
+  },
+  "knife": {
+    "gain": -8,
+    "group": "hero",
+    "gap": 112,
+    "detune": 0.051,
+    "priority": 6
+  },
+  "tide": {
+    "gain": -9,
+    "group": "hero",
+    "gap": 131,
+    "detune": 0.012,
+    "priority": 6
+  },
+  "thorn": {
+    "gain": -8,
+    "group": "hero",
+    "gap": 163,
+    "detune": 0.054,
+    "priority": 6
+  },
+  "stone": {
+    "gain": -6,
+    "group": "hero",
+    "gap": 169,
+    "detune": 0.055,
+    "priority": 7
+  },
+  "chime": {
+    "gain": -10,
+    "group": "hero",
+    "gap": 143,
+    "detune": 0.018,
+    "priority": 6
+  },
+  "flare": {
+    "gain": -6,
+    "group": "hero",
+    "gap": 131,
+    "detune": 0.045,
+    "priority": 7
+  },
+  "void": {
+    "gain": -7,
+    "group": "hero",
+    "gap": 181,
+    "detune": 0.022,
+    "priority": 7
+  },
+  "thunder": {
+    "gain": -6,
+    "group": "hero",
+    "gap": 155,
+    "detune": 0.064,
+    "priority": 7
+  },
+  "edge": {
+    "gain": -14,
+    "group": "hero",
+    "gap": 151,
+    "detune": 0.03,
+    "priority": 4
+  },
+  "clock": {
+    "gain": -14,
+    "group": "hero",
+    "gap": 159,
+    "detune": 0.03,
+    "priority": 4
+  },
+  "ward": {
+    "gain": -15,
+    "group": "hero",
+    "gap": 202,
+    "detune": 0.023,
+    "priority": 4
+  },
+  "curse": {
+    "gain": -13,
+    "group": "danger",
+    "gap": 271,
+    "detune": 0.04,
+    "priority": 6
+  },
+  "joker": {
+    "gain": -13,
+    "group": "hero",
+    "gap": 151,
+    "detune": 0.015,
+    "priority": 5
+  },
+  "magic": {
+    "gain": -14,
+    "group": "hero",
+    "gap": 198,
+    "detune": 0.016,
+    "priority": 4
+  },
+  "howl": {
+    "gain": -14,
+    "group": "hero",
+    "gap": 227,
+    "detune": 0.05,
+    "priority": 4
+  },
+  "bomb": {
+    "gain": -14,
+    "group": "hero",
+    "gap": 121,
+    "detune": 0.027,
+    "priority": 4
+  },
+  "victory": {
+    "gain": -6,
+    "group": "danger",
+    "gap": 700,
+    "detune": 0.0,
+    "priority": 9
+  },
+  "perfect": {
+    "gain": -9,
+    "group": "hero",
+    "gap": 640,
+    "detune": 0.0,
+    "priority": 7
+  },
+  "defeat": {
+    "gain": -8,
+    "group": "danger",
+    "gap": 540,
+    "detune": 0.0,
+    "priority": 9
+  },
+  "merge5": {
+    "gain": -9.1,
+    "group": "hero",
+    "gap": 120,
+    "detune": 0.0035,
+    "priority": 6
+  },
+  "merge6": {
+    "gain": -9.1,
+    "group": "hero",
+    "gap": 120,
+    "detune": 0.0035,
+    "priority": 6
+  },
+  "exchange": {
+    "gain": -13.3,
+    "group": "interface",
+    "gap": 42,
+    "detune": 0.019,
+    "priority": 4,
+    "alternates": [
+      "exchange1",
+      "exchange2"
+    ]
+  },
+  "lift1": {
+    "gain": -17,
+    "group": "interface",
+    "gap": 47,
+    "detune": 0.019,
+    "priority": 3
+  },
+  "move1": {
+    "gain": -12.3,
+    "group": "interface",
+    "gap": 35,
+    "detune": 0.019,
+    "priority": 4
+  },
+  "exchange1": {
+    "gain": -13.3,
+    "group": "interface",
+    "gap": 42,
+    "detune": 0.019,
+    "priority": 4
+  },
+  "lift2": {
+    "gain": -17,
+    "group": "interface",
+    "gap": 47,
+    "detune": 0.019,
+    "priority": 3
+  },
+  "move2": {
+    "gain": -12.3,
+    "group": "interface",
+    "gap": 35,
+    "detune": 0.019,
+    "priority": 4
+  },
+  "exchange2": {
+    "gain": -13.3,
+    "group": "interface",
+    "gap": 42,
+    "detune": 0.019,
+    "priority": 4
+  },
+  "star_chime": {
+    "gain": -13,
+    "group": "interface",
+    "gap": 145,
+    "detune": 0.002,
+    "priority": 5
+  }
+}

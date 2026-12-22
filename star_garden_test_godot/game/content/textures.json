@@ -1,0 +1,1305 @@
+{
+  "unit-gold_dragon": {
+    "file": "res://art/cast/gold_dragon.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-demon_king": {
+    "file": "res://art/cast/demon_king.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-miracle_larva": {
+    "file": "res://art/cast/miracle_larva.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-miracle_cocoon": {
+    "file": "res://art/cast/miracle_cocoon.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-miracle_wing": {
+    "file": "res://art/cast/miracle_wing.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-abyss_wing": {
+    "file": "res://art/cast/abyss_wing.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "gold-breath": {
+    "file": "res://art/vfx/gold-breath.webp",
+    "grid": [
+      3,
+      2
+    ]
+  },
+  "effects-companion-sweet": {
+    "file": "res://art/vfx/effects-companion-sweet.webp",
+    "grid": [
+      4,
+      2
+    ]
+  },
+  "effects-companion-twilight": {
+    "file": "res://art/vfx/effects-companion-twilight.webp",
+    "grid": [
+      4,
+      2
+    ]
+  },
+  "ultimates-extra-a": {
+    "file": "res://art/vfx/ultimates-extra-a.webp",
+    "grid": [
+      4,
+      2
+    ]
+  },
+  "ultimates-extra-b": {
+    "file": "res://art/vfx/ultimates-extra-b.webp",
+    "grid": [
+      3,
+      2
+    ]
+  },
+  "unit-zeke": {
+    "file": "res://art/cast/zeke.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-rumi": {
+    "file": "res://art/cast/rumi.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-luna": {
+    "file": "res://art/cast/luna.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-cinderella": {
+    "file": "res://art/cast/cinderella.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-snow_rabbit": {
+    "file": "res://art/cast/snow_rabbit.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-avalanche_maid": {
+    "file": "res://art/cast/avalanche_maid.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-night_rabbit": {
+    "file": "res://art/cast/night_rabbit.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-guardian": {
+    "file": "res://art/cast/guardian.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-storm_sage": {
+    "file": "res://art/cast/storm_sage.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-lightning_sage": {
+    "file": "res://art/cast/lightning_sage.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-red_dragon": {
+    "file": "res://art/cast/red_dragon.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-flame_sage": {
+    "file": "res://art/cast/flame_sage.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-mushroom_king": {
+    "file": "res://art/cast/mushroom_king.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-great_detective": {
+    "file": "res://art/cast/great_detective.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-siren": {
+    "file": "res://art/cast/siren.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-phantom": {
+    "file": "res://art/cast/phantom.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-queen": {
+    "file": "res://art/cast/queen.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-galaxy_whale": {
+    "file": "res://art/cast/galaxy_whale.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-silver_rabbit": {
+    "file": "res://art/cast/silver_rabbit.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-ancient_dragon": {
+    "file": "res://art/cast/ancient_dragon.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-time_ruler": {
+    "file": "res://art/cast/time_ruler.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-doom": {
+    "file": "res://art/cast/doom.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-santa": {
+    "file": "res://art/cast/santa.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-jasmine": {
+    "file": "res://art/cast/jasmine.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-star_boy": {
+    "file": "res://art/cast/star_boy.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-time_magician": {
+    "file": "res://art/cast/time_magician.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-cherry_prince": {
+    "file": "res://art/cast/cherry_prince.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-frost_witch": {
+    "file": "res://art/cast/frost_witch.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-harmonious": {
+    "file": "res://art/cast/harmonious.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-aurora": {
+    "file": "res://art/cast/aurora.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-behemoth": {
+    "file": "res://art/cast/behemoth.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-underdog": {
+    "file": "res://art/cast/underdog.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-toffee_apple": {
+    "file": "res://art/cast/toffee_apple.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-joker": {
+    "file": "res://art/cast/joker.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-sunflower": {
+    "file": "res://art/cast/sunflower.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-antropy": {
+    "file": "res://art/cast/antropy.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-cure_master": {
+    "file": "res://art/cast/cure_master.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-ash": {
+    "file": "res://art/cast/ash.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "unit-venom": {
+    "file": "res://art/cast/venom.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "garden": {
+    "file": "res://art/world/garden.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "summon-altar": {
+    "file": "res://art/world/summon-altar.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "event-oath": {
+    "file": "res://art/world/event-oath.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "event-twin": {
+    "file": "res://art/world/event-twin.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "greenhouse": {
+    "file": "res://art/world/greenhouse.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "greenhouse-beds": {
+    "file": "res://art/world/greenhouse-beds.webp",
+    "grid": [
+      4,
+      3
+    ]
+  },
+  "greenhouse-dawn": {
+    "file": "res://art/world/greenhouse-dawn.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "greenhouse-beds-dawn": {
+    "file": "res://art/world/greenhouse-beds-dawn.webp",
+    "grid": [
+      4,
+      3
+    ]
+  },
+  "gifts": {
+    "file": "res://art/items/gifts.webp",
+    "grid": [
+      3,
+      1
+    ]
+  },
+  "fx-emblems": {
+    "file": "res://art/vfx/fx-emblems.webp",
+    "grid": [
+      3,
+      1
+    ]
+  },
+  "bosses": {
+    "file": "res://art/items/bosses.webp",
+    "grid": [
+      3,
+      2
+    ]
+  },
+  "creatures": {
+    "file": "res://art/items/creatures.webp",
+    "span": 313.5,
+    "grid": [
+      4,
+      4
+    ]
+  },
+  "blessings": {
+    "file": "res://art/items/blessings.webp",
+    "grid": [
+      3,
+      2
+    ]
+  },
+  "effects": {
+    "file": "res://art/vfx/effects.webp",
+    "grid": [
+      7,
+      3
+    ]
+  },
+  "unit-trauma": {
+    "file": "res://art/cast/trauma.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "effects-expansion": {
+    "file": "res://art/vfx/effects-expansion.webp",
+    "grid": [
+      4,
+      3
+    ]
+  },
+  "finishers": {
+    "file": "res://art/vfx/finishers.webp",
+    "grid": [
+      4,
+      3
+    ]
+  },
+  "bosses-expansion": {
+    "file": "res://art/items/bosses-expansion.webp",
+    "grid": [
+      3,
+      1
+    ]
+  },
+  "realms-expansion": {
+    "file": "res://art/world/realms-expansion.webp",
+    "grid": [
+      3,
+      1
+    ]
+  },
+  "effects-trio": {
+    "file": "res://art/vfx/effects-trio.webp",
+    "grid": [
+      3,
+      2
+    ]
+  },
+  "effects-behemoth": {
+    "file": "res://art/vfx/effects-behemoth.webp",
+    "grid": [
+      3,
+      1
+    ]
+  },
+  "effects-applebomb": {
+    "file": "res://art/vfx/effects-applebomb.webp",
+    "grid": [
+      2,
+      1
+    ]
+  },
+  "effects-bigshow": {
+    "file": "res://art/vfx/effects-bigshow.webp",
+    "grid": [
+      2,
+      1
+    ]
+  },
+  "ultimates": {
+    "file": "res://art/vfx/ultimates.webp",
+    "grid": [
+      4,
+      4
+    ]
+  },
+  "ancient-cross": {
+    "file": "res://art/vfx/ancient-cross.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "zeke-cone": {
+    "file": "res://art/vfx/zeke-cone.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "zeke-spin": {
+    "file": "res://art/vfx/zeke-spin.webp",
+    "grid": [
+      3,
+      1
+    ]
+  },
+  "effects-demon-miracle": {
+    "file": "res://art/vfx/effects-demon-miracle.webp",
+    "grid": [
+      4,
+      2
+    ]
+  },
+  "effects-deathhand": {
+    "file": "res://art/vfx/effects-deathhand.webp",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "effects-eclose": {
+    "file": "res://art/vfx/effects-eclose.webp",
+    "grid": [
+      2,
+      2
+    ]
+  },
+  "effects-joker-sun": {
+    "file": "res://art/vfx/effects-joker-sun.webp",
+    "grid": [
+      2,
+      1
+    ]
+  },
+  "effects-chaos-sun": {
+    "file": "res://art/vfx/effects-chaos-sun.webp",
+    "grid": [
+      4,
+      2
+    ]
+  },
+  "zeke-ragnarok": {
+    "file": "res://art/vfx/zeke-ragnarok.webp",
+    "grid": [
+      3,
+      1
+    ]
+  },
+  "ash-armageddon": {
+    "file": "res://art/vfx/ash-armageddon.webp",
+    "grid": [
+      2,
+      1
+    ]
+  },
+  "luna-blade": {
+    "file": "res://art/vfx/luna-blade.webp",
+    "grid": [
+      3,
+      1
+    ]
+  },
+  "ur-kit": {
+    "file": "res://art/vfx/ur-kit.webp",
+    "grid": [
+      4,
+      3
+    ]
+  },
+  "ur-sweets": {
+    "file": "res://art/vfx/ur-sweets.webp",
+    "grid": [
+      4,
+      3
+    ]
+  },
+  "ur-kit2": {
+    "file": "res://art/vfx/ur-kit2.webp",
+    "grid": [
+      4,
+      4
+    ]
+  },
+  "ur-kit3": {
+    "file": "res://art/vfx/ur-kit3.webp",
+    "grid": [
+      4,
+      4
+    ]
+  },
+  "orbit-sea": {
+    "file": "res://art/vfx/orbit-sea.webp",
+    "grid": [
+      2,
+      1
+    ]
+  },
+  "relics-v2": {
+    "file": "res://art/items/relics-v2.webp",
+    "grid": [
+      6,
+      5
+    ]
+  },
+  "bright-garden": {
+    "file": "res://art/world/bright-garden.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "bright-summon-altar": {
+    "file": "res://art/world/bright-summon-altar.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "bright-greenhouse": {
+    "file": "res://art/world/bright-greenhouse.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "bright-lobby": {
+    "file": "res://art/world/bright-lobby.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "library-boat": {
+    "file": "res://art/library/library-boat.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "library-hat": {
+    "file": "res://art/library/library-hat.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "library-door": {
+    "file": "res://art/library/library-door.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "library-window": {
+    "file": "res://art/library/library-window.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "library-letter": {
+    "file": "res://art/library/library-letter.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "library-rabbit": {
+    "file": "res://art/library/library-rabbit.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "library-moon": {
+    "file": "res://art/library/library-moon.webp",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-star_boy": {
+    "file": "res://art/memory/star_boy.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-snow_rabbit": {
+    "file": "res://art/memory/snow_rabbit.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-silver_rabbit": {
+    "file": "res://art/memory/silver_rabbit.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-night_rabbit": {
+    "file": "res://art/memory/night_rabbit.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-siren": {
+    "file": "res://art/memory/siren.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-mushroom_king": {
+    "file": "res://art/memory/mushroom_king.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-underdog": {
+    "file": "res://art/memory/underdog.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-joker": {
+    "file": "res://art/memory/joker.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-sunflower": {
+    "file": "res://art/memory/sunflower.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-great_detective": {
+    "file": "res://art/memory/great_detective.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-guardian": {
+    "file": "res://art/memory/guardian.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-avalanche_maid": {
+    "file": "res://art/memory/avalanche_maid.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-santa": {
+    "file": "res://art/memory/santa.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-red_dragon": {
+    "file": "res://art/memory/red_dragon.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-aurora": {
+    "file": "res://art/memory/aurora.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-toffee_apple": {
+    "file": "res://art/memory/toffee_apple.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-antropy": {
+    "file": "res://art/memory/antropy.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-demon_king": {
+    "file": "res://art/memory/demon_king.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-storm_sage": {
+    "file": "res://art/memory/storm_sage.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-flame_sage": {
+    "file": "res://art/memory/flame_sage.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-lightning_sage": {
+    "file": "res://art/memory/lightning_sage.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-time_magician": {
+    "file": "res://art/memory/time_magician.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-ancient_dragon": {
+    "file": "res://art/memory/ancient_dragon.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-phantom": {
+    "file": "res://art/memory/phantom.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-cure_master": {
+    "file": "res://art/memory/cure_master.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-ash": {
+    "file": "res://art/memory/ash.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-miracle_larva": {
+    "file": "res://art/memory/miracle_larva.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-zeke": {
+    "file": "res://art/memory/zeke.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-luna": {
+    "file": "res://art/memory/luna.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-jasmine": {
+    "file": "res://art/memory/jasmine.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-queen": {
+    "file": "res://art/memory/queen.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-rumi": {
+    "file": "res://art/memory/rumi.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-cherry_prince": {
+    "file": "res://art/memory/cherry_prince.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-venom": {
+    "file": "res://art/memory/venom.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-behemoth": {
+    "file": "res://art/memory/behemoth.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-gold_dragon": {
+    "file": "res://art/memory/gold_dragon.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-time_ruler": {
+    "file": "res://art/memory/time_ruler.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-galaxy_whale": {
+    "file": "res://art/memory/galaxy_whale.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-doom": {
+    "file": "res://art/memory/doom.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-cinderella": {
+    "file": "res://art/memory/cinderella.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-harmonious": {
+    "file": "res://art/memory/harmonious.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "memory-frost_witch": {
+    "file": "res://art/memory/frost_witch.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-star_boy": {
+    "file": "res://art/eyes/star_boy.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-snow_rabbit": {
+    "file": "res://art/eyes/snow_rabbit.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-silver_rabbit": {
+    "file": "res://art/eyes/silver_rabbit.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-night_rabbit": {
+    "file": "res://art/eyes/night_rabbit.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-siren": {
+    "file": "res://art/eyes/siren.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-mushroom_king": {
+    "file": "res://art/eyes/mushroom_king.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-underdog": {
+    "file": "res://art/eyes/underdog.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-joker": {
+    "file": "res://art/eyes/joker.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-sunflower": {
+    "file": "res://art/eyes/sunflower.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-great_detective": {
+    "file": "res://art/eyes/great_detective.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-guardian": {
+    "file": "res://art/eyes/guardian.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-avalanche_maid": {
+    "file": "res://art/eyes/avalanche_maid.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-santa": {
+    "file": "res://art/eyes/santa.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-red_dragon": {
+    "file": "res://art/eyes/red_dragon.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-aurora": {
+    "file": "res://art/eyes/aurora.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-toffee_apple": {
+    "file": "res://art/eyes/toffee_apple.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-antropy": {
+    "file": "res://art/eyes/antropy.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-demon_king": {
+    "file": "res://art/eyes/demon_king.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-storm_sage": {
+    "file": "res://art/eyes/storm_sage.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-flame_sage": {
+    "file": "res://art/eyes/flame_sage.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-lightning_sage": {
+    "file": "res://art/eyes/lightning_sage.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-time_magician": {
+    "file": "res://art/eyes/time_magician.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-ancient_dragon": {
+    "file": "res://art/eyes/ancient_dragon.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-phantom": {
+    "file": "res://art/eyes/phantom.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-cure_master": {
+    "file": "res://art/eyes/cure_master.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-ash": {
+    "file": "res://art/eyes/ash.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-miracle_larva": {
+    "file": "res://art/eyes/miracle_larva.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-zeke": {
+    "file": "res://art/eyes/zeke.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-luna": {
+    "file": "res://art/eyes/luna.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-jasmine": {
+    "file": "res://art/eyes/jasmine.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-queen": {
+    "file": "res://art/eyes/queen.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-rumi": {
+    "file": "res://art/eyes/rumi.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-cherry_prince": {
+    "file": "res://art/eyes/cherry_prince.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-venom": {
+    "file": "res://art/eyes/venom.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-behemoth": {
+    "file": "res://art/eyes/behemoth.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-gold_dragon": {
+    "file": "res://art/eyes/gold_dragon.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-time_ruler": {
+    "file": "res://art/eyes/time_ruler.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-galaxy_whale": {
+    "file": "res://art/eyes/galaxy_whale.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-doom": {
+    "file": "res://art/eyes/doom.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-cinderella": {
+    "file": "res://art/eyes/cinderella.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-harmonious": {
+    "file": "res://art/eyes/harmonious.png",
+    "grid": [
+      1,
+      1
+    ]
+  },
+  "eyes-frost_witch": {
+    "file": "res://art/eyes/frost_witch.png",
+    "grid": [
+      1,
+      1
+    ]
+  }
+}
