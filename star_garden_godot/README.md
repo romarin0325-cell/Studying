@@ -42,3 +42,9 @@ godot --path game --resolution 390x844 --audio-driver Dummy --fixed-fps 60 --dis
 ```
 
 [내보내기 설정](game/export_presets.cfg)은 Windows x86-64와 Android ARM64를 포함합니다. 같은 버전의 내보내기 템플릿이 필요합니다. Android 서명 키와 빌드 산출물은 저장소에 포함하지 않습니다. 검수실과 검사 스크립트는 내보내기에서 제외합니다.
+
+### Android의 짧은 드래그
+
+Godot 4.8의 [터치 좌표 처리](https://github.com/godotengine/godot/blob/4.8-stable/platform/android/android_input_handler.cpp#L144-L234)를 보완합니다. [touch_release.gd](game/core/touch_release.gd)는 한 손가락의 마지막 이동점과 손을 뗀 위치가 다를 때만 실제 끝점을 Android 뷰의 이동 이벤트로 한 번 전달합니다. 원래 손 떼기 이벤트는 그대로 통과합니다. 멀티터치, 펜과 마우스, 취소 동작에는 개입하지 않습니다. Android 외 플랫폼과 브리지가 없는 환경에서는 기본 입력을 사용합니다.
+
+엔진을 바꾸거나 표면에 터치 리스너를 등록하는 플러그인을 설치하면 이 보완이 계속 필요한지 확인하세요. 테스트할 때는 첫 출격의 합성 안내에서 같은 열 두 칸을 빠르게 내려 합성한 뒤 바로 한 칸 위로 옮겨 보세요. 다른 동료가 의도하지 않게 움직이거나 합성이 두 번 발생하는지도 확인합니다.
