@@ -627,10 +627,10 @@ textarea,input{-webkit-user-select:text;user-select:text}
 .draw-card img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 5px 5px #17244d33)}
 .draw-card b{display:block;font-size:18px;line-height:1.35;font-weight:900;letter-spacing:-.05em}.draw-card small{display:block;font-size:13px;line-height:1.45;font-weight:600;color:var(--ink-2)}
 .draw-stars{position:absolute;top:8px;right:11px;display:flex;font-size:14px;color:var(--gold)}
-.draw-card>em{position:absolute;right:10px;bottom:7px;padding:0 9px 1px;border-radius:9px;background:var(--cobalt);color:#fff;font-size:11.5px;font-style:normal;font-weight:800;line-height:19px}
+.draw-card em{display:inline-block;margin-left:7px;padding:0 8px 1px;border-radius:9px;vertical-align:2px;letter-spacing:-.04em;white-space:nowrap;background:var(--cobalt);color:#fff;font-size:11.5px;font-style:normal;font-weight:800;line-height:19px}
 .draw-grid.some .draw-card{grid-template-columns:68px minmax(0,1fr);padding-block:4px}.draw-grid.some img{width:68px;height:68px}.draw-grid.some b{font-size:16px}.draw-grid.some small{font-size:12px}
 .draw-grid.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.draw-grid.many .draw-card{grid-template-columns:minmax(0,1fr);justify-items:center;gap:2px;padding:17px 4px 7px;text-align:center}.draw-grid.many img{width:66px;height:66px}.draw-grid.many b{font-size:13px}.draw-grid.many small{display:none}.draw-grid.many .draw-stars{right:0;left:0;top:5px;justify-content:center;font-size:12px}.draw-grid.many .draw-card>em{right:4px;bottom:26px;font-size:10px;padding:0 6px}
+.draw-grid.many .draw-card{grid-template-columns:minmax(0,1fr);justify-items:center;gap:2px;padding:17px 4px 7px;text-align:center}.draw-grid.many img{width:66px;height:66px}.draw-grid.many b{font-size:13px}.draw-grid.many small{display:none}.draw-grid.many .draw-stars{right:0;left:0;top:5px;justify-content:center;font-size:12px}.draw-grid.many .draw-card em{position:absolute;right:4px;bottom:30px;margin:0;font-size:10px;padding:0 6px}
 .draw-next{flex:none;padding:10px 12px 0;background:#fff}
 .reveal-panel .draw-next+.menu-footer{box-shadow:none}
 
@@ -10038,7 +10038,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       // 화면에 적이 없으면 이 초 뒤에 다음 적이 온다(원본은 정해진 시각까지 기다린다). null이면 원본대로
       // 고르는 순간 도움이 보이는 유물만 내놓는다. 손해가 먼저 읽히거나 부활, 점수에만 쓰이는 것은 뺐다.
       // 챌린지는 원본처럼 모든 유물에서 고른다.
-      offered: ["holysword", "chocolate", "blessing", "fairycloak", "leaf", "slipper", "kaleidoscope", "dew", "moonlight", "pendant", "dream", "core", "mirror", "steelshield", "crystal", "origin", "witch", "silver", "holy", "boots", "magnet", "clover", "frozen", "will"]
+      offered: ["holysword", "chocolate", "blessing", "fairycloak", "leaf", "slipper", "dew", "moonlight", "pendant", "dream", "core", "steelshield", "crystal", "origin", "witch", "silver", "holy", "boots", "magnet", "clover", "frozen", "will"]
     },
     // 별의 응원: 같은 던전에서 질 때마다 강해지고, 깨면 사라진다. 챌린지에는 없다.
     cheer: { attack: 0.1, max: 5, lifeEvery: 2, maxLives: 2 },
@@ -10856,7 +10856,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         onClose: home,
         body: `<div class="reveal-body draw-body ${best}"><div class="reveal-rays" aria-hidden="true"></div><div class="draw-grid ${results.length > 6 ? "many" : results.length > 3 ? "some" : "few"}">${results.map((r, i) => {
           const a = relic2(r.id);
-          return `<div class="draw-card ${a.rarity}" style="--wait:${(0.1 + i * step2).toFixed(2)}s"><span class="draw-stars" aria-label="${RARITY[a.rarity].name}">${icon("star").repeat(RARITY[a.rarity].stars)}</span>${this.relicImage(a.id)}<span class="draw-text"><b>${a.name}</b><small>${a.text}</small></span>${worn.includes(a.id) ? "<em>장착했어요</em>" : ""}</div>`;
+          return `<div class="draw-card ${a.rarity}" style="--wait:${(0.1 + i * step2).toFixed(2)}s"><span class="draw-stars" aria-label="${RARITY[a.rarity].name}">${icon("star").repeat(RARITY[a.rarity].stars)}</span>${this.relicImage(a.id)}<span class="draw-text"><b>${a.name}${worn.includes(a.id) ? "<em>장착했어요</em>" : ""}</b><small>${a.text}</small></span></div>`;
         }).join("")}</div>${shards ? `<div class="reward-note">남은 뽑기권은 꿈의결정 <b>+${shards}</b></div>` : ""}${slot2 ? `<div class="reward-note">유물 칸이 늘었어요! 이제 <b>${slotsOf(p)}개</b>를 함께 써요</div>` : ""}<div class="reveal-fall" aria-hidden="true"><i></i></div></div>${target2 ? `<div class="draw-next">${this.strip(target2)}</div>` : ""}`,
         footer: `<button class="secondary" id="reveal-box">유물함</button><button class="primary" id="reveal-next">${target2 ? this.goLabel(target2) : "좋아요"}</button>`
       });

@@ -58,7 +58,7 @@ async function sitting(browser, engine, url, width, height) {
   const p = await open(browser, { url, width, height, engine }), { page, tap, look, state } = p, times = {};
   await look('01-title'); assert.equal((await state()).where, 'title'); assert.equal(await page.locator('#title button:visible').count(), 2, 'one start button and the sound');
   const before = Date.now(); await tap('#title-start'); await flying(p); times.firstTapToSky = Date.now() - before;
-  await page.waitForTimeout(900); await look('02-guide-move'); assert.ok(await page.locator('#coach.visible.move').count());
+  await page.waitForSelector('#coach.visible.move'); await look('02-guide-move'); // it follows the game's own clock, slow on a slow machine
   assert.equal(await page.locator('#coach').evaluate(el => getComputedStyle(el).pointerEvents), 'none', 'the guide takes no touch');
   // Leaving in the middle of the guide, by every door, and coming back.
   await tap('#pause'); await look('03-pause'); await tap('#return'); await page.waitForSelector('#title-start'); assert.ok((await page.locator('#title-start').textContent()).includes('이어서')); await tap('#title-start'); await flying(p);

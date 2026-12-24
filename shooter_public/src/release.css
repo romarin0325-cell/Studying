@@ -100,10 +100,10 @@ textarea,input{-webkit-user-select:text;user-select:text}
 .draw-card img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 5px 5px #17244d33)}
 .draw-card b{display:block;font-size:18px;line-height:1.35;font-weight:900;letter-spacing:-.05em}.draw-card small{display:block;font-size:13px;line-height:1.45;font-weight:600;color:var(--ink-2)}
 .draw-stars{position:absolute;top:8px;right:11px;display:flex;font-size:14px;color:var(--gold)}
-.draw-card>em{position:absolute;right:10px;bottom:7px;padding:0 9px 1px;border-radius:9px;background:var(--cobalt);color:#fff;font-size:11.5px;font-style:normal;font-weight:800;line-height:19px}
+.draw-card em{display:inline-block;margin-left:7px;padding:0 8px 1px;border-radius:9px;vertical-align:2px;letter-spacing:-.04em;white-space:nowrap;background:var(--cobalt);color:#fff;font-size:11.5px;font-style:normal;font-weight:800;line-height:19px}
 .draw-grid.some .draw-card{grid-template-columns:68px minmax(0,1fr);padding-block:4px}.draw-grid.some img{width:68px;height:68px}.draw-grid.some b{font-size:16px}.draw-grid.some small{font-size:12px}
 .draw-grid.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.draw-grid.many .draw-card{grid-template-columns:minmax(0,1fr);justify-items:center;gap:2px;padding:17px 4px 7px;text-align:center}.draw-grid.many img{width:66px;height:66px}.draw-grid.many b{font-size:13px}.draw-grid.many small{display:none}.draw-grid.many .draw-stars{right:0;left:0;top:5px;justify-content:center;font-size:12px}.draw-grid.many .draw-card>em{right:4px;bottom:26px;font-size:10px;padding:0 6px}
+.draw-grid.many .draw-card{grid-template-columns:minmax(0,1fr);justify-items:center;gap:2px;padding:17px 4px 7px;text-align:center}.draw-grid.many img{width:66px;height:66px}.draw-grid.many b{font-size:13px}.draw-grid.many small{display:none}.draw-grid.many .draw-stars{right:0;left:0;top:5px;justify-content:center;font-size:12px}.draw-grid.many .draw-card em{position:absolute;right:4px;bottom:30px;margin:0;font-size:10px;padding:0 6px}
 .draw-next{flex:none;padding:10px 12px 0;background:#fff}
 .reveal-panel .draw-next+.menu-footer{box-shadow:none}
 

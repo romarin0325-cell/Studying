@@ -41,7 +41,7 @@ export const RELEASE = {
     emptySky: .4,            // 화면에 적이 없으면 이 초 뒤에 다음 적이 온다(원본은 정해진 시각까지 기다린다). null이면 원본대로
     // 고르는 순간 도움이 보이는 유물만 내놓는다. 손해가 먼저 읽히거나 부활, 점수에만 쓰이는 것은 뺐다.
     // 챌린지는 원본처럼 모든 유물에서 고른다.
-    offered: ['holysword', 'chocolate', 'blessing', 'fairycloak', 'leaf', 'slipper', 'kaleidoscope', 'dew', 'moonlight', 'pendant', 'dream', 'core', 'mirror', 'steelshield', 'crystal', 'origin', 'witch', 'silver', 'holy', 'boots', 'magnet', 'clover', 'frozen', 'will']
+    offered: ['holysword', 'chocolate', 'blessing', 'fairycloak', 'leaf', 'slipper', 'dew', 'moonlight', 'pendant', 'dream', 'core', 'steelshield', 'crystal', 'origin', 'witch', 'silver', 'holy', 'boots', 'magnet', 'clover', 'frozen', 'will']
   },
   // 별의 응원: 같은 던전에서 질 때마다 강해지고, 깨면 사라진다. 챌린지에는 없다.
   cheer: { attack: .10, max: 5, lifeEvery: 2, maxLives: 2 },
