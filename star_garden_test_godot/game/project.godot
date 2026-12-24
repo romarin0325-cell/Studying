@@ -1,0 +1,71 @@
+config_version=5
+
+[application]
+
+config/name="Star Garden tester"
+config/name_localized={
+"en": "Star Garden • Tester",
+"ko": "별빛 정원 · 테스터"
+}
+config/features=PackedStringArray("4.8", "Mobile")
+run/main_scene="res://scenes/Garden.tscn"
+boot_splash/bg_color=Color(0.019608, 0.035294, 0.078431, 1)
+config/icon="res://art/studio/garden.png"
+boot_splash/show_image=true
+boot_splash/fullsize=false
+boot_splash/image="res://art/studio/loading.png"
+config/version="1.1.0"
+
+[audio]
+
+driver/mix_rate=48000
+driver/output_latency=18
+
+[display]
+
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/size/window_width_override=1280
+window/size/window_height_override=800
+window/stretch/mode="disabled"
+window/handheld/orientation=1
+window/dpi/allow_hidpi=true
+window/vsync/vsync_mode=1
+
+[debug]
+
+file_logging/enable_file_logging=false
+gdscript/warnings/inference_on_variant=0
+gdscript/warnings/integer_division=0
+gdscript/warnings/shadowed_global_identifier=0
+gdscript/warnings/function_used_as_property=0
+
+[importer_defaults]
+
+texture={
+"compress/mode": 0,
+"detect_3d/compress_to": 0,
+"mipmaps/generate": true,
+"process/fix_alpha_border": true
+}
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=true
+pointing/emulate_touch_from_mouse=false
+
+[internationalization]
+
+locale/fallback="ko"
+locale/test="ko"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+rendering_device/driver.windows="vulkan"
+viewport/hdr_2d=true
+environment/defaults/default_clear_color=Color(0.018, 0.033, 0.066, 1)
+textures/canvas_textures/default_texture_filter=2
+textures/default_filters/use_nearest_mipmap_filter=false
+anti_aliasing/quality/msaa_2d=0
