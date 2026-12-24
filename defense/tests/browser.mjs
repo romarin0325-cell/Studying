@@ -10,7 +10,7 @@ import {createBattle,autoPlay} from '../src/battle.js';
 import * as E from '../src/combat/engine.js';
 import {MEMORIAL_STORIES} from '../src/memorial.js';
 import {allQuestions} from '../src/quiz.js';
-import {eventWindow} from '../src/preview/season.js';
+import {eventWindow,eventOpen} from '../src/preview/season.js';
 import {monthlyReward} from '../src/monthly.js';
 import {stageReward,PERFECT_REWARD} from '../src/economy.js';
 // Companions announced at the part-one completion stage (the roster grows; counts come from the data, not from the day the test was written).
@@ -351,6 +351,12 @@ try{
     await q.locator('[data-action="prepare"]').click();await relicTab();await q.locator('[data-action="auto-relic-pick"]').click();
     assert.equal(await q.locator('.form-load .relic-slot.filled').count(),2);assert.equal(await q.locator('.form-load .relic-slot[data-relic-pick="royal_crown"]').count(),0);
     assert.match(await q.locator('#toast').innerText(),/로열 크라운은 자동으로 끼우지 않아요/);await shot(q,'auto-crown-equip',390,844);await t.context.close();
+    // The twin-star sheet fills two teams at once; look at it in the next window in which that event is open.
+    let time=NOW;while(!eventOpen('twin',time))time+=3600000;
+    const twin=await boot(390,844,{...veteran({...p,clockAt:time}),eventSeen:eventWindow(time).id},false,url,{tutorial:true,time}),pair=twin.page;
+    await nav(pair,'모험');await pair.locator('[data-mode="twin"]').click();await pair.locator('[data-action="twin-party"]').click();await pair.locator('[data-action="auto-twin"]').click();
+    assert.equal(await pair.locator('.twin-panels [data-twin-drop*=":relics:"]').count(),2);assert.equal(await pair.locator('.twin-panels [data-twin-drop$=":royal_crown"]').count(),0);
+    assert.match(await pair.locator('#toast').innerText(),/로열 크라운은 자동으로 끼우지 않아요/);await shot(pair,'auto-crown-twin',390,844);await twin.context.close();
   }
   const grown=createProfile(NOW);grown.cleared=36;grown.dreams=5000;
   for(const h of HEROES){grown.heroes[h.id].owned=true;grown.heroes[h.id].copies=3;}
