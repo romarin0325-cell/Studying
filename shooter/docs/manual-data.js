@@ -3,7 +3,7 @@ export const MANUAL_BALANCE = {
   "schema": 1,
   "sources": {
     "engine.js": "59b63b83ea4ba174eca036fd2d2a23d2ee98e99ebabe5de01912d204e9317452",
-    "arsenal.js": "f2e2a0cf8c2d0d6bebf7c7f109fb0febe91f2a9a79955aa33e960981d0840d59",
+    "arsenal.js": "f4eb913a9262e983700b940b95074662543e355d4cc5385fc25874bc084f5e0c",
     "traits.js": "ec89181cd90f68706b670d3648c4af8b343d976c6fcd3f417c7eab9e64215b57",
     "danmaku.js": "1886667f4bfc674c4b605509df3e07612e3d4676c87cdedff48b63a5f164092b",
     "waves.js": "9e31cb701b09b5a787ca26d9f71b7f1dcd9a3bff64b3982380e5630b044716fe",
@@ -77,11 +77,11 @@ export const MANUAL_BALANCE = {
         {
           "id": "laser",
           "dps": {
-            "1": 282.9,
-            "3": 396.1,
-            "5": 509.3
+            "1": 311.2,
+            "3": 435.7,
+            "5": 560.2
           },
-          "closeDps": 396.1
+          "closeDps": 435.7
         }
       ],
       "bomb": {
@@ -130,20 +130,20 @@ export const MANUAL_BALANCE = {
         {
           "id": "dagger",
           "dps": {
-            "1": 223.2,
-            "3": 312.4,
-            "5": 401.7
+            "1": 245.5,
+            "3": 343.7,
+            "5": 441.9
           },
-          "closeDps": 359.6
+          "closeDps": 395.5
         },
         {
           "id": "melee",
           "dps": {
-            "1": 306,
-            "3": 428.4,
-            "5": 550.8
+            "1": 336.6,
+            "3": 471.2,
+            "5": 605.9
           },
-          "closeDps": 428.4
+          "closeDps": 471.2
         }
       ],
       "bomb": {
@@ -192,20 +192,20 @@ export const MANUAL_BALANCE = {
         {
           "id": "spread",
           "dps": {
-            "1": 371.7,
-            "3": 520.4,
-            "5": 669.1
+            "1": 408.9,
+            "3": 572.5,
+            "5": 736.1
           },
-          "closeDps": 674.3
+          "closeDps": 741.7
         },
         {
           "id": "lance",
           "dps": {
-            "1": 237.3,
-            "3": 332.2,
-            "5": 427.1
+            "1": 261,
+            "3": 365.4,
+            "5": 469.8
           },
-          "closeDps": 332.2
+          "closeDps": 365.4
         }
       ],
       "bomb": {
@@ -263,11 +263,11 @@ export const MANUAL_BALANCE = {
         {
           "id": "petal",
           "dps": {
-            "1": 247.3,
-            "3": 346.3,
-            "5": 445.2
+            "1": 259.7,
+            "3": 363.6,
+            "5": 467.5
           },
-          "closeDps": 349.6
+          "closeDps": 367.1
         }
       ],
       "bomb": {
@@ -316,11 +316,11 @@ export const MANUAL_BALANCE = {
         {
           "id": "frost",
           "dps": {
-            "1": 196.6,
-            "3": 275.3,
-            "5": 353.9
+            "1": 216.3,
+            "3": 302.8,
+            "5": 389.3
           },
-          "closeDps": 275.3
+          "closeDps": 302.8
         },
         {
           "id": "snowflake",
@@ -378,11 +378,11 @@ export const MANUAL_BALANCE = {
         {
           "id": "glass",
           "dps": {
-            "1": 272,
-            "3": 380.8,
-            "5": 489.6
+            "1": 299.2,
+            "3": 418.9,
+            "5": 538.6
           },
-          "closeDps": 386.8
+          "closeDps": 425.4
         },
         {
           "id": "midnight",
@@ -440,20 +440,20 @@ export const MANUAL_BALANCE = {
         {
           "id": "nightfall",
           "dps": {
-            "1": 202.6,
-            "3": 283.7,
-            "5": 364.7
+            "1": 222.9,
+            "3": 312,
+            "5": 401.2
           },
-          "closeDps": 273.5
+          "closeDps": 300.9
         },
         {
           "id": "dreamfield",
           "dps": {
-            "1": 129.9,
-            "3": 181.8,
-            "5": 233.8
+            "1": 136.4,
+            "3": 190.9,
+            "5": 245.5
           },
-          "closeDps": 182.9
+          "closeDps": 192
         }
       ],
       "bomb": {
@@ -564,20 +564,20 @@ export const MANUAL_BALANCE = {
         {
           "id": "stillhand",
           "dps": {
-            "1": 405,
-            "3": 567,
-            "5": 729
+            "1": 445.5,
+            "3": 623.7,
+            "5": 801.9
           },
-          "closeDps": 226.8
+          "closeDps": 249.5
         },
         {
           "id": "orbit",
           "dps": {
-            "1": 328.6,
-            "3": 460,
-            "5": 591.5
+            "1": 361.5,
+            "3": 506,
+            "5": 650.6
           },
-          "closeDps": 460
+          "closeDps": 506
         }
       ],
       "bomb": {

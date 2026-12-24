@@ -1365,6 +1365,13 @@ test('Astea halves zone ticks including orbit, not burn poison or ultimates',()=
   assert.equal(BOSSES.astea.trait.includes('장판 피해 절반'),true);
 });
 
+test('a Star Orbit field keeps the full shot damage for every companion; only Phantom\'s own mire is weaker',()=>{
+  for(const hero of ['phantom','mushroom_king','star_boy']){
+    const s=traitArena([{hero,index:12,rank:3}],{artifacts:['orbit']}),[e]=enemiesFor(s,[{kind:'boss',hp:1e9,progress:1200}]);
+    const shot=landZone(s,s.board[12],e),star=s.zones.find(z=>z.orbit),mire=s.zones.find(z=>!z.orbit);
+    assert.ok(Math.abs(star.damage-shot.damage)<1e-9,hero);if(hero==='phantom')assert.ok(Math.abs(mire.damage-shot.damage*.75)<1e-9);
+  }
+});
 test('orbit fields also overlap independently and the 75-field quota deterministically removes the oldest field',()=>{
   {
     const s=traitArena([{hero:'mushroom_king',index:12,rank:3}],{artifacts:['orbit']}),[e]=enemiesFor(s,[{}]),u=s.board[12];

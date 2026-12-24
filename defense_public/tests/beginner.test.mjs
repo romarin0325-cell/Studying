@@ -153,6 +153,12 @@ test('combat power is one formula; auto formation fills the team roles, then tak
   p.deck=[...deck].reverse();assert.deepEqual([...autoDeck(p)].sort(),[...p.deck].sort());
   const fresh=createProfile(now);assert.deepEqual([...autoDeck(fresh)].sort(),[...fresh.deck].sort());
 });
+test('Royal Crown is equipped by hand only: no auto button picks it, even as the one relic owned',()=>{
+  const p=unlockProfile(createProfile(now)),twin=autoTwin(p);
+  assert.ok(!autoRelics(p,{count:99}).includes('royal_crown'));assert.ok(![...twin.left.relics,...twin.right.relics].includes('royal_crown'));
+  const only=createProfile(now);only.relics.royal_crown.owned=true;assert.deepEqual(autoRelics(only),[]);
+  assert.equal(command(only,'relics',{ids:['royal_crown']},now).ok,true);assert.deepEqual(only.equipped,['royal_crown']);
+});
 test('auto formation includes dispatched heroes and respects ownership, rarity and oath constraints',()=>{
   const p=unlockProfile(createProfile(now));const ids=autoDeck(p,{size:10});assert.equal(ids.length,10);assert.equal(autoDeck(p,{exclude:[ids[0]]}).includes(ids[0]),false);p.dispatches=[{hero:ids[0]}];assert.deepEqual(autoDeck(p,{size:10}),ids);assert.equal(autoDeck(p,{allow:id=>HERO[id].rarity==='C'}).every(id=>HERO[id].rarity==='C'),true);
   const twin=autoTwin(p);assert.equal(new Set([...twin.left.deck,...twin.right.deck]).size,10);assert.equal(new Set([...twin.left.relics,...twin.right.relics]).size,6);assert.equal(autoRelics(p).length,3);

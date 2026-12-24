@@ -11,7 +11,7 @@ import * as E from '../src/combat/engine.js';
 import {MEMORIAL_STORIES} from '../src/memorial.js';
 import {PENDING_MEMORIAL_IDS} from '../src/expansion-companions.js';
 import {allQuestions} from '../src/quiz.js';
-import {eventWindow} from '../src/preview/season.js';
+import {eventWindow,eventOpen} from '../src/preview/season.js';
 import {monthlyReward} from '../src/monthly.js';
 import {stageReward,PERFECT_REWARD} from '../src/economy.js';
 // Companions announced at the part-one completion stage (the roster grows; counts come from the data, not from the day the test was written).
@@ -337,6 +337,28 @@ try{
   assert.equal(await lateTest.page.locator('.cards .cc').count(),HEROES.length,'the new companions join the collection once part one is cleared');
   for(const id of ['behemoth','underdog','toffee_apple','joker','sunflower','antropy','cure_master','ash','venom'])assert.equal(await lateTest.page.locator('.cards [data-hero="'+id+'"]').count(),1,id);
   await shot(lateTest.page,'collection-late',390,844);await lateTest.context.close();
+  // Every auto button leaves Royal Crown (triple core damage) to the player, and a crown picked by hand stays on.
+  {
+    const p=createProfile(NOW);p.cleared=36;for(const h of HEROES)p.heroes[h.id].owned=true;
+    for(const id of ['royal_crown','orbit','hourglass'])p.relics[id].owned=true;p.equipped=['royal_crown'];
+    const t=await boot(390,844,p),{page:q}=t,worn=async()=>(await profile(q)).equipped,relicTab=async()=>{await q.locator('#sheet-footer [data-action="team"]').click();await q.locator('.form-tabs [data-form-tab="relic"]').click();};
+    await q.locator('[data-action="prepare"]').click();await q.locator('#sheet[data-kind="prepare"]').waitFor();
+    assert.equal(await q.locator('#sheet-body .relic-slot[data-relic="royal_crown"]').count(),1,'the fixture starts with the crown on');
+    await q.locator('[data-action="auto-prepare"]').click();assert.deepEqual(await worn(),['orbit','hourglass']);
+    assert.equal(await q.locator('#sheet-body .relic-slot[data-relic="royal_crown"]').count(),0);await shot(q,'auto-crown-prepare',390,844);
+    await relicTab();await q.locator('.form-list [data-relic-pick="royal_crown"]').click();await shot(q,'auto-crown-by-hand',390,844);
+    await q.locator('[data-action="save-team"]').click();assert.deepEqual(await worn(),['orbit','hourglass','royal_crown']);
+    await q.waitForFunction(key=>JSON.parse(localStorage.getItem(key)||'null')?.equipped.includes('royal_crown'),SAVE_KEY);await reload(t);assert.deepEqual(await worn(),['orbit','hourglass','royal_crown'],'a crown equipped by hand stays after a reload');
+    await q.locator('[data-action="prepare"]').click();await relicTab();await q.locator('[data-action="auto-relic-pick"]').click();
+    assert.equal(await q.locator('.form-load .relic-slot.filled').count(),2);assert.equal(await q.locator('.form-load .relic-slot[data-relic-pick="royal_crown"]').count(),0);
+    assert.match(await q.locator('#toast').innerText(),/로열 크라운은 자동으로 끼우지 않아요/);await shot(q,'auto-crown-equip',390,844);await t.context.close();
+    // The twin-star sheet fills two teams at once; look at it in the next window in which that event is open.
+    let time=NOW;while(!eventOpen('twin',time))time+=3600000;
+    const twin=await boot(390,844,{...veteran({...p,clockAt:time}),eventSeen:eventWindow(time).id},false,url,{tutorial:true,time}),pair=twin.page;
+    await nav(pair,'모험');await pair.locator('[data-mode="twin"]').click();await pair.locator('[data-action="twin-party"]').click();await pair.locator('[data-action="auto-twin"]').click();
+    assert.equal(await pair.locator('.twin-panels [data-twin-drop*=":relics:"]').count(),2);assert.equal(await pair.locator('.twin-panels [data-twin-drop$=":royal_crown"]').count(),0);
+    assert.match(await pair.locator('#toast').innerText(),/로열 크라운은 자동으로 끼우지 않아요/);await shot(pair,'auto-crown-twin',390,844);await twin.context.close();
+  }
   const grown=createProfile(NOW);grown.cleared=36;grown.dreams=5000;
   for(const h of HEROES){grown.heroes[h.id].owned=true;grown.heroes[h.id].copies=3;}
   grown.relics.hourglass={owned:true,enhance:2,copies:3};grown.equipped=['hourglass'];
