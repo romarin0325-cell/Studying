@@ -5,7 +5,7 @@ import {calendar,heroPool,lateOpen,duplicateCost,enhanceMultiplier,specialMultip
 import {TEMPO,periodOf} from './tempo.js';
 import {ProfileStore,createProfile,lateNoticeIds,available,away,teamPower,DAILY_MISSIONS,missionDone,weeklyStage,weeklyState,metBosses,basketState,PRESET_SLOTS} from './profile.js';
 import {featureOpen,UNLOCKS,FINAL_BEGINNER_STAGE} from './beginner.js';
-import {autoDeck,autoRelics,autoTwin,oathDeck} from './auto-team.js';
+import {autoDeck,autoRelics,autoTwin,oathDeck,MANUAL_RELICS} from './auto-team.js';
 import {ATTACK_TYPES,heroTags,tagLine} from './roles.js';
 import {GIFTS,GIFT_IDS,FAVORITE,FAVORITE_LINES,BOND_MAX,bondNeed,giftPoints} from './bond.js';
 import {CONSTELLATIONS,LIBRARY_ART,LIBRARY_STARS} from './library.js';
@@ -385,6 +385,11 @@ function formation(tab='hero',edit=false){
 }
 function team(){formation('hero');}
 function relicTeam(){formation('relic');}
+// Auto leaves these relics to the player; say so when a slot stays empty beside one, or the button looks broken.
+function manualRelicNote(filled,slots){
+  const id=filled.length<slots&&[...MANUAL_RELICS].find(x=>p().relics[x].owned);
+  if(id)toast(`${josa(ARTIFACT[id].name,'은/는')} 자동으로 끼우지 않아요. 직접 골라 주세요.`);
+}
 function saveFormation(){
   const profile=p(),same=(a,b)=>a.join()===b.join();
   if(formHeroes&&!same(editingDeck,profile.deck)&&!act('deck',{ids:editingDeck},false).ok)return;
@@ -2086,9 +2091,9 @@ document.addEventListener('click',e=>{
     library:()=>{close();screen='library';galleryAt=null;render();},'bonus-reveal':showBonus,
     pity:pitySheet,'pity-claim':claimPity,basket:()=>claimBasket(button),'claim-all':()=>claimDispatches(p().dispatches.filter(x=>x.end<=now()).map(x=>x.slot)),
     'relic-info':relicInfo,'status-all':()=>statusSheet(d.st),'reset-ask':()=>{if(run&&p().active){toast('진행 중인 전투를 저장하고 홈에서 초기화하세요.');return;}resetAsk();},'reset-confirm':resetConfirm,'status-back':statusReturn,'draft-info':()=>heroDetail(d.id,{draft:true}),'mode-info':()=>modeInfo(d.kind),'dispatch-info':dispatchInfo,
-    'auto-team-pick':()=>{editingDeck=autoDeck(p());formation('hero',true);},'preset-save':()=>{if(act('preset',{slot:presetSlot,deck:editingDeck,relics:featureOpen(p(),'relic')?editingRelics:[]}).ok)formation(formTab,true);},'auto-relic-pick':()=>{editingRelics=autoRelics(p());formation('relic',true);},
-    'auto-twin':()=>{twinDraft=autoTwin(p());twinFormation(true);},'auto-oath':()=>{const ids=oathDeck(p(),oathPick);if(!ids){toast('조건에 맞는 동료가 부족해요');return;}if(act('deck',{ids},false).ok)oathPrepare();},
-    'auto-prepare':()=>{const back=modalInfo,before=teamPower(p()),deck=autoDeck(p()),relics=autoRelics(p()),same=(a,b)=>[...a].sort().join()===[...b].sort().join(),changed=!same(deck,p().deck)||(featureOpen(p(),'relic')&&relics.length&&!same(relics,p().equipped));if(!changed){toast('지금 편성이 자동 편성과 같아요');return;}if(!act('deck',{ids:deck},false).ok)return;if(featureOpen(p(),'relic')&&relics.length&&!act('relics',{ids:relics},false).ok)return;prepare(back.stage,back.kind);const after=teamPower(p());toast(after>=before?`전투력 ${fmt(before)} → ${fmt(after)}`:'역할을 맞춰 편성했어요');},
+    'auto-team-pick':()=>{editingDeck=autoDeck(p());formation('hero',true);},'preset-save':()=>{if(act('preset',{slot:presetSlot,deck:editingDeck,relics:featureOpen(p(),'relic')?editingRelics:[]}).ok)formation(formTab,true);},'auto-relic-pick':()=>{editingRelics=autoRelics(p());formation('relic',true);manualRelicNote(editingRelics,3);},
+    'auto-twin':()=>{twinDraft=autoTwin(p());twinFormation(true);manualRelicNote([...twinDraft.left.relics,...twinDraft.right.relics],6);},'auto-oath':()=>{const ids=oathDeck(p(),oathPick);if(!ids){toast('조건에 맞는 동료가 부족해요');return;}if(act('deck',{ids},false).ok)oathPrepare();},
+    'auto-prepare':()=>{const back=modalInfo,before=teamPower(p()),deck=autoDeck(p()),relics=autoRelics(p()),same=(a,b)=>[...a].sort().join()===[...b].sort().join(),changed=!same(deck,p().deck)||(featureOpen(p(),'relic')&&!same(relics,p().equipped));if(!changed){toast('지금 편성이 자동 편성과 같아요');return;}if(!act('deck',{ids:deck},false).ok)return;if(featureOpen(p(),'relic')&&!act('relics',{ids:relics},false).ok)return;prepare(back.stage,back.kind);const after=teamPower(p());toast(after>=before?`전투력 ${fmt(before)} → ${fmt(after)}`:'역할을 맞춰 편성했어요');},
     // An arrival (a new part, a reward companion) has its own screen right after the result; the next sortie waits for it.
     'next-stage':()=>{const arriving=arrival;close();if(arriving)return;const go=()=>lateNoticeThen(()=>prepare(Number(d.stage)));if(!maybeUnlockNews(go))go();},
     ...(!__GARDEN_PUBLIC_WEB__?{
