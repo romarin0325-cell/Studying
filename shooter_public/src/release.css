@@ -93,7 +93,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
 
 /* ---------------------------------------------------------------- every relic at once */
 .draw-body{gap:10px;justify-content:center;padding:14px 14px 10px;overflow-y:auto}
-.draw-grid{position:relative;width:100%;display:grid;gap:9px}
+.draw-grid{position:relative;width:100%;display:grid;gap:9px}.reveal-body .reward-note{position:relative;z-index:1;background:#fff}
 .draw-card{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--tone) 30%,#fff),#fff 72%);box-shadow:inset 0 0 0 2.5px var(--tone),0 4px 0 #17244d1f;animation:draw-in .42s var(--wait) cubic-bezier(.2,1.2,.35,1.1) backwards}
 @keyframes draw-in{0%{opacity:0;transform:translateY(-46px) scale(1.25);filter:brightness(2.2)}60%{opacity:1;filter:brightness(1.5)}100%{opacity:1;transform:none;filter:none}}
 .draw-card.epic{animation-duration:.62s;box-shadow:inset 0 0 0 3px var(--tone),0 0 26px #ffc94bcc,0 4px 0 #17244d1f}
