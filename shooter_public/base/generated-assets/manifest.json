@@ -1,0 +1,1625 @@
+{
+  "version": 1,
+  "sourceHash": "474e1e04c4f32a1a512281512d319e9f5562589eff9b99c2df2932ae926dc5a0",
+  "processorHash": "4b6560afe8df6ea923664ad1f48fb34a88c92545d5cae790647fe3bda1ddd860",
+  "report": {
+    "source": {
+      "fileCount": 52,
+      "bytes": 99814102,
+      "files": [
+        {
+          "file": "combat-fx.png",
+          "bytes": 1395408,
+          "sha256": "d4806dfe684b3cc4a070184ab1cc83d92c2b8fdba6e4b7576780d5b18bea8f64"
+        },
+        {
+          "file": "spell-fx.png",
+          "bytes": 3076052,
+          "sha256": "d63fc805feb57c6fe372e1d92cee794c9661c7d558d212d6cd88a2e2db810221"
+        },
+        {
+          "file": "spell-backdrops.png",
+          "bytes": 2058927,
+          "sha256": "4fefcbec150474f02434e68a6db8bd60e9cff45008243216dd06c3c731b8256a"
+        },
+        {
+          "file": "luna-fx.png",
+          "bytes": 1057301,
+          "sha256": "646dd1050ccaaa582bfa33bdae0eddd4cd93cde7988279cb7bf7b1672eeb1a02"
+        },
+        {
+          "file": "hero-fx.png",
+          "bytes": 2732862,
+          "sha256": "2ec1843d386f3cfed34d9c1d421959cc8170bab350295e3f7777b205426180f3"
+        },
+        {
+          "file": "night-fx.png",
+          "bytes": 6681003,
+          "sha256": "1702c048c94370eff93acf17f5b86b4a6ac4a706a51b2783b11aa9eb7ee9ac72"
+        },
+        {
+          "file": "dream-fx.png",
+          "bytes": 3483308,
+          "sha256": "87bf799c9acfcfc15b9d6117118718bbdf72fd48649e1d60ac503355e0a06ae3"
+        },
+        {
+          "file": "heroes.png",
+          "bytes": 2016633,
+          "sha256": "19444a93e88e5e9d824f8cb7ca1ce4478ed8e1bd403c2756f7572ea6a2f7b010"
+        },
+        {
+          "file": "bosses.png",
+          "bytes": 2286849,
+          "sha256": "1871d8985d1ae50a40c62e67d2d3e826203c9941827b66d726efaf307cec1b8a"
+        },
+        {
+          "file": "enemies.png",
+          "bytes": 2169086,
+          "sha256": "a2471083ae6d3edfee0b17ed61ae8e81e34443112203c44213508c21fba4453a"
+        },
+        {
+          "file": "worlds.jpg",
+          "bytes": 582051,
+          "sha256": "c95482d98c83ad06190830ea820b3ff55491bb0b14d985d1e8b750fae8bc3bce"
+        },
+        {
+          "file": "companions.png",
+          "bytes": 2008173,
+          "sha256": "d73e0c40fe1f049b12a1bf1ce6b55bf2665d40bebcdfdad91f96bde19944b973"
+        },
+        {
+          "file": "secrets.png",
+          "bytes": 2158715,
+          "sha256": "45b7fd50b6e0e11a3343abeb8bf26cd5e11c9f03b74201b14c910cb2d563c727"
+        },
+        {
+          "file": "sentinels.png",
+          "bytes": 2751579,
+          "sha256": "ad1ac993fca436fb4a7eac7642dbd6735d68d3f983e73f56ee651de6e3debb73"
+        },
+        {
+          "file": "relics.png",
+          "bytes": 2190910,
+          "sha256": "69bdae7f542d7f939519c5d16c265b48bdfea83cb899c42fe8063f464046f89e"
+        },
+        {
+          "file": "tides.png",
+          "bytes": 2938804,
+          "sha256": "6db27772a23d62d5cd572479d0bc11da8530e78ec916ec1bed5ef3bbc9d4b5ba"
+        },
+        {
+          "file": "bloom-fx.png",
+          "bytes": 2492814,
+          "sha256": "1605145b30d40c5f36c696e0d4126d7f6370c51dcf0450a92e4945e26a5b09c5"
+        },
+        {
+          "file": "tide-worlds.png",
+          "bytes": 3424557,
+          "sha256": "7cf6e985ab53efe0705110fc245f6e3149274ce40873d024610198252976c48e"
+        },
+        {
+          "file": "tide-relics.png",
+          "bytes": 2558127,
+          "sha256": "1d6859a6813dd7770e9165e93647b9bfc53423f2759da18c8416430e893f5e27"
+        },
+        {
+          "file": "shield-relics.png",
+          "bytes": 2215251,
+          "sha256": "837c89c62025513a65ef4ca6aade41dfebb7172a482176bc045868e7f6dec272"
+        },
+        {
+          "file": "astea.png",
+          "bytes": 1780539,
+          "sha256": "94a5034306511601a1f3c85b7d6421181c203c6d9bf15053a93c6152ee34e2fe"
+        },
+        {
+          "file": "celestial-relics.png",
+          "bytes": 2221479,
+          "sha256": "6a23950b308d0d9a7f263de97d0065e85f98c36fb367e88ab9e1bca955cbc9b5"
+        },
+        {
+          "file": "celestial-world.png",
+          "bytes": 2672808,
+          "sha256": "91031de836e0c901a04d076464a7e80922394d9611fe8a3e0bf476635efdaef9"
+        },
+        {
+          "file": "balance-relics.png",
+          "bytes": 2436055,
+          "sha256": "978fdf832fbfd082ecae0550086745262d51d6a3d7786f82f76384fbff70ab31"
+        },
+        {
+          "file": "astral-relics.png",
+          "bytes": 2576329,
+          "sha256": "3f2adc102aa36d79965c76e03a0e04c4dbbf864df45a6bed59044e401364aa21"
+        },
+        {
+          "file": "holy-flame.png",
+          "bytes": 2220453,
+          "sha256": "b3a774ec4641a61f2dc5e32225e1a6441c4e1a19e5bfb36a57ba81c0612eb641"
+        },
+        {
+          "file": "wardrobe-veil.png",
+          "bytes": 2188184,
+          "sha256": "ecb457903b967c8c11b80b3bf202ec0df296d371d6643a0454dd5878a46128b6"
+        },
+        {
+          "file": "shop-items.png",
+          "bytes": 2017989,
+          "sha256": "ebff51d0108ec8f34d6d80e909cecb9e445c855de88646d33c4befe0bb9218c5"
+        },
+        {
+          "file": "dark-fairy.png",
+          "bytes": 319164,
+          "sha256": "7234ce5ecdec750051b2f3f801dea74345b81625a28f98321e189876104bcd9f"
+        },
+        {
+          "file": "costume-tickets.svg",
+          "bytes": 5589,
+          "sha256": "ad452c2c6b629722fbba9f76ad12d8f97f2efa7af42af6374122ac08108d403a"
+        },
+        {
+          "file": "night-pajama.png",
+          "bytes": 345355,
+          "sha256": "d8e7c79a2d175d641cd31b788d598bc3b0c1dda9e2ff321e42dfc0f4810c0d95"
+        },
+        {
+          "file": "night-longcoat.png",
+          "bytes": 362104,
+          "sha256": "0ab90bb0403dd31ad1ad6433b82ee2f5fac95d48fbf5aeaab6a14317714628d8"
+        },
+        {
+          "file": "rumi-school.png",
+          "bytes": 337613,
+          "sha256": "5637fb4960e131e88155b8c7b7c739e05f8e8a451d8ea5847fc79f42799d76b0"
+        },
+        {
+          "file": "rumi-sailor.png",
+          "bytes": 412272,
+          "sha256": "83669e3c9a53104371afb01fc3051b9feddb4546cb0c33abefbc8a61f5f4b56c"
+        },
+        {
+          "file": "zeke-paladin.png",
+          "bytes": 565985,
+          "sha256": "03f27be746baab3171ae6b4d0dc8845852e836bdd9ff03bf144a2130beaa2fe0"
+        },
+        {
+          "file": "luna-gothic.png",
+          "bytes": 1002009,
+          "sha256": "d6da9e83a861df97cdc992ce0efb70617973e9b586b64cd7024cee48a19485a4"
+        },
+        {
+          "file": "luna-shadowcat.png",
+          "bytes": 930619,
+          "sha256": "5e2bcfc5163f46b27f08f506144bdda3ea05b2594f135e4e285a8793155d37e5"
+        },
+        {
+          "file": "snow-snowmaid.png",
+          "bytes": 951346,
+          "sha256": "a4496a2eee0cebe0be19f9cd7209d34e1c0474eb68532ba2c2153d888af7e2e6"
+        },
+        {
+          "file": "jasmine-idol.png",
+          "bytes": 1084603,
+          "sha256": "8d428d1873d3da00e5f820252fdc2b6b0e4db2c692e424afb47a594396c17aee"
+        },
+        {
+          "file": "jasmine-wedding.png",
+          "bytes": 1116869,
+          "sha256": "1c51d1c0b63e87cfa97822a2df85f34670dd354f9a1dae2123a5052ce9582ae1"
+        },
+        {
+          "file": "zeke-yukata.png",
+          "bytes": 570475,
+          "sha256": "c8e6d19f64d911e1d7bc3d49528151e72b7c71c613324f00d019b6a19b770fa5"
+        },
+        {
+          "file": "snow-sakurabunny.png",
+          "bytes": 879950,
+          "sha256": "7faad60470895b5415c41c0092fc6373c6aaee4e54070205af9d646fc5363b6b"
+        },
+        {
+          "file": "harmonious.png",
+          "bytes": 1642897,
+          "sha256": "d2c74dcb0eae0ae14e459984d2618946fc83c85d47b10fb77763b30837b98730"
+        },
+        {
+          "file": "harmonious-world.png",
+          "bytes": 2694129,
+          "sha256": "1e89742f4672ab68e66096bee941c094b9b8d865d621974ef22080ee2d5d0cc8"
+        },
+        {
+          "file": "gold-dragon.png",
+          "bytes": 1944642,
+          "sha256": "ff4a954e8661ad4a3bcb1673d393a46f7a11d00cba0ff6d5ba7ac570754c9276"
+        },
+        {
+          "file": "gold-dragon-world.png",
+          "bytes": 2580357,
+          "sha256": "27784b6b77cf7c3b90e527bf03350c914ccb305cd66a0e2464a4fda16660adfc"
+        },
+        {
+          "file": "ancient-soul.png",
+          "bytes": 1718057,
+          "sha256": "e25d8e18cc2d7dcf4ff1e89f116299cc7e0c1abb28d085e52f90777bdee04174"
+        },
+        {
+          "file": "ancient-soul-world.png",
+          "bytes": 2826303,
+          "sha256": "20ccabc0b8eea5ce203f14db90f8aecf394d6fc8780e097db8b1510de74b4491"
+        },
+        {
+          "file": "behemoth.png",
+          "bytes": 1845485,
+          "sha256": "ef57cbc6a4607e9fed88701c50b621d2b95df1b4e4767ad74ee217c3dcf595be"
+        },
+        {
+          "file": "behemoth-world.png",
+          "bytes": 2491017,
+          "sha256": "68362752134001a6589530d7123ebe5aa667f0edf667ac492c13097880d685cc"
+        },
+        {
+          "file": "time-ruler.png",
+          "bytes": 1895311,
+          "sha256": "465819c72458a8ebfcd9fbb87257d6296a85cd8d799f795eefcc31e5f60ec6c4"
+        },
+        {
+          "file": "time-ruler-world.png",
+          "bytes": 2899705,
+          "sha256": "cae92e7470390c7e10becc23429ac047cd78f8a16c912c5e914623151d647cf7"
+        }
+      ]
+    },
+    "output": {
+      "fileCount": 149,
+      "bytes": 8045440,
+      "format": "webp",
+      "files": [
+        {
+          "file": "heroes/0.webp",
+          "bytes": 59354,
+          "width": 512,
+          "height": 512,
+          "sha256": "6ba1599b6bc4bf192d8d5b374aa7424fab37dcad6b498a0f0f0e748b29b7c647"
+        },
+        {
+          "file": "heroes/1.webp",
+          "bytes": 57456,
+          "width": 512,
+          "height": 512,
+          "sha256": "b188a9b9e1864d802243de380856fcfa416d9d50652dc68e2c79983423d23603"
+        },
+        {
+          "file": "heroes/2.webp",
+          "bytes": 61048,
+          "width": 512,
+          "height": 512,
+          "sha256": "9615e20fb8e9276f4f8681ef74899469b8310139edbbda6636940f625328c0e4"
+        },
+        {
+          "file": "heroes/3.webp",
+          "bytes": 61914,
+          "width": 512,
+          "height": 512,
+          "sha256": "84a5079cafd8788431cef1ed2e3dcf1d0c55bb70ae3993fc9ac6971f40d4e31e"
+        },
+        {
+          "file": "bosses/0.webp",
+          "bytes": 45942,
+          "width": 384,
+          "height": 384,
+          "sha256": "6343d7d4252e695da5bd7fa6c11f2f1d66c2c815018f502001bdd39ef2024730"
+        },
+        {
+          "file": "bosses/1.webp",
+          "bytes": 65854,
+          "width": 384,
+          "height": 384,
+          "sha256": "2bb01806ca1386aa8887474c7902ca61f7f8bb839dfa9412cdb6e6ebde7fb933"
+        },
+        {
+          "file": "bosses/2.webp",
+          "bytes": 68902,
+          "width": 384,
+          "height": 384,
+          "sha256": "e8c7c19669b841ce57cbc2b703787438a56def5abd6474a3deaf11578b68a6ac"
+        },
+        {
+          "file": "bosses/3.webp",
+          "bytes": 71324,
+          "width": 384,
+          "height": 384,
+          "sha256": "d2eadd864ffc03af1cb4aa003490feb9b549405189940786f01db405bc3c3f60"
+        },
+        {
+          "file": "enemies/0.webp",
+          "bytes": 52278,
+          "width": 384,
+          "height": 384,
+          "sha256": "f5aa5b5b722496654c7432d55d8eff2e61d106b5a39d96826c4f2e07e58940a4"
+        },
+        {
+          "file": "enemies/1.webp",
+          "bytes": 57748,
+          "width": 384,
+          "height": 384,
+          "sha256": "b30f6bff7b787aa694f9f1bfaa8c859251bf6d19f6e9496e2b8aa548cda70702"
+        },
+        {
+          "file": "enemies/2.webp",
+          "bytes": 50246,
+          "width": 384,
+          "height": 384,
+          "sha256": "e70a20cb364ed2c6b3069c255717cf30b50b8296d92e60b1be80c289a417ab5a"
+        },
+        {
+          "file": "enemies/3.webp",
+          "bytes": 48148,
+          "width": 384,
+          "height": 384,
+          "sha256": "db3bfdaa1f190edcdc7703f4f6722f5cb35346def49c94bd76e7286ab249da0d"
+        },
+        {
+          "file": "companions/0.webp",
+          "bytes": 50696,
+          "width": 512,
+          "height": 512,
+          "sha256": "a6b2414d4a1bc77edabfab2cdf7815c77300b26fa55729dea2239eceabb3fe31"
+        },
+        {
+          "file": "companions/1.webp",
+          "bytes": 73608,
+          "width": 512,
+          "height": 512,
+          "sha256": "24649fe33c6f86cdf89231f7bffe43ed832709d0da5bd26dd721a4da06dd2d6a"
+        },
+        {
+          "file": "companions/2.webp",
+          "bytes": 40362,
+          "width": 512,
+          "height": 512,
+          "sha256": "89033e4dad2659cc3e85711379f4b7acfa2fe4efb9ce158c98b74fcc956db813"
+        },
+        {
+          "file": "companions/3.webp",
+          "bytes": 78964,
+          "width": 512,
+          "height": 512,
+          "sha256": "3417e04dec0a4c7ffee4f2a46ae49d46f366023c3a5324d92739906dc3e0cc1c"
+        },
+        {
+          "file": "secrets/0.webp",
+          "bytes": 67686,
+          "width": 512,
+          "height": 512,
+          "sha256": "d7b3f3511f7147ad4d1651685955c03c47225d7a18e933499b14058742ea2a7a"
+        },
+        {
+          "file": "secrets/1.webp",
+          "bytes": 59406,
+          "width": 512,
+          "height": 512,
+          "sha256": "06f9e9b844fe156615596f007c0a1609d9a7331e00b90bbb43a5410c563710d9"
+        },
+        {
+          "file": "secrets/2.webp",
+          "bytes": 74272,
+          "width": 512,
+          "height": 512,
+          "sha256": "262520a11ed3e5370cd48a55f7c0a3cf888ca03d659b9fbdc39316e69e3ab19e"
+        },
+        {
+          "file": "secrets/3.webp",
+          "bytes": 99782,
+          "width": 512,
+          "height": 512,
+          "sha256": "0f72363b154d398b270255c4ab61ccbcfb3d203fb97f0ad85f17840f4c367991"
+        },
+        {
+          "file": "sentinels/0.webp",
+          "bytes": 77304,
+          "width": 384,
+          "height": 384,
+          "sha256": "44da3cf4ab1cf40661425c11c788b62aee9c2ea1541b43b0ac3e11979ad71382"
+        },
+        {
+          "file": "sentinels/1.webp",
+          "bytes": 74186,
+          "width": 384,
+          "height": 384,
+          "sha256": "b878e899ce59cbd2f76dfa7c0f5ec68723d3195a6ac40f6c4733a3908ccc5a1f"
+        },
+        {
+          "file": "sentinels/2.webp",
+          "bytes": 77710,
+          "width": 384,
+          "height": 384,
+          "sha256": "b96688666200ef3450c8e572302565be656f6b948f7b26b80488caa56d4a6155"
+        },
+        {
+          "file": "sentinels/3.webp",
+          "bytes": 78328,
+          "width": 384,
+          "height": 384,
+          "sha256": "8e856525f3453b09ddc3bf248f2b3a38526042a968425f307a053cb642a95325"
+        },
+        {
+          "file": "relics/0.webp",
+          "bytes": 40348,
+          "width": 384,
+          "height": 384,
+          "sha256": "79a88e82f8f1d619cd982ddbda70cfd21acc79dc18d8bcc0c253dd73353941c5"
+        },
+        {
+          "file": "relics/1.webp",
+          "bytes": 32356,
+          "width": 384,
+          "height": 384,
+          "sha256": "16e08603b102e0a8f9cfe3a1d7df98e95159d069cd993f0858fcf893866d2b16"
+        },
+        {
+          "file": "relics/2.webp",
+          "bytes": 40530,
+          "width": 384,
+          "height": 384,
+          "sha256": "7ba3b7efd1f7bb396375fb1b386bae566d37d5f1edad3af879ff3bdfa85bc0ab"
+        },
+        {
+          "file": "relics/3.webp",
+          "bytes": 28548,
+          "width": 384,
+          "height": 384,
+          "sha256": "950b0ea4ad7136aadb595c9a9d521d977262b68968693eede96d95187c906083"
+        },
+        {
+          "file": "relics/4.webp",
+          "bytes": 37204,
+          "width": 384,
+          "height": 384,
+          "sha256": "2fcdbb3ea2aaf45a01f96a8482dbdedbd916907f3135631e0525fecf5a774fdc"
+        },
+        {
+          "file": "relics/5.webp",
+          "bytes": 40534,
+          "width": 384,
+          "height": 384,
+          "sha256": "89d05c8b842f9dc1561c751e160a82ab96c1b7b70f110e0f1d01c588407898c1"
+        },
+        {
+          "file": "relics/6.webp",
+          "bytes": 41644,
+          "width": 384,
+          "height": 384,
+          "sha256": "c97ddccd723bd12e65c5b155fae9f2776c1e5c7dcbabec290480226707bfbb77"
+        },
+        {
+          "file": "relics/7.webp",
+          "bytes": 30094,
+          "width": 384,
+          "height": 384,
+          "sha256": "be0d51c4b3ecf34fbb3957b30eefa287059f24997a4da44f2c559f83649f69fd"
+        },
+        {
+          "file": "relics/8.webp",
+          "bytes": 35822,
+          "width": 384,
+          "height": 384,
+          "sha256": "a3a9f47772ecf1f654e8a03a13a23722fd66c1273112508b7ae253ef32e8c3c8"
+        },
+        {
+          "file": "relics/9.webp",
+          "bytes": 22720,
+          "width": 384,
+          "height": 384,
+          "sha256": "0b5e92e07e2ef264211cbf1ca86b217003a77a4fb6f7fd3a55514890475b4285"
+        },
+        {
+          "file": "relics/10.webp",
+          "bytes": 35860,
+          "width": 384,
+          "height": 384,
+          "sha256": "eaffaa16d1f5d57ee9523c6de1d8027d8ccf3ab3f44730785558ff8a7719ed17"
+        },
+        {
+          "file": "relics/11.webp",
+          "bytes": 49526,
+          "width": 384,
+          "height": 384,
+          "sha256": "e4e99b7b540e5b17fefea6b4928f5333b610085346f3869e74e7d14725d2ce45"
+        },
+        {
+          "file": "relics/12.webp",
+          "bytes": 41602,
+          "width": 384,
+          "height": 384,
+          "sha256": "596c26c8ea3b872e5511c1c2cbf48041b6306c8c855506db7f77c409d00af85c"
+        },
+        {
+          "file": "relics/13.webp",
+          "bytes": 32518,
+          "width": 384,
+          "height": 384,
+          "sha256": "a0311fca420e0213c2e0d2ec57cf3ca0fe6d88eeb8672c6e1e55c128a3b02c76"
+        },
+        {
+          "file": "relics/14.webp",
+          "bytes": 35086,
+          "width": 384,
+          "height": 384,
+          "sha256": "8507832a8503d83ee7db92fb564c7baeba08d6b57cd84a7b142e667134bc0c86"
+        },
+        {
+          "file": "relics/15.webp",
+          "bytes": 30884,
+          "width": 384,
+          "height": 384,
+          "sha256": "1ec17184d3b9d464dcd8d6326e72387f7c9be1f12a3147c292cd8dc531e07b26"
+        },
+        {
+          "file": "tides/0.webp",
+          "bytes": 88342,
+          "width": 384,
+          "height": 384,
+          "sha256": "6ce0d91d438754009921dea47d7a6c254822ebafcfbdf361c9ea1d1287a23827"
+        },
+        {
+          "file": "tides/1.webp",
+          "bytes": 98744,
+          "width": 384,
+          "height": 384,
+          "sha256": "c83b8a3cecb4287b54b2a23a8930f68ce35cc14892e0736f36148e356ac56a56"
+        },
+        {
+          "file": "tides/2.webp",
+          "bytes": 100626,
+          "width": 384,
+          "height": 384,
+          "sha256": "d8a6353e4a4a88b1f9c2df53621baf7ffab346d24d7b806b984e404234be4190"
+        },
+        {
+          "file": "tides/3.webp",
+          "bytes": 104526,
+          "width": 384,
+          "height": 384,
+          "sha256": "666d4b292831fd958d44201a7e11dbf3fb4b2ded8c692a6fc36847028525ebc5"
+        },
+        {
+          "file": "bloom-fx/0.webp",
+          "bytes": 99472,
+          "width": 384,
+          "height": 384,
+          "sha256": "f7548b7a9443a8dc85d4bf78e3681b5d46232c897a28df9dd73e8a98d59dc898"
+        },
+        {
+          "file": "bloom-fx/1.webp",
+          "bytes": 88840,
+          "width": 384,
+          "height": 384,
+          "sha256": "6ad1ae066ef9734ef14d0836d62acd770f373ae6ad359d7cf61bda190172216b"
+        },
+        {
+          "file": "bloom-fx/2.webp",
+          "bytes": 97878,
+          "width": 384,
+          "height": 384,
+          "sha256": "d0b0bba2e5a5a32870813fa34fd1c8794ffa1e048021f378f0e835528920be4e"
+        },
+        {
+          "file": "bloom-fx/3.webp",
+          "bytes": 85724,
+          "width": 384,
+          "height": 384,
+          "sha256": "bd59d9684f7903259cacb7ee8fbff528bbb63704cf40d8e218ad98a03e1aa9dd"
+        },
+        {
+          "file": "astea/0.webp",
+          "bytes": 58416,
+          "width": 384,
+          "height": 384,
+          "sha256": "279137de2c3b276bc5e48bce4eb0710998c9ef3be3bb50962f2eddc2b80f8600"
+        },
+        {
+          "file": "harmonious/0.webp",
+          "bytes": 52960,
+          "width": 384,
+          "height": 384,
+          "sha256": "5883462c8d19b6579065f55a6a8aa5b2feca854bce48b213e3c26ab0bb29b564"
+        },
+        {
+          "file": "gold-dragon/0.webp",
+          "bytes": 63076,
+          "width": 384,
+          "height": 384,
+          "sha256": "12f1693b6300732fdc20a8cdb7f78b2e78c9029c116c1e23bda4d1c07fd67c6a"
+        },
+        {
+          "file": "ancient-soul/0.webp",
+          "bytes": 56690,
+          "width": 384,
+          "height": 384,
+          "sha256": "4fc8d0ef1013672f529ecca83a22d0915970fce3c59431b29be475550c695503"
+        },
+        {
+          "file": "behemoth/0.webp",
+          "bytes": 61848,
+          "width": 384,
+          "height": 384,
+          "sha256": "9d43aeb400fa46110bb5b434918ef59902532b9c036640f52e943d46abcd56f5"
+        },
+        {
+          "file": "time-ruler/0.webp",
+          "bytes": 57558,
+          "width": 384,
+          "height": 384,
+          "sha256": "30c174b96fdca3217c67fca28c85c5776b3e37b9ef1a3a8ee0ddced5af821133"
+        },
+        {
+          "file": "costumes/0.webp",
+          "bytes": 32794,
+          "width": 512,
+          "height": 512,
+          "sha256": "90d05e8e786b181f3abf699c57504ffde34423a500d0f23f2a7fdf40dd6062d5",
+          "registration": {
+            "left": 135,
+            "top": 84,
+            "width": 223,
+            "height": 359,
+            "scaleX": 0.6059782608695652,
+            "scaleY": 0.6053962900505903,
+            "referenceEyes": [
+              240,
+              216,
+              283,
+              221
+            ],
+            "sourceEyes": [
+              174,
+              218,
+              245,
+              227
+            ]
+          }
+        },
+        {
+          "file": "costumes/1.webp",
+          "bytes": 33988,
+          "width": 512,
+          "height": 512,
+          "sha256": "b1c2c512b2d52e998c428cb3de408843b715eb882384063472f9dafcfb995ce9",
+          "registration": {
+            "left": 129,
+            "top": 76,
+            "width": 235,
+            "height": 359,
+            "scaleX": 0.6151832460732984,
+            "scaleY": 0.6147260273972602,
+            "referenceEyes": [
+              240,
+              216,
+              283,
+              221
+            ],
+            "sourceEyes": [
+              181,
+              227,
+              251,
+              235
+            ]
+          }
+        },
+        {
+          "file": "costumes/2.webp",
+          "bytes": 48274,
+          "width": 512,
+          "height": 512,
+          "sha256": "fe5f968e7a3b2fcba14b2b9124499aeec55bd6ad5492ac9b3fd4d71873364b4b",
+          "registration": {
+            "left": 63,
+            "top": 77,
+            "width": 345,
+            "height": 391,
+            "scaleX": 0.711340206185567,
+            "scaleY": 0.7109090909090909,
+            "referenceEyes": [
+              260,
+              183,
+              307,
+              199
+            ],
+            "sourceEyes": [
+              278,
+              146,
+              342,
+              174
+            ]
+          }
+        },
+        {
+          "file": "costumes/3.webp",
+          "bytes": 63278,
+          "width": 512,
+          "height": 512,
+          "sha256": "c96ed92f363ccb40a6543a84cd4679507318ee16037b476d2139bc673358c97c",
+          "registration": {
+            "left": 75,
+            "top": 74,
+            "width": 336,
+            "height": 395,
+            "scaleX": 0.7133757961783439,
+            "scaleY": 0.7129963898916968,
+            "referenceEyes": [
+              260,
+              183,
+              307,
+              199
+            ],
+            "sourceEyes": [
+              260,
+              151,
+              325,
+              176
+            ]
+          }
+        },
+        {
+          "file": "costumes/4.webp",
+          "bytes": 68634,
+          "width": 512,
+          "height": 512,
+          "sha256": "8da8c1f0897481cce1fc7e333116f2c2a09837f762bae2792987f2e8f45c6f83",
+          "registration": {
+            "left": 44,
+            "top": 56,
+            "width": 430,
+            "height": 428,
+            "scaleX": 0.7583774250440917,
+            "scaleY": 0.7588652482269503,
+            "referenceEyes": [
+              276,
+              183,
+              321,
+              193
+            ],
+            "sourceEyes": [
+              306,
+              169,
+              366,
+              179
+            ]
+          }
+        },
+        {
+          "file": "costumes/5.webp",
+          "bytes": 78072,
+          "width": 512,
+          "height": 512,
+          "sha256": "a144b1aff6dc84f67099792f4b98d5a431190e8a69e6f8a9ce92a141a71eaf22",
+          "registration": {
+            "left": 18,
+            "top": 17,
+            "width": 436,
+            "height": 468,
+            "scaleX": 0.5931972789115646,
+            "scaleY": 0.5931558935361216,
+            "referenceEyes": [
+              240,
+              188,
+              285,
+              208
+            ],
+            "sourceEyes": [
+              376,
+              289,
+              449,
+              320
+            ],
+            "sourceFaceWidth": 128,
+            "referenceFaceWidth": 76
+          }
+        },
+        {
+          "file": "costumes/6.webp",
+          "bytes": 74850,
+          "width": 512,
+          "height": 512,
+          "sha256": "fd59336258e0520ccc788d14abac5ae119a58c0c5811f45ef8e1c9e7b4ce14d8",
+          "registration": {
+            "left": 42,
+            "top": 14,
+            "width": 371,
+            "height": 462,
+            "scaleX": 0.5796875,
+            "scaleY": 0.5796737766624843,
+            "referenceEyes": [
+              240,
+              188,
+              285,
+              208
+            ],
+            "sourceEyes": [
+              344,
+              301,
+              417,
+              333
+            ],
+            "sourceFaceWidth": 131,
+            "referenceFaceWidth": 76
+          }
+        },
+        {
+          "file": "costumes/7.webp",
+          "bytes": 61716,
+          "width": 512,
+          "height": 512,
+          "sha256": "39283f1eb884e61543fedd0cb9c3b910b95425e995e014bf609349bfdf230527",
+          "registration": {
+            "left": 89,
+            "top": 74,
+            "width": 330,
+            "height": 370,
+            "scaleX": 0.4263565891472868,
+            "scaleY": 0.42675893886966554,
+            "referenceEyes": [
+              234,
+              202,
+              273,
+              223
+            ],
+            "sourceEyes": [
+              344,
+              304,
+              429,
+              344
+            ],
+            "sourceFaceWidth": 209,
+            "referenceFaceWidth": 89
+          }
+        },
+        {
+          "file": "costumes/8.webp",
+          "bytes": 80960,
+          "width": 512,
+          "height": 512,
+          "sha256": "13d75546bab5c3d01461c07aa24171053e25e3906a2cda90a77aa677038c4406",
+          "registration": {
+            "left": 19,
+            "top": 45,
+            "width": 460,
+            "height": 415,
+            "scaleX": 0.5569007263922519,
+            "scaleY": 0.5563002680965148,
+            "referenceEyes": [
+              228,
+              171,
+              277,
+              172
+            ],
+            "sourceEyes": [
+              380,
+              228,
+              458,
+              228
+            ],
+            "sourceFaceWidth": 149,
+            "referenceFaceWidth": 83
+          }
+        },
+        {
+          "file": "costumes/9.webp",
+          "bytes": 81460,
+          "width": 512,
+          "height": 512,
+          "sha256": "5f0ecbed0c5749c3b4a6138600da26e9fc8ee9326497aa6738cf608c2f4b414f",
+          "registration": {
+            "left": 32,
+            "top": 52,
+            "width": 433,
+            "height": 403,
+            "scaleX": 0.5537084398976982,
+            "scaleY": 0.5535714285714286,
+            "referenceEyes": [
+              228,
+              171,
+              277,
+              172
+            ],
+            "sourceEyes": [
+              359,
+              213,
+              439,
+              217
+            ],
+            "sourceFaceWidth": 150,
+            "referenceFaceWidth": 83
+          }
+        },
+        {
+          "file": "costumes/10.webp",
+          "bytes": 69106,
+          "width": 512,
+          "height": 512,
+          "sha256": "d7bc479a83e2f58ac8dabf38ac397ad113a0f4083c3b1241b6084571272f070b",
+          "registration": {
+            "left": 53,
+            "top": 39,
+            "width": 411,
+            "height": 421,
+            "scaleX": 0.727433628318584,
+            "scaleY": 0.7271157167530224,
+            "referenceEyes": [
+              276,
+              183,
+              321,
+              193
+            ],
+            "sourceEyes": [
+              306,
+              198,
+              368,
+              211
+            ]
+          }
+        },
+        {
+          "file": "costumes/11.webp",
+          "bytes": 57394,
+          "width": 512,
+          "height": 512,
+          "sha256": "1c0a2755a763b46c345c7484476bd12ddc73b20631608eb009bf034117a498f3",
+          "registration": {
+            "left": 90,
+            "top": 74,
+            "width": 323,
+            "height": 367,
+            "scaleX": 0.4222222222222222,
+            "scaleY": 0.4223245109321059,
+            "referenceEyes": [
+              234,
+              202,
+              273,
+              223
+            ],
+            "sourceEyes": [
+              346,
+              309,
+              430,
+              349
+            ],
+            "sourceFaceWidth": 211,
+            "referenceFaceWidth": 89
+          }
+        },
+        {
+          "file": "companions/dark-fairy.webp",
+          "bytes": 64762,
+          "width": 512,
+          "height": 512,
+          "sha256": "c536d3006681447e23aee14febf9e2a578f831c599b0c4c268b25c609883534c"
+        },
+        {
+          "file": "worlds/0.webp",
+          "bytes": 106680,
+          "width": 450,
+          "height": 1200,
+          "sha256": "2100835516dcbf05836a862c100653947cd0146698d714e36bb0f49560ce791d"
+        },
+        {
+          "file": "worlds/1.webp",
+          "bytes": 117224,
+          "width": 450,
+          "height": 1200,
+          "sha256": "e149e27344ccf4967c28aa68ac848be8b554693751eff9942460cfeb3bcf9379"
+        },
+        {
+          "file": "worlds/2.webp",
+          "bytes": 86724,
+          "width": 450,
+          "height": 1200,
+          "sha256": "a98fef4748a12c6c12467d431c6041b8a8b22be0cb916c31320148f3540d3390"
+        },
+        {
+          "file": "worlds/3.webp",
+          "bytes": 105336,
+          "width": 450,
+          "height": 1200,
+          "sha256": "d9b5d9556dba30f9e9c4a283c0a60dd089a12b38895b23133697fa4487585221"
+        },
+        {
+          "file": "tide-worlds/0.webp",
+          "bytes": 160438,
+          "width": 450,
+          "height": 1200,
+          "sha256": "144d2feb1ff4cea56d5ea2391210313a8616340d1459a6e77380bdcccb3b17f4"
+        },
+        {
+          "file": "tide-worlds/1.webp",
+          "bytes": 152546,
+          "width": 450,
+          "height": 1200,
+          "sha256": "abb2bebf3efad1d95dd921ed2fefaa54a0ce0147000c1389f04251ca794130cc"
+        },
+        {
+          "file": "celestial-world/0.webp",
+          "bytes": 143146,
+          "width": 450,
+          "height": 1200,
+          "sha256": "7dd6f8de7025a2af4de36949c42ef33aaa3537702c71c83197212abe4efb5a91"
+        },
+        {
+          "file": "harmonious-world/0.webp",
+          "bytes": 135842,
+          "width": 450,
+          "height": 1200,
+          "sha256": "7797cff2980e276205ce0e510f6074ba647e12c025bdf7846327c396c87d01e4"
+        },
+        {
+          "file": "gold-dragon-world/0.webp",
+          "bytes": 120818,
+          "width": 450,
+          "height": 1200,
+          "sha256": "fd4cbc7f8d3d221362ea713b1656ce40ab6944ac0306a5e45ab5705826c500ca"
+        },
+        {
+          "file": "ancient-soul-world/0.webp",
+          "bytes": 143702,
+          "width": 450,
+          "height": 1200,
+          "sha256": "c74f02769d056a5a0f6e2968b2ffc02b6a8457639a5eef26a3b51ddeb6c9437e"
+        },
+        {
+          "file": "behemoth-world/0.webp",
+          "bytes": 107600,
+          "width": 450,
+          "height": 1200,
+          "sha256": "8f2712d5ae9750e9c076bed81e85f01809946b1702f79b9a6fa211dbb018a44c"
+        },
+        {
+          "file": "time-ruler-world/0.webp",
+          "bytes": 159734,
+          "width": 450,
+          "height": 1200,
+          "sha256": "7423ed675433defdf0c6664bab68c5c29fa20c08c89fee2dda00db3deaaeda46"
+        },
+        {
+          "file": "tide-relics/0.webp",
+          "bytes": 47874,
+          "width": 384,
+          "height": 384,
+          "sha256": "dc0973c762540c08c971ed05cf175ce25c11460fd4546fb751428a8ed09859a1"
+        },
+        {
+          "file": "tide-relics/1.webp",
+          "bytes": 58810,
+          "width": 384,
+          "height": 384,
+          "sha256": "869d65d098beaebf0007af935ee5dd7a82ffd926de58ce78b375c92852fda26a"
+        },
+        {
+          "file": "tide-relics/2.webp",
+          "bytes": 57252,
+          "width": 384,
+          "height": 384,
+          "sha256": "083ebc1513fd13450d50335e7d5e5e3f7bdfbfd7b164840428947e10c853929a"
+        },
+        {
+          "file": "tide-relics/3.webp",
+          "bytes": 56386,
+          "width": 384,
+          "height": 384,
+          "sha256": "7a670bed46be7ca1ab798d6667a255892ddfb2a5fe54e7e7c24caec747d21899"
+        },
+        {
+          "file": "tide-relics/4.webp",
+          "bytes": 35610,
+          "width": 384,
+          "height": 384,
+          "sha256": "fa04c8fa4e6ca6c2f3fd0637bb88172843003de211226965d3516aa4001b8e9a"
+        },
+        {
+          "file": "tide-relics/5.webp",
+          "bytes": 55710,
+          "width": 384,
+          "height": 384,
+          "sha256": "17a610203947e4918a8c4dbdcebd06092c3bccae8d566933277d3f2a37ffc524"
+        },
+        {
+          "file": "shield-relics/0.webp",
+          "bytes": 20680,
+          "width": 192,
+          "height": 192,
+          "sha256": "336a53826c153e50a6e180b56e6c66f9c5a1f0e84fde6cf6c8352a743ac8703a"
+        },
+        {
+          "file": "shield-relics/1.webp",
+          "bytes": 15176,
+          "width": 192,
+          "height": 192,
+          "sha256": "ef514c4fd8429ba7a1cc21c4e9799abb2076097d6473697edbf84100deec4786"
+        },
+        {
+          "file": "shield-relics/2.webp",
+          "bytes": 19624,
+          "width": 192,
+          "height": 192,
+          "sha256": "5e67f2e5f464c4f95793ca58ebb6d49dafe571fb5a7175a109b2d6ea39b00eb8"
+        },
+        {
+          "file": "shield-relics/3.webp",
+          "bytes": 11230,
+          "width": 192,
+          "height": 192,
+          "sha256": "6b3440f6ddab3efb8cd149c36731a57de9d6a7d5c0064772891fc208c9b15f94"
+        },
+        {
+          "file": "shield-relics/4.webp",
+          "bytes": 15546,
+          "width": 192,
+          "height": 192,
+          "sha256": "a3c1ad44dc0bce164a57731f1af82a71fb6cb4f92454d2c8a7ceea6b992aae91"
+        },
+        {
+          "file": "shield-relics/5.webp",
+          "bytes": 15124,
+          "width": 192,
+          "height": 192,
+          "sha256": "1997a047e3ecda0f3d7fd045f8ae8abe8a6c4fabdf29adae7ed84c56865da961"
+        },
+        {
+          "file": "shield-relics/6.webp",
+          "bytes": 15644,
+          "width": 192,
+          "height": 192,
+          "sha256": "2741ac4548592fe20884e2139e250be373181202869d0ebe60f9eb048ff802c4"
+        },
+        {
+          "file": "shield-relics/7.webp",
+          "bytes": 15804,
+          "width": 192,
+          "height": 192,
+          "sha256": "113570b63749e253c76a12ab47e297b874c0cd767d57dc8df61c166f97c5bad7"
+        },
+        {
+          "file": "shield-relics/8.webp",
+          "bytes": 23952,
+          "width": 192,
+          "height": 192,
+          "sha256": "2d3bfcee4da17761fe293ef69c8ec01503128e8ab185581c720271a49a920dfa"
+        },
+        {
+          "file": "shield-relics/9.webp",
+          "bytes": 18128,
+          "width": 192,
+          "height": 192,
+          "sha256": "c2e196123e5e3fd86b6c49604852be092d8decc8cd069c8598de4b6697d092b5"
+        },
+        {
+          "file": "shield-relics/10.webp",
+          "bytes": 19792,
+          "width": 192,
+          "height": 192,
+          "sha256": "90e3113635e9f06013d5d183a1c68a5aee2fb0487dd9fd6a504b00ff66593fea"
+        },
+        {
+          "file": "celestial-relics/0.webp",
+          "bytes": 16576,
+          "width": 192,
+          "height": 192,
+          "sha256": "fa456b2a43122d3a03bf9d6eb8e24d17b744125b68906089255d9126095eef73"
+        },
+        {
+          "file": "celestial-relics/1.webp",
+          "bytes": 14912,
+          "width": 192,
+          "height": 192,
+          "sha256": "afd0045cf2b8b0cfe4a6984bef2a5e68f8b988a18cdd70d7518483d61fe022f4"
+        },
+        {
+          "file": "celestial-relics/2.webp",
+          "bytes": 15230,
+          "width": 192,
+          "height": 192,
+          "sha256": "148f859565b533c9646c4cb78bfa89acb786852e4a47007965ac36e2ee0cb3d6"
+        },
+        {
+          "file": "celestial-relics/3.webp",
+          "bytes": 14336,
+          "width": 192,
+          "height": 192,
+          "sha256": "d48e68b0826b1c6b4e45087d4586276b3ef09dc1f7245ed6d51323699467a2fd"
+        },
+        {
+          "file": "balance-relics/0.webp",
+          "bytes": 19116,
+          "width": 192,
+          "height": 192,
+          "sha256": "85b8c8d7ee1932b7e19c0a80bcd76ed576bdfd3ff9d624f320661dc362d274e5"
+        },
+        {
+          "file": "balance-relics/1.webp",
+          "bytes": 15316,
+          "width": 192,
+          "height": 192,
+          "sha256": "bbae30d241b2c4022257523baedb59b0c72c4e4b9ba524b3811cccbcbabf48a6"
+        },
+        {
+          "file": "balance-relics/2.webp",
+          "bytes": 22198,
+          "width": 192,
+          "height": 192,
+          "sha256": "b90273972dc159575f3dfe9ef256fc4969a7dbe97985f6f70a88d43bd4b98ca3"
+        },
+        {
+          "file": "balance-relics/3.webp",
+          "bytes": 19322,
+          "width": 192,
+          "height": 192,
+          "sha256": "6dc5e005f55727975379180d59acbd64460131f3912cc6286e2b84140901db0c"
+        },
+        {
+          "file": "balance-relics/4.webp",
+          "bytes": 20474,
+          "width": 192,
+          "height": 192,
+          "sha256": "441966d2197899688d1f40518c4e61a3975c9ce1c361b75c0e75f6c7e0cb9489"
+        },
+        {
+          "file": "balance-relics/5.webp",
+          "bytes": 28562,
+          "width": 192,
+          "height": 192,
+          "sha256": "496a22e6945881fc4d308e37c0b99e79721f7b606d8656800079a5d0b5b11e6a"
+        },
+        {
+          "file": "shop-items/0.webp",
+          "bytes": 20730,
+          "width": 192,
+          "height": 192,
+          "sha256": "fa85a90cabb1c28df5a6d1cbc5b8fee4b6d3c60cf175b94d73e97776bfbdcdeb"
+        },
+        {
+          "file": "shop-items/1.webp",
+          "bytes": 17178,
+          "width": 192,
+          "height": 192,
+          "sha256": "c0db6a1ba328e3c81f31baeb4492c579b99942a378750e1e221da7a7a6c12403"
+        },
+        {
+          "file": "shop-items/2.webp",
+          "bytes": 17632,
+          "width": 192,
+          "height": 192,
+          "sha256": "89b2246d6f7eed48d4456257ecdf831eddddbe7bd8e0db77aa0e31fb9427e23d"
+        },
+        {
+          "file": "costume-tickets/0.webp",
+          "bytes": 5650,
+          "width": 192,
+          "height": 192,
+          "sha256": "c44e1578e64119ea59f4877056cf296a311e871f09ff1b654bad511ed03a26c3"
+        },
+        {
+          "file": "costume-tickets/1.webp",
+          "bytes": 5478,
+          "width": 192,
+          "height": 192,
+          "sha256": "c8f5a55780c80a1d168466e6486fb3a61bc390d6f627a4d38ec07ba846a4c905"
+        },
+        {
+          "file": "costume-tickets/2.webp",
+          "bytes": 5038,
+          "width": 192,
+          "height": 192,
+          "sha256": "4d78e2834bcd8ca88c02bea31daa33ce8e5fb301a83c277b429afd5031b84b4c"
+        },
+        {
+          "file": "costume-tickets/3.webp",
+          "bytes": 5516,
+          "width": 192,
+          "height": 192,
+          "sha256": "02f42b9613058e04cd7767106a66268223e663f01b06203693fcaad41edd692d"
+        },
+        {
+          "file": "astral-relics/0.webp",
+          "bytes": 20224,
+          "width": 192,
+          "height": 192,
+          "sha256": "712057faf01267f842131b727b74dfbeb5a816453a26169e72a5f7263eb05506"
+        },
+        {
+          "file": "astral-relics/1.webp",
+          "bytes": 23302,
+          "width": 192,
+          "height": 192,
+          "sha256": "5d0aba126468dbf5f9e96a9f9e364eb083cc2bafd0d962d302e771732139d965"
+        },
+        {
+          "file": "astral-relics/2.webp",
+          "bytes": 17868,
+          "width": 192,
+          "height": 192,
+          "sha256": "7d6e07ca13132676e03cfdf9ed7df89f48bdd7f153c95a11a4557bc2aa9fcce5"
+        },
+        {
+          "file": "astral-relics/3.webp",
+          "bytes": 27292,
+          "width": 192,
+          "height": 192,
+          "sha256": "93cb1b36aec559be647bdbc9e0ecaac5ec188e833c83f2dc3744ddefbb538b2a"
+        },
+        {
+          "file": "astral-relics/4.webp",
+          "bytes": 10840,
+          "width": 192,
+          "height": 192,
+          "sha256": "1883d495e28d7557abbae07365173baf1e399afc4d0bc84933ce2c9f8994c15e"
+        },
+        {
+          "file": "astral-relics/5.webp",
+          "bytes": 16378,
+          "width": 192,
+          "height": 192,
+          "sha256": "17f3147b4aaea747005a547033f5346b72baed3bbe2a15a89505dfb536391df0"
+        },
+        {
+          "file": "holy-flame/0.webp",
+          "bytes": 134934,
+          "width": 512,
+          "height": 512,
+          "sha256": "27c0cccbb7d81112ee684b870eaf763997aad6ebd5f0ed66770fcaa88a0b5d7c"
+        },
+        {
+          "file": "wardrobe-veil/0.webp",
+          "bytes": 127926,
+          "width": 512,
+          "height": 512,
+          "sha256": "f5871afe9a06c746d13d5c9010b9c6f026b20c37979a8a0d06103193d649910a"
+        },
+        {
+          "file": "combat-fx/0.webp",
+          "bytes": 29522,
+          "width": 512,
+          "height": 512,
+          "sha256": "664d036b186ae5e658c3fe41a8d1b913463fb935fe780bca357a08d289427108"
+        },
+        {
+          "file": "combat-fx/1.webp",
+          "bytes": 6302,
+          "width": 512,
+          "height": 512,
+          "sha256": "69dddf4d43639d1b3911fda5c29e0aa9149914de9d5ebc412874fea89df5cfc0"
+        },
+        {
+          "file": "combat-fx/2.webp",
+          "bytes": 8140,
+          "width": 512,
+          "height": 512,
+          "sha256": "bca6475fda58b7462b4066b68d87c5397b9ae9e990c3632b1368eeab381f2440"
+        },
+        {
+          "file": "combat-fx/3.webp",
+          "bytes": 8164,
+          "width": 512,
+          "height": 512,
+          "sha256": "bfc0d7bb6ce3302f470533f3dc801538ba8498c98edd878a0b906ea3ed508add"
+        },
+        {
+          "file": "spell-fx/0.webp",
+          "bytes": 62402,
+          "width": 512,
+          "height": 512,
+          "sha256": "fe7799a85329f7ac28fb9708cee21995cc2d1cf905ad48a9546cd12a32ac02c9"
+        },
+        {
+          "file": "spell-fx/1.webp",
+          "bytes": 36726,
+          "width": 512,
+          "height": 512,
+          "sha256": "69d381b825cfa1913762d603a8ebc89eb92fee400651a1cd421872253b99e830"
+        },
+        {
+          "file": "spell-fx/2.webp",
+          "bytes": 11192,
+          "width": 512,
+          "height": 512,
+          "sha256": "bcbf58c7bcc53ef0fce7a01404793f9c16615bdb8bb776ef734b1b80a0eff4aa"
+        },
+        {
+          "file": "spell-fx/3.webp",
+          "bytes": 3646,
+          "width": 512,
+          "height": 512,
+          "sha256": "f41ddbaa9f408d2552ae7017611777a92a2e9b47b5865a3c9e8ea0b267ccedf5"
+        },
+        {
+          "file": "spell-backdrops/0.webp",
+          "bytes": 20084,
+          "width": 512,
+          "height": 512,
+          "sha256": "3c3f49bf100838f4e2b2a4d338cb1527076113bb3847c7851f5a8c0acf39ae52"
+        },
+        {
+          "file": "spell-backdrops/1.webp",
+          "bytes": 13006,
+          "width": 512,
+          "height": 512,
+          "sha256": "2783192a4f118d5076f12d010a8b9009892b77764f2c77f809a44810c265cf53"
+        },
+        {
+          "file": "spell-backdrops/2.webp",
+          "bytes": 2974,
+          "width": 512,
+          "height": 512,
+          "sha256": "71361658cab9c7da1056e3e7580f1283105c6ed8006a54d68c80bd2dca93ba2f"
+        },
+        {
+          "file": "spell-backdrops/3.webp",
+          "bytes": 26536,
+          "width": 512,
+          "height": 512,
+          "sha256": "a9cdcb2164dfc4302628fec40eaaee54a95e3ff28892ed001744ff6fc2c7fec6"
+        },
+        {
+          "file": "luna-fx/0.webp",
+          "bytes": 36930,
+          "width": 512,
+          "height": 512,
+          "sha256": "8c58f8199bee5908eef6b5b02969c2ad48e2c85f438bc71e3b23df92d8630983"
+        },
+        {
+          "file": "luna-fx/1.webp",
+          "bytes": 15950,
+          "width": 512,
+          "height": 512,
+          "sha256": "3e0f8973b3b8bb7f1363525d6b58d684c4bba6d7bbeb2da6389373528f1693b2"
+        },
+        {
+          "file": "luna-fx/2.webp",
+          "bytes": 29428,
+          "width": 512,
+          "height": 512,
+          "sha256": "74b817860a7cb4a1b9a95fd80e0d1237174e0063f8987e771b15f39c50d30a29"
+        },
+        {
+          "file": "luna-fx/3.webp",
+          "bytes": 26294,
+          "width": 512,
+          "height": 512,
+          "sha256": "7843bde69fd0e63d36e83582aa8c7971842207651b3e390090f25d0ba0e42bc3"
+        },
+        {
+          "file": "hero-fx/0.webp",
+          "bytes": 17634,
+          "width": 512,
+          "height": 512,
+          "sha256": "8eb79e33c5d836af5961ab0c3a5f27b34912db23762282188ae038236c868218"
+        },
+        {
+          "file": "hero-fx/1.webp",
+          "bytes": 62892,
+          "width": 512,
+          "height": 512,
+          "sha256": "d446b72866dfecde63720a59fa3bf077eb3faf68ae67c36fd98c870b9fdd36f5"
+        },
+        {
+          "file": "hero-fx/2.webp",
+          "bytes": 68802,
+          "width": 512,
+          "height": 512,
+          "sha256": "29880c8e1f0cd1ba9d77bfd5de05b03179daf5796859e54574836fed67ea00bd"
+        },
+        {
+          "file": "hero-fx/3.webp",
+          "bytes": 76812,
+          "width": 512,
+          "height": 512,
+          "sha256": "938cfde074c427bdd5c30a00f4d12438f20d3ae991a5f9865b12f5c0f0541987"
+        },
+        {
+          "file": "night-fx/0.webp",
+          "bytes": 120556,
+          "width": 512,
+          "height": 512,
+          "sha256": "d8f657f4103033a7ea0b3a8d6544bbd14dbd083e7a4205658cba07b8bc99d322"
+        },
+        {
+          "file": "night-fx/1.webp",
+          "bytes": 121332,
+          "width": 512,
+          "height": 512,
+          "sha256": "8845e9d4074dd24465441a6bf3f8438904a5d2578355c0a74b705082c22c65ae"
+        },
+        {
+          "file": "night-fx/2.webp",
+          "bytes": 139272,
+          "width": 512,
+          "height": 512,
+          "sha256": "886bd2b9a7de0ef989c8c2073f824afd517bb317104afc93b7b7bcf49b913881"
+        },
+        {
+          "file": "night-fx/3.webp",
+          "bytes": 139084,
+          "width": 512,
+          "height": 512,
+          "sha256": "ae364b57d277aaf381933a88ec582e66c0d2853b8d800cb23bbda0c16981adc6"
+        },
+        {
+          "file": "dream-fx/0.webp",
+          "bytes": 42512,
+          "width": 512,
+          "height": 512,
+          "sha256": "6cb76ce6b7a40be2c4e9c9cdb76665ec586f0db2ce937a2b976f2aa2b7762f3c"
+        },
+        {
+          "file": "dream-fx/1.webp",
+          "bytes": 43476,
+          "width": 512,
+          "height": 512,
+          "sha256": "ddc0e5ff42c97c598221bbca4cdffa357b407fe11d107916394e96c6a8541a34"
+        },
+        {
+          "file": "dream-fx/2.webp",
+          "bytes": 79584,
+          "width": 512,
+          "height": 512,
+          "sha256": "ca9f34fead1ebab4b42df4fcffd18e33f40915044615ade2ffb7c17bd1ba2c1e"
+        },
+        {
+          "file": "dream-fx/3.webp",
+          "bytes": 54246,
+          "width": 512,
+          "height": 512,
+          "sha256": "cc736b1d52736dfa461160909c5a7f36f9149cd7f51d6f1b973183956f004f93"
+        }
+      ]
+    },
+    "reduction": {
+      "bytes": 91768662,
+      "percent": 91.94
+    },
+    "qualityProbes": [
+      {
+        "source": "heroes.png",
+        "sourceBytes": 2016633,
+        "qualities": [
+          {
+            "quality": 72,
+            "bytes": 165002
+          },
+          {
+            "quality": 80,
+            "bytes": 198712
+          },
+          {
+            "quality": 88,
+            "bytes": 262918
+          },
+          {
+            "quality": 94,
+            "bytes": 354496
+          }
+        ]
+      },
+      {
+        "source": "worlds.jpg",
+        "sourceBytes": 582051,
+        "qualities": [
+          {
+            "quality": 72,
+            "bytes": 255800
+          },
+          {
+            "quality": 80,
+            "bytes": 324742
+          },
+          {
+            "quality": 88,
+            "bytes": 459294
+          },
+          {
+            "quality": 94,
+            "bytes": 631678
+          }
+        ]
+      }
+    ]
+  }
+}
