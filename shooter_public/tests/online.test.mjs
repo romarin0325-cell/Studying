@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import worker from '../deploy/cloudflare/worker.mjs';
 import { localD1, localEnv } from '../tools/local-d1.mjs';
 import { createCounts, createNotes, createRanking, newKey, validBoards } from '../src/online.js';
@@ -40,6 +41,17 @@ test('play counts: grouped by day, no cookie, nothing repeated', async () => {
   const env = localEnv(DB); for (const [bad, status] of [[post('/api/event', '{'), 400], [post('/api/event', { events: [] }), 400], [post('/api/event', { events: Array(9).fill({ event: 'step', fields: { step: 'open' } }) }), 400], [post('/api/event', { events: [{ event: 'step', fields: { step: 'open' } }] }, { headers: { origin: 'https://other.test' } }), 403], [post('/api/event', 'x'.repeat(9000)), 400], [new Request(ORIGIN + '/api/event'), 405]]) assert.equal((await worker.fetch(bad, env)).status, status);
   assert.equal((await worker.fetch(post('/api/event', { events: [{ event: 'step', fields: { step: 'open' } }] }), localEnv(DB, true, 0))).status, 429);
   db.exec("UPDATE daily_budget SET used=40000 WHERE kind='events'"); assert.equal((await worker.fetch(post('/api/event', { events: [{ event: 'step', fields: { step: 'open' } }] }), env)).status, 429); assert.equal(db.prepare("SELECT hits FROM daily_counts WHERE event='step'").get().hits, 1, 'a full day takes no more'); db.close();
+});
+
+test('the report: where people left, how long they played, how fast they went on', async () => {
+  const { db, DB } = localD1(), counts = createCounts({ enabled: true, send: site(localEnv(DB)), every: 0 }), at = { where: 'flight', place: '1', stage: 3, boss: true };
+  const many = (n, name, fields) => { for (let i = 0; i < n; i++) assert.ok(counts.count(name, fields)); };
+  many(5, 'away', { ...at, minutes: '5_10m', flights: '2' }); many(2, 'back', at); many(2, 'away', { where: 'result', place: 'none', stage: 0, boss: false, minutes: '3_5m', flights: '1' }); many(2, 'back', { where: 'result', place: 'none', stage: 0, boss: false });
+  many(3, 'after_flight', { place: '0', result: 'win', gift: 'guardian', next: 'next', wait: '5_15s' }); many(1, 'after_flight', { place: '1', result: 'loss', gift: 'none', next: 'home', wait: 'over_1m' });
+  assert.equal(counts.count('back', { where: 'flight' }), false, 'half an answer is no answer'); while (await counts.flush());
+  const sql = readFileSync(new URL('../deploy/cloudflare/report.sql', import.meta.url), 'utf8').replace(/^--.*$/gm, '').split(';').map(s => s.trim()).filter(Boolean), rows = sql.map(q => db.prepare(q).all().map(r => ({ ...r }))), by = key => rows.find(r => r[0] && key in r[0]);
+  assert.equal(sql.length, 7); assert.deepEqual(by('left_for_good'), [{ screen: 'flight', place: '1', stage: 3, boss: 1, left_for_good: 3 }], 'who came back is not gone');
+  assert.deepEqual(by('since_open'), [{ since_open: '5_10m', times: 5 }, { since_open: '3_5m', times: 2 }]); assert.deepEqual(by('wait'), [{ result: 'win', gift: 'guardian', wait: '5_15s', times: 3 }]); db.close();
 });
 
 test('notes: the words arrive as written and nothing else does', async () => {

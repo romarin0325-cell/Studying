@@ -68,6 +68,12 @@ test('a flight can be put down at any stage door and picked up again', () => {
   for (const bad of [null, {}, { ...entry, room: 3 }, { ...entry, lives: 'a' }, { ...entry, artifacts: null }]) assert.equal(validCheckpoint(bad), false);
 });
 
+test('more than three relics count like the original counts them', () => {
+  const ids = ['frozen', 'origin', 'clover', 'holy', 'dream'], theirs = new Game({ challenge: true, mode: 'normal', artifacts: ids.slice(0, 3), height: 960, seed: 5 });
+  theirs.room = 2; theirs.phase = 'quiz'; theirs.pendingArtifacts = [ids[3]]; theirs.chooseChallengeArtifact(ids[3]); theirs.room = 2; theirs.phase = 'quiz'; theirs.pendingArtifacts = [ids[4]]; theirs.chooseChallengeArtifact(ids[4]);
+  const ours = make({ artifacts: ids }); assert.equal(ours.artifacts.size, 5); assert.equal(ours.maxLife, theirs.maxLife); assert.equal(ours.maxBombs, theirs.maxBombs); assert.equal(ours.attackBonus, theirs.attackBonus); assert.ok(ours.player.barrier); assert.equal(ours.power, 2); assert.ok(ours.player.lives <= ours.maxLife && ours.player.lives > 3);
+});
+
 test('one free revival, and it needs no quiz', () => {
   const g = make({}); assert.equal(g.reviveRemaining, 1); g.phase = 'defeat'; g.finished = true;
   assert.ok(g.revive(true)); assert.equal(g.reviveRemaining, 0); assert.ok(g.player.lives >= 1 && !g.finished);

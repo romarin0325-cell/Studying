@@ -64,6 +64,8 @@ textarea,input{-webkit-user-select:text;user-select:text}
 .gifts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 2px}
 .gift{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:2px 12px 3px 5px;border-radius:17px;background:#fff3cc;color:#6b4700;font-size:13.5px;font-weight:800;letter-spacing:-.03em}
 .gift img{width:28px;height:28px;object-fit:contain}
+.gift .icon{margin-left:5px;font-size:18px;color:#d18a05}.gift.event{background:#ffe3e7;color:#a1263b}.gift.event .icon{color:var(--coral)}
+.relic-slots.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.relic-slots.n5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.relic-slots.n5 .relic-slot b,.relic-slots.n4 .relic-slot b{font-size:11px;letter-spacing:-.07em}
 .gift.guardian{background:var(--cobalt);color:#fff}.gift.guardian img{width:32px;height:32px}
 .result.lost .gifts{margin-top:10px}
 .next-sky{position:relative;min-height:92px;padding:10px 104px 10px 15px;border-radius:14px;overflow:hidden;color:#fff;text-align:left;background:linear-gradient(90deg,#14224fe8 20%,#14224f70),var(--sky-art) center/cover}
@@ -108,6 +110,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
 /* ---------------------------------------------------------------- a new guardian */
 .guardian-reveal{--tone:#84ebf4;gap:4px}
 .guardian-reveal .reveal-stage{height:min(44dvh,390px)}
+.guardian-reveal .reveal-caption>.sticker{left:1%;top:-27px}
 .guardian-title{display:inline-block;margin-bottom:5px;padding:2px 13px 3px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;transform:skewX(-9deg);border-radius:4px}
 .guardian-weapons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .guardian-weapons button{min-width:0;min-height:58px;padding:6px 10px;border:0;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1.5px #c3d0f1;text-align:left}
@@ -120,8 +123,8 @@ textarea,input{-webkit-user-select:text;user-select:text}
 .ending-heroes{position:relative;height:min(42dvh,360px);display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center}
 .ending-heroes img{width:33%;max-height:52%;margin:0 -1.5% -5%;object-fit:contain;filter:drop-shadow(0 8px 8px #17244d59);animation:rise .4s calc(var(--i)*.09s) cubic-bezier(.2,.9,.3,1) backwards,float 4s calc(var(--i)*-.6s) ease-in-out infinite}
 .ending-body .result-grid{position:relative;margin-top:22px}
-.ending-next{display:grid;gap:8px}.ending-next>p{padding:11px 15px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1.5px #cdd8f3;font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink-2)}.ending-next b{display:block;font-size:16px;font-weight:900;color:var(--cobalt)}
-.ending-hidden{display:flex;align-items:center;gap:4px}.ending-hidden img{width:46px;height:46px;margin-left:-8px;object-fit:contain;filter:brightness(0) opacity(.5)}.ending-hidden span{margin-left:6px}
+.ending-next{display:grid;gap:8px}.ending-next>button{padding:10px 15px 11px;border:0;text-align:left;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1.5px #cdd8f3;font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink-2)}.ending-next b{display:block;font-size:16px;font-weight:900;color:var(--cobalt)}
+.ending-hidden{display:flex;align-items:center}.ending-hidden span{flex:1}.ending-hidden img{width:46px;height:46px;margin:-4px 0 -4px -10px;object-fit:contain;filter:brightness(0) opacity(.5)}
 
 /* ---------------------------------------------------------------- records, ranking, note */
 .records-list h3{margin:18px 0 8px;font-size:15px;font-weight:900}
@@ -146,5 +149,6 @@ textarea:focus-visible,input:focus-visible{outline:3px solid var(--sun-2)}
   .draw-card{grid-template-columns:76px minmax(0,1fr);padding-block:5px}.draw-card img{width:76px;height:76px}.next-sky{min-height:84px;padding-block:7px}
   .draw-grid.some .draw-card{grid-template-columns:54px minmax(0,1fr);padding-block:2px}.draw-grid.some img{width:54px;height:54px}.draw-grid.some .draw-card b{font-size:15px}
 }
-@media (max-width:374px){.long-name .hero-heading h1{font-size:26px}.gift{font-size:12.5px}.note-form fieldset{grid-template-columns:1fr 1fr}}
+@media (min-width:700px) and (max-height:550px){.relic-slots.n4,.relic-slots.n5{grid-template-columns:1fr 1fr;gap:6px}.relic-slots.n4 .relic-slot,.relic-slots.n5 .relic-slot{height:64px;grid-template-rows:40px 16px;grid-template-columns:none}.relic-slots.n4 img,.relic-slots.n5 img{width:40px;height:40px}}
+@media (max-width:374px){.relic-slots.n5{padding-inline:9px;gap:4px}.long-name .hero-heading h1{font-size:26px}.gift{font-size:12.5px}.note-form fieldset{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.title-sky,.title-boss,.title-hero,.title-ally,.title-shots i,.coach-hand,#bomb.calling,.journey .ahead i,.draw-card,.road i,.ending-heroes img{animation:none}.title-shots{display:none}}

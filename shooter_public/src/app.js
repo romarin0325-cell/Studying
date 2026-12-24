@@ -9,7 +9,7 @@ import { Renderer, loadArt } from '../base/render.js';
 import { AudioDirector } from '../base/audio.js';
 import { RELEASE } from './release.js';
 import { PublicGame, rested } from './game.js';
-import { SAVE_KEY, JOURNEY, CHALLENGE, LEVELS, readSave, settle, nextFlight, dungeonOpen, challengeOpen, eventOpen, eventWon, eventLeft, currentEvent, journeyCount, cleared, guardians, guardianSource, lossesAt, rewardsOf } from './campaign.js';
+import { SAVE_KEY, JOURNEY, CHALLENGE, LEVELS, readSave, settle, nextFlight, dungeonOpen, challengeOpen, eventOpen, eventWon, eventLeft, currentEvent, journeyCount, cleared, guardians, guardianSource, lossesAt, rewardsOf, canDress, buyCostume } from './campaign.js';
 import { Menus, popup, levelName } from './menus.js';
 import { createCounts, createNotes, createRanking } from './online.js';
 import { minutesBand, flightsBand, waitBand } from './online-schema.js';
@@ -39,6 +39,8 @@ const counts = createCounts();
 const opened = Date.now();
 const stepsSeen = new Set(Array.isArray(settings.steps) ? settings.steps : []);
 function step(name) { if (stepsSeen.has(name)) return; stepsSeen.add(name); settings.steps = [...stepsSeen]; save(); counts.count('step', { step: name }); }
+// Where the player is now: the dungeon, the stage and whether the boss is there.
+const spot = () => game && flight ? { place: placeOf(flight.target), stage: game.room + 1, boss: !!game.boss } : { place: 'none', stage: 0, boss: false };
 const placeOf = t => t.challenge ? 'challenge' : DUNGEONS[t.dungeon].event ? 'event' : String(t.dungeon);
 
 let art, renderer, menus, game = null, flight = null, paused = false, raf = 0, last = 0, accumulator = 0, hudTimer = 0, loadingArt = false, launching = 0;
@@ -118,7 +120,7 @@ function showTitle() {
   titleScreen.style.setProperty('--sky-art', `url("${art.urls.worlds[0]}")`);
   titleScreen.innerHTML = `<div class="title-sky"></div><div class="title-top"><button class="round-button sound-toggle" aria-label="소리 끄기"></button></div>
     <img class="title-boss" src="${art.urls.bosses[1]}" alt=""><img class="title-ally left" src="${art.urls.heroes[1]}" alt=""><img class="title-ally right" src="${art.urls.heroes[2]}" alt=""><div class="title-shots" aria-hidden="true"><i></i><i></i><i></i></div><img class="title-hero" src="${art.urls.heroes[0]}" alt="루미">
-    <div class="title-name"><h1>별의 잔향</h1><p>ASTRAL BLOOM</p></div>
+    <div class="title-name"><h1>${RELEASE.title.name}</h1><p>${RELEASE.title.sub}</p></div>
     <div class="title-start"><button class="launch" id="title-start"><span>${going ? '이어서 하기' : '바로 시작'}</span>${icon('next')}</button><p>꾹 누르고 움직이면 돼요. 공격은 알아서 나가요.</p></div>`;
   $('title-start').onclick = () => { audio.start(); if (saved.flight) resumeSaved(); else launch({ dungeon: 0, level: 'normal', challenge: false }, { entry: 'first' }); };
   bindSounds();
@@ -188,8 +190,8 @@ function showHome() {
   write('weapon-text', h.weapons[weapon].description);
   write('wallet-shards', profile.shards.toLocaleString()); write('route-relics', profile.tickets ? '지금 뽑기' : `모은 유물 ${profile.owned.length}`);
   write('ticket-badge', String(profile.tickets)); $('ticket-badge').hidden = !profile.tickets;
-  const costumesLeft = COSTUMES.length - profile.costumesOwned.length, canDress = costumesLeft > 0 && profile.shards >= RELEASE.costumeCost;
-  write('route-costumes', !costumesLeft ? '다 모았어요' : canDress ? '새 옷 뽑기' : `결정 ${profile.shards}/${RELEASE.costumeCost}`); $('costume-badge').hidden = !canDress;
+  const costumesLeft = COSTUMES.length - profile.costumesOwned.length, dressable = canDress(profile);
+  write('route-costumes', !costumesLeft ? '다 모았어요' : dressable ? '새 옷 뽑기' : `결정 ${profile.shards}/${RELEASE.costumeCost}`); $('costume-badge').hidden = !dressable;
   const event = eventOpen(profile), fresh = event && !eventWon(profile, 'normal');
   $('event-open').hidden = !RELEASE.event.enabled; $('event-open').classList.toggle('shut', !event); $('event-badge').hidden = !fresh;
   write('route-event', !event ? '잠겨 있어요' : `${eventLeft()}분 남음`);
@@ -446,7 +448,7 @@ function finish(won) {
   hideAnnouncement(); cancelAnimationFrame(raf); coach.className = ''; where = 'result';
   const g = game, f = flight, t = f.target, sky = g.stageIndex * 3 + g.room + 1, road = won ? null : progressBar(), entry = f.entry;
   if (!f.result) {
-    f.result = settle(profile, { won, level: t.level, dungeon: t.dungeon, challenge: t.challenge, rooms: f.rooms, rank: g.rank, score: g.score, sky, hero: f.hero, weapon: f.weapon, seconds: g.realTime - f.before, started: f.started });
+    f.result = settle(profile, { won, level: t.level, dungeon: t.challenge ? g.stageIndex : t.dungeon, challenge: t.challenge, rooms: f.rooms, rank: g.rank, score: g.score, sky, hero: f.hero, weapon: f.weapon, seconds: g.realTime - f.before, fell: g.boss ? 'b' : String(g.room + 1), started: f.started });
     saved.flight = null; save(); endCount(won ? 'win' : 'loss');
     if (won && !t.challenge) { step('first_clear'); const n = journeyCount(profile); for (let i = 2; i <= n; i++) step(`sky_${i}`); } if (won && t.challenge) step('challenge_done');
     after = { place: placeOf(t), result: won ? 'win' : 'loss', gift: f.result.ended ? 'ending' : f.result.guardian !== null ? 'guardian' : f.result.tickets ? 'relics' : f.result.record ? 'record' : 'none', at: Date.now() };
@@ -460,7 +462,7 @@ function finish(won) {
   const kept = r.shards ? `<span class="gift"><img src="${art.urls.shopItems[0]}" alt="">꿈의결정 +${r.shards}</span>` : '';
   const chip = `${t.challenge ? '챌린지' : DUNGEONS[t.dungeon].name} · ${levelName(t.level)}`, noSave = storageAvailable ? '' : '<p class="save-note">이 환경에서는 기록이 저장되지 않아요. 창을 닫기 전까지는 계속할 수 있어요.</p>';
   if (won) {
-    const gifts = `<div class="gifts">${r.guardian !== null ? `<span class="gift guardian"><img src="${art.urls.heroes[r.guardian]}" alt="">${iga(HEROES[r.guardian].name)} 왔어요!</span>` : ''}${r.tickets ? `<span class="gift"><img src="${art.urls.shopItems[1]}" alt="">유물 ${r.tickets}개</span>` : ''}${kept}</div>`;
+    const gifts = `<div class="gifts">${r.guardian !== null ? `<span class="gift guardian"><img src="${art.urls.heroes[r.guardian]}" alt="">${iga(HEROES[r.guardian].name)} 왔어요!</span>` : ''}${r.tickets ? `<span class="gift"><img src="${art.urls.shopItems[1]}" alt="">유물 ${r.tickets}개</span>` : ''}${r.slot ? `<span class="gift">${icon('relic')}유물 칸 +1</span>` : ''}${kept}${r.event ? `<span class="gift event">${icon('star')}한 시간 이벤트가 열렸어요</span>` : ''}</div>`;
     const label = r.guardian !== null ? '새 수호자 만나기' : profile.tickets ? `유물 ${profile.tickets}개 한 번에 뽑기` : r.ended ? '계속' : `다음 · ${nameOf(next)}`;
     setModal(popup({ chip, title: t.challenge ? '일곱 하늘을 끝까지 날았어요!' : '던전 클리어!', tone: 'good', body: `<div class="result">${portrait}<div class="result-score">${Math.round(g.score).toLocaleString()}</div>${stats(t.challenge ? [['최고 콤보', g.bestCombo], ['유물', `${g.artifacts.size}개`], ['퍼펙트', g.stats.spellsCaptured]] : [['최고 콤보', g.bestCombo], ['스침', g.graze], ['퍼펙트', g.stats.spellsCaptured]])}${gifts}${noSave}</div>`,
       actions: `<button class="primary wide" id="onward">${label}</button><button class="secondary" id="again">한 번 더</button><button class="secondary" id="to-home">출격 준비로</button>` }), { guard: true });
@@ -482,7 +484,9 @@ function finish(won) {
   const retry = fallen ? `스테이지 ${entry.room + 1}부터 다시` : '다시 도전';
   setModal(popup({ chip, title, tone: 'bad', body: `<div class="result lost">${portrait}${bar}${cheer}<div class="gifts">${kept}</div>${noSave}</div>`,
     actions: `<button class="primary wide" id="retry">${retry}</button><button class="secondary" id="swap">${guardians(profile).length > 1 ? '수호자 바꾸기' : '공격 바꾸기'}</button><button class="secondary" id="to-home">나가기</button>` }), { guard: true });
-  $('retry').onclick = () => again(f.hero, f.weapon); $('to-home').onclick = leaveResult;
+  // Whoever stops after falling twice in one place knows best what is wrong. Asked once, and only when it can be sent.
+  const goodbye = () => { if (!menus.notes.enabled || profile.asked || r.cheer < 2) return leaveResult(); profile.asked = true; save(); menus.note(leaveResult); };
+  $('retry').onclick = () => again(f.hero, f.weapon); $('to-home').onclick = goodbye;
   $('swap').onclick = () => menus.swap({ hero: f.hero, weapon: f.weapon, retry, back: () => finish(false), done: again });
 }
 function leaveResult() { if (flight?.result?.firstClear) target = nextFlight(profile); showHome(); }
@@ -493,7 +497,11 @@ function onward() {
     r.met = true; where = 'draw'; if (!profile.met.includes(r.guardian)) profile.met.push(r.guardian); save();
     return menus.meet(r.guardian, { now: hero, fly: arms => { hero = r.guardian; weapon = arms; save(); onward(); }, stay: onward });
   }
-  if (profile.tickets) { where = 'draw'; return menus.draw({ next: onward, home: leaveResult, target: r?.ended ? null : next }); }
+  if (profile.tickets) { where = 'draw'; return menus.draw({ next: onward, home: leaveResult, target: r?.ended ? null : next, slot: r?.slot }); }
+  if (r && !r.dressed && canDress(profile)) {
+    r.dressed = true; where = 'draw'; const costume = buyCostume(profile, Math.random, hero); save();
+    return menus.newCostume(costume, { title: `꿈의결정 ${RELEASE.costumeCost}개로 새 의상!`, label: costume.hero === hero ? '입고 날기' : '좋아요', done: onward, close: leaveResult });
+  }
   if (r?.ended) { r.ended = false; return showEnding(); }
   void launch(next, { entry: 'next' });
 }
@@ -502,9 +510,10 @@ function showEnding() {
   menus.menu({ kind: 'ending', title: '여섯 하늘을 모두 되찾았어요', closeId: 'ending-close', onClose: leaveResult,
     body: `<div class="ending-body"><div class="ending-sky" style="--sky-art:url('${art.urls.worlds[CHALLENGE]}')"></div><div class="ending-heroes">${here.map((h, i) => `<img src="${heroArt(h)}" alt="${esc(HEROES[h].name)}" style="--i:${i}">`).join('')}</div>
       <div class="result-grid"><div><small>플레이</small><b>${clock(profile.seconds)}</b></div><div><small>도전</small><b>${profile.flights}판</b></div><div><small>유물</small><b>${profile.owned.length}/${COLLECTIBLE_ARTIFACTS.length}</b></div></div>
-      <div class="ending-next"><p><b>일곱 하늘</b>던전 일곱 개를 쉬지 않고 이어서 하는 점수 도전이에요.</p>${hidden.length ? `<p class="ending-hidden">${hidden.map(h => `<img src="${art.urls.heroes[h]}" alt="">`).join('')}<span><b>어려움</b>숨겨진 수호자 ${hidden.length}명이 기다려요.</span></p>` : ''}</div></div>`,
+      <div class="ending-next"><button id="ending-hard" class="ending-hidden"><span><b>어려움</b>숨겨진 수호자 ${hidden.length}명이 기다려요.</span>${hidden.map(h => `<img src="${art.urls.heroes[h]}" alt="">`).join('')}</button>${eventOpen(profile) ? `<button id="ending-event"><b>${esc(currentEvent().name)}</b>한 시간마다 바뀌는 이벤트예요. 이기면 유물 ${RELEASE.difficulties.normal.tickets}개를 더 받아요.</button>` : ''}<button id="ending-seven"><b>일곱 하늘</b>던전 일곱 개를 쉬지 않고 이어서 하는 점수 도전이에요.</button></div></div>`,
     footer: `<button class="secondary" id="ending-note">후기 남기기</button><button class="primary" id="ending-go">${next.challenge ? '일곱 하늘 도전' : '계속 날기'}</button>` });
-  $('ending-note').onclick = () => menus.note(() => showEnding()); $('ending-go').onclick = () => launch(next, { entry: 'next' });
+  $('ending-note').onclick = () => menus.note(() => showEnding()); $('ending-go').onclick = $('ending-seven').onclick = () => launch(next, { entry: 'next' }); $('ending-hard').onclick = () => launch({ dungeon: 0, level: 'hard', challenge: false }, { entry: 'next' });
+  if ($('ending-event')) $('ending-event').onclick = () => launch({ dungeon: currentEvent().id, level: 'normal', challenge: false }, { entry: 'next' });
 }
 
 // ---------- input ----------
@@ -546,8 +555,8 @@ app.addEventListener('click', event => {
   if (button.matches('.launch, #onward, #retry, #reveal-next, #meet-fly')) audio.ui('go'); else audio.ui(button.matches('.menu-close, [data-dismiss], .secondary') ? 'back' : 'tap');
 }, true);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { const from = where; pauseGame(); audio.pause(); counts.count('away', { where: from, place: game ? placeOf(flight.target) : 'none', minutes: minutesBand((Date.now() - opened) / 1000), flights: flightsBand(profile.flights) }); void counts.flush(); }
-  else { counts.count('back', { where }); if (where === 'home') showHome(); }
+  if (document.hidden) { const from = where; pauseGame(); audio.pause(); counts.count('away', { where: from, ...spot(), minutes: minutesBand((Date.now() - opened) / 1000), flights: flightsBand(profile.flights) }); void counts.flush(); }
+  else { counts.count('back', { where, ...spot() }); if (where === 'home') showHome(); }
 });
 window.addEventListener('blur', () => { keys.clear(); pointer = null; bombPointerId = null; });
 window.addEventListener('error', () => counts.count('trouble', { code: 'uncaught' }));

@@ -7,6 +7,9 @@
 const calm = { density: 'easy', hp: .82, speed: .86, interval: 1.14 };
 
 export const RELEASE = {
+  // 게임 이름. 여기만 고치면 첫 화면, 불러오는 화면, 탭 제목, 후기 글이 함께 바뀐다. 지금 이름은 임시다.
+  title: { name: '별의 잔향', sub: 'ASTRAL BLOOM' },
+
   // ── 난이도 ────────────────────────────────────────────────
   // base는 원본 난이도 이름(easy, normal, hard, abyss)이다. 어려움은 심연이 바탕이다.
   // 더 쉽게 하고 싶으면 'hard'로 고치면 된다. 둘을 비교한 값은 docs/TEMPO.md에 있다.
@@ -15,12 +18,12 @@ export const RELEASE = {
   difficulties: {
     normal: {
       name: '보통', base: 'normal', tickets: 3,
-      dungeons: [calm, { ...calm, hp: .9, boss: .78, speed: .88, interval: 1.12 }, { hp: .95, speed: .95 }, {}, { boss: .97, speed: .98 }, { hp: .9, boss: .92, speed: .95, interval: 1.05 }, { hp: .9, speed: .95 }],
+      dungeons: [calm, { ...calm, hp: .9, boss: .78, speed: .88, interval: 1.12 }, { hp: .95, speed: .95 }, {}, {}, { hp: .95, boss: .97, speed: .97 }, { hp: .9, speed: .95 }],
       event: { level: 2.6, hp: .82, boss: .8, speed: .92 }
     },
     hard: {
       name: '어려움', base: 'abyss', tickets: 5,
-      dungeons: [{}, { hp: .88, boss: .86, speed: .92, interval: 1.06 }, { hp: .92, speed: .93 }, { hp: .95, speed: .97 }, { hp: .88, boss: .84, speed: .92, interval: 1.06 }, { hp: .88, boss: .86, speed: .93 }, { hp: .9, speed: .94 }],
+      dungeons: [{}, { hp: .88, boss: .86, speed: .92, interval: 1.06 }, { hp: .92, speed: .93 }, { hp: .97, speed: .98 }, { hp: .92, boss: .9, speed: .94, interval: 1.04 }, { hp: .94, boss: .92, speed: .95 }, { hp: .9, speed: .94 }],
       event: { level: 3.2, hp: .86, boss: .84, speed: .93 }
     }
   },
@@ -53,8 +56,11 @@ export const RELEASE = {
     leftoverShards: 3        // 유물을 다 모은 뒤 뽑기권 한 장이 바뀌는 꿈의결정
   },
 
+  // 장착 칸은 셋에서 시작해 던전 셋째, 다섯째를 깰 때 하나씩 는다. 그래야 뒤에 뽑은 유물도 바로 쓰인다.
+  slots: { start: 3, more: [3, 5] },
+
   // ── 판이 끝날 때 ────────────────────────────────────────────
-  // 져도 깬 스테이지만큼 꿈의결정이 남는다. 의상 하나는 결정 10개다.
+  // 져도 깬 스테이지만큼 꿈의결정이 남는다. 열 개가 모이면 이긴 다음 새 의상 하나가 알아서 온다.
   shards: { perRoom: 1, clear: 3, hardClear: 2, rankS: 2 },
   costumeCost: 10,
   // 던전을 처음 깨면 만나는 수호자. 숫자는 base/content.js의 HEROES 순서다.

@@ -25,6 +25,7 @@ export class PublicGame extends Game {
     this.attackBonus += this.cheer.attack;
     if (this.cheer.lives) { this.maxLife += this.cheer.lives; this.player.lives += this.cheer.lives; }
     this.runRelics = []; this.pendingRelics = null;
+    if (!checkpoint) this.wear(options.artifacts ?? []);
     if (checkpoint) this.restore(checkpoint);
     else this.startStage(challenge ? 0 : stage);
   }
@@ -93,6 +94,13 @@ export class PublicGame extends Game {
     if (id === 'clover') this.player.barrier = true;
     this.runRelics.push(id); this.pendingRelics = null;
     return true;
+  }
+  // The original dresses a hero with three relics. Here there can be more slots, counted the same way.
+  wear(ids) {
+    const worn = [...new Set(ids)].filter(relic).slice(0, MAX_RELICS); if (worn.length <= this.artifacts.size) return;
+    this.artifacts = new Set(worn); this.recount();
+    this.player.lives = Math.min(this.maxLife, this.loadout.lives + (this.hero.lifeBonus || 0) + this.cheer.lives); this.bombs = Math.min(this.maxBombs, this.loadout.bombs + (this.hero.bombBonus || 0));
+    this.player.barrier = this.artifacts.has('clover'); this.power = this.artifacts.has('origin') ? 2 : 1;
   }
   recount() {
     this.loadout = loadoutStats([...this.artifacts], this.mode, MAX_RELICS);

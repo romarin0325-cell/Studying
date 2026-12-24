@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createArtUrls } from './base/art-manifest.js';
 import { bundle } from './tools/bundle.mjs';
+import { RELEASE } from './src/release.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url)), at = (...names) => path.join(root, ...names);
 const read = file => fs.readFile(at(file), 'utf8').then(text => text.replace(/\r\n/g, '\n'));
@@ -25,13 +26,14 @@ export async function pictures() {
   }
   return files;
 }
+const page = async () => (await read('src/index.html')).replaceAll('<!--NAME-->', RELEASE.title.name);
 const styles = async () => `${await read('base/style.css')}\n${await read('src/release.css')}`;
 
 async function single() {
   const art = await pictures(), font = await fs.readFile(at('base/assets/fonts/NotoSansKR-ui.woff2'));
   const css = (await styles()).replace(FONT, () => `url(data:font/woff2;base64,${font.toString('base64')})`);
   const embedded = Object.fromEntries([...art].map(([name, bytes]) => [name, `data:image/webp;base64,${bytes.toString('base64')}`]));
-  const html = (await read('src/index.html')).replace('<!--STYLE-->', () => `<style>${css}</style>`)
+  const html = (await page()).replace('<!--STYLE-->', () => `<style>${css}</style>`)
     .replace('<!--SCRIPT-->', () => `<script>globalThis.ASTRAL_EMBEDDED_ASSETS=${JSON.stringify(embedded)};\nglobalThis.ASTRAL_ASSET_ROOT='assets';</script>`)
     .replace('</body>', () => ''); // the game's own script comes last
   const script = await bundle(at('src/app.js'));
@@ -60,7 +62,7 @@ export async function web({ outdir = at('dist-web'), configFile } = {}) {
   const app = put('js', await bundle(at('src/app.js'), { minify: true }));
   // Whole addresses: a relative one inside a CSS variable would be looked up beside the stylesheet, not the page.
   const init = put('js', `globalThis.ASTRAL_EMBEDDED_ASSETS=Object.fromEntries(Object.entries(${JSON.stringify(map)}).map(([k,v])=>[k,new URL(v,document.baseURI).href]));globalThis.ASTRAL_ASSET_ROOT='assets';globalThis.__ASTRAL_RELEASE__=${JSON.stringify(config)};`);
-  files.set('index.html', Buffer.from((await read('src/index.html')).replace('<!--STYLE-->', `<meta name="robots" content="noindex,nofollow">\n  <link rel="preload" href="./${font}" as="font" type="font/woff2" crossorigin>\n  <link rel="stylesheet" href="./${css}">`).replace('<!--SCRIPT-->', `<script src="./${init}" defer></script><script src="./${app}" defer></script>`)));
+  files.set('index.html', Buffer.from((await page()).replace('<!--STYLE-->', `<meta name="robots" content="noindex,nofollow">\n  <link rel="preload" href="./${font}" as="font" type="font/woff2" crossorigin>\n  <link rel="stylesheet" href="./${css}">`).replace('<!--SCRIPT-->', `<script src="./${init}" defer></script><script src="./${app}" defer></script>`)));
   files.set('THIRD_PARTY_NOTICES.txt', Buffer.from('Noto Sans KR, SIL Open Font License 1.1\n\n' + await read('base/assets/fonts/NotoSansKR-OFL.txt')));
   files.set('robots.txt', Buffer.from('User-agent: *\nDisallow: /\n'));
   files.set('404.html', Buffer.from('<!doctype html><html lang="ko"><meta charset="utf-8"><title>페이지 없음</title><p>찾는 페이지가 없어요. <a href="/">게임으로 가기</a></p></html>'));

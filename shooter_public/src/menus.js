@@ -4,7 +4,7 @@ import { HEROES, DUNGEONS } from '../base/content.js';
 import { ARTIFACTS, COLLECTIBLE_ARTIFACTS, COSTUMES, equipCostume, artifactText } from '../base/meta.js';
 import { icon } from '../base/icons.js';
 import { RELEASE } from './release.js';
-import { JOURNEY, CHALLENGE, LEVELS, cleared, journeyCount, dungeonOpen, challengeOpen, eventOpen, eventWon, currentEvent, eventLeft, guardians, rewardsOf, drawAll, wearBest, recommended, buyCostume } from './campaign.js';
+import { JOURNEY, CHALLENGE, LEVELS, cleared, journeyCount, dungeonOpen, challengeOpen, eventOpen, eventWon, currentEvent, eventLeft, guardians, rewardsOf, drawAll, wearBest, recommended, buyCostume, canDress, slotsOf, hardestPlace } from './campaign.js';
 import { STOPS, NOTE_LENGTH, cleanName, flightsBand } from './online-schema.js';
 import { newKey } from './online.js';
 import { esc, iga, ro, clock } from './words.js';
@@ -66,7 +66,7 @@ export class Menus {
       document.querySelector('.dungeon-description').textContent = selected === CHALLENGE ? '마도제국부터 천계의 계단까지 쉬지 않고 이어서 날아요. 던전을 깰 때마다 유물을 하나씩 더 얻어요.' : DUNGEONS[selected].mechanic;
       $('dungeon-done').textContent = isOpen(selected) ? `${selected === CHALLENGE ? '일곱 하늘' : DUNGEONS[selected].name} 선택` : '아직 갈 수 없어요'; $('dungeon-done').disabled = !isOpen(selected);
     };
-    render();
+    render(); document.querySelector('.dungeon-card.selected')?.scrollIntoView({ block: 'nearest' });
     all('[data-choice]', b => b.onclick = () => { selected = Number(b.dataset.choice); render(); });
     all('[data-level]', b => b.onclick = () => { level = b.dataset.level; render(); });
     $('dungeon-done').onclick = () => { this.closeModal(); done(selected === CHALLENGE ? { dungeon: 0, level, challenge: true } : { dungeon: selected, level, challenge: false }); };
@@ -85,15 +85,14 @@ export class Menus {
   }
 
   // ---------- all relics at once ----------
-  draw({ next, home, target = null }) {
-    const p = this.profile, before = JSON.stringify(p), result = drawAll(p);
+  draw({ next, home, target = null, slot = false }) {
+    const p = this.profile, result = drawAll(p);
     if (!result) return next();
     const worn = p.autoEquip ? wearBest(p) : [];
-    if (!this.save()) { Object.assign(p, JSON.parse(before)); this.toast('저장하지 못해서 뽑기를 취소했어요.'); return home(); }
-    this.at?.('draw');
+    this.save(); this.at?.('draw'); // a phone that cannot save still plays on; the result screen says so
     const { results, shards } = result, best = results.at(-1)?.rarity ?? 'normal', step = Math.min(.16, 1.1 / Math.max(1, results.length));
     this.menu({ kind: 'reveal', title: results.length ? `새로운 유물 ${results.length}개` : '유물을 모두 모았어요', subtitle: `수집 ${p.owned.length}/${COLLECTIBLE_ARTIFACTS.length}`, closeId: 'reveal-close', onClose: home,
-      body: `<div class="reveal-body draw-body ${best}"><div class="reveal-rays" aria-hidden="true"></div><div class="draw-grid ${results.length > 6 ? 'many' : results.length > 3 ? 'some' : 'few'}">${results.map((r, i) => { const a = relic(r.id); return `<div class="draw-card ${a.rarity}" style="--wait:${(.1 + i * step).toFixed(2)}s"><span class="draw-stars" aria-label="${RARITY[a.rarity].name}">${icon('star').repeat(RARITY[a.rarity].stars)}</span>${this.relicImage(a.id)}<span class="draw-text"><b>${a.name}</b><small>${a.text}</small></span>${worn.includes(a.id) ? '<em>장착했어요</em>' : ''}</div>`; }).join('')}</div>${shards ? `<div class="reward-note">남은 뽑기권은 꿈의결정 <b>+${shards}</b></div>` : ''}<div class="reveal-fall" aria-hidden="true"><i></i></div></div>${target ? `<div class="draw-next">${this.strip(target)}</div>` : ''}`,
+      body: `<div class="reveal-body draw-body ${best}"><div class="reveal-rays" aria-hidden="true"></div><div class="draw-grid ${results.length > 6 ? 'many' : results.length > 3 ? 'some' : 'few'}">${results.map((r, i) => { const a = relic(r.id); return `<div class="draw-card ${a.rarity}" style="--wait:${(.1 + i * step).toFixed(2)}s"><span class="draw-stars" aria-label="${RARITY[a.rarity].name}">${icon('star').repeat(RARITY[a.rarity].stars)}</span>${this.relicImage(a.id)}<span class="draw-text"><b>${a.name}</b><small>${a.text}</small></span>${worn.includes(a.id) ? '<em>장착했어요</em>' : ''}</div>`; }).join('')}</div>${shards ? `<div class="reward-note">남은 뽑기권은 꿈의결정 <b>+${shards}</b></div>` : ''}${slot ? `<div class="reward-note">유물 칸이 늘었어요! 이제 <b>${slotsOf(p)}개</b>를 함께 써요</div>` : ''}<div class="reveal-fall" aria-hidden="true"><i></i></div></div>${target ? `<div class="draw-next">${this.strip(target)}</div>` : ''}`,
       footer: `<button class="secondary" id="reveal-box">유물함</button><button class="primary" id="reveal-next">${target ? this.goLabel(target) : '좋아요'}</button>` });
     this.sound?.('reveal', best);
     $('reveal-next').onclick = next; $('reveal-box').onclick = () => this.equipment(home);
@@ -103,13 +102,13 @@ export class Menus {
   // ---------- the relic box ----------
   equipment(refresh) {
     const p = this.profile, exit = () => { this.closeModal(); refresh(); };
-    const summary = () => `장착 ${p.equipped.length}/3 · 수집 ${p.owned.length}/${COLLECTIBLE_ARTIFACTS.length}`;
+    const room = slotsOf(p), summary = () => `장착 ${p.equipped.length}/${room} · 수집 ${p.owned.length}/${COLLECTIBLE_ARTIFACTS.length}`;
     const state = a => p.equipped.includes(a.id) ? '착용 중' : p.owned.includes(a.id) ? '보유' : '미보유';
-    const slots = () => [0, 1, 2].map(i => { const a = relic(p.equipped[i]); return a ? `<button class="relic-slot ${a.rarity}" data-slot="${a.id}" aria-label="${a.name} 장착 해제">${this.relicImage(a.id)}<b>${a.name}</b></button>` : '<div class="relic-slot empty"><i></i><b>빈 칸</b></div>'; }).join('');
+    const slots = () => Array.from({ length: room }, (_, i) => i).map(i => { const a = relic(p.equipped[i]); return a ? `<button class="relic-slot ${a.rarity}" data-slot="${a.id}" aria-label="${a.name} 장착 해제">${this.relicImage(a.id)}<b>${a.name}</b></button>` : '<div class="relic-slot empty"><i></i><b>빈 칸</b></div>'; }).join('');
     const listed = rarity => COLLECTIBLE_ARTIFACTS.filter(a => a.rarity === rarity).sort((a, b) => p.owned.includes(b.id) - p.owned.includes(a.id));
     const card = a => `<button class="artifact ${p.equipped.includes(a.id) ? 'selected ' : ''}${a.rarity}" data-artifact="${a.id}" ${p.owned.includes(a.id) ? '' : 'disabled'} aria-pressed="${p.equipped.includes(a.id)}"><span class="artifact-art">${this.relicImage(a.id)}${p.owned.includes(a.id) ? '' : icon('lock')}</span><span class="artifact-name"><b>${a.name}</b><em>${state(a)}</em></span><small>${a.text}</small></button>`;
     this.menu({ kind: 'equipment', title: '유물함', subtitle: summary(), closeId: 'equipment-close', onClose: exit,
-      body: `<div class="relic-slots">${slots()}</div><div class="menu-scroll equipment-list">${Object.keys(RARITY).reverse().map(rarity => `<section class="relic-section ${rarity}" aria-label="${RARITY[rarity].name} 유물"><h3><span>${RARITY[rarity].name}</span><small>${listed(rarity).filter(a => p.owned.includes(a.id)).length} / ${listed(rarity).length}</small></h3><div class="artifact-grid">${listed(rarity).map(card).join('')}</div></section>`).join('')}</div>`,
+      body: `<div class="relic-slots n${room}">${slots()}</div><div class="menu-scroll equipment-list">${Object.keys(RARITY).reverse().map(rarity => `<section class="relic-section ${rarity}" aria-label="${RARITY[rarity].name} 유물"><h3><span>${RARITY[rarity].name}</span><small>${listed(rarity).filter(a => p.owned.includes(a.id)).length} / ${listed(rarity).length}</small></h3><div class="artifact-grid">${listed(rarity).map(card).join('')}</div></section>`).join('')}</div>`,
       footer: `${p.tickets ? `<button class="secondary" id="draw-ticket"><img src="${this.art.urls.shopItems[1]}" alt="">한 번에 뽑기 <span>${p.tickets}</span></button>` : '<button class="secondary" id="wear-best">추천 장착</button>'}<button class="primary" id="equipment-done">장착 완료</button>` });
     const repaint = () => {
       this.save();
@@ -119,14 +118,14 @@ export class Menus {
     };
     const toggle = id => {
       if (p.equipped.includes(id)) p.equipped = p.equipped.filter(a => a !== id);
-      else if (p.equipped.length < 3) p.equipped.push(id);
-      else return this.toast('유물은 세 개까지 장착할 수 있어요');
+      else if (p.equipped.length < room) p.equipped.push(id);
+      else return this.toast(`유물은 ${room}개까지 장착할 수 있어요`);
       p.autoEquip = false; repaint(); // from now on the player's own choice stays
     };
     const bindSlots = () => all('[data-slot]', b => b.onclick = () => toggle(b.dataset.slot));
     bindSlots(); all('[data-artifact]', b => b.onclick = () => toggle(b.dataset.artifact));
     $('equipment-done').onclick = exit;
-    if ($('wear-best')) $('wear-best').onclick = () => { p.autoEquip = true; const same = recommended(p.owned).every(id => p.equipped.includes(id)); wearBest(p); repaint(); this.toast(same ? '이미 제일 좋은 유물이에요' : '새 유물을 뽑을 때도 알아서 바꿔 드려요'); };
+    if ($('wear-best')) $('wear-best').onclick = () => { p.autoEquip = true; const same = recommended(p.owned, room).every(id => p.equipped.includes(id)); wearBest(p); repaint(); this.toast(same ? '이미 제일 좋은 유물이에요' : '새 유물을 뽑을 때도 알아서 바꿔 드려요'); };
     if ($('draw-ticket')) $('draw-ticket').onclick = () => this.draw({ next: () => this.equipment(refresh), home: () => this.equipment(refresh) });
   }
 
@@ -150,22 +149,25 @@ export class Menus {
       all('[data-wardrobe-hero]', b => { const on = Number(b.dataset.wardrobeHero) === hero; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
       all('[data-preview]', b => { const v = list[Number(b.dataset.preview)]; b.hidden = !v; if (!v) return; b.classList.toggle('active', v.id === c.id); b.classList.toggle('locked', !has(v)); b.setAttribute('aria-pressed', String(v.id === c.id)); b.querySelector('img').src = artOf(v); b.querySelector('b').textContent = v.name; b.querySelector('span').textContent = (p.costumesEquipped[hero] || null) === v.id ? '착용 중' : has(v) ? '보유' : '미보유'; });
       document.querySelector('.menu-heading p').textContent = `모은 의상 ${p.costumesOwned.length}/${COSTUMES.length}`; $('wardrobe-shards').innerHTML = this.shards();
-      const draw = $('costume-draw'); draw.disabled = !left() || p.shards < RELEASE.costumeCost; draw.innerHTML = left() ? `<img src="${this.art.urls.shopItems[0]}" alt=""><b>${RELEASE.costumeCost}</b> 새 의상 뽑기` : '의상을 모두 모았어요';
+      const draw = $('costume-draw'); draw.disabled = !canDress(p); draw.innerHTML = left() ? `<img src="${this.art.urls.shopItems[0]}" alt=""><b>${RELEASE.costumeCost}</b> 새 의상 뽑기` : '의상을 모두 모았어요';
       const wear = $('wardrobe-equip'); wear.disabled = worn || !has(c); wear.textContent = worn ? '착용 중' : has(c) ? '이 의상 착용' : '아직 없는 의상';
     };
     all('[data-wardrobe-hero]', b => b.onclick = () => { hero = Number(b.dataset.wardrobeHero); preview = p.costumesEquipped[hero] || null; render(); });
     all('[data-preview]', b => b.onclick = () => { preview = variants(hero)[Number(b.dataset.preview)].id; render(true); this.sound?.('dress'); });
     $('wardrobe-equip').onclick = () => { if (equipCostume(p, hero, preview)) { this.save(); render(); } };
     $('costume-draw').onclick = () => {
-      const before = JSON.stringify(p), costume = buyCostume(p); if (!costume) return;
-      if (!this.save()) { Object.assign(p, JSON.parse(before)); this.toast('저장하지 못해서 뽑기를 취소했어요.'); return render(); }
+      const costume = buyCostume(p, Math.random, hero); if (!costume) return; this.save();
       const back = () => this.wardrobe(refresh, here.includes(costume.hero) ? costume.hero : hero);
-      this.menu({ kind: 'reveal', title: '새로운 의상', closeId: 'costume-close', onClose: back,
-        body: `<div class="reveal-body ${costume.tier}"><div class="reveal-rays" aria-hidden="true"></div><div class="reveal-stage costume-reveal"><img src="${this.costumeArt(costume)}" alt="${esc(costume.name)}"></div><div class="reveal-caption"><em class="sticker">NEW!</em><h3>${esc(costume.name)}</h3><p>${here.includes(costume.hero) ? `${HEROES[costume.hero].name}에게 입혔어요. 전투에서도 이 모습이에요.` : `${iga(HEROES[costume.hero].name)} 합류하면 이 모습으로 만나요.`}</p></div><div class="reveal-fall" aria-hidden="true"><i></i></div></div>`,
-        footer: '<button class="primary" id="costume-done">확인</button>' });
-      this.sound?.('reveal', costume.tier); $('costume-done').onclick = back;
+      this.newCostume(costume, { title: '새로운 의상', label: '확인', done: back, close: back });
     };
     render();
+  }
+  newCostume(costume, { title, label, done, close }) {
+    const here = guardians(this.profile);
+    this.menu({ kind: 'reveal', title, closeId: 'costume-close', onClose: close,
+      body: `<div class="reveal-body ${costume.tier}"><div class="reveal-rays" aria-hidden="true"></div><div class="reveal-stage costume-reveal"><img src="${this.costumeArt(costume)}" alt="${esc(costume.name)}"></div><div class="reveal-caption"><em class="sticker">NEW!</em><h3>${esc(costume.name)}</h3><p>${here.includes(costume.hero) ? `${HEROES[costume.hero].name}에게 입혔어요. 전투에서도 이 모습이에요.` : `${iga(HEROES[costume.hero].name)} 합류하면 이 모습으로 만나요.`}</p></div><div class="reveal-fall" aria-hidden="true"><i></i></div></div>`,
+      footer: `<button class="primary" id="costume-done">${label}</button>` });
+    this.sound?.('reveal', costume.tier); $('costume-done').onclick = done;
   }
 
   // ---------- inside a flight ----------
@@ -254,7 +256,7 @@ export class Menus {
     const p = this.profile; let stop = null, wish = '', busy = false;
     const body = () => ({ stop, wish: wish.trim(), skies: journeyCount(p) + journeyCount(p, 'hard'), flights: flightsBand(p.flights) });
     this.menu({ kind: 'note', title: '후기 남기기', subtitle: '두 가지만 물어볼게요', closeId: 'note-close', onClose: back,
-      body: `<div class="menu-scroll note-form"><fieldset><legend>어디서 그만하고 싶었나요?</legend>${Object.entries(STOPS).map(([id, text]) => `<button type="button" data-stop="${id}" aria-pressed="false">${text}</button>`).join('')}</fieldset><label for="note-wish">하나만 바꾼다면 뭘 바꾸고 싶어요?</label><textarea id="note-wish" maxlength="${NOTE_LENGTH}" rows="4" placeholder="짧아도 좋아요"></textarea><p class="tiny-note">${this.notes.enabled ? '고른 답과 글, 깬 던전 수, 플레이한 판 수만 보내요. 이름이나 연락처는 적지 마세요.' : '복사한 글을 이 게임을 알려 준 사람에게 보내 주세요.'}</p></div>`,
+      body: `<div class="menu-scroll note-form"><fieldset><legend>어디서 그만하고 싶었나요?</legend>${Object.entries(STOPS).map(([id, text]) => `<button type="button" data-stop="${id}" aria-pressed="false">${text}</button>`).join('')}</fieldset><label for="note-wish">하나만 바꾼다면 뭘 바꾸고 싶어요?</label><textarea id="note-wish" maxlength="${NOTE_LENGTH}" rows="4" placeholder="짧아도 좋아요"></textarea><p class="tiny-note">${this.notes.enabled ? '고른 답과 글, 깬 던전 수, 플레이한 판 수만 보내요. 이름이나 연락처는 적지 마세요.' : '복사한 글을 이 게임을 알려 준 사람에게 보내 주세요. 플레이한 시간과 많이 진 곳도 함께 적혀요.'}</p></div>`,
       footer: `<button class="primary" id="note-send" disabled>${this.notes.enabled ? '보내기' : '복사하기'}</button>` });
     all('[data-stop]', b => b.onclick = () => { stop = b.dataset.stop; all('[data-stop]', o => { o.classList.toggle('selected', o === b); o.setAttribute('aria-pressed', String(o === b)); }); $('note-send').disabled = false; });
     $('note-wish').oninput = event => { wish = event.target.value; };
@@ -266,7 +268,8 @@ export class Menus {
         if ($('note-send')) $('note-send').disabled = false;
         return this.toast(out.error === 'busy' ? '지금은 요청이 많아요. 잠시 뒤 다시 보내 주세요.' : '보내지 못했어요. 다시 눌러 주세요.');
       }
-      const text = `[별의 잔향 후기]\n그만하고 싶었던 곳: ${STOPS[stop]}\n바꾸고 싶은 것: ${wish.trim() || '-'}\n되찾은 하늘 ${journeyCount(p)}/6 · ${p.flights}판 · ${clock(p.seconds)}`;
+      const hard = hardestPlace(p), fell = hard ? `\n가장 많이 진 곳: ${hard.level === 'hard' ? '어려움 ' : ''}${DUNGEONS[hard.dungeon].name} ${hard.where === 'b' ? '보스' : `스테이지 ${hard.where}`} (${hard.times}번)` : '';
+      const text = `[${RELEASE.title.name} 후기]\n그만하고 싶었던 곳: ${STOPS[stop]}\n바꾸고 싶은 것: ${wish.trim() || '-'}\n되찾은 하늘 ${journeyCount(p)}/6 · ${p.flights}판 · ${clock(p.seconds)}${fell}`;
       let copied = false;
       try { await navigator.clipboard.writeText(text); copied = true; } catch { const area = $('note-wish'), old = area.value; area.value = text; area.select(); try { copied = document.execCommand('copy'); } catch { /* the text stays selected for the player to copy */ } if (copied) area.value = old; }
       busy = false; if ($('note-send')) $('note-send').disabled = false;

@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#17244d">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="description" content="별의 잔향. 한 손가락으로 날아 여섯 하늘을 되찾는 판타지 슈팅게임. 설치 없이 바로 시작해요.">
-  <title>별의 잔향 · ASTRAL BLOOM</title>
+  <meta name="description" content="한 손가락으로 날아 여섯 하늘을 되찾는 판타지 슈팅게임. 설치 없이 바로 시작해요.">
+  <title>별의 잔향</title>
   <style>/* 2026-12-20 interface rebuild (Claude).
    One bright system for every screen: paper sheets, cobalt title plates, aqua actions, sun-yellow launch.
    The typeface travels inside the file, so a line of text breaks at the same place on every phone.
@@ -591,6 +591,8 @@ textarea,input{-webkit-user-select:text;user-select:text}
 .gifts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 2px}
 .gift{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:2px 12px 3px 5px;border-radius:17px;background:#fff3cc;color:#6b4700;font-size:13.5px;font-weight:800;letter-spacing:-.03em}
 .gift img{width:28px;height:28px;object-fit:contain}
+.gift .icon{margin-left:5px;font-size:18px;color:#d18a05}.gift.event{background:#ffe3e7;color:#a1263b}.gift.event .icon{color:var(--coral)}
+.relic-slots.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.relic-slots.n5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.relic-slots.n5 .relic-slot b,.relic-slots.n4 .relic-slot b{font-size:11px;letter-spacing:-.07em}
 .gift.guardian{background:var(--cobalt);color:#fff}.gift.guardian img{width:32px;height:32px}
 .result.lost .gifts{margin-top:10px}
 .next-sky{position:relative;min-height:92px;padding:10px 104px 10px 15px;border-radius:14px;overflow:hidden;color:#fff;text-align:left;background:linear-gradient(90deg,#14224fe8 20%,#14224f70),var(--sky-art) center/cover}
@@ -635,6 +637,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
 /* ---------------------------------------------------------------- a new guardian */
 .guardian-reveal{--tone:#84ebf4;gap:4px}
 .guardian-reveal .reveal-stage{height:min(44dvh,390px)}
+.guardian-reveal .reveal-caption>.sticker{left:1%;top:-27px}
 .guardian-title{display:inline-block;margin-bottom:5px;padding:2px 13px 3px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;transform:skewX(-9deg);border-radius:4px}
 .guardian-weapons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .guardian-weapons button{min-width:0;min-height:58px;padding:6px 10px;border:0;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1.5px #c3d0f1;text-align:left}
@@ -647,8 +650,8 @@ textarea,input{-webkit-user-select:text;user-select:text}
 .ending-heroes{position:relative;height:min(42dvh,360px);display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center}
 .ending-heroes img{width:33%;max-height:52%;margin:0 -1.5% -5%;object-fit:contain;filter:drop-shadow(0 8px 8px #17244d59);animation:rise .4s calc(var(--i)*.09s) cubic-bezier(.2,.9,.3,1) backwards,float 4s calc(var(--i)*-.6s) ease-in-out infinite}
 .ending-body .result-grid{position:relative;margin-top:22px}
-.ending-next{display:grid;gap:8px}.ending-next>p{padding:11px 15px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1.5px #cdd8f3;font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink-2)}.ending-next b{display:block;font-size:16px;font-weight:900;color:var(--cobalt)}
-.ending-hidden{display:flex;align-items:center;gap:4px}.ending-hidden img{width:46px;height:46px;margin-left:-8px;object-fit:contain;filter:brightness(0) opacity(.5)}.ending-hidden span{margin-left:6px}
+.ending-next{display:grid;gap:8px}.ending-next>button{padding:10px 15px 11px;border:0;text-align:left;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1.5px #cdd8f3;font-size:13.5px;line-height:1.5;font-weight:600;color:var(--ink-2)}.ending-next b{display:block;font-size:16px;font-weight:900;color:var(--cobalt)}
+.ending-hidden{display:flex;align-items:center}.ending-hidden span{flex:1}.ending-hidden img{width:46px;height:46px;margin:-4px 0 -4px -10px;object-fit:contain;filter:brightness(0) opacity(.5)}
 
 /* ---------------------------------------------------------------- records, ranking, note */
 .records-list h3{margin:18px 0 8px;font-size:15px;font-weight:900}
@@ -673,7 +676,8 @@ textarea:focus-visible,input:focus-visible{outline:3px solid var(--sun-2)}
   .draw-card{grid-template-columns:76px minmax(0,1fr);padding-block:5px}.draw-card img{width:76px;height:76px}.next-sky{min-height:84px;padding-block:7px}
   .draw-grid.some .draw-card{grid-template-columns:54px minmax(0,1fr);padding-block:2px}.draw-grid.some img{width:54px;height:54px}.draw-grid.some .draw-card b{font-size:15px}
 }
-@media (max-width:374px){.long-name .hero-heading h1{font-size:26px}.gift{font-size:12.5px}.note-form fieldset{grid-template-columns:1fr 1fr}}
+@media (min-width:700px) and (max-height:550px){.relic-slots.n4,.relic-slots.n5{grid-template-columns:1fr 1fr;gap:6px}.relic-slots.n4 .relic-slot,.relic-slots.n5 .relic-slot{height:64px;grid-template-rows:40px 16px;grid-template-columns:none}.relic-slots.n4 img,.relic-slots.n5 img{width:40px;height:40px}}
+@media (max-width:374px){.relic-slots.n5{padding-inline:9px;gap:4px}.long-name .hero-heading h1{font-size:26px}.gift{font-size:12.5px}.note-form fieldset{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.title-sky,.title-boss,.title-hero,.title-ally,.title-shots i,.coach-hand,#bomb.calling,.journey .ahead i,.draw-card,.road i,.ending-heroes img{animation:none}.title-shots{display:none}}
 </style>
 </head>
@@ -9991,6 +9995,8 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
   // src/release.js
   var calm = { density: "easy", hp: 0.82, speed: 0.86, interval: 1.14 };
   var RELEASE = {
+    // 게임 이름. 여기만 고치면 첫 화면, 불러오는 화면, 탭 제목, 후기 글이 함께 바뀐다. 지금 이름은 임시다.
+    title: { name: "별의 잔향", sub: "ASTRAL BLOOM" },
     // ── 난이도 ────────────────────────────────────────────────
     // base는 원본 난이도 이름(easy, normal, hard, abyss)이다. 어려움은 심연이 바탕이다.
     // 더 쉽게 하고 싶으면 'hard'로 고치면 된다. 둘을 비교한 값은 docs/TEMPO.md에 있다.
@@ -10001,14 +10007,14 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         name: "보통",
         base: "normal",
         tickets: 3,
-        dungeons: [calm, { ...calm, hp: 0.9, boss: 0.78, speed: 0.88, interval: 1.12 }, { hp: 0.95, speed: 0.95 }, {}, { boss: 0.97, speed: 0.98 }, { hp: 0.9, boss: 0.92, speed: 0.95, interval: 1.05 }, { hp: 0.9, speed: 0.95 }],
+        dungeons: [calm, { ...calm, hp: 0.9, boss: 0.78, speed: 0.88, interval: 1.12 }, { hp: 0.95, speed: 0.95 }, {}, {}, { hp: 0.95, boss: 0.97, speed: 0.97 }, { hp: 0.9, speed: 0.95 }],
         event: { level: 2.6, hp: 0.82, boss: 0.8, speed: 0.92 }
       },
       hard: {
         name: "어려움",
         base: "abyss",
         tickets: 5,
-        dungeons: [{}, { hp: 0.88, boss: 0.86, speed: 0.92, interval: 1.06 }, { hp: 0.92, speed: 0.93 }, { hp: 0.95, speed: 0.97 }, { hp: 0.88, boss: 0.84, speed: 0.92, interval: 1.06 }, { hp: 0.88, boss: 0.86, speed: 0.93 }, { hp: 0.9, speed: 0.94 }],
+        dungeons: [{}, { hp: 0.88, boss: 0.86, speed: 0.92, interval: 1.06 }, { hp: 0.92, speed: 0.93 }, { hp: 0.97, speed: 0.98 }, { hp: 0.92, boss: 0.9, speed: 0.94, interval: 1.04 }, { hp: 0.94, boss: 0.92, speed: 0.95 }, { hp: 0.9, speed: 0.94 }],
         event: { level: 3.2, hp: 0.86, boss: 0.84, speed: 0.93 }
       }
     },
@@ -10050,8 +10056,10 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       leftoverShards: 3
       // 유물을 다 모은 뒤 뽑기권 한 장이 바뀌는 꿈의결정
     },
+    // 장착 칸은 셋에서 시작해 던전 셋째, 다섯째를 깰 때 하나씩 는다. 그래야 뒤에 뽑은 유물도 바로 쓰인다.
+    slots: { start: 3, more: [3, 5] },
     // ── 판이 끝날 때 ────────────────────────────────────────────
-    // 져도 깬 스테이지만큼 꿈의결정이 남는다. 의상 하나는 결정 10개다.
+    // 져도 깬 스테이지만큼 꿈의결정이 남는다. 열 개가 모이면 이긴 다음 새 의상 하나가 알아서 온다.
     shards: { perRoom: 1, clear: 3, hardClear: 2, rankS: 2 },
     costumeCost: 10,
     // 던전을 처음 깨면 만나는 수호자. 숫자는 base/content.js의 HEROES 순서다.
@@ -10095,6 +10103,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       }
       this.runRelics = [];
       this.pendingRelics = null;
+      if (!checkpoint) this.wear(options.artifacts ?? []);
       if (checkpoint) this.restore(checkpoint);
       else this.startStage(challenge ? 0 : stage2);
     }
@@ -10189,6 +10198,17 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       this.runRelics.push(id);
       this.pendingRelics = null;
       return true;
+    }
+    // The original dresses a hero with three relics. Here there can be more slots, counted the same way.
+    wear(ids) {
+      const worn = [...new Set(ids)].filter(relic).slice(0, MAX_RELICS);
+      if (worn.length <= this.artifacts.size) return;
+      this.artifacts = new Set(worn);
+      this.recount();
+      this.player.lives = Math.min(this.maxLife, this.loadout.lives + (this.hero.lifeBonus || 0) + this.cheer.lives);
+      this.bombs = Math.min(this.maxBombs, this.loadout.bombs + (this.hero.bombBonus || 0));
+      this.player.barrier = this.artifacts.has("clover");
+      this.power = this.artifacts.has("origin") ? 2 : 1;
     }
     recount() {
       this.loadout = loadoutStats([...this.artifacts], this.mode, MAX_RELICS);
@@ -10288,12 +10308,14 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
     for (const [hero3, id] of Object.entries(record(raw.costumesEquipped) ? raw.costumesEquipped : {})) if (costumesOwned.includes(id) && COSTUMES.some((c) => c.id === id && String(c.hero) === hero3)) costumesEquipped[hero3] = id;
     const losses = {};
     for (const [key, n] of Object.entries(record(raw.losses) ? raw.losses : {})) if (/^(normal|hard):\d+$/.test(key) && count(n)) losses[key] = count(n, 99);
+    const falls = {};
+    for (const [key, n] of Object.entries(record(raw.falls) ? raw.falls : {})) if (/^(normal|hard):\d+:[123b]$/.test(key) && DUNGEONS[key.split(":")[1]] && count(n)) falls[key] = count(n, 999);
     const challenge = {};
     for (const level2 of LEVELS) if (record(raw.challenge?.[level2])) challenge[level2] = { score: count(raw.challenge[level2].score, 99999999), sky: Math.min(21, count(raw.challenge[level2].sky)), hero: count(raw.challenge[level2].hero, 8), weapon: count(raw.challenge[level2].weapon, 1), done: raw.challenge[level2].done === true };
     return {
       version: SAVE_VERSION,
       owned,
-      equipped: known(raw.equipped ?? STARTERS, new Set(owned)).slice(0, 3),
+      equipped: known(raw.equipped ?? STARTERS, new Set(owned)).slice(0, slotsOf({ clears })),
       autoEquip: raw.autoEquip !== false,
       tickets: count(raw.tickets),
       drawn: count(raw.drawn),
@@ -10301,6 +10323,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       shards: count(raw.shards),
       clears,
       losses,
+      falls,
       challenge,
       event: { hour: typeof raw.event?.hour === "string" ? raw.event.hour : "", won: known(raw.event?.won, new Set(LEVELS)) },
       costumesOwned,
@@ -10323,6 +10346,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
   }
   var cleared = (profile2, level2, dungeon) => !!profile2.clears[level2][dungeon];
   var journeyCount = (profile2, level2 = "normal") => JOURNEY.filter((id) => cleared(profile2, level2, id)).length;
+  var slotsOf = (profile2) => RELEASE.slots.start + RELEASE.slots.more.filter((n) => journeyCount(profile2) >= n).length;
   function dungeonOpen(profile2, dungeon, level2 = "normal") {
     const d = DUNGEONS[dungeon];
     if (!d) return false;
@@ -10355,8 +10379,13 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
   var eventWon = (profile2, level2, date = /* @__PURE__ */ new Date()) => profile2.event.hour === eventHour(date) && profile2.event.won.includes(level2);
   var lossKey = (level2, dungeon) => `${level2}:${dungeon}`;
   var lossesAt = (profile2, level2, dungeon) => profile2.losses[lossKey(level2, dungeon)] || 0;
-  function settle(profile2, { won, level: level2, dungeon, challenge = false, rooms = 0, rank = "B", score = 0, sky = 1, hero: hero3 = 0, weapon: weapon2 = 0, seconds = 0, started = /* @__PURE__ */ new Date() }) {
-    const before = guardians(profile2), s = RELEASE.shards, result = { tickets: 0, shards: rooms * s.perRoom, guardian: null, firstClear: false, record: false, ended: false, cheer: 0 };
+  function settle(profile2, { won, level: level2, dungeon, challenge = false, rooms = 0, rank = "B", score = 0, sky = 1, hero: hero3 = 0, weapon: weapon2 = 0, seconds = 0, fell = "1", started = /* @__PURE__ */ new Date() }) {
+    const before = guardians(profile2), slots = slotsOf(profile2), event = eventOpen(profile2), s = RELEASE.shards;
+    const result = { tickets: 0, shards: rooms * s.perRoom, guardian: null, firstClear: false, record: false, ended: false, cheer: 0, slot: false, event: false };
+    if (!won) {
+      const key = `${level2}:${dungeon}:${fell}`;
+      profile2.falls[key] = (profile2.falls[key] || 0) + 1;
+    }
     profile2.flights++;
     profile2.seconds += Math.round(seconds);
     if (won) result.shards += s.clear + (level2 === "hard" ? s.hardClear : 0) + (rank === "S" ? s.rankS : 0);
@@ -10394,6 +10423,8 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         result.cheer = Math.min(RELEASE.cheer.max, lossesAt(profile2, level2, dungeon));
       }
     }
+    result.slot = slotsOf(profile2) > slots;
+    result.event = !event && eventOpen(profile2);
     result.guardian = guardians(profile2).find((h) => !before.includes(h)) ?? null;
     if (!profile2.ended && journeyCount(profile2) === JOURNEY.length) {
       profile2.ended = true;
@@ -10402,6 +10433,12 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
     profile2.tickets += result.tickets;
     profile2.shards += result.shards;
     return result;
+  }
+  function hardestPlace(profile2) {
+    const [key, times] = Object.entries(profile2.falls).sort((a, b) => b[1] - a[1])[0] ?? [];
+    if (!key) return null;
+    const [level2, dungeon, where2] = key.split(":");
+    return { level: level2, dungeon: Number(dungeon), where: where2, times };
   }
   var ORDER = { normal: 0, rare: 1, epic: 2 };
   var at = (list, random) => list[Math.min(list.length - 1, Math.floor(Math.max(0, random()) * list.length))];
@@ -10488,18 +10525,19 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
     supernova: 2,
     phoenixfeather: 0
   };
-  function recommended(owned) {
-    return [...owned].filter((id) => relicIds.has(id)).sort((a, b) => (RELIC_WORTH[b] ?? 0) - (RELIC_WORTH[a] ?? 0)).slice(0, 3);
+  function recommended(owned, slots = RELEASE.slots.start) {
+    return [...owned].filter((id) => relicIds.has(id)).sort((a, b) => (RELIC_WORTH[b] ?? 0) - (RELIC_WORTH[a] ?? 0)).slice(0, slots);
   }
   function wearBest(profile2) {
     const before = profile2.equipped;
-    profile2.equipped = recommended(profile2.owned);
+    profile2.equipped = recommended(profile2.owned, slotsOf(profile2));
     return profile2.equipped.filter((id) => !before.includes(id));
   }
-  function buyCostume(profile2, random = Math.random) {
+  var canDress = (profile2) => profile2.costumesOwned.length < COSTUMES.length && profile2.shards >= RELEASE.costumeCost;
+  function buyCostume(profile2, random = Math.random, first = null) {
     const left = COSTUMES.filter((c) => !profile2.costumesOwned.includes(c.id));
     if (!left.length || profile2.shards < RELEASE.costumeCost) return null;
-    const here = guardians(profile2), near2 = left.filter((c) => here.includes(c.hero)), costume = at(near2.length ? near2 : left, random);
+    const here = guardians(profile2), own = left.filter((c) => c.hero === first), near2 = left.filter((c) => here.includes(c.hero)), costume = at(own.length ? own : near2.length ? near2 : left, random);
     profile2.shards -= RELEASE.costumeCost;
     profile2.costumesOwned.push(costume.id);
     profile2.costumesEquipped[costume.hero] = costume.id;
@@ -10542,9 +10580,10 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
     // The moment that decides: what the last flight gave, and what the player did next.
     after_flight: { place, result: oneOf("win", "loss"), gift: oneOf("none", "relics", "guardian", "record", "ending"), next: oneOf("next", "again", "checkpoint", "event", "challenge", "home"), wait: oneOf("under_5s", "5_15s", "15_60s", "over_1m") },
     pick: { kind: oneOf("relic", "recover", "life", "bomb") },
-    // The page was put away here (and came back, if it did): exits are away minus back.
-    away: { where: oneOf("title", "home", "flight", "pick", "revive", "result", "draw", "menu"), place: (v) => v === "none" || place(v), minutes, flights },
-    back: { where: oneOf("title", "home", "flight", "pick", "revive", "result", "draw", "menu") },
+    // The page was put away here, at this dungeon and stage (0 outside a flight), and came back, if it did:
+    // people who left for good are away minus back.
+    away: { where: oneOf("title", "home", "flight", "pick", "revive", "result", "draw", "menu"), place: (v) => v === "none" || place(v), stage: integer(0, 3), boss: bool, minutes, flights },
+    back: { where: oneOf("title", "home", "flight", "pick", "revive", "result", "draw", "menu"), place: (v) => v === "none" || place(v), stage: integer(0, 3), boss: bool },
     trouble: { code: oneOf("save_unavailable", "art_failed", "draw_failed", "uncaught") }
   });
   function cleanEvent(event) {
@@ -10763,6 +10802,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         $("dungeon-done").disabled = !isOpen(selected);
       };
       render();
+      document.querySelector(".dungeon-card.selected")?.scrollIntoView({ block: "nearest" });
       all("[data-choice]", (b) => b.onclick = () => {
         selected = Number(b.dataset.choice);
         render();
@@ -10801,15 +10841,11 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       $("meet-stay").onclick = stay;
     }
     // ---------- all relics at once ----------
-    draw({ next, home, target: target2 = null }) {
-      const p = this.profile, before = JSON.stringify(p), result = drawAll(p);
+    draw({ next, home, target: target2 = null, slot: slot2 = false }) {
+      const p = this.profile, result = drawAll(p);
       if (!result) return next();
       const worn = p.autoEquip ? wearBest(p) : [];
-      if (!this.save()) {
-        Object.assign(p, JSON.parse(before));
-        this.toast("저장하지 못해서 뽑기를 취소했어요.");
-        return home();
-      }
+      this.save();
       this.at?.("draw");
       const { results, shards } = result, best = results.at(-1)?.rarity ?? "normal", step2 = Math.min(0.16, 1.1 / Math.max(1, results.length));
       this.menu({
@@ -10821,7 +10857,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         body: `<div class="reveal-body draw-body ${best}"><div class="reveal-rays" aria-hidden="true"></div><div class="draw-grid ${results.length > 6 ? "many" : results.length > 3 ? "some" : "few"}">${results.map((r, i) => {
           const a = relic2(r.id);
           return `<div class="draw-card ${a.rarity}" style="--wait:${(0.1 + i * step2).toFixed(2)}s"><span class="draw-stars" aria-label="${RARITY[a.rarity].name}">${icon("star").repeat(RARITY[a.rarity].stars)}</span>${this.relicImage(a.id)}<span class="draw-text"><b>${a.name}</b><small>${a.text}</small></span>${worn.includes(a.id) ? "<em>장착했어요</em>" : ""}</div>`;
-        }).join("")}</div>${shards ? `<div class="reward-note">남은 뽑기권은 꿈의결정 <b>+${shards}</b></div>` : ""}<div class="reveal-fall" aria-hidden="true"><i></i></div></div>${target2 ? `<div class="draw-next">${this.strip(target2)}</div>` : ""}`,
+        }).join("")}</div>${shards ? `<div class="reward-note">남은 뽑기권은 꿈의결정 <b>+${shards}</b></div>` : ""}${slot2 ? `<div class="reward-note">유물 칸이 늘었어요! 이제 <b>${slotsOf(p)}개</b>를 함께 써요</div>` : ""}<div class="reveal-fall" aria-hidden="true"><i></i></div></div>${target2 ? `<div class="draw-next">${this.strip(target2)}</div>` : ""}`,
         footer: `<button class="secondary" id="reveal-box">유물함</button><button class="primary" id="reveal-next">${target2 ? this.goLabel(target2) : "좋아요"}</button>`
       });
       this.sound?.("reveal", best);
@@ -10837,9 +10873,9 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         this.closeModal();
         refresh();
       };
-      const summary = () => `장착 ${p.equipped.length}/3 · 수집 ${p.owned.length}/${COLLECTIBLE_ARTIFACTS.length}`;
+      const room = slotsOf(p), summary = () => `장착 ${p.equipped.length}/${room} · 수집 ${p.owned.length}/${COLLECTIBLE_ARTIFACTS.length}`;
       const state = (a) => p.equipped.includes(a.id) ? "착용 중" : p.owned.includes(a.id) ? "보유" : "미보유";
-      const slots = () => [0, 1, 2].map((i) => {
+      const slots = () => Array.from({ length: room }, (_, i) => i).map((i) => {
         const a = relic2(p.equipped[i]);
         return a ? `<button class="relic-slot ${a.rarity}" data-slot="${a.id}" aria-label="${a.name} 장착 해제">${this.relicImage(a.id)}<b>${a.name}</b></button>` : '<div class="relic-slot empty"><i></i><b>빈 칸</b></div>';
       }).join("");
@@ -10851,7 +10887,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         subtitle: summary(),
         closeId: "equipment-close",
         onClose: exit,
-        body: `<div class="relic-slots">${slots()}</div><div class="menu-scroll equipment-list">${Object.keys(RARITY).reverse().map((rarity) => `<section class="relic-section ${rarity}" aria-label="${RARITY[rarity].name} 유물"><h3><span>${RARITY[rarity].name}</span><small>${listed(rarity).filter((a) => p.owned.includes(a.id)).length} / ${listed(rarity).length}</small></h3><div class="artifact-grid">${listed(rarity).map(card).join("")}</div></section>`).join("")}</div>`,
+        body: `<div class="relic-slots n${room}">${slots()}</div><div class="menu-scroll equipment-list">${Object.keys(RARITY).reverse().map((rarity) => `<section class="relic-section ${rarity}" aria-label="${RARITY[rarity].name} 유물"><h3><span>${RARITY[rarity].name}</span><small>${listed(rarity).filter((a) => p.owned.includes(a.id)).length} / ${listed(rarity).length}</small></h3><div class="artifact-grid">${listed(rarity).map(card).join("")}</div></section>`).join("")}</div>`,
         footer: `${p.tickets ? `<button class="secondary" id="draw-ticket"><img src="${this.art.urls.shopItems[1]}" alt="">한 번에 뽑기 <span>${p.tickets}</span></button>` : '<button class="secondary" id="wear-best">추천 장착</button>'}<button class="primary" id="equipment-done">장착 완료</button>`
       });
       const repaint = () => {
@@ -10869,8 +10905,8 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       };
       const toggle = (id) => {
         if (p.equipped.includes(id)) p.equipped = p.equipped.filter((a) => a !== id);
-        else if (p.equipped.length < 3) p.equipped.push(id);
-        else return this.toast("유물은 세 개까지 장착할 수 있어요");
+        else if (p.equipped.length < room) p.equipped.push(id);
+        else return this.toast(`유물은 ${room}개까지 장착할 수 있어요`);
         p.autoEquip = false;
         repaint();
       };
@@ -10880,7 +10916,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       $("equipment-done").onclick = exit;
       if ($("wear-best")) $("wear-best").onclick = () => {
         p.autoEquip = true;
-        const same = recommended(p.owned).every((id) => p.equipped.includes(id));
+        const same = recommended(p.owned, room).every((id) => p.equipped.includes(id));
         wearBest(p);
         repaint();
         this.toast(same ? "이미 제일 좋은 유물이에요" : "새 유물을 뽑을 때도 알아서 바꿔 드려요");
@@ -10937,7 +10973,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         document.querySelector(".menu-heading p").textContent = `모은 의상 ${p.costumesOwned.length}/${COSTUMES.length}`;
         $("wardrobe-shards").innerHTML = this.shards();
         const draw = $("costume-draw");
-        draw.disabled = !left() || p.shards < RELEASE.costumeCost;
+        draw.disabled = !canDress(p);
         draw.innerHTML = left() ? `<img src="${this.art.urls.shopItems[0]}" alt=""><b>${RELEASE.costumeCost}</b> 새 의상 뽑기` : "의상을 모두 모았어요";
         const wear = $("wardrobe-equip");
         wear.disabled = worn || !has(c);
@@ -10960,26 +10996,26 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         }
       };
       $("costume-draw").onclick = () => {
-        const before = JSON.stringify(p), costume = buyCostume(p);
+        const costume = buyCostume(p, Math.random, hero3);
         if (!costume) return;
-        if (!this.save()) {
-          Object.assign(p, JSON.parse(before));
-          this.toast("저장하지 못해서 뽑기를 취소했어요.");
-          return render();
-        }
+        this.save();
         const back = () => this.wardrobe(refresh, here.includes(costume.hero) ? costume.hero : hero3);
-        this.menu({
-          kind: "reveal",
-          title: "새로운 의상",
-          closeId: "costume-close",
-          onClose: back,
-          body: `<div class="reveal-body ${costume.tier}"><div class="reveal-rays" aria-hidden="true"></div><div class="reveal-stage costume-reveal"><img src="${this.costumeArt(costume)}" alt="${esc(costume.name)}"></div><div class="reveal-caption"><em class="sticker">NEW!</em><h3>${esc(costume.name)}</h3><p>${here.includes(costume.hero) ? `${HEROES[costume.hero].name}에게 입혔어요. 전투에서도 이 모습이에요.` : `${iga(HEROES[costume.hero].name)} 합류하면 이 모습으로 만나요.`}</p></div><div class="reveal-fall" aria-hidden="true"><i></i></div></div>`,
-          footer: '<button class="primary" id="costume-done">확인</button>'
-        });
-        this.sound?.("reveal", costume.tier);
-        $("costume-done").onclick = back;
+        this.newCostume(costume, { title: "새로운 의상", label: "확인", done: back, close: back });
       };
       render();
+    }
+    newCostume(costume, { title, label, done, close }) {
+      const here = guardians(this.profile);
+      this.menu({
+        kind: "reveal",
+        title,
+        closeId: "costume-close",
+        onClose: close,
+        body: `<div class="reveal-body ${costume.tier}"><div class="reveal-rays" aria-hidden="true"></div><div class="reveal-stage costume-reveal"><img src="${this.costumeArt(costume)}" alt="${esc(costume.name)}"></div><div class="reveal-caption"><em class="sticker">NEW!</em><h3>${esc(costume.name)}</h3><p>${here.includes(costume.hero) ? `${HEROES[costume.hero].name}에게 입혔어요. 전투에서도 이 모습이에요.` : `${iga(HEROES[costume.hero].name)} 합류하면 이 모습으로 만나요.`}</p></div><div class="reveal-fall" aria-hidden="true"><i></i></div></div>`,
+        footer: `<button class="primary" id="costume-done">${label}</button>`
+      });
+      this.sound?.("reveal", costume.tier);
+      $("costume-done").onclick = done;
     }
     // ---------- inside a flight ----------
     relicCard(id) {
@@ -11168,7 +11204,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         subtitle: "두 가지만 물어볼게요",
         closeId: "note-close",
         onClose: back,
-        body: `<div class="menu-scroll note-form"><fieldset><legend>어디서 그만하고 싶었나요?</legend>${Object.entries(STOPS).map(([id, text]) => `<button type="button" data-stop="${id}" aria-pressed="false">${text}</button>`).join("")}</fieldset><label for="note-wish">하나만 바꾼다면 뭘 바꾸고 싶어요?</label><textarea id="note-wish" maxlength="${NOTE_LENGTH}" rows="4" placeholder="짧아도 좋아요"></textarea><p class="tiny-note">${this.notes.enabled ? "고른 답과 글, 깬 던전 수, 플레이한 판 수만 보내요. 이름이나 연락처는 적지 마세요." : "복사한 글을 이 게임을 알려 준 사람에게 보내 주세요."}</p></div>`,
+        body: `<div class="menu-scroll note-form"><fieldset><legend>어디서 그만하고 싶었나요?</legend>${Object.entries(STOPS).map(([id, text]) => `<button type="button" data-stop="${id}" aria-pressed="false">${text}</button>`).join("")}</fieldset><label for="note-wish">하나만 바꾼다면 뭘 바꾸고 싶어요?</label><textarea id="note-wish" maxlength="${NOTE_LENGTH}" rows="4" placeholder="짧아도 좋아요"></textarea><p class="tiny-note">${this.notes.enabled ? "고른 답과 글, 깬 던전 수, 플레이한 판 수만 보내요. 이름이나 연락처는 적지 마세요." : "복사한 글을 이 게임을 알려 준 사람에게 보내 주세요. 플레이한 시간과 많이 진 곳도 함께 적혀요."}</p></div>`,
         footer: `<button class="primary" id="note-send" disabled>${this.notes.enabled ? "보내기" : "복사하기"}</button>`
       });
       all("[data-stop]", (b) => b.onclick = () => {
@@ -11198,10 +11234,12 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
           if ($("note-send")) $("note-send").disabled = false;
           return this.toast(out.error === "busy" ? "지금은 요청이 많아요. 잠시 뒤 다시 보내 주세요." : "보내지 못했어요. 다시 눌러 주세요.");
         }
-        const text = `[별의 잔향 후기]
+        const hard = hardestPlace(p), fell = hard ? `
+가장 많이 진 곳: ${hard.level === "hard" ? "어려움 " : ""}${DUNGEONS[hard.dungeon].name} ${hard.where === "b" ? "보스" : `스테이지 ${hard.where}`} (${hard.times}번)` : "";
+        const text = `[${RELEASE.title.name} 후기]
 그만하고 싶었던 곳: ${STOPS[stop]}
 바꾸고 싶은 것: ${wish.trim() || "-"}
-되찾은 하늘 ${journeyCount(p)}/6 · ${p.flights}판 · ${clock(p.seconds)}`;
+되찾은 하늘 ${journeyCount(p)}/6 · ${p.flights}판 · ${clock(p.seconds)}${fell}`;
         let copied = false;
         try {
           await navigator.clipboard.writeText(text);
@@ -11275,6 +11313,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
     save();
     counts.count("step", { step: name });
   }
+  var spot = () => game && flight ? { place: placeOf(flight.target), stage: game.room + 1, boss: !!game.boss } : { place: "none", stage: 0, boss: false };
   var placeOf = (t) => t.challenge ? "challenge" : DUNGEONS[t.dungeon].event ? "event" : String(t.dungeon);
   var art;
   var renderer;
@@ -11466,7 +11505,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
     titleScreen.style.setProperty("--sky-art", `url("${art.urls.worlds[0]}")`);
     titleScreen.innerHTML = `<div class="title-sky"></div><div class="title-top"><button class="round-button sound-toggle" aria-label="소리 끄기"></button></div>
     <img class="title-boss" src="${art.urls.bosses[1]}" alt=""><img class="title-ally left" src="${art.urls.heroes[1]}" alt=""><img class="title-ally right" src="${art.urls.heroes[2]}" alt=""><div class="title-shots" aria-hidden="true"><i></i><i></i><i></i></div><img class="title-hero" src="${art.urls.heroes[0]}" alt="루미">
-    <div class="title-name"><h1>별의 잔향</h1><p>ASTRAL BLOOM</p></div>
+    <div class="title-name"><h1>${RELEASE.title.name}</h1><p>${RELEASE.title.sub}</p></div>
     <div class="title-start"><button class="launch" id="title-start"><span>${going ? "이어서 하기" : "바로 시작"}</span>${icon("next")}</button><p>꾹 누르고 움직이면 돼요. 공격은 알아서 나가요.</p></div>`;
     $2("title-start").onclick = () => {
       audio.start();
@@ -11607,9 +11646,9 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
     write("route-relics", profile.tickets ? "지금 뽑기" : `모은 유물 ${profile.owned.length}`);
     write("ticket-badge", String(profile.tickets));
     $2("ticket-badge").hidden = !profile.tickets;
-    const costumesLeft = COSTUMES.length - profile.costumesOwned.length, canDress = costumesLeft > 0 && profile.shards >= RELEASE.costumeCost;
-    write("route-costumes", !costumesLeft ? "다 모았어요" : canDress ? "새 옷 뽑기" : `결정 ${profile.shards}/${RELEASE.costumeCost}`);
-    $2("costume-badge").hidden = !canDress;
+    const costumesLeft = COSTUMES.length - profile.costumesOwned.length, dressable = canDress(profile);
+    write("route-costumes", !costumesLeft ? "다 모았어요" : dressable ? "새 옷 뽑기" : `결정 ${profile.shards}/${RELEASE.costumeCost}`);
+    $2("costume-badge").hidden = !dressable;
     const event = eventOpen(profile), fresh = event && !eventWon(profile, "normal");
     $2("event-open").hidden = !RELEASE.event.enabled;
     $2("event-open").classList.toggle("shut", !event);
@@ -12107,7 +12146,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
     where = "result";
     const g = game, f = flight, t = f.target, sky = g.stageIndex * 3 + g.room + 1, road = won ? null : progressBar(), entry = f.entry;
     if (!f.result) {
-      f.result = settle(profile, { won, level: t.level, dungeon: t.dungeon, challenge: t.challenge, rooms: f.rooms, rank: g.rank, score: g.score, sky, hero: f.hero, weapon: f.weapon, seconds: g.realTime - f.before, started: f.started });
+      f.result = settle(profile, { won, level: t.level, dungeon: t.challenge ? g.stageIndex : t.dungeon, challenge: t.challenge, rooms: f.rooms, rank: g.rank, score: g.score, sky, hero: f.hero, weapon: f.weapon, seconds: g.realTime - f.before, fell: g.boss ? "b" : String(g.room + 1), started: f.started });
       saved.flight = null;
       save();
       endCount(won ? "win" : "loss");
@@ -12132,7 +12171,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
     const kept = r.shards ? `<span class="gift"><img src="${art.urls.shopItems[0]}" alt="">꿈의결정 +${r.shards}</span>` : "";
     const chip = `${t.challenge ? "챌린지" : DUNGEONS[t.dungeon].name} · ${levelName(t.level)}`, noSave = storageAvailable ? "" : '<p class="save-note">이 환경에서는 기록이 저장되지 않아요. 창을 닫기 전까지는 계속할 수 있어요.</p>';
     if (won) {
-      const gifts = `<div class="gifts">${r.guardian !== null ? `<span class="gift guardian"><img src="${art.urls.heroes[r.guardian]}" alt="">${iga(HEROES[r.guardian].name)} 왔어요!</span>` : ""}${r.tickets ? `<span class="gift"><img src="${art.urls.shopItems[1]}" alt="">유물 ${r.tickets}개</span>` : ""}${kept}</div>`;
+      const gifts = `<div class="gifts">${r.guardian !== null ? `<span class="gift guardian"><img src="${art.urls.heroes[r.guardian]}" alt="">${iga(HEROES[r.guardian].name)} 왔어요!</span>` : ""}${r.tickets ? `<span class="gift"><img src="${art.urls.shopItems[1]}" alt="">유물 ${r.tickets}개</span>` : ""}${r.slot ? `<span class="gift">${icon("relic")}유물 칸 +1</span>` : ""}${kept}${r.event ? `<span class="gift event">${icon("star")}한 시간 이벤트가 열렸어요</span>` : ""}</div>`;
       const label = r.guardian !== null ? "새 수호자 만나기" : profile.tickets ? `유물 ${profile.tickets}개 한 번에 뽑기` : r.ended ? "계속" : `다음 · ${nameOf(next)}`;
       setModal(popup({
         chip,
@@ -12182,8 +12221,14 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       body: `<div class="result lost">${portrait}${bar}${cheer}<div class="gifts">${kept}</div>${noSave}</div>`,
       actions: `<button class="primary wide" id="retry">${retry}</button><button class="secondary" id="swap">${guardians(profile).length > 1 ? "수호자 바꾸기" : "공격 바꾸기"}</button><button class="secondary" id="to-home">나가기</button>`
     }), { guard: true });
+    const goodbye = () => {
+      if (!menus.notes.enabled || profile.asked || r.cheer < 2) return leaveResult();
+      profile.asked = true;
+      save();
+      menus.note(leaveResult);
+    };
     $2("retry").onclick = () => again(f.hero, f.weapon);
-    $2("to-home").onclick = leaveResult;
+    $2("to-home").onclick = goodbye;
     $2("swap").onclick = () => menus.swap({ hero: f.hero, weapon: f.weapon, retry, back: () => finish(false), done: again });
   }
   function leaveResult() {
@@ -12206,7 +12251,14 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
     }
     if (profile.tickets) {
       where = "draw";
-      return menus.draw({ next: onward, home: leaveResult, target: r?.ended ? null : next });
+      return menus.draw({ next: onward, home: leaveResult, target: r?.ended ? null : next, slot: r?.slot });
+    }
+    if (r && !r.dressed && canDress(profile)) {
+      r.dressed = true;
+      where = "draw";
+      const costume = buyCostume(profile, Math.random, hero2);
+      save();
+      return menus.newCostume(costume, { title: `꿈의결정 ${RELEASE.costumeCost}개로 새 의상!`, label: costume.hero === hero2 ? "입고 날기" : "좋아요", done: onward, close: leaveResult });
     }
     if (r?.ended) {
       r.ended = false;
@@ -12225,11 +12277,13 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       onClose: leaveResult,
       body: `<div class="ending-body"><div class="ending-sky" style="--sky-art:url('${art.urls.worlds[CHALLENGE]}')"></div><div class="ending-heroes">${here.map((h, i) => `<img src="${heroArt(h)}" alt="${esc(HEROES[h].name)}" style="--i:${i}">`).join("")}</div>
       <div class="result-grid"><div><small>플레이</small><b>${clock(profile.seconds)}</b></div><div><small>도전</small><b>${profile.flights}판</b></div><div><small>유물</small><b>${profile.owned.length}/${COLLECTIBLE_ARTIFACTS.length}</b></div></div>
-      <div class="ending-next"><p><b>일곱 하늘</b>던전 일곱 개를 쉬지 않고 이어서 하는 점수 도전이에요.</p>${hidden.length ? `<p class="ending-hidden">${hidden.map((h) => `<img src="${art.urls.heroes[h]}" alt="">`).join("")}<span><b>어려움</b>숨겨진 수호자 ${hidden.length}명이 기다려요.</span></p>` : ""}</div></div>`,
+      <div class="ending-next"><button id="ending-hard" class="ending-hidden"><span><b>어려움</b>숨겨진 수호자 ${hidden.length}명이 기다려요.</span>${hidden.map((h) => `<img src="${art.urls.heroes[h]}" alt="">`).join("")}</button>${eventOpen(profile) ? `<button id="ending-event"><b>${esc(currentEvent().name)}</b>한 시간마다 바뀌는 이벤트예요. 이기면 유물 ${RELEASE.difficulties.normal.tickets}개를 더 받아요.</button>` : ""}<button id="ending-seven"><b>일곱 하늘</b>던전 일곱 개를 쉬지 않고 이어서 하는 점수 도전이에요.</button></div></div>`,
       footer: `<button class="secondary" id="ending-note">후기 남기기</button><button class="primary" id="ending-go">${next.challenge ? "일곱 하늘 도전" : "계속 날기"}</button>`
     });
     $2("ending-note").onclick = () => menus.note(() => showEnding());
-    $2("ending-go").onclick = () => launch(next, { entry: "next" });
+    $2("ending-go").onclick = $2("ending-seven").onclick = () => launch(next, { entry: "next" });
+    $2("ending-hard").onclick = () => launch({ dungeon: 0, level: "hard", challenge: false }, { entry: "next" });
+    if ($2("ending-event")) $2("ending-event").onclick = () => launch({ dungeon: currentEvent().id, level: "normal", challenge: false }, { entry: "next" });
   }
   $2("pause").innerHTML = icon("pause");
   $2("run-artifacts").innerHTML = icon("relic");
@@ -12312,10 +12366,10 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       const from = where;
       pauseGame();
       audio.pause();
-      counts.count("away", { where: from, place: game ? placeOf(flight.target) : "none", minutes: minutesBand((Date.now() - opened) / 1e3), flights: flightsBand(profile.flights) });
+      counts.count("away", { where: from, ...spot(), minutes: minutesBand((Date.now() - opened) / 1e3), flights: flightsBand(profile.flights) });
       void counts.flush();
     } else {
-      counts.count("back", { where });
+      counts.count("back", { where, ...spot() });
       if (where === "home") showHome();
     }
   });

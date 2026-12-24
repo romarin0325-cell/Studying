@@ -77,7 +77,9 @@ async function sitting(browser, engine, url, width, height) {
     assert.equal((await state()).target.dungeon, id);
     for (let room = 0; room < 2; room++) { await p.through('quiz'); await page.waitForSelector('.run-artifact'); await tap('.run-artifact >> nth=0'); await p.when(r => astralDiagnostics.room === r && astralDiagnostics.where === 'flight', room + 1); }
     await p.through('victory'); await page.waitForSelector('#onward'); if (id === 5) await look('15-last-win'); await tap('#onward');
-    if (await page.locator('#meet-stay').count()) { if (id === 3) await look('16-guardian'); await tap(id % 2 ? '#meet-fly' : '#meet-stay'); } await page.waitForSelector('#reveal-next'); if (id === 4) { await page.waitForTimeout(900); await look('17-draw-later'); } await tap('#reveal-next'); if (id < 5) await flying(p);
+    if (await page.locator('#meet-stay').count()) { if (id === 3) await look('16-guardian'); await tap(id % 2 ? '#meet-fly' : '#meet-stay'); } await page.waitForSelector('#reveal-next'); if (id === 4) { await page.waitForTimeout(900); await look('17-draw-later'); } await tap('#reveal-next');
+    if (id === 1) { await page.waitForSelector('#costume-done'); await look('17-costume-comes'); } if (id === 2) assert.ok((await state()).profile.equipped.length === 4, 'the fourth slot is filled');
+    if (await page.locator('#costume-done').count()) await tap('#costume-done'); if (id < 5) await flying(p);
   }
   await page.waitForSelector('#ending-go'); await page.waitForTimeout(700); await look('18-ending'); const s = await state(); assert.equal(s.profile.owned.length, 21); assert.ok(s.profile.ended); assert.equal(Object.keys(s.profile.clears.normal).length, 6);
   await tap('#ending-note'); await look('19-note'); await tap('[data-stop="easy"]'); await page.locator('#note-wish').fill('보스가 더 자주 나왔으면 좋겠어요'); await tap('#note-close');
@@ -97,6 +99,14 @@ async function rooms(browser, engine, url, width, height, save) {
   assert.deepEqual(p.errors, []); await p.close();
   const many = structuredClone(rich); Object.assign(many.profile, { tickets: 5 }); let q = await open(browser, { url, width, height, engine, storage: many }); await q.tap('#equipment'); await q.page.waitForTimeout(1300); await q.look('50-draw-five'); await q.close();
   many.profile.tickets = 18; q = await open(browser, { url, width, height, engine, storage: many }); await q.tap('#equipment'); await q.page.waitForTimeout(1700); await q.look('51-draw-eighteen'); await q.close();
+}
+// ---------- a phone that refuses to save: the sitting still goes on ----------
+async function unsaved(browser, engine, url) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'ko-KR' }), page = await context.newPage(), errors = []; page.on('pageerror', e => errors.push(e.message));
+  await page.addInitScript(HOOK); await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException('no', 'QuotaExceededError'); }; }); await page.goto(url); await page.waitForFunction(() => globalThis.astralDiagnostics?.ready);
+  const p = { page, when: (fn, arg) => page.waitForFunction(fn, arg) }, through = until => page.evaluate(u => __through(u), until), tap = s => page.locator(s).click();
+  await tap('#title-start'); await flying(p); for (let r = 0; r < 2; r++) { await through('quiz'); await page.waitForSelector('.run-artifact'); await tap('.run-artifact >> nth=0'); await p.when(n => astralDiagnostics.room === n && astralDiagnostics.where === 'flight', r + 1); }
+  await through('victory'); await page.waitForSelector('#onward'); assert.ok(await page.locator('.save-note').count()); await tap('#onward'); await tap('#meet-fly'); await page.waitForSelector('.draw-card'); await tap('#reveal-next'); await p.when(() => astralDiagnostics.where === 'flight' && astralDiagnostics.target.dungeon === 1); assert.equal(await page.evaluate(() => astralDiagnostics.profile.owned.length), 6); assert.deepEqual(errors, []); await context.close();
 }
 // ---------- the hosted page with ranking, counts and notes switched on ----------
 async function hosted(browser, engine, save) {
@@ -121,7 +131,7 @@ for (const engine of engines) {
   const browser = await playwright[engine].launch(); report.engines[engine] = {};
   try {
     const { times, save } = await sitting(browser, engine, file, 390, 844); Object.assign(report.engines[engine], times); await rooms(browser, engine, file, 390, 844, save);
-    if (engine === 'chromium') { await sitting(browser, engine, file, 360, 640); await rooms(browser, engine, file, 360, 640, save); await rooms(browser, engine, file, 844, 390, save); }
+    if (engine === 'chromium') { await sitting(browser, engine, file, 360, 640); await rooms(browser, engine, file, 360, 640, save); await rooms(browser, engine, file, 844, 390, save); await unsaved(browser, engine, file); }
     await hosted(browser, engine, save);
   } finally { await browser.close(); }
   console.log(engine, JSON.stringify(report.engines[engine]));

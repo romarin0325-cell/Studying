@@ -24,12 +24,13 @@ export function createProfile(raw = {}) {
   const owned = [...new Set([...STARTERS, ...known(raw.owned, relicIds)])], costumesOwned = known(raw.costumesOwned, costumeIds), costumesEquipped = {};
   for (const [hero, id] of Object.entries(record(raw.costumesEquipped) ? raw.costumesEquipped : {})) if (costumesOwned.includes(id) && COSTUMES.some(c => c.id === id && String(c.hero) === hero)) costumesEquipped[hero] = id;
   const losses = {}; for (const [key, n] of Object.entries(record(raw.losses) ? raw.losses : {})) if (/^(normal|hard):\d+$/.test(key) && count(n)) losses[key] = count(n, 99);
+  const falls = {}; for (const [key, n] of Object.entries(record(raw.falls) ? raw.falls : {})) if (/^(normal|hard):\d+:[123b]$/.test(key) && DUNGEONS[key.split(':')[1]] && count(n)) falls[key] = count(n, 999);
   const challenge = {}; for (const level of LEVELS) if (record(raw.challenge?.[level])) challenge[level] = { score: count(raw.challenge[level].score, 99999999), sky: Math.min(21, count(raw.challenge[level].sky)), hero: count(raw.challenge[level].hero, 8), weapon: count(raw.challenge[level].weapon, 1), done: raw.challenge[level].done === true };
   return {
     version: SAVE_VERSION, owned,
-    equipped: known(raw.equipped ?? STARTERS, new Set(owned)).slice(0, 3), autoEquip: raw.autoEquip !== false,
+    equipped: known(raw.equipped ?? STARTERS, new Set(owned)).slice(0, slotsOf({ clears })), autoEquip: raw.autoEquip !== false,
     tickets: count(raw.tickets), drawn: count(raw.drawn), sinceEpic: count(raw.sinceEpic), shards: count(raw.shards),
-    clears, losses, challenge,
+    clears, losses, falls, challenge,
     event: { hour: typeof raw.event?.hour === 'string' ? raw.event.hour : '', won: known(raw.event?.won, new Set(LEVELS)) },
     costumesOwned, costumesEquipped, met: known(raw.met, new Set(HEROES.map(h => h.id))),
     flights: count(raw.flights), seconds: count(raw.seconds), ended: raw.ended === true, asked: raw.asked === true,
@@ -48,6 +49,7 @@ export function readSave(raw) {
 // ---------- the road ----------
 export const cleared = (profile, level, dungeon) => !!profile.clears[level][dungeon];
 export const journeyCount = (profile, level = 'normal') => JOURNEY.filter(id => cleared(profile, level, id)).length;
+export const slotsOf = profile => RELEASE.slots.start + RELEASE.slots.more.filter(n => journeyCount(profile) >= n).length;
 export function dungeonOpen(profile, dungeon, level = 'normal') {
   const d = DUNGEONS[dungeon];
   if (!d) return false;
@@ -85,8 +87,10 @@ export const lossesAt = (profile, level, dungeon) => profile.losses[lossKey(leve
 
 // ---------- what a finished flight leaves behind ----------
 // `started` is when the flight left, so an event cleared a minute after the hour still counts.
-export function settle(profile, { won, level, dungeon, challenge = false, rooms = 0, rank = 'B', score = 0, sky = 1, hero = 0, weapon = 0, seconds = 0, started = new Date() }) {
-  const before = guardians(profile), s = RELEASE.shards, result = { tickets: 0, shards: rooms * s.perRoom, guardian: null, firstClear: false, record: false, ended: false, cheer: 0 };
+export function settle(profile, { won, level, dungeon, challenge = false, rooms = 0, rank = 'B', score = 0, sky = 1, hero = 0, weapon = 0, seconds = 0, fell = '1', started = new Date() }) {
+  const before = guardians(profile), slots = slotsOf(profile), event = eventOpen(profile), s = RELEASE.shards;
+  const result = { tickets: 0, shards: rooms * s.perRoom, guardian: null, firstClear: false, record: false, ended: false, cheer: 0, slot: false, event: false };
+  if (!won) { const key = `${level}:${dungeon}:${fell}`; profile.falls[key] = (profile.falls[key] || 0) + 1; }
   profile.flights++; profile.seconds += Math.round(seconds);
   if (won) result.shards += s.clear + (level === 'hard' ? s.hardClear : 0) + (rank === 'S' ? s.rankS : 0);
   const tickets = RELEASE.difficulties[level].tickets;
@@ -113,10 +117,18 @@ export function settle(profile, { won, level, dungeon, challenge = false, rooms 
       delete profile.losses[lossKey(level, dungeon)];
     } else { profile.losses[lossKey(level, dungeon)] = Math.min(99, lossesAt(profile, level, dungeon) + 1); result.cheer = Math.min(RELEASE.cheer.max, lossesAt(profile, level, dungeon)); }
   }
+  result.slot = slotsOf(profile) > slots; result.event = !event && eventOpen(profile);
   result.guardian = guardians(profile).find(h => !before.includes(h)) ?? null;
   if (!profile.ended && journeyCount(profile) === JOURNEY.length) { profile.ended = true; result.ended = true; }
   profile.tickets += result.tickets; profile.shards += result.shards;
   return result;
+}
+
+// Where this player fell most often: '1', '2', '3' for a stage, 'b' for the boss.
+export function hardestPlace(profile) {
+  const [key, times] = Object.entries(profile.falls).sort((a, b) => b[1] - a[1])[0] ?? [];
+  if (!key) return null;
+  const [level, dungeon, where] = key.split(':'); return { level, dungeon: Number(dungeon), where, times };
 }
 
 // ---------- drawing everything at once ----------
@@ -151,7 +163,7 @@ export function drawAll(profile, random = Math.random) {
 
 // ---------- equipment ----------
 // How often a clumsy bot cleared a dungeon wearing only this relic, in percent (60 flights each, 7 with none:
-// docs/TEMPO.md). The best three are worn by themselves until the player chooses their own.
+// docs/TEMPO.md). The best ones are worn by themselves until the player chooses their own.
 export const RELIC_WORTH = {
   holysword: 47, leaf: 45, chocolate: 43, blessing: 37, slipper: 35, kaleidoscope: 35, mirror: 33, dew: 32,
   moonlight: 28, fairycloak: 28, steelshield: 28, startboost: 23, pendant: 22, crystal: 20, origin: 20, rainbowring: 20,
@@ -160,19 +172,20 @@ export const RELIC_WORTH = {
   sun: 10, bigbang: 8, chaoscarnival: 8, mask: 7, hourglass: 7, resurgence: 7, miracle: 7, starpowder: 7,
   goldcoin: 7, forgetmenot: 7, holyflame: 7, crown: 3, cursedsword: 3, spellbook: 2, supernova: 2, phoenixfeather: 0
 };
-export function recommended(owned) { return [...owned].filter(id => relicIds.has(id)).sort((a, b) => (RELIC_WORTH[b] ?? 0) - (RELIC_WORTH[a] ?? 0)).slice(0, 3); }
+export function recommended(owned, slots = RELEASE.slots.start) { return [...owned].filter(id => relicIds.has(id)).sort((a, b) => (RELIC_WORTH[b] ?? 0) - (RELIC_WORTH[a] ?? 0)).slice(0, slots); }
 export function wearBest(profile) {
   const before = profile.equipped;
-  profile.equipped = recommended(profile.owned);
+  profile.equipped = recommended(profile.owned, slotsOf(profile));
   return profile.equipped.filter(id => !before.includes(id));
 }
 
 // ---------- costumes ----------
-export function buyCostume(profile, random = Math.random) {
+export const canDress = profile => profile.costumesOwned.length < COSTUMES.length && profile.shards >= RELEASE.costumeCost;
+export function buyCostume(profile, random = Math.random, first = null) {
   const left = COSTUMES.filter(c => !profile.costumesOwned.includes(c.id));
   if (!left.length || profile.shards < RELEASE.costumeCost) return null;
   // Someone who already flies comes first, so the new clothes can be worn right away.
-  const here = guardians(profile), near = left.filter(c => here.includes(c.hero)), costume = at(near.length ? near : left, random);
+  const here = guardians(profile), own = left.filter(c => c.hero === first), near = left.filter(c => here.includes(c.hero)), costume = at(own.length ? own : near.length ? near : left, random);
   profile.shards -= RELEASE.costumeCost; profile.costumesOwned.push(costume.id); profile.costumesEquipped[costume.hero] = costume.id;
   return costume;
 }

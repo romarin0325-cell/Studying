@@ -7,16 +7,22 @@ WHERE event='step' AND day>=date('now','-6 days') GROUP BY step ORDER BY people 
 SELECT json_extract(bucket,'$.result') AS result,json_extract(bucket,'$.gift') AS gift,json_extract(bucket,'$.next') AS next,SUM(hits) AS times
 FROM daily_counts WHERE event='after_flight' AND day>=date('now','-6 days') GROUP BY result,gift,next ORDER BY result,gift,times DESC;
 
+-- 2-1. 얼마나 빨리 눌렀나: under_5s가 많을수록 바로 다음 판으로 간 것.
+SELECT json_extract(bucket,'$.result') AS result,json_extract(bucket,'$.gift') AS gift,json_extract(bucket,'$.wait') AS wait,SUM(hits) AS times
+FROM daily_counts WHERE event='after_flight' AND json_extract(bucket,'$.next')<>'home' AND day>=date('now','-6 days') GROUP BY result,gift,wait ORDER BY result,gift,wait;
+
+-- 2-2. 플레이타임: 화면을 내렸을 때 페이지를 연 지 얼마나 됐나. 한 사람이 여러 번 셀 수 있다.
+SELECT json_extract(bucket,'$.minutes') AS since_open,SUM(hits) AS times FROM daily_counts WHERE event='away' AND day>=date('now','-6 days') GROUP BY since_open ORDER BY times DESC;
+
 -- 3. 어디서 졌나: boss 0은 보스를 만나기 전, 1~3은 보스 페이즈.
 SELECT json_extract(bucket,'$.level') AS level,json_extract(bucket,'$.place') AS place,json_extract(bucket,'$.result') AS result,
   json_extract(bucket,'$.stage') AS stage,json_extract(bucket,'$.boss') AS boss,SUM(hits) AS flights
 FROM daily_counts WHERE event='flight_end' AND day>=date('now','-6 days') GROUP BY level,place,result,stage,boss ORDER BY level,place,result,stage,boss;
 
--- 4. 어디서 떠났나: 화면을 내린 횟수에서 돌아온 횟수를 뺀다.
-SELECT place_name AS where_left,SUM(n) AS left_for_good FROM (
-  SELECT json_extract(bucket,'$.where') AS place_name,hits AS n FROM daily_counts WHERE event='away' AND day>=date('now','-6 days')
-  UNION ALL SELECT json_extract(bucket,'$.where'),-hits FROM daily_counts WHERE event='back' AND day>=date('now','-6 days'))
-GROUP BY place_name ORDER BY left_for_good DESC;
+-- 4. 어디서 떠났나: 화면, 던전, 스테이지마다 내린 횟수에서 돌아온 횟수를 뺀다. place 0~5가 던전 1~6이다.
+SELECT json_extract(bucket,'$.where') AS screen,json_extract(bucket,'$.place') AS place,json_extract(bucket,'$.stage') AS stage,json_extract(bucket,'$.boss') AS boss,
+  SUM(CASE event WHEN 'away' THEN hits ELSE -hits END) AS left_for_good
+FROM daily_counts WHERE event IN ('away','back') AND day>=date('now','-6 days') GROUP BY screen,place,stage,boss HAVING left_for_good>0 ORDER BY left_for_good DESC LIMIT 30;
 
 -- 5. 후기.
 SELECT day,stop,skies,flights,wish FROM notes ORDER BY id DESC LIMIT 100;

@@ -64,6 +64,8 @@ test('the event turns over every hour and pays again', () => {
 test('a defeat leaves something: the stages cleared and a stronger next try', () => {
   const p = c.createProfile(), lose = () => c.settle(p, { won: false, level: 'normal', dungeon: 1, rooms: 2, score: 10 });
   assert.equal(lose().shards, 2); assert.equal(lose().cheer, 2); assert.equal(c.lossesAt(p, 'normal', 1), 2); assert.equal(p.flights, 2);
+  c.settle(p, { won: false, level: 'normal', dungeon: 1, fell: 'b' }); c.settle(p, { won: false, level: 'normal', dungeon: 1, fell: 'b' }); c.settle(p, { won: false, level: 'normal', dungeon: 1, fell: 'b' });
+  assert.deepEqual(c.hardestPlace(p), { level: 'normal', dungeon: 1, where: 'b', times: 3 }); assert.equal(c.hardestPlace(c.createProfile()), null);
   for (let i = 0; i < 9; i++) lose(); assert.equal(lose().cheer, RELEASE.cheer.max); win(p, 1); assert.equal(c.lossesAt(p, 'normal', 1), 0);
 });
 
@@ -89,6 +91,17 @@ test('saves: round trip, damage and strangers', () => {
   assert.equal(c.readSave({ flight: { ...flight, dungeon: 5 } }).flight, null, 'a flight whose stage does not fit is dropped'); assert.equal(c.readSave({ flight: { ...flight, artifacts: 'x' } }).flight, null);
 });
 
-test('the best three are worn by themselves until the player chooses', () => {
+test('the slots grow on the way, and the save keeps what is worn in them', () => {
+  const p = c.createProfile(); assert.equal(c.slotsOf(p), 3); const grown = c.JOURNEY.map(id => win(p, id).slot); assert.deepEqual(grown, [false, false, true, false, true, false]); assert.equal(c.slotsOf(p), 5);
+  c.drawAll(p, seeded(4)); c.wearBest(p); assert.equal(p.equipped.length, 5); assert.equal(c.createProfile(JSON.parse(JSON.stringify(p))).equipped.length, 5);
+  assert.equal(c.createProfile({ owned: p.owned, equipped: p.owned }).equipped.length, 3, 'a new save holds three');
+  const g = new PublicGame({ stage: 5, artifacts: p.equipped }); assert.equal(g.artifacts.size, 5);
+});
+
+test('the event says when it opens, a costume is ready when ten crystals are', () => {
+  const p = c.createProfile(); assert.equal(win(p, 0).event, false); assert.equal(win(p, 1).event, true); assert.equal(win(p, 2).event, false); assert.ok(c.canDress(p)); assert.equal(c.buyCostume(p, seeded(3), 2).hero, 2, 'the one who is flying is dressed first');
+});
+
+test('the best are worn by themselves until the player chooses', () => {
   const p = c.createProfile(); p.owned.push('holysword', 'leaf', 'crown'); assert.deepEqual(c.wearBest(p), ['holysword', 'leaf']); assert.equal(p.equipped.length, 3); for (const a of COLLECTIBLE_ARTIFACTS) assert.ok(a.id in c.RELIC_WORTH, a.id);
 });

@@ -20,9 +20,10 @@ export const EVENTS = Object.freeze({
   // The moment that decides: what the last flight gave, and what the player did next.
   after_flight: { place, result: oneOf('win', 'loss'), gift: oneOf('none', 'relics', 'guardian', 'record', 'ending'), next: oneOf('next', 'again', 'checkpoint', 'event', 'challenge', 'home'), wait: oneOf('under_5s', '5_15s', '15_60s', 'over_1m') },
   pick: { kind: oneOf('relic', 'recover', 'life', 'bomb') },
-  // The page was put away here (and came back, if it did): exits are away minus back.
-  away: { where: oneOf('title', 'home', 'flight', 'pick', 'revive', 'result', 'draw', 'menu'), place: v => v === 'none' || place(v), minutes, flights },
-  back: { where: oneOf('title', 'home', 'flight', 'pick', 'revive', 'result', 'draw', 'menu') },
+  // The page was put away here, at this dungeon and stage (0 outside a flight), and came back, if it did:
+  // people who left for good are away minus back.
+  away: { where: oneOf('title', 'home', 'flight', 'pick', 'revive', 'result', 'draw', 'menu'), place: v => v === 'none' || place(v), stage: integer(0, 3), boss: bool, minutes, flights },
+  back: { where: oneOf('title', 'home', 'flight', 'pick', 'revive', 'result', 'draw', 'menu'), place: v => v === 'none' || place(v), stage: integer(0, 3), boss: bool },
   trouble: { code: oneOf('save_unavailable', 'art_failed', 'draw_failed', 'uncaught') }
 });
 export function cleanEvent(event) {
