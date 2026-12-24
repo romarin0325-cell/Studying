@@ -42,7 +42,7 @@ function step(name) { if (stepsSeen.has(name)) return; stepsSeen.add(name); sett
 const placeOf = t => t.challenge ? 'challenge' : DUNGEONS[t.dungeon].event ? 'event' : String(t.dungeon);
 
 let art, renderer, menus, game = null, flight = null, paused = false, raf = 0, last = 0, accumulator = 0, hudTimer = 0, loadingArt = false, launching = 0;
-let announcementTimer = 0, toastTimer = 0, pointer = null, keys = new Set(), frameSamples = [], sampleIndex = 0;
+let spellBannerTimer = 0, announcementTimer = 0, toastTimer = 0, pointer = null, keys = new Set(), frameSamples = [], sampleIndex = 0;
 let where = 'title', blindFrames = 0, frameError = null, runCount = 0, after = null;
 
 const costumeIndex = who => { const costume = costumeForHero(profile, who); return costume ? COSTUMES.findIndex(item => item.id === costume.id) : -1; };
@@ -106,7 +106,7 @@ async function toggleFullscreen() {
   syncFullscreen();
 }
 document.addEventListener('fullscreenchange', syncFullscreen);
-function stopFlight() { cancelAnimationFrame(raf); game = null; flight = null; paused = false; keys.clear(); pointer = null; bombPointerId = null; audio.boss = false; coach.className = ''; hideAnnouncement(); hud.hidden = true; world.style.display = 'none'; }
+function stopFlight() { cancelAnimationFrame(raf); game = null; flight = null; paused = false; keys.clear(); pointer = null; bombPointerId = null; audio.boss = false; coach.className = ''; $('bomb').classList.remove('calling'); clearTimeout(spellBannerTimer); $('spell-banner').className = ''; hideAnnouncement(); hud.hidden = true; world.style.display = 'none'; }
 const nameOf = t => t.challenge ? '일곱 하늘' : DUNGEONS[t.dungeon].name;
 const pictureOf = t => art.urls.worlds[t.challenge ? CHALLENGE : t.dungeon];
 
@@ -117,7 +117,7 @@ function showTitle() {
   app.style.setProperty('--accent', HEROES[0].color); $('ambient').style.backgroundImage = `url("${art.urls.worlds[0]}")`;
   titleScreen.style.setProperty('--sky-art', `url("${art.urls.worlds[0]}")`);
   titleScreen.innerHTML = `<div class="title-sky"></div><div class="title-top"><button class="round-button sound-toggle" aria-label="소리 끄기"></button></div>
-    <img class="title-boss" src="${art.urls.bosses[0]}" alt=""><div class="title-shots" aria-hidden="true"><i></i><i></i><i></i></div><img class="title-hero" src="${art.urls.heroes[0]}" alt="루미">
+    <img class="title-boss" src="${art.urls.bosses[1]}" alt=""><img class="title-ally left" src="${art.urls.heroes[1]}" alt=""><img class="title-ally right" src="${art.urls.heroes[2]}" alt=""><div class="title-shots" aria-hidden="true"><i></i><i></i><i></i></div><img class="title-hero" src="${art.urls.heroes[0]}" alt="루미">
     <div class="title-name"><h1>별의 잔향</h1><p>ASTRAL BLOOM</p></div>
     <div class="title-start"><button class="launch" id="title-start"><span>${going ? '이어서 하기' : '바로 시작'}</span>${icon('next')}</button><p>꾹 누르고 움직이면 돼요. 공격은 알아서 나가요.</p></div>`;
   $('title-start').onclick = () => { audio.start(); if (saved.flight) resumeSaved(); else launch({ dungeon: 0, level: 'normal', challenge: false }, { entry: 'first' }); };
@@ -212,7 +212,7 @@ const flightStage = f => f.challenge ? `${f.entry.stage * 3 + f.entry.room + 1}/
 function showHelp() {
   const bomb = bombDetails(hero), h = HEROES[hero], row = (name, title, text) => `<div><em>${icon(name)}</em><span><b>${title}</b>${text}</span></div>`;
   const back = game ? pauseWindow : () => closeModal();
-  setModal(popup({ title: '플레이 방법', body: `<div class="help-list">${row('finger', '아무 데나 꾹 누르고 움직이기', '손가락이 움직인 만큼 따라와요. 공격은 알아서 나가요.')}${row('core', '가운데 작은 빛만 지켜요', '머리와 옷은 맞아도 괜찮아요. 탄을 아슬아슬하게 스치면 점수가 올라요.')}${row('bloom', `봄 · ${bomb.bomb}`, bomb.bombInfo)}${row('star', `특성 · ${h.trait.name}`, h.trait.text)}${row('power', '화력 올리기', `P를 ${powerNeeded(hero, profile.equipped.includes('dew'))}개 모을 때마다 세져요. 화면 위쪽으로 가면 보물이 날아와요.`)}${row('trophy', '보스 퍼펙트', '한 페이즈를 시간 안에, 한 번도 안 맞고 넘기면 보너스 점수를 받아요. 봄은 써도 돼요.')}${row('heart', '지면 더 세져요', `같은 던전에 다시 도전할 때마다 공격력이 ${Math.round(RELEASE.cheer.attack * 100)}%씩 올라요. 챌린지에서는 안 올라요.`)}</div>
+  setModal(popup({ title: '플레이 방법', body: `<div class="help-list">${row('finger', '아무 데나 꾹 누르고 움직이기', '손가락이 움직인 만큼 따라와요. 공격은 알아서 나가요.')}${row('core', '가운데 작은 빛만 지켜요', '머리와 옷은 맞아도 괜찮아요. 탄을 아슬아슬하게 스치면 점수가 올라요.')}${row('bloom', `봄 · ${bomb.bomb}`, bomb.bombInfo)}${row('star', `특성 · ${h.trait.name}`, h.trait.text)}${row('power', '화력 올리기', `P를 ${powerNeeded(hero, profile.equipped.includes('dew'))}개 모을 때마다 세져요. 화면 위쪽으로 가면 보물이 날아와요.`)}${row('trophy', '보스 퍼펙트', '한 페이즈를 시간 안에, 한 번도 안 맞고 넘기면 보너스 점수를 받아요. 봄은 써도 돼요.')}${row('heart', '지면 더 세져요', `같은 던전에 다시 도전할 때마다 공격력이 ${Math.round(RELEASE.cheer.attack * 100)}% 올라요. 챌린지에서는 안 올라요.`)}</div>
     <p class="tiny-note">키보드: 방향키나 WASD로 이동, Shift로 천천히, Space로 봄, Esc로 일시정지</p>`,
     actions: `<button class="secondary" id="help-note">후기 남기기</button><button class="primary" id="help-done" data-dismiss>알겠어요</button>` }));
   $('help-done').onclick = back; $('help-note').onclick = () => menus.note(back);
@@ -303,7 +303,6 @@ function handleEvent(event) {
   if (event.type === 'defeat') later(offerRevive);
   if (event.type === 'victory') later(() => finish(true));
 }
-let spellBannerTimer;
 function declareSpell(event) {
   const el = $('spell-banner'); clearTimeout(spellBannerTimer); hideAnnouncement();
   el.innerHTML = `<small>${event.phase + 1 === event.total && event.total > 1 ? '마지막 페이즈' : `페이즈 ${event.phase + 1}`}</small><strong>${event.name}</strong>${event.declare ? `<em>${event.declare}</em>` : ''}`;

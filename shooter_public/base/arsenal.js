@@ -7,23 +7,26 @@ import { clamp } from './content.js';
 
 // Per-projectile multipliers of weaponDamageBase(). Calibrated with
 // `node docs/generate-manual.mjs` (single target, boss fixture).
+// 2026-12-25, at the owner's request: weapons the player has to aim were raised 10% (orbit's
+// number is BOMB_SPECS.orbitCoefficient below), and petal and dreamfield, which only partly
+// follow, 5%. Weapons that follow by themselves and darkglass (bomb damage) did not change.
 export const WEAPON_COEF = {
-  homing: 1.013, laser: 0.979, laserFlare: 3.776,
-  dagger: 0.893, crescent: 0.748, flurry: 0.664,
-  melee: 7.2, meleeShadow: 14.4, moon: 2.1,
-  spreadMid: 2.074, spreadSide: 1.216, wing: 0.666,
-  lance: 5.67, scar: 3.255,
+  homing: 1.013, laser: 1.0769, laserFlare: 4.1536,
+  dagger: 0.9823, crescent: 0.8228, flurry: 0.7304,
+  melee: 7.92, meleeShadow: 15.84, moon: 2.31,
+  spreadMid: 2.2814, spreadSide: 1.3376, wing: 0.7326,
+  lance: 6.237, scar: 3.5805,
   chainFirst: 3.071, chainHop: 1.869,
-  bud: 1.427, petalShard: 0.52,
-  frost: 0.757, frostShard: 0.408,
+  bud: 1.49835, petalShard: 0.546,
+  frost: 0.8327, frostShard: 0.4488,
   snow: 2.383,
-  glass: 2.55, glassFocus: 1.05,
+  glass: 2.805, glassFocus: 1.155,
   midnight: 1.572,
-  nightmoon: 8.684, crater: 3.601,
-  nightstar: .94, seed: .89, field: .69,
+  nightmoon: 9.5524, crater: 3.9611,
+  nightstar: 0.987, seed: 0.9345, field: 0.7245,
   promise: 2.035,
   haven: 1.9, havenField: 2.2,
-  stillhand: 5.4,
+  stillhand: 5.94,
   darkglass: 8.3
 };
 const C = WEAPON_COEF;
@@ -285,7 +288,7 @@ export function fireWeapon(g, dt) {
 // Each ultimate is a short timeline. Its timers are marked `bomb` so a spell
 // card break never cancels them. Damage is per enemy and scaled by relics.
 export const BOMB_SPECS = {
-  orbitCoefficient: 7.44,
+  orbitCoefficient: 8.184,
   heroes: [
     { id: 'rumi', duration: 4, invuln: 4, motion: '별자리를 그린 뒤 유성 8개가 차례로 떨어져요', meteor: 290, finale: 475 },
     { id: 'luna', duration: 2.4, invuln: 2.6, motion: '시간이 멈춘 사이 베기 선이 그려지고, 다시 흐를 때 한꺼번에 베여요', cut: 325 },

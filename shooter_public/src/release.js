@@ -15,7 +15,7 @@ export const RELEASE = {
   difficulties: {
     normal: {
       name: '보통', base: 'normal', tickets: 3,
-      dungeons: [calm, { ...calm, hp: .9, boss: .78, speed: .88, interval: 1.12 }, { hp: .95, speed: .95 }, {}, { hp: .94, boss: .88, speed: .95 }, { hp: .88, boss: .9, speed: .94, interval: 1.06 }, { hp: .9, speed: .95 }],
+      dungeons: [calm, { ...calm, hp: .9, boss: .78, speed: .88, interval: 1.12 }, { hp: .95, speed: .95 }, {}, { boss: .97, speed: .98 }, { hp: .9, boss: .92, speed: .95, interval: 1.05 }, { hp: .9, speed: .95 }],
       event: { level: 2.6, hp: .82, boss: .8, speed: .92 }
     },
     hard: {

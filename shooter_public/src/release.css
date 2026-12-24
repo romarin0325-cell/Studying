@@ -8,9 +8,11 @@ textarea,input{-webkit-user-select:text;user-select:text}
 .title-sky{position:absolute;inset:-6% -4%;background:linear-gradient(180deg,#0c153866 0,#0c153800 34%,#0c153800 52%,#0c1538d9 86%,#0c1538),var(--sky-art) center/cover;animation:title-drift 16s ease-in-out infinite alternate}
 @keyframes title-drift{from{transform:scale(1.02)}to{transform:scale(1.09) translateY(-1.5%)}}
 .title-top{position:absolute;z-index:3;top:max(12px,env(safe-area-inset-top));right:14px}
-.title-boss{position:absolute;left:50%;top:17%;width:min(66%,34dvh);aspect-ratio:1;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 0 26px #a9c4ffb3);animation:float 5s ease-in-out infinite}
-.title-hero{position:absolute;left:50%;bottom:max(176px,23%);width:min(62%,31dvh);aspect-ratio:1;margin-left:calc(min(62%,31dvh) / -2);object-fit:contain;filter:drop-shadow(0 10px 14px #0a133780);animation:float 3.6s ease-in-out infinite reverse}
-.title-shots{position:absolute;left:50%;top:44%;bottom:44%;width:60px;margin-left:-30px;display:flex;justify-content:space-between}
+.title-boss{position:absolute;left:50%;top:14%;width:min(80%,42dvh);aspect-ratio:1;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 0 26px #a9c4ffb3);animation:float 5s ease-in-out infinite}
+.title-hero{position:absolute;left:50%;bottom:max(168px,22%);width:min(62%,31dvh);aspect-ratio:1;margin-left:calc(min(62%,31dvh) / -2);object-fit:contain;filter:drop-shadow(0 10px 14px #0a133780);animation:float 3.6s ease-in-out infinite reverse}
+.title-ally{position:absolute;bottom:41%;width:min(44%,23dvh);aspect-ratio:1;object-fit:contain;filter:brightness(.86) drop-shadow(0 8px 12px #0a133799);animation:float 4.4s ease-in-out infinite}
+.title-ally.left{left:max(-2%,calc(50% - 26dvh))}.title-ally.right{right:max(-2%,calc(50% - 26dvh));animation-delay:-2s}
+.title-shots{position:absolute;left:50%;top:46%;bottom:42%;width:60px;margin-left:-30px;display:flex;justify-content:space-between}
 .title-shots i{width:5px;height:34px;border-radius:4px;background:linear-gradient(180deg,#fff,#7ff1ff);box-shadow:0 0 12px #7ff1ff;animation:title-shot .62s linear infinite}
 .title-shots i:nth-child(2){animation-delay:-.3s;height:42px}.title-shots i:nth-child(3){animation-delay:-.14s}
 @keyframes title-shot{from{transform:translateY(70px);opacity:0}25%{opacity:1}to{transform:translateY(-130px);opacity:0}}
@@ -34,9 +36,9 @@ textarea,input{-webkit-user-select:text;user-select:text}
 /* ---------------------------------------------------------------- home */
 .journey{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:9px}
 .journey::before{content:"";position:absolute;left:7%;right:7%;top:16px;height:4px;border-radius:2px;background:#c6d3f3}
-.journey button{position:relative;min-width:0;height:47px;padding:0;border:0;background:none;text-align:center}
+.journey button{position:relative;min-width:0;height:50px;padding:0;border:0;background:none;text-align:center}
 .journey i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto;border-radius:50%;background:linear-gradient(#17244d70,#17244d70),var(--node) center/cover;box-shadow:0 0 0 2.5px #fff,0 0 0 4px #b9c9f3;color:#fff;font-style:normal;font-size:17px;font-weight:900;line-height:1}
-.journey b{display:block;margin-top:2px;font-size:10.5px;line-height:12px;font-weight:700;color:var(--ink-3);letter-spacing:-.04em}
+.journey b{display:block;margin-top:4px;font-size:10.5px;line-height:12px;font-weight:700;color:var(--ink-3);letter-spacing:-.04em}
 .journey .done i{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--sun-2);color:#ffe27a}
 .journey .active i{box-shadow:0 0 0 2.5px #fff,0 0 0 5.5px var(--cobalt)}.journey .active b{color:var(--cobalt);font-weight:900}
 .journey .ahead i{animation:ahead 1.1s ease-in-out infinite alternate}
@@ -145,4 +147,4 @@ textarea:focus-visible,input:focus-visible{outline:3px solid var(--sun-2)}
   .draw-grid.some .draw-card{grid-template-columns:54px minmax(0,1fr);padding-block:2px}.draw-grid.some img{width:54px;height:54px}.draw-grid.some .draw-card b{font-size:15px}
 }
 @media (max-width:374px){.long-name .hero-heading h1{font-size:26px}.gift{font-size:12.5px}.note-form fieldset{grid-template-columns:1fr 1fr}}
-@media (prefers-reduced-motion:reduce){.title-sky,.title-boss,.title-hero,.title-shots i,.coach-hand,#bomb.calling,.journey .ahead i,.draw-card,.road i,.ending-heroes img{animation:none}.title-shots{display:none}}
+@media (prefers-reduced-motion:reduce){.title-sky,.title-boss,.title-hero,.title-ally,.title-shots i,.coach-hand,#bomb.calling,.journey .ahead i,.draw-card,.road i,.ending-heroes img{animation:none}.title-shots{display:none}}

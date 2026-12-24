@@ -34,8 +34,8 @@ const HOOK = () => {
 async function open(browser, { url, width, height, storage, touch = true, reduced = false, engine }) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, hasTouch: touch, isMobile: engine === 'chromium' && touch, reducedMotion: reduced ? 'reduce' : 'no-preference', locale: 'ko-KR', timezoneId: 'Asia/Tokyo' });
   const page = await context.newPage(), errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.addInitScript(HOOK); if (storage) await page.addInitScript(([key, value]) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem(key, value); } }, [KEY, JSON.stringify(storage)]);
-  await page.goto(url); await page.waitForFunction(() => globalThis.astralDiagnostics?.ready);
+  await page.addInitScript(HOOK); const ready = () => page.waitForFunction(() => globalThis.astralDiagnostics?.ready); await page.goto(url); await ready();
+  if (storage) { await page.evaluate(([key, value]) => localStorage.setItem(key, value), [KEY, JSON.stringify(storage)]); await page.reload(); await ready(); }
   const name = `${engine}-${width}x${height}`, tap = selector => page.locator(selector).click(), state = () => page.evaluate(() => astralDiagnostics);
   // Everything a finger needs must be on the screen, and no word may be cut off.
   async function look(id) {
