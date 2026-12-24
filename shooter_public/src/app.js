@@ -189,7 +189,7 @@ function showHome() {
   write('wallet-shards', profile.shards.toLocaleString()); write('route-relics', profile.tickets ? '지금 뽑기' : `모은 유물 ${profile.owned.length}`);
   write('ticket-badge', String(profile.tickets)); $('ticket-badge').hidden = !profile.tickets;
   const costumesLeft = COSTUMES.length - profile.costumesOwned.length, canDress = costumesLeft > 0 && profile.shards >= RELEASE.costumeCost;
-  write('route-costumes', !costumesLeft ? '모두 모음' : canDress ? '새 옷 뽑기' : `결정 ${profile.shards}/${RELEASE.costumeCost}`); $('costume-badge').hidden = !canDress;
+  write('route-costumes', !costumesLeft ? '다 모았어요' : canDress ? '새 옷 뽑기' : `결정 ${profile.shards}/${RELEASE.costumeCost}`); $('costume-badge').hidden = !canDress;
   const event = eventOpen(profile), fresh = event && !eventWon(profile, 'normal');
   $('event-open').hidden = !RELEASE.event.enabled; $('event-open').classList.toggle('shut', !event); $('event-badge').hidden = !fresh;
   write('route-event', !event ? '잠겨 있어요' : `${eventLeft()}분 남음`);

@@ -51,7 +51,7 @@ export class Menus {
     let selected = target.challenge ? CHALLENGE : DUNGEONS[target.dungeon].event ? event.id : target.dungeon, level = target.level;
     const isOpen = id => dungeonOpen(p, id, level);
     const label = d => {
-      if (!isOpen(d.id)) return d.event ? `던전 ${RELEASE.event.unlockAfter}개를 깨면 열려요` : d.challengeOnly ? '여섯 하늘을 되찾으면 열려요' : level === 'hard' && cleared(p, 'normal', d.id - 1) | d.id === 0 | cleared(p, 'normal', d.id) ? '보통을 깨면 열려요' : '앞의 하늘을 깨면 열려요';
+      if (!isOpen(d.id)) return d.event ? `던전 ${RELEASE.event.unlockAfter}개를 깨면 열려요` : d.challengeOnly ? '던전 여섯 개를 깨면 열려요' : level === 'hard' ? '보통을 깨면 열려요' : '앞 던전을 깨면 열려요';
       if (d.challengeOnly) return p.challenge[level] ? `최고 ${p.challenge[level].score.toLocaleString()}` : `유물 ${RELEASE.difficulties[level].tickets}개 · 점수 랭킹`;
       if (d.event) return eventWon(p, level) ? `${eventLeft()}분 뒤 새 이벤트` : `유물 ${RELEASE.difficulties[level].tickets}개 · ${eventLeft()}분 남음`;
       const best = p.clears[level][d.id], reward = rewardsOf(p, { dungeon: d.id, level, challenge: false });
@@ -126,7 +126,7 @@ export class Menus {
     const bindSlots = () => all('[data-slot]', b => b.onclick = () => toggle(b.dataset.slot));
     bindSlots(); all('[data-artifact]', b => b.onclick = () => toggle(b.dataset.artifact));
     $('equipment-done').onclick = exit;
-    if ($('wear-best')) $('wear-best').onclick = () => { p.autoEquip = true; const same = recommended(p.owned).every(id => p.equipped.includes(id)); wearBest(p); repaint(); this.toast(same ? '이미 추천 유물이에요' : '새 유물을 뽑을 때도 알아서 바꿔 드려요'); };
+    if ($('wear-best')) $('wear-best').onclick = () => { p.autoEquip = true; const same = recommended(p.owned).every(id => p.equipped.includes(id)); wearBest(p); repaint(); this.toast(same ? '이미 제일 좋은 유물이에요' : '새 유물을 뽑을 때도 알아서 바꿔 드려요'); };
     if ($('draw-ticket')) $('draw-ticket').onclick = () => this.draw({ next: () => this.equipment(refresh), home: () => this.equipment(refresh) });
   }
 
@@ -213,8 +213,8 @@ export class Menus {
       return rows.length ? `<ol class="rank-list">${rows.map(row => line(row, own && row.name.toLowerCase() === data.mine.name.toLowerCase())).join('')}${own && !listed ? line({ ...own, name: data.mine.name }, true) : ''}</ol>` : '<p class="rank-note">아직 아무도 없어요. 첫 이름을 남겨 보세요.</p>';
     };
     const join = () => !r.enabled ? '' : p.rankKey ? `<p class="rank-note">내 이름 <b>${esc(p.rankName)}</b> · 더 높은 점수는 알아서 올라가요 <button class="text-button" id="rank-leave">등록 취소</button></p>${error ? `<p class="rank-error" role="status">${esc(error)}</p>` : ''}`
-      : p.challenge.normal?.score || p.challenge.hard?.score ? `<form class="rank-join" id="rank-form"><label for="rank-name">랭킹에 올릴 이름</label><div><input id="rank-name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="2~12자" value="${esc(draft)}"><button class="primary" type="submit" ${joining ? 'disabled' : ''}>등록</button></div><p class="${error ? 'rank-error' : ''}" role="status">${esc(error || '이름과 점수가 모두에게 보여요. 실명은 적지 마세요.')}</p></form>` : '<p class="rank-note">챌린지를 한 번 날면 이름을 올릴 수 있어요.</p>';
-    const own = () => { const c = p.challenge[level]; return `<div class="own-record"><small>내 챌린지 최고 · ${levelName(level)}</small><b>${c?.score ? c.score.toLocaleString() : '기록 없음'}</b><span>${c?.score ? `${skyText(c.sky)} · ${esc(HEROES[c.hero].name)} ${HEROES[c.hero].weapons[c.weapon].name}` : challengeOpen(p) ? '한 번 날면 기록이 남아요' : '여섯 하늘을 되찾으면 챌린지가 열려요'}</span></div>`; };
+      : p.challenge.normal?.score || p.challenge.hard?.score ? `<form class="rank-join" id="rank-form"><label for="rank-name">랭킹에 올릴 이름</label><div><input id="rank-name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="2~12자" value="${esc(draft)}"><button class="primary" type="submit" ${joining ? 'disabled' : ''}>등록</button></div><p class="${error ? 'rank-error' : ''}" role="status">${esc(error || '이름과 점수가 모두에게 보여요. 실명은 적지 마세요.')}</p></form>` : '<p class="rank-note">챌린지를 한 번 하면 이름을 올릴 수 있어요.</p>';
+    const own = () => { const c = p.challenge[level]; return `<div class="own-record"><small>내 챌린지 최고 · ${levelName(level)}</small><b>${c?.score ? c.score.toLocaleString() : '기록 없음'}</b><span>${c?.score ? `${skyText(c.sky)} · ${esc(HEROES[c.hero].name)} ${HEROES[c.hero].weapons[c.weapon].name}` : challengeOpen(p) ? '한 번 해 보면 기록이 남아요' : '던전 여섯 개를 깨면 챌린지가 열려요'}</span></div>`; };
     const skies = () => `<div class="sky-records">${JOURNEY.map(id => { const best = p.clears[level][id]; return `<div style="--dungeon-art:url('${this.art.urls.worlds[id]}')"><b>${DUNGEONS[id].name}</b><span>${best ? best.score.toLocaleString() : '-'}</span><em>${best?.rank ?? ''}</em></div>`; }).join('')}</div>`;
     const render = () => {
       const typed = $('rank-name')?.value; if (typed !== undefined) draft = typed;

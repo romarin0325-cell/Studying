@@ -15,7 +15,7 @@ export const RELEASE = {
   difficulties: {
     normal: {
       name: '보통', base: 'normal', tickets: 3,
-      dungeons: [calm, { ...calm, hp: .9, speed: .92, interval: 1.08 }, { hp: .95, speed: .95 }, {}, { hp: .94, speed: .96 }, { hp: .88, boss: .9, speed: .94, interval: 1.06 }, { hp: .9, speed: .95 }],
+      dungeons: [calm, { ...calm, hp: .9, boss: .78, speed: .88, interval: 1.12 }, { hp: .95, speed: .95 }, {}, { hp: .94, boss: .88, speed: .95 }, { hp: .88, boss: .9, speed: .94, interval: 1.06 }, { hp: .9, speed: .95 }],
       event: { level: 2.6, hp: .82, boss: .8, speed: .92 }
     },
     hard: {
@@ -34,6 +34,8 @@ export const RELEASE = {
     choices: 2,              // 스테이지 사이에 고르는 유물 수(회복 한 칸은 따로)
     rareChoice: .34,         // 고를 유물이 레어 이상일 확률
     clearSkip: 1.2,          // 스테이지를 깬 뒤 기다리는 3.4초에서 덜어 낼 시간
+    introSkip: .8,           // 둘째, 셋째 스테이지가 열릴 때 기다리는 2초에서 덜어 낼 시간
+    emptySky: .4,            // 화면에 적이 없으면 이 초 뒤에 다음 적이 온다(원본은 정해진 시각까지 기다린다). null이면 원본대로
     // 고르는 순간 도움이 보이는 유물만 내놓는다. 손해가 먼저 읽히거나 부활, 점수에만 쓰이는 것은 뺐다.
     // 챌린지는 원본처럼 모든 유물에서 고른다.
     offered: ['holysword', 'chocolate', 'blessing', 'fairycloak', 'leaf', 'slipper', 'kaleidoscope', 'dew', 'moonlight', 'pendant', 'dream', 'core', 'mirror', 'steelshield', 'crystal', 'origin', 'witch', 'silver', 'holy', 'boots', 'magnet', 'clover', 'frozen', 'will']

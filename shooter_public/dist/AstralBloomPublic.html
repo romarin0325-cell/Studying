@@ -9999,7 +9999,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         name: "보통",
         base: "normal",
         tickets: 3,
-        dungeons: [calm, { ...calm, hp: 0.9, speed: 0.92, interval: 1.08 }, { hp: 0.95, speed: 0.95 }, {}, { hp: 0.94, speed: 0.96 }, { hp: 0.88, boss: 0.9, speed: 0.94, interval: 1.06 }, { hp: 0.9, speed: 0.95 }],
+        dungeons: [calm, { ...calm, hp: 0.9, boss: 0.78, speed: 0.88, interval: 1.12 }, { hp: 0.95, speed: 0.95 }, {}, { hp: 0.94, boss: 0.88, speed: 0.95 }, { hp: 0.88, boss: 0.9, speed: 0.94, interval: 1.06 }, { hp: 0.9, speed: 0.95 }],
         event: { level: 2.6, hp: 0.82, boss: 0.8, speed: 0.92 }
       },
       hard: {
@@ -10024,6 +10024,10 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       // 고를 유물이 레어 이상일 확률
       clearSkip: 1.2,
       // 스테이지를 깬 뒤 기다리는 3.4초에서 덜어 낼 시간
+      introSkip: 0.8,
+      // 둘째, 셋째 스테이지가 열릴 때 기다리는 2초에서 덜어 낼 시간
+      emptySky: 0.4,
+      // 화면에 적이 없으면 이 초 뒤에 다음 적이 온다(원본은 정해진 시각까지 기다린다). null이면 원본대로
       // 고르는 순간 도움이 보이는 유물만 내놓는다. 손해가 먼저 읽히거나 부활, 점수에만 쓰이는 것은 뺐다.
       // 챌린지는 원본처럼 모든 유물에서 고른다.
       offered: ["holysword", "chocolate", "blessing", "fairycloak", "leaf", "slipper", "kaleidoscope", "dew", "moonlight", "pendant", "dream", "core", "mirror", "steelshield", "crystal", "origin", "witch", "silver", "holy", "boots", "magnet", "clover", "frozen", "will"]
@@ -10116,7 +10120,25 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       super.spawnBoss();
       this.difficulty = usual;
     }
+    // The original brings each formation by the clock, so a strong flight stares at an empty sky for a third of
+    // the time. Here the next formation comes as soon as the sky is empty; a slower flight keeps the old pace.
+    advancePlan(dt) {
+      const wait = RELEASE.run.emptySky;
+      if (wait !== null) {
+        this.empty = this.enemies.some((e) => e.hp > 0) ? 0 : (this.empty || 0) + dt;
+        if (this.empty > wait) {
+          const next = Math.min(this.plan[this.planIndex]?.t ?? Infinity, this.stage.duration), skipped = next - this.scriptClock;
+          if (skipped > 0) {
+            this.scriptClock += skipped;
+            this.time += skipped;
+          }
+          this.empty = 0;
+        }
+      }
+      super.advancePlan(dt);
+    }
     update(dt) {
+      if (this.phase === "intro" && this.room > 0 && this.phaseTime === 0) this.phaseTime = RELEASE.run.introSkip;
       super.update(dt);
       if (this.phase === "clear" && this.room < 2 && !this.breathed && this.phaseTime > 0.9) {
         this.breathed = true;
@@ -10704,7 +10726,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
       let selected = target2.challenge ? CHALLENGE : DUNGEONS[target2.dungeon].event ? event.id : target2.dungeon, level2 = target2.level;
       const isOpen = (id) => dungeonOpen(p, id, level2);
       const label = (d) => {
-        if (!isOpen(d.id)) return d.event ? `던전 ${RELEASE.event.unlockAfter}개를 깨면 열려요` : d.challengeOnly ? "여섯 하늘을 되찾으면 열려요" : level2 === "hard" && cleared(p, "normal", d.id - 1) | d.id === 0 | cleared(p, "normal", d.id) ? "보통을 깨면 열려요" : "앞의 하늘을 깨면 열려요";
+        if (!isOpen(d.id)) return d.event ? `던전 ${RELEASE.event.unlockAfter}개를 깨면 열려요` : d.challengeOnly ? "던전 여섯 개를 깨면 열려요" : level2 === "hard" ? "보통을 깨면 열려요" : "앞 던전을 깨면 열려요";
         if (d.challengeOnly) return p.challenge[level2] ? `최고 ${p.challenge[level2].score.toLocaleString()}` : `유물 ${RELEASE.difficulties[level2].tickets}개 · 점수 랭킹`;
         if (d.event) return eventWon(p, level2) ? `${eventLeft()}분 뒤 새 이벤트` : `유물 ${RELEASE.difficulties[level2].tickets}개 · ${eventLeft()}분 남음`;
         const best = p.clears[level2][d.id], reward = rewardsOf(p, { dungeon: d.id, level: level2, challenge: false });
@@ -10859,7 +10881,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         const same = recommended(p.owned).every((id) => p.equipped.includes(id));
         wearBest(p);
         repaint();
-        this.toast(same ? "이미 추천 유물이에요" : "새 유물을 뽑을 때도 알아서 바꿔 드려요");
+        this.toast(same ? "이미 제일 좋은 유물이에요" : "새 유물을 뽑을 때도 알아서 바꿔 드려요");
       };
       if ($("draw-ticket")) $("draw-ticket").onclick = () => this.draw({ next: () => this.equipment(refresh), home: () => this.equipment(refresh) });
     }
@@ -11040,10 +11062,10 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
         const rows = data.boards[level2], own2 = data.mine?.[level2], listed = own2 && rows.some((row3) => row3.name.toLowerCase() === data.mine.name.toLowerCase());
         return rows.length ? `<ol class="rank-list">${rows.map((row3) => line(row3, own2 && row3.name.toLowerCase() === data.mine.name.toLowerCase())).join("")}${own2 && !listed ? line({ ...own2, name: data.mine.name }, true) : ""}</ol>` : '<p class="rank-note">아직 아무도 없어요. 첫 이름을 남겨 보세요.</p>';
       };
-      const join = () => !r.enabled ? "" : p.rankKey ? `<p class="rank-note">내 이름 <b>${esc(p.rankName)}</b> · 더 높은 점수는 알아서 올라가요 <button class="text-button" id="rank-leave">등록 취소</button></p>${error ? `<p class="rank-error" role="status">${esc(error)}</p>` : ""}` : p.challenge.normal?.score || p.challenge.hard?.score ? `<form class="rank-join" id="rank-form"><label for="rank-name">랭킹에 올릴 이름</label><div><input id="rank-name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="2~12자" value="${esc(draft)}"><button class="primary" type="submit" ${joining ? "disabled" : ""}>등록</button></div><p class="${error ? "rank-error" : ""}" role="status">${esc(error || "이름과 점수가 모두에게 보여요. 실명은 적지 마세요.")}</p></form>` : '<p class="rank-note">챌린지를 한 번 날면 이름을 올릴 수 있어요.</p>';
+      const join = () => !r.enabled ? "" : p.rankKey ? `<p class="rank-note">내 이름 <b>${esc(p.rankName)}</b> · 더 높은 점수는 알아서 올라가요 <button class="text-button" id="rank-leave">등록 취소</button></p>${error ? `<p class="rank-error" role="status">${esc(error)}</p>` : ""}` : p.challenge.normal?.score || p.challenge.hard?.score ? `<form class="rank-join" id="rank-form"><label for="rank-name">랭킹에 올릴 이름</label><div><input id="rank-name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="2~12자" value="${esc(draft)}"><button class="primary" type="submit" ${joining ? "disabled" : ""}>등록</button></div><p class="${error ? "rank-error" : ""}" role="status">${esc(error || "이름과 점수가 모두에게 보여요. 실명은 적지 마세요.")}</p></form>` : '<p class="rank-note">챌린지를 한 번 하면 이름을 올릴 수 있어요.</p>';
       const own = () => {
         const c = p.challenge[level2];
-        return `<div class="own-record"><small>내 챌린지 최고 · ${levelName(level2)}</small><b>${c?.score ? c.score.toLocaleString() : "기록 없음"}</b><span>${c?.score ? `${skyText(c.sky)} · ${esc(HEROES[c.hero].name)} ${HEROES[c.hero].weapons[c.weapon].name}` : challengeOpen(p) ? "한 번 날면 기록이 남아요" : "여섯 하늘을 되찾으면 챌린지가 열려요"}</span></div>`;
+        return `<div class="own-record"><small>내 챌린지 최고 · ${levelName(level2)}</small><b>${c?.score ? c.score.toLocaleString() : "기록 없음"}</b><span>${c?.score ? `${skyText(c.sky)} · ${esc(HEROES[c.hero].name)} ${HEROES[c.hero].weapons[c.weapon].name}` : challengeOpen(p) ? "한 번 해 보면 기록이 남아요" : "던전 여섯 개를 깨면 챌린지가 열려요"}</span></div>`;
       };
       const skies = () => `<div class="sky-records">${JOURNEY.map((id) => {
         const best = p.clears[level2][id];
@@ -11580,7 +11602,7 @@ globalThis.ASTRAL_ASSET_ROOT='assets';</script>
     write("ticket-badge", String(profile.tickets));
     $2("ticket-badge").hidden = !profile.tickets;
     const costumesLeft = COSTUMES.length - profile.costumesOwned.length, canDress = costumesLeft > 0 && profile.shards >= RELEASE.costumeCost;
-    write("route-costumes", !costumesLeft ? "모두 모음" : canDress ? "새 옷 뽑기" : `결정 ${profile.shards}/${RELEASE.costumeCost}`);
+    write("route-costumes", !costumesLeft ? "다 모았어요" : canDress ? "새 옷 뽑기" : `결정 ${profile.shards}/${RELEASE.costumeCost}`);
     $2("costume-badge").hidden = !canDress;
     const event = eventOpen(profile), fresh = event && !eventWon(profile, "normal");
     $2("event-open").hidden = !RELEASE.event.enabled;

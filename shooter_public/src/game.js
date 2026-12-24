@@ -46,7 +46,18 @@ export class PublicGame extends Game {
     super.spawnBoss();
     this.difficulty = usual;
   }
+  // The original brings each formation by the clock, so a strong flight stares at an empty sky for a third of
+  // the time. Here the next formation comes as soon as the sky is empty; a slower flight keeps the old pace.
+  advancePlan(dt) {
+    const wait = RELEASE.run.emptySky;
+    if (wait !== null) {
+      this.empty = this.enemies.some(e => e.hp > 0) ? 0 : (this.empty || 0) + dt;
+      if (this.empty > wait) { const next = Math.min(this.plan[this.planIndex]?.t ?? Infinity, this.stage.duration), skipped = next - this.scriptClock; if (skipped > 0) { this.scriptClock += skipped; this.time += skipped; } this.empty = 0; }
+    }
+    super.advancePlan(dt);
+  }
   update(dt) {
+    if (this.phase === 'intro' && this.room > 0 && this.phaseTime === 0) this.phaseTime = RELEASE.run.introSkip;
     super.update(dt);
     // The breath after a cleared stage is shorter here; a cleared dungeon keeps its full ending.
     if (this.phase === 'clear' && this.room < 2 && !this.breathed && this.phaseTime > .9) { this.breathed = true; this.phaseTime += RELEASE.run.clearSkip; }

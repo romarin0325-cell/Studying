@@ -58,7 +58,8 @@ export async function web({ outdir = at('dist-web'), configFile } = {}) {
   const font = put('woff2', await fs.readFile(at('base/assets/fonts/NotoSansKR-ui.woff2')));
   const css = put('css', (await styles()).replace(FONT, () => `url(./${font.slice('assets/'.length)})`));
   const app = put('js', await bundle(at('src/app.js'), { minify: true }));
-  const init = put('js', `globalThis.ASTRAL_EMBEDDED_ASSETS=${JSON.stringify(map)};globalThis.ASTRAL_ASSET_ROOT='assets';globalThis.__ASTRAL_RELEASE__=${JSON.stringify(config)};`);
+  // Whole addresses: a relative one inside a CSS variable would be looked up beside the stylesheet, not the page.
+  const init = put('js', `globalThis.ASTRAL_EMBEDDED_ASSETS=Object.fromEntries(Object.entries(${JSON.stringify(map)}).map(([k,v])=>[k,new URL(v,document.baseURI).href]));globalThis.ASTRAL_ASSET_ROOT='assets';globalThis.__ASTRAL_RELEASE__=${JSON.stringify(config)};`);
   files.set('index.html', Buffer.from((await read('src/index.html')).replace('<!--STYLE-->', `<meta name="robots" content="noindex,nofollow">\n  <link rel="preload" href="./${font}" as="font" type="font/woff2" crossorigin>\n  <link rel="stylesheet" href="./${css}">`).replace('<!--SCRIPT-->', `<script src="./${init}" defer></script><script src="./${app}" defer></script>`)));
   files.set('THIRD_PARTY_NOTICES.txt', Buffer.from('Noto Sans KR, SIL Open Font License 1.1\n\n' + await read('base/assets/fonts/NotoSansKR-OFL.txt')));
   files.set('robots.txt', Buffer.from('User-agent: *\nDisallow: /\n'));

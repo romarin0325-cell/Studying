@@ -39,7 +39,7 @@ async function open(browser, { url, width, height, storage, touch = true, reduce
   const name = `${engine}-${width}x${height}`, tap = selector => page.locator(selector).click(), state = () => page.evaluate(() => astralDiagnostics);
   // Everything a finger needs must be on the screen, and no word may be cut off.
   async function look(id) {
-    await page.waitForTimeout(480); await page.screenshot({ path: path.join(out, `${name}-${id}.png`) });
+    await page.waitForTimeout(480); await page.screenshot({ path: path.join(out, `${name}-${id}.png`) }); if (process.env.ASTRAL_SHOTS_IN_LOG) await page.screenshot({ path: path.join(out, `${name}-${id}.jpg`), type: 'jpeg', quality: 46, scale: 'css' });
     const found = await page.evaluate(() => {
       const bad = [], shown = el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[hidden]'), layer = document.querySelector('#modal:not([hidden])') ?? document.querySelector('#title:not([hidden])') ?? document.querySelector('#screen:not([hidden])'); if (!layer) return bad;
       for (const el of layer.querySelectorAll('button')) { if (!shown(el)) continue; const r = el.getBoundingClientRect(), scrolls = el.closest('.menu-scroll,.roster,.pop-body,.draw-body,.wardrobe-heroes,.ending-body,.sortie'); if (!scrolls && (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1)) bad.push(`밖으로 나간 버튼: ${el.id || el.textContent.trim().slice(0, 20)}`); }
@@ -106,7 +106,7 @@ async function hosted(browser, engine, save) {
     page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); page.on('request', r => { const u = new URL(r.url()); if (u.protocol.startsWith('http')) hosts.add(u.host); }); page.on('response', async r => { bytes += Number(r.headers()['content-length'] || (await r.body().catch(() => '')).length); });
     await page.addInitScript(HOOK); await page.goto(site.url); await page.waitForFunction(() => astralDiagnostics?.ready); await page.waitForTimeout(300); report.engines[engine].titleBytes = bytes; await page.waitForLoadState('networkidle'); report.engines[engine].readyBytes = bytes;
     await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify({ ...save, flight: null, profile: { ...save.profile, challenge: { normal: { score: 43210, sky: 7, hero: 1, weapon: 0, done: false } } } })]); await page.reload(); await page.waitForFunction(() => astralDiagnostics?.ready);
-    const tap = s => page.locator(s).click(), shot = id => page.screenshot({ path: path.join(out, `${engine}-web-${id}.png`) });
+    const tap = s => page.locator(s).click(), shot = async id => { await page.screenshot({ path: path.join(out, `${engine}-web-${id}.png`) }); if (process.env.ASTRAL_SHOTS_IN_LOG) await page.screenshot({ path: path.join(out, `${engine}-web-${id}.jpg`), type: 'jpeg', quality: 46, scale: 'css' }); };
     await tap('#records'); await page.waitForSelector('#rank-form'); await page.locator('#rank-name').fill('a'); await tap('#rank-form button'); await page.waitForSelector('.rank-error'); await page.locator('#rank-name').fill('별빛 루미'); await tap('#rank-form button'); await page.waitForSelector('.rank-error'); await page.locator('#rank-name').fill('별빛루미'); await tap('#rank-form button'); await page.waitForSelector('.rank-row.mine'); await page.waitForTimeout(400); await shot('60-ranking');
     assert.equal(site.db.prepare('SELECT score FROM rank_scores').get().score, 43210); await tap('#records-note'); await tap('[data-stop="stuck"]'); await page.locator('#note-wish').fill('두 번째 보스가 어려워요'); await shot('61-note'); await tap('#note-send'); await page.waitForSelector('.records-panel'); assert.equal(site.db.prepare('SELECT wish FROM notes').get().wish, '두 번째 보스가 어려워요');
     await tap('#rank-leave'); await page.waitForSelector('#rank-form'); assert.equal(site.db.prepare('SELECT count(*) AS n FROM rank_scores').get().n, 0); await tap('#records-close'); await tap('#launch'); await page.waitForFunction(() => astralDiagnostics.where === 'flight'); await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); }); await page.waitForTimeout(600);
@@ -116,6 +116,7 @@ async function hosted(browser, engine, save) {
 }
 
 const file = pathToFileURL(path.join(root, 'dist/AstralBloomPublic.html')).href;
+try {
 for (const engine of engines) {
   const browser = await playwright[engine].launch(); report.engines[engine] = {};
   try {
@@ -125,5 +126,9 @@ for (const engine of engines) {
   } finally { await browser.close(); }
   console.log(engine, JSON.stringify(report.engines[engine]));
 }
+} finally {
+// Where the pictures cannot be downloaded, the log can carry them (small copies, off unless asked for).
+if (process.env.ASTRAL_SHOTS_IN_LOG) for (const name of (await fs.readdir(out)).filter(n => n.endsWith('.jpg')).sort()) { const text = (await fs.readFile(path.join(out, name))).toString('base64'); for (let i = 0; i * 30000 < text.length; i++) console.log(`SHOT ${name} ${i} ${text.slice(i * 30000, (i + 1) * 30000)}`); }
 await fs.writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 2)); for (const line of report.problems) console.log('살펴볼 것:', line);
+}
 assert.equal(RELEASE.online.ranking || RELEASE.online.analytics || RELEASE.online.feedback, false, 'the repository keeps every online switch off');

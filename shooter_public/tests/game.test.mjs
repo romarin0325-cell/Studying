@@ -77,3 +77,16 @@ test('one free revival, and it needs no quiz', () => {
 test('the event dungeon is as deep as the settings say', () => {
   for (const d of DUNGEONS.filter(d => d.event)) { const g = make({ stage: d.id }); assert.equal(g.level, RELEASE.difficulties.normal.event.level); assert.equal(g.tuning, RELEASE.difficulties.normal.event); }
 });
+
+test('the next formation comes as soon as the sky is empty, and none is left out', () => {
+  const fly = quick => {
+    const keep = RELEASE.run.emptySky; RELEASE.run.emptySky = quick ? keep : null;
+    try {
+      const seen = new Set(), g = make({ stage: 0 }); let frames = 0, empty = 0, waves = 0;
+      while (g.phase !== 'quiz' && frames++ < 60 * 120) { g.player.invincible = 9; for (const e of g.enemies) { seen.add(e); if (e.hp > 0 && e.y > 40) g.damage(e, e.hp + 1e6, e.x, e.y); } g.update(1 / 60); if (g.phase === 'wave' && !g.enemies.length) empty++; waves = Math.max(waves, g.planIndex); }
+      return { enemies: seen.size, empty: empty / 60, seconds: frames / 60, waves };
+    } finally { RELEASE.run.emptySky = keep; }
+  };
+  const slow = fly(false), quick = fly(true);
+  assert.equal(quick.enemies, slow.enemies); assert.equal(quick.waves, slow.waves); assert.ok(quick.empty < slow.empty / 2, `${quick.empty} ${slow.empty}`); assert.ok(quick.seconds < slow.seconds - 5);
+});
