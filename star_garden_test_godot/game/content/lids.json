@@ -1,0 +1,338 @@
+{
+ "star_boy": [
+  158,
+  210,
+  4,
+  4,
+  1,
+  "484cc16ca5cc65c4f54db462411d89b1a4374fda3625b2366df82346fa3b115a"
+ ],
+ "snow_rabbit": [
+  152,
+  218,
+  188,
+  4,
+  2,
+  "47df83cc095f80f489fc35cf63f625c4fc4685d54a4ba92788fd7d8a6bd28f95"
+ ],
+ "silver_rabbit": [
+  159,
+  224,
+  372,
+  4,
+  2,
+  "5e63b73f8c01b69564620efed33699f192bd83d3f252d0831e8a55e5cb418837"
+ ],
+ "night_rabbit": [
+  169,
+  208,
+  556,
+  4,
+  0,
+  "ce19100514b4efb6f676b70e956d9a04761c1b4141a5a4e14c30d17deaeb64ac"
+ ],
+ "siren": [
+  165,
+  193,
+  740,
+  4,
+  1,
+  "71975199d648cd346cfaece5da837ef28a9ccf5f80074dcbccc59f38f102f2db"
+ ],
+ "mushroom_king": [
+  178,
+  208,
+  924,
+  4,
+  0,
+  "5639f57e010a671480e09a92e66aefc3d4ce613eea5315f9bb01c313a6383253"
+ ],
+ "underdog": [
+  171,
+  210,
+  4,
+  304,
+  0,
+  "3dbe8276c48d34d6d8c5a11c3952082ac3f274306e7b0151a2b440004881b117"
+ ],
+ "joker": [
+  149,
+  199,
+  188,
+  304,
+  1,
+  "08cbf5ed35ec73bd7a9a1380360870ffc58b68faf8cbe9fe4b3bbe66edf1c779"
+ ],
+ "sunflower": [
+  167,
+  214,
+  372,
+  304,
+  2,
+  "b05ca114b97ebabe0a777ed6049c89400b681b701cd81f79129555e3336ca8a8"
+ ],
+ "great_detective": [
+  175,
+  213,
+  556,
+  304,
+  2,
+  "1f072df8db4df147f9ebcb3dc31e7a5fc79cfdd1406dd8e750e0bcda7ab5dc15"
+ ],
+ "guardian": [
+  161,
+  220,
+  740,
+  304,
+  2,
+  "fe7076c42d6ddd58cca90967fa477e8194e7e797701ebdef5d9afc318562555d"
+ ],
+ "avalanche_maid": [
+  159,
+  199,
+  924,
+  304,
+  3,
+  "566312d69b85bf577a38c95ff803c9ab40b9c645f500c5e15d3510fe2b3776ff"
+ ],
+ "santa": [
+  165,
+  194,
+  4,
+  604,
+  2,
+  "d7108d2192ad897eff0046bfb0e867156f4295177dcafa66160fcaf9a8c61bea"
+ ],
+ "red_dragon": [
+  167,
+  183,
+  188,
+  604,
+  1,
+  "6c55bc6d2a4733e27514f6176b36d7e22fdbd04f33e6197c37459f20898c47b8"
+ ],
+ "aurora": [
+  170,
+  208,
+  372,
+  604,
+  2,
+  "4c9471e73172626b3549628a82413aca67db2ffc898c679aa8e10e169c5e7f8c"
+ ],
+ "toffee_apple": [
+  156,
+  201,
+  556,
+  604,
+  1,
+  "99dcd643135744929683ea2d3ec65be9297c069ecd0293147622134af774f6dd"
+ ],
+ "antropy": [
+  158,
+  203,
+  740,
+  604,
+  3,
+  "84bb740689d5698475a70cf357cbd646e3ebde9af05b0d29b65a51ef8101751a"
+ ],
+ "demon_king": [
+  167,
+  188,
+  924,
+  604,
+  0,
+  "a119bb6b13ced91bf94bf78673a2e44b24b3f63197a0ee07a7f715e0622420ca"
+ ],
+ "storm_sage": [
+  170,
+  198,
+  4,
+  904,
+  0,
+  "4e1ff51e98dc88c9b8dfc6880a4ae78864e48038a3facd22ddb453dc3e071422"
+ ],
+ "flame_sage": [
+  161,
+  201,
+  188,
+  904,
+  0,
+  "78637d67593a768beb9f1274b935629396841dd2dcc3c912382a84c0712cfc1d"
+ ],
+ "lightning_sage": [
+  146,
+  211,
+  372,
+  904,
+  0,
+  "65694e129790428f246a1f4979a7c02dce4cc696d8b6a3e5001dbb1fafd8bee8"
+ ],
+ "time_magician": [
+  160,
+  191,
+  556,
+  904,
+  0,
+  "497d5c23d1562209842d0573f51485dabcf559606253cdbf7031efb463a663a1"
+ ],
+ "ancient_dragon": [
+  164,
+  199,
+  740,
+  904,
+  2,
+  "2c72691d1f4fde3d65ef624fb34d8dc120282fa71f59ea751cfec6f42eb9d781"
+ ],
+ "phantom": [
+  157,
+  229,
+  924,
+  904,
+  0,
+  "9eae3bf6da53b86d96ccd4e98a1a75a2c428e388e0f3b26d5925c5fffc89a9dd"
+ ],
+ "cure_master": [
+  167,
+  197,
+  4,
+  1204,
+  1,
+  "9895b3bda44407146e23e12fd2020953c4d56e0fa460e7af32e27961a9c0b370"
+ ],
+ "ash": [
+  173,
+  182,
+  188,
+  1204,
+  2,
+  "0b7b4e2eb7f26458786b33e3692510d21d4330e74a746cd050fd678c33ac7499"
+ ],
+ "miracle_larva": [
+  167,
+  206,
+  372,
+  1204,
+  1,
+  "36ba8433aa28c2fa41b73a40478bb8fd938cd11c985630a6c07ac63e2618c150"
+ ],
+ "zeke": [
+  167,
+  182,
+  556,
+  1204,
+  0,
+  "0bf9ea60600851e4b78fddb097c15ea9b0b8bf71b29689502cac2f40c48c8ea9"
+ ],
+ "luna": [
+  162,
+  188,
+  740,
+  1204,
+  2,
+  "9989d6ceaf278f454498b63b3529d50beb4ff2e262e5980f92a5176c4f7c35bd"
+ ],
+ "jasmine": [
+  169,
+  205,
+  924,
+  1204,
+  2,
+  "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0"
+ ],
+ "queen": [
+  165,
+  207,
+  4,
+  1504,
+  2,
+  "5119f493a79b37566b67af0ec855f0106e8d9b49cad8a573b467a22bdb4aca46"
+ ],
+ "rumi": [
+  173,
+  189,
+  188,
+  1504,
+  1,
+  "efcb04b1cf12642059b7e85d9aa94500978be0cc390cda8d4c26ed19e84c9420"
+ ],
+ "cherry_prince": [
+  167,
+  181,
+  372,
+  1504,
+  2,
+  "eeebc0856088727a2cfe8134e146f38a33f5e89cd20357927da41e3f6e4a86b9"
+ ],
+ "venom": [
+  163,
+  212,
+  556,
+  1504,
+  2,
+  "1874c815ceba1eab42abb61c92cdb92eb78686adf73827045c8e612005e34319"
+ ],
+ "behemoth": [
+  169,
+  206,
+  740,
+  1504,
+  0,
+  "884bb310a1194114179c14af2619840887c3eb75bd7ec2ce10cee59f022a7baa"
+ ],
+ "gold_dragon": [
+  162,
+  199,
+  924,
+  1504,
+  2,
+  "dfc6eff672c67173c852e3d56e35f5fe096e129c3774928b6499fa65714a1b7e"
+ ],
+ "time_ruler": [
+  168,
+  188,
+  4,
+  1804,
+  2,
+  "4e8e3c3f7f1f630385cc098c0811c03fe502215795ce58405b5de175fa01579c"
+ ],
+ "galaxy_whale": [
+  189,
+  201,
+  188,
+  1804,
+  1,
+  "044d4d765f6555ba7560fe34692ec0768f54939ac03b6bd956b7b1bf1b27b701"
+ ],
+ "doom": [
+  166,
+  183,
+  372,
+  1804,
+  0,
+  "bd487025d518e156d2ae3fac4a080e2fb56c5bc0320da1894801c79c10934fe5"
+ ],
+ "cinderella": [
+  165,
+  188,
+  556,
+  1804,
+  2,
+  "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2"
+ ],
+ "harmonious": [
+  167,
+  209,
+  740,
+  1804,
+  2,
+  "0b29f34ec4224dc0464fdafcbfdcfdcb93398877892fa74f97e2290ac87360a6"
+ ],
+ "frost_witch": [
+  153,
+  192,
+  924,
+  1804,
+  0,
+  "94d170ffeda2c6bf2d168771278d77cdf9d15d9a94a91022de0dcb2fa8deabf8"
+ ]
+}
