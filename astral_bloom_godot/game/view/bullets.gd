@@ -18,6 +18,7 @@ func paint(g):
 	var nearest=104.
 	var px:float=g.player.x
 	var py:float=g.player.y
+	var pop=get_parent().feel.lit("blast")
 	for b in g.bullets:
 		if b.get("dead") or b.y< -60 or b.y>g.height+54:continue
 		var def=g.BULLET_KINDS.get(b.kind,g.BULLET_KINDS.orb)
@@ -29,6 +30,9 @@ func paint(g):
 		if def.get("long"):
 			a=atan2(b.vy,b.vx)
 			dim=Vector2(def.size*.56,maxf(4.45,b.r+1.))
+		if pop:
+			if b.get("delay",0)>0 and b.age<b.delay:dim*=.45+.55*b.age/b.delay
+			elif b.age<.1 and live:dim*=1.7-b.age*7.
 		var tr=Transform2D(a,dim*3.8,0,Vector2(b.x,b.y))
 		var color=b.color
 		if not colors.has(color):colors[color]=Color(color)

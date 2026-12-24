@@ -53,7 +53,7 @@ func fragments(run):
 		var dir=Vector2.from_angle(mark[2])
 		var w=1.-pow(1.-t,3.)
 		var ray=dir.rotated(.41 if int(at.x)%2 else -.37)
-		var flare=clampf(1.-t*3.1,0.,1.)
+		var flare=clampf(1.-t*3.1,0.,1.)*(.55 if view.feel.lit("blast") else 1.)
 		if flare>.01:
 			light(at,137*size,84*size,tint(metal,.74*flare))
 			light(at,172*size,11*size,tint(Color("fff0c8"),.76*flare))
@@ -114,7 +114,7 @@ func _draw():
 	launch_light(at,c)
 	if g.player.muzzle>.01:
 		light(at+Vector2(0,-28),84,47,tint(c,minf(.44,g.player.muzzle*2.4)))
-	for f in g.fx.blasts:
+	for f in ([] if view.feel.lit("blast") else g.fx.blasts):
 		if f.age<0:continue
 		var q=f.age/f.life
 		var pos=view.xy(f)

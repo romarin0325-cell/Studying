@@ -39,6 +39,9 @@ var frozen=false
 @onready var dust=make_dust()
 var warm_light
 var preparing=false
+var feel=preload("res://view/feel.gd").new()
+
+func _ready():add_child(feel)
 
 # Old SwiftShader cannot link the GLES3 light array or the particle
 # processing vertex shader. Preserve the depth layer and its time scale.
@@ -141,6 +144,7 @@ func start(a,run):
 	hurt_flash=0.
 	clock=0.
 	last_hero=xy(g.player)
+	feel.start(g)
 	lamp.texture=app.flare
 	lamp.color=tint
 	lamp.enabled=quality and not limited_gl
@@ -171,6 +175,7 @@ func refresh():
 
 func event(e):
 	if not g:return
+	feel.event(e)
 	match e.type:
 		"hurt":hurt_flash=1.
 		"kill":$Aura.impact(e,g)
@@ -193,7 +198,9 @@ func paint(dt):
 	if background_idx!=g.stageIndex:refresh()
 	actor_tex=lib.flight_suit(g)
 	quality=app.archive.prefs.effects
-	clock+=dt
+	var flow=feel.step(dt)
+	clock+=flow
+	dust.speed_scale=flow/dt if dt>0. else 1.
 	var player=xy(g.player)
 	if player.distance_to(last_hero)>3.5:trail.push_front([player,clock])
 	while trail and clock-trail[-1][1]>.20:trail.pop_back()
@@ -209,6 +216,7 @@ func paint(dt):
 		var wobble=Vector2(shake_texture.get_noise_2d(12,tick),shake_texture.get_noise_2d(86,tick))
 		displacement=wobble*Vector2(9.,8.)*force*force
 		displacement.y-=minf(3.,g.cam.kick*.35)
+	if feel.on.hit:displacement=feel.jolt() if app.archive.prefs.shake else Vector2.ZERO
 	camera.position=Vector2(225,H*.5)+displacement
 	camera.force_update_scroll()
 	lamp.position=player
@@ -220,9 +228,10 @@ func paint(dt):
 		warm_light.self_modulate=Color(tint,lamp.energy*.155)
 	var progress=clampf((g.time+0.1)/(g.stage.duration+3.),0.,1.)
 	backdrop.set_instance_shader_parameter("travel",progress)
-	$Passage.sail(dt,player)
+	$Passage.sail(flow,player)
 	backdrop.set_instance_shader_parameter("hero_x",(player.x-225)/225)
-	backdrop.set_instance_shader_parameter("tension",phase_light)
+	backdrop.set_instance_shader_parameter("tension",phase_light*(1.-feel.relief))
+	backdrop.set_instance_shader_parameter("relief",feel.relief)
 	backdrop.set_instance_shader_parameter("freeze",minf(1.,g.timeStop*3.))
 	backdrop.set_instance_shader_parameter("pulse",g.cam.flash if quality else 0.)
 	var optic=app.arena
@@ -244,6 +253,7 @@ func paint(dt):
 	$Bullets.paint(g)
 	$Sight.queue_redraw()
 	queue_redraw()
+	feel.repaint() # after this node, which hands it the bodies that were hit
 
 func xy(o):return Vector2(o.x,o.y)
 func fade(c,a):return Color(c,clampf(a,0,1))
@@ -277,7 +287,7 @@ func ray(at,end,width,c,live=true):
 	if live:draw_line(at,end,fade(WHITE,c.a*.95),w*.32,true)
 func _draw():
 	if not g:return
-	if g.boss:
+	if g.boss and not feel.lit("boss"):
 		var pos=xy(g.boss)
 		light("spell-fx",0,pos,238+6*sin(clock*1.7),fade(zone_color,.65),-g.totalTime*.23)
 		glow(pos,125,fade(zone_color,.23))
@@ -285,7 +295,7 @@ func _draw():
 			var t=i*TAU/3.+g.totalTime*.49
 			draw_arc(pos,94,t,t+1.32,28,fade(GOLD,.55),1.5,true)
 			star(pos+Vector2.from_angle(t)*94,5.,WHITE,t)
-	if g.cam.flash>.001:
+	if g.cam.flash>.001 and not feel.lit("blast"):
 		draw_rect(Rect2(-22,-22,494,H+44),fade(Color(g.cam.flashColor),g.cam.flash*(.28 if quality else .09)))
 	for z in g.zones:
 		var c=PINK if z.kind=="haven" else VIOLET
@@ -295,7 +305,7 @@ func _draw():
 	for ghost in g.fx.ghosts:
 		pic(actor_tex if ghost.image=="player" else lib.get_tex("bosses",g.stageIndex),xy(ghost),ghost.size,fade(tint,ghost.alpha*ghost.life/ghost.max))
 	for item in g.pickups:pickup(item)
-	for item in g.cancels:
+	for item in ([] if feel.lit("blast") else g.cancels):
 		var at=xy(item)
 		star(at,5.8,GOLD,clock*2.)
 	for z in g.hazards:hazard(z)
@@ -326,6 +336,15 @@ func _draw():
 				ray(prev,mid,beam.width*.78,c);prev=mid
 		else:ray(at,end,beam.width,c)
 	bloom()
+	if not feel.lit("blast"):blasts()
+	if quality:
+		for item in g.particles:
+			draw_circle(xy(item),item.r,fade(Color(item.color),item.life*1.3))
+		for item in g.fx.debris:star(xy(item),item.size,fade(Color(item.color),item.life*2),item.rot)
+	player()
+	for l in g.lasers:laser(l)
+
+func blasts():
 	for item in g.fx.rings:
 		var f=item.life/item.max
 		ring(xy(item),item.radius*(1-f*f),fade(Color(item.color),f*.75),max(.8,item.width*f))
@@ -341,12 +360,6 @@ func _draw():
 		var at=xy(s)
 		var length=Vector2(s.vx,s.vy)*.038
 		draw_line(at,at+length,fade(Color(s.color),min(1.,s.life*6)),max(.7,s.w*.83),true)
-	if quality:
-		for item in g.particles:
-			draw_circle(xy(item),item.r,fade(Color(item.color),item.life*1.3))
-		for item in g.fx.debris:star(xy(item),item.size,fade(Color(item.color),item.life*2),item.rot)
-	player()
-	for l in g.lasers:laser(l)
 
 func boss_meter(b):
 	var at=xy(b)
@@ -428,7 +441,7 @@ func unit(e):
 	var pos=xy(e)
 	var r=e.r
 	var draw_size=125. if mid else (32. if e.get("offspring") else (84. if e.get("elite") else maxf(48.,r*2.7)))
-	var offset=(sin(e.age*(2. if boss else 5.))*(5. if boss else 2.4)-e.get("hitPush",0)*.72) if quality else 0.
+	var offset=(sin(e.age*(2. if boss else 5.))*(5. if boss else 2.4)-e.get("hitPush",0)*(1. if feel.on.hit else .72)) if quality else 0.
 	if boss:
 		var presentation=lib.marks.bosses[int(e.image)]
 		draw_size=presentation.size
@@ -451,6 +464,11 @@ func unit(e):
 	if e.get("spawnInvincible",0)>0:col.a=.5
 	if g.frostTime>0:col=col.lerp(Color(.55,.86,1.18),.42)
 	var canvas_pos=pos+Vector2(0,offset)
+	if feel.on.hit:
+		draw_size=Vector2(draw_size,draw_size*(1.-minf(.1,e.get("hitPush",0)*.014)))
+		if e.flash>0:feel.body(tex,canvas_pos,draw_size,turn,e)
+		beat=0.
+		col=Color(1.,1.,1.,col.a) if e.get("sleep",0)<=0 and e.get("slow",0)<=0 and g.frostTime<=0 else col
 	pic(tex,canvas_pos+Vector2(0,3),draw_size,Color(.025,.045,.11,.6),turn)
 	pic(tex,canvas_pos,draw_size,col,turn)
 	if beat>0:glow(pos+Vector2(0,r*.47),r*.58,fade(WHITE,.36*beat))
@@ -629,6 +647,8 @@ func effect(f):
 			else:
 				ink("lunaFx",1,a.lerp(b,.5),Vector2(a.distance_to(b)*1.32,117),fade(WHITE,1-t),a.angle_to_point(b))
 				ray(a,b,8*(1-t),fade(c,1-t))
+		"slash" when feel.on.blade:feel.slash(self,f,false)
+		"wound" when feel.on.blade:feel.wound(self,f,false)
 		"slash":
 			var b=at+Vector2.DOWN*20
 			var angle=(1.-t)*(.8 if f.beat==1 else -.8)
@@ -707,7 +727,7 @@ func player():
 	var angle=clampf(p.tilt,-.25,.25)*.89
 	var w=112 if g.kit==7 else 82
 	if g.weapon=="melee" and g.ws.get("rest",0)>0:angle+=[.34,-.34,.5][(int(g.ws.beat)+2)%3]*p.recoil
-	if g.weapon=="melee" and g.bombTime<=0 and g.phase in ["wave","boss"]:
+	if g.weapon=="melee" and g.bombTime<=0 and g.phase in ["wave","boss"] and not feel.on.blade:
 		var o=at+Vector2(0,20)
 		var reach=g.meleeReach(g)
 		draw_arc(o,reach,-PI/2-.84,-PI/2+.84,40,fade(PINK,.4),1.2,true)

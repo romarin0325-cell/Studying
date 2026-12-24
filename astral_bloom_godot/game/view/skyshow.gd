@@ -41,6 +41,9 @@ func _draw():
 			accent=Color(spec[1])
 			cool=Color(spec[2])
 		alpha=v.phase_light
+		if v.feel.on.boss:
+			alpha*=v.feel.card*.5
+			draw_rect(Rect2(-22,-22,494,H+44),Color(Color(v.feel.GROUND.get(style,"081026")),.66*v.feel.card))
 		var sheet=v.lights["spell-fx"][2] if spec[0]==4 else v.lights["spell-backdrops"][int(spec[0])]
 		var remap=spec[5]
 		var rot=t*float(spec[3])

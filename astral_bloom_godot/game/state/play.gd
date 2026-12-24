@@ -50,6 +50,7 @@ var overlay=null
 var tutor=preload("res://state/tutor.gd").new()
 var pick_before=[]
 var seen_error=""
+var feel_hint=false
 
 func mark_boot(step):
 	if args.has("boottrace"):print("BOOT ",Time.get_ticks_msec()," ",step)
@@ -82,6 +83,7 @@ func _ready():
 	flare.fill_to=Vector2(1,.5)
 	add_child(sound)
 	sound.sync(archive.prefs)
+	sound.set_feel(stage.feel.on.sound)
 	mark_boot("music")
 	ui.bind(self)
 	Input.joy_connection_changed.connect(pad.lost.bind(self))
@@ -246,6 +248,7 @@ func _input(e):
 		if e.pressed and not e.echo:
 			pad.leave()
 			if e.keycode==KEY_F11:fullscreen();return
+			if switch_feel(e.keycode):return
 			if e.keycode==KEY_ESCAPE:back();get_viewport().set_input_as_handled();return
 			if overlay:return
 			if ui.page=="flight" and not paused:
@@ -283,6 +286,21 @@ func _input(e):
 		motion_at(-1,last_mouse)
 	elif e is InputEventScreenTouch:touch(e.index,local_point(e.position),e.pressed)
 	elif e is InputEventScreenDrag:motion_at(e.index,local_point(e.position))
+
+# F8 flips the whole trial, 1 to 6 one part of it, so a hand can tell which part it misses.
+func switch_feel(key):
+	var f=stage.feel
+	if key==KEY_F8:
+		var value=not f.on.values().any(func(v):return v)
+		for part in f.on:f.on[part]=value
+		toast("시험판 느낌" if value else "원래 느낌")
+	elif ui.page=="flight" and key>=KEY_1 and key<KEY_1+f.PARTS.size():
+		var part=f.PARTS[key-KEY_1]
+		f.on[part[0]]=not f.on[part[0]]
+		toast(part[1]+("  켬" if f.on[part[0]] else "  끔"))
+	else:return false
+	sound.set_feel(f.on.sound)
+	return true
 
 func touch(id,pos,down):
 	if down:
@@ -411,6 +429,9 @@ func begin_run(practice=false):
 	goto_page("flight")
 	sound.paused=false
 	set_sky()
+	if not feel_hint and not OS.has_feature("mobile"):
+		feel_hint=true
+		toast("F8   원래 느낌과 바꿔 보기")
 	sound.sfx("go",-7)
 	if practice:
 		sky.texture=art.get_tex("worlds",0)
@@ -483,6 +504,7 @@ func on_event(e):
 			ui.note("WARNING",game.stage.boss,game.stage.intro,2.63,"enemy")
 		"sentinel":ui.note("GUARDIAN",e.name,e.attack,1.64,"enemy")
 		"spellDeclare":ui.note("PHASE    %02d   /   03"%(e.phase+1),e.name,e.declare,1.58,"spell")
+		"spellBreak" when stage.feel.on.boss:pass
 		"spellBreak":
 			ui.note("PERFECT" if e.bonus>0 else "PHASE BREAK","+"+ui.number(e.bonus) if e.bonus>0 else ("시간 종료" if e.timeout else "페이즈 격파"),"",1.12,"break")
 		"bossDefeated":ui.note("SKY LIBERATED","보스 격파",game.stage.outro,2.65,"break")

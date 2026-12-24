@@ -10,6 +10,7 @@ func _draw():
 		var at=view.xy(q)
 		if at.distance_to(view.xy(g.player))<45:continue
 		var px=20 if q.big else 14
+		if q.big and view.feel.on.hit:px=int(21*(1.+maxf(0.,.35-(q.max-q.life))*1.6))
 		# Let nearby small hits coalesce, keeping digits off the portrait and HUD.
 		if not view.app.ui.wide and q.x<144 and q.y<(252 if g.boss else 196):continue
 		if q.y<79 and g.boss:continue
