@@ -90,8 +90,10 @@ func step(dt):
 	var b=g.boss
 	var active=g.spell and b and b.hp>0 and g.phase=="boss"
 	card=clampf(card+(dt*1.5 if active else -dt*2.4),0.,1.)
-	# The painted world comes back to full strength while flying, and again when a card is broken.
-	relief=1.-card if broken and on.boss else move_toward(relief,.5*(1.-view.phase_light) if on.speed else 0.,dt*1.5)
+	# The painted world shows at full strength behind a card, so that only the card's own dark
+	# ground closes in and lifts again. While flying it is half way there.
+	var clear=1. if on.boss and (card>0. or broken) else (.5*(1.-view.phase_light) if on.speed else 0.)
+	relief=move_toward(relief,clear,dt*1.5)
 	if declared>=0.:
 		declared+=dt
 		if declared>1.4 or not b:declared=-1.
