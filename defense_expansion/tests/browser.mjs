@@ -108,6 +108,24 @@ try{
     assert.deepEqual((await profile(page)).ftue.done,['lobby']);
     await shot(page,'tutorial-prepare',390,844);await t.context.close();
   }
+  // Leaving the first battle. Only a win has the button Rumi's congratulation points at, so a run given up after auto has
+  // been learned must end on a plain result window: no guide, and every button on top at its own middle.
+  {
+    const left=[];
+    for(const [width,height] of [[390,844],[1366,768]]){
+      const p=createProfile(NOW);p.ftue.done=['lobby','prepare','summon','merge','cast'];
+      const t=await boot(width,height,p,false,url,{tutorial:true}),{page}=t,coach=page.locator('.coach'),press=action=>page.locator(`[data-action="${action}"]`).click();
+      const says=text=>page.waitForFunction(x=>!document.querySelector('.coach').hidden&&document.querySelector('.coach-line').textContent.includes(x),text);
+      await page.locator('.lb-depart').click();await page.locator('#sheet [data-begin="main"]').click();
+      await says('꾹 눌러');await page.locator('.coach-next').click();await says('자동을 켜');await press('auto');await coach.waitFor({state:'hidden'});
+      await press('leave');await press('retire');await press('confirm-retire');await page.locator('#sheet[data-kind="result"]').waitFor();await page.waitForTimeout(500);
+      const guide=await coach.isVisible()?await page.locator('.coach-line').textContent():null;
+      const covered=await page.locator('#sheet .sheet-top button,#sheet-footer button').evaluateAll(list=>list.filter(b=>{const r=b.getBoundingClientRect();return !b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}).map(b=>b.textContent.trim()||b.getAttribute('aria-label')));
+      left.push({size:`${width}x${height}`,guide,covered});
+      await shot(page,'first-battle-given-up',width,height);await t.context.close();
+    }
+    console.log('First battle given up:',JSON.stringify(left));
+  }
   // An unread weekly event is a separate home popup, not a repeated companion announcement.
   {
     const time=Date.UTC(2026,10,10,3),p=veteran(createProfile(time));p.cleared=3;p.eventSeen='';
