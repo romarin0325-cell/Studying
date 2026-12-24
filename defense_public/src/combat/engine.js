@@ -671,7 +671,7 @@ function deathWarded(s,e){const p=pathPoint(e.progress);return s.enemies.some(x=
 function around(s,e,radius){const p=pathPoint(e.progress);return s.enemies.filter(x=>x.hp>0&&Math.hypot(pathPoint(x.progress).x-p.x,pathPoint(x.progress).y-p.y)<=radius);}
 function makeZone(s,shot,p,orbit=false){
   const h=HERO[shot.hero],flame=shot.hero==='flame_sage'&&!orbit,boost=flame?1.3:1;
-  const life=orbit?2:3*boost*(has(s,'roots')?1+RV.roots.life*relicScaleIn(s,'roots'):1),radius=orbit?60:h.radius*boost*(has(s,'roots')?1+RV.roots.radius*relicScaleIn(s,'roots'):1),zoneDamage=shot.damage*boost*(shot.hero==='phantom'?.75:1);
+  const life=orbit?2:3*boost*(has(s,'roots')?1+RV.roots.life*relicScaleIn(s,'roots'):1),radius=orbit?60:h.radius*boost*(has(s,'roots')?1+RV.roots.radius*relicScaleIn(s,'roots'):1),zoneDamage=shot.damage*boost*(shot.hero==='phantom'&&!orbit?.75:1);
   s.zones.push({uid:s.nextId++,source:shot.source,hero:shot.hero,rank:shot.rank,damage:zoneDamage,crit:shot.crit,x:p.x,y:p.y,radius,life,total:life,tick:0,orbit});
   if(s.zones.length>ZONE_CAP)s.zones.shift();
 }

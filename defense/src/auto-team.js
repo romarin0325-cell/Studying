@@ -38,7 +38,9 @@ export function autoDeck(p,{exclude=[],allow=null,size=TEAM_SIZE}={}){
   }
   return deck;
 }
-export function autoRelics(p,{exclude=[],count=3}={}){return ARTIFACTS.filter(a=>p.relics[a.id]?.owned&&!exclude.includes(a.id)).sort((a,b)=>compareRarity(b,a)||relicLevel(p.relics[b.id])-relicLevel(p.relics[a.id])).slice(0,count).map(a=>a.id);}
+// Royal Crown triples core damage for gold: a trade the player makes by hand, never auto formation.
+export const MANUAL_RELICS=new Set(['royal_crown']);
+export function autoRelics(p,{exclude=[],count=3}={}){return ARTIFACTS.filter(a=>p.relics[a.id]?.owned&&!MANUAL_RELICS.has(a.id)&&!exclude.includes(a.id)).sort((a,b)=>compareRarity(b,a)||relicLevel(p.relics[b.id])-relicLevel(p.relics[a.id])).slice(0,count).map(a=>a.id);}
 export function autoTwin(p){const heroes=autoDeck(p,{size:10}),relics=autoRelics(p,{count:6}),left=[0,3,4,7,8],right=[1,2,5,6,9];return {left:{deck:left.map(i=>heroes[i]).filter(Boolean),relics:relics.filter((_,i)=>i%2===0)},right:{deck:right.map(i=>heroes[i]).filter(Boolean),relics:relics.filter((_,i)=>i%2===1)}};}
 export function oathDeck(p,oaths){
   if(oathConflict(oaths))return null;const on=id=>oaths.includes(id),allow=id=>(!on('lowstar')||['C','R'].includes(HERO[id].rarity))&&(!on('crownless')||HERO[id].rarity!=='UR')&&(!on('nobeam')||HERO[id].shape!=='beam');
