@@ -124,7 +124,23 @@ try{
       left.push({size:`${width}x${height}`,guide,covered});
       await shot(page,'first-battle-given-up',width,height);await t.context.close();
     }
-    console.log('First battle given up:',JSON.stringify(left));
+    assert.deepEqual(left.map(x=>[x.guide,x.covered]),[[null,[]],[null,[]]],JSON.stringify(left));
+  }
+  // The same battle by keyboard and with second thoughts: a guide steps aside under an open sheet, closing the give-up
+  // check resumes the fight (it used to stay paused in silence), and the way back leads to the free first ten.
+  {
+    const p=createProfile(NOW);p.ftue.done=['lobby','prepare','summon','merge','cast'];
+    const t=await boot(1366,768,p,false,url,{tutorial:true}),{page}=t,coach=page.locator('.coach'),press=action=>page.locator(`[data-action="${action}"]`).click();
+    const says=text=>page.waitForFunction(x=>!document.querySelector('.coach').hidden&&document.querySelector('.coach-line').textContent.includes(x),text);
+    await page.locator('.lb-depart').click();await page.locator('#sheet [data-begin="main"]').click();await says('꾹 눌러');
+    await page.locator('[data-action="leave"]').focus();await page.keyboard.press('Enter');await page.locator('#sheet[data-kind="leave"]').waitFor();
+    assert.ok(await coach.isHidden(),'no guide over an open sheet');await press('return-battle');
+    await says('꾹 눌러');await page.locator('.coach-next').click();await says('자동을 켜');await press('auto');await coach.waitFor({state:'hidden'});
+    await press('leave');await press('retire');await close(page);
+    await page.waitForFunction(at=>window.STAR_GARDEN.battle.time>at,await page.evaluate(()=>window.STAR_GARDEN.battle.time));
+    await press('leave');await press('retire');await press('confirm-retire');
+    await page.locator('#sheet[data-kind="result"] .dialog-buttons .primary').click();await page.locator('#overlay').waitFor({state:'hidden'});
+    await nav(page,'홈');await says('소환으로 가자');await t.context.close();
   }
   // An unread weekly event is a separate home popup, not a repeated companion announcement.
   {
