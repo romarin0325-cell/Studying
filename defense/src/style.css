@@ -708,7 +708,7 @@ body[data-battle=true] .battle-notice,body[data-battle=true] .overlay{backdrop-f
 .coach.soft .coach-shade{background:rgba(4,8,26,.28)}
 .coach-ring{position:fixed;border-radius:14px;box-shadow:0 0 0 2px var(--gold-hi),0 0 0 5px rgba(246,210,122,.35),0 0 22px 6px rgba(246,210,122,.45);animation:coach-pulse 1.5s ease-in-out infinite}
 .coach-ring.nudge{animation:coach-nudge .32s ease-out 1,coach-pulse 1.5s ease-in-out .32s infinite}
-.coach.waiting .coach-ring,.coach.waiting .coach-tap,.coach.waiting .coach-drag{display:none}
+.coach.waiting{visibility:hidden}
 .coach-tap{position:fixed;width:0;height:0}
 .coach-tap i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 10px rgba(255,236,170,.9);opacity:0;animation:coach-tap 1.5s ease-out infinite}
 .coach-tap i+i{animation-delay:.45s}
