@@ -58,12 +58,12 @@
     }
   },
   "totals": {
-    "sourceBytes": 47196349,
-    "deployableSourceBytes": 44133907,
-    "outputBytes": 20457898,
+    "sourceBytes": 47577213,
+    "deployableSourceBytes": 44514771,
+    "outputBytes": 20459796,
     "optimizedFiles": 200,
     "derivedFiles": 194,
-    "derivedOutputBytes": 5048300
+    "derivedOutputBytes": 5048674
   },
   "images": [
     {
@@ -1208,7 +1208,7 @@
     },
     {
       "id": "atlas:unit-cinderella",
-      "source": "./assets/cast-v2/cinderella.webp",
+      "source": "./assets/cast-v2/cinderella-hair-tip-20261225.webp",
       "profile": "unit",
       "uses": [
         "window.__ASTRA_ASSETS__.unit-cinderella; combat renderer / stage UI",
@@ -1217,8 +1217,8 @@
       ],
       "retention": "Preserve source bytes at this path; optimized output is separate.",
       "original": {
-        "bytes": 245428,
-        "sha256": "f138c02f97feb8adbfafd3b79b38eed978393bde418ed94df97283df2069bd2a",
+        "bytes": 626292,
+        "sha256": "2a7238158b2b7c4bec5cbc3e4823506b170619d72e51d961c2bbe49d6a08ddbe",
         "metadata": {
           "width": 1024,
           "height": 1024,
@@ -1227,9 +1227,9 @@
         }
       },
       "output": {
-        "path": "./assets/optimized/cast-v2/cinderella.webp",
-        "bytes": 91954,
-        "sha256": "2f56e42eacd74fbecc10084b0288b248124851d50ecba7f42ff3bc3af566f8d2",
+        "path": "./assets/optimized/cast-v2/cinderella-hair-tip-20261225.webp",
+        "bytes": 93852,
+        "sha256": "a0bcc8bd829e5fe69602709d21e997ee8e63f4848ae2384d0602a1d333cef911",
         "metadata": {
           "width": 640,
           "height": 640,
@@ -9734,7 +9734,7 @@
     },
     {
       "id": "portrait:cinderella",
-      "source": "./assets/cast-v2/cinderella.webp",
+      "source": "./assets/cast-v2/cinderella-hair-tip-20261225.webp",
       "profile": "portrait",
       "crop": {
         "left": 128,
@@ -9746,7 +9746,7 @@
       "uses": [
         "window.__GARDEN_MEDIA__; collection / party / summon"
       ],
-      "sourceSha256": "f138c02f97feb8adbfafd3b79b38eed978393bde418ed94df97283df2069bd2a",
+      "sourceSha256": "2a7238158b2b7c4bec5cbc3e4823506b170619d72e51d961c2bbe49d6a08ddbe",
       "output": {
         "path": "./assets/optimized/ui/portraits/cinderella.webp",
         "bytes": 21558,
@@ -9761,7 +9761,7 @@
     },
     {
       "id": "figure:cinderella",
-      "source": "./assets/cast-v2/cinderella.webp",
+      "source": "./assets/cast-v2/cinderella-hair-tip-20261225.webp",
       "profile": "figure",
       "crop": {
         "left": 0,
@@ -9773,11 +9773,11 @@
       "uses": [
         "window.__GARDEN_MEDIA__; home / details / cut-in / results"
       ],
-      "sourceSha256": "f138c02f97feb8adbfafd3b79b38eed978393bde418ed94df97283df2069bd2a",
+      "sourceSha256": "2a7238158b2b7c4bec5cbc3e4823506b170619d72e51d961c2bbe49d6a08ddbe",
       "output": {
         "path": "./assets/optimized/ui/figures/cinderella.webp",
-        "bytes": 50946,
-        "sha256": "326f365f72106feed92adeabfd21b2687cc9f56e1363e074289b184027ce4bed",
+        "bytes": 51320,
+        "sha256": "016da74161840304bb366241f2098155873d7e25f71d0c71d8036172639cb7da",
         "metadata": {
           "width": 512,
           "height": 512,

@@ -116,8 +116,8 @@
     },
     {
       "id": "unit-cinderella",
-      "source": "defense/assets/cast-v2/cinderella.webp",
-      "sha256": "f138c02f97feb8adbfafd3b79b38eed978393bde418ed94df97283df2069bd2a",
+      "source": "defense/assets/cast-v2/cinderella-hair-tip-20261225.webp",
+      "sha256": "2a7238158b2b7c4bec5cbc3e4823506b170619d72e51d961c2bbe49d6a08ddbe",
       "width": 1024,
       "height": 1024
     },
