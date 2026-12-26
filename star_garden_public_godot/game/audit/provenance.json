@@ -3234,7 +3234,7 @@
         "width": 1024,
         "height": 1536,
         "hasAlpha": false,
-        "sha256": "99c866053035dd28a6f6c58583339d1326866c9afaaec54f128e367d1a7257d7"
+        "sha256": "46a09b4b6d72c93d3c719e2bdf9f1f7deb3aad3c01329fb47787d0685e3e2fed"
       },
       "web": {
         "path": "./assets/optimized/memorial/luna.avif",
@@ -3249,7 +3249,23 @@
       },
       "mode": "Registered AVIF Q52 and WebP. Bounded residual estimate with directional FIR chroma at 1024x1536. Original PNG unavailable.",
       "secondSource": "defense_public/assets/memorial-webp/luna.webp",
-      "secondSHA256": "dd35e79940115a2d9011ab73c5c3c9aa948a9159b012adb237034062a3fa54b2"
+      "secondSHA256": "dd35e79940115a2d9011ab73c5c3c9aa948a9159b012adb237034062a3fa54b2",
+      "localEdit": {
+        "date": "2026-12-26",
+        "baseSHA256": "99c866053035dd28a6f6c58583339d1326866c9afaaec54f128e367d1a7257d7",
+        "description": "Masked replacement of the bodice and adjacent silhouette using the original Luna proportions. Opaque lining beneath the existing sheer drape. Web masters unchanged.",
+        "referenceSHA256": [
+          "179947bf84570a55678267135ee1549b904a2ad15773d0d747b0aa9c1aa6e9c4",
+          "331af35f9cafef477effd6e96a39fe323c4f1a65dbde09c62dd470465a4b609d"
+        ],
+        "boundsInclusive": [
+          383,
+          394,
+          606,
+          580
+        ],
+        "changedPixels": 33179
+      }
     },
     {
       "key": "memory-jasmine",

@@ -1429,11 +1429,11 @@
       "2": "res://art/catalog/objects/realms-expansion-2.png"
     }
   },
-  "inputs": "a8267a2cba7e4ec944cc5089961976d2b2c25783c07cf5059681d28f533e9bd7",
+  "inputs": "032ba7a35f46917472394c939200f088854305f0a959335293b10e5975e64e87",
   "outputs": {
     "res://art/catalog/faces.png": "ca78df5c64e48d98cbf4a6cf8e448acde9c657edd9d8a691cde3acd6248795d8",
     "res://art/catalog/figures.png": "92c6211f1cddeced03b9dac5c3e955b32fe39ae807d10291316a30a059294818",
-    "res://art/catalog/album.png": "fd61c24a6f3ee13fab08564ca10ac759f2bfbfd924bca9caa9427c882eb4af68",
+    "res://art/catalog/album.png": "53af35ea6de8bfda9adac1d863b6f11b53edef6bdc06c571a4710d3016386e4a",
     "res://art/catalog/royal.png": "4b9e51e9b93b1fb9bd6a0e0036ce3f852159e628297df2489abf1e9bda2ea8ae",
     "res://art/catalog/objects/relics-v2-0.png": "eecf36008b0d8c465b76827481752c5c762214cbe84d23d7e39ec924bb95ace0",
     "res://art/catalog/objects/relics-v2-1.png": "a3e49aaeadbff81ed51f8f7f027654b72dfc82128d8d91dc4c744ecb654b6d73",
