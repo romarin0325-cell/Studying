@@ -19,6 +19,11 @@ card_pixel/plan/pixel-pilot/r4b/*-strip.png
 
 # Reproducible web releases and local operator configuration
 defense_public/dist-public/
+shooter_public/dist-web/
+shooter_public/test-results/
+shooter_public/release.local.json
+shooter_public/deploy/cloudflare/.wrangler/
+shooter_public/deploy/cloudflare/wrangler.local.jsonc
 defense_public/release.local.json
 defense_public/deploy/cloudflare/.wrangler/
 defense_public/deploy/cloudflare/wrangler.test.jsonc

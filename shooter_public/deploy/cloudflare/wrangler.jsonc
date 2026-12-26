@@ -1,0 +1,15 @@
+{
+  // Copy, fill in the database id and turn on what you want. See docs/WEB_RELEASE.md.
+  "name": "astral-bloom-public",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-20",
+  "upload_source_maps": false,
+  "send_metrics": false,
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "assets": { "directory": "../../dist-web", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "vars": { "ANALYTICS_ENABLED": "false", "RANKING_ENABLED": "false", "FEEDBACK_ENABLED": "false" },
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1101", "simple": { "limit": 240, "period": 60 } }],
+  "d1_databases": [{ "binding": "DB", "database_name": "astral-bloom-public", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  "triggers": { "crons": ["23 3 * * *"] }
+}

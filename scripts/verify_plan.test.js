@@ -295,6 +295,19 @@ test('public web scripts and collector changes select the HTTP release gate with
   }
 });
 
+test('the public shooter runs its unit tests always and its browser flow only when the page can change', () => {
+  const steps = (...files) => createPlan(changes(...files.map(file => 'shooter_public/' + file)));
+  for (const file of ['src/app.js', 'src/release.js', 'base/engine.js', 'build.mjs', 'deploy/cloudflare/worker.mjs', 'tests/flow.mjs']) {
+    const plan = steps(file);
+    assert.deepEqual(plan.detectedGames, ['shooter_public'], file);
+    assert.deepEqual(plan.steps.map(step => step.id), ['shooter_public:build', 'shooter_public:contracts-and-regressions', 'shooter_public:flow'], file);
+    assert.deepEqual(plan.browsers, ['chromium', 'webkit'], file);
+  }
+  assert.deepEqual(steps('tools/tempo.mjs', 'tests/game.test.mjs').steps.map(step => step.id), ['shooter_public:contracts-and-regressions']);
+  assert.deepEqual(steps('docs/TEMPO.md', 'README.md').steps, []);
+  assert.deepEqual(createPlan(changes('shooter/engine.js')).detectedGames, ['shooter']);
+});
+
 test('Nocturne runtime builds once and never selects existing game suites', () => {
   const plan = createPlan(changes('survivor/src/engine.js', 'survivor/assets/jasmine.webp', 'scripts/verify_plan.js'));
   assert.deepEqual(plan.blocked, []);

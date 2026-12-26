@@ -20,6 +20,7 @@ export function createCoach({onSkip}={}){
   const rectOf=t=>{if(typeof t==='function')t=t();if(!t)return null;if(t.getBoundingClientRect){if(!t.isConnected)return null;const r=t.getBoundingClientRect();return r.width||r.height?r:null;}return Number.isFinite(t.left)?t:null;};
   function place(){
     if(!state)return;const r=rectOf(state.target),W=innerWidth,H=innerHeight;
+    // Nothing to point at: the whole layer steps aside (.coach.waiting), or its old shade would block a screen it offers no way out of.
     if(!r){root.classList.add('waiting');return;}root.classList.remove('waiting');
     const x0=Math.max(0,r.left-PAD),y0=Math.max(0,r.top-PAD),x1=Math.min(W,r.right+PAD),y1=Math.min(H,r.bottom+PAD);
     const [t,b,l,rr]=shades;

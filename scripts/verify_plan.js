@@ -2,8 +2,8 @@
 
 const path = require('path');
 
-const ACTIVE_ROOT_GAMES = Object.freeze(['card', 'shooter', 'survivor', 'defense', 'defense_public', 'defense_expansion']);
-const ALL_GAMES = Object.freeze(['card', 'shooter', 'defense', 'survivor', 'defense_public', 'defense_expansion']);
+const ACTIVE_ROOT_GAMES = Object.freeze(['card', 'shooter', 'shooter_public', 'survivor', 'defense', 'defense_public', 'defense_expansion']);
+const ALL_GAMES = Object.freeze(['card', 'shooter', 'shooter_public', 'defense', 'survivor', 'defense_public', 'defense_expansion']);
 
 function normalizePath(file) {
   return String(file || '').replace(/\\/g, '/').replace(/^\.\//, '');
@@ -342,6 +342,20 @@ function planShooter(plan, files, currentFiles) {
   }
 }
 
+// The public shooter (shooter_public/) keeps its own copy of the original's combat and art in base/.
+// Its unit tests take seconds, so they always run together; the browser flow runs when the page can change.
+function planShooterPublic(plan, files, currentFiles) {
+  const game = 'shooter_public';
+  const product = files.filter(file => file.startsWith(game + '/') && !isDocumentation(file));
+  if (!product.length) return;
+  const page = product.some(file => /^shooter_public\/(?:base\/|src\/|dist\/|deploy\/cloudflare\/|build\.mjs$|tools\/(?:bundle|serve|local-d1)\.mjs$|tests\/flow\.mjs$)/.test(file));
+  addStep(plan, makeStep(game + ':contracts-and-regressions', game, 'Run the public shooter tests once', 'node', ['--test', game + '/tests/*.test.mjs']));
+  if (!page) return;
+  addStep(plan, makeStep(game + ':build', game, 'Build the public shooter once', 'node', [game + '/build.mjs'], { needsInstall: true }));
+  addBrowserScript(plan, game, game + ':flow', 'Play the public shooter from the first tap to the ending at phone sizes', game + '/tests/flow.mjs', ['chromium', 'webkit']);
+  plan.steps.find(step => step.id === game + ':flow').args.push('chromium', 'webkit');
+}
+
 function planSurvivor(plan, files, currentFiles) {
   const product = files.filter(file => file.startsWith('survivor/') && !isDocumentation(file));
   if (!product.length) return;
@@ -529,6 +543,7 @@ function createPlan(changes, options = {}) {
     }
   }
   if (shouldPlan('shooter')) planShooter(plan, files, currentFiles);
+  if (shouldPlan('shooter_public')) planShooterPublic(plan, files, currentFiles);
   if (shouldPlan('defense')) planDefense(plan, files, currentFiles);
   if (shouldPlan('defense_public')) planDefensePublic(plan, files, currentFiles);
   if (shouldPlan('defense_expansion')) planDefenseExpansion(plan, files, currentFiles);
@@ -629,7 +644,7 @@ function fullPlan(game) {
         { needsInstall: true, browsers: ['chromium'] }
       )
     );
-  } else if (game === 'survivor' || game === 'defense' || game === 'defense_public' || game === 'defense_expansion') {
+  } else if (game === 'survivor' || game === 'shooter_public' || game === 'defense' || game === 'defense_public' || game === 'defense_expansion') {
     throw new Error('Use the mapped standalone-game checks; a full-suite alias is not defined.');
   }
   plan.needsInstall = true;

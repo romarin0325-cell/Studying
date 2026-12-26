@@ -61,6 +61,15 @@ jobs:
             defense_public/test-results/public-web/*.png
             defense_public/test-results/public-web/*.json
           retention-days: 7
+      - name: Preserve public shooter phone captures
+        if: always() && hashFiles('shooter_public/test-results/*.png') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: shooter-public-screens
+          path: |
+            shooter_public/test-results/*.png
+            shooter_public/test-results/*.json
+          retention-days: 7
       - name: Preserve Card Astra 6.3 phone captures
         if: always() && hashFiles('card-astra6.3/test-results/screens/*.png') != ''
         uses: actions/upload-artifact@v4
