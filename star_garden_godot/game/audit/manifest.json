@@ -46,7 +46,7 @@
     "res://art/cast/underdog.png": "3dbe8276c48d34d6d8c5a11c3952082ac3f274306e7b0151a2b440004881b117",
     "res://art/cast/venom.png": "1874c815ceba1eab42abb61c92cdb92eb78686adf73827045c8e612005e34319",
     "res://art/cast/zeke.png": "0bf9ea60600851e4b78fddb097c15ea9b0b8bf71b29689502cac2f40c48c8ea9",
-    "res://art/catalog/album.png": "fd61c24a6f3ee13fab08564ca10ac759f2bfbfd924bca9caa9427c882eb4af68",
+    "res://art/catalog/album.png": "53af35ea6de8bfda9adac1d863b6f11b53edef6bdc06c571a4710d3016386e4a",
     "res://art/catalog/faces.png": "ca78df5c64e48d98cbf4a6cf8e448acde9c657edd9d8a691cde3acd6248795d8",
     "res://art/catalog/figures.png": "92c6211f1cddeced03b9dac5c3e955b32fe39ae807d10291316a30a059294818",
     "res://art/catalog/lids.png": "a43146995d7648ebb4e054342d8902056a1d197368513dd030fec832272d8c43",
@@ -161,7 +161,7 @@
     "res://art/memory/jasmine.png": "b7bd284bcc48c6d1b7daece5718ae641fbb733ad20b379367c087bd13165aa53",
     "res://art/memory/joker.png": "107c4bc2794c537e4c253980ac2b4e8cb701deec62beadd7fd21987e52872c9e",
     "res://art/memory/lightning_sage.png": "69dc693000761432e4c8c3456bb250ca8b8c884da3b61bcb332d12d6ccd1b774",
-    "res://art/memory/luna.png": "99c866053035dd28a6f6c58583339d1326866c9afaaec54f128e367d1a7257d7",
+    "res://art/memory/luna.png": "46a09b4b6d72c93d3c719e2bdf9f1f7deb3aad3c01329fb47787d0685e3e2fed",
     "res://art/memory/miracle_larva.png": "674d4cdd255c808ebd16e2b7a8710da4ff2b5f9d66df44e7a847b2b493bd6f54",
     "res://art/memory/mushroom_king.png": "9e2dbff950c2a5a0b7083c6897d5a95166244b94e627a16073c0e115a245e5f4",
     "res://art/memory/night_rabbit.png": "0c3a99496ab2710181dd2f21941be4b2c80ced155b9594f3f62a39eb1518ec1b",
@@ -1776,7 +1776,7 @@
         1,
         1
       ],
-      "sha256": "99c866053035dd28a6f6c58583339d1326866c9afaaec54f128e367d1a7257d7",
+      "sha256": "46a09b4b6d72c93d3c719e2bdf9f1f7deb3aad3c01329fb47787d0685e3e2fed",
       "size": [
         1024,
         1536
@@ -4023,7 +4023,7 @@
     "regions": {
       "entries": 7,
       "file": "res://content/regions.json",
-      "sha256": "eaec8c74be7507af69b44983f46eadc4f59a5a133d6351268f62c554dce7d56b"
+      "sha256": "146d0e8990d3fafdd2cdff23083328ffd2500524b881ae7b2608550a057cc16d"
     },
     "relics": {
       "entries": 30,
