@@ -1928,7 +1928,7 @@ export const ASSET_PATHS = {
   "unit-zeke": "./assets/cast-v2/zeke-shoulder.webp",
   "unit-rumi": "./assets/cast-v2/rumi.webp",
   "unit-luna": "./assets/cast-selected-20261108/luna.webp",
-  "unit-cinderella": "./assets/cast-v2/cinderella.webp",
+  "unit-cinderella": "./assets/cast-v2/cinderella-hair-tip-20261225.webp",
   "unit-snow_rabbit": "./assets/cast-v2/snow_rabbit.webp",
   "unit-avalanche_maid": "./assets/cast-v2/avalanche_maid.webp",
   "unit-night_rabbit": "./assets/cast-v2/night_rabbit.webp",

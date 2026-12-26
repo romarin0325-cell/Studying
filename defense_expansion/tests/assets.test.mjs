@@ -39,6 +39,7 @@ test('installed cast v2 and expansion keep reviewed masters separate from optica
   ]);
   const newProfiles=new Map(turns.map(e=>[e.id,e]));
   const conservation=JSON.parse(await fs.readFile(path.join(root,'defense/docs/art/cherry-A-corrected-installed-20261204.json'),'utf8'));
+  const hairTip=JSON.parse(await fs.readFile(path.join(root,'defense/docs/art/cinderella-hair-tip-20261225.json'),'utf8'));
   const art=new Map([...HEROES.map(h=>[h.id,h.art]),...Object.entries(TRANSFORM_ART)]);
   assert.equal(
     art.size,
@@ -51,7 +52,8 @@ test('installed cast v2 and expansion keep reviewed masters separate from optica
     assert.equal(installed.portrait.x,Math.round(frame.ellipse[0]));assert.equal(installed.portrait.y,Math.round(frame.ellipse[1]));
     const replacement=newProfiles.get(entry.id);
     const repair=entry.id===conservation.character?conservation.installation.find(i=>i.game==='defense_expansion'):null;
-    assert.equal(ASSET_PATHS[installed.atlas],repair?repair.newMaster.replace(/^defense_expansion\//,''):replacement?.source||'./'+entry.sourceWebp.file.replace(/^defense(?:_expansion)?\//,''));
+    const tip=entry.id===hairTip.character?hairTip.installation.find(i=>i.game==='defense_expansion'):null;
+    assert.equal(ASSET_PATHS[installed.atlas],(repair||tip)?(repair||tip).newMaster.replace(/^defense_expansion\//,''):replacement?.source||'./'+entry.sourceWebp.file.replace(/^defense(?:_expansion)?\//,''));
     if(repair){
       const previousRepair=JSON.parse(await fs.readFile(path.join(root,'defense/docs/art/cherry-seam-repair-20261202.json'),'utf8'));
       assert.equal(previousRepair.beforeSha256,entry.sourcePng.sha256);
@@ -61,6 +63,20 @@ test('installed cast v2 and expansion keep reviewed masters separate from optica
       assert.equal(conservation.sourceSha256,conservation.afterSha256);
       assert.equal(createHash('sha256').update(await fs.readFile(path.join(root,conservation.source))).digest('hex'),conservation.sourceSha256);
       for(const [file,expected] of [[repair.newPng,conservation.afterSha256],[repair.newMaster,conservation.afterWebpSha256]])assert.equal(createHash('sha256').update(await fs.readFile(path.join(root,file))).digest('hex'),expected);
+    }
+    if(tip){
+      assert.deepEqual([hairTip.beforeSha256,hairTip.beforeWebpSha256],[entry.sourcePng.sha256,entry.sourceWebp.sha256],'the repair starts from the installed master');
+      for(const [file,expected] of [[tip.previousPng,hairTip.beforeSha256],[tip.previousMaster,hairTip.beforeWebpSha256],[tip.newPng,hairTip.afterSha256],[tip.newMaster,hairTip.afterWebpSha256]])assert.equal(createHash('sha256').update(await fs.readFile(path.join(root,file))).digest('hex'),expected,file);
+      const pixels=file=>sharp(path.join(root,file)).ensureAlpha().raw().toBuffer();
+      for(const [before,after] of [[tip.previousPng,tip.newPng],[tip.previousMaster,tip.newMaster]]){
+        const [a,b]=await Promise.all([pixels(before),pixels(after)]),changed=hairTip.changedRegions.map(()=>0);let outside=0;
+        for(let i=0;i<a.length;i+=4)if(a.readUInt32LE(i)!==b.readUInt32LE(i)){
+          const x=i/4%1024,y=i/4/1024|0,k=hairTip.changedRegions.findIndex(({box:[l,t,w,h]})=>x>=l&&x<l+w&&y>=t&&y<t+h);
+          if(k<0)outside++;else changed[k]++;
+        }
+        assert.equal(outside,0,'only the two hair ends may change');
+        assert.deepEqual(changed,hairTip.changedRegions.map(r=>r.changedPixels));
+      }
     }
     if(replacement){
       assert.equal(replacement.before.png,entry.sourcePng.sha256,'regional edit starts from the last installed master');

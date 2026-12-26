@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-25",
+  "baseCommit": "53a7d141",
+  "branch": "claude/cinderella-hair-tip",
+  "character": "cinderella",
+  "runtimeKey": "unit-cinderella",
+  "verdict": "repaired; waiting for the owner's look",
+  "defect": "The front view's right hair end was cut vertically at atlas x=430 and the back view's left hair end at x=583, because the two views touched on the generated sheet.",
+  "generationSheet": {
+    "sha256": "67219bf86782135c35d219055391b96282a26095e569e053657c82fa03884d59",
+    "note": "recorded in sol-cast-v2/manifest.json; the sheet itself is not in Git, so it could not be re-cropped"
+  },
+  "method": "defense/docs/art/cinderella-hair-tip-20261225.py",
+  "beforeSha256": "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2",
+  "beforeWebpSha256": "f138c02f97feb8adbfafd3b79b38eed978393bde418ed94df97283df2069bd2a",
+  "afterSha256": "7e161d308a48b42e533ae99f7fd9255c628a1b09435347f57a6ad69bbf730ad8",
+  "afterWebpSha256": "2a7238158b2b7c4bec5cbc3e4823506b170619d72e51d961c2bbe49d6a08ddbe",
+  "changedRegions": [
+    {
+      "direction": "down",
+      "box": [
+        426,
+        274,
+        15,
+        63
+      ],
+      "changedPixels": 520,
+      "source": "the front's own curl, returned from the back view's cell"
+    },
+    {
+      "direction": "up",
+      "box": [
+        577,
+        272,
+        22,
+        70
+      ],
+      "changedPixels": 795,
+      "source": "the back's own right curl, mirrored and fitted to the visible left curl"
+    }
+  ],
+  "rgbaChangesOutsideRegions": 0,
+  "installation": [
+    {
+      "game": "defense",
+      "newMaster": "defense/./assets/cast-v2/cinderella-hair-tip-20261225.webp",
+      "newPng": "defense/assets/cast-v2/cinderella-hair-tip-20261225.png",
+      "previousMaster": "defense/./assets/cast-v2/cinderella.webp",
+      "previousPng": "defense/assets/cast-v2/cinderella.png"
+    },
+    {
+      "game": "defense_public",
+      "newMaster": "defense_public/./assets/cast-v2/cinderella-hair-tip-20261225.webp",
+      "newPng": "defense_public/assets/cast-v2/cinderella-hair-tip-20261225.png",
+      "previousMaster": "defense_public/./assets/cast-v2/cinderella.webp",
+      "previousPng": "defense_public/assets/cast-v2/cinderella.png"
+    },
+    {
+      "game": "defense_expansion",
+      "newMaster": "defense_expansion/./assets/cast-v2/cinderella-hair-tip-20261225.webp",
+      "newPng": "defense_expansion/assets/cast-v2/cinderella-hair-tip-20261225.png",
+      "previousMaster": "defense_expansion/./assets/cast-v2/cinderella.webp",
+      "previousPng": "defense_expansion/assets/cast-v2/cinderella.png"
+    }
+  ]
+}
