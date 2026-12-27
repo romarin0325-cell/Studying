@@ -176,7 +176,9 @@ func tab(ui,dir):
 
 func reveal(ui,i):
 	if i<0 or not ui.areas[i][2] or ui.maxscroll<=0:return
-	var r=ui.areas[i][3]
+	reveal_rect(ui,ui.areas[i][3])
+
+func reveal_rect(ui,r):
 	var top=ui.clip_y0+7
 	var bottom=ui.clip_y1-7
 	var delta=minf(r.position.y-top,0.) if r.position.y<top else maxf(r.end.y-bottom,0.)
@@ -186,7 +188,26 @@ func scroll_page(ui,dir):
 	ui.scroll=clampf(ui.scroll+dir*maxf(72.,(ui.clip_y1-ui.clip_y0)*.72),0.,ui.maxscroll)
 	ui.focus=""
 
+# Include destinations outside the scroll mask before the fixed footer.
+func route_step(ui,dir):
+	var mode="mode/"+str(ui.ar.MODES.find(ui.ar.prefs.mode))
+	var order=["back",mode]+ui.route_rows.keys()+["home"]
+	if not ui.focus:
+		ui.focus="route/"+str(ui.app.stage_id)
+		if not ui.route_rows.has(ui.focus):ui.focus=order[2]
+	elif ui.focus.begins_with("mode/") and dir.x:
+		var n=int(ui.focus.get_slice("/",1))+int(dir.x)
+		ui.focus="mode/"+str(clampi(n,0,ui.ar.MODES.size()-1))
+	elif dir.y:
+		var i=1 if ui.focus.begins_with("mode/") else order.find(ui.focus)
+		ui.focus=order[clampi(i+int(dir.y),0,order.size()-1)]
+	if ui.focus.begins_with("mode/"):ui.scroll=0.
+	elif ui.route_rows.has(ui.focus):reveal_rect(ui,ui.route_rows[ui.focus])
+
 func navigate(ui,dir):
+	if ui.page=="routes" and ui.route_rows:
+		route_step(ui,dir)
+		return
 	var cursor=index(ui,ui.focus)
 	if cursor<0:land(ui);return
 	var row=ui.areas[cursor]

@@ -14,7 +14,7 @@ func brush_meter(g,x,y,compact=false):
 	var hit=maxf(0.,1.-(now-graze_stamp)*2.7) if g.graze and ar.prefs.effects else 0.
 	var z=.84 if compact else 1.
 	var ink=BLUE.lerp(MINT,hit)
-	txt("GRAZE   %d"%g.graze,x,y,13 if compact else 15,ink,750,112,L,compact)
+	txt("스침   %d"%g.graze,x,y,13 if compact else 15,ink,750,112,L,compact)
 	if hit>0:
 		var pt=Vector2(x+z*95,y-4*(1.-hit))
 		glint(pt,(12*hit+3)*z,alpha(MINT,hit))
@@ -56,6 +56,15 @@ func shot_label(g,x,y,w,compact=false):
 	var meter=g.traitMeter(g)
 	txt("P%d"%g.power,x,y,23,GOLD,900,45,L,true)
 	var sw=minf(29,(w-54.)/5.)
+	# The orange counterattack can pass directly under the five power segments.
+	if compact and g.kit==2 and ar.prefs.effects:
+		for ring in g.fx.rings:
+			if ring.style!="counter":continue
+			var p=Vector2(x+42,y-6)
+			var edge=sw*5.
+			var shade=alpha(DEEP,.86*smoothstep(0.,.12,ring.life))
+			poly([p+Vector2(2,-2),p+Vector2(edge+3,-2),p+Vector2(edge-2,13),p+Vector2(-3,13)],shade)
+			break
 	for i in 5:
 		var a=Vector2(x+42+i*sw,y-6)
 		var color=c if g.power>i else Color("384663")
@@ -101,7 +110,7 @@ func boss_hud(g):
 	fill(Rect2(left,a+33,hp_ratio*w,7),ROSE)
 	txt("페이즈 %d    %s"%[idx+1,spell.name],left,a+54,14,MILK,700,w*.65)
 	if b.get("spellFailed") or t<=0:
-		txt("퍼펙트 종료",left+w*.63,a+54,12,SMOKE,600,w*.37,R)
+		txt("퍼펙트 실패",left+w*.63,a+54,12,SMOKE,600,w*.37,R)
 	else:
 		txt("퍼펙트  +"+number(g.spellBonus(g.stageIndex,t)),left+w*.63,a+54,13,GOLD,700,w*.37,R)
 	if not wide and g.challenge:roundkey("run_items",Vector2(right-19,a+83),"relic",17)
@@ -113,8 +122,8 @@ func rehearsal(g):
 	var mid=field.get_center().x
 	var step=g.drill
 	var c=[MINT,GOLD,LILAC,MINT][step]
-	var headline=["표시된 원 안으로 이동하세요","탄막의 빈틈을 통과하세요","봄으로 탄을 지워 보세요","기본 훈련 완료"][step]
-	var detail=["화면을 끌거나 방향키로 움직여요.","옷과 날개는 안전해요. 중앙의 점만 지키세요.","이동 중에도 BLOOM 버튼이나 Space를 누를 수 있어요.","자유롭게 연습하고 준비되면 연습을 종료하세요."][step]
+	var headline=["빛나는 원 안으로 이동하세요","적탄 사이를 빠져나가세요","필살기를 사용해 보세요","조작 연습 완료!"][step]
+	var detail=["화면을 드래그해 움직여요." if OS.has_feature("mobile") else "방향키·WASD·드래그로 움직여요.","가운데 빨간 코어에 닿지 않으면 피격되지 않아요.","오른쪽 아래 필살기 버튼을 누르세요." if OS.has_feature("mobile") else "Space 키나 필살기 버튼을 누르세요.","더 연습하거나 준비되면 연습을 종료하세요."][step]
 	if wide:
 		stars_side(g)
 		var edge=left*.12
@@ -127,11 +136,11 @@ func rehearsal(g):
 			disk(Vector2(edge+15,y),15,MINT if i<step else INK,c if i==step else LINE)
 			if i<step:symbol("check",Vector2(edge+15,y),10,INK)
 			else:txt(str(i+1),edge,y,16,c if i==step else BLUE,800,30,C)
-			txt(["이동","회피","봄 사용"][i],edge+53,y,18,MILK if i==step else BLUE,700,side-55)
+			txt(["이동","회피","필살기"][i],edge+53,y,18,MILK if i==step else BLUE,700,side-55)
 		rule(edge,418,side,LINE)
 		txt("피격    %d"%g.stats.deaths,edge,463,18,ROSE,700)
 		txt("스침    %d"%g.graze,edge,506,18,MINT,700)
-		body("방향키 또는 WASD로 이동해요. Shift를 누르면 더 천천히 움직일 수 있어요.",edge,594,side,16,BLUE,500)
+		body("WASD · 방향키로 이동, Shift를 누르면 정밀 이동해요.",edge,594,side,16,BLUE,500)
 		roundkey("pause",Vector2(W-edge-21,48),"pause",20)
 		roundkey("sound",Vector2(W-edge-73,48),"sound" if ar.prefs.sound else "mute",20)
 		var x=field.end.x+edge
@@ -258,7 +267,7 @@ func hud():
 		fill(Rect2(cx,cy+43,w,3),LINE)
 		fill(Rect2(cx,cy+43,w*clampf(g.comboTime/g.comboDuration,0,1),3),GOLD)
 	if g.phase=="wave" and g.scriptClock>=g.stage.duration and g.enemies.any(func(e):return e.get("elite") or e.get("miniboss")):
-		txt("남은 엘리트를 처치하세요",left,top+94,14,LEMON,700,field.size.x,C,true)
+		txt("남은 엘리트를 격파하세요",left,top+94,14,LEMON,700,field.size.x,C,true)
 	if boss and g.boss.card>=0:
 		var x1=marker_x(g)
 		var c=Color(g.stage.color)
@@ -291,7 +300,7 @@ func bloom_button(g,at,r):
 	var crest=active_seal()
 	var impulse=1.0+(.025*sin(now*3.1) if enabled and ar.prefs.effects else 0.)
 	picture(crest,at-Vector2(0,8),r*.91*impulse,c.lerp(MILK,.14 if enabled else .0))
-	txt("A  /  X" if app.pad.active else "SPACE" if wide else "BLOOM",at.x-r,at.y+19,12,c,800,r*2,C)
+	txt("A  /  X" if app.pad.active else "SPACE" if wide else "필살기",at.x-r,at.y+19,12,c,800,r*2,C)
 	var b=at+Vector2(r*.72,r*.73)
 	disk(b,14,GOLD,INK,1.6)
 	txt(str(int(g.bombs)),b.x-12,b.y,17,INK,900,24,C)
@@ -378,14 +387,14 @@ func kinetic_portrait(b,y,s,t,a,u,off):
 	var x=q+(210+26*(1.-u)+34*exit_shift)*z
 	var span=225*z
 	var base_y=y-.32*lean
-	var head=("B L O O M" if own else b.top)
+	var head=("필살기" if own else b.top)
 	for side in [-1,1]:
 		var corner=Vector2(x+span*.5+side*78*z,base_y-32*z)
 		if own:
 			picture(active_seal(),corner,18*z,alpha(accent,a))
 		else:gem(corner,3*z,4*z,alpha(accent,a))
 		bar(corner+Vector2(side*(11 if own else 5),0),corner+Vector2(side*21,0),alpha(accent,.68*a))
-	txt(head,x,base_y-32*z,13*z,alpha(rim,a),-700,span,C)
+	txt(head,x,base_y-32*z,13*z,alpha(rim,a),800 if own else -700,span,C)
 	txt(b.title,x,base_y-2*z,30*z,alpha(MILK,a),900,span,C)
 	txt(b.copy,x,base_y+31*z,(16 if own else 14)*z,alpha(rim if own else BLUE.lerp(MILK,.58),a),700 if own else 600,span,C)
 	for j in [-1,1]:
@@ -420,7 +429,7 @@ func warning_banner(b,y,s,t,a,u,off):
 			var tip=mid+Vector2(side*(w*.5-(26.+j*10.)*z),0)
 			path([tip+Vector2(side*8*z,-12*z),tip,tip+Vector2(side*8*z,12*z)],alpha(pat,a*amount),2.7*z)
 	var sx=x+(1.-u)*27*z
-	txt("W A R N I N G" if alert else "G U A R D I A N",sx,y-31*z,15*z,alpha(pat.lerp(MILK,.52),a),-800,w,C)
+	txt("W A R N I N G" if alert else "S E N T I N E L",sx,y-31*z,15*z,alpha(pat.lerp(MILK,.52),a),-800,w,C)
 	txt(b.title,x+off*37,y+.5*z,28*z,alpha(MILK,a),900,w,C)
 	txt(b.copy,x+51*z,y+32*z,15*z,alpha(Color("ffe2d1"),a),500,w-102*z,C)
 
@@ -466,6 +475,20 @@ func title_banner(b,y,s,t,a,u,off):
 	txt(b.title,center_x,y+((0 if has_line else 11)+14*(1.-u)-11*off)*z,33*z,alpha(MILK,a),900,sw,C)
 	if has_line:txt(b.copy,center_x,y+(38+18*(1.-u))*z,16*z,alpha(Color("e0ecff"),a),600,sw,C)
 
+func phase_clear(b,y,t):
+	var k=1.-pow(1.-clampf(t*10.,0.,1.),3.)
+	var scale2=zoom*field.size.x/450.*(1.+.7*(1.-k))
+	var base=Vector2(field.get_center().x,y-16.*(1.-pow(1.-t,3.)))
+	var a=minf(1.,minf(t*14.,(1.-t)*3.))
+	draw_set_transform_matrix(Transform2D(Vector2(scale2,0.),Vector2(-.14*scale2,scale2),safe.position+base*zoom))
+	var rows=[[b.top,0.,22 if b.title else 28,MILK]]
+	if b.title:rows+=[[b.title,44.,44,Color("ffdc3d")],[b.copy,74.,24,MILK]]
+	for r in rows:
+		draw_string_outline(face(900),Vector2(-225.,r[1]),r[0],C,450.,r[2],int(r[2]*.28),alpha(Color("17307f"),a))
+	for r in rows:
+		draw_string(face(900),Vector2(-225.,r[1]),r[0],C,450.,r[2],alpha(r[3],a))
+	canvas()
+
 func direct():
 	while cues and now-cues[0][2]>1.5:cues.pop_front()
 	for i in mini(3,cues.size()):
@@ -483,5 +506,6 @@ func direct():
 	var y=field.position.y+field.size.y*b.get("rail",.428)
 	if b.style in ["bloom","spell"]:
 		kinetic_portrait(b,y,s,t,opacity,u,off)
+	elif b.style=="phase_clear":phase_clear(b,y,t)
 	elif b.style=="enemy":warning_banner(b,y,s,t,opacity,u,off)
 	else:title_banner(b,y,s,t,opacity,u,off)

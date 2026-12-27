@@ -70,7 +70,7 @@ func action(code):
 		"leave":confirm("출격을 끝낼까요?","진행 중인 전투는 저장되지 않아요.","출격 종료","home")
 		"restart":
 			if ui.page=="pause":
-				confirm("처음부터 다시 할까요?","이번 출격과 도중에 얻은 유물은 사라져요."+(" 랜덤 만남도 다시 사용합니다." if random_pick else ""),"다시 출격","replay")
+				confirm("처음부터 다시 할까요?",("지금까지의 진행과 도중에 얻은 유물은 사라져요." if game.challenge else "지금까지의 진행은 사라져요.")+(" 랜덤 횟수도 1회 더 써요." if random_pick else ""),"다시 출격","replay")
 			else:restart()
 		"replay":restart()
 		"full":fullscreen()
@@ -147,7 +147,7 @@ func action(code):
 		"new_record":
 			if archive.locked:
 				ui.backup=archive.normalize({})
-				confirm("새로 시작할까요?","기존 파일은 별도로 보관합니다. 새 기록에는 진행도, 재화, 의상과 학습 내역이 없습니다.","새로 시작","recover","복원할 수 있는 백업이 있다면 취소하고 백업 복원을 먼저 이용하세요.")
+				confirm("새로 시작할까요?","모든 기록이 처음 상태로 돌아가요. 기존 파일은 따로 보관해요.","새로 시작","recover","백업이 있다면 취소하고 백업 복원을 먼저 해 보세요.")
 		"recover":
 			if archive.restore(ui.backup):
 				hero=int(archive.prefs.hero)
@@ -156,8 +156,8 @@ func action(code):
 				ui.backup={}
 				sound.sync(archive.prefs)
 				go_home()
-				toast("새 기록을 만들었습니다." if ui.proposal.get("btn")=="새로 시작" else "백업을 복원했습니다.")
-			else:toast("복원하지 못했습니다.")
+				toast("새 기록으로 시작했어요." if ui.proposal.get("btn")=="새로 시작" else "백업을 복원했어요.")
+			else:toast("복원하지 못했어요.")
 		"relics","relic_tab","inspect","equip","draw","shop","buy","purchase","reset","redeem","wardrobe","outfit_hero","outfit","wear","tier","choose","preview","pay","get_skin":exchange(cmd,value,n)
 		_:study(cmd,value,n)
 
@@ -185,7 +185,7 @@ func restart():
 func launch():
 	if random_pick:
 		if archive.remaining()<=0:
-			toast("오늘의 만남을 모두 썼어요. 리셋권을 사용할 수 있어요.")
+			toast("오늘 랜덤 횟수를 모두 썼어요.")
 			return
 		var n=archive.draw_random()
 		if n<0:return
@@ -275,21 +275,21 @@ func exchange(cmd,id,n):
 				toast("꿈의결정이 부족해요.")
 				return
 			var label="유물 뽑기권" if id=="artifact" else "랜덤 리셋권"
-			confirm(label+" 교환","꿈의결정 %d개로 %s 한 장을 교환합니다."%[archive.COST[id],label],"교환하기","purchase/"+id,"보유한 꿈의결정  %d개"%p.dreamShards,art.get_tex("shopItems",1 if id=="artifact" else 2))
+			confirm(label+" 교환","꿈의결정 %d개로 %s 1장을 교환할까요?"%[archive.COST[id],label],"교환하기","purchase/"+id,"보유한 꿈의결정  %d개"%p.dreamShards,art.get_tex("shopItems",1 if id=="artifact" else 2))
 		"purchase":
 			if ui.page!="confirm":return
 			var ok=archive.buy(id)
 			pop()
 			toast("교환을 마쳤어요." if ok else "교환하지 못했어요.")
 		"reset":
-			if archive.remaining()>0:toast("남은 만남이 0회일 때 사용할 수 있어요.")
+			if archive.remaining()>0:toast("아직 오늘 랜덤 횟수가 남아 있어요.")
 			elif p.randomResetTickets<=0:toast("상점에서 랜덤 리셋권을 교환할 수 있어요.")
-			else:confirm("랜덤 만남 회복","리셋권 1장을 써서 오늘의 만남 3회를 다시 채울까요?","사용하기","redeem","",art.get_tex("shopItems",2))
+			else:confirm("랜덤 횟수 리셋","리셋권 1장을 사용해 오늘 랜덤 횟수 3회를 채울까요?","사용하기","redeem","",art.get_tex("shopItems",2))
 		"redeem":
 			if ui.page!="confirm":return
 			var ok=archive.use_reset()
 			pop()
-			if ok:toast("오늘의 만남을 다시 채웠어요.")
+			if ok:toast("오늘 랜덤 횟수 3회를 채웠어요.")
 		"outfit_hero":wardrobe_for(archive.HEROES[n])
 		"outfit":
 			ui.chosen_costume=id
@@ -334,7 +334,7 @@ func exchange(cmd,id,n):
 				goto_page("reveal")
 			else:
 				pop()
-				toast("의상을 얻지 못했습니다.")
+				toast("의상을 얻지 못했어요.")
 
 func wardrobe_for(n,id=null):
 	ui.selected=n
@@ -405,7 +405,7 @@ func study(cmd,id,n):
 			ui.tutor_text=""
 			ui.tutor_status=""
 		"old_record":
-			if n>=0 and n<learning.mistakes.size():confirm("이전 오답 기록","선택지나 문제 내용이 없어 다시 풀 수 없어요. 이 기록만 지울까요?","지우기","delete_legacy/"+str(n))
+			if n>=0 and n<learning.mistakes.size():confirm("예전 오답 기록","문제 내용이 남아 있지 않아 다시 풀 수 없어요. 이 기록을 지울까요?","지우기","delete_legacy/"+str(n))
 		"delete_legacy":
 			if ui.page=="confirm" and n>=0 and n<learning.mistakes.size() and not archive.valid_mistake(learning.mistakes[n]):
 				learning.mistakes.remove_at(n)
@@ -423,7 +423,7 @@ func study(cmd,id,n):
 		"tutor_settings":push(cmd)
 		"model","remember_key","forget":tutor.option(cmd,n)
 		"ask_tutor":
-			if tutor.online:confirm("온라인 해설","현재 문항과 선택한 답을 지정한 모델에 보냅니다. 외부 서비스에서 이용료가 발생할 수 있습니다.","요청하기","send_explanation")
+			if tutor.online:confirm("온라인 해설","이 문제와 고른 답을 외부 AI에 보내 해설을 받을까요? 이용료가 나올 수 있어요.","요청하기","send_explanation")
 		"send_explanation":
 			if not tutor.online or ui.page!="confirm":return
 			pop()
@@ -454,7 +454,7 @@ func open_entry(purpose):
 	if purpose=="notice":body=notices()
 	if purpose=="backup":
 		if archive.locked:
-			toast("기존 저장 파일은 그대로 보관 중입니다.")
+			toast("기존 저장 파일은 그대로 보관하고 있어요.")
 			return
 		body=JSON.stringify(archive.raw,"  ")
 		var path=archive.directory+"/export-%d.json"%int(Time.get_unix_time_from_system()*1000)
@@ -496,14 +496,14 @@ func preview_backup(text):
 	var b=archive.read_backup(text)
 	if not b:
 		if overlay:
-			overlay.hint.text="읽을 수 없는 백업입니다. 형식과 버전을 확인해 주세요."
+			overlay.set_hint("백업을 읽을 수 없어요. 내용을 모두 붙여넣었는지 확인해 주세요.")
 			overlay.hint.add_theme_color_override("font_color",Color("ffbb9a"))
-		else:toast("읽을 수 없는 백업입니다.")
+		else:toast("백업을 읽을 수 없어요.")
 		return
 	close_entry()
 	ui.backup=b
 	var c=b.campaign
-	confirm("백업을 복원할까요?","유물 %d종   ·   의상 %d벌   ·   꿈의결정 %d개\n학습 기록 %d회   ·   오답 %d개"%[c.owned.size(),c.costumesOwned.size(),c.dreamShards,c.learning.total,c.learning.mistakes.size()],"복원하기","recover","현재 저장 파일은 별도로 보관하고 전체 진행 기록을 바꿉니다.")
+	confirm("백업을 복원할까요?","유물 %d종   ·   의상 %d벌   ·   꿈의결정 %d개\n학습 기록 %d회   ·   오답 %d개"%[c.owned.size(),c.costumesOwned.size(),c.dreamShards,c.learning.total,c.learning.mistakes.size()],"복원하기","recover","지금 기록이 모두 이 백업으로 바뀌어요. 기존 파일은 따로 보관해요.")
 
 func qa():
 	if automation:await load("res://dev/session.gd").new().run(self)

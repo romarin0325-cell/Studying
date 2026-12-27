@@ -165,8 +165,8 @@ func layout_in(safe:Rect2):
 
 func bomb_info():
 	var ids=game.artifacts if running and game else archive.active_relics()
-	if "holyflame" in ids:return ["홀리플레임","모든 적에게 기본 피해 20,000 · 무적 2초. 남은 봄과 파워를 모두 소모해요."]
-	if "sun" in ids:return ["코로나","황금의 태양이 모든 적에게 기본 피해 7,000을 줘요. 1초간 무적이에요."]
+	if "holyflame" in ids:return ["홀리플레임","남은 필살기와 화력을 모두 쏟아 모든 적에게 피해 20,000을 줘요. 발동 중에는 무적이에요."]
+	if "sun" in ids:return ["코로나","황금의 태양이 모든 적에게 피해 7,000을 줘요. 발동 중에는 무적이에요."]
 	var h=archive.data.HEROES[hero]
 	return [h.bomb,h.bombInfo]
 
@@ -184,7 +184,7 @@ func _process(dt):
 	if seen_error!=archive.error:
 		seen_error=archive.error
 		if seen_error and ui.page!="settings":
-			toast("저장 중단   ·   설정에서 기록을 확인해 주세요.")
+			toast("저장 오류   ·   설정에서 확인해 주세요.")
 			ui.msg_until=age+4.5
 	sky.set_instance_shader_parameter("time",age)
 	sky.set_instance_shader_parameter("shift",clamp(last_mouse.x/ui.W-.5,-.5,.5))
@@ -344,9 +344,13 @@ func select_hero(index):
 	set_sky()
 
 func goto_page(which):
+	var browsing=pad.active or ui.focus=="routes"
 	ui.page=which
 	ui.focus=""
 	pad.page(ui)
+	if which=="routes":
+		ui.route_rows.clear()
+		if browsing:ui.focus="route/"+str(stage_id)
 	ui.pressed=""
 	ui.p=archive.p
 	ui.areas.clear()
@@ -481,18 +485,21 @@ func on_event(e):
 		"warning":
 			sound.play_song(str(game.stageIndex)+"-boss")
 			ui.note("WARNING",game.stage.boss,game.stage.intro,2.63,"enemy")
-		"sentinel":ui.note("GUARDIAN",e.name,e.attack,1.64,"enemy")
+		"sentinel":ui.note("SENTINEL",e.name,e.attack,1.64,"enemy")
 		"spellDeclare":ui.note("PHASE    %02d   /   03"%(e.phase+1),e.name,e.declare,1.58,"spell")
 		"spellBreak":
-			ui.note("PERFECT" if e.bonus>0 else "PHASE BREAK","+"+ui.number(e.bonus) if e.bonus>0 else ("시간 종료" if e.timeout else "페이즈 격파"),"",1.12,"break")
+			if archive.prefs.effects:
+				ui.note("시간 초과" if e.timeout else "페이즈 격파","퍼펙트!" if e.bonus>0 else "","+"+ui.number(e.bonus) if e.bonus>0 else "",1.6,"phase_clear")
+			else:
+				ui.note("PERFECT" if e.bonus>0 else "PHASE BREAK","+"+ui.number(e.bonus) if e.bonus>0 else ("시간 초과" if e.timeout else "페이즈 격파"),"",1.12,"break")
 		"bossDefeated":ui.note("SKY LIBERATED","보스 격파",game.stage.outro,2.65,"break")
 		"roomClear":ui.note("STAGE   %02d"%(game.room+1),"스테이지 클리어","",1.85,"break")
-		"powerup":ui.cue("POWER    "+str(int(e.power)),ui.MINT)
+		"powerup":ui.cue("화력  %d단계"%int(e.power),ui.MINT)
 		"heal":ui.cue("생명 회복",ui.MINT)
 		"barrier":ui.cue("보호막",ui.BLUE)
-		"bomb":ui.note("B L O O M",bomb_info()[0],game.hero.name,1.06,"bloom")
+		"bomb":ui.note("필살기",bomb_info()[0],game.hero.name,1.06,"bloom")
 		"hurt":ui.cue("피격",ui.ROSE)
-		"bonusFailed":ui.cue("퍼펙트 종료",ui.ROSE)
+		"bonusFailed":ui.cue("퍼펙트 실패",ui.ROSE)
 		"revived":ui.note("SECOND WIND","다시 날아요","",1.34,"break")
 		"quiz","defeat","victory":event_queue.append(e)
 

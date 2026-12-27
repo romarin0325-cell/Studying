@@ -53,7 +53,7 @@ func fragments(run):
 		var dir=Vector2.from_angle(mark[2])
 		var w=1.-pow(1.-t,3.)
 		var ray=dir.rotated(.41 if int(at.x)%2 else -.37)
-		var flare=clampf(1.-t*3.1,0.,1.)
+		var flare=clampf(1.-t*3.1,0.,1.)*.55
 		if flare>.01:
 			light(at,137*size,84*size,tint(metal,.74*flare))
 			light(at,172*size,11*size,tint(Color("fff0c8"),.76*flare))
@@ -108,23 +108,12 @@ func _draw():
 	var face=Vector2(-999,-999)
 	if g.boss:
 		var row=view.lib.marks.bosses[int(g.boss.image)]
-		face=view.xy(g.boss)+(Vector2(row.eyes[0],row.eyes[1])-Vector2(.5,.5))*row.size+Vector2(0,row.offsetY)
+		face=view.xy(g.boss)+(Vector2(row.eyes[0],row.eyes[1])-Vector2(.5,.5))*row.size+Vector2(row.get("offsetX",0.),row.offsetY)
 	set_instance_shader_parameter("face",face)
 	fragments(g)
 	launch_light(at,c)
 	if g.player.muzzle>.01:
 		light(at+Vector2(0,-28),84,47,tint(c,minf(.44,g.player.muzzle*2.4)))
-	for f in g.fx.blasts:
-		if f.age<0:continue
-		var q=f.age/f.life
-		var pos=view.xy(f)
-		var b=Color(f.color)
-		var size=f.size
-		var power=pow(1-q,2.3)
-		light(pos,size*2.08,size*1.82,tint(b,power*.38))
-		if size>54. and q<.72:
-			light(pos,size*(1.+q*2.),4+8*power,tint(b,power*.92))
-			light(pos,7+5*power,size*1.15,tint(b,power*.45))
 	for l in g.lasers:
 		if l.age>l.warn and not l.harmless:
 			var s=g.laserSegment(l)
