@@ -89,7 +89,7 @@ func run(host):
 			await fit(win,portion)
 		win.entry.text="{invalid"
 		await touch_control(win.apply)
-		expect(app.overlay and "읽을 수 없는" in win.hint.text and win.hint.is_visible_in_tree(),"bad JSON warning visible with keyboard")
+		expect(app.overlay and "백업을 읽을 수 없어요." in win.hint.text and win.hint.is_visible_in_tree(),"bad JSON warning visible with keyboard")
 		await shot("notch-restore")
 		if app.overlay:await touch_control(win.cancel)
 		expect(not app.overlay and ui.page=="settings","touch cancellation")

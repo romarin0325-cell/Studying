@@ -61,7 +61,7 @@ func cancel():
 
 func explain(q,cb):
 	if not ALLOW_EXTERNAL or not secret:
-		cb.call("연결할 수 없어 내장 해설을 사용합니다.","")
+		cb.call("연결할 수 없어 기본 해설을 보여 드려요.","")
 		return
 	cancel()
 	var context={"문제":q.prompt,"선택지":q.options,"정답":q.answer,"선택한 답":q.get("selectedAnswer"),"해설":q.get("explanation","")}
@@ -85,7 +85,7 @@ func explain(q,cb):
 func send_next():
 	if not ALLOW_EXTERNAL or not receiver:return
 	if not route:
-		receiver.call("요청 실패 · 내장 해설을 사용해요.","")
+		receiver.call("해설을 받지 못해 기본 해설을 보여 드려요.","")
 		receiver=null
 		return
 	var id=route.pop_front()
@@ -97,7 +97,7 @@ func done(status,code,_headers,bytes):
 	if not receiver or not ALLOW_EXTERNAL:return
 	if code in [401,403]:
 		option("forget",0)
-		receiver.call("키와 사용 권한을 확인하세요.","")
+		receiver.call("API 키와 사용 권한을 확인해 주세요.","")
 		receiver=null
 		return
 	if code in [404,429,500,502,503,504] or status==RESULT_TIMEOUT:
@@ -111,7 +111,7 @@ func done(status,code,_headers,bytes):
 	if body.strip_edges():
 		cache[target]=body
 		if cache.size()>20:cache.erase(cache.keys()[0])
-		receiver.call("해설을 받았습니다.",body)
+		receiver.call("해설을 받았어요.",body)
 		receiver=null
 	else:
 		if code!=200:route.clear()

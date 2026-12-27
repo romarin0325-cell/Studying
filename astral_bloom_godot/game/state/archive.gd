@@ -215,7 +215,7 @@ func load_file(folder):
 	var save=normalize(parse_record(FileAccess.get_file_as_string(path)))
 	if not save:
 		locked=true
-		error="저장본을 읽을 수 없어 보호 중입니다. 설정에서 백업을 복원해 주세요."
+		error="저장 파일을 읽지 못해 그대로 보관하고 있어요. 설정에서 백업을 복원해 주세요."
 		return
 	adopt(save)
 
@@ -244,7 +244,7 @@ func commit():
 					generation+=1
 					return true
 				if FileAccess.file_exists(path+".bak"):DirAccess.rename_absolute(path+".bak",path)
-	error="저장하지 못했습니다. 저장 폴더와 남은 공간을 확인해 주세요."
+	error="저장하지 못했어요. 기기에 남은 공간을 확인해 주세요."
 	if last_good:adopt(last_good.duplicate(true))
 	return false
 

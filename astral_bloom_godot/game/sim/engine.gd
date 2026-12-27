@@ -318,9 +318,9 @@ func addSpark(v_x = null, v_y = null, v_vx = null, v_vy = null, v_life = null, v
 	v_spark.w = v_w
 	self.fx.get("sparks").append(v_spark)
 
-func fxRing(v_x = null, v_y = null, v_color = null, v_radius = 40, v_life = 0.35, v_width = 4):
+func fxRing(v_x = null, v_y = null, v_color = null, v_radius = 40, v_life = 0.35, v_width = 4, v_style = ""):
 	if (self.fx.get("rings").size() < 60):
-		self.fx.get("rings").append({"x": v_x, "y": v_y, "color": v_color, "radius": v_radius, "life": v_life, "max": v_life, "width": v_width})
+		self.fx.get("rings").append({"x": v_x, "y": v_y, "color": v_color, "radius": v_radius, "life": v_life, "max": v_life, "width": v_width, "style": v_style})
 
 func fxBurst(v_x = null, v_y = null, v_color = null, v_radius = 30):
 	self.fxRing(v_x, v_y, v_color, v_radius, 0.3, 3)

@@ -40,11 +40,12 @@ func _draw():
 			spec=plates.get(style,plates.prism)
 			accent=Color(spec[1])
 			cool=Color(spec[2])
-		alpha=v.phase_light
+		alpha=v.phase_light*v.impact.card*.5
+		draw_rect(Rect2(-22,-22,494,H+44),Color(Color(v.impact.GROUND.get(style,"081026")),.66*v.impact.card))
 		var sheet=v.lights["spell-fx"][2] if spec[0]==4 else v.lights["spell-backdrops"][int(spec[0])]
 		var remap=spec[5]
 		var rot=t*float(spec[3])
-		var center=at.lerp(Vector2(225,H*.21),.53)
+		var center=at
 		sprite(sheet,center,spec[4],tint(accent,alpha*(.29 if spec[0]==4 else .45)),rot)
 		sprite(v.app.flare,center,Vector2(533,426),tint(cool,.19*alpha))
 		if remap=="time":

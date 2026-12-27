@@ -40,7 +40,7 @@ func astrolabe(at,r,col):
 
 func wallet(x,y):
 	if ar.error:
-		keycap("settings",Rect2(x,y-18,142,38),"기록 보호   ·   복원",0,14)
+		keycap("settings",Rect2(x,y-18,142,38),"저장 오류 · 복원하기",0,14)
 		return
 	for i in 2:
 		var c=Vector2(x+74*i,y)
@@ -77,10 +77,10 @@ func showcase(h,at,r):
 func home():
 	var h=d.HEROES[app.hero]
 	var randhero=app.random_pick
-	var title="새로운 만남" if randhero else h.title
+	var title="무작위 수호자" if randhero else h.title
 	var hero_name="랜덤" if randhero else h.name
-	var quote="수호자 %d명 중 누가 기다리고 있을까요?"%d.HEROES.size() if randhero else h.quote
-	var en="WISH" if randhero else h.en
+	var quote="오늘 밤, 어느 수호자가 찾아올까요?" if randhero else h.quote
+	var en="RANDOM" if randhero else h.en
 	var cast=ar.HEROES+[-1]
 	var m=38. if wide else 17.
 	var side=clampf(W*.43,465,544) if wide else W-2*m
@@ -144,21 +144,21 @@ func home():
 		glint(Vector2(W*.5,trait_y-10),6,GOLD)
 	# Passive and ultimate
 	var passive=h.get("trait")
-	var label="균등 추첨" if randhero else passive.name
-	var desc="히든 수호자 %d인을 포함해 모두 같은 확률로 만나요. 수호자가 공개될 때 1회 차감됩니다."%(d.HEROES.size()-ar.HEROES.size()) if randhero else passive.text
+	var label="무작위 출격" if randhero else passive.name
+	var desc="잠긴 수호자나 목록에 없는 특별한 수호자를 만날 수도 있어요." if randhero else passive.text
 	var ult=app.bomb_info()
 	txt(label,x,trait_y+8,18,tint,800,side*.6)
 	if randhero:
 		txt("오늘 %d / 3회"%ar.remaining(),x+side*.48,trait_y+8,14,GOLD,700,side*.52,R)
 	else:
-		var skill="BLOOM   "+ult[0]+"   〉"
+		var skill="필살기   "+ult[0]+"   〉"
 		var width=minf(side*.52-19,face(700).get_string_size(skill,L,-1,14).x+1)
 		picture(active_seal(),Vector2(x+side-width-16,trait_y+8),22,GOLD)
 		txt(skill,x+side-width,trait_y+8,14,GOLD,700,width,R)
 	body(desc,x,trait_y+25,side,15 if wide else 14,BLUE,500,21)
-	if wide:
+	if wide and not randhero:
 		rule(x,trait_y+82,side,LINE)
-		body(ult[1] if not randhero else "만남이 끝나면 공격 스타일을 선택하세요.",x,trait_y+94,side,14,BLUE,500,20)
+		body(ult[1],x,trait_y+94,side,14,BLUE,500,20)
 	if not randhero:target("ability",Rect2(x,trait_y-8,side,146 if wide else 68))
 	# Crew selector
 	txt("수호자",x,select_y-22,16,MILK,800)
@@ -196,11 +196,11 @@ func home():
 			disk(c,21,DEEP,alpha(GOLD,.46))
 			if j<p.equipped.size():picture(lib.relic(p.equipped[j]),c,39)
 			else:glint(c,6,SMOKE)
-		txt("최고 기록   "+number(ar.raw.best.get(ar.prefs.mode+"-"+str(app.stage_id),0)) if app.stage_id!=6 else "챌린지   21 STAGE",x+235,sy+19,14,GOLD,700,side-235,R)
+		txt("최고 기록   "+number(ar.raw.best.get(ar.prefs.mode+"-"+str(app.stage_id),0)) if app.stage_id!=6 else "일곱 하늘 · 21 STAGE",x+235,sy+19,14,GOLD,700,side-235,R)
 		target("relics",Rect2(x,sy-7,243,53))
 	if randhero:
-		keycap("reset",Rect2(x,weapon_y+5,side,56),"랜덤 횟수 리셋     ·     리셋권 %d장"%p.randomResetTickets,0,17)
-		txt("남은 만남이 0회일 때 사용할 수 있어요.",x,weapon_y+87,14,BLUE,500,side,C)
+		keycap("reset",Rect2(x,weapon_y+5,side,56),"횟수 충전 · 리셋권 %d장"%p.randomResetTickets,0,17)
+		txt("오늘 횟수를 모두 쓰면 리셋할 수 있어요.",x,weapon_y+87,14,BLUE,500,side,C)
 	else:
 		for i in 2:
 			var r=Rect2(x+i*(side*.5+4),weapon_y,side*.5-4,60 if not short else 52)

@@ -4,7 +4,8 @@ func run(host):
 	await flush(4)
 	await click("help","help")
 	await press(KEY_END)
-	expect(ui.scroll>0.,"keyboard scroll guide")
+	# The shorter guide may already fit the viewport.
+	expect(is_equal_approx(ui.scroll,ui.maxscroll),"End reaches the bottom of the guide")
 	await press(KEY_HOME)
 	expect(ui.scroll==0.,"keyboard guide top")
 	await shot("drill-00-help")

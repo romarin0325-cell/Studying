@@ -310,7 +310,7 @@ func _make_FLORA():
 		var _action240 = func():
 			return shoot(v_g, v_b.get("x"), v_b.get("y"), aimAt(v_g, v_b.get("x"), v_b.get("y")), 185, {"kind": "rice", "color": "#9df2c5"})
 		every(v_s, "vine", v_t, cadence(v_g, 1.2), _action240, 1.1)
-	return [{"name": "꽃잎의 윤무", "declare": "엇갈려도 함께 춤출 수 있어요.", "time": 40, "backdrop": "garden", "tick": _action226}, {"name": "봄의 미로", "declare": "발끝의 씨앗도 곧 꽃이 되어요.", "time": 42, "backdrop": "garden", "tick": _action231}, {"name": "만개", "declare": "이제 온 뜰이 한 송이예요.", "time": 45, "backdrop": "garden", "anchored": true, "start": _action235, "tick": _action236}]
+	return [{"name": "꽃잎의 윤무", "declare": "엇갈려도 함께 춤출 수 있어요.", "time": 40, "backdrop": "garden", "tick": _action226}, {"name": "봄의 미로", "declare": "발끝의 씨앗도 곧 꽃이 돼요.", "time": 42, "backdrop": "garden", "tick": _action231}, {"name": "만개", "declare": "이제 온 뜰이 한 송이예요.", "time": 45, "backdrop": "garden", "anchored": true, "start": _action235, "tick": _action236}]
 
 var SEA = _make_SEA()
 func _make_SEA():

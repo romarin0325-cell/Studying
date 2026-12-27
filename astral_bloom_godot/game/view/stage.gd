@@ -23,7 +23,6 @@ var flash_tween
 var focus_samples=[]
 var trail=[]
 var lights={}
-var shake_texture=FastNoiseLite.new()
 var camera
 var motes
 var font
@@ -39,6 +38,10 @@ var frozen=false
 @onready var dust=make_dust()
 var warm_light
 var preparing=false
+var pen:Node2D=self
+var impact=preload("res://view/impact_layer.gd").new()
+
+func _ready():add_child(impact)
 
 # Old SwiftShader cannot link the GLES3 light array or the particle
 # processing vertex shader. Preserve the depth layer and its time scale.
@@ -125,10 +128,6 @@ func start(a,run):
 	font=app.ui.face(800)
 	g=run
 	camera=app.lens
-	shake_texture.seed=1447
-	shake_texture.noise_type=FastNoiseLite.TYPE_SIMPLEX
-	shake_texture.frequency=1.
-	shake_texture.fractal_octaves=1
 	quality=app.archive.prefs.effects
 	H=g.height
 	tint=Color(g.hero.color)
@@ -141,6 +140,7 @@ func start(a,run):
 	hurt_flash=0.
 	clock=0.
 	last_hero=xy(g.player)
+	impact.start(g)
 	lamp.texture=app.flare
 	lamp.color=tint
 	lamp.enabled=quality and not limited_gl
@@ -171,6 +171,7 @@ func refresh():
 
 func event(e):
 	if not g:return
+	impact.event(e)
 	match e.type:
 		"hurt":hurt_flash=1.
 		"kill":$Aura.impact(e,g)
@@ -193,7 +194,9 @@ func paint(dt):
 	if background_idx!=g.stageIndex:refresh()
 	actor_tex=lib.flight_suit(g)
 	quality=app.archive.prefs.effects
-	clock+=dt
+	var flow=impact.step(dt)
+	clock+=flow
+	dust.speed_scale=flow/dt if dt>0. else 1.
 	var player=xy(g.player)
 	if player.distance_to(last_hero)>3.5:trail.push_front([player,clock])
 	while trail and clock-trail[-1][1]>.20:trail.pop_back()
@@ -202,13 +205,7 @@ func paint(dt):
 	hurt_flash=max(0,hurt_flash-dt*2.4)
 	bloom_flash=max(0,bloom_flash-dt*1.65)
 	intro=max(0,intro-dt*1.15)
-	var force=clampf(g.cam.shake/17.,0.,1.) if app.archive.prefs.shake else 0.
-	var displacement=Vector2.ZERO
-	if force>.001:
-		var tick=clock*14.
-		var wobble=Vector2(shake_texture.get_noise_2d(12,tick),shake_texture.get_noise_2d(86,tick))
-		displacement=wobble*Vector2(9.,8.)*force*force
-		displacement.y-=minf(3.,g.cam.kick*.35)
+	var displacement=impact.jolt() if app.archive.prefs.shake else Vector2.ZERO
 	camera.position=Vector2(225,H*.5)+displacement
 	camera.force_update_scroll()
 	lamp.position=player
@@ -220,9 +217,10 @@ func paint(dt):
 		warm_light.self_modulate=Color(tint,lamp.energy*.155)
 	var progress=clampf((g.time+0.1)/(g.stage.duration+3.),0.,1.)
 	backdrop.set_instance_shader_parameter("travel",progress)
-	$Passage.sail(dt,player)
+	$Passage.sail(flow,player)
 	backdrop.set_instance_shader_parameter("hero_x",(player.x-225)/225)
-	backdrop.set_instance_shader_parameter("tension",phase_light)
+	backdrop.set_instance_shader_parameter("tension",phase_light*(1.-impact.relief))
+	backdrop.set_instance_shader_parameter("relief",impact.relief)
 	backdrop.set_instance_shader_parameter("freeze",minf(1.,g.timeStop*3.))
 	backdrop.set_instance_shader_parameter("pulse",g.cam.flash if quality else 0.)
 	var optic=app.arena
@@ -244,6 +242,7 @@ func paint(dt):
 	$Bullets.paint(g)
 	$Sight.queue_redraw()
 	queue_redraw()
+	impact.repaint() # after this node, which hands it the bodies that were hit
 
 func xy(o):return Vector2(o.x,o.y)
 func fade(c,a):return Color(c,clampf(a,0,1))
@@ -252,10 +251,10 @@ func pic(tex,center,size,col=Color.WHITE,angle=0.):
 	var dim=Vector2.ONE*size if not size is Vector2 else size
 	if dim.x<=0 or dim.y<=0:return
 	if angle!=0.:
-		draw_set_transform(center,angle,Vector2.ONE)
-		draw_texture_rect(tex,Rect2(-dim*.5,dim),false,col)
-		draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
-	else:draw_texture_rect(tex,Rect2(center-dim*.5,dim),false,col)
+		pen.draw_set_transform(center,angle,Vector2.ONE)
+		pen.draw_texture_rect(tex,Rect2(-dim*.5,dim),false,col)
+		pen.draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
+	else:pen.draw_texture_rect(tex,Rect2(center-dim*.5,dim),false,col)
 func glow(at,r,c):
 	if quality or r>=48:pic(app.flare,at,2*r,c)
 func light(group,i,at,size,col=Color.WHITE,angle=0.):
@@ -263,21 +262,21 @@ func light(group,i,at,size,col=Color.WHITE,angle=0.):
 func ink(group,i,at,size,col=Color.WHITE,angle=0.):
 	pic(lib.get_tex(group,i),at,size,col,angle)
 func ring(at,r,c,w=1.5):
-	if r>0:draw_arc(at,r,0,TAU,clampi(int(r*.87),22,90),c,w,true)
+	if r>0:pen.draw_arc(at,r,0,TAU,clampi(int(r*.87),22,90),c,w,true)
 func star(at,r,c,a=0.):
 	var pts=PackedVector2Array()
 	for i in 8:pts.append(at+Vector2.from_angle(a+i*PI*.25)*r*(.31 if i%2 else 1.))
-	if r>0:draw_colored_polygon(pts,c)
+	if r>0:pen.draw_colored_polygon(pts,c)
 func ray(at,end,width,c,live=true):
 	if at.distance_squared_to(end)<.1:return
 	var w=max(.65,width)
-	if quality:draw_line(at,end,fade(c,c.a*.15),w*2.3,true)
-	draw_line(at,end,fade(c,c.a*.41),w*1.22,true)
-	draw_line(at,end,c,w*.80,true)
-	if live:draw_line(at,end,fade(WHITE,c.a*.95),w*.32,true)
+	if quality:pen.draw_line(at,end,fade(c,c.a*.15),w*2.3,true)
+	pen.draw_line(at,end,fade(c,c.a*.41),w*1.22,true)
+	pen.draw_line(at,end,c,w*.80,true)
+	if live:pen.draw_line(at,end,fade(WHITE,c.a*.95),w*.32,true)
 func _draw():
 	if not g:return
-	if g.boss:
+	if g.boss and not quality:
 		var pos=xy(g.boss)
 		light("spell-fx",0,pos,238+6*sin(clock*1.7),fade(zone_color,.65),-g.totalTime*.23)
 		glow(pos,125,fade(zone_color,.23))
@@ -285,8 +284,8 @@ func _draw():
 			var t=i*TAU/3.+g.totalTime*.49
 			draw_arc(pos,94,t,t+1.32,28,fade(GOLD,.55),1.5,true)
 			star(pos+Vector2.from_angle(t)*94,5.,WHITE,t)
-	if g.cam.flash>.001:
-		draw_rect(Rect2(-22,-22,494,H+44),fade(Color(g.cam.flashColor),g.cam.flash*(.28 if quality else .09)))
+	if g.cam.flash>.001 and not quality:
+		draw_rect(Rect2(-22,-22,494,H+44),fade(Color(g.cam.flashColor),g.cam.flash*.09))
 	for z in g.zones:
 		var c=PINK if z.kind=="haven" else VIOLET
 		glow(xy(z),z.r,fade(c,.3))
@@ -295,12 +294,9 @@ func _draw():
 	for ghost in g.fx.ghosts:
 		pic(actor_tex if ghost.image=="player" else lib.get_tex("bosses",g.stageIndex),xy(ghost),ghost.size,fade(tint,ghost.alpha*ghost.life/ghost.max))
 	for item in g.pickups:pickup(item)
-	for item in g.cancels:
-		var at=xy(item)
-		star(at,5.8,GOLD,clock*2.)
-	for z in g.hazards:hazard(z)
+	if not quality:
+		for item in g.cancels:star(xy(item),5.8,GOLD,clock*2.)
 	draw_traits()
-	aim_sights()
 	for shot in g.shots:missile(shot)
 	if g.ws.get("beam") and g.ws.beam.on>0:
 		var rod=g.ws.beam
@@ -313,24 +309,68 @@ func _draw():
 				draw_line(p1,p1+Vector2.UP*20,fade(WHITE,.78),1.7,true)
 	for enemy in g.enemies:
 		if enemy.hp>0 and enemy.age>=0:unit(enemy)
-	if g.boss and g.boss.card>=0:boss_meter(g.boss)
 	for f in g.effects:effect(f)
 	for beam in g.fx.beams:
-		var at=xy(beam)
-		var end=Vector2(beam.tx,beam.ty)
-		var c=fade(Color(beam.color),beam.life/beam.max)
-		if beam.kind=="bolt":
-			var prev=at
-			for i in range(1,8):
-				var mid=at.lerp(end,i/7.)+(Vector2.from_angle(beam.seed+i*2.7)*8 if i<7 else Vector2.ZERO)
-				ray(prev,mid,beam.width*.78,c);prev=mid
-		else:ray(at,end,beam.width,c)
+		chain_arc(beam)
 	bloom()
+	if not quality:blasts()
+	if quality:
+		for item in g.particles:
+			draw_circle(xy(item),item.r,fade(Color(item.color),item.life*1.3))
+		for item in g.fx.debris:star(xy(item),item.size,fade(Color(item.color),item.life*2),item.rot)
+
+# Shared brushes target this sheet only for its draw callback. Impacts and
+# full-screen flashes have already been drawn, bullets and the core follow.
+func foreground(sheet):
+	if not g:return
+	pen=sheet
+	if g.boss and g.boss.card>=0:boss_meter(g.boss)
+	for z in g.hazards:hazard(z)
+	for f in g.effects:
+		if f.type=="detonation":warning(xy(f),f.radius,f.age/f.get("wait",.75),RED)
+	aim_sights()
+	player()
+	for l in g.lasers:laser(l)
+	pen=self
+
+func chain_arc(beam):
+	var start=xy(beam)
+	var end=Vector2(beam.tx,beam.ty)
+	var span=start.distance_to(end)
+	if span<1.:return
+	var lead=beam.width<4.
+	var power=clampf(beam.life/beam.max,0.,1.)
+	var color=Color(beam.color).lerp(BLUE,.54)
+	var width=(2.7 if lead else maxf(8.4,beam.width*1.08))*(.72+.28*power)
+	var across=start.direction_to(end).orthogonal()
+	var segments=clampi(roundi(span/21.),4,20)
+	var points=PackedVector2Array([start])
+	for i in range(1,segments):
+		var noise=sin(beam.seed+i*2.38)+.43*cos(i*4.3+beam.seed)
+		points.append(start.lerp(end,float(i)/segments)+across*noise*minf(7.,span*.059))
+	points.append(end)
+	if quality:
+		impact.bolts.append([beam,points,width])
+		draw_polyline(points,fade(BLUE,power*.18),width*2.3,true)
+		if not lead:
+			glow(end,36.,fade(BLUE,.77*power))
+			star(end,15.*power,fade(WHITE,power),beam.seed)
+			for i in range(2,segments,4):
+				var branch=points[i]+across*signf(sin(beam.seed+i))*13.
+				ray(points[i],branch.lerp(points[i+1],.45),2.3,fade(BLUE,power*.75))
+	draw_polyline(points,fade(color,power*.79),width,true)
+	draw_polyline(points,fade(WHITE,power),width*(.56 if beam.width>8. else .44),true)
+
+func blasts():
 	for item in g.fx.rings:
+		if item.style=="counter":
+			ring(xy(item),item.radius,fade(GOLD,item.life/item.max),3.)
+			continue
+		if impact.counter_hit(item):continue
 		var f=item.life/item.max
 		ring(xy(item),item.radius*(1-f*f),fade(Color(item.color),f*.75),max(.8,item.width*f))
 	for blast in g.fx.blasts:
-		if blast.age<0:continue
+		if blast.age<0 or impact.counter_core(blast) and blast.size<100:continue
 		var f=blast.age/blast.life
 		var mid=xy(blast)
 		var size=blast.size*(1.45-pow(1.-f,5))
@@ -341,25 +381,20 @@ func _draw():
 		var at=xy(s)
 		var length=Vector2(s.vx,s.vy)*.038
 		draw_line(at,at+length,fade(Color(s.color),min(1.,s.life*6)),max(.7,s.w*.83),true)
-	if quality:
-		for item in g.particles:
-			draw_circle(xy(item),item.r,fade(Color(item.color),item.life*1.3))
-		for item in g.fx.debris:star(xy(item),item.size,fade(Color(item.color),item.life*2),item.rot)
-	player()
-	for l in g.lasers:laser(l)
 
 func boss_meter(b):
 	var at=xy(b)
 	var f=clampf(b.hp/maxf(1.,b.maxHp),0.,1.)
 	var edge=Vector2.UP.rotated(TAU*f)
-	ring(at,86.,fade(DARK,.84),4.)
+	if f<=.001 and b.invuln>0:return
+	ring(at,86.,fade(DARK,.92),7.5)
 	if f<=.001:return
 	var end=-PI*.5+TAU*f
-	if quality:draw_arc(at,86.,-PI*.5,end,100,fade(zone_color,.53),6.3,true)
-	draw_arc(at,86.,-PI*.5,end,100,zone_color.lerp(WHITE,.58),1.8,true)
+	if quality:pen.draw_arc(at,86.,-PI*.5,end,100,fade(zone_color,.66),4.6,true)
+	pen.draw_arc(at,86.,-PI*.5,end,100,zone_color.lerp(WHITE,.58),1.8,true)
 	for i in 12:
 		var n=Vector2.from_angle(i*TAU/12.)
-		draw_line(at+n*83.4,at+n*88,fade(WHITE,.78),1.,true)
+		pen.draw_line(at+n*83.4,at+n*88,fade(WHITE,.78),1.,true)
 	if f<.995:star(at+edge*86,5.6,WHITE,clock)
 	var left=g.stageSpells.size()-b.card-1
 	for k in left:star(at+Vector2((k-(left-1)*.5)*15,-96),5.1,zone_color.lerp(WHITE,.48),clock*.75)
@@ -369,19 +404,21 @@ func telegraph(e):
 
 func aim_sights():
 	for e in g.enemies:
+		if e.get("kind")=="sniper" and e.hp>0 and e.age>=0 and e.fire<.62 and e.fire>0:
+			pen.draw_dashed_line(xy(e),xy(g.player),fade(RED,.6),1.2,6.)
 		if not telegraph(e):continue
 		var a=xy(e)
 		var b=xy(e.aimPoint)
 		var d=1.-clampf(e.telegraph/.7,0.,1.)
 		var color=RED.lerp(GOLD,d*.55)
-		draw_dashed_line(a,b,fade(DARK,.79),4.,9.,true,true)
-		draw_dashed_line(a,b,fade(color,.9),1.75,9.,true,true)
-		draw_line(a,a.lerp(b,d),fade(WHITE,.78),1.,true)
+		pen.draw_dashed_line(a,b,fade(DARK,.79),4.,9.,true,true)
+		pen.draw_dashed_line(a,b,fade(color,.9),1.75,9.,true,true)
+		pen.draw_line(a,a.lerp(b,d),fade(WHITE,.78),1.,true)
 		ring(b,15.,DARK,4.)
 		ring(b,15.,RED,2.)
 		for i in 4:
 			var u=Vector2.from_angle(TAU*i/4.+d*1.1)
-			draw_line(b+u*10,b+u*(22.+8.*(1.-d)),fade(WHITE,.92),1.65,true)
+			pen.draw_line(b+u*10,b+u*(22.+8.*(1.-d)),fade(WHITE,.92),1.65,true)
 
 func return_mark():
 	var state=g.passive
@@ -428,12 +465,14 @@ func unit(e):
 	var pos=xy(e)
 	var r=e.r
 	var draw_size=125. if mid else (32. if e.get("offspring") else (84. if e.get("elite") else maxf(48.,r*2.7)))
-	var offset=(sin(e.age*(2. if boss else 5.))*(5. if boss else 2.4)-e.get("hitPush",0)*.72) if quality else 0.
+	var offset=(sin(e.age*5.)*2.4-e.get("hitPush",0)) if quality else 0.
+	var presentation_x=0.
 	if boss:
 		var presentation=lib.marks.bosses[int(e.image)]
 		draw_size=presentation.size
-		offset+=presentation.offsetY
-	var beat=minf(1,e.flash*9.)
+		offset=presentation.offsetY
+		presentation_x=presentation.get("offsetX",0.)
+	var beat=0. if quality else minf(1,e.flash*9.)
 	var col=Color.WHITE.lerp(Color(1.27,1.17,1.25),beat*(.38 if boss else .84))
 	var tex=lib.get_tex("bosses" if boss else ("sentinels" if mid else "enemies"),e.image)
 	var turn=(sin(e.age)*.024 if quality else 0.) if boss or mid else clampf((pos.x-e.get("prevX",pos.x))*.031,-.28,.28)
@@ -441,8 +480,6 @@ func unit(e):
 		ring(pos,r*1.18,fade(GOLD,.68))
 		for i in 3:star(pos+Vector2.from_angle(clock+i*TAU/3.)*r*1.18,5,GOLD)
 	if e.get("kind")=="diver":turn+=PI
-	if e.get("kind")=="sniper" and e.fire<.62 and e.fire>0:
-		draw_dashed_line(pos,xy(g.player),fade(RED,.6),1.2,6.)
 	if e.get("kind")=="carrier":glow(pos,r*1.48,fade(GOLD,.4))
 	if e.get("sleep",0)>0:
 		col=Color(.77,.65,1.12)
@@ -450,7 +487,13 @@ func unit(e):
 	if e.get("slow",0)>0:col=col.lerp(Color(.45,.87,1),.36)
 	if e.get("spawnInvincible",0)>0:col.a=.5
 	if g.frostTime>0:col=col.lerp(Color(.55,.86,1.18),.42)
-	var canvas_pos=pos+Vector2(0,offset)
+	var canvas_pos=pos+Vector2(presentation_x,offset)
+	if quality:
+		draw_size=Vector2(draw_size,draw_size*(1.-minf(.1,e.get("hitPush",0)*.014)))
+		if e.flash>0:
+			var flash=impact.body(tex,canvas_pos,draw_size,turn,e)
+			# Reserve headroom for the existing white flash without clipping pale costumes.
+			if boss and impact.ray_fade>0.:col=col.darkened(flash*impact.ray_fade)
 	pic(tex,canvas_pos+Vector2(0,3),draw_size,Color(.025,.045,.11,.6),turn)
 	pic(tex,canvas_pos,draw_size,col,turn)
 	if beat>0:glow(pos+Vector2(0,r*.47),r*.58,fade(WHITE,.36*beat))
@@ -477,7 +520,11 @@ func pickup(it):
 	for s in [-1,1]:
 		var point=at+Vector2(11*s,-1)
 		draw_line(point,point+Vector2(5*s,-4),fade(c,.92),1.7,true)
-	draw_string(font,at-Vector2(10,-5),"P" if it.type=="power" else "+",HORIZONTAL_ALIGNMENT_CENTER,20,14,WHITE)
+	if it.type=="power":
+		draw_string(font,at-Vector2(10,-5),"P",HORIZONTAL_ALIGNMENT_CENTER,20,14,WHITE)
+	else:
+		for axis in [Vector2.RIGHT,Vector2.DOWN]:
+			draw_line(at-axis*4.8,at+axis*4.8,WHITE,2.8,true)
 
 func missile(s):
 	var at=xy(s)
@@ -570,8 +617,6 @@ func bloom():
 		return
 	if not b:return
 	match g.kit:
-		0:
-			if t>3.2:light("spell-fx",2,pos,700,fade(BLUE,(1-f)*3.),t)
 		1:
 			ink("heroFx",2,pos,242,fade(Color.WHITE,.72*clampf((1.-f)*4.,0.,1.)),t*3.12)
 		2:
@@ -643,7 +688,6 @@ func effect(f):
 			if f.type=="clockmark":ink("sigil",0,at,size,fade(WHITE,.73),-t*2)
 			else:light("spell-fx",0,at,size,fade(c,.83),t*1.37)
 			if f.type=="charge":glow(at,radius*.54,fade(c,t*.85))
-		"detonation":warning(at,radius,f.age/f.get("wait",.75),RED)
 		"starline","constellation","rewind":
 			var pts=f.get("points",f.get("path",[]))
 			var previous=null
@@ -680,7 +724,6 @@ func effect(f):
 				for i in 8:
 					var u=fposmod((i+.5)/8.-t*.49,1.)
 					star(Vector2(edge+side*3.,H*u),4.5+2.*sin(t*18.+i),fade(WHITE,.85),0.)
-			ink("bloomFx",3,Vector2(at.x,H*.44),157+18*sin(clock*2.2),fade(WHITE,.86),t*2.3)
 		"blizzard":
 			ink("bloomFx",2,at,571,fade(Color.WHITE,.40*sin(t*PI)),t*1.24)
 		"infinity":
@@ -688,7 +731,13 @@ func effect(f):
 			for i in 101:
 				var u=TAU*i/100.
 				pts.append(at+Vector2(165*cos(u),165*sin(u)*cos(u))/(1.+pow(sin(u),2)))
-			draw_polyline(pts,fade(PINK,.84),2.,true)
+			if quality:
+				draw_polyline(pts,fade(VIOLET,.24),10.,true)
+				for i in range(0,100,5):
+					var k=(i+int(t*100.))%100
+					star(pts[k],3.8,fade(GOLD if k<50 else PINK,.87),PI*.25)
+			draw_polyline(pts,fade(PINK,.87),3.4,true)
+			draw_polyline(pts,fade(WHITE,.76),1.4,true)
 		"dreampulse","dreamfinale":
 			if f.type=="dreamfinale":
 				var open=1.-pow(1.-t,3.)
@@ -710,10 +759,10 @@ func player():
 	if g.weapon=="melee" and g.bombTime<=0 and g.phase in ["wave","boss"]:
 		var o=at+Vector2(0,20)
 		var reach=g.meleeReach(g)
-		draw_arc(o,reach,-PI/2-.84,-PI/2+.84,40,fade(PINK,.4),1.2,true)
+		pen.draw_arc(o,reach,-PI/2-.84,-PI/2+.84,40,fade(PINK,.4),1.2,true)
 		for dir in [-1,1]:
 			var v=Vector2.UP.rotated(.84*dir)
-			draw_dashed_line(o+v*42,o+v*reach,fade(PINK,.27),1.,9.)
+			pen.draw_dashed_line(o+v*42,o+v*reach,fade(PINK,.27),1.,9.)
 	if g.weapon=="orbit" and (g.bombTime<=0 or not g.usesHeroBomb):
 		for center in g.orbitCenters():
 			ink("sigil",0,xy(center),85,fade(WHITE,.95),clock)
@@ -721,7 +770,7 @@ func player():
 	if g.ws.get("beam") and g.ws.beam.on>0:
 		var beam=g.ws.beam
 		var a=at+Vector2.UP*28
-		ink("heroFx",1,a,82+14*beam.heat,WHITE,clock*.9)
+		ink("heroFx",1,a,82+14*beam.heat,WHITE)
 	if quality:
 		for i in range(0,trail.size(),3):
 			var v=trail[i]
@@ -734,14 +783,18 @@ func player():
 		glow(at+Vector2(side*10,16),19,fade(tint,.64))
 	if g.passive.get("aura",0)>2:
 		var radius=g.passive.aura
-		ring(at,radius,fade(BLUE,.42))
+		if quality:
+			pen.draw_circle(at,radius,fade(BLUE,.075))
+			ring(at,radius-1.,fade(BLUE,.21),5.)
+		ring(at,radius,fade(BLUE,.68),1.9)
 		for k in 6:
 			var a=TAU*k/6.+clock*.35
 			var u=Vector2.from_angle(a)
 			var next=at+u*radius
-			draw_arc(at,radius-3,a+.1,a+.87,18,fade(BLUE,.36),1.75,true)
-			for s in [-1.,1.]:draw_line(next+u*6+u.orthogonal()*4*s,next,WHITE,1.25,true)
-			draw_line(next-u*4,next+u*9,WHITE,1.5,true)
+			pen.draw_arc(at,radius-3,a+.1,a+.87,18,fade(BLUE,.36),1.75,true)
+			if quality:glow(next,13.,fade(BLUE,.74))
+			for s in [-1.,1.]:pen.draw_line(next+u*6+u.orthogonal()*4*s,next,WHITE,1.75,true)
+			pen.draw_line(next-u*4,next+u*9,WHITE,1.5,true)
 	if p.barrier:
 		glow(at,57,fade(BLUE,.35))
 		ring(at,42,fade(BLUE,.9),2)
@@ -749,7 +802,7 @@ func player():
 	if p.invincible>0:
 		for k in 3:
 			var t=clock*3.2+k*TAU/3.
-			draw_arc(at,35,t,t+1.35,17,fade(WHITE,.64),1.55,true)
+			pen.draw_arc(at,35,t,t+1.35,17,fade(WHITE,.64),1.55,true)
 	var center=at+Vector2(0,drift+p.recoil*1.9)
 	var opacity=.78+.16*sin(clock*17.) if p.invincible>0. and g.bombTime<=0. and quality else 1.
 	pic(actor_tex,center+Vector2(0,2),w*1.04,fade(DARK,.75*opacity),angle)
@@ -758,13 +811,13 @@ func player():
 
 func warning(at,r,f,c):
 	if f<0 or f>1:return
-	draw_circle(at,r,fade(c,.11+.05*sin(clock*19.)))
+	pen.draw_circle(at,r,fade(c,.11+.05*sin(clock*19.)))
 	ring(at,r,fade(RED,.96),2.4)
-	draw_arc(at,r*.91,-PI/2,-PI/2+TAU*clampf(f,.001,1.),62,WHITE,2.5,true)
+	pen.draw_arc(at,r*.91,-PI/2,-PI/2+TAU*clampf(f,.001,1.),62,WHITE,2.5,true)
 	light("spell-fx",1,at,r*2.05,fade(WHITE,.61),-clock*.61)
 	for i in 4:
 		var u=Vector2.from_angle(i*PI*.5+clock*.6)
-		draw_line(at+u*r*.69,at+u*r*.99,RED,2.,true)
+		pen.draw_line(at+u*r*.69,at+u*r*.99,RED,2.,true)
 
 func hazard(h):
 	var f=h.age/h.warn
@@ -773,7 +826,7 @@ func hazard(h):
 	if h.kind in ["circle","targetBlast"]:
 		if f<=1:warning(xy(h),h.radius,f,RED)
 		else:
-			draw_circle(xy(h),h.radius,fade(col,.52))
+			pen.draw_circle(xy(h),h.radius,fade(col,.52))
 			ring(xy(h),h.radius,WHITE,2.25)
 		return
 	var r=Rect2()
@@ -781,16 +834,16 @@ func hazard(h):
 	elif h.axis=="horizontal":r=Rect2(-10,h.x-h.width*.5,470,h.width)
 	else:r=Rect2(h.x-h.width*.5,-10,h.width,H+20)
 	if f<=1:
-		draw_rect(r,fade(RED,.12+.06*sin(clock*22.)))
-		draw_rect(r,RED,false,1.6,true)
+		pen.draw_rect(r,fade(RED,.12+.06*sin(clock*22.)))
+		pen.draw_rect(r,RED,false,1.6,true)
 		var sz=r.size*Vector2(f,1) if r.size.x>r.size.y else r.size*Vector2(1,f)
-		draw_rect(Rect2(r.get_center()-sz*.5,sz),fade(RED,.18))
+		pen.draw_rect(Rect2(r.get_center()-sz*.5,sz),fade(RED,.18))
 		if r.size.x>r.size.y:
-			draw_dashed_line(r.position,r.position+Vector2(r.size.x,0),WHITE,1.,10.)
-		else:draw_dashed_line(r.position,r.position+Vector2(0,r.size.y),WHITE,1.,10.)
+			pen.draw_dashed_line(r.position,r.position+Vector2(r.size.x,0),WHITE,1.,10.)
+		else:pen.draw_dashed_line(r.position,r.position+Vector2(0,r.size.y),WHITE,1.,10.)
 	else:
-		draw_rect(r,fade(col,.69))
-		draw_rect(r,WHITE,false,2.2,true)
+		pen.draw_rect(r,fade(col,.69))
+		pen.draw_rect(r,WHITE,false,2.2,true)
 		if r.size.y>r.size.x:ray(Vector2(r.get_center().x,r.position.y),Vector2(r.get_center().x,r.end.y),r.size.x*.45,fade(col,.64))
 
 func laser(l):
@@ -801,18 +854,18 @@ func laser(l):
 	var w=g.laserHitWidth(l)
 	if l.age<=l.warn:
 		var k=l.age/l.warn
-		draw_line(a,b,fade(RED,.22),l.width*.84,true)
-		draw_dashed_line(a,b,fade(GOLD,.92),1.6,10.)
-		draw_line(a,a.lerp(b,k),fade(RED,.79),2.1,true)
+		pen.draw_line(a,b,fade(RED,.22),l.width*.84,true)
+		pen.draw_dashed_line(a,b,fade(GOLD,.92),1.6,10.)
+		pen.draw_line(a,a.lerp(b,k),fade(RED,.79),2.1,true)
 		ring(a,7+18*(1-k),WHITE,1.6)
 		star(a,7+k*6,RED,clock*2)
 	elif w>0:
 		if l.harmless:
-			draw_line(a,b,fade(c,.35),2.,true)
+			pen.draw_line(a,b,fade(c,.35),2.,true)
 			return
-		draw_line(a,b,fade(DARK,.87),w*1.08,true)
+		pen.draw_line(a,b,fade(DARK,.87),w*1.08,true)
 		ray(a,b,w*.89,fade(c,.93))
 		var transverse=(b-a).normalized().orthogonal()*w*.42
 		for side in [-1,1]:
-			draw_line(a+transverse*side,b+transverse*side,WHITE,1.2,true)
+			pen.draw_line(a+transverse*side,b+transverse*side,WHITE,1.2,true)
 		light("combat-fx",1,a,52,c,clock)

@@ -8,6 +8,7 @@ instance uniform float tension=0.;
 instance uniform float freeze=0.;
 instance uniform float hero_x=0.;
 instance uniform float pulse=0.;
+instance uniform float relief=0.;
 void fragment(){
  vec2 q=UV-.5;
  float span=clamp(.941*source_aspect/aspect,.47,.947);
@@ -22,6 +23,7 @@ void fragment(){
  col+=ink.rgb*max(0.,.052*(1.-rim)+pulse*.037);
  col=mix(col,vec3(.034,.04,.094),smoothstep(.30,.52,abs(q.y))*.8);
  col*=1.-smoothstep(.37,.52,abs(q.x))*.34;
+ col=mix(col,mix(b,vec3(.02,.04,.1),.24)*(1.-smoothstep(.30,.52,abs(q.y))*.5),relief);
  col=mix(col,mix(vec3(.06,.015,.12),vec3(.39,.25,.55),y),freeze*.82);
  COLOR=vec4(col,1.);
 }

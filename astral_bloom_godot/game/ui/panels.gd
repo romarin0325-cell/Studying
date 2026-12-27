@@ -14,6 +14,8 @@ var closable=true
 var filter_kind="all"
 var owned_only=false
 var tab_index=0
+var route_rows={}
+var relic_list=[]
 var shelf=0
 var saved_y=0.
 var query_word=""
@@ -45,7 +47,7 @@ func chapter(at,w):
 		"library","entry","lecture","tutor","tutor_settings","question","answer":
 			h=d.HEROES[0]
 			spr=lib.actor(0)
-			line="별의 도서관"
+			line="별빛 도서관"
 			short_name="루미의 노트"
 			var learn=p.learning
 			sub="정답 %d개    /    학습 %d회    ·    오답장 %d개"%[learn.correct,learn.total,learn.mistakes.size()]
@@ -80,7 +82,7 @@ func chapter(at,w):
 			var dng=d.DUNGEONS[i]
 			spr=lib.get_tex("bosses",i)
 			short_name=dng.boss
-			line=dng.name+"    /    "+("챌린지" if i==6 else ("주간 이벤트" if i>6 else "일반 던전"))
+			line=("일곱 하늘" if i==6 else dng.name)+"    /    "+("챌린지" if i==6 else ("주간 이벤트" if i>6 else "일반 던전"))
 			sub=dng.intro
 			accent=Color(dng.color)
 			factor=2.03
@@ -107,7 +109,7 @@ func prepare(name,eng,foot=71,close=true,width=590):
 	var rise=pow(1.-step,3)*16.
 	var w=clampf(W*.479,513,698) if spread else (width if wide else W)
 	var x=W-w if spread else (W-w)*.5
-	var h=minf(H,{"confirm":604. if proposal.get("tex") else 427.,"reward":377.,"offer":767.,"reveal":763.,"run_items":727.,"challenge":676.,"pause":541. if app.rehearsing else 747.,"ability":751.,"tutor_settings":564.,"record":742.,"entry":652. if list_kind=="vocab" else H,"question":764.,"answer":819.,"result":816.}.get(page,H)) if not spread else H
+	var h=minf(H,{"confirm":604. if proposal.get("tex") else 427.,"reward":377.,"offer":767.,"reveal":763.,"run_items":727.,"challenge":676.,"pause":541. if app.rehearsing else 630.,"ability":751.,"tutor_settings":564.,"record":742.,"entry":652. if list_kind=="vocab" else H,"question":764.,"answer":819.,"result":816.}.get(page,H)) if not spread else H
 	var top=(H-h)*.5
 	panel=Rect2(x,top,w,h)
 	sheet_center=x+w*.5
@@ -151,7 +153,7 @@ func finish(y,buttons=[],highlight=0):
 	if closable:
 		roundkey("back",Vector2(x+19,cy),"back",18)
 		offset=53
-	txt(eyebrow,x+offset,cy-15,13,GOLD,-600,sheet_w-offset-40)
+	txt(eyebrow,x+offset,cy-15,13,GOLD,600 if page=="library" else -600,sheet_w-offset-40)
 	txt(title,x+offset,cy+12,24,MILK,800,sheet_w-offset)
 	if maxscroll>0:
 		var l=sheet_bottom-start-16
@@ -213,6 +215,7 @@ func tabs(y,rows,pick,prefix):
 
 func route_page():
 	var y=prepare("목적지","Flight chart")
+	route_rows.clear()
 	y=tabs(y,["쉬움","보통","어려움","심연"],ar.MODES.find(ar.prefs.mode),"mode")
 	var tickets=1 if ar.prefs.mode in ["easy","normal"] else 2
 	y=prose(y,"주간 첫 클리어 시 유물 뽑기권 %d장  ·  월요일 0시 갱신"%tickets,14)
@@ -224,8 +227,9 @@ func route_page():
 		var chosen=app.stage_id==i
 		var h=132 if chosen else 86
 		var id="route/"+str(i)
+		route_rows[id]=Rect2(sheet_x,y,sheet_w,h)
 		if visible_y(y,h):
-			var rect=Rect2(sheet_x,y,sheet_w,h)
+			var rect=route_rows[id]
 			border(rect,DEEP,GOLD if chosen or active(id) else LINE,7,1.7)
 			crop(lib.get_tex("worlds",i),Rect2(sheet_x+2,y+2,sheet_w-4,81),Vector2(.5,.23),1.,Color(.46,.54,.69))
 			fill(Rect2(sheet_x+2,y+2,sheet_w-4,81),Color("07102b58"))
@@ -236,10 +240,11 @@ func route_page():
 			var done=p.claims.has(ar.monday()+":"+str(min(i,7)))
 			txt("수령 완료" if done else "보상 가능",sheet_end-93,y+22,13,MINT if not done else BLUE,600,79,R,true)
 			if chosen:symbol("check",Vector2(sheet_end-27,y+55),11,GOLD)
-			if chosen:body(entry.mechanic if i!=6 else "생명·봄·화력을 이어가며 마지막 하늘까지 도전해요.",sheet_x+12,y+85,sheet_w-24,13,MILK,500,19)
+			if chosen:body(entry.mechanic if i!=6 else "생명·필살기·화력을 이어가며 마지막 하늘까지 도전해요.",sheet_x+12,y+85,sheet_w-24,13,MILK,500,19)
 			target(id,rect)
 		y+=h+9
-	finish(y,[["home","선택 완료   ·   "+(d.DUNGEONS[app.stage_id].name if app.stage_id!=6 else "챌린지")]])
+	finish(y,[["home","선택 완료   ·   "+(d.DUNGEONS[app.stage_id].name if app.stage_id!=6 else "일곱 하늘")]])
+	if route_rows.has(focus):app.pad.reveal_rect(self,route_rows[focus])
 
 func art_index(id):
 	return ar.relics.keys().find(id)
@@ -248,7 +253,7 @@ func rarity(r):
 func rarity_c(r):
 	return {"normal":BLUE,"rare":MINT,"epic":LILAC}[r]
 func relic_copy(r,challenge=false):
-	if challenge:return {"resurgence":"생명 전부 회복 · 파워 최대","miracle":"봄 5 획득 · 파워 최대","origin":"파워 1 증가","clover":"피격 1회를 막는 보호막 생성 · 중첩 불가"}.get(r.id,r.text)
+	if challenge:return {"resurgence":"생명 전부 회복 · 화력 최대","miracle":"필살기 5회 획득 · 화력 최대","origin":"화력 1단계 증가","clover":"피격 1회를 막는 보호막 생성 · 중첩 불가"}.get(r.id,r.text)
 	return r.text
 
 func relic_row(y,r,id,side="",selected2=false,challenge=false):
@@ -281,7 +286,11 @@ func relics_page():
 			target("equip/"+id,r)
 	y+=111
 	y=tabs(y,["전체","보유","일반","레어","에픽"],tab_index,"relic_tab")
-	for r in ar.relics.values():
+	if relic_list.is_empty():
+		# The source order also selects the artwork. Sort a display copy only.
+		relic_list=ar.relics.values()
+		relic_list.sort_custom(relic_before)
+	for r in relic_list:
 		var owned=r.id in p.owned
 		var worn=r.id in p.equipped
 		if tab_index==1 and not owned:continue
@@ -289,18 +298,23 @@ func relics_page():
 		y=relic_row(y,r,"equip/"+r.id if owned else "inspect/"+r.id,"장착 중" if worn else ("보유" if owned else "미보유"),worn)
 	finish(y,[["home","장착 완료"],["draw","유물 뽑기   × %d"%p.tickets.size()]],1 if p.tickets else 0)
 
+const RARITY_ORDER={"epic":0,"rare":1,"normal":2}
+func relic_before(a,b):
+	if a.rarity==b.rarity:return a.name<b.name
+	return RARITY_ORDER[a.rarity]<RARITY_ORDER[b.rarity]
+
 func shop_page():
 	var y=prepare("별빛 상점","Dream exchange")
-	y=item(y,"","꿈의결정","유물 · 의상 중복 획득, 업적, 오답 복습",lib.get_tex("shopItems",0),number(p.dreamShards),MINT,false,78)
-	y=head(y,"교환소","보유한 티켓이 먼저 사용됩니다")
+	y=item(y,"","꿈의결정","유물·의상 중복, 심연 업적, 오답 복습",lib.get_tex("shopItems",0),number(p.dreamShards),MINT,false,78)
+	y=head(y,"교환소")
 	y=item(y,"buy/artifact","유물 뽑기권","보유 %d장"%p.tickets.size(),lib.get_tex("shopItems",1),"결정  5")
 	y=item(y,"buy/reset","랜덤 리셋권","보유 %d장"%p.randomResetTickets,lib.get_tex("shopItems",2),"결정  1")
-	if p.randomResetTickets:y=item(y,"reset","리셋권 사용","오늘 만남 %d회 남음"%ar.remaining(),null,"사용",MINT,false,60)
+	if p.randomResetTickets:y=item(y,"reset","랜덤 횟수 리셋","오늘 %d회 남음"%ar.remaining(),null,"사용",MINT,false,60)
 	y=head(y,"의상 컬렉션","%d / %d"%[p.costumesOwned.size(),d.COSTUMES.size()])
 	for i in 4:
 		var t=d.COSTUME_TIERS[i]
-		y=item(y,"tier/"+t.id,t.name+(" 선택권" if i==3 else " 의상"),"%d종 중 직접 선택"%t.lineup.size() if t.id=="miracle" else "%d종 균등 추첨"%t.lineup.size(),lib.get_tex("costumeTickets",i),"티켓  × %d"%p.costumeTickets[t.id] if p.costumeTickets[t.id]>0 else "결정  %d"%t.cost,GOLD,false,81)
-	y=prose(y,"얻은 의상은 바로 착용해요. 중복 의상은 꿈의결정 3개로 돌려드려요.",14)
+		y=item(y,"tier/"+t.id,t.name+(" 선택권" if i==3 else " 의상"),"%d종 중 직접 선택"%t.lineup.size() if t.id=="miracle" else "%d종 중 랜덤 1벌"%t.lineup.size(),lib.get_tex("costumeTickets",i),"티켓  × %d"%p.costumeTickets[t.id] if p.costumeTickets[t.id]>0 else "결정  %d"%t.cost,GOLD,false,81)
+	y=prose(y,"중복 의상은 꿈의결정 3개로 돌려드려요.",14)
 	finish(y,[["relics","유물함"],["wardrobe","의상실"]],-1)
 	
 func costume_tile(y,c,id,side,chosen):
@@ -326,7 +340,7 @@ func wardrobe_page():
 	elif fx<.68 and fx>=0:
 		picture(lib.get_tex("wardrobeFx"),Vector2(panel.position.x*.5,H*.444),H*.74,alpha(Color.WHITE,.68*sin(PI*fx/.68)))
 	y+=size2+4
-	y=head(y,name+"   ·   "+(ar.outfits[c].name if c else "기본 의상"),"능력치 동일")
+	y=head(y,name+"   ·   "+(ar.outfits[c].name if c else "기본 의상"),"외형만 바뀌어요")
 	y=item(y,"outfit/","기본 의상",name,lib.get_tex("heroes",h),"착용 중" if not worn else "보유",MINT,c=="",70)
 	for outfit in d.COSTUMES:
 		if outfit.hero==h:y=costume_tile(y,outfit,"outfit/"+outfit.id,"착용 중" if worn==outfit.id else ("보유" if outfit.id in p.costumesOwned else "미보유"),c==outfit.id)
@@ -337,7 +351,7 @@ func tier_page():
 	var pick=tier.id=="miracle"
 	var y=prepare(tier.name+(" 선택권" if pick else " 의상"),"Costume collection")
 	var count=tier.lineup.size()
-	y=prose(y,"원하는 의상 한 벌을 직접 고르세요." if pick else "의상을 누르면 크게 볼 수 있어요. 한 벌당 %s 확률입니다."%(("%d%%"%roundi(100./count)) if 100%count==0 else "1/%d"%count),15)
+	y=prose(y,"원하는 의상 한 벌을 직접 고르세요." if pick else "모든 의상이 같은 확률(%s)로 나와요. 누르면 크게 볼 수 있어요."%(("%d%%"%roundi(100./count)) if 100%count==0 else "1/%d"%count),15)
 	y=prose(y,"획득 시 자동 착용  ·  중복 시 꿈의결정 3개 환급",14,GOLD)
 	var cols=3 if spread and pick else 2
 	var cell_w=(sheet_w+10.)/cols
@@ -429,19 +443,19 @@ func book_row(y,e,index):
 
 func library_page():
 	var learning=p.learning
-	var y=prepare("별의 도서관","Library   ·   정답 %d / %d    ·    강의 %d / %d"%[learning.correct,learning.total,learning.read.size(),ar.books.grammar.size()])
+	var y=prepare("별빛 도서관","Library   ·   정답 %d / %d    ·    강의 %d / %d"%[learning.correct,learning.total,learning.read.size(),ar.books.grammar.size()])
 	y=tabs(y,["단어","숙어","문법","오답장"],["vocab","collocation","grammar","mistakes"].find(list_kind),"shelf")
 	keycap("search",Rect2(sheet_x,y,sheet_w-100,43),"검색   ·   "+(query_word if query_word else "단어와 해설 찾기"),0,14)
 	keycap("unsearch",Rect2(sheet_end-92,y,92,43),"지우기" if query_word else "%d개"%roster.size(),0,14)
 	y+=54
 	var mistakes=list_kind=="mistakes"
-	var summary="오늘 보상 완료" if learning.get("reviewRewardDate")==ar.today() else "첫 복습 시 꿈의결정 1개"
+	var summary="오늘 보상 완료" if learning.get("reviewRewardDate")==ar.today() else "오늘 첫 복습 시 꿈의결정 1개"
 	y=item(y,"tutor" if available_reviews else "","루미의 개인 과외",summary if available_reviews else "오답이 생기면 함께 복습해요.",lib.get_tex("heroes",0),"오답 %d개"%available_reviews if available_reviews else "",MINT,false,67)
 	if mistakes:
 		if learning.mistakes:
 			keycap("clear_mistakes",Rect2(sheet_x,y,sheet_w,39),"오답장 비우기",3,14)
 			y+=49
-	if not roster:y=prose(y,"표시할 내용이 없어요. 검색어나 탭을 바꿔 보세요.")
+	if not roster:y=prose(y,"검색 결과가 없어요. 다른 말로 찾아보세요." if query_word else "아직 오답이 없어요.")
 	var pages=max(1,(roster.size()+29)/30)
 	var count=min(30,roster.size()-shelf*30)
 	if pages>1:y=pager(y,pages)
@@ -452,8 +466,7 @@ func library_page():
 			"grammar":y=item(y,"lecture/"+str(i),"%02d   %s"%[i+1,e.title],"%d문항"%e.quizzes.size(),null,"읽음" if e.id in learning.read else "읽기",MINT,false,67)
 			"mistakes":
 				if not ar.valid_mistake(e):
-					var legacy=str(e.get("id","")) if e is Dictionary else str(e)
-					y=item(y,"old_record/"+str(i),"이전 오답 기록   "+legacy,"다시 풀 수 있는 보기가 없어요.",null,"관리",SMOKE)
+					y=item(y,"old_record/"+str(i),"예전 오답 기록","다시 풀 수 없는 기록이에요.",null,"지우기",SMOKE)
 					continue
 				var msg2=e.prompt+"\n정답   "+e.answer
 				var b=y
@@ -495,7 +508,7 @@ func kind_name(kind):return {"vocab":"단어","collocation":"숙어","grammar":"
 
 func tutor_page():
 	var y=prepare("루미의 개인 과외","Rumi    ·    Study room")
-	y=item(y,"tutor_settings","루미 선생님","내장 해설 사용" if not app.tutor.online else app.tutor.model_name(),lib.get_tex("heroes",0),"과외 설정",MINT)
+	y=item(y,"tutor_settings","루미 선생님","기본 해설" if not app.tutor.online else app.tutor.model_name(),lib.get_tex("heroes",0),"과외 설정",MINT)
 	y=paragraph(y,"단어를 다시 읽어 보세요" if q.kind=="vocab" else "문제를 다시 읽어 보세요",q.prompt)
 	var pick=q.get("selectedAnswer")
 	var wrong="고른 답   "+pick+"\n" if pick is String and pick.strip_edges() else ""
@@ -511,7 +524,7 @@ func tutor_page():
 	var tip={"vocab":"뜻을 먼저 떠올리고, 헷갈린 단어와 어떻게 다른지 비교해 보세요.","collocation":"완성 문장을 읽으며 정답 앞뒤에 함께 쓰인 표현을 기억해 보세요.","grammar":"정답을 문장에 넣고 관련 강의에서 그 답을 뒷받침하는 규칙을 찾아보세요."}
 	y=paragraph(y,"다시 기억하기",tip[q.kind],LILAC)
 	if app.tutor.online:y=item(y,"ask_tutor","AI 해설 요청",tutor_status if tutor_status else "선택한 문항만 사용",null,"요청")
-	y=prose(y,"설명을 읽었다면 같은 문제에 다시 도전하세요. 맞힌 문제는 오답장에서 사라집니다.",14)
+	y=prose(y,"다시 풀어서 맞히면 오답장에서 사라져요.",14)
 	y=item(y,"remove_mistake","이 오답 지우기","",null,"삭제",ROSE,false,52)
 	finish(y,[["next_mistake","다른 오답"],["retry_mistake","다시 풀기"]],1)
 	
@@ -527,26 +540,30 @@ func offer_page():
 			name="다시 일어설까요?"
 			subtitle2="Continue   ·   %d"%g.reviveRemaining
 			var life=g.maxLife if not g.challenge and "resurgence" in g.artifacts else min(2,g.maxLife)
-			text="문법 문제를 맞히면 생명 %d개로 부활해요."%life
-			if not g.challenge and "miracle" in g.artifacts:text+=" 봄 5개도 회복해요."
-			if not g.challenge and ("resurgence" in g.artifacts or "miracle" in g.artifacts):text+=" 화력이 최대가 됩니다."
-			desc="이번 출격에 남은 기회  %d회"%g.reviveRemaining
+			text="한 문제만 맞히면 생명 %d개로 부활해요."%life
+			if not g.challenge and "miracle" in g.artifacts:text+=" 필살기도 5회 채워지고 화력은 최대가 돼요."
+			elif not g.challenge and "resurgence" in g.artifacts:text+=" 화력도 최대가 돼요."
+			desc="남은 부활 기회  %d회"%g.reviveRemaining
 			skip="그만하기"
 		"stage":
 			subtitle2="Stage    %02d   /   03"%(g.room+1)
-			if g.room<2:text="맞히면 생명 1개나 봄 1개를 회복해요."
-			elif g.challenge and g.stageIndex<6:text="맞히면 유물 세 개 중 하나를 고를 수 있어요. 이번 챌린지에서만 함께합니다."
+			if g.room<2:text="맞히면 생명 1개나 필살기 1회를 회복해요."
+			elif g.challenge and g.stageIndex<6:text="맞히면 유물 3개 중 하나를 고를 수 있어요."
 			else:text="맞히면 지금까지 쌓은 점수의 10%를 더 받아요."
-			desc="건너뛰어도 기본 보상과 진행은 유지돼요."
 		"unlock","unlock_go":
-			name=d.HEROES[app.hero].name+"   ·   오늘의 동료"
-			text="오늘은 쉬는 수호자예요. 문법 문제를 맞히면 자정까지 함께 날 수 있어요."
-			desc="오늘의 수호자는 문제 없이 출격할 수 있어요."
+			subtitle2="Guardian unlock"
+			name=d.HEROES[app.hero].name+"   ·   출격 해금"
+			text="한 문제만 맞히면 오늘 자정까지 함께 날 수 있어요. 틀려도 다시 도전할 수 있어요."
+			var pair=d.WEEKDAY_PAIRS.find_custom(func(ids):return ids.any(func(id):return int(id)==app.hero))
+			if pair>=0:
+				desc=["월·화·일요일에는 퀴즈 없이 출격할 수 있어요.",
+					"수·목·일요일에는 퀴즈 없이 출격할 수 있어요.",
+					"금·토·일요일에는 퀴즈 없이 출격할 수 있어요."][pair]
 			skip="돌아가기"
 		"draw":
 			name="유물 뽑기"
-			text="맞히면 이번 뽑기의 레어 확률이 15%에서 30%로, 에픽 확률이 1%에서 2%로 올라갑니다."
-			desc="건너뛰면 기본 확률로 한 번 뽑아요. 중복은 일반 1개, 레어 3개, 에픽 5개의 결정으로 돌아옵니다."
+			text="맞히면 레어와 에픽이 나올 확률이 2배가 돼요."
+			desc="레어 15% → 30%   ·   에픽 1% → 2%"
 			skip="바로 뽑기"
 	var y=prepare(name,subtitle2,71,task in ["unlock","unlock_go","draw"])
 	var mid=Vector2(sheet_center,y+125)
@@ -555,8 +572,8 @@ func offer_page():
 	picture(lib.get_tex("shopItems",1) if task=="draw" else lib.actor(app.hero),mid,193 if task=="draw" else 238)
 	y+=254
 	y=paragraph(y,kind_name(list_kind)+" 퀴즈",text,MINT)
-	y=prose(y,desc,15)
-	if task=="stage":y=prose(y,"생명  %d / %d      봄  %d / %d      화력  P%d"%[g.player.lives,g.maxLife,g.bombs,g.maxBombs,g.power],15,GOLD)
+	if desc:y=prose(y,desc,15)
+	if task=="stage":y=prose(y,"생명 %d / %d  ·  필살기 %d / %d  ·  화력 P%d"%[g.player.lives,g.maxLife,g.bombs,g.maxBombs,g.power],15,GOLD)
 	finish(y,[["skip",skip],["accept","퀴즈 도전"]],1)
 
 func question_page(solved):
@@ -592,7 +609,7 @@ func question_page(solved):
 
 func collection_page():
 	var y=prepare("심연의 기록","Achievements     %02d / %d"%[p.achievementClaims.size(),d.ACHIEVEMENTS.size()])
-	y=prose(y,"각 던전을 심연으로 처음 클리어하면 꿈의결정 3개를 받습니다. 천계의 계단은 챌린지 마지막에 만나요.",15)
+	y=prose(y,"각 던전을 심연 난이도로 처음 클리어하면 꿈의결정 3개를 받아요.",15)
 	for a in d.ACHIEVEMENTS:
 		var done=a.id in p.achievementClaims
 		var n=int(a.dungeon)
@@ -600,13 +617,13 @@ func collection_page():
 		var count=0
 		for k in p.clears:
 			if k.ends_with(":"+str(n)):count+=1
-		desc="조합별 클리어   %d"%count
-		y=item(y,"record/"+str(n),d.DUNGEONS[n].name,desc,lib.get_tex("bosses",n),"달성  +3" if done else "미달성",MINT if done else SMOKE,done)
+		desc="클리어한 조합   %d개"%count
+		y=item(y,"record/"+str(n),"일곱 하늘" if n==6 else d.DUNGEONS[n].name,desc,lib.get_tex("bosses",n),"달성  +3" if done else "미달성",MINT if done else SMOKE,done)
 	finish(y,[["home","돌아가기"]])
 
 func record_page():
 	var route=d.DUNGEONS[selected]
-	var y=prepare(route.name,"Clear history")
+	var y=prepare("일곱 하늘" if selected==6 else route.name,"Clear history")
 	for i in 4:
 		var key=ar.MODES[i]
 		var names=[]
@@ -622,17 +639,15 @@ func help_page():
 	var ult=app.bomb_info()
 	var y=prepare("플레이 방법","Flight guide",71,not help_start)
 	y=item(y,"",h.name,h.title,lib.actor(app.hero))
-	y=paragraph(y,"작은 코어를 지키세요","공격은 자동이에요. 전장 아무 곳에서나 끌면 움직인 만큼 따라가요. 머리와 옷은 맞아도 괜찮아요. 빨간 코어에 적탄이 닿지 않게 하세요.")
-	y=paragraph(y,"BLOOM    ·    "+ult[0],ult[1]+" 이동 중 다른 손가락으로 눌러도 돼요.",MINT)
+	y=paragraph(y,"기본 조작","공격은 자동으로 나가요. 드래그나 방향키로 움직여 중앙의 빨간 코어를 적탄으로부터 지키세요.")
+	y=paragraph(y,"필살기    ·    "+ult[0],ult[1],MINT)
 	y=paragraph(y,h.get("trait").name,h.get("trait").text)
-	y=paragraph(y,"성장과 스침","P 아이템으로 화력을 5단계까지 올려요. 카오스카니발을 제외하고 전장 위쪽 32%에 들어가면 아이템이 모여요. 탄을 스치거나 연속으로 적을 쓰러뜨리면 점수가 올라갑니다.")
-	y=paragraph(y,"세 번의 스테이지","첫 스테이지의 엘리트, 다음 관문의 중간 보스, 마지막 보스의 세 페이즈를 클리어하세요. 페이즈 제한 시간 안에 피격 없이 격파하면 퍼펙트! 봄을 써도 괜찮아요.")
-	if OS.has_feature("mobile"):
-		y=paragraph(y,"손끝으로 조작해요","손가락을 조금씩 끌면 좁은 탄 사이를 통과하기 쉬워요. 오른쪽 위의 정지 버튼이나 기기의 뒤로 가기를 누르면 멈춰요. 다른 앱으로 이동해도 전투가 멈춰요.")
-	else:
-		y=paragraph(y,"키보드와 터치","이동   방향키 / WASD / 드래그\n정밀 이동   Shift     봄   Space\n일시정지   Esc / P     전체 화면   F11\n메뉴   Tab · 방향키 / Enter / Esc\n목록 스크롤   Page Up / Page Down / Home / End")
-	y=paragraph(y,"게임패드","왼쪽 스틱 또는 방향 패드로 이동해요. LB나 RB를 누르면 정밀 이동, A나 X는 봄, Y는 유물 확인, Start는 일시정지예요. 메뉴에서는 A로 선택하고 B로 돌아가요. LB와 RB로 수호자나 목록을 넘겨요. 글자 입력은 키보드가 필요해요.")
-	y=paragraph(y,"기록과 주간 보상","생명을 모두 잃으면 문법 문제로 부활에 도전할 수 있어요. 진행 중인 전투는 저장되지 않아요. 주간 첫 클리어는 월요일 자정에 갱신돼요.")
+	y=paragraph(y,"성장과 점수","P 아이템으로 화력을 5단계까지 올려요. 화면 위쪽으로 올라가면 아이템이 한꺼번에 모여요. 적탄을 아슬아슬하게 스치면 추가 점수를 얻어요.")
+	y=paragraph(y,"스테이지와 보스","던전은 3스테이지로 구성돼요. 보스의 각 페이즈를 피격 없이 시간 안에 격파하면 퍼펙트 보너스를 받아요.")
+	if not OS.has_feature("mobile"):
+		y=paragraph(y,"조작 키","이동  WASD / 방향키 / 마우스 드래그\n정밀 이동  Shift   ·   필살기  Space\n일시정지  Esc / P   ·   전체 화면  F11")
+	if not Input.get_connected_joypads().is_empty():
+		y=paragraph(y,"게임패드","이동  스틱·십자키   ·   정밀  LB·RB\n필살기  A·X   ·   일시정지  Start")
 	finish(y,[["drill_in","조작 연습"],["help_ok","출격하기" if help_start else "확인"]],1)
 
 func ability_page():
@@ -643,7 +658,7 @@ func ability_page():
 	y=paragraph(y,h.get("trait").name,h.get("trait").text,MINT)
 	var ult=app.bomb_info()
 	var cy=y+20
-	y=paragraph(y,"BLOOM   ·   "+ult[0],ult[1],tint)
+	y=paragraph(y,"필살기   ·   "+ult[0],ult[1],tint)
 	if visible_y(cy-15,30):picture(active_seal(),Vector2(sheet_end-22,cy),28,tint)
 	finish(y,[["back","확인"]])
 
@@ -652,17 +667,16 @@ func pause_page():
 	if app.rehearsing:
 		var py=prepare("조작 연습","Flight school",71,false,479)
 		py=item(py,"",g.hero.name,g.hero.weapons[g.weaponIndex].name,lib.actor(g.heroIndex))
-		py=paragraph(py,"기록 없는 연습","기본 장비와 보통 난이도로 진행해요. 생명과 봄은 자동으로 채워져요. 점수, 보상, 랜덤 만남 횟수에는 영향이 없어요.",MINT)
+		py=paragraph(py,"연습 모드","생명과 필살기가 자동으로 채워지며, 기록과 보상에는 남지 않아요.",MINT)
 		py=item(py,"settings","설정","소리와 연출 조정")
 		py=item(py,"drill_again","처음부터 연습","이동부터 다시 연습합니다.")
 		finish(py,[["drill_out","연습 종료"],["resume","계속하기"]],1)
 		return
 	var y=prepare("일시정지","Paused   ·   %02d / %02d"%[g.stageIndex*3+g.room+1 if g.challenge else g.room+1,21 if g.challenge else 3],71,false,478)
 	y=item(y,"",g.stage.name,g.dungeon.name+"    /    "+number(g.score),lib.actor(g.heroIndex))
-	y=paragraph(y,"재시작 안내","처음부터 다시 시작하면 챌린지 도중 획득한 유물이 사라지고 첫 던전부터 시작해요." if g.challenge else "처음부터 다시 시작하면 이 던전의 첫 스테이지부터 시작해요.")
 	y=item(y,"run_items","함께하는 유물","이번 출격에 적용되는 효과",null,"%d개"%g.artifacts.size(),MINT)
-	y=item(y,"settings","설정","음향 · 연출 · 진동" if OS.has_feature("mobile") else "음향 · 연출 · 전체 화면")
-	y=item(y,"restart","처음부터","출격을 다시 시작합니다")
+	y=item(y,"settings","설정","소리 · 연출 · 진동" if OS.has_feature("mobile") else "소리 · 연출 · 전체 화면")
+	y=item(y,"restart","처음부터","첫 스테이지부터 다시 시작해요")
 	y=item(y,"leave","출격 준비로","현재 전투 진행은 사라져요")
 	finish(y,[["resume","계속하기"]])
 
@@ -764,44 +778,44 @@ func result_page():
 	else:
 		y=recap_line(y,"함께한 수호자",g.hero.name)
 		y=recap_line(y,"사용한 무기",g.hero.weapons[g.weaponIndex].name)
-		y=recap_line(y,"사용한 봄",str(int(g.stats.bombs))+"회")
+		y=recap_line(y,"사용한 필살기",str(int(g.stats.bombs))+"회")
 		y+=8
 	if win:
-		var reward=("이번 주 첫 클리어! 유물 뽑기권 %d장"%result.count if result.count else "이번 주 보상은 이미 받았어요.")+("  심연 업적  +%d 결정"%result.shards if result.shards else "")
-		if not result.get("saved",true):y=paragraph(y,"기록 보호","저장할 수 없어 클리어 기록과 보상을 반영하지 못했습니다.",ROSE)
+		var reward=("이번 주 첫 클리어! 유물 뽑기권 %d장"%result.count if result.count else "이번 주 보상은 이미 받았어요.")+("\n심연 첫 클리어! 꿈의결정 %d개"%result.shards if result.shards else "")
+		if not result.get("saved",true):y=paragraph(y,"저장 오류","저장하지 못해 클리어 기록과 보상을 남기지 못했어요.",ROSE)
 		else:y=paragraph(y,"클리어 보상",reward,MINT)
 	else:
-		var tip="적탄은 수호자 중앙의 작은 점에 닿을 때만 피해를 줘요. 몸과 날개를 스쳐도 괜찮아요."
-		if g.bombs>0:tip="이번 전투에서 봄이 %d개 남았어요. 탄을 피하기 어려울 땐 미리 봄을 사용해 보세요."%g.bombs
+		var tip="가운데 빨간 코어만 지키면 돼요. 몸과 날개는 적탄이 스쳐도 괜찮아요."
+		if g.bombs>0:tip="필살기가 %d회 남아 있었어요. 피하기 어려울 땐 아끼지 말고 써 보세요."%g.bombs
 		elif g.boss:tip=g.dungeon.mechanic
-		y=paragraph(y,"다음 출격을 위한 기록",tip,MINT)
-	if g.challenge:y=item(y,"run_items","함께한 유물","이번 챌린지의 장비",null,"%d개"%g.artifacts.size())
+		y=paragraph(y,"다음 출격을 위해",tip,MINT)
+	if g.challenge:y=item(y,"run_items","함께한 유물","이번 챌린지에 적용된 효과",null,"%d개"%g.artifacts.size())
 	finish(y,[["home","출격 준비"],["restart","다시 출격"]],1)
 
 func run_items():
 	var g=app.game
 	var y=prepare("함께하는 유물","Loadout    ·    %d / %d"%[g.artifacts.size(),9 if g.challenge else 3])
 	for id in g.artifacts:y=relic_row(y,ar.relics[id],"","적용 중",true,g.challenge)
-	if g.artifacts.is_empty():y=prose(y,"장착한 유물이 없습니다.")
+	if g.artifacts.is_empty():y=prose(y,"장착한 유물이 없어요.")
 	finish(y,[["back","돌아가기"]])
 	
 func reward_page():
 	var g=app.game
 	var y=prepare("무엇을 회복할까요?","Recovery",20,false,470)
-	y=item(y,"heal_life","생명 1 회복","최대 %d개"%g.maxLife,lib.get_tex("relics",2),"%d / %d"%[g.player.lives,g.maxLife])
-	y=item(y,"heal_bomb","봄 1 회복","최대 %d개"%g.maxBombs,lib.get_tex("relics",4),"%d / %d"%[g.bombs,g.maxBombs])
+	y=item(y,"heal_life","생명 1개 회복","",lib.get_tex("relics",2),"%d / %d"%[g.player.lives,g.maxLife])
+	y=item(y,"heal_bomb","필살기 1회 회복","",lib.get_tex("relics",4),"%d / %d"%[g.bombs,g.maxBombs])
 	finish(y)
 
 func challenge_page():
 	var g=app.game
 	var y=prepare("유물을 선택하세요","Challenge   ·   Reward",22,false)
-	y=prose(y,"이번 챌린지에서만 함께하는 유물입니다. 보유 목록에 추가되지는 않아요.")
+	y=prose(y,"이번 챌린지에서만 함께하는 유물이에요.")
 	for id in proposal.ids:y=relic_row(y,ar.relics[id],"take/"+id,"선택",false,true)
 	finish(y)
 	
 func random_page():
 	var h=d.HEROES[app.hero]
-	var y=prepare(h.name,"Secret wish" if h.get("hidden") else "New encounter")
+	var y=prepare(h.name,"SECRET GUARDIAN" if h.get("hidden") else "RANDOM ENCOUNTER")
 	var mid=Vector2(sheet_center,y+102)
 	astrolabe(mid,91,tint)
 	picture(lib.actor(app.hero),mid,206)
@@ -812,24 +826,25 @@ func random_page():
 		y=item(y,"weapon/"+str(i),w.name,w.tag,null,"선택" if i==app.weapon else "변경",MINT,i==app.weapon,61)
 	y=prose(y,h.weapons[app.weapon].description,14)
 	y=paragraph(y,h.get("trait").name,h.get("trait").text)
-	y=paragraph(y,app.bomb_info()[0],app.bomb_info()[1])
+	y=paragraph(y,"필살기   ·   "+app.bomb_info()[0],app.bomb_info()[1])
 	finish(y,[["home","돌아가기"],["random_go","함께 출격"]],1)
 	
 func setting_page():
 	var y=prepare("설정","Preferences")
 	for k in ["sound","music","shake","effects","vibration"]:
-		var desc={"sound":"전체 소리","music":"배경 음악","shake":"카메라 흔들림","effects":"빛 번짐과 장식 입자","vibration":"모바일 진동"}[k]
+		if k=="vibration" and not OS.has_feature("mobile"):continue
+		var desc={"sound":"전체 소리","music":"배경 음악","shake":"화면 흔들림","effects":"화려한 연출","vibration":"진동"}[k]
 		y=item(y,"toggle/"+k,desc,"",null,"켜짐" if ar.prefs[k] else "꺼짐",MINT if ar.prefs[k] else SMOKE,ar.prefs[k],53)
 	if not OS.has_feature("mobile"):y=item(y,"full","전체 화면 전환","",null,"F11",GOLD,false,54)
-	y=item(y,"notice","제작 및 사용권","Astral Bloom    ·    Godot 4.8",null,"보기",GOLD,false,67)
+	y=item(y,"notice","크레딧 · 라이선스","Astral Bloom",null,"보기",GOLD,false,67)
 	if not app.running:
 		y=head(y,"기록 관리")
-		y=prose(y,"출격 중인 전투를 제외한 설정·학습·최고 기록·캠페인을 자동 저장해요. 웹판의 astral-bloom-v1 전체 JSON과 호환됩니다.",14)
-		if ar.error:y=paragraph(y,"기록 보호",ar.error,ROSE)
-		if not ar.locked:y=item(y,"backup","백업 내보내기","JSON 전체 복사 · 앱 보관함에 저장" if OS.has_feature("mobile") else "JSON 확인 · 전체 복사 · 파일 생성")
-		y=item(y,"restore","백업 복원","전체 JSON 붙여넣기 · 복원 전 미리보기")
-		if ar.directory and FileAccess.file_exists(ar.directory+"/astral-bloom-v1.json.bak"):y=item(y,"rollback","자동 백업 복원","직전 저장본을 미리 봅니다")
-		if ar.locked:y=item(y,"new_record","새 기록으로 시작","읽지 못한 파일은 별도로 보존합니다.",null,"확인",GOLD)
+		y=prose(y,"진행 기록과 학습 내역은 자동으로 저장돼요. 웹 버전에서 만든 백업도 불러올 수 있어요.",14)
+		if ar.error:y=paragraph(y,"저장 오류",ar.error,ROSE)
+		if not ar.locked:y=item(y,"backup","백업 내보내기","기록을 복사하고 앱에도 저장해요" if OS.has_feature("mobile") else "기록을 복사하고 파일로도 저장해요")
+		y=item(y,"restore","백업 복원","백업 내용을 붙여넣어 불러와요")
+		if ar.directory and FileAccess.file_exists(ar.directory+"/astral-bloom-v1.json.bak"):y=item(y,"rollback","자동 백업 복원","바로 전에 저장한 기록을 불러와요")
+		if ar.locked:y=item(y,"new_record","새 기록으로 시작","읽지 못한 파일은 따로 보관해요",null,"확인",GOLD)
 	finish(y,[["back","확인"]])
 	
 func confirm_page():
@@ -883,7 +898,7 @@ func reveal_page():
 			glint(spot,(1.-k)*12+2.6,alpha(col,1.-k*.47))
 			if k<1:bar(spot,spot-delta*29,alpha(MILK,1-k),1.7)
 	var duplicate=shown.duplicate
-	var state="보유 중" if duplicate else "NEW"
+	var state="중복" if duplicate else "NEW"
 	var banner_y=y+328
 	rule(sheet_x,banner_y,sheet_w,alpha(GOLD,.64))
 	var center=Vector2(sheet_center,banner_y)
@@ -916,13 +931,12 @@ func reveal_page():
 
 func tutor_settings():
 	var y=prepare("루미 과외 설정","Private lesson")
-	y=paragraph(y,"내장 해설 사용","고른 뜻과 연결되는 단어, 다른 예문과 문법 단서를 보여 줍니다. 교재가 바뀐 오답은 저장된 해설을 사용해요.",MINT)
-	if not app.tutor.online:y=prose(y,"이 빌드는 외부 전송을 막아 두었습니다. 온라인 AI 설명과 API 키 설정은 비활성 상태입니다.",15,GOLD)
-	else:
+	y=paragraph(y,"기본 해설","헷갈린 단어 비교, 예문, 문법 단서를 인터넷 없이 보여 줘요.",MINT)
+	if app.tutor.online:
 		y=tabs(y,["Neon","Hydrogen","Lite"],app.tutor.model,"model")
-		y=item(y,"key","개인 API 키","입력한 키는 진행 기록과 따로 관리해요.",null,"변경" if app.tutor.secret else "입력")
-		y=item(y,"remember_key","이 기기에서 기억","별도 로컬 파일에 평문 저장",null,"켜짐" if app.tutor.keep else "꺼짐")
-		y=item(y,"forget","연결 해제","저장한 개인 키 삭제")
+		y=item(y,"key","개인 API 키","게임 저장 파일에는 포함되지 않아요.",null,"변경" if app.tutor.secret else "입력")
+		y=item(y,"remember_key","이 기기에서 기억","암호화 없이 저장돼요. 공용 기기에서는 꺼 두세요.",null,"켜짐" if app.tutor.keep else "꺼짐")
+		y=item(y,"forget","연결 해제","저장한 키를 지워요.")
 	finish(y,[["back","돌아가기"]])
 
 func pages():

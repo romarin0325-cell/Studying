@@ -29,13 +29,16 @@ func curtain(y,h,opacity,c):
 	draw_polygon(PackedVector2Array([Vector2(-16,y-h),Vector2(466,y-h),Vector2(466,y+h),Vector2(-16,y+h)]),PackedColorArray([tint(c,opacity),tint(c,opacity),tint(c,0.),tint(c,0.)]))
 func _draw():
 	var g=v.g
-	if not g or g.bombTime<=0:return
+	if not g:return
+	if g.bombTime<=0:return
 	var t=g.bombElapsed
 	var f=clampf(t/g.bombDuration,0.,1.)
 	var a=minf(1.,t*5.)*minf(1.,(g.bombDuration-t)*3.2)
 	var height=g.height
 	if g.bombKind=="hero" and g.kit==3 and g.bombState:
 		cathedral(g.bombState.pillarX,t,a,height)
+	if g.bombKind=="hero" and g.kit==0 and t>2.86:
+		convergence(g,t,a)
 	if not v.quality:return
 	if g.bombKind=="corona":
 		solar(Vector2(225,height*.4),t,f)
@@ -90,14 +93,37 @@ func wish_stars(g,t,a):
 		spark(point,10.+12.*beat,tint(ICE,strength),t*.17)
 		spark(point,6.+7.*beat,tint(MILK,strength),t*.17+.076)
 		last=point
-	if t>2.69:
-		var f=clampf((t-2.69)/.61,0.,1.)
-		var anchor=Vector2(225,g.height*.34)
-		for i in 24:
-			var u=Vector2.from_angle(i*TAU/24.)
-			var p=anchor+u*lerpf(372.,32.,f)
-			streak(p,p+u*39,tint(GOLD,.86*a*f),1.4)
-		haze(anchor,Vector2(530,35+233*maxf(0.,t-3.3)),tint(ICE,a*f*.62))
+
+# The eighth meteor lands at 2.86 s. Fold its constellation into one star
+# and release the wave on the existing 3.30 s damage beat.
+func convergence(g,t,a):
+	var center=Vector2(225,g.height*.34)
+	var charge=clampf((t-2.86)/.44,0.,1.)
+	var after=maxf(0.,t-3.3)
+	var wave=1.-pow(1.-minf(1.,after/.57),3.)
+	var power=charge*a*(1.-wave)
+	var flash=exp(-absf(t-3.3)*10.)
+	var radius=lerpf(134.,20.,charge*charge)+wave*252.
+	haze(center,226.+127.*flash,tint(ICE,.62*power))
+	if v.quality:
+		for i in WISH.size():
+			var origin=WISH[i]*Vector2(1,g.height/876.)
+			var u=Vector2.from_angle(i*PI*.25)
+			var point=center+u*radius
+			if t<3.3:
+				var end=origin.lerp(center,charge*charge)
+				var tail=origin.lerp(center,pow(charge,4.))
+				streak(tail,end,tint(ICE,.52*charge),6.)
+				streak(tail,end,tint(MILK,.96*charge),2.)
+				spark(end,6.+charge*6.,tint(GOLD,charge))
+			else:
+				streak(center+u*radius*.57,point,tint(ICE,power),4.)
+				spark(point,14.,tint(MILK,power),PI*.25)
+			var angle=u.angle()+.28*charge
+			draw_arc(center,radius,angle,angle+.63,18,tint(ICE,power*.93),2.7,true)
+			draw_arc(center,radius*.88,angle+.16,angle+.49,10,tint(GOLD,power),1.4,true)
+		haze(center,Vector2(650,20.+flash*56.),tint(MILK,power*.91))
+		haze(center,Vector2(37.+flash*51.,420.),tint(ICE,power*.8))
 
 func eclipse(g,t,a):
 	var point=v.xy(g.player)

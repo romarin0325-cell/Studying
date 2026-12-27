@@ -134,11 +134,12 @@ func traitHurt(v_g = null):
 	if (v_g.kit != 2):
 		return
 	var v_p = v_g.player
+	var radius = 400
 	v_g.fxExplosion(v_p.get("x"), v_p.get("y"), 240, "#ff9a55")
-	v_g.fxRing(v_p.get("x"), v_p.get("y"), "#ffd0a0", 200, 0.5, 8)
+	v_g.fxRing(v_p.get("x"), v_p.get("y"), "#ffd0a0", radius, 0.5, 8, "counter")
 	var _action67 = func(v_e = null):
 		return v_g.damage(v_e, (weaponDamageBase(v_g) * 14), v_e.get("x"), v_e.get("y"), "attack", {"heavy": true, "spark": "#ffd0a0"})
-	near(v_g, v_p.get("x"), v_p.get("y"), 200, _action67)
+	near(v_g, v_p.get("x"), v_p.get("y"), radius, _action67)
 
 func traitTick(v_g = null, v_dt = null):
 	var v_t = v_g.passive

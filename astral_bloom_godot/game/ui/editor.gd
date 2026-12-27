@@ -34,8 +34,8 @@ func present(host,purpose,body):
 	shade.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(card)
 	card.add_theme_stylebox_override("panel",style("101e35","576380"))
-	heading.text={"notice":"제작 및 사용권","search":"도서관 검색","restore":"백업 복원","backup":"백업 내보내기","key":"과외 설정"}[mode]
-	hint.text={"notice":"그림과 음악의 출처, 엔진과 서체 및 관련 라이브러리의 사용권 고지입니다.","search":"단어나 뜻, 학습 내용의 일부를 입력하세요.","restore":"게임의 전체 백업 JSON을 붙여넣으세요. 먼저 요약을 보여 드려요.","backup":"저장 폴더에 내보낸 파일을 확인하거나 아래 내용을 복사하세요.","key":"개인 키는 진행 기록에 포함되지 않아요."}[mode]
+	heading.text={"notice":"크레딧 · 라이선스","search":"도서관 검색","restore":"백업 복원","backup":"백업 내보내기","key":"과외 설정"}[mode]
+	hint.text={"notice":"그림과 음악의 출처, 게임에 쓰인 엔진과 글꼴의 라이선스예요.","search":"찾고 싶은 단어나 뜻을 입력하세요.","restore":"백업 내용을 모두 붙여넣으세요. 복원하기 전에 먼저 보여 드려요.","backup":"아래 내용을 복사해 보관하세요. 저장 폴더에도 파일이 있어요.","key":"API 키는 게임 저장 파일에 포함되지 않아요."}[mode]
 	if mode=="backup" and OS.has_feature("mobile"):hint.text="앱을 지우면 보관한 파일도 사라져요. 내용을 복사해 따로 보관하세요."
 	if mode=="restore":
 		paste=Button.new()
@@ -48,7 +48,6 @@ func present(host,purpose,body):
 		paste.add_theme_stylebox_override("pressed",style("33556d","9eeff0"))
 		paste.add_theme_color_override("font_color",Color("bafff5"))
 		card.add_child(paste)
-	hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	hint.add_theme_color_override("font_color",Color("b7c9e1"))
 	if mode in ["backup","restore","notice"]:
 		entry=TextEdit.new()
@@ -83,7 +82,7 @@ func paste_backup():
 	if mode!="restore":return
 	var value=DisplayServer.clipboard_get()
 	if value.strip_edges().is_empty() or not app.archive.read_backup(value):
-		hint.text="복사한 백업을 찾지 못했어요. 전체 JSON을 확인해 주세요."
+		set_hint("복사한 백업을 찾지 못했어요. 내용을 모두 복사했는지 확인해 주세요.")
 		hint.add_theme_color_override("font_color",Color("ffbb9a"))
 		return
 	if OS.has_feature("mobile"):DisplayServer.virtual_keyboard_hide()
@@ -92,7 +91,11 @@ func paste_backup():
 	entry.set_caret_line(0)
 	entry.scroll_vertical=0
 	hint.add_theme_color_override("font_color",Color("a4f2e1"))
-	hint.text="붙여넣었어요. 미리 보기에서 기록을 확인한 뒤 복원하세요."
+	set_hint("붙여넣었어요. 미리 보기에서 기록을 확인한 뒤 복원하세요.")
+
+func set_hint(text):
+	# Korean word boundaries must survive both the wide card and the keyboard inset.
+	hint.text="\n".join(app.ui.lines_for(text,15,500,card.size.x-42))
 
 func _process(_dt):
 	if OS.has_feature("mobile") and last_height!=DisplayServer.virtual_keyboard_get_height():adjust()
@@ -116,8 +119,9 @@ func adjust(keyboard_height=-1):
 		paste.position=Vector2(w-131,3 if tight else 8)
 		paste.size=Vector2(111,38 if tight else 43)
 	hint.position=Vector2(20,42 if tight else 55)
-	hint.size=Vector2(w-40,44 if tight else 51)
-	entry.position=Vector2(20,86 if tight else 113)
+	set_hint(hint.text.replace("\n"," "))
+	hint.size=Vector2(w-40,51)
+	entry.position=Vector2(20,96 if tight else 113)
 	entry.size=Vector2(w-40,maxf(46.,h-entry.position.y-(76. if tight else 87.)))
 	cancel.position=Vector2(20,h-65)
 	apply.position=Vector2(w/2.+5,h-65)
@@ -127,6 +131,6 @@ func adjust(keyboard_height=-1):
 func submit():
 	if mode in ["backup","notice"]:
 		DisplayServer.clipboard_set(entry.text)
-		hint.text="클립보드에 복사했어요."
+		hint.text="복사했어요."
 		return
 	app.accept_entry(mode,entry.text)
