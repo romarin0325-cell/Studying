@@ -393,6 +393,19 @@ func events(batch):
 				remember_caster()
 				app.cue("warning")
 			"seal":seal_burst(e.cells)
+			"ruleWarning","ruleAwaken","ruleSleep","ruleThunder","ruleBacklash":
+				field.climate.open(e.type,e)
+				if e.type=="ruleWarning":app.cue("warning")
+				if e.type in ["ruleBacklash","ruleThunder"]:
+					var n=e.get("victims",[]).size()
+					var line=e.text+" · %d명 기절"%n if n else e.text+" · 방어" if e.get("guarded",[]) else e.text+" · 회피"
+					floater(line,Vector2(360,90),A.ROSE if n else A.MINT,22,true)
+			"ruleStarlight":
+				if e.amount>0.:
+					field.climate.open(e.type,e)
+					floater("별빛 +"+String.num(e.amount,3),Vector2(360,600),A.GOLD,26,true)
+					floats.back().life=1.2
+					app.cue("starfall")
 			"ruleMoonlit":
 				field.climate.open(e.type,e)
 				for i in e.cells:

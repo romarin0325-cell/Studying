@@ -60,7 +60,7 @@ func _poll_stand():
 
 const STAGING=["prepare","oath_prepare","twin_prepare","formation","active"]
 const MODE_ART={"weekly":"mode-draft","monthly":"mode-moon","oath":"mode-oath","twin":"mode-twin"}
-const ICONS=["back","image","prev","auto","play","close","edit","sword","history","list","people","perfect-mark","moon","sun","plus","info","lock","star","up","time","check","next","rule-shower","rule-moonlit","rule-mist","rule-march"]
+const ICONS=["back","image","prev","auto","play","close","edit","sword","history","list","people","perfect-mark","moon","sun","plus","info","lock","star","up","time","check","next","rule-shower","rule-moonlit","rule-mist","rule-march","rule-empire","rule-temple","rule-ruins","rule-canyon"]
 const FIGHT_ICONS=["coin","gem","heart","up","fast","pause","leave","plus","auto","swap","crown","info","target","lock","check","star","ray","love","spark","play","time","boss","back","adventure"]
 const RESULT_ICONS=["duo-award","crown","info","target","play","adventure","award","close","dream","dust","list","summon","next"]
 # 읽을 차례. 앞에 넣은 것부터 읽으므로 가장 먼저 눌릴 화면을 앞에 둔다.
@@ -163,7 +163,8 @@ func plan(app):
 		elif sheet=="twin_prepare" and app.top().side:
 			deck=P.twin_party(p)[app.top().side].deck
 		var site=P.chapter_for(p.active) if p.active and p.active.has("legacyMainStage") else P.chapters[clampi(stage-1,0,P.chapters.size()-1)]
-		_file(A.scenery_path(site))
+		var region_id=app.run.s.get("rule","") if app.run else P.rule_of(stage-1) if sheet=="prepare" and app.top().vm.get("mode","main")=="main" else ""
+		_file(A.scenery_path(preload("res://field/landmarks.gd").place(site,region_id)))
 		_sheet("royal")
 		for id in Library.itinerary(deck):_key(id)
 		_key("blessings")

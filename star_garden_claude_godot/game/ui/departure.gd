@@ -225,7 +225,7 @@ func rule_row():
 	var r=P.trail_rules[id]
 	var row=click(body,Rect2(0,y,bw,50),"trail_rule",show_sheet.bind("trail",{"cycle":(level-1)/P.C.CHAPTER_STAGES}),"plate",{"lean":0.})
 	var tile=plate(row,Rect2(8,8,42,34),"tag",{"fill":Color(r.color),"corner":4.,"lean":8.,"drop":Color.TRANSPARENT})
-	icon(tile,"rule-"+id,21,17,23,INK if id in ["shower","mist"] else Color.WHITE)
+	icon(tile,"rule-"+id,21,17,23,INK if id in ["shower","mist","temple","ruins","canyon"] else Color.WHITE)
 	txt(row,r.name,Rect2(62,5,bw-104,24),16,CREAM,820,LEFT)
 	txt(row,r.short,Rect2(62,26,bw-100,19),13,MUTE,640,LEFT)
 	icon(row,"info",bw-20,25,17,SKY)

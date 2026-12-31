@@ -94,6 +94,9 @@ func ranks(rect):
 	var main=s.mode=="main"
 	var x=bleed+(4. if bleed else 14.)
 	var name_=B.chapter_for(s).name if main else mode_name(s.mode,s.side)
+	var region=B.trail_rules.get(s.get("rule",""),{})
+	var current=main and region and s.rule in ["empire","temple","ruins","canyon"]
+	if current:name_=region.name
 	var lead_px=14
 	var lead_w=ceilf(A.measure("STAGE",lead_px,850,"slant",1))+3. if main else 46.
 	if main:
@@ -116,7 +119,7 @@ func ranks(rect):
 		# 장 규칙 표식은 동료를 고른 동안에도 남는다.
 		inset=18.
 		icon(stage_label,"rule-"+s.rule,line.position.x+7.,line.position.y+9.,13,Color(law.color).lerp(Color.WHITE,.35))
-		txt(controls.sub,law.name,Rect2(inset,0,room-inset,18),12.5,WHITE,740,LEFT)
+		txt(controls.sub,law.short if current else law.name,Rect2(inset,0,room-inset,18),12.5,WHITE,740,LEFT)
 	else:txt(controls.sub,part_name(),Rect2(0,0,room,18),12,SKY,700,LEFT)
 	# 동료 정보 칸이 웨이브 띠를 덮는 동안에는 이 줄이 웨이브와 남은 적을, 보스가 나와 있으면 보스의 남은 생명력을 알려 준다.
 	controls.wave_note=txt(stage_label,"",Rect2(line.position+Vector2(inset,0.),line.size-Vector2(inset,0.)),12.5,GOLD,820,LEFT)
@@ -228,6 +231,14 @@ func notices():
 	icon(stiff,"swap",18,14,17,WHITE)
 	controls.stiff=txt(stiff,"",Rect2(30,0,82,28),14,WHITE,800,LEFT)
 	stiff.visible=false
+	if s.get("rule","") in ["ruins","canyon"] and b.has_method("rule_status"):
+		var span=clampf(area.size.x*.72,274.,355.)
+		var box=Rect2(area.get_center().x-span*.5,area.end.y-29.,span,26.)
+		var chip=plate(self,box,"royal",{"lean":6.,"corner":5.,"facet":0.,"drop":Color.TRANSPARENT})
+		Day.mark(chip,false)
+		controls.hazard=chip
+		controls.hazard_text=txt(chip,"",Rect2(5,0,span-10.,25),14,WHITE,800)
+		controls.hazard_bar=block(chip,Rect2(6,23,span-12.,3),GOLD)
 	pause_overlay=layer(self,lane)
 	pause_overlay.visible=false
 
@@ -262,7 +273,7 @@ func controls_ready():
 	var card=plate(pause_overlay,Rect2(mid.x-span*.5,top+146.,span,60),"tag",{"fill":Color("1f2c63"),"corner":6.,"lean":8.,"drop":Color.TRANSPARENT})
 	Day.mark(card,false)
 	var tile=plate(card,Rect2(0,0,52,60),"tag",{"fill":Color(law.color),"corner":6.,"lean":8.,"drop":Color.TRANSPARENT})
-	icon(tile,"rule-"+s.rule,26,30,28,INK if s.rule in ["shower","mist"] else Color.WHITE)
+	icon(tile,"rule-"+s.rule,26,30,28,INK if s.rule in ["shower","mist","temple","ruins","canyon"] else Color.WHITE)
 	txt(card,law.name,Rect2(64,8,span-80,22),16,WHITE,820,LEFT)
 	txt(card,lines,Rect2(63,31,span-78,20),14,SKY,650,LEFT)
 
@@ -412,7 +423,30 @@ func update_hud():
 	if is_instance_valid(pause_shade):pause_shade.visible=pause_overlay.visible
 	hud_age=0.
 
+func show_rule_alarm():
+	if not controls.has("hazard"):return
+	var state=field.climate.status
+	var chip=controls.hazard
+	chip.visible=not end_state and state and state.phase!="inactive"
+	if not chip.visible:return
+	var label=controls.hazard_text
+	var seconds="%.1f초"%(ceilf(state.remaining*10.)*.1)
+	var danger_=state.active or state.warning
+	var line="중앙 십자 낙뢰" if state.id=="canyon" else "유적 각성"
+	if state.active:
+		line="각성 중 · 필살기 사용 시 아군 기절"
+		if next_cast and b.rule_cast_warning(next_cast):line="각성 중 · 예약 필살기 대기"
+	elif state.warning:
+		line="낙뢰 예고 · 십자 5칸 대피" if state.id=="canyon" else "각성 예고 · 필살기 주의"
+	label.text=line+"  "+seconds
+	var color=Color("ffaeb9") if state.active else GOLD if state.warning else SKY
+	label.add_theme_color_override("font_color",color)
+	controls.hazard_bar.visible=danger_
+	controls.hazard_bar.color=color
+	controls.hazard_bar.size.x=(chip.size.x-12.)*clampf(state.remaining/maxf(.01,state.total),0.,1.)
+
 func show_alarm():
+	show_rule_alarm()
 	var alert=s.telegraph
 	var wait=b.move_wait() if s.oathMods.get("moveCooldown",0) else 0.
 	stiff.visible=wait>0. and not end_state and not alert

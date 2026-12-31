@@ -15,7 +15,7 @@ func build():
 	var board=place(card,Scene.new(),Rect2(bw-h*1.04-6.,9,h*1.04,h-18))
 	board.setup(id,bright,reduced)
 	var slab=plate(card,Rect2(18,20,54,48),"tag",{"fill":Color(r.color),"corner":5.,"lean":9.,"drop":Color.TRANSPARENT})
-	icon(slab,"rule-"+id,27,24,31,INK if id in ["shower","mist"] else Color.WHITE)
+	icon(slab,"rule-"+id,27,24,31,INK if id in ["shower","mist","temple","ruins","canyon"] else Color.WHITE)
 	var room=bw-h*1.04-36.
 	txt(card,r.name,Rect2(17,76,room,38),25 if wide else 23,Color.WHITE,870,LEFT,"title")
 	para(card,A.compose(r.short.replace(" · ","\n"),room,15,680),18,117,room,15,WHITE,680,LEFT,4)
@@ -55,7 +55,7 @@ func other(n):
 	var open_=n*P.C.CHAPTER_STAGES<=p.cleared
 	var row=click(body,Rect2(0,y,bw,54),"rule_%d"%(n+1),turn.bind(n),"plate",{"lean":0.}) if open_ else plate(body,Rect2(0,y,bw,54),"off",{"lean":0.})
 	var tile=plate(row,Rect2(10,10,40,34),"tag",{"fill":Color(r.color) if open_ else Color("b9c6da") if bright else Color("46548c"),"corner":4.,"lean":8.,"drop":Color.TRANSPARENT})
-	icon(tile,"rule-"+id,20,17,22,INK if open_ and id in ["shower","mist"] else Color.WHITE)
+	icon(tile,"rule-"+id,20,17,22,INK if open_ and id in ["shower","mist","temple","ruins","canyon"] else Color.WHITE)
 	txt(row,"%d장"%(n+1),Rect2(60,0,34,54),15,SKY if open_ else MUTE,850,LEFT,"slant")
 	txt(row,r.name,Rect2(94,6,bw-130,25),16,WHITE if open_ else MUTE,800,LEFT)
 	txt(row,r.short if open_ else "스테이지 %d 클리어 시 해금"%(n*P.C.CHAPTER_STAGES),Rect2(94,28,bw-134,20),13,MUTE,600,LEFT)
