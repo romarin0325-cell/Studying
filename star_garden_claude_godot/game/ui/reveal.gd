@@ -53,7 +53,6 @@ var ghost
 var ghost_home:Vector2
 var sash
 var sash_home:Vector2
-var sash_art
 var ground
 var stars=[]
 var nameplate
@@ -255,13 +254,15 @@ func compose():
 	sash.rotation=-.105 if wide else -.15
 	plate(sash,Rect2(0,-7,bw,bh+14),"tag",{"fill":hue,"lean":0.,"corner":0.,"facet":0.})
 	plate(sash,Rect2(0,0,bw,bh),"royal",{"fill":[deep.lightened(.06),deep],"lean":0.,"corner":0.,"facet":.10,"drop":Color.TRANSPARENT,"edge":0.})
-	sash_art=null
 	if grand:
 		for i in 5:over(sash,winner.rarity,Rect2(bw*(.08+.20*i),0,bw*.2,bh),roundi(bh*.62),Color(1.,1.,1.,.10),Color.TRANSPARENT,900,MID,"slant",0)
 	elif not relic:
-		var ew=minf(bw*.66,bh*2.9)
-		var ex=bw*.86-ew if wide else bw*.5-ew*.40
-		sash_art=cutout(sash,"eyes-"+cast.id,Rect2(ex,3,ew,bh-6),14.,0.,Vector2(.5,.46),{"wash":deep,"wash_axis":Vector2(-1.,0.),"wash_from":.66,"wash_to":1.02})
+		# The illustrated reveal belongs to UR. Other grades run a star parade behind the SD actor.
+		for i in 6:
+			var n_=bh*(.43 if i%2 else .61)
+			var mark=art(sash,A.icon("star"),A.center(Vector2(bw*(.13+.15*i),bh*.50),n_),Vector2(.5,.5),Color(hue,.3))
+			mark.pivot_offset=mark.size*.5
+			mark.rotation=(i%3-1)*.32
 	else:
 		var tex=A.frame(winner.atlas,winner.icon)
 		for i in 7:art(sash,tex,Rect2(bw*(.06+.135*i),bh*.16,bh*.68,bh*.68),Vector2(.5,.5),Color(1.,1.,1.,.16))
@@ -367,7 +368,6 @@ func animate_spot():
 	var after=reveal_(strike,.34)
 	sash.position=sash_home+Vector2(W*1.25*(1.-reveal_(0.,.34)),0.)
 	# 눈매 그림은 띠가 거의 멈춘 뒤에 떠오른다.
-	if is_instance_valid(sash_art) and not reduced:sash_art.modulate.a=smoothstep(.17,.34,time)
 	ghost.position=ghost_home+Vector2(-W*.9*(1.-reveal_(.04,.42))+sin(since*.5)*5.,0.)
 	actor.modulate.a=clampf((time-beat[0])/.10,0.,1.) if not reduced else 1.
 	actor.position=actor_home+Vector2(0.,H*.045*(1.-enter))
@@ -558,7 +558,10 @@ func pull_card(item,i,r,label,single):
 	var base_=plate(face,box,"plate",{"fill":A.tints(grade),"tone":bright,"corner":7.,"lean":lean,"steep":true,"trim":Color.WHITE if top_grade else A.GRADE[grade],"edge":2.,"drop":Color.TRANSPARENT if top_grade else Color("24407f30")})
 	Day.mark(base_,bright)
 	if relic:art(face,A.frame(data.atlas,data.icon),Rect2(w*.15,h*.12,w*.70,h*.76))
-	else:cutout(face,A.bust(item.id,Vector2(w-5.,h-5.),1.8,Vector2(.5,.44)) if single else A.thumb(item.id,"cards"),Rect2(2.5,2.5,w-5.,h-5.),lean,5.,Vector2(.5,.4))
+	elif grade=="UR" and single:
+		cutout(face,A.bust(item.id,Vector2(w-5.,h-5.),1.8,Vector2(.5,.44)),Rect2(2.5,2.5,w-5.,h-5.),lean,5.,Vector2(.5,.4))
+	else:
+		art(face,A.figure(item.id) if single else A.thumb(item.id,"figures"),Rect2(w*.07,h*.06,w*.86,h*.88))
 	badge(face,grade,h*.115,6.,clampf(w*.36,33.,58.))
 	if item.fresh:
 		pin(face,w-1.,h-(13. if single else 11.),"NEW",ROSE,12 if not wide else 14,true,21. if not wide else 25.,RIGHT)

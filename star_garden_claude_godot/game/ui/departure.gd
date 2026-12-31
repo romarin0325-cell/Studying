@@ -447,9 +447,14 @@ func member_card(parent,id,i,r,lean):
 	plate(b,box,"tag",{"fill":GRADE_FILL[item.rarity],"lean":k,"steep":true,"corner":10.,"facet":0.,"drop":Color("1b2f6b55"),"depth":4.,"soft":12.})
 	var ink=box.grow(-3.)
 	var navy=Color("14204f")
-	var shot=A.bust_row(id,ink.size)
-	var end_=minf(.92,shot[1]-.015)
-	var face=cutout(b,shot[0],ink,k,8.,Vector2(.5,.5),{"wash":Color(navy,1. if shot[1]<.99 else .94),"wash_axis":Vector2(0,1),"wash_from":minf(.56,end_-.17),"wash_to":end_})
+	var pair=A.tints(item.rarity)
+	var face=cutout(b,A.gradient(pair),ink,k,8.,Vector2(.5,.5),{"wash":navy,"wash_axis":Vector2(0,1),"wash_from":.49,"wash_to":.74})
+	var stage_h=ink.size.y-134.
+	var mid=Vector2(ink.size.x*.5+lean*.08,34.+stage_h*.5)
+	var span=ink.size.x-lean-5.
+	image(face,A._light,A.center(mid,Vector2(span,stage_h)),Color(Color(item.color).lightened(.46),.60))
+	var actor=art(face,A.thumb(id,"figures"),A.center(mid,Vector2(span,stage_h)))
+	image(face,A._light,A.center(Vector2(mid.x,actor.get_rect().end.y+4.),Vector2(span*.78,13.)),Color(.05,.10,.22,.44))
 	Day.mark(face,false)
 	badge(b,item.rarity,lean*.5-3.,9.,44)
 	var x=-lean*.5+15.

@@ -797,7 +797,7 @@ func update_match(dt):
 		var best=""
 		for id in s.stats.byHero:
 			if id in P.H and (not best or s.stats.byHero[id]>s.stats.byHero[best]):best=id
-		if best:stream.soon([A.bust_path(best)])
+		if best:stream.soon(stream.hero_art(self,best))
 
 func pause_match(value):
 	if not run:return

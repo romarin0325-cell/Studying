@@ -50,12 +50,13 @@ func bond():
 	var card=body
 	var top=y-4.
 	if not wide:
-		# 좁은 창에서는 상반신 그림이 카드의 왼쪽을 채운다.
+		# 좁은 창에서도 선물을 주면 동료가 직접 반응한다.
 		var fog=[Color("fff7f9"),Color("ffeaf0")] if bright else [Color("4a3570"),Color("3b2b63")]
 		plate(zone,Rect2(0,0,bw,h),"velvet",{"fill":fog,"tone":bright,"facet":0.,"edge":0.,"corner":8.})
 		var w=roundf(bw*.46)
-		cast=cutout(zone,A.bust(hero_id,Vector2(w,h),1.62,Vector2(.47,.44)),Rect2(0,0,w,h),0.,8.,Vector2(.5,.5),{"slash":h*SLOPE,"round":Vector4(1,0,0,1)})
+		cutout(zone,A.texture("place-garden"),Rect2(0,0,w,h),0.,8.,Vector2(.5,.5),{"slash":h*SLOPE,"round":Vector4(1,0,0,1)})
 		plate(zone,Rect2(w+3.-h*SLOPE,0,h*SLOPE+4.,h),"tag",{"fill":ROSE,"lean":SLOPE*50.,"steep":true,"corner":0.,"facet":0.,"drop":Color.TRANSPARENT})
+		cast=Doll.new().configure(zone,hero_id,Rect2(5,12,w-h*SLOPE-4.,h-23.),reduced)
 		spot=Vector2(w*.47,h*.42)
 		card=zone
 		top=10.
@@ -112,19 +113,19 @@ func bond():
 		anim.tween_property(pop,"modulate:a",0.,.27)
 		anim.tween_callback(pop.queue_free)
 
-# 넓은 창의 왼쪽. 상반신 그림 앞에 전투에서 쓰는 모습이 서서 선물에 반응한다.
+# 넓은 창의 왼쪽. 동료의 표정과 동작, 선물을 같은 중심에 둔다.
 func portrait_side():
 	var h=aside_box.size.y
 	var w=aside-14.
 	var navy=Color("14204f")
-	stage_art(A.bust(hero_id,Vector2(w,h),2.15,Vector2(.45,.37)),ROSE,{"wash":Color(navy,.93),"wash_axis":Vector2(0,1),"wash_from":.55,"wash_to":.90})
+	stage_art(A.texture("place-garden"),ROSE,{"wash":Color(navy,.93),"wash_axis":Vector2(0,1),"wash_from":.55,"wash_to":.90})
 	var foot_x=w-h*SLOPE
-	var n=178.
-	var box=Rect2(foot_x+4.-n*.42,h-n-18.,n,n)
+	var n=minf(foot_x-10.,h-152.)
+	var box=Rect2((foot_x-n)*.5+18.,(h-114.-n)*.59,n,n)
 	image(aside_box,A._light,A.center(Vector2(box.get_center().x,box.end.y-4.),Vector2(n*.92,n*.20)),Color(.06,.10,.28,.42))
 	cast=Doll.new().configure(aside_box,hero_id,box,reduced)
 	spot=box.get_center()-Vector2(0,n*.12)
-	var low=layer(aside_box,Rect2(26,h-118.,box.position.x-30.,100))
+	var low=layer(aside_box,Rect2(26,h-118.,foot_x-38.,100))
 	Day.mark(low,false)
 	var px=40
 	while px>26 and A.measure(hero.name,px,900,"title")>low.size.x-4.:px-=1
@@ -132,17 +133,9 @@ func portrait_side():
 	txt(low,hero.title,Rect2(0,64,low.size.x,25),16,Color("dbe6ff"),700,LEFT)
 	return aside_box
 
-# 선물을 받았을 때. 전신은 뛰고, 상반신 그림은 살짝 고개를 든다.
 func cheer():
-	if cast.has_method("hop"):
-		cast.hop()
-		return
-	cast.pivot_offset=Vector2(cast.size.x*.5,cast.size.y)
-	var nod=cast.create_tween()
-	nod.tween_property(cast,"scale",Vector2(1.035,1.035),.13).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	nod.tween_property(cast,"scale",Vector2.ONE,.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	cast.hop()
 
-# 선물을 받기 전에는 동료가 먼저 말을 건다. 하루 동안 같은 말을 유지한다.
 func word():
 	var lines=P.lines.PARTNER_LINES[hero_id]
 	var list_=lines.talk.duplicate()

@@ -72,13 +72,12 @@ func build():
 			feet=Vector2(W*.5,y-150.)
 			pic_size=minf(width*.94,feet.y-head_h-(60. if available.size()>1 else 2.)-24.)
 	elif wide:
-		# 전투에서 쓰는 모습은 이름 옆 빈자리에 세운다. 큰 그림 위에 겹치면 같은 옷끼리 섞여 둘 다 안 보인다.
-		feet.y=y-216.
-		pic_size=clampf(feet.y-head_h-128.,150.,232.)
-		feet.x=left_x+width-pic_size*.5+34.
+		pic_size=minf(pane.size.x*.72,pane.size.y*.73)
+		feet=Vector2(pane.get_center().x+pane.size.y*SLOPE*.25,pane.get_center().y+pic_size*.46)
 	else:
-		pic_size=clampf(pane.size.y*.30,120.,176.)
-		feet=Vector2(W-edge-pic_size*.44,y-119.)
+		var room=pane.size.y-202.-(62. if available.size()>1 else 0.)
+		pic_size=minf(width*.78,maxf(118.,room))
+		feet=Vector2(W*.5,y-238.)
 	actor_area=Rect2(feet.x-pic_size*.5,feet.y-pic_size,pic_size,pic_size)
 	landscape()
 	draw_stage()
@@ -113,17 +112,11 @@ func landscape():
 			staged(field,"hall-relic",Rect2(pane.position.x+4.,pane.position.y-7.,pane.size.x+190.,pane.size.y+14.),.768,feet,maxf(H*1.24,pane.size.x*1.8),9.,{"dusk":dusk})
 		else:staged(field,"hall-relic",screen,.768,feet,maxf(H*1.06,W*1.5),0.,{"dusk":dusk,"wash":Color(fog,.96),"wash_axis":Vector2(0,1),"wash_from":.50,"wash_to":.71})
 		return
-	# 동료의 상반신 그림이 화면의 주인공이다. 왼쪽 끝은 단추와 같은 각도로 기운다.
-	if wide:
-		var lean_=pane.size.y*SLOPE
-		slanted_edge(pane.position.x)
-		cutout(field,A.bust(featured,pane.size,2.12,Vector2(.60+LEAD.get(featured,0.),.40)),pane,0.,0.,Vector2(.5,.5),{"slash":-lean_,"wash":Color("16224f") if bright else Color("0c1236"),"wash_axis":Vector2(.10,1.),"wash_from":.80,"wash_to":1.36})
-	else:
-		# 안개는 이름이 놓이는 왼쪽 아래로 기울여 짙게 한다. 흰 옷이나 검은 옷 위에서도 글자가 묻히지 않는다.
-		cutout(field,A.bust(featured,pane.size,1.92,Vector2(.5,.46)),pane,0.,0.,Vector2(.5,.5),{"wash":fog,"wash_axis":Vector2(-.30,1.),"wash_from":.56,"wash_to":.86})
+	# 소환 전에는 성소에서 동료를 만난다. 원화 공개는 UR 당첨 연출에서만 한다.
+	if wide:slanted_edge(pane.position.x)
+	var wash=Color("16224f") if wide else fog
+	cutout(field,"place-sanctum",pane,0.,0.,Vector2(.5,.50),{"slash":-pane.size.y*SLOPE if wide else 0.,"wash":wash,"wash_axis":Vector2(0.,1.) if wide else Vector2(-.30,1.),"wash_from":.50 if wide else .37,"wash_to":1.18 if wide else .79,"dusk":dusk})
 
-# 치켜든 손끝이 빗금에 걸려 잘리는 동료는 그만큼 오른쪽으로 옮긴다.
-const LEAD={"rumi":.06}
 func slanted_edge(x):
 	var h=pane.size.y+14.
 	for part in [[-19.,A.AQUA],[-10.,Color.WHITE if bright else Color("202c62")]]:
@@ -138,7 +131,6 @@ func draw_stage():
 			loop.tween_property(figure,"position:y",dy+8.,2.07)
 			loop.tween_property(figure,"position:y",dy,2.07)
 	else:
-		# 전투에서 쓰는 모습은 그림 앞에 작게 세운다.
 		var w=pic_size*1.02
 		var orb=Rect2(feet.x-w*.5,feet.y-.81*w,w,w)
 		place(field,Votive.new(),orb).adorn(tone,border,false,bright,reduced or app.low)
@@ -229,7 +221,7 @@ func copy_wide(top,end):
 		now_hint=txt(self,countdown(),Rect2(left_x+width-220,y,216,28),17,SKY,800,RIGHT)
 		icon(self,"time",left_x+width-A.measure(countdown(),17,800)-18.,y+14.,17,SKY)
 		y+=35.
-		var free_w=feet.x-pic_size*.44-left_x-4.
+		var free_w=width-4.
 		var px=72
 		while px>40 and A.measure(display.name,px,900,"title")>free_w:px-=2
 		txt(self,display.name,Rect2(left_x-3,y,width+10.,px*1.34),px,WHITE,900,LEFT,"title")
@@ -299,8 +291,8 @@ func copy_mobile(top,end):
 	y-=54.
 	ultimate_card(Rect2(left_x,y,width,45),0)
 	# 이름은 그림이 안개로 풀리는 자리에 크게 놓는다.
-	var room=feet.x-pic_size*.5-left_x-4.
-	var px=48
+	var room=width-4.
+	var px=40
 	while px>30 and A.measure(display.name,px,900,"title")>room:px-=2
 	y-=23.
 	txt(self,detail(),Rect2(left_x+2,y,room+6.,20),13,MUTE,680,LEFT,"body",0,0,true)

@@ -126,14 +126,14 @@ func leader_pane():
 		var site=A.scenery(P.chapters[r.stage-1],true) if regular else A.texture({"weekly":"mode-draft","monthly":"mode-moon","oath":"mode-oath","twin":"mode-twin"}.get(r.mode,"mode-draft"))
 		stage_art(site,band,{"wash":Color(navy,.80),"wash_axis":Vector2(0,1),"wash_from":.45,"wash_to":1.05,"gray":0. if r.won else .75})
 		return
-	picture=stage_art(A.bust(result_hero,Vector2(w,h),2.45,Vector2(.46,.40)),band,{"wash":Color(navy,.93),"wash_axis":Vector2(0,1),"wash_from":.53,"wash_to":.88,"gray":0. if r.won else .72})
-	var n=196.
+	picture=stage_art(A.texture("place-garden"),band,{"wash":Color(navy,.93),"wash_axis":Vector2(0,1),"wash_from":.53,"wash_to":.88,"gray":0. if r.won else .72})
 	var foot_x=w-h*SLOPE
-	var box=Rect2(foot_x+8.-n*.42,h-n-20.,n,n)
+	var n=minf(foot_x-10.,h-204.)
+	var box=Rect2((foot_x-n)*.5+18.,(h-168.-n)*.59,n,n)
 	image(aside_box,A._light,A.center(Vector2(box.get_center().x,box.end.y-4.),Vector2(n*.92,n*.20)),Color(.06,.10,.28,.42))
 	var doll=Doll.new().configure(aside_box,result_hero,box,reduced)
 	click(aside_box,box,"cheer",doll.hop).no_zoom=true
-	var low=layer(aside_box,Rect2(28,h-168.,box.position.x-24.,150))
+	var low=layer(aside_box,Rect2(28,h-168.,foot_x-36.,150))
 	Day.mark(low,false)
 	var info=P.H[result_hero]
 	pin(low,0,0,"MVP",GOLD if r.won else SKY,15,true,27)
@@ -199,8 +199,11 @@ func show_leader():
 	plate(wrap,Rect2(0,0,bw,ht),"tag",{"fill":fog,"corner":9.,"lean":0.,"facet":0.,"drop":Color.TRANSPARENT})
 	var aw=bw*.66
 	if result_hero:
-		picture=cutout(wrap,A.bust(result_hero,Vector2(aw,ht),1.42,Vector2(.62,.50)),Rect2(bw-aw,0,aw,ht),0.,9.,Vector2(.5,.5),{"round":Vector4(0,1,1,0),"wash":fog,"wash_axis":Vector2(-1.,0.),"wash_from":.52,"wash_to":.86,"gray":0. if won else .7})
-		if motion:pulse_in(picture,0.,Vector2(24,0),.28)
+		picture=cutout(wrap,A.texture("place-garden"),Rect2(bw-aw,0,aw,ht),0.,9.,Vector2(.5,.5),{"round":Vector4(0,1,1,0),"wash":fog,"wash_axis":Vector2(-1.,0.),"wash_from":.52,"wash_to":.86,"gray":0. if won else .7})
+		var doll=Doll.new().configure(wrap,result_hero,Rect2(bw*.57,9.,bw*.42,ht-19.),reduced)
+		if motion:
+			pulse_in(picture,0.,Vector2(24,0),.28)
+			if won:doll.hop()
 	else:
 		var site=A.scenery(P.chapters[r.stage-1],true) if regular else {"weekly":"mode-draft","monthly":"mode-moon","oath":"mode-oath","twin":"mode-twin"}.get(r.mode,"mode-draft")
 		cutout(wrap,site,Rect2(0,0,bw,ht),0.,9.,Vector2(.5,.14) if regular else Vector2(.7,.45),{"wash":fog,"wash_axis":Vector2(-1.,0.),"wash_from":.45,"wash_to":.95,"gray":0. if won else .7,"dusk":0. if bright else 1.})

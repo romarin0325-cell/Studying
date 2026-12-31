@@ -98,14 +98,11 @@ func _map(app,stage):
 	_file(A.bust_path("boss-"+site.bosses[0]))
 	_file(A.scenery_path(site))
 
-func _heroes(app,p):
-	_file(A.D.busts.cards.file)
-	if app.wide:
-		_sheet("figures")
-		_file(A.bust_path(p.partner))
+func _heroes():
+	_sheet("figures")
 
 func _summon(app,day):
-	_file(A.bust_path(day.pickup))
+	_key("place-sanctum")
 	_doll(app,day.pickup)
 
 func _greenhouse(app,p):
@@ -186,10 +183,9 @@ func plan(app):
 					_sheet("album")
 				"summon":
 					if P.feature_open(p,"season"):
-						_file(A.bust_path(day.guardian))
 						_doll(app,day.guardian)
 					var then=P.calendar(int(day.periods.pickup.end)+1000)
-					_file(A.bust_path(then.pickup))
+					_doll(app,then.pickup)
 					if P.feature_open(p,"relic"):
 						_key("hall-relic")
 						_sheet("relics")
@@ -200,7 +196,7 @@ func plan(app):
 			_lobby(app,p,day)
 			_map(app,goal)
 			_icons(ICONS)
-			_heroes(app,p)
+			_heroes()
 			_summon(app,day)
 			_greenhouse(app,p)
 			if page=="home":_study(app,p)
@@ -221,7 +217,7 @@ func stage_art(n):
 
 func hero_art(app,id):
 	var worn="" if app.reduced else Drape.path_for(id)
-	return [A.bust_path(id),worn if worn else P.textures["unit-"+id].file]
+	return [A.scenery_path({}),worn if worn else P.textures["unit-"+id].file]
 
 ## 지금 화면이 곧 쓸 그림을 목록에 더한다.
 func soon(paths):

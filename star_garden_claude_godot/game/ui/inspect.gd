@@ -131,23 +131,18 @@ func hero():
 		primary("수호자 소환" if item.hidden else "일반 소환",app.go.bind("summon",{"banner":banner},true),"find","gold","summon")
 	end()
 
-# 넓은 창의 왼쪽. 동료의 상반신과 이름, 전투에서 쓰는 모습을 보여 준다.
+# 넓은 창에서는 이름표 위의 정원에 동료를 세운다. 강화와 인사는 이 동료를 중심으로 반응한다.
 func showcase():
 	var h=aside_box.size.y
 	var w=aside-14.
 	var navy=Color("14204f")
-	picture=stage_art(A.bust(hero_key,Vector2(w,h),2.6,Vector2(.46,.37)),rarity_color,{"wash":Color(navy,.93),"wash_axis":Vector2(0,1),"wash_from":.53,"wash_to":.88})
-	# 전신은 그림판의 기운 모서리 앞에 세운다.
-	var foot_x=w-h*SLOPE
-	var n=206.
-	var box=Rect2(foot_x+8.-n*.42,h-n-20.,n,n)
+	picture=stage_art(A.texture("place-garden"),rarity_color,{"wash":Color(navy,.94),"wash_axis":Vector2(0,1),"wash_from":.42,"wash_to":.85,"dusk":0. if bright else .8})
+	var usable=w-h*SLOPE
+	var n=minf(usable-10.,h-188.)
+	var box=Rect2((usable-n)*.5+18.,(h-144.-n)*.57,n,n)
 	ring_host=aside_box
-	ring_center=box.get_center()
-	image(aside_box,A._light,A.center(Vector2(box.get_center().x,box.end.y-4.),Vector2(n*.92,n*.20)),Color(.06,.10,.28,.42))
-	figure=Doll.new().configure(aside_box,hero_key,box,reduced)
-	var hit=click(aside_box,box,"gesture",figure.hop)
-	hit.no_zoom=true
-	var plate_=layer(aside_box,Rect2(28,h-150.,box.position.x-30.,130))
+	standing(aside_box,box)
+	var plate_=layer(aside_box,Rect2(28,h-150.,usable-38.,130))
 	Day.mark(plate_,false)
 	badge(plate_,item.rarity,0,4,60)
 	if ent.owned and ent.enhance:level_tag=txt(plate_,"+%d"%ent.enhance,Rect2(70,0,80,41),30,WHITE,900,LEFT,"num")
@@ -185,18 +180,18 @@ func facts():
 	if P.away(p,hero_key):pin(top_bar,18+A.measure(item.role,24,850,"title")+12,30,"파견 중",SKY,13,true,22)
 	line(surface,aside+pad,hh-1.,bw)
 
-# 좁은 창에서는 상반신 그림 한 장 위에 정보를 얹는다.
+# 좁은 창은 왼쪽의 역할과 전투력, 오른쪽의 동료가 서로 겹치지 않게 둔다.
 func hero_stage():
 	var h=clampf(bw*.80,264.,360.)
 	var area=layer(body,Rect2(0,y,bw,h))
 	var navy=Color("14204f")
-	picture=cutout(area,A.bust(hero_key,Vector2(bw,h),1.95,Vector2(.55,.44)),Rect2(0,0,bw,h),0.,10.,Vector2(.5,.5),{"wash":Color(navy,.93),"wash_axis":Vector2(0,1),"wash_from":.40,"wash_to":.82})
+	picture=cutout(area,A.texture("place-garden"),Rect2(0,0,bw,h),0.,10.,Vector2(.5,.5),{"wash":Color(navy,.93),"wash_axis":Vector2(0,1),"wash_from":.40,"wash_to":.82})
 	plate(area,Rect2(0,h-4,bw,4),"tag",{"fill":rarity_color,"corner":2.,"lean":0.,"drop":Color.TRANSPARENT})
-	var tw=clampf(bw*.27,96.,128.)
-	standing(area,Rect2(bw-tw-14.,h-tw*1.16-14.,tw,tw*1.16))
+	var tw=minf(bw*.535,h*.82)
+	standing(area,Rect2(bw-tw-8.,21.,tw,h-45.))
 	ring_center+=area.position
 	var left=14.
-	var low=layer(area,Rect2(left,h-96.,bw-tw-left-26.,84.))
+	var low=layer(area,Rect2(left,h-96.,bw-tw-left-9.,84.))
 	Day.mark(low,false)
 	var bs=44.
 	badge(low,item.rarity,0,3,bs)
