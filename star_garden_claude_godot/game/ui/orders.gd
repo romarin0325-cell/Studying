@@ -427,16 +427,18 @@ func show_alarm():
 	if clear:call_="보호막으로 막아 냅니다" if glance.protected else "마지막 동료는 소멸하지 않습니다" if glance.last else "모두 대피 완료"
 	danger.call_out(TITLES.get(alert.pattern,alert.text.get_slice(" · ",0)),call_,remaining,alert.total,clear)
 
-## 수치 줄이 오른쪽 단추에 닿지 않게 글자와 간격을 고른다. [숫자, 이름, 간격, 짧은 이름]
-func stat_fit(pair,room):
-	var plans=[[16,12,11.,false],[16,12,8.,true],[15,12,6.,true],[14,11,5.,true],[13,11,4.,true]]
-	for q in plans:
-		var sum=0.
-		for item in pair:
-			var cap=item[0] if not q[3] else {"공격 간격":"간격","장판 피해":"피해"}.get(item[0],item[0])
-			sum+=A.measure(cap,q[1],700)+A.measure(item[1],q[0],880,"num")+9.+q[2]
-		if sum-q[2]<=room:return q
-	return plans.back()
+## 선택을 바꿔도 두 값의 시작점과 글자 크기를 고정한다. 가장 넓은 숫자로 다섯 자리를 예약한다.
+func unit_stats(parent,x,y,room,flame,power,speed_):
+	var px=16 if room>=202. else 14
+	var label_px=12
+	var power_w=ceilf(A.measure("88,888",px,900,"num"))+7.
+	var speed_w=ceilf(A.measure("88.88초",px,900,"num"))+6.
+	var left=42. if room>=202. else 36.
+	var mid=left+power_w+clampf(room-left-power_w-speed_w-32.,4.,15.)
+	txt(parent,"장판" if flame else "공격력",Rect2(x,y,left,20),label_px,MUTE,700,LEFT)
+	txt(parent,power,Rect2(x+left,y,power_w,20),px,WHITE,880,LEFT,"num",0,0,false)
+	txt(parent,"간격",Rect2(x+mid,y,28,20),label_px,MUTE,700,LEFT)
+	txt(parent,speed_,Rect2(x+mid+28.,y,speed_w,20),px,WHITE,880,LEFT,"num",0,0,false)
 
 func inspect():
 	if not strip:return
@@ -507,17 +509,11 @@ func inspect():
 	badge(drawer,h.get("rarity","UR"),minf(right-32.,x+A.measure(name_,19,850,"title")+8.),top+4.,32)
 	# 수치
 	var yy=24. if snug else 28.
-	var pair=[["장판 피해" if flame else "공격력",power],["공격 간격",speed_]]
-	if s.upgrades[id]>0:pair.append(["훈련","%d단계"%s.upgrades[id]])
-	var xx=x-1.
-	var fit=stat_fit(pair,w-88.-xx)
-	for item in pair:
-		var cap=item[0] if not fit[3] else {"공격 간격":"간격","장판 피해":"피해"}.get(item[0],item[0])
-		var cw=A.measure(cap,fit[1],700)+3.
-		txt(drawer,cap,Rect2(xx,yy,cw,20),fit[1],MUTE,700,LEFT)
-		var vw=A.measure(item[1],fit[0],880,"num")+4.
-		txt(drawer,item[1],Rect2(xx+cw+2.,yy,vw,20),fit[0],WHITE,880,LEFT,"num")
-		xx+=cw+vw+fit[2]
+	unit_stats(drawer,x-1.,yy,w-88.-(x-1.),flame,power,speed_)
+	if s.upgrades[id]>0:
+		# 훈련 단계는 성급과 같은 그림 안에 둔다. 훈련 전후로 수치가 밀리지 않는다.
+		var level=plate(drawer,Rect2(5,5,54,20),"royal",{"corner":4.,"lean":6.})
+		txt(level,"훈련 +%d"%s.upgrades[id],Rect2(1,0,52,20),12,AQUA,800)
 	if snug or not low_strip:
 		var by=yy+(18. if snug else 20.)
 		# 칸 위에 뜨는 특성 표식과 같은 그림을 앞에 붙여 무슨 표식인지 알게 한다.
@@ -532,11 +528,16 @@ func inspect():
 	var span=w-x-6.
 	var cost_w=roundf(clampf(span*.27,82.,112.))
 	var skill_w=span-cost_w*2.-10.
-	var entry=click(drawer,Rect2(x,y,skill_w,foot),"skill_info",detail.bind(true),"teal" if ready else "button")
+	var entry=click(drawer,Rect2(x,y,skill_w,foot),"skill_info",detail.bind(true),"button")
 	var sn=B.F.RUMI_DREAM.name if b.rumi_dream(caster) else b.skill_name(id)
-	txt(entry,sn,Rect2(7,foot*.31-11.,skill_w-14,22),14,WHITE,830)
-	var indicator="모두 변신" if id=="miracle_larva" else "직접 사용" if me else "%d성이 사용"%who if who else "대기"
-	txt(entry,"별빛 "+tx.replace("  ·  "," · ")+" · "+indicator,Rect2(5,foot*.72-9.,skill_w-10,18),12,WHITE,700)
+	# 누르면 설명 창이 열린다. 카드 탭과 설명 창 안의 '바로 사용'만 시전 입력이다.
+	var title=sn+" · 정보"
+	if A.measure(title,13,860)>skill_w-12.:title="필살기 정보"
+	txt(entry,title,Rect2(5,foot*.31-11.,skill_w-10,22),14,WHITE,830)
+	var indicator="전체 변신" if id=="miracle_larva" else "%d성 시전"%who if who else "대기"
+	var skill_fee="별빛 "+tx.replace("  ·  "," · ")
+	if A.measure(skill_fee+" · "+indicator,12,730)<=skill_w-10.:skill_fee+=" · "+indicator
+	txt(entry,skill_fee,Rect2(5,foot*.72-9.,skill_w-10,18),12,AQUA if ready else MUTE,700)
 	var target="경로 위" if flame else AIM.get(u.priority,"무작위")
 	var targeted=B.targeting_locked(id)
 	var a=click(drawer,Rect2(x+skill_w+5.,y,cost_w,foot),"target",null if targeted else switch_target,"off" if targeted else "button")
