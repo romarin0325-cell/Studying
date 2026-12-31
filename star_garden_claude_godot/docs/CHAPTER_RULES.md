@@ -34,7 +34,7 @@ For numerical buffs, duration is unchanged. Rank, training, enhancement and reli
 
 `cast(id)` keeps the same successful/failed command result. During ruins awakening a successful manual cast is allowed, pays normally, resolves normally, and then causes backlash. An invalid or unaffordable cast causes no backlash. Direct, scheduled and automatic casts share that same resolver; there is no exempt hidden cast path.
 
-The Auto adviser waits instead of choosing an unsafe ultimate. The UI reservation queue must call `rule_cast_warning(next_cast)` before removing the reservation and wait while it is nonempty. This guard is advisory: a deliberate immediate manual cast remains available. Cure Master's invulnerability resolves before backlash and can protect the team. Existing Antropy immunity, Cure Master adjacency and Golden Dragon charge protection are retained. Protection for every affected cell is snapshotted before any ally is disabled.
+The Auto adviser waits instead of choosing an unsafe ultimate. The UI reservation queue must call `rule_cast_warning(next_cast)` before removing the reservation and wait while it is nonempty. This guard is advisory: a deliberate immediate manual cast remains available. Cure Master's invulnerability resolves before backlash and can protect the team. Santa is conservatively warned when there is an empty cell: a new summon does not inherit the existing units' temporary invulnerability. The preview never consumes the summon RNG. Existing Antropy immunity, Cure Master adjacency and Golden Dragon charge protection are retained. Protection for every affected cell is snapshotted before any ally is disabled.
 
 ## Presentation API
 
@@ -54,7 +54,7 @@ Semantic events use the existing event queue:
 
 | Event | Payload in addition to `type`, `time` |
 |---|---|
-| `ruleStarlight` | `rule`, `amount` (actually recovered after capping), `requested`, `text` |
+| `ruleStarlight` | `rule`, `amount` (float, actually recovered after capping; UI may format decimals and should suppress zero), `requested`, `text` |
 | `ruleWarning`, `ruleAwaken`, `ruleSleep` | rule-status fields, `rule`, `text` |
 | `ruleThunder` | `rule`, `cells`, `victims`, `guarded`, `stun`, `text` |
 | `ruleBacklash` | same as thunder plus `hero` |

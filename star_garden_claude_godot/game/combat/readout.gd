@@ -350,7 +350,7 @@ func cast_preview(id):
 			if not first:out.append("보스를 우선으로 최대 5명에게 %s를 줍니다."%hit.call(16))
 			elif low and high:out.append("체력 %s 이하 %d명에게 %s, 나머지 %d명에게 %s를 줍니다."%[rate,low,hit.call(30),high,hit.call(16)])
 			else:out.append("보스를 우선으로 %d명에게 %s를 줍니다."%[first.size(),hit.call(30 if low else 16)])
-			out.append("적을 처치할 때마다 다음 적에게 이어집니다(최대 5회).")
+			out.append("적을 처치할 때마다 대상 1명을 추가합니다(추가 최대 5명 · 기본 대상 포함 총 최대 10명).")
 		"flurry":
 			var count=night_rabbit_targets()
 			out.append("가장 앞선 적 %d명에게 %s를 줍니다(최대 %d명)."%[mini(count,foes.size()),hit.call(9),count] if foes else "가장 앞선 적부터 최대 %d명에게 %s를 줍니다."%[count,hit.call(9)])

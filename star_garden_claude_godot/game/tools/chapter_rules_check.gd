@@ -82,6 +82,9 @@ func empire():
 	b.s.gauge=11;b.begin_wave(2);near(b.s.gauge,31,"empire next wave +20")
 	b.s.gauge=b.s.gaugeMax-3;b.begin_wave(3);near(b.s.gauge,b.s.gaugeMax,"empire capped")
 	check(last_event(b,"ruleStarlight").amount==3,"empire event actual capped amount")
+	b.s.gauge=b.s.gaugeMax-.2;b.begin_wave(4)
+	near(last_event(b,"ruleStarlight").amount,.2,"empire fractional cap event retains actual recovery")
+	b.begin_wave(5);near(last_event(b,"ruleStarlight").amount,0,"empire full gauge reports zero recovery")
 	restores(b,"empire no duplicate opening grant",1)
 	print("OBS empire opening=",minf(base.s.gauge+20,b.s.gaugeMax)," requested=20 capped_event=3")
 
@@ -91,14 +94,27 @@ func temple():
 		var base=fixture("",ids)
 		var b=fixture("temple",ids)
 		var key=B.F.ACTIVE_SKILLS[id]
+		var original=b.combat_stats(b.best_unit("star_boy"))
 		check(base.cast(id).ok and b.cast(id).ok,"temple cast "+id)
 		near(b.buff(key),base.buff(key),"temple duration unchanged "+id)
 		near(b.buff_scale(key),base.buff_scale(key)*2,"temple potency double "+id)
+		var actual=b.combat_stats(b.best_unit("star_boy"))
+		if B.F.ULT_BUFF[key].has("power"):near(actual.damage/original.damage,1+B.F.ULT_BUFF[key].power*2,"actual ally power "+id)
+		if B.F.ULT_BUFF[key].has("speed"):near(original.cooldown/actual.cooldown,1+B.F.ULT_BUFF[key].speed*2,"actual ally speed "+id)
+		var preview=" ".join(b.cast_preview(id).lines)
+		check(preview.contains("130%" if key=="echo" else str(int(B.F.ULT_BUFF[key].get("power",B.F.ULT_BUFF[key].get("speed",0))*200))+"%"),"amplified live preview "+id)
 		near(b.s.gauge,base.s.gauge,"temple gauge cost unchanged "+id)
 		if id=="jasmine":near(b.s.stats.damage,base.s.stats.damage,"jasmine direct damage unchanged")
 		if id=="santa":check(b.s.board.count(null)==base.s.board.count(null),"santa summon count unchanged")
 		restores(b,"temple buff "+id,2)
 		print("OBS temple ",id," scale=",b.buff_scale(key)," duration=",b.buff(key))
+	# Actual echo shot, rather than merely the scale getter, carries 130%.
+	var echo=fixture("temple",["rumi","star_boy","siren","guardian","antropy"])
+	echo.cast("rumi");var shooter=echo.best_unit("star_boy")
+	echo.s.enemies[0].progress=300
+	check(echo.attack(shooter,echo.s.board.find(shooter)),"Rumi echo actual attack")
+	check(echo.s.shots.size()==2,"Rumi still adds exactly one shot")
+	if echo.s.shots.size()==2:near(echo.s.shots[1].damage/echo.s.shots[0].damage,1.3,"Rumi echo damage coefficient")
 	# Attack/haste max-overlap does not become multiplicative when both double.
 	var b=fixture("temple",["siren","silver_rabbit","jasmine","ancient_dragon","star_boy"])
 	var u=b.best_unit("star_boy"); var naked=b.combat_stats(u)
@@ -171,6 +187,8 @@ func ruins():
 	b=fixture("ruins");b.s.waveTime=10;b.s.time=10
 	b._ensure_memory();b._update_memory()
 	var planned=b._pick_skill(1)
+	b.s.rule="";var unguarded_plan=b._pick_skill(1);b.s.rule="ruins"
+	check(unguarded_plan!="" and unguarded_plan!="cure_master","control Auto would have spent a harmful skill")
 	check(planned in ["","cure_master"],"auto adviser does not spend harmful ult in awakening")
 	check(b.cast("cure_master").ok,"protective manual cast")
 	check(last_event(b,"ruleBacklash").victims.is_empty(),"invulnerability is applied before backlash")
@@ -179,6 +197,25 @@ func ruins():
 	check(not b.rule_status().active,"ruins exact end boundary")
 	check(b.cast("luna").ok and not last_event(b,"ruleBacklash"),"first safe end-boundary cast")
 	b.begin_wave(2);check(b.rule_status().phase=="idle" and b.s.waveTime==0,"ruins per-wave reset")
+	b=fixture("ruins",["santa","star_boy","siren","luna","guardian"])
+	b.s.waveTime=10;b.s.time=10
+	for a in b.s.board:
+		if a:a.invincible=4
+	var old_uids=b.s.board.filter(func(a):return a!=null).map(func(a):return a.uid)
+	var warning=b.rule_cast_warning("santa")
+	check(warning!="","ruins warns about an unprotected future Santa summon")
+	check(b.cast("santa").ok,"ruins deliberate Santa cast remains available")
+	var newcomers=b.s.board.filter(func(a):return a!=null and a.uid not in old_uids)
+	check(newcomers.size()==1,"Santa still summons exactly one new ally")
+	if newcomers:near(newcomers[0].disabled,1.5,"Santa newcomer receives normal backlash")
+	print("OBS ruins Santa all-existing-protected warning=",warning," new_stun=",newcomers[0].disabled if newcomers else -1)
+	b=fixture("ruins",["santa","star_boy","siren","luna","guardian"])
+	b.s.waveTime=10;b.s.time=10
+	while b.free_cell()>=0:b.place("star_boy")
+	for a in b.s.board:a.invincible=4
+	check(b.rule_cast_warning("santa")=="","full board Santa has no immediate new vulnerable summon")
+	b.cast("santa")
+	check(b.s.reserves.size()==1 and last_event(b,"ruleBacklash").victims.is_empty(),"full board Santa queues safely without changing its effect")
 	print("OBS ruins warning=8 active=[10,14) repeat=18 stun=1.5 direct_resolves=true")
 
 func canyon():
@@ -217,6 +254,10 @@ func canyon():
 	b.s.phase="reward";var t=b.s.waveTime;advance(b,2)
 	near(b.s.waveTime,t,"reward screen freezes chapter clock")
 	b.begin_wave(2);check(b.rule_status().phase=="idle","canyon per-wave reset")
+	b=fixture("canyon");b.s.board.fill(null);b.place("star_boy",1,12)
+	b.s.board[12].invincible=.05;b.s.time=11.95;b.s.waveTime=11.95
+	advance(b,.05)
+	near(b.s.board[12].disabled,2,"canyon immunity expired exactly at impact is not extended")
 	print("OBS canyon cells=[7,11,12,13,17] warning=2.5 impact=12 repeat=12 stun=2")
 
 func luna():
@@ -244,6 +285,25 @@ func luna():
 	for i in 12:b.spawn_enemy({"kind":"grunt","hp":1000000 if i<5 else 1})
 	b.cast("luna")
 	check(last_event(b,"skill").targets.size()==5,"unreached weak enemies do not extend luna")
+	# Luna's basic-attack doubling and the skill's 16/30 factors are separate.
+	for row in [[false,1.0,1.0],[false,.4,2.0],[true,1.0,1.35],[true,.4,2.7]]:
+		b=fixture("",["luna","star_boy","siren","guardian","antropy"])
+		b.s.enemies=[]
+		var foe=b.spawn_enemy({"kind":"boss" if row[0] else "grunt","hp":1000000})
+		foe.hp=foe.maxHp*row[1]
+		var initial=foe.hp
+		var u=b.best_unit("luna")
+		var power=b.combat_stats(u).damage
+		var shot=b.fire(u,b.s.board.find(u),foe,null,b.combat_stats(u),1,false,false)
+		b.apply_hit(shot)
+		near(initial-foe.hp,power*row[2],"luna basic threshold/boss factor "+str(row))
+	b=fixture("",["luna","star_boy","siren","guardian","antropy"])
+	b.s.enemies=[]
+	var low_boss=b.spawn_enemy({"kind":"boss","hp":1000000});low_boss.hp=400000
+	var ultimate_base=b.combat_stats(b.best_unit("luna")).damage
+	b.cast("luna")
+	near(400000-low_boss.hp,ultimate_base*30*1.35,"luna low-health boss skill is 30x*1.35, not 60x")
+	print("OBS luna basic_factors normal=1 low_hp=2 boss=1.35 low_boss=2.7 ultimate_low_boss=30*1.35")
 
 func library_baseline():
 	var total=0
@@ -268,6 +328,18 @@ func library_baseline():
 	check(outcomes[0].firstPerfect==false and outcomes[1].firstPerfect==true and outcomes[2].firstPerfect==false,"perfect reward only first time")
 	print("OBS library total=",total," replay_receipts=",P.encode(outcomes))
 
+func readout_purity():
+	for rule in ["empire","temple","ruins","canyon","moonlit"]:
+		var b=fixture(rule)
+		b.s.waveTime=10;b.s.time=10
+		var before=b.serialize()
+		var events=b.s.events.duplicate(true)
+		for i in 50:
+			b.rule_status()
+			b.rule_cast_warning("siren")
+			b.cast_preview("siren")
+		check(b.serialize()==before and b.s.events==events,"rule/skill previews do not mutate state or RNG "+rule)
+
 func _initialize():
 	print("RULE_TEST seed=",SEED," step=0.05 engine=",Engine.get_version_info().string)
 	chapter_mapping()
@@ -277,5 +349,6 @@ func _initialize():
 	canyon()
 	luna()
 	library_baseline()
+	readout_purity()
 	print("CHAPTER_RULES checks=",checks," errors=",problems)
 	quit(1 if problems else 0)

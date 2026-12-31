@@ -1,0 +1,68 @@
+{
+  "source_tree": "4c2408688a238dc5fc1aeb39d3945b0e780d141f",
+  "source_commit": "94b803f06853abfdfce92d4abe090cf937cff187",
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "game",
+    "--script",
+    "res://tools/day.gd",
+    "--",
+    "player=0",
+    "plan=day2",
+    "rule=1",
+    "edge=1",
+    "verbose=1"
+  ],
+  "exit_code": 0,
+  "script_error_lines": [],
+  "profile": "fresh, synthetic player 0; progression earned through existing simulator commands",
+  "step_seconds": 0.05,
+  "attack_boost": 1,
+  "engine": "4.8.stable.official.6b1d9928d",
+  "cleared_stages": 31,
+  "last_cleared_stage": 31,
+  "new_stage_attempts": 69,
+  "new_stage_wins": 31,
+  "new_stage_losses": 38,
+  "all_battles": 163,
+  "last_scheduled_hour": 33,
+  "play_sessions_hours": [
+    [
+      0,
+      1.5
+    ],
+    [
+      3,
+      4.5
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      24,
+      25.5
+    ],
+    [
+      27,
+      28.5
+    ],
+    [
+      31,
+      33
+    ]
+  ],
+  "last_stage_attempts": {
+    "stage": 32,
+    "attempts": 3,
+    "wins": 0
+  },
+  "log_sha256": "300add6f60e15e3be3462815f2c0de1205e9148e145d5deeadefdb9fe23cdca9",
+  "limitations": [
+    "One Auto seed, not human play, fresh profile was in memory",
+    "Scheduled simulation ended at 31 cleared stages, not all 36",
+    "Captured before the later Santa-preview guard and fractional event telemetry corrections; those are verified in chapter-rules.log"
+  ]
+}

@@ -100,7 +100,7 @@ func _open_rule(number: int):
 		"empire":
 			var before=s.gauge
 			add_gauge(r.starlight)
-			event("ruleStarlight",{"rule":s.rule,"amount":roundi(s.gauge-before),"requested":r.starlight,"text":"마도제국 · 별빛 20 회복"})
+			event("ruleStarlight",{"rule":s.rule,"amount":s.gauge-before,"requested":r.starlight,"text":"마도제국 · 별빛 회복"})
 		"shower":
 			var before=s.gauge
 			add_gauge(r.starlight)
@@ -143,6 +143,10 @@ func rule_status(at = -1.0) -> Dictionary:
 func rule_cast_warning(id: String) -> String:
 	if s.get("rule","")!="ruins" or not rule_status().active: return ""
 	if H.has(id) and H[id].skill.type=="lemonade": return ""
+	# A newly summoned ally does not inherit existing units' timed wards. The
+	# random summon is not rolled just to preview it: warn conservatively.
+	if H.has(id) and H[id].skill.type=="gift" and free_cell()>=0:
+		return "유적 각성 · 새로 소환되는 동료가 기절할 수 있습니다."
 	for i in CELLS:
 		if s.board[i] and not immune(i): return "유적 각성 · 사용 후 아군 전체 %s초 기절"%str(trail_rules.ruins.stun)
 	return ""
