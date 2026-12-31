@@ -85,6 +85,9 @@ func launch():
 		quit(3)
 		return
 	if mode=="gallery":await gallery()
+	if mode=="maps":
+		await maps(int(data))
+		await wait_frames(155)
 	if mode=="bench":
 		frames_log=FileAccess.open(out.path_join("frames.csv"),FileAccess.WRITE)
 		frames_log.store_line("test,frame,us,nodes,objects,static_bytes,video_bytes")
@@ -263,3 +266,119 @@ func gallery():
 	await wait_frames(4)
 	await capture("boss")
 	board.queue_free()
+
+func maps(stage):
+	await begin(stage)
+	if stage==1:
+		check(app.command(run_.summon(7)),"summon for detail")
+		await wait_frames(16)
+		var initial=run_.s.gauge
+		layer_.pick(7)
+		layer_.detail(true)
+		await wait_frames(26)
+		check(run_.s.gauge==initial and app.top().page_id=="skill_info","info only")
+		await capture("info")
+		app.close()
+		await wait_frames(25)
+		if app.paused:layer_.pause()
+		check(layer_.playing(),"return to battle")
+	populate("red_dragon")
+	var s=run_.s
+	var region=s.rule
+	var rule=P.trail_rules[region]
+	s.oathMods.regen=0. # Isolate the single command cost from per-tick gauge recovery.
+	s.waveTime=.1
+	s.board[12]=run_.make_unit("gold_dragon",3)
+	s.board[12].cooldown=99.
+	s.board[0]=run_.make_unit("guardian",3)
+	s.board[0].cooldown=99.
+	s.gauge=s.gaugeMax
+	await wait_frames(28)
+	check(region==["empire","temple","ruins","canyon"][int((stage-1)/9)],"chapter")
+	await capture(region)
+	if region=="empire":
+		var fx=layer_.field.effects
+		var n=fx.floats.size()
+		run_._open_rule(2)
+		app.events()
+		check(fx.floats.size()==n,"no zero gain")
+		s.gauge=s.gaugeMax-.2
+		run_._open_rule(3)
+		app.events()
+		check(fx.floats.size()==n+1 and fx.floats.back().text=="별빛 +0.2","fractional gain")
+		await wait_frames(14)
+		await capture("starlight")
+		await controls()
+		return
+	if region=="temple":return
+	s.waveTime=rule.first-rule.warning-.08
+	await wait_frames(32)
+	check(run_.rule_status().warning,"warning")
+	await capture("warning")
+	var boss=run_.spawn_enemy({"kind":"boss","hp":9000000,"boss":"poseidon"})
+	boss.boss="poseidon"
+	boss.progress=1010.
+	run_._warn(boss,"seal","가로줄 기절",8.)
+	app.events()
+	await wait_frames(18)
+	check(s.telegraph and run_.rule_status().warning,"boss and chapter")
+	await capture("simultaneous")
+	s.waveTime=rule.first-.09
+	await wait_frames(13)
+	await capture("impact")
+	if region=="canyon":
+		check(run_.rule_status().cells==[7,11,12,13,17],"five marked cells")
+		check(s.board[7].disabled>0 and s.board[12].disabled>0 and s.board[0].disabled<=0,"targeted occupants")
+		return
+	var id="red_dragon"
+	check(run_.rule_status().active and run_.rule_cast_warning(id)!="","unsafe cast")
+	layer_.reserve_cast(id)
+	var saved=s.gauge
+	var cost=run_.skill_cost(id)
+	await wait_frames(28)
+	check(layer_.next_cast==id and s.gauge==saved,"reservation held")
+	await capture("reserved")
+	s.waveTime=rule.first+rule.active-.09
+	await wait_frames(21)
+	check(layer_.next_cast=="" and s.gauge==saved-cost,"single release after sleep")
+	await capture("released")
+	s.waveTime=rule.first+rule.every+.3
+	s.gauge=s.gaugeMax
+	await wait_frames(12)
+	layer_.reserve_cast(id)
+	layer_.cast_now(id)
+	check(s.board[7].disabled>0. and layer_.next_cast=="" and s.gauge==s.gaugeMax-cost,"manual cast + backlash once")
+	await wait_frames(16)
+	await capture("backlash")
+
+func controls():
+	var s=run_.s
+	var id="red_dragon"
+	s.gauge=0.
+	layer_.cast_now(id)
+	check(s.gauge==0. and run_.cast_problem(id)!=null,"insufficient")
+	var cost=run_.skill_cost(id)
+	s.gauge=s.gaugeMax
+	s.board[7].disabled=1.
+	var allowed=run_.cast_problem(id)==null
+	layer_.cast_now(id)
+	print("CAST gauge=",s.gauge," max=",s.gaugeMax," cost=",cost," playing=",layer_.playing()," top=",app.top().page_id," paused=",app.paused," queue=",layer_.next_cast)
+	check(s.gauge==s.gaugeMax-(cost if allowed else 0),"stun per combat, allowed="+str(allowed))
+	s.board[7].disabled=0.
+	await wait_frames(90)
+	check(layer_.playing(),"ready to cast again")
+	s.gauge=s.gaugeMax
+	app.store.value.settings.cutin=true
+	layer_.cast_now("gold_dragon")
+	var after=s.gauge
+	print("CAST top=",app.top().page_id," gold=",after," busy=",layer_.cut_busy()," stop=",app.hit_stop," lead=",layer_.omen.lead," problem=",run_.cast_problem("gold_dragon"))
+	check(after==s.gaugeMax-run_.skill_cost("gold_dragon") and layer_.cut_busy(),"one cast with cut-in")
+	layer_.cast_now(id)
+	check(layer_.next_cast==id and s.gauge==after,"no double spending during cut-in")
+	s.gauge=s.gaugeMax # Supply the second cost while the cut-in is open.
+	await wait_frames(115)
+	check(layer_.next_cast=="" and s.gauge==s.gaugeMax-cost,"one cast after cut-in")
+	app.store.value.settings.cutin=false
+	s.gauge=s.gaugeMax
+	layer_.cast_now("gold_dragon")
+	check(run_.cast_lock("gold_dragon") and s.gauge==s.gaugeMax,"no recast during charge")
