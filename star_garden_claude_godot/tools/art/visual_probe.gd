@@ -1,0 +1,219 @@
+extends SceneTree
+## Run from the selected 36-stage game directory, with this script's absolute path.
+## --fixed-fps 60 --disable-vsync --audio-driver Dummy --script ... -- compare <out>
+## Only an in-memory account is used. No rule is active in the three-way comparison.
+const Game=preload("res://scenes/Garden.tscn")
+const P=preload("res://profile/journal.gd")
+const AT=1797894000000
+const SEED=20270101
+const DECK=["guardian","gold_dragon","red_dragon","luna","zeke"]
+const ROAD=[146.,225.,284.,335.,449.,656.,838.,1030.,1284.,1440.,1660.,1880.,2040.]
+var app
+var out
+var mode
+var data
+var failed=0
+var layer_
+var run_
+var frames_log
+var last_us=0
+
+func _initialize():
+	var args=OS.get_cmdline_user_args()
+	if args.size()<2:
+		quit(2)
+		return
+	mode=args[0]
+	out=args[1]
+	data=args[2] if args.size()>2 else ""
+	if not out.is_absolute_path() or out.begins_with("user://"):
+		quit(2)
+		return
+	DirAccess.make_dir_recursive_absolute(out)
+	root.unfocusable=true
+	root.position=Vector2i(-5600,-4400)
+	launch.call_deferred()
+
+func account():
+	var p=P.create_profile(AT)
+	p.ftue=P.fresh_ftue(true)
+	p.firstTen=true
+	p.eventSeen=P.period("event",AT).id
+	p.beginner.did=["greet","relic","gift"]
+	p.settings.auto=false
+	p.settings.cutin=false
+	p.settings.reduced=false
+	p.dust=1900000
+	p.dreams=12840
+	p.cleared=36
+	p.noticeLate=P.C.LATE_COMPANIONS.duplicate()
+	for id in P.H:
+		var a=p.heroes[id]
+		a.owned=true
+		a.level=12
+		a.enhance=1
+		a.copies=6
+		a.bond=10
+	for id in p.beds:p.beds[id]=8
+	p.deck=DECK.duplicate()
+	p.equipped=[]
+	p.partner="luna"
+	return p
+
+func check(condition,label):
+	if not condition:
+		failed+=1
+		print("FAIL ",label)
+	else:print("PASS ",label)
+
+func wait_frames(count):
+	for i in count:await process_frame
+
+func launch():
+	seed(SEED)
+	app=Game.instantiate()
+	app.clock_override=AT
+	app.fixture=account()
+	app.show_title=false
+	app.bright=data!="night"
+	if mode in ["compare","bench"] and P.C.has("CHAPTER_RULES"):P.C.CHAPTER_RULES=[]
+	root.add_child(app)
+	print("RUN ",mode," seed=",SEED," size=",root.size," store=",ProjectSettings.globalize_path("user://"))
+	await wait_frames(45)
+	check(app.store._memory_only,"memory profile")
+	if not app.store._memory_only:
+		quit(3)
+		return
+	if mode=="bench":
+		frames_log=FileAccess.open(out.path_join("frames.csv"),FileAccess.WRITE)
+		frames_log.store_line("test,frame,us,nodes,objects,static_bytes,video_bytes")
+		await water()
+	if mode in ["bench","compare"]:
+		await begin(12)
+		if mode=="compare":
+			for id in ["gold_dragon","guardian"]:await attack(id)
+			for id in ["red_dragon","gold_dragon","luna","zeke"]:await ultimate(id)
+			populate("",true)
+			for i in 120:
+				await process_frame
+				if i in [14,40,108]:await capture("dense_%03d"%i)
+		else:
+			populate("",true)
+			await sample("dense",900)
+			await sample("sustain",1800)
+			frames_log.close()
+	print("DONE failures=",failed)
+	run_=null
+	layer_=null
+	await app.finish_exit()
+	quit(1 if failed else 0)
+
+func begin(stage):
+	var result=app.act("begin",{"mode":"main","stage":stage,"deck":DECK.duplicate(),"relics":[]})
+	check(result.ok,"begin %d"%stage)
+	app.store.value.active.seed=SEED
+	last_us=Time.get_ticks_usec()
+	app.resume()
+	app.speed=1
+	run_=app.run
+	if mode=="bench":
+		await sample("cold",120)
+		await sample("warm",240)
+	else:await wait_frames(126)
+	layer_=app.base
+	print("CASE stage=",stage," speed=",app.speed," deck=",run_.s.deck," seed=",run_.s.seed," field=",layer_.field.size," rule=",run_.s.get("rule",""))
+
+func populate(id,dense=false,cell=7):
+	var s=run_.s
+	s.board.fill(null)
+	for k in ["enemies","shots","zones","finishers","volleys","bombs","events","castWave"]:
+		if s.has(k):s[k].clear()
+	s.time=8.
+	s.waveTime=8.
+	s.nextId+=1000
+	s.gauge=200
+	s.gold=500
+	s.phase="combat"
+	s.spawnIn=999.
+	s.queue=[{"kind":"grunt","hp":100,"spawnIn":999.}]
+	s.rng=SEED
+	s.critRng=SEED
+	app.accumulator=0.
+	app.slow_motion=0.
+	app.hit_stop=0.
+	for i in (25 if dense else 1):
+		var u=run_.make_unit(DECK[i%5] if dense else id,3)
+		u.born=-1.
+		u.cooldown=i*.018 if dense else 99.
+		s.board[i if dense else cell]=u
+	for i in (52 if dense else ROAD.size()):
+		var foe=run_.spawn_enemy({"kind":"grunt","hp":9000000})
+		foe.progress=float(i)*39.+40. if dense else ROAD[i]
+		foe.speed=0.
+		if id=="luna" and i<4:foe.hp=1.
+	run_.drain()
+	layer_.update_hud()
+
+func attack(id):
+	populate(id)
+	await wait_frames(16)
+	app.accumulator=0.
+	check(run_.attack(run_.s.board[7],7),"attack "+id)
+	app.events()
+	await series(id+"_attack",[1,3,5,7,9,12,17,23])
+	await wait_frames(55)
+
+func ultimate(id):
+	populate(id,false,17)
+	await wait_frames(18)
+	app.accumulator=0.
+	layer_.manual=id
+	check(app.command(run_.cast(id)),"cast "+id)
+	layer_.manual=""
+	var moments=[5,13,19,24,31,43,58,76]
+	if id=="gold_dragon":moments=[12,29,59,272,287,293,298,302,307,313,319,327,334,342,357,373,389]
+	await series(id+"_cast",moments)
+	await wait_frames(120)
+
+func series(label,moments):
+	for i in range(1,moments.back()+1):
+		await process_frame
+		if i in moments:await capture("%s_%03d"%[label,i])
+
+func capture(label):
+	await RenderingServer.frame_post_draw
+	var img=root.get_texture().get_image()
+	var fp=out.path_join(label)
+	if img.get_format()>=Image.FORMAT_RF:
+		img.convert(Image.FORMAT_RGBAH)
+		var f=FileAccess.open(fp+".half",FileAccess.WRITE)
+		f.store_32(img.get_width())
+		f.store_32(img.get_height())
+		f.store_buffer(img.get_data())
+		f.close()
+	else:img.save_png(fp+".png")
+	print("SHOT ",label," frame=",Engine.get_process_frames()," sim=",run_.s.time if run_ else 0.," shots=",run_.s.shots.size() if run_ else 0)
+
+func water():
+	app.go("garden",{},true)
+	await wait_frames(80)
+	var before=app.store.value.beds[app.base.selected]
+	await sample("water",360)
+	check(app.store.value.beds[app.base.selected]-before==40,"40 pours at 9-frame intervals")
+	app.go("home",{},true)
+	await wait_frames(50)
+
+func sample(label,count):
+	if label!="cold":last_us=Time.get_ticks_usec()
+	var elapsed=[]
+	for i in count:
+		if label=="water" and i%9==0:app.base.grow()
+		await process_frame
+		var now=Time.get_ticks_usec()
+		var us=now-last_us
+		last_us=now
+		elapsed.append(us)
+		frames_log.store_line("%s,%d,%d,%d,%d,%d,%d"%[label,i,us,get_node_count(),Performance.get_monitor(Performance.OBJECT_COUNT),OS.get_static_memory_usage(),Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)])
+	elapsed.sort()
+	print("STATS ",label," n=",count," p95_us=",elapsed[ceili(count*.95)-1]," p99_us=",elapsed[ceili(count*.99)-1]," max_us=",elapsed.back()," >33ms=",elapsed.filter(func(n):return n>33333).size()," static=",OS.get_static_memory_usage())
+
