@@ -2252,13 +2252,13 @@
     ]
   },
   "cinderella": {
-    "match": "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2",
+    "match": "7e161d308a48b42e533ae99f7fd9255c628a1b09435347f57a6ad69bbf730ad8",
     "frame": [
       253,
       204
     ],
     "pattern": "400ad20427e825746541cfe1aa1b1d34a4c3478b570e648dcf5f3cc5b0143be9",
-    "sha256": "9cfae7a3044396007f5931b8b986d457a8cdc24064fa63164c1d925b798d15cd",
+    "sha256": "1709c2d3c7a1ad3434a35e6eb9e835e590ad06001ba9a141c7b0998240cf3c63",
     "parts": [
       {
         "name": "ribbon_west",
@@ -2297,8 +2297,8 @@
         ],
         "region": [
           512,
-          0,
-          112,
+          208,
+          128,
           208
         ],
         "phase": 0.58

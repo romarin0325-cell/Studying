@@ -358,19 +358,19 @@
     },
     {
       "key": "unit-cinderella",
-      "source": "defense_public/assets/cast-v2/cinderella.png",
-      "originalSHA256": "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2",
+      "source": "defense_public/assets/cast-v2/cinderella-hair-tip-20261225.png",
+      "originalSHA256": "7e161d308a48b42e533ae99f7fd9255c628a1b09435347f57a6ad69bbf730ad8",
       "asset": "art/cast/cinderella.png",
       "installed": {
         "width": 1024,
         "height": 1024,
         "hasAlpha": true,
-        "sha256": "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2"
+        "sha256": "7e161d308a48b42e533ae99f7fd9255c628a1b09435347f57a6ad69bbf730ad8"
       },
       "web": {
-        "path": "./assets/optimized/cast-v2/cinderella.webp",
-        "bytes": 91954,
-        "sha256": "2f56e42eacd74fbecc10084b0288b248124851d50ecba7f42ff3bc3af566f8d2",
+        "path": "./assets/optimized/cast-v2/cinderella-hair-tip-20261225.webp",
+        "bytes": 93852,
+        "sha256": "a0bcc8bd829e5fe69602709d21e997ee8e63f4848ae2384d0602a1d333cef911",
         "metadata": {
           "width": 640,
           "height": 640,
@@ -378,8 +378,17 @@
           "codec": "webp"
         }
       },
-      "alphaMismatch": 0,
-      "meanVisibleRGBvsSelectedWebP": 3.249388447905746
+      "repair": {
+        "previousSHA256": "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2",
+        "record": "defense/docs/art/cinderella-hair-tip-20261225.json",
+        "changedPixels": [
+          520,
+          795,
+          0,
+          0
+        ],
+        "otherPixelsChanged": 0
+      }
     },
     {
       "key": "unit-snow_rabbit",
