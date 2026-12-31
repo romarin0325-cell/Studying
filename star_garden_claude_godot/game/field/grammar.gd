@@ -293,3 +293,48 @@ func pose(item,u,i,age):
 		_:
 			out.facing="down"
 	return out
+
+# Mouth and target remain in field space. The painted nozzle never changes
+# orientation or jumps between mirrored frames. Front and tail move separately.
+func dragon_stream(mouth,to,c,age,arrival,hold,gold,power=1.):
+	if age<0. or age>arrival+hold:return
+	var line=to-mouth
+	var length=line.length()
+	if length<1.:return
+	var normal=line.normalized().orthogonal()
+	var f=ramp(age,0.,arrival)
+	var after=ramp(age,arrival,arrival+hold)
+	var breath=smoothstep(.0,.28,f)*(1.-smoothstep(.56,.98,after))
+	var heat=Color("fff39c" if gold else "ffac45")
+	var head=ramp(f,.19,1.)
+	head*=1.+.25*(1.-head)
+	var tail=smoothstep(.37,1.,after)
+	var source=mouth+line*tail
+	var tip=mouth+line*head
+	var span=length*(head-tail)
+	var charge=bell(f,0.,.52)
+	mist(mouth,52.+75.*charge,c,(.43*breath+.51*charge)*(1.-tail))
+	spark(mouth,(11.+8.*charge)*power,heat,maxf(breath,charge)*(1.-tail),line.angle(),1.13)
+	if span<1.:return
+	var girth=power*(.93+.044*sin(21.*age))*(1.-.65*tail)
+	var width=minf(242. if gold else 166.,span*.66)*girth
+	var key="gold_breath" if gold else "fire_breath"
+	var pin=Vector2(.004,.50 if gold else .52)
+	var ratio=.6444 if gold else .5814
+	# Draw the stream behind the mouth. The head is bounded by the live target.
+	streak(source,tip,c,width*.30,1.,0.,breath*.49)
+	prop(key,source,span,breath,line.angle(),.24*tail,false,pin,Vector2(1.,width/(span*ratio)))
+	streak(source,tip,heat,clampf(width*.046,2.,12.),.94,.0,breath*(.54 if gold else .38))
+	for j in (4 if low else 10):
+		var q=fposmod(age*(2.5 if gold else 3.1)+j*.38197,1.)
+		var side=-1. if j%2==0 else 1.
+		var band=normal*side*(.29+.08*sin(j*3.1+q*TAU))*width
+		var tip_=source.lerp(tip,q)+band*q
+		var rear=maxf(q-.18,0.)
+		var alpha=breath*bell(q)
+		stroke(source.lerp(tip,rear)+band*rear,tip_,heat,2.8*power,alpha*.78)
+		if gold:spark(tip_,5.7,PEARL,alpha,line.angle(),1.45)
+		else:mist(tip_,15.,heat,alpha*.8)
+	if f>=1.:
+		mist(to,width*.78,c,breath*.62)
+		ring(to,13.+46.*rise(after,0.,.73),heat,breath*.67,3.8,.65)

@@ -596,6 +596,14 @@ func plan(e,centre):
 	var event={"birth":start,"lead":lead,"life":length,"peak":peak,"cue":e,"origin":origin,"main":main,"targets":pts,"id":id,"kind":e.kind,
 		"seed":idx,"color":act.hue,"hits":hits,"amount":opulence,"manual":manual,"punch":spec.punch,"voice":spec.voice,
 		"tier":Score.GRADE[B.H[id].rarity],"scope":act.scope,"pace":pace,"reach":Score.reach_of(e.kind)[3],"wave":wave,"act":act,"chain":chain}
+	if e.kind=="dragon":
+		for pose_ in field.actors.poses.values():
+			if pose_.id==id and (pose_.cell-Vector2(0,13)).distance_to(origin)<1.:
+				event.caster=pose_.hero.uid
+				break
+	if e.kind=="execute" and pts.size()>5:
+		# Count only the targets returned by combat. Threshold marks are independent.
+		schedule(start+pts[5].at,floater.bind("연쇄 +%d"%(pts.size()-5),Vector2(360,607),A.GOLD,23,true))
 	skills.append(event)
 	if skills.size()>5:skills.pop_front()
 	if e.kind=="dividend" and not reduced:money.append({"value":B.F.QUEEN_TAX,"time":start+.94})

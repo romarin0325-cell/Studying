@@ -135,7 +135,7 @@ func _draw():
 # continues as a fading wake. No new positions, hits or timers enter battle.
 func spread(id,p,c,gain,q,wake):
 	var fade=1.-smoothstep(0.,1.,wake)
-	var amount=smoothstep(0.,.42,q)*fade
+	var amount=smoothstep(0.,.42,q)*fade*lerpf(.25,1.,alpha_gain)
 	var travel=1.-pow(1.-q,1.42)
 	if B.H[id].shape=="pulse":
 		var radius=B.H[id].radius
