@@ -66,6 +66,28 @@ func build():
 	txt(self,hint,Rect2(16,bt+26,W-32,23),14,WHITE,560)
 	btn(self,Rect2(mid-90,bt+57,180,47),"save_later","나중에 고르기",later,"button",16,"home")
 
+# The offer pair shares one scale in the original 512-unit drawing space.
+# Width is limited by the wider silhouette, height by the tallest hat or ears.
+# Centre the body on x=256 unless a wing would clip. Sole line is y=480.
+static func offer_rect(id,offers,width,height):
+	var room=Rect2(10.,49.,width-20.,height-60.)
+	var k=INF
+	var below=0.
+	var above=0.
+	for offer in offers:
+		var bounds=A.box(A.region.figures[offer.id])
+		var unit=512./A.region.side[offer.id]
+		above=maxf(above,480.-bounds.position.y*unit)
+		below=maxf(below,bounds.end.y*unit-480.)
+		k=minf(k,room.size.x/(bounds.size.x*unit))
+	k=minf(k,room.size.y/(above+below))
+	var bounds=A.box(A.region.figures[id])
+	var unit=512./A.region.side[id]
+	var wh=bounds.size*unit*k
+	var x=width*.5+(bounds.position.x*unit-256.)*k
+	var foot=room.get_center().y+(above-below)*k*.5
+	return Rect2(Vector2(clampf(x,room.position.x,room.end.x-wh.x),foot-(480.-bounds.position.y*unit)*k),wh)
+
 func card(o,index,rect,sy):
 	var id=o.id
 	var h=P.H[id]
@@ -83,12 +105,10 @@ func card(o,index,rect,sy):
 	var ghost=txt(stage_,h.rarity,Rect2(-w,0.,w*3.-12.,gp*1.35),roundi(gp),Color.WHITE,900,MID,"slant",0,0,false)
 	ghost.add_theme_color_override("font_color",Color(1,1,1,.72) if bright else Color(1,1,1,.10))
 	ghost.set_meta("ornament",true)
-	var band=actor_h*.32
-	cutout(stage_,"eyes-"+id,Rect2(0,actor_h*.27,w-12,band),0.,0.,Vector2(.5,.45))
-	plate(stage_,Rect2(0,actor_h*.27-3.,w-12,3.),"tag",{"fill":tone,"lean":0.,"corner":0.})
-	plate(stage_,Rect2(0,actor_h*.27+band,w-12,3.),"tag",{"fill":tone,"lean":0.,"corner":0.})
-	var actor=art(b,A.figure(id),Rect2(2,actor_h*.18,w-4,actor_h*.82),Vector2(.5,1.))
-	if not reduced:bob(actor,1.55+index*.24)
+	var box=offer_rect(id,group.offers,w,actor_h)
+	image(b,A._light,A.center(Vector2(w*.5,box.end.y-2.),Vector2(w*.76,box.size.y*.13)),Color(.08,.11,.25,.44))
+	var actor=image(b,A.figure(id),box)
+	if not reduced:bob(actor,1.7)
 	badge(b,h.rarity,14,15,50)
 	icbtn(b,Rect2(w-52,10,42,42),"draft_info_"+str(index),"info",details.bind(id),"float",22)
 	if wide:pin(b,72,15,str(index+1),WHITE,14,true,27)

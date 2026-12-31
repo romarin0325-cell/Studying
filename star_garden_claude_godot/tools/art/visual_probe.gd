@@ -85,6 +85,7 @@ func launch():
 		quit(3)
 		return
 	if mode=="gallery":await gallery()
+	if mode=="screens":await screens()
 	if mode=="maps":
 		await maps(int(data))
 		await wait_frames(155)
@@ -382,3 +383,61 @@ func controls():
 	s.gauge=s.gaugeMax
 	layer_.cast_now("gold_dragon")
 	check(run_.cast_lock("gold_dragon") and s.gauge==s.gaugeMax,"no recast during charge")
+
+func snap_page(label,delay=37):
+	await wait_frames(delay)
+	await capture(label)
+
+func screens():
+	app.go("collection",{"peek":"cinderella"},true)
+	await snap_page("collection")
+	app.open("hero",{"id":"cinderella"})
+	await snap_page("hair")
+	var before=app.store.value.heroes.cinderella.enhance
+	app.top().enhance()
+	await snap_page("growth",14)
+	check(app.store.value.heroes.cinderella.enhance==before+1,"enhancement")
+	app.close()
+	app.open("bond",{"id":"luna"})
+	await snap_page("bond")
+	app.close()
+	app.go("collection",{"tab":"album","peek":"luna"},true)
+	await snap_page("album",50)
+	app.open("memory",{"id":"luna"})
+	await snap_page("luna",52)
+	check(app.top().has_memory("luna") and app.top().tex!=null,"unlocked Luna illustration")
+	app.close()
+	app.go("summon",{},true)
+	await snap_page("summon")
+	for id in ["red_dragon","gold_dragon"]:
+		app.open("reveal",{"items":[{"id":id,"fresh":true}],"state":"spot","time":1.50})
+		await snap_page("reveal_"+id,23)
+		app.close()
+	app.go("adventure",{},true)
+	await snap_page("adventure")
+	app.open("formation")
+	await snap_page("formation")
+	app.close()
+	if P.trail_rules.has("ruins"):
+		for i in 4:
+			app.open("trail",{"cycle":i})
+			await snap_page("guide"+str(i))
+			app.close()
+	var result=app.act("begin",{"mode":"weekly","tier":"easy","deck":DECK.duplicate()})
+	check(result.ok and P.pending_draft(app.store.value.active),"draft")
+	if not result.ok:return
+	var stage=app.store.value.active
+	for pair in [["gold_dragon","doom"],["joker","guardian"],["silver_rabbit","luna"]]:
+		for i in 2:stage.offers[i].id=pair[i]
+		app.go("draft",{},true)
+		await snap_page("draft_"+pair[0],50)
+		var scales=[]
+		var feet=[]
+		for item in app.base.cards:
+			var id=item[3]
+			var box=app.base.A.box(app.base.A.region.figures[id])
+			var k=item[1].size.x/box.size.x
+			scales.append(k)
+			feet.append(item[1].position.y+(480.-box.position.y)*k)
+			check(absf(item[1].size.y/box.size.y-k)<.001 and item[1].position.x>=6. and item[1].get_rect().end.x<=item[0].size.x-6.,"aspect and bounds "+id)
+		check(absf(scales[0]-scales[1])<.001 and absf(feet[0]-feet[1])<.25,"shared scale and feet "+str(pair))
