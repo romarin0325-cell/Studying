@@ -6,6 +6,8 @@ extends "res://combat/waves.gd"
 const CELLS := 25
 const FREE_ORDER := [17,12,16,18,11,13,7,6,8,21,23,2,10,14,20,24,1,3,5,9,15,19,0,4,22]
 const PRIORITIES := ["first","boss","strong","last"]
+const TEMPLE_BUFFS := ["haste","awaken","march","festive","radiance","harmony","echo","lemonade"]
+const RULE_EPS := 1e-9
 const CLOCK_BUFFS := ["haste","awaken","march","festive","radiance","harmony","echo","trauma"]
 const PATH_LENGTH := 2220.0
 const PATH := [[76,142],[644,142],[644,684],[76,684],[76,142]]
@@ -95,6 +97,10 @@ func begin_wave(number: int):
 func _open_rule(number: int):
 	var r = trail_rules[s.rule]
 	match s.rule:
+		"empire":
+			var before=s.gauge
+			add_gauge(r.starlight)
+			event("ruleStarlight",{"rule":s.rule,"amount":roundi(s.gauge-before),"requested":r.starlight,"text":"마도제국 · 별빛 20 회복"})
 		"shower":
 			var before=s.gauge
 			add_gauge(r.starlight)
@@ -102,6 +108,82 @@ func _open_rule(number: int):
 		"moonlit":
 			s.moonlit = _moonlit_cells(number,r.cells)
 			event("ruleMoonlit",{"cells":s.moonlit})
+
+# Chapter time uses waveTime, not wall time, RNG, or the boss telegraph. It can
+# be rebuilt from a checkpoint without replaying an opening grant or warning.
+func chapter_ult_factor(key: String) -> float:
+	return float(trail_rules.temple.buffMultiplier) if s.get("rule","")=="temple" and key in TEMPLE_BUFFS else 1.0
+
+func rule_status(at = -1.0) -> Dictionary:
+	var id: String=s.get("rule","")
+	var r: Dictionary=trail_rules.get(id,{})
+	var out={"id":id,"name":r.get("name",""),"phase":"passive","cells":r.cells.duplicate() if r.get("cells") is Array else [],
+		"remaining":0.0,"total":0.0,"warning":false,"active":false,"stun":float(r.get("stun",0))}
+	if id not in ["ruins","canyon"]: return out
+	if s.phase!="combat":
+		out.phase="inactive"
+		return out
+	var t: float=s.waveTime if at<0 else at
+	var cycle=maxi(0,floori((t-r.first+RULE_EPS)/r.every))
+	var starts: float=r.first+cycle*r.every
+	var elapsed=t-starts
+	if id=="ruins" and elapsed>=-RULE_EPS and elapsed<r.active-RULE_EPS:
+		out.merge({"phase":"active","active":true,"cells":range(CELLS),"remaining":maxf(0,r.active-elapsed),"total":float(r.active)},true)
+		return out
+	if elapsed>=-RULE_EPS: starts+=r.every
+	var remaining=maxf(0,starts-t)
+	var warning=remaining<=r.warning+RULE_EPS
+	out.merge({"phase":"warning" if warning else "idle","warning":warning,"remaining":remaining,
+		"total":float(r.warning if warning else r.every)},true)
+	if id=="ruins": out.cells=range(CELLS)
+	return out
+
+# This is advisory only: a deliberate manual cast still resolves. Automated
+# casting and the UI reservation queue may wait without consuming the gauge.
+func rule_cast_warning(id: String) -> String:
+	if s.get("rule","")!="ruins" or not rule_status().active: return ""
+	if H.has(id) and H[id].skill.type=="lemonade": return ""
+	for i in CELLS:
+		if s.board[i] and not immune(i): return "유적 각성 · 사용 후 아군 전체 %s초 기절"%str(trail_rules.ruins.stun)
+	return ""
+
+func _rule_stun(cells: Array, seconds: float) -> Dictionary:
+	# Snapshot protection before disabling anyone; a guardian's position must
+	# never make immunity depend on the order in which the cells are visited.
+	var victims=[]
+	var guarded=[]
+	for i in cells:
+		if not s.board[i]: continue
+		if immune(i): guarded.append(i)
+		else: victims.append(i)
+	for i in victims: s.board[i].disabled=maxf(s.board[i].disabled,seconds)
+	for i in guarded: event("ward",plus(cell_point(i),{"hero":ward_hero(i)}))
+	return {"cells":cells.duplicate(),"victims":victims,"guarded":guarded,"stun":seconds}
+
+func _rule_after_cast(id: String):
+	if s.get("rule","")!="ruins" or not rule_status().active: return
+	var data=_rule_stun(range(CELLS),trail_rules.ruins.stun)
+	event("ruleBacklash",plus(data,{"rule":"ruins","hero":id,"text":"유적 각성 · 필살기 반동"}))
+
+func _tick_chapter_rule(previous: float):
+	var id: String=s.get("rule","")
+	if id not in ["ruins","canyon"]: return
+	var r: Dictionary=trail_rules[id]
+	var now=rule_status()
+	var before=rule_status(previous)
+	if now.phase!=before.phase:
+		if now.warning:
+			event("ruleWarning",plus(now,{"rule":id,"text":"유적 각성 예고" if id=="ruins" else "중앙 십자 낙뢰 예고"}))
+		elif now.active:
+			event("ruleAwaken",plus(now,{"rule":id,"text":"유적 각성 · 필살기 주의"}))
+		elif before.active:
+			event("ruleSleep",plus(now,{"rule":id,"text":"유적 휴면 · 필살기 사용 가능"}))
+	if id=="canyon":
+		var previous_strikes=maxi(0,floori((previous-r.first+RULE_EPS)/r.every)+1)
+		var strikes=maxi(0,floori((s.waveTime-r.first+RULE_EPS)/r.every)+1)
+		if strikes>previous_strikes:
+			var data=_rule_stun(r.cells,r.stun)
+			event("ruleThunder",plus(data,{"rule":id,"text":"중앙 십자 낙뢰"}))
 
 # 행과 열이 겹치지 않는 칸을 고른다. 전투 난수열은 쓰지 않는다.
 func _moonlit_cells(number: int,count: int) -> Array:
@@ -314,7 +396,7 @@ func buff(key: String) -> float:
 	return s.buffs.get(key,0)
 
 func buff_scale(key: String) -> float:
-	return s.buffScale.get(key,1)
+	return s.buffScale.get(key,1)*chapter_ult_factor(key)
 
 func duration(seconds: float, key = "") -> float:
 	if key in CLOCK_BUFFS and has_relic("broken_clock"):

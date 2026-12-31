@@ -188,8 +188,8 @@
       "id": 1,
       "name": "달빛의 별길",
       "chapters": [
-        "별빛 산책",
-        "달빛 정원"
+        "마도제국",
+        "축복의신전"
       ],
       "first": 1,
       "last": 18,
@@ -199,8 +199,8 @@
       "id": 2,
       "name": "새벽의 별길",
       "chapters": [
-        "새벽 정원",
-        "첫 햇살의 언덕"
+        "고대유적",
+        "천둥의협곡"
       ],
       "first": 19,
       "last": 36,
@@ -1163,10 +1163,10 @@
     "재창세의 성원"
   ],
   "CHAPTER_RULES": [
-    "shower",
-    "moonlit",
-    "mist",
-    "march"
+    "empire",
+    "temple",
+    "ruins",
+    "canyon"
   ],
   "RULES": {
     "shower": {
@@ -1175,7 +1175,13 @@
       "text": "웨이브가 시작될 때마다 별빛 15를 획득합니다. 필살기를 더 자주 사용할 수 있습니다.",
       "color": "#ffd23a",
       "starlight": 15,
-      "stars": ["star_boy", "cherry_prince", "luna", "red_dragon", "lightning_sage"]
+      "stars": [
+        "star_boy",
+        "cherry_prince",
+        "luna",
+        "red_dragon",
+        "lightning_sage"
+      ]
     },
     "moonlit": {
       "name": "달빛 자리",
@@ -1184,7 +1190,13 @@
       "color": "#7f9bff",
       "cells": 3,
       "power": 0.3,
-      "stars": ["jasmine", "cinderella", "luna", "aurora", "sunflower"]
+      "stars": [
+        "jasmine",
+        "cinderella",
+        "luna",
+        "aurora",
+        "sunflower"
+      ]
     },
     "mist": {
       "name": "새벽안개",
@@ -1195,7 +1207,13 @@
       "clear": 860,
       "guard": 0.4,
       "open": 0.25,
-      "stars": ["galaxy_whale", "frost_witch", "storm_sage", "guardian", "snow_rabbit"]
+      "stars": [
+        "galaxy_whale",
+        "frost_witch",
+        "storm_sage",
+        "guardian",
+        "snow_rabbit"
+      ]
     },
     "march": {
       "name": "해돋이 행렬",
@@ -1203,7 +1221,83 @@
       "text": "적이 두 무리로 뭉쳐서 등장합니다. 범위 공격이 효과적이며, 두 무리 사이에는 배치를 정비할 시간이 생깁니다.",
       "color": "#ff9b5e",
       "pace": 0.45,
-      "stars": ["zeke", "ash", "red_dragon", "avalanche_maid", "mushroom_king"]
+      "stars": [
+        "zeke",
+        "ash",
+        "red_dragon",
+        "avalanche_maid",
+        "mushroom_king"
+      ]
+    },
+    "empire": {
+      "name": "마도제국",
+      "short": "매 웨이브 시작 · 별빛 20 회복",
+      "text": "매 웨이브가 시작될 때 공유 별빛을 20 회복합니다. 최대 별빛을 넘지 않으며 필살기 비용은 그대로입니다.",
+      "color": "#ad8ef4",
+      "starlight": 20,
+      "stars": [
+        "star_boy",
+        "luna",
+        "red_dragon",
+        "lightning_sage",
+        "rumi"
+      ]
+    },
+    "temple": {
+      "name": "축복의신전",
+      "short": "전체 아군 필살기 버프 효과 2배",
+      "text": "전체 아군에게 거는 필살기의 공격력·공격 속도 증가량, 추가 공격 배율, 은빛 행진의 성광 중첩이 2배입니다. 지속 시간과 직접 피해·소환·해제는 그대로이며, 수치가 없는 무적은 지속 시간만 2배입니다. 개인 변신과 적 디버프에는 적용하지 않습니다.",
+      "color": "#f4ce82",
+      "buffMultiplier": 2,
+      "stars": [
+        "siren",
+        "ancient_dragon",
+        "jasmine",
+        "harmonious",
+        "cure_master"
+      ]
+    },
+    "ruins": {
+      "name": "고대유적",
+      "short": "각성 중 필살기 사용 · 아군 전체 1.5초 기절",
+      "text": "웨이브 시작 10초 뒤부터 18초마다 4초간 각성합니다. 2초 전에 예고하며, 각성 중 필살기를 쓰면 효과가 해결된 뒤 아군 전체가 1.5초 기절합니다. 기절 면역·무적은 유효합니다. 자동 필살기와 예약은 위험한 각성 구간을 기다립니다.",
+      "color": "#c6b482",
+      "first": 10.0,
+      "every": 18.0,
+      "warning": 2.0,
+      "active": 4.0,
+      "stun": 1.5,
+      "stars": [
+        "cure_master",
+        "antropy",
+        "gold_dragon",
+        "guardian",
+        "siren"
+      ]
+    },
+    "canyon": {
+      "name": "천둥의협곡",
+      "short": "12초마다 중앙 십자 5칸 · 2초 기절",
+      "text": "웨이브 시작 12초 뒤부터 12초마다 중앙 십자 다섯 칸에 낙뢰가 칩니다. 2.5초 전에 예고하며, 맞은 동료는 2초 기절합니다. 칸을 비우거나 기절 면역·무적으로 막을 수 있습니다. 피해나 별빛 감소는 없습니다.",
+      "color": "#8bcffc",
+      "first": 12.0,
+      "every": 12.0,
+      "warning": 2.5,
+      "stun": 2.0,
+      "cells": [
+        7,
+        11,
+        12,
+        13,
+        17
+      ],
+      "stars": [
+        "cure_master",
+        "antropy",
+        "gold_dragon",
+        "siren",
+        "guardian"
+      ]
     }
   }
 }

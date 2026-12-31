@@ -60,7 +60,7 @@ func _pick_skill(gold) -> String:
 	var efficient=null
 	var economy=""
 	for id in s.deck:
-		if not best_unit(id) or s.gauge<skill_cost(id) or s.gold<H[id].skill.get("goldCost",0) or cast_lock(id): continue
+		if rule_cast_warning(id) or not best_unit(id) or s.gauge<skill_cost(id) or s.gold<H[id].skill.get("goldCost",0) or cast_lock(id): continue
 		var value=_skill_value(id,gold,live,dps)
 		if value<=0: continue
 		var type=H[id].skill.type
@@ -85,7 +85,7 @@ func _family(attr: String,gain: float) -> float:
 	var current=0.0
 	var ids=["awaken","radiance","harmony"] if attr=="power" else ["haste","march","festive","harmony"]
 	for id in ids:
-		if buff(id)>0: current=maxf(current,F.ULT_BUFF[id][attr])
+		if buff(id)>0: current=maxf(current,F.ULT_BUFF[id][attr]*(buff_scale(id) if s.rule=="temple" else 1.0))
 	return (1+maxf(gain,current))/(1+current)-1
 
 func _follow(id,gold,live,dps) -> float:
@@ -171,25 +171,25 @@ func _skill_value(id,gold,live,dps) -> float:
 			return total
 		"miracle_eclose": return _evolution(rem)
 		"echo":
-			if not rumi_dream(u): return gain.call(ub.echo.ratio*scale,ub.echo.seconds)
+			if not rumi_dream(u): return gain.call(ub.echo.ratio*scale*chapter_ult_factor("echo"),ub.echo.seconds)
 			for phase in F.RUMI_DREAM.phases: total+=phase.factor
 			return strike.call(total)
 		"haste","march","awaken":
 			var key="power" if type=="awaken" else "speed"
 			var b=ub[type]
-			return gain.call(_family(key,b[key]*scale),b.seconds)+(dps*.04*minf(8,rem) if type=="march" else 0)
+			return gain.call(_family(key,b[key]*scale*chapter_ult_factor(type)),b.seconds)+(dps*.04*minf(8,rem) if type=="march" else 0)
 		"harmony":
-			var power_gain=_family("power",ub.harmony.power)
-			var speed_gain=_family("speed",ub.harmony.speed)
+			var power_gain=_family("power",ub.harmony.power*chapter_ult_factor("harmony"))
+			var speed_gain=_family("speed",ub.harmony.speed*chapter_ult_factor("harmony"))
 			return gain.call((1+power_gain)*(1+speed_gain)-1,ub.harmony.seconds)
 		"goddess":
-			return strike.call(5)+gain.call(_family("power",ub.radiance.power*scale),ub.radiance.seconds)+_freed(rem)
+			return strike.call(5)+gain.call(_family("power",ub.radiance.power*scale*chapter_ult_factor("radiance")),ub.radiance.seconds)+_freed(rem)
 		"trauma":
 			for i in CELLS:
 				if s.board[i] and s.board[i].hero=="time_magician": total+=_value(s.board[i],i)*m.scale*(2.1*1.35-1)*minf(10,rem)
 			return strike.call(4)+total
 		"glassfall": return strike.call(F.CINDERELLA.ult)+_value(u,index)*m.scale*1.9*minf(10,rem)
-		"gift": return _summon_value()*m.scale*_time_left()+gain.call(_family("speed",ub.festive.speed*scale),ub.festive.seconds)
+		"gift": return _summon_value()*m.scale*_time_left()+gain.call(_family("speed",ub.festive.speed*scale*chapter_ult_factor("festive")),ub.festive.seconds)
 		"dividend": return strike.call(4)+(F.QUEEN_TAX+(wave_income()*.5 if s.edictWave!=s.wave else 0))*gold
 		"fortune":
 			var cost=h.skill.get("goldCost",0)

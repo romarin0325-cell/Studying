@@ -243,24 +243,25 @@ func cast_preview(id):
 			var total=phases.reduce(func(v,e):return v+e.factor,0)
 			info.name=F.RUMI_DREAM.name
 			out.append("적 전체에게 %s를 %d번 준 뒤 마지막에 %s를 줍니다(합계 %s)."%[hit.call(phases[0].factor),phases.size()-1,hit.call(phases.back().factor),hit.call(total)])
-		"echo":out.append("%s간 모든 동료가 기본 공격 시 공격력 %s의 추가 공격을 1회 더 가합니다."%[dur.call(b.echo.seconds,"echo"),_buff_amount(b.echo.ratio*scale,target)])
+		"echo":out.append("%s간 모든 동료가 기본 공격 시 공격력 %s의 추가 공격을 1회 더 가합니다."%[dur.call(b.echo.seconds,"echo"),_buff_amount(b.echo.ratio*scale*chapter_ult_factor("echo"),target)])
 		"haste","awaken","march","gift","goddess","harmony":
 			var key=F.ACTIVE_SKILLS[id]
 			var field=b[key]
+			var chapter_scale=chapter_ult_factor(key)
 			var span=dur.call(field.seconds,key)
 			if type=="gift":out.append("전장이 가득 차 편성된 동료 중 무작위 1명이 1성으로 대기열에 들어갑니다." if free_cell()<0 else "편성된 동료 중 무작위 1명을 전장에 1성으로 소환합니다.")
 			if type=="goddess":out.append("적 전체에게 %s를 주고 모든 동료의 기절과 저주를 해제합니다."%hit.call(5))
 			if key=="harmony":
 				var offset=training(id)*.02
-				out.append("%s간 모든 동료의 공격력이 %s, 공격 속도가 %s 증가합니다."%[span,_buff_amount((field.power+offset)*k*scale,target),_buff_amount((field.speed+offset)*k*scale,target)])
+				out.append("%s간 모든 동료의 공격력이 %s, 공격 속도가 %s 증가합니다."%[span,_buff_amount((field.power+offset)*k*scale*chapter_scale,target),_buff_amount((field.speed+offset)*k*scale*chapter_scale,target)])
 				_overlap(out,key,["power","speed"])
 			elif key in ["awaken","radiance"]:
-				out.append("%s간 모든 동료의 공격력이 %s 증가합니다."%[span,_buff_amount(field.power*scale,target)])
+				out.append("%s간 모든 동료의 공격력이 %s 증가합니다."%[span,_buff_amount(field.power*scale*chapter_scale,target)])
 				if type=="goddess":_freed_count(out)
 				_overlap(out,key,["power"])
 			else:
-				var suffix=" 증가하며, 기본 공격 시 6초간 성광 1중첩을 부여합니다." if key=="march" else " 증가합니다."
-				out.append("%s간 모든 동료의 공격 속도가 %s"%[span,_buff_amount(field.speed*scale,target)]+suffix)
+				var suffix=" 증가하며, 기본 공격 시 6초간 성광 %d중첩을 부여합니다."%int(chapter_ult_factor("march")) if key=="march" else " 증가합니다."
+				out.append("%s간 모든 동료의 공격 속도가 %s"%[span,_buff_amount(field.speed*scale*chapter_scale,target)]+suffix)
 				_overlap(out,key,["speed"])
 		"glassfall":
 			out.append("적 전체에게 %s를 줍니다."%hit.call(F.CINDERELLA.ult))
@@ -381,7 +382,7 @@ func cast_preview(id):
 			var n=foes.filter(func(e):return debuff_count(e)>0).size()
 			if n:out.append("지금 디버프가 걸린 적 %d명."%n)
 		"lemonade":
-			out.append("모든 동료의 기절과 저주를 해제하고 %s간 무적 상태로 만듭니다."%dur.call(F.LEMONADE.seconds))
+			out.append("모든 동료의 기절과 저주를 해제하고 %s간 무적 상태로 만듭니다."%dur.call(F.LEMONADE.seconds*chapter_ult_factor("lemonade")))
 			_freed_count(out)
 		"armageddon":
 			var pick=reduction_target(u)

@@ -21,6 +21,7 @@ func step(dt: float):
 	if s.moveCooldown>0:
 		s.moveCooldown=maxf(0,s.moveCooldown-dt)
 		if s.moveCooldown<1e-8: s.moveCooldown=0
+	var previous_wave_time=s.waveTime
 	s.waveTime+=dt
 	add_gauge(dt*F.STARLIGHT_PER_SECOND*s.oathMods.get("regen",1))
 	s.spawnIn-=dt
@@ -58,6 +59,7 @@ func step(dt: float):
 	if s.shots: s.shots=s.shots.filter(func(a):return a.life>0)
 	s.enemies=s.enemies.filter(func(e):return e.hp>0)
 	if s.telegraph and not find_enemy(s.telegraph.uid): s.telegraph=null
+	if s.health>0 and (s.enemies or s.queue): _tick_chapter_rule(previous_wave_time)
 	if s.health<=0:
 		s.health=0
 		s.phase="defeat"
