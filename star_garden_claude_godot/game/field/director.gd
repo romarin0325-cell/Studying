@@ -318,6 +318,9 @@ func events(batch):
 				if not e.get("extra"):app.cue("shot_"+B.H[id].attack,D.unit_point(e.origin).x)
 			"impact":
 				pos=body_at(e.get("on",-1),pos)
+				if e.has("origin") and e.get("shape") in ["cross","pulse"]:
+					trace("wake",e,D.unit_point(e.origin),pos,.32)
+					traces.back().gain=1.+.075*(e.rank-1)
 				trace("impact",e,pos,pos,.39 if id in ["luna","lightning_sage","red_dragon","santa","frost_witch"] else .29)
 			"chain":trace("chain",e,body_at(e.on[0],D.lane_point(e.from)-Vector2(0,24)),body_at(e.on[1],D.lane_point(e.to)-Vector2(0,24)),.30)
 			"targetLock":trace("lock",e,pos,pos,.56)
