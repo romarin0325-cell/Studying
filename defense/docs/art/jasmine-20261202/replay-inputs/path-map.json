@@ -1,0 +1,45 @@
+{
+  "meaning": "Frozen original paths remain unchanged; archived external inputs map here. Pipeline code is at baseline Git commit. Generation is not guaranteed deterministic.",
+  "files": {
+    "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp": {
+      "role": "ref:style",
+      "copy": "replay-inputs/7d11e8c60d2b-style-siren.webp",
+      "sha256": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f"
+    },
+    "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png": {
+      "role": "ref:structure",
+      "copy": "replay-inputs/fda26a1d652e-feminine-medium.png",
+      "sha256": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6"
+    },
+    "/workspace/Studying/defense/assets/cast-v2/jasmine.webp": {
+      "role": "ref:baseline",
+      "copy": "replay-inputs/f4bd3e144f12-jasmine.webp",
+      "sha256": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41"
+    },
+    "/workspace/Studying/defense/assets/cast-selected-20261108/siren.webp": {
+      "role": "ref:peer:siren",
+      "copy": "replay-inputs/f9b861a04d31-siren.webp",
+      "sha256": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80"
+    },
+    "/workspace/Studying/defense/assets/cast-selected-20261108/luna.webp": {
+      "role": "ref:peer:luna",
+      "copy": "replay-inputs/ab52c15e26cc-luna.webp",
+      "sha256": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2"
+    },
+    "/workspace/Studying/defense/assets/cast-v2/queen.webp": {
+      "role": "ref:peer:queen",
+      "copy": "replay-inputs/528168417d8d-queen.webp",
+      "sha256": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1"
+    },
+    "/workspace/Studying/defense/assets/cast-v2/jasmine.png": {
+      "role": "ref:generation:0",
+      "copy": "replay-inputs/8117b0e040ab-jasmine.png",
+      "sha256": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0"
+    },
+    "/workspace/Studying/defense/scripts/art/sd-pipeline/checker.py": {
+      "role": "checkerSource",
+      "copy": "replay-inputs/7e60e7125c08-checker.py",
+      "sha256": "7e60e7125c088f8f23faa20d8ceaa09ef1c7ff340db81d2ca679e1969d845c72"
+    }
+  }
+}

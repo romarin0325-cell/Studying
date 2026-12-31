@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "id": "jasmine",
+  "name": "자스민",
+  "mode": "production",
+  "revision": 1,
+  "referenceKeys": [
+    "ref:original",
+    "ref:style",
+    "ref:structure",
+    "ref:baseline",
+    "ref:peer:siren",
+    "ref:peer:luna",
+    "ref:peer:queen",
+    "ref:generation:0",
+    "ref:generation:1",
+    "ref:generation:2",
+    "ref:generation:3",
+    "ref:generation:4"
+  ],
+  "artifacts": {
+    "brief": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/brief.json",
+      "sha256": "20c287005ad585d7741ef2df6f292e126d84b9e31e010bc2eb1f09780321d179"
+    },
+    "ref:original": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+      "sha256": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f"
+    },
+    "ref:style": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/style-siren.webp",
+      "sha256": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f"
+    },
+    "ref:structure": {
+      "file": "/workspace/Studying/defense/docs/art/sol-cast-v2/structure-masters/feminine-medium.png",
+      "sha256": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6"
+    },
+    "ref:baseline": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.webp",
+      "sha256": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41"
+    },
+    "ref:peer:siren": {
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/siren.webp",
+      "sha256": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80"
+    },
+    "ref:peer:luna": {
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/luna.webp",
+      "sha256": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2"
+    },
+    "ref:peer:queen": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/queen.webp",
+      "sha256": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1"
+    },
+    "ref:generation:0": {
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.png",
+      "sha256": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0"
+    },
+    "ref:generation:1": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/frozen-style-front.png",
+      "sha256": "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281"
+    },
+    "ref:generation:2": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/structure-visible.png",
+      "sha256": "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b"
+    },
+    "ref:generation:3": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/current-git-illustration.webp",
+      "sha256": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f"
+    },
+    "ref:generation:4": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/analysis/baseline-faces.png",
+      "sha256": "350b814f7d74396ea0a9cdb77847f2f98186bcc1f0c13f0345297d3d391c30fc"
+    },
+    "inputs": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/inputs.json",
+      "sha256": "14f799e79f15949aa0ac264ebfdea28b804b2330c89f09cda10425b7f0b623f4"
+    },
+    "job": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/job.json",
+      "sha256": "252af6e9fc27ded04644dd3ba722cdcc8543712a9d49e34160842d31d3eefd73"
+    },
+    "raw": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/source/r1.png",
+      "sha256": "b22607dc9c491afafaddb13d4a0c383b21105f3a22baf7ac2f7a79a944a9a868"
+    },
+    "nativeOutput": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/source/r1-native.png",
+      "sha256": "b22607dc9c491afafaddb13d4a0c383b21105f3a22baf7ac2f7a79a944a9a868"
+    },
+    "generation": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/source/r1-generation.json",
+      "sha256": "1845889b094abe003bf24653740a14e2b67eefcb11f95cf1ff297e5411d02a3c"
+    },
+    "anatomy": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/source/r1-anatomy-39ff16c274.json",
+      "sha256": "39ff16c274b17ae8a93450b65df189a6ab64e629e982174b546af79a88fc2548"
+    },
+    "atlas": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/work/r1-39ff16c2-2aae0f10/atlas.png",
+      "sha256": "2a71d0cfe788bab068059df3dbcbdfc8ac757074f859a6a09bdcedfaae94d8f8"
+    },
+    "webp": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/work/r1-39ff16c2-2aae0f10/webp.webp",
+      "sha256": "854d267915fcfc9f24758e9ed4437a3ca1cf1a5e286236c3c4da8993ce185d4e"
+    },
+    "down": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/work/r1-39ff16c2-2aae0f10/down.png",
+      "sha256": "b904ea5f2eec1a40ae72d44c4312d14d3b5474843ac2c0198f584fa2413b6474"
+    },
+    "up": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/work/r1-39ff16c2-2aae0f10/up.png",
+      "sha256": "57fc8dc033127aaa4760a58f539cc132cec58891b174b08659e9ab58a38d915c"
+    },
+    "left": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/work/r1-39ff16c2-2aae0f10/left.png",
+      "sha256": "bc3ba59ae3c2e21d3d7c9d525f3e1a84eeb0f14095a6eb5777de154307384cdb"
+    },
+    "right": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/work/r1-39ff16c2-2aae0f10/right.png",
+      "sha256": "8578c752f25b0460397bd6563453152c0c4f55cf481f0ad4583daf56a8373ea0"
+    },
+    "portrait": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/work/r1-39ff16c2-2aae0f10/portrait.webp",
+      "sha256": "491f5a58da7c4060550c16325c654f53bfd55c19afeaab2a8b3a4c7d0585066f"
+    },
+    "packing": {
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/work/r1-39ff16c2-2aae0f10/packing.json",
+      "sha256": "52f7e25f77b1f7edde6d63742457f08c2f1fc5f1b2f0c5d90f75d841ae136b89"
+    }
+  },
+  "stages": {
+    "inputs": {
+      "signature": "e0f318a05c56976f2f4b72484e5e3f69bd30d10e494b7b206a02249014cdf669",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+      "outcome": "pass",
+      "reasons": [],
+      "detail": {
+        "kind": "operator-vision-review",
+        "reviewer": "Codex / actual image inspection"
+      },
+      "at": "2026-12-02T07:18:37.986Z"
+    },
+    "generation": {
+      "signature": "d00033f484da15ad3d7b54e1700dc653fd28b52c449a343960284b4e14cd7858",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+      "outcome": "pass",
+      "reasons": [],
+      "detail": {
+        "method": "whole-body-refinement",
+        "historical": false
+      },
+      "at": "2026-12-02T07:20:36.685Z"
+    },
+    "anatomy": {
+      "signature": "b042b890279e42ee90466b0c5d32c89bf56ef91dd174723337ccb9bd9129e13f",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+      "outcome": "pass",
+      "reasons": [],
+      "detail": {
+        "inferred": true,
+        "independentProof": false
+      },
+      "at": "2026-12-02T07:22:52.730Z"
+    },
+    "pack": {
+      "signature": "8cabe3a4ff5d234b9449478301a878bad2675d30e79d9051569cedf76e36b188",
+      "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+      "implementationSha256": "fe575346e61234428eeb235d96ea681654d6e502011a8594a765bf98920db21a",
+      "outcome": "pass",
+      "reasons": [],
+      "detail": {
+        "alphaThreshold": 32,
+        "commonScale": 1.015625,
+        "visibleWebpChanges": 0
+      },
+      "at": "2026-12-02T07:22:56.115Z"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-12-02T07:18:37.920Z",
+      "type": "artifact",
+      "key": "brief",
+      "from": null,
+      "to": "20c287005ad585d7741ef2df6f292e126d84b9e31e010bc2eb1f09780321d179"
+    },
+    {
+      "at": "2026-12-02T07:18:37.921Z",
+      "type": "artifact",
+      "key": "ref:original",
+      "from": null,
+      "to": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f"
+    },
+    {
+      "at": "2026-12-02T07:18:37.921Z",
+      "type": "artifact",
+      "key": "ref:style",
+      "from": null,
+      "to": "7d11e8c60d2b51394a8f614f8fd989058998d47c7b9f80bd433aee00a2efff7f"
+    },
+    {
+      "at": "2026-12-02T07:18:37.922Z",
+      "type": "artifact",
+      "key": "ref:structure",
+      "from": null,
+      "to": "fda26a1d652e6a7ebd0c76949983c2a46aedc41d88e42fed8a769b41754caff6"
+    },
+    {
+      "at": "2026-12-02T07:18:37.923Z",
+      "type": "artifact",
+      "key": "ref:baseline",
+      "from": null,
+      "to": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41"
+    },
+    {
+      "at": "2026-12-02T07:18:37.925Z",
+      "type": "artifact",
+      "key": "ref:peer:siren",
+      "from": null,
+      "to": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80"
+    },
+    {
+      "at": "2026-12-02T07:18:37.926Z",
+      "type": "artifact",
+      "key": "ref:peer:luna",
+      "from": null,
+      "to": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2"
+    },
+    {
+      "at": "2026-12-02T07:18:37.927Z",
+      "type": "artifact",
+      "key": "ref:peer:queen",
+      "from": null,
+      "to": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1"
+    },
+    {
+      "at": "2026-12-02T07:18:37.931Z",
+      "type": "artifact",
+      "key": "ref:generation:0",
+      "from": null,
+      "to": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0"
+    },
+    {
+      "at": "2026-12-02T07:18:37.933Z",
+      "type": "artifact",
+      "key": "ref:generation:1",
+      "from": null,
+      "to": "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281"
+    },
+    {
+      "at": "2026-12-02T07:18:37.934Z",
+      "type": "artifact",
+      "key": "ref:generation:2",
+      "from": null,
+      "to": "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b"
+    },
+    {
+      "at": "2026-12-02T07:18:37.934Z",
+      "type": "artifact",
+      "key": "ref:generation:3",
+      "from": null,
+      "to": "5ad029a6b5ac78aa5b5561f2522542413200143bc2d9d01c951e533ed4d7455f"
+    },
+    {
+      "at": "2026-12-02T07:18:37.937Z",
+      "type": "artifact",
+      "key": "ref:generation:4",
+      "from": null,
+      "to": "350b814f7d74396ea0a9cdb77847f2f98186bcc1f0c13f0345297d3d391c30fc"
+    },
+    {
+      "at": "2026-12-02T07:18:37.938Z",
+      "type": "artifact",
+      "key": "inputs",
+      "from": null,
+      "to": "ac6822cba6c13633b1e8e6b957c828ce4ae390377712ccfb8e5603dd3c289e65"
+    },
+    {
+      "at": "2026-12-02T07:18:37.940Z",
+      "type": "artifact",
+      "key": "job",
+      "from": null,
+      "to": "252af6e9fc27ded04644dd3ba722cdcc8543712a9d49e34160842d31d3eefd73"
+    },
+    {
+      "at": "2026-12-02T07:18:37.940Z",
+      "type": "created",
+      "mode": "production"
+    },
+    {
+      "at": "2026-12-02T07:18:37.962Z",
+      "type": "artifact",
+      "key": "inputs",
+      "from": "ac6822cba6c13633b1e8e6b957c828ce4ae390377712ccfb8e5603dd3c289e65",
+      "to": "14f799e79f15949aa0ac264ebfdea28b804b2330c89f09cda10425b7f0b623f4"
+    },
+    {
+      "at": "2026-12-02T07:18:37.986Z",
+      "type": "stage",
+      "id": "inputs",
+      "outcome": "pass",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-02T07:20:36.641Z",
+      "type": "artifact",
+      "key": "raw",
+      "from": null,
+      "to": "b22607dc9c491afafaddb13d4a0c383b21105f3a22baf7ac2f7a79a944a9a868"
+    },
+    {
+      "at": "2026-12-02T07:20:36.654Z",
+      "type": "artifact",
+      "key": "nativeOutput",
+      "from": null,
+      "to": "b22607dc9c491afafaddb13d4a0c383b21105f3a22baf7ac2f7a79a944a9a868"
+    },
+    {
+      "at": "2026-12-02T07:20:36.655Z",
+      "type": "artifact",
+      "key": "generation",
+      "from": null,
+      "to": "1845889b094abe003bf24653740a14e2b67eefcb11f95cf1ff297e5411d02a3c"
+    },
+    {
+      "at": "2026-12-02T07:20:36.685Z",
+      "type": "stage",
+      "id": "generation",
+      "outcome": "pass",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-02T07:22:52.688Z",
+      "type": "artifact",
+      "key": "anatomy",
+      "from": null,
+      "to": "39ff16c274b17ae8a93450b65df189a6ab64e629e982174b546af79a88fc2548"
+    },
+    {
+      "at": "2026-12-02T07:22:52.730Z",
+      "type": "stage",
+      "id": "anatomy",
+      "outcome": "pass",
+      "reasons": []
+    },
+    {
+      "at": "2026-12-02T07:22:55.726Z",
+      "type": "artifact",
+      "key": "atlas",
+      "from": null,
+      "to": "2a71d0cfe788bab068059df3dbcbdfc8ac757074f859a6a09bdcedfaae94d8f8"
+    },
+    {
+      "at": "2026-12-02T07:22:55.729Z",
+      "type": "artifact",
+      "key": "webp",
+      "from": null,
+      "to": "854d267915fcfc9f24758e9ed4437a3ca1cf1a5e286236c3c4da8993ce185d4e"
+    },
+    {
+      "at": "2026-12-02T07:22:55.731Z",
+      "type": "artifact",
+      "key": "down",
+      "from": null,
+      "to": "b904ea5f2eec1a40ae72d44c4312d14d3b5474843ac2c0198f584fa2413b6474"
+    },
+    {
+      "at": "2026-12-02T07:22:55.740Z",
+      "type": "artifact",
+      "key": "up",
+      "from": null,
+      "to": "57fc8dc033127aaa4760a58f539cc132cec58891b174b08659e9ab58a38d915c"
+    },
+    {
+      "at": "2026-12-02T07:22:55.742Z",
+      "type": "artifact",
+      "key": "left",
+      "from": null,
+      "to": "bc3ba59ae3c2e21d3d7c9d525f3e1a84eeb0f14095a6eb5777de154307384cdb"
+    },
+    {
+      "at": "2026-12-02T07:22:55.744Z",
+      "type": "artifact",
+      "key": "right",
+      "from": null,
+      "to": "8578c752f25b0460397bd6563453152c0c4f55cf481f0ad4583daf56a8373ea0"
+    },
+    {
+      "at": "2026-12-02T07:22:56.083Z",
+      "type": "artifact",
+      "key": "portrait",
+      "from": null,
+      "to": "491f5a58da7c4060550c16325c654f53bfd55c19afeaab2a8b3a4c7d0585066f"
+    },
+    {
+      "at": "2026-12-02T07:22:56.084Z",
+      "type": "artifact",
+      "key": "packing",
+      "from": null,
+      "to": "52f7e25f77b1f7edde6d63742457f08c2f1fc5f1b2f0c5d90f75d841ae136b89"
+    },
+    {
+      "at": "2026-12-02T07:22:56.115Z",
+      "type": "stage",
+      "id": "pack",
+      "outcome": "pass",
+      "reasons": []
+    }
+  ]
+}

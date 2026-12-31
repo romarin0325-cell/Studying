@@ -1,0 +1,251 @@
+{
+  "reviewer": "Codex / direct visual review of all eight current captures; not owner approval",
+  "bindings": {
+    "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+    "atlasSha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622",
+    "packingSha256": "03485049383c74aa2063c37b87ad2df7f63faf5fd8230f37e8d0e50b582abd4e",
+    "evidenceSha256": "0aaac7c1fea44e79a1f4c7b14e0411969ae9677089f62397635dfe82790727f6"
+  },
+  "checks": [
+    {
+      "id": "original-design",
+      "status": "pass",
+      "note": "현재 Git 메모리얼 일러스트와 기존 SD를 대조했다. 은빛 라벤더 곱슬머리, 청보라 눈, 흰금 꽃관·베일·어깨 드레스·태양 지팡이를 보존했다. 최초 카드 원화는 Git에 없어 그 원화를 검수했다고 주장하지 않는다.",
+      "evidence": [
+        "originals",
+        "four-views"
+      ],
+      "viewedScreenshotHashes": [
+        "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af",
+        "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe"
+      ]
+    },
+    {
+      "id": "frozen-style",
+      "status": "pass",
+      "note": "동결 세이렌 화풍과 현재 여성형 보통 키 세이렌·루나·여왕 옆에서 확인했다. 흰 의상과 연보라 머리의 재질을 유지하며 국소적으로 채색 윤곽을 사용했다. 짙은 4px 스티커 테두리는 없다.",
+      "evidence": [
+        "style",
+        "cast"
+      ],
+      "viewedScreenshotHashes": [
+        "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af",
+        "3178a60eff38cfef0fe4e16f5b5a235d08b319c0830d5f204ce039e73caf89f0",
+        "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+        "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d"
+      ]
+    },
+    {
+      "id": "anatomical-head",
+      "status": "pass",
+      "note": "고정 얼굴창, 실제 눈·턱, 장식 제외 수동 두개골을 함께 보았다. 선택본 정면/후면 높이151.89, 측면149.92px; 추정 오차는 앞·옆±8, 뒤±14px. 현재 게임 WebP 대비 검출 얼굴폭132→136, 높이102→103이며 이 검출 상자를 두개골로 간주하지 않는다.",
+      "method": "fixed-scale-visual-plus-landmarks",
+      "detectorInterpretation": "원시 경고3개를 유지한다: head mirror LPIPS0.207>0.185, front-side CCIP0.055/0.051>0.036. 좌우 머리카락·베일과 원근 차이가 있는 그림이므로 반전 일치는 완전하지 않다. 얼굴 반전 LPIPS는 기존 보존 PNG0.341→0.304, head0.244→0.207로 개선되었지만 정면-좌측 CCIP는 약간 악화했다. 고정창과 실제 눈·볼·턱을 직접 확인해 동일 캐릭터 인상과 해부학적 높이를 판단했으며 경고를 삭제하거나 수치만으로 합격시키지 않았다.",
+      "evidence": [
+        "head",
+        "measurements",
+        "cast",
+        "independent-audit"
+      ],
+      "viewedScreenshotHashes": [
+        "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14",
+        "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14",
+        "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe",
+        "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+        "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d",
+        "b03aea02a397b452c755f83fbf048b6f8f281b1e34beba35c1d35bfae59366b7"
+      ]
+    },
+    {
+      "id": "face-shape-expression",
+      "status": "pass",
+      "note": "앞머리와 볼 윤곽, 청보라 동공, 진한 윗속눈썹, 작은 닫힌 미소를 확대 관찰했다. 더 넓어진 볼과 눈 형태 변화는 작지만 원본 픽셀 보존은 아니다. 좌우에서 얼굴이 찌그러지거나 표정이 바뀌는 현저한 문제는 보이지 않았다.",
+      "evidence": [
+        "head",
+        "originals"
+      ],
+      "viewedScreenshotHashes": [
+        "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14",
+        "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af"
+      ]
+    },
+    {
+      "id": "directional-registration",
+      "status": "pass",
+      "note": "같은 전신 배율과 바닥에서 네 방향을 관찰했다. 수동 턱278.66–285.14px, 눈높이 정면 평균234.35/좌234.28/우231.33px. 뒤 턱은 가려진 추정이다. 자동 얼굴 하단 정면-측면차는3px로 줄었다. 머리카락 부피는 정렬 기준으로 사용하지 않았다.",
+      "evidence": [
+        "four-views",
+        "measurements"
+      ],
+      "viewedScreenshotHashes": [
+        "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe",
+        "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14",
+        "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe"
+      ]
+    },
+    {
+      "id": "body-proportions",
+      "status": "pass",
+      "note": "장식 제외 약2.28–2.34등신, 몸통0.40–0.45머리, 골반~바닥0.73–0.78머리이다. 긴 드레스 속 관절은 ±10px 추정이므로 정확한 뼈 실측이 아니다. 02의 긴 몸보다 여성형 보통 구조에 가깝고 네 방향에서 급격한 비율 붕괴는 보이지 않는다.",
+      "evidence": [
+        "measurements",
+        "four-views",
+        "cast"
+      ],
+      "viewedScreenshotHashes": [
+        "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14",
+        "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe",
+        "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe",
+        "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+        "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d"
+      ]
+    },
+    {
+      "id": "equipment-handedness",
+      "status": "pass",
+      "note": "지팡이는 해부학적 왼손이다. 정면 화면 오른쪽, 후면 화면 왼쪽, 왼쪽을 볼 때 가까운 손, 오른쪽을 볼 때 먼 손으로 연결된다. 오른쪽 시점의 가까운 오른손은 빈 손이다. 단순 좌우복사로 소유손을 바꾸지 않았다.",
+      "evidence": [
+        "four-views",
+        "originals"
+      ],
+      "viewedScreenshotHashes": [
+        "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe",
+        "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af"
+      ]
+    },
+    {
+      "id": "silhouette-perceived-size",
+      "status": "pass",
+      "note": "머리카락·왕관·베일을 포함한 체감 부피와 장식 제외 얼굴을 별도로 비교했다. 새 앞머리/관 높이와 곱슬머리 부피도 조금 변했으며 얼굴만 확대됐다고 주장하지 않는다. 64/96px에서 같은 체형 캐스트와 과도한 차이는 보이지 않는다.",
+      "evidence": [
+        "cast",
+        "sizes"
+      ],
+      "viewedScreenshotHashes": [
+        "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+        "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d",
+        "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+        "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d"
+      ]
+    },
+    {
+      "id": "outline-weight",
+      "status": "pass",
+      "note": "턱, 실제 바깥 소매, 옷단 및 64/96px 밝고 어두운 바닥을 확인했다. 가는 채색 외곽이 이어지고 줄무늬나 굵은 검정 테두리는 없다. 선을 모든 부위에서 굵게 만든 결과는 아니다. 독립 옷단 표본의 흑색환산폭은1.93→1.82px로, 전역 선 두께 증가는 달성 수치로 주장하지 않는다.",
+      "evidence": [
+        "line-samples",
+        "sizes",
+        "style"
+      ],
+      "viewedScreenshotHashes": [
+        "3178a60eff38cfef0fe4e16f5b5a235d08b319c0830d5f204ce039e73caf89f0",
+        "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+        "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d",
+        "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af",
+        "3178a60eff38cfef0fe4e16f5b5a235d08b319c0830d5f204ce039e73caf89f0"
+      ]
+    },
+    {
+      "id": "shading-material",
+      "status": "pass",
+      "note": "머리의 보라 음영, 흰 천의 부드러운 접힘, 금속 지팡이의 따뜻한 하이라이트를 확인했다. 재질 구분을 유지하며 얼굴 피부가 플라스틱처럼 과도하게 번들거리는 문제는 보이지 않는다.",
+      "evidence": [
+        "cast",
+        "style",
+        "line-samples"
+      ],
+      "viewedScreenshotHashes": [
+        "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+        "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d",
+        "3aeb9329c548cdcb03378a0f931e3be89cb9e1819dc9f8864ece481cd90dc5af",
+        "3178a60eff38cfef0fe4e16f5b5a235d08b319c0830d5f204ce039e73caf89f0",
+        "3178a60eff38cfef0fe4e16f5b5a235d08b319c0830d5f204ce039e73caf89f0"
+      ]
+    },
+    {
+      "id": "cast-consistency",
+      "status": "pass",
+      "note": "현재 세이렌·루나·여왕을 같은 크기로 나란히 보았다. 기존 자스민은 여왕보다 얼굴이 컸으며 모든 동료보다 작았던 것은 아니다. 선택본은 얼굴폭만 소폭 늘려 세이렌·루나와의 차이를 줄였다.",
+      "evidence": [
+        "cast",
+        "sizes"
+      ],
+      "viewedScreenshotHashes": [
+        "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+        "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d",
+        "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+        "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d"
+      ]
+    },
+    {
+      "id": "game-size-readability",
+      "status": "pass",
+      "note": "현재 capture-sizes-64 및96에서 네 방향을 밝고 어두운 바닥으로 직접 봤다. 눈·얼굴 방향·지팡이가 읽히고 연한 드레스도 실루엣을 유지한다. 이 검토는 고정 실제 크기 렌더이며 모든 실제 게임 UI나 기기 성능의 승인이 아니다.",
+      "evidence": [
+        "sizes"
+      ],
+      "viewedScreenshotHashes": [
+        "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+        "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d"
+      ]
+    },
+    {
+      "id": "portrait-alignment",
+      "status": "pass",
+      "note": "250×250 고정 크롭, 중심256,203에서 얼굴과 눈이 안정적으로 보인다. 96px 초상화를 실제로 확인했다. 편성·상점·목록 UI의 설치 검증은 수행했다고 기록하지 않는다.",
+      "evidence": [
+        "portrait",
+        "head"
+      ],
+      "viewedScreenshotHashes": [
+        "25c05befd778fbb1607d15feae32a33f93984a04044297118aaf64a1b6d46076",
+        "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14"
+      ]
+    },
+    {
+      "id": "seams-contact",
+      "status": "pass",
+      "note": "전신과 확대에서 머리~목~몸, 손~지팡이, 드레스~발 연결을 확인했다. 03 보호 합성에서 발견한 수평 단절이 선택04에는 없다. 03은 실패 상태 그대로 남겼다.",
+      "evidence": [
+        "four-views",
+        "head",
+        "sizes"
+      ],
+      "viewedScreenshotHashes": [
+        "7b96f5d60b4016b93da5400a8284294de80458fb7d5a9f8d4ae912a9de87b6fe",
+        "f881672342459e756cf788b2ce2e17517caf985284088ae1832f1b2e18367d14",
+        "525972124b1391c62c99cece504cc7216f26ab490ad7aae1a7b65f63854e3b71",
+        "ad9ace4284634e303d629c2ced53c03b60f32e7dc65cf2ab99a568c00f673e8d"
+      ]
+    },
+    {
+      "id": "independent-detector",
+      "status": "pass",
+      "note": "현재 아틀라스와 검사 코드·패키지가 일치하는 실제 imgutils/ONNX 측정 및 원시 경고를 연결했습니다. 이 통과는 실행 검증이며 얼굴 크기 합격을 뜻하지 않습니다.",
+      "evidence": [
+        "independent-audit"
+      ],
+      "viewedScreenshotHashes": [
+        "b03aea02a397b452c755f83fbf048b6f8f281b1e34beba35c1d35bfae59366b7"
+      ]
+    },
+    {
+      "id": "source-integrity",
+      "status": "pass",
+      "note": "입력·job·실제 도구 출력의 해시 연결과 단계 순서를 확인했습니다.",
+      "evidence": [
+        "provenance"
+      ],
+      "viewedScreenshotHashes": []
+    },
+    {
+      "id": "package-integrity",
+      "status": "pass",
+      "note": "전신 공통 등방 배율·알파32 잘림0·방향 추출·보이는 WebP 픽셀 손실0을 코드로 확인했습니다.",
+      "evidence": [
+        "package"
+      ],
+      "viewedScreenshotHashes": []
+    }
+  ]
+}

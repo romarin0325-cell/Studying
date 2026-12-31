@@ -1,0 +1,1388 @@
+{
+  "meaning": "Separate detector proxies, visible warm skin, manually inferred anatomy, and local line samples. None alone proves artistic quality.",
+  "frame": "512×512 cells; no independent per-face resize; current feminine-medium peers.",
+  "detectorRows": [
+    {
+      "id": "before-png",
+      "label": "기존 보존 PNG",
+      "file": "defense/assets/cast-v2/jasmine.png",
+      "sha256": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0",
+      "faceBox": [
+        195,
+        190,
+        326,
+        292
+      ],
+      "faceWidth": 131,
+      "faceHeight": 102,
+      "faceBoxArea": 13362,
+      "visibleWarmSkinArea": {
+        "6": 4477,
+        "12": 4352,
+        "18": 4204
+      },
+      "skinBottomExclusive": 283,
+      "sideFaceHeight": {
+        "front": 102,
+        "sideA": 98,
+        "sideB": 98
+      },
+      "sideBottomDifference": {
+        "sideA": -10,
+        "sideB": -11
+      },
+      "faceMirror": {
+        "sideA_crop": [
+          157,
+          169,
+          283,
+          297
+        ],
+        "sideB_crop": [
+          213,
+          168,
+          322,
+          296
+        ],
+        "lpips": 0.341102,
+        "ssim": 0.314954,
+        "error": null
+      },
+      "headMirror": {
+        "sideA_crop": [
+          111,
+          73,
+          383,
+          312
+        ],
+        "sideB_crop": [
+          124,
+          70,
+          365,
+          309
+        ],
+        "lpips": 0.244439,
+        "ssim": 0.375947,
+        "error": null
+      },
+      "ccip": {
+        "front_back": 0.170774,
+        "front_sideA": 0.052624,
+        "front_sideB": 0.055633,
+        "sideA_sideB": 0.00563
+      },
+      "rawWarnings": [
+        "front face height 102px is outside cast median 111.5px ±8%",
+        "face mirror LPIPS 0.341 > cast p80 0.310",
+        "head mirror LPIPS 0.244 > cast p80 0.185",
+        "CCIP front-sideA 0.053 > cast p80 0.036",
+        "CCIP front-sideB 0.056 > cast p80 0.036"
+      ]
+    },
+    {
+      "id": "before",
+      "label": "기존 게임 WebP",
+      "file": "defense/assets/cast-v2/jasmine.webp",
+      "sha256": "f4bd3e144f12d71119544b441d5223ff8490a4dd681df5af2edc32fd17548a41",
+      "faceBox": [
+        194,
+        190,
+        326,
+        292
+      ],
+      "faceWidth": 132,
+      "faceHeight": 102,
+      "faceBoxArea": 13464,
+      "visibleWarmSkinArea": {
+        "6": 4489,
+        "12": 4413,
+        "18": 4268
+      },
+      "skinBottomExclusive": 283,
+      "sideFaceHeight": {
+        "front": 102,
+        "sideA": 100,
+        "sideB": 98
+      },
+      "sideBottomDifference": {
+        "sideA": -9,
+        "sideB": -11
+      },
+      "faceMirror": {
+        "sideA_crop": [
+          157,
+          168,
+          283,
+          298
+        ],
+        "sideB_crop": [
+          213,
+          168,
+          322,
+          296
+        ],
+        "lpips": 0.333431,
+        "ssim": 0.332988,
+        "error": null
+      },
+      "headMirror": {
+        "sideA_crop": [
+          111,
+          72,
+          384,
+          312
+        ],
+        "sideB_crop": [
+          119,
+          70,
+          367,
+          309
+        ],
+        "lpips": 0.237695,
+        "ssim": 0.419983,
+        "error": null
+      },
+      "ccip": {
+        "front_back": 0.167586,
+        "front_sideA": 0.054292,
+        "front_sideB": 0.057216,
+        "sideA_sideB": 0.005693
+      },
+      "rawWarnings": [
+        "front face height 102px is outside cast median 111.5px ±8%",
+        "face mirror LPIPS 0.333 > cast p80 0.310",
+        "head mirror LPIPS 0.238 > cast p80 0.185",
+        "CCIP front-sideA 0.054 > cast p80 0.036",
+        "CCIP front-sideB 0.057 > cast p80 0.036"
+      ]
+    },
+    {
+      "id": "after",
+      "label": "선택 04",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/04-coherent-turnaround/work/r1-3fc23c7e-2aae0f10/atlas.png",
+      "sha256": "bea2dd2858e9d83b5366cf78c749fc1be74bb0f911e6a7aba6364fe351a7a622",
+      "faceBox": [
+        187,
+        187,
+        323,
+        290
+      ],
+      "faceWidth": 136,
+      "faceHeight": 103,
+      "faceBoxArea": 14008,
+      "visibleWarmSkinArea": {
+        "6": 4575,
+        "12": 4484,
+        "18": 4375
+      },
+      "skinBottomExclusive": 281,
+      "sideFaceHeight": {
+        "front": 103,
+        "sideA": 102,
+        "sideB": 104
+      },
+      "sideBottomDifference": {
+        "sideA": -3,
+        "sideB": -3
+      },
+      "faceMirror": {
+        "sideA_crop": [
+          182,
+          169,
+          306,
+          303
+        ],
+        "sideB_crop": [
+          202,
+          167,
+          314,
+          303
+        ],
+        "lpips": 0.303604,
+        "ssim": 0.34995,
+        "error": null
+      },
+      "headMirror": {
+        "sideA_crop": [
+          139,
+          71,
+          405,
+          317
+        ],
+        "sideB_crop": [
+          101,
+          68,
+          352,
+          315
+        ],
+        "lpips": 0.207351,
+        "ssim": 0.402548,
+        "error": null
+      },
+      "ccip": {
+        "front_back": 0.171928,
+        "front_sideA": 0.054594,
+        "front_sideB": 0.050717,
+        "sideA_sideB": 0.003111
+      },
+      "rawWarnings": [
+        "head mirror LPIPS 0.207 > cast p80 0.185",
+        "CCIP front-sideA 0.055 > cast p80 0.036",
+        "CCIP front-sideB 0.051 > cast p80 0.036"
+      ]
+    },
+    {
+      "id": "siren",
+      "label": "세이렌",
+      "file": "defense/assets/cast-selected-20261108/siren.png",
+      "sha256": "71975199d648cd346cfaece5da837ef28a9ccf5f80074dcbccc59f38f102f2db",
+      "faceBox": [
+        182,
+        191,
+        320,
+        299
+      ],
+      "faceWidth": 138,
+      "faceHeight": 108,
+      "faceBoxArea": 14904,
+      "visibleWarmSkinArea": {
+        "6": 4178,
+        "12": 4153,
+        "18": 4126
+      },
+      "skinBottomExclusive": 299,
+      "sideFaceHeight": {
+        "front": 108,
+        "sideA": 109,
+        "sideB": 108
+      },
+      "sideBottomDifference": {
+        "sideA": -4,
+        "sideB": -5
+      },
+      "faceMirror": {
+        "sideA_crop": [
+          153,
+          169,
+          269,
+          312
+        ],
+        "sideB_crop": [
+          233,
+          169,
+          341,
+          311
+        ],
+        "lpips": 0.282023,
+        "ssim": 0.371771,
+        "error": null
+      },
+      "headMirror": {
+        "sideA_crop": [
+          123,
+          76,
+          398,
+          322
+        ],
+        "sideB_crop": [
+          95,
+          76,
+          369,
+          323
+        ],
+        "lpips": 0.144033,
+        "ssim": 0.54276,
+        "error": null
+      },
+      "ccip": {
+        "front_back": 0.118133,
+        "front_sideA": 0.037382,
+        "front_sideB": 0.026928,
+        "sideA_sideB": 0.026735
+      },
+      "rawWarnings": [
+        "CCIP front-sideA 0.037 > cast p80 0.036"
+      ]
+    },
+    {
+      "id": "luna",
+      "label": "루나",
+      "file": "defense/assets/cast-selected-20261108/luna.png",
+      "sha256": "9989d6ceaf278f454498b63b3529d50beb4ff2e262e5980f92a5176c4f7c35bd",
+      "faceBox": [
+        180,
+        189,
+        323,
+        290
+      ],
+      "faceWidth": 143,
+      "faceHeight": 101,
+      "faceBoxArea": 14443,
+      "visibleWarmSkinArea": {
+        "6": 4297,
+        "12": 4269,
+        "18": 4212
+      },
+      "skinBottomExclusive": 290,
+      "sideFaceHeight": {
+        "front": 101,
+        "sideA": 100,
+        "sideB": 103
+      },
+      "sideBottomDifference": {
+        "sideA": -14,
+        "sideB": -12
+      },
+      "faceMirror": {
+        "sideA_crop": [
+          150,
+          161,
+          268,
+          291
+        ],
+        "sideB_crop": [
+          247,
+          159,
+          364,
+          294
+        ],
+        "lpips": 0.107818,
+        "ssim": 0.523602,
+        "error": null
+      },
+      "headMirror": {
+        "sideA_crop": [
+          100,
+          42,
+          425,
+          310
+        ],
+        "sideB_crop": [
+          81,
+          40,
+          414,
+          312
+        ],
+        "lpips": 0.071662,
+        "ssim": 0.627302,
+        "error": null
+      },
+      "ccip": {
+        "front_back": 0.159698,
+        "front_sideA": 0.022441,
+        "front_sideB": 0.026849,
+        "sideA_sideB": 0.006605
+      },
+      "rawWarnings": [
+        "front face height 101px is outside cast median 111.5px ±8%",
+        "missing back head",
+        "sideA face top is -13px vs front",
+        "sideB face top is -14px vs front"
+      ]
+    },
+    {
+      "id": "queen",
+      "label": "여왕",
+      "file": "defense/assets/cast-v2/queen.png",
+      "sha256": "5119f493a79b37566b67af0ec855f0106e8d9b49cad8a573b467a22bdb4aca46",
+      "faceBox": [
+        188,
+        212,
+        314,
+        302
+      ],
+      "faceWidth": 126,
+      "faceHeight": 90,
+      "faceBoxArea": 11340,
+      "visibleWarmSkinArea": {
+        "6": 8123,
+        "12": 7864,
+        "18": 4158
+      },
+      "skinBottomExclusive": 302,
+      "sideFaceHeight": {
+        "front": 90,
+        "sideA": 89,
+        "sideB": 90
+      },
+      "sideBottomDifference": {
+        "sideA": -1,
+        "sideB": -1
+      },
+      "faceMirror": {
+        "sideA_crop": [
+          156,
+          198,
+          274,
+          315
+        ],
+        "sideB_crop": [
+          241,
+          197,
+          356,
+          315
+        ],
+        "lpips": 0.23597,
+        "ssim": 0.388762,
+        "error": null
+      },
+      "headMirror": {
+        "sideA_crop": [
+          114,
+          93,
+          394,
+          330
+        ],
+        "sideB_crop": [
+          126,
+          100,
+          391,
+          328
+        ],
+        "lpips": 0.234635,
+        "ssim": 0.391972,
+        "error": null
+      },
+      "ccip": {
+        "front_back": 0.153312,
+        "front_sideA": 0.037907,
+        "front_sideB": 0.032783,
+        "sideA_sideB": 0.00773
+      },
+      "rawWarnings": [
+        "front face height 90px is outside cast median 111.5px ±8%",
+        "head mirror LPIPS 0.235 > cast p80 0.185",
+        "CCIP front-sideA 0.038 > cast p80 0.036"
+      ]
+    }
+  ],
+  "changes": {
+    "faceWidthPercent": 3.0303,
+    "faceHeightPercent": 0.9804,
+    "faceBoxAreaPercent": 4.0404,
+    "skinAreaPercent": {
+      "6": 1.9158,
+      "12": 1.6089,
+      "18": 2.507
+    }
+  },
+  "manualAnatomy": [
+    {
+      "direction": "down",
+      "skullWidth": 157.81,
+      "skullHeight": 151.89,
+      "chin": [
+        258.34,
+        281.2
+      ],
+      "eyes": [
+        [
+          223.81,
+          239.77
+        ],
+        [
+          283.98,
+          228.92
+        ]
+      ],
+      "shoulders": [
+        258.34,
+        298.95
+      ],
+      "hips": [
+        258.34,
+        367.01
+      ],
+      "sole": [
+        256.36,
+        480.44
+      ],
+      "headsTall": 2.3088,
+      "torsoInHeads": 0.4481,
+      "legsInHeads": 0.7439
+    },
+    {
+      "direction": "up",
+      "skullWidth": 157.81,
+      "skullHeight": 151.89,
+      "chin": [
+        252.36,
+        285.14
+      ],
+      "eyes": [],
+      "shoulders": [
+        254.34,
+        302.9
+      ],
+      "hips": [
+        252.36,
+        368.98
+      ],
+      "sole": [
+        256.31,
+        480.44
+      ],
+      "headsTall": 2.2829,
+      "torsoInHeads": 0.4351,
+      "legsInHeads": 0.7309
+    },
+    {
+      "direction": "left",
+      "skullWidth": 142.03,
+      "skullHeight": 149.92,
+      "chin": [
+        228.14,
+        278.66
+      ],
+      "eyes": [
+        [
+          243.92,
+          234.28
+        ]
+      ],
+      "shoulders": [
+        274.5,
+        302.34
+      ],
+      "hips": [
+        276.47,
+        362.5
+      ],
+      "sole": [
+        255.76,
+        479.88
+      ],
+      "headsTall": 2.343,
+      "torsoInHeads": 0.4013,
+      "legsInHeads": 0.7838
+    },
+    {
+      "direction": "right",
+      "skullWidth": 142.03,
+      "skullHeight": 149.92,
+      "chin": [
+        273.04,
+        279.66
+      ],
+      "eyes": [
+        [
+          264.16,
+          231.33
+        ]
+      ],
+      "shoulders": [
+        239.5,
+        303.34
+      ],
+      "hips": [
+        235.55,
+        363.5
+      ],
+      "sole": [
+        256.27,
+        479.89
+      ],
+      "headsTall": 2.3363,
+      "torsoInHeads": 0.4013,
+      "legsInHeads": 0.7771
+    }
+  ],
+  "uncertainty": "Manual skull ±8 px, hidden rear skull ±14 px, visible features ±2 px, hidden joints ±10 px, sole anchor ±3 px. Detector boxes include padding/bangs; warm-skin area excludes eyes/shadows and changes with color. Jasmine skin is cut above manually observed chin y=283 before /281 after to exclude neck, ±2 px uncertainty; peer skin is diagnostic only, not anatomically matched.",
+  "contour": {
+    "method": "Median of ten x=180..225 step5 hem transects; alpha128 lower edge; six vertical samples (-2..3) integrated alpha*(1-sRGB luminance/255). Diagnostic only; not slope-corrected or global stroke width.",
+    "rows": [
+      {
+        "id": "before",
+        "medianBlackEquivalentWidth": 1.9288,
+        "samples": [
+          {
+            "x": 180,
+            "y": 471,
+            "blackEquivalentWidth": 2.135,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 153.4974,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 255,
+                "alpha": 18
+              },
+              {
+                "offset": 0,
+                "luminance": 90.3024,
+                "alpha": 188
+              },
+              {
+                "offset": 1,
+                "luminance": 9.166,
+                "alpha": 255
+              },
+              {
+                "offset": 2,
+                "luminance": 82.7288,
+                "alpha": 254
+              },
+              {
+                "offset": 3,
+                "luminance": 249.4332,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 185,
+            "y": 472,
+            "blackEquivalentWidth": 2.0446,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 148.008,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 221.158,
+                "alpha": 122
+              },
+              {
+                "offset": 0,
+                "luminance": 29.2302,
+                "alpha": 255
+              },
+              {
+                "offset": 1,
+                "luminance": 16.5844,
+                "alpha": 253
+              },
+              {
+                "offset": 2,
+                "luminance": 214.2916,
+                "alpha": 255
+              },
+              {
+                "offset": 3,
+                "luminance": 252.8544,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 190,
+            "y": 473,
+            "blackEquivalentWidth": 1.9211,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 145.0734,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 254.5748,
+                "alpha": 20
+              },
+              {
+                "offset": 0,
+                "luminance": 87.158,
+                "alpha": 203
+              },
+              {
+                "offset": 1,
+                "luminance": 2.0176,
+                "alpha": 255
+              },
+              {
+                "offset": 2,
+                "luminance": 150.9386,
+                "alpha": 253
+              },
+              {
+                "offset": 3,
+                "luminance": 255,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 195,
+            "y": 472,
+            "blackEquivalentWidth": 2.0354,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 169.9398,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 247.365,
+                "alpha": 113
+              },
+              {
+                "offset": 0,
+                "luminance": 32.805,
+                "alpha": 255
+              },
+              {
+                "offset": 1,
+                "luminance": 13.1552,
+                "alpha": 254
+              },
+              {
+                "offset": 2,
+                "luminance": 202.4372,
+                "alpha": 255
+              },
+              {
+                "offset": 3,
+                "luminance": 255,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 200,
+            "y": 472,
+            "blackEquivalentWidth": 2.3967,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 127.008,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 252.9318,
+                "alpha": 108
+              },
+              {
+                "offset": 0,
+                "luminance": 45.448,
+                "alpha": 250
+              },
+              {
+                "offset": 1,
+                "luminance": 1.0108,
+                "alpha": 254
+              },
+              {
+                "offset": 2,
+                "luminance": 145.7208,
+                "alpha": 254
+              },
+              {
+                "offset": 3,
+                "luminance": 212.0016,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 205,
+            "y": 474,
+            "blackEquivalentWidth": 1.9288,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 128.6498,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 253.4344,
+                "alpha": 89
+              },
+              {
+                "offset": 0,
+                "luminance": 23.5242,
+                "alpha": 247
+              },
+              {
+                "offset": 1,
+                "luminance": 24.7288,
+                "alpha": 254
+              },
+              {
+                "offset": 2,
+                "luminance": 219.436,
+                "alpha": 255
+              },
+              {
+                "offset": 3,
+                "luminance": 252.8544,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 210,
+            "y": 475,
+            "blackEquivalentWidth": 1.7764,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 139.1552,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 251.2888,
+                "alpha": 85
+              },
+              {
+                "offset": 0,
+                "luminance": 15.166,
+                "alpha": 253
+              },
+              {
+                "offset": 1,
+                "luminance": 59.3024,
+                "alpha": 255
+              },
+              {
+                "offset": 2,
+                "luminance": 245.2194,
+                "alpha": 254
+              },
+              {
+                "offset": 3,
+                "luminance": 246.6418,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 215,
+            "y": 475,
+            "blackEquivalentWidth": 1.7204,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 139.8828,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 152.3882,
+                "alpha": 119
+              },
+              {
+                "offset": 0,
+                "luminance": 5.523,
+                "alpha": 251
+              },
+              {
+                "offset": 1,
+                "luminance": 128.5122,
+                "alpha": 254
+              },
+              {
+                "offset": 2,
+                "luminance": 251.714,
+                "alpha": 254
+              },
+              {
+                "offset": 3,
+                "luminance": 239,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 220,
+            "y": 475,
+            "blackEquivalentWidth": 1.8396,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 144.8664,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 239.6578,
+                "alpha": 87
+              },
+              {
+                "offset": 0,
+                "luminance": 7.3758,
+                "alpha": 252
+              },
+              {
+                "offset": 1,
+                "luminance": 57.5122,
+                "alpha": 255
+              },
+              {
+                "offset": 2,
+                "luminance": 240.5736,
+                "alpha": 254
+              },
+              {
+                "offset": 3,
+                "luminance": 247.71,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 225,
+            "y": 474,
+            "blackEquivalentWidth": 1.9106,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 123.7368,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 203.0204,
+                "alpha": 113
+              },
+              {
+                "offset": 0,
+                "luminance": 13.8038,
+                "alpha": 255
+              },
+              {
+                "offset": 1,
+                "luminance": 51.0818,
+                "alpha": 254
+              },
+              {
+                "offset": 2,
+                "luminance": 237.6446,
+                "alpha": 255
+              },
+              {
+                "offset": 3,
+                "luminance": 252.4974,
+                "alpha": 255
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "after",
+        "medianBlackEquivalentWidth": 1.8244,
+        "samples": [
+          {
+            "x": 180,
+            "y": 476,
+            "blackEquivalentWidth": 1.6489,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 0,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 175.9728,
+                "alpha": 33
+              },
+              {
+                "offset": 0,
+                "luminance": 50.0902,
+                "alpha": 173
+              },
+              {
+                "offset": 1,
+                "luminance": 49.6678,
+                "alpha": 255
+              },
+              {
+                "offset": 2,
+                "luminance": 188.5792,
+                "alpha": 253
+              },
+              {
+                "offset": 3,
+                "luminance": 255,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 185,
+            "y": 476,
+            "blackEquivalentWidth": 1.9132,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 0,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 253.9892,
+                "alpha": 19
+              },
+              {
+                "offset": 0,
+                "luminance": 52.5952,
+                "alpha": 153
+              },
+              {
+                "offset": 1,
+                "luminance": 26.5326,
+                "alpha": 254
+              },
+              {
+                "offset": 2,
+                "luminance": 132.4444,
+                "alpha": 251
+              },
+              {
+                "offset": 3,
+                "luminance": 236.7076,
+                "alpha": 253
+              }
+            ]
+          },
+          {
+            "x": 190,
+            "y": 475,
+            "blackEquivalentWidth": 1.8244,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 0,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 126.805,
+                "alpha": 51
+              },
+              {
+                "offset": 0,
+                "luminance": 34.6662,
+                "alpha": 209
+              },
+              {
+                "offset": 1,
+                "luminance": 101.8026,
+                "alpha": 255
+              },
+              {
+                "offset": 2,
+                "luminance": 208.9952,
+                "alpha": 249
+              },
+              {
+                "offset": 3,
+                "luminance": 194.1356,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 195,
+            "y": 476,
+            "blackEquivalentWidth": 2.0729,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 0,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 255,
+                "alpha": 8
+              },
+              {
+                "offset": 0,
+                "luminance": 78.8014,
+                "alpha": 134
+              },
+              {
+                "offset": 1,
+                "luminance": 39.5956,
+                "alpha": 253
+              },
+              {
+                "offset": 2,
+                "luminance": 79.7962,
+                "alpha": 253
+              },
+              {
+                "offset": 3,
+                "luminance": 206.3546,
+                "alpha": 254
+              }
+            ]
+          },
+          {
+            "x": 200,
+            "y": 477,
+            "blackEquivalentWidth": 1.8033,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 0,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 104.0164,
+                "alpha": 68
+              },
+              {
+                "offset": 0,
+                "luminance": 32.3108,
+                "alpha": 218
+              },
+              {
+                "offset": 1,
+                "luminance": 67.6598,
+                "alpha": 255
+              },
+              {
+                "offset": 2,
+                "luminance": 212.6446,
+                "alpha": 252
+              },
+              {
+                "offset": 3,
+                "luminance": 255,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 205,
+            "y": 478,
+            "blackEquivalentWidth": 1.5886,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 0,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 117.943,
+                "alpha": 86
+              },
+              {
+                "offset": 0,
+                "luminance": 37.9578,
+                "alpha": 224
+              },
+              {
+                "offset": 1,
+                "luminance": 100.2318,
+                "alpha": 249
+              },
+              {
+                "offset": 2,
+                "luminance": 244.714,
+                "alpha": 245
+              },
+              {
+                "offset": 3,
+                "luminance": 247.71,
+                "alpha": 252
+              }
+            ]
+          },
+          {
+            "x": 210,
+            "y": 479,
+            "blackEquivalentWidth": 1.6935,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 0,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 243.189,
+                "alpha": 17
+              },
+              {
+                "offset": 0,
+                "luminance": 55.5246,
+                "alpha": 143
+              },
+              {
+                "offset": 1,
+                "luminance": 29.03,
+                "alpha": 242
+              },
+              {
+                "offset": 2,
+                "luminance": 152.0806,
+                "alpha": 243
+              },
+              {
+                "offset": 3,
+                "luminance": 248.13,
+                "alpha": 247
+              }
+            ]
+          },
+          {
+            "x": 215,
+            "y": 478,
+            "blackEquivalentWidth": 1.6659,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 0,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 100.0112,
+                "alpha": 95
+              },
+              {
+                "offset": 0,
+                "luminance": 35.1704,
+                "alpha": 229
+              },
+              {
+                "offset": 1,
+                "luminance": 104.947,
+                "alpha": 248
+              },
+              {
+                "offset": 2,
+                "luminance": 241.424,
+                "alpha": 248
+              },
+              {
+                "offset": 3,
+                "luminance": 244.4922,
+                "alpha": 255
+              }
+            ]
+          },
+          {
+            "x": 220,
+            "y": 478,
+            "blackEquivalentWidth": 1.9193,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 0,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 255,
+                "alpha": 16
+              },
+              {
+                "offset": 0,
+                "luminance": 91.951,
+                "alpha": 147
+              },
+              {
+                "offset": 1,
+                "luminance": 24.9658,
+                "alpha": 251
+              },
+              {
+                "offset": 2,
+                "luminance": 101.1636,
+                "alpha": 249
+              },
+              {
+                "offset": 3,
+                "luminance": 235.9936,
+                "alpha": 252
+              }
+            ]
+          },
+          {
+            "x": 225,
+            "y": 477,
+            "blackEquivalentWidth": 1.9378,
+            "profile": [
+              {
+                "offset": -2,
+                "luminance": 0,
+                "alpha": 0
+              },
+              {
+                "offset": -1,
+                "luminance": 164.7918,
+                "alpha": 50
+              },
+              {
+                "offset": 0,
+                "luminance": 68.5218,
+                "alpha": 202
+              },
+              {
+                "offset": 1,
+                "luminance": 57.1664,
+                "alpha": 255
+              },
+              {
+                "offset": 2,
+                "luminance": 148.2186,
+                "alpha": 247
+              },
+              {
+                "offset": 3,
+                "luminance": 227.4228,
+                "alpha": 254
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "facing": {
+    "source": "defense/scripts/art/check-facing.mjs",
+    "sourceSha256": "95270529d59257daf106037fb755e74f23871cdbd6da59815509c33ee06266d8",
+    "rows": [
+      {
+        "id": "before",
+        "wholeTopSkinCentroid": [
+          -21.9497,
+          20.4823
+        ],
+        "anatomicalCheekCentroid": null,
+        "sameAlpha": 0.5102,
+        "mirrorAlpha": 0.8467,
+        "outward": true,
+        "mirrorCloser": true
+      },
+      {
+        "id": "after",
+        "wholeTopSkinCentroid": [
+          -23.2768,
+          24.0254
+        ],
+        "anatomicalCheekCentroid": [
+          -21.1916,
+          8.3573
+        ],
+        "sameAlpha": 0.3958,
+        "mirrorAlpha": 0.9037,
+        "outward": true,
+        "mirrorCloser": true
+      }
+    ]
+  },
+  "packaging": {
+    "commonScale": 0.986328125,
+    "clippedPixels": 0,
+    "visibleLosslessWebpChanges": 0,
+    "perDirectionScale": false,
+    "nonRigidWarp": false
+  }
+}

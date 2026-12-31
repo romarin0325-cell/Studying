@@ -1,0 +1,59 @@
+{
+  "tool": "image_gen",
+  "policySha256": "2aae0f10dae0c9af90a495c4da9c2c5da36c47c4b5cc8f99a575dd006c4d9914",
+  "preparedAt": "2026-12-02T07:24:10.146Z",
+  "prompt": "Edit ONLY IMAGE 4, the new Jasmine painting, following IMAGE 5's mask. Output the complete same square transparent 2x2 atlas at the same composition/resolution. This is an extremely controlled professional sprite correction. Image1 is the old Jasmine identity, Image2 is the frozen fine-line cel-rendering style, Image3 is the actual feminine-medium body guide, Image4 is the new painting to EDIT, Image5 is the permitted edit mask: WHITE may be redrawn; BLACK must remain exactly unchanged.\n\nThe beautiful faces, eyes, crown, top hair masses and staff heads in image4 are approved for this experiment. Keep EVERY black-masked pixel unchanged and keep the four heads at exactly their current coordinates and size. Do not copy a face from another reference. Do not scale, move or regenerate the atlas, the heads, eyes or the crown. The output will be composited over image4 using this exact mask, so changing a protected head or moving the painting would create a visible seam. Continue the existing neck/hair/veil contours smoothly across the mask boundary.\n\nRequired correction: the newly painted torso-to-floor length is just a little too long. REDRAW the four lower bodies slightly shorter, with naturally shorter torso/thigh/shin anatomy under the gown, without squashing pixels, without narrowing or inflating the dress, without changing the pose. Aim below-chin length about1.25 times anatomical skull height in EVERY direction (currently about1.37–1.45). Preserve a feminine medium compact SD frame, narrow relaxed stance and tiny hands/feet. Front/back hem and shoe move up about20 pixels in 512-cell units; side hem and shoe move up about28 pixels in 512-cell units. The face is not enlarged or stretched. The current heads are protected; the independent packer will translate the finished figures to one ground line afterwards. This shorter body is what makes their eye and chin lines match naturally at that common ground.\n\nPrecise proportional guide for the 1254x1254 source (each cell627): front chin stays near global y319 and its shoe sole ends near y546; back inferred chin near y322 and its foot contact near y549; left-profile chin stays near local y294 and its shoe sole ends near local y521 (global y1148); right-profile chin stays near local y294 and shoe sole near local y522 (global y1149). These are art-direction landmarks, not labels to draw. Keep at least the current transparent outer margins. Preserve exact body x position and connect at the current neck/shoulders. If your output is a different square pixel resolution, preserve these normalized coordinates exactly.\n\nRetain the original calm pose, luxurious flowing white off-shoulder dress, delicate white translucent veil with gold filigree, long silver-lavender curls, tiny gold chest accent, same shadow/hair-highlight vocabulary. Make a slightly shorter but elegant drape, not a crushed gown. Keep the gold sun staff in anatomical LEFT hand: viewer-right front, viewer-left back; near left hand in left-facing profile, far left hand in right-facing profile while the near right hand remains empty. Redraw the hand/forearm and lower shaft only as necessary to maintain a real grip and a natural elbow. Staff is one continuous straight shaft, with the gold ferrule ending at the new ground height. No duplicated hands, no disconnected shaft or shifted shoulder. The unoccupied right hand stays gently open.\n\nKeep image4's refined line quality; outer contour fine and confident about2px per512cell, colored navy/aubergine, finer inner lines. No globally thick black stroke, no white cutout border, no changed face or expression. Preserve actual transparency and opaque white cloth. Render all four finished sprites, no mask, labels, guide lines, scenery or ground shadow. This is a small proportion repair of a newly painted candidate; face identity must remain untouched and every neck, hair, fabric and staff seam must look like one continuous illustration.\n\nAll cumulative post-generation checks remain required: original-design, frozen-style, anatomical-head, face-shape-expression, directional-registration, body-proportions, equipment-handedness, silhouette-perceived-size, outline-weight, shading-material, cast-consistency, game-size-readability, portrait-alignment, seams-contact, independent-detector, source-integrity, package-integrity.",
+  "transparent_background": true,
+  "referencePaths": [
+    "/workspace/Studying/defense/assets/cast-v2/jasmine.png",
+    "/workspace/Studying/defense/docs/art/jasmine-20261202/references/frozen-style-front.png",
+    "/workspace/Studying/defense/docs/art/jasmine-20261202/references/structure-visible.png",
+    "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/source/r1.png",
+    "/workspace/Studying/defense/docs/art/jasmine-20261202/references/03-edit-mask.png"
+  ],
+  "inputs": [
+    {
+      "role": "current Jasmine identity and four-view construction",
+      "file": "/workspace/Studying/defense/assets/cast-v2/jasmine.png",
+      "sha256": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0"
+    },
+    {
+      "role": "frozen FRONT-only rendering style; not a profile-size template",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/frozen-style-front.png",
+      "sha256": "65eab14cd0cdff6396cb2cade1f89c17a1e700ae9ceab719c4b93d9b22180281"
+    },
+    {
+      "role": "complete actual compact body/head structure on a pale background",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/structure-visible.png",
+      "sha256": "14b6a11e3a393b9850284191a49b83113357aad31a3869f79387bb20843f791b"
+    },
+    {
+      "role": "ref:edit-base",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/runs/02-subtle-turnaround/source/r1.png",
+      "sha256": "b22607dc9c491afafaddb13d4a0c383b21105f3a22baf7ac2f7a79a944a9a868"
+    },
+    {
+      "role": "ref:edit-mask",
+      "file": "/workspace/Studying/defense/docs/art/jasmine-20261202/references/03-edit-mask.png",
+      "sha256": "b9dbb6a8c586046e298ad0473b657c940dc6e02563fc37c09541791dddf81f3d"
+    }
+  ],
+  "qaPeers": [
+    {
+      "role": "ref:peer:siren",
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/siren.webp",
+      "sha256": "f9b861a04d313c62c9388df70c722b851ec2210cebf62945af7cdfce96596a80"
+    },
+    {
+      "role": "ref:peer:luna",
+      "file": "/workspace/Studying/defense/assets/cast-selected-20261108/luna.webp",
+      "sha256": "ab52c15e26cc9d323373c03c7cc987da883f7d612c81af7822510c0948140ff2"
+    },
+    {
+      "role": "ref:peer:queen",
+      "file": "/workspace/Studying/defense/assets/cast-v2/queen.webp",
+      "sha256": "528168417d8df90ac96abb2be96ccee2b0d073002fef7b8f90f5fa5f9b2d2db1"
+    }
+  ],
+  "outputRole": "new-four-view-painting"
+}

@@ -1,0 +1,140 @@
+{
+  "coordinateSpace": "unwarped-512-cell",
+  "rawSha256": "57990cdfac48944be241ffb9caac1e7ea3893703a17fa35813fac4307f82de7f",
+  "measuredBy": "Codex, direct unwarped 1024 grid + enlarged visible facial features",
+  "uncertainty": {
+    "skullBoundary": 8,
+    "hiddenBackSkull": 14,
+    "visibleFeatures": 2,
+    "hiddenJoints": 10,
+    "sole": 3,
+    "meaning": "Manual visible-feature uncertainty and inferred boundaries, not statistical confidence intervals. Gown hides hips and back sole."
+  },
+  "exclusions": "hair-hats-ears-horns-ornaments-equipment",
+  "views": [
+    {
+      "skullEllipse": [
+        263,
+        201,
+        160,
+        154,
+        -4
+      ],
+      "chin": [
+        268,
+        278
+      ],
+      "eyeLeft": [
+        233,
+        236
+      ],
+      "eyeRight": [
+        294,
+        225
+      ],
+      "shoulders": [
+        268,
+        296
+      ],
+      "hips": [
+        268,
+        365
+      ],
+      "sole": [
+        266,
+        480
+      ],
+      "outerSleeve": [
+        179,
+        413
+      ],
+      "outerFoot": [
+        265,
+        478
+      ]
+    },
+    {
+      "skullEllipse": [
+        266,
+        205,
+        160,
+        154,
+        0
+      ],
+      "chin": [
+        266,
+        282
+      ],
+      "shoulders": [
+        268,
+        300
+      ],
+      "hips": [
+        266,
+        367
+      ],
+      "sole": [
+        270,
+        480
+      ]
+    },
+    {
+      "skullEllipse": [
+        251,
+        168,
+        144,
+        152,
+        0
+      ],
+      "chin": [
+        209,
+        244
+      ],
+      "eyeLeft": [
+        225,
+        199
+      ],
+      "shoulders": [
+        256,
+        268
+      ],
+      "hips": [
+        258,
+        329
+      ],
+      "sole": [
+        237,
+        448
+      ]
+    },
+    {
+      "skullEllipse": [
+        259,
+        168,
+        144,
+        152,
+        0
+      ],
+      "chin": [
+        290,
+        244
+      ],
+      "eyeRight": [
+        281,
+        195
+      ],
+      "shoulders": [
+        256,
+        268
+      ],
+      "hips": [
+        252,
+        329
+      ],
+      "sole": [
+        273,
+        447
+      ]
+    }
+  ]
+}
