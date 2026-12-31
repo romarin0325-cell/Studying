@@ -38,6 +38,11 @@ var repeated=false
 var growing=false
 var ui
 var shine
+var shining_pot
+var stream
+var readout={}
+var level_flash
+var rise
 var burst_time=.0
 var has_jump=false
 var body_
@@ -242,7 +247,7 @@ func choose(id):
 			tw.tween_property(plant.sprite,"scale",Vector2.ONE*1.064,.113)
 			tw.tween_property(plant.sprite,"scale",Vector2.ONE,.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-func update_garden():
+func update_garden(watered=false):
 	if new_dot.visible and dawn and ids.any(func(id):return p.beds[id]!=0):new_dot.visible=false
 	for id in sets:
 		var obj=sets[id]
@@ -251,10 +256,15 @@ func update_garden():
 		var bright_=id==selected
 		var col=obj.color
 		var lv=p.beds[id]
-		obj.sprite.texture=bed_art(id)
+		# 별가루가 줄면 다른 화분의 구매 가능 여부도 달라진다. 그림과 글자는 바뀐 화분만 갱신한다.
+		obj.ready.visible=open and p.dust>=P.bed_cost(id,lv)
+		if watered and not bright_:continue
+		var step=bed_stage(id)
+		if obj.get("step",-1)!=step:
+			obj.step=step
+			obj.sprite.texture=bed_art(id)
 		obj.glow.visible=bright_ and open
 		obj.mist.visible=open
-		obj.ready.visible=open and p.dust>=P.bed_cost(id,lv)
 		obj.lvl.get_child(0).text="Lv. %d"%lv
 		obj.sprite.modulate=Color(1.,1.,1.,1. if open else .73)
 		obj.h.pivot_offset=Vector2(obj.node.size.x*.5,obj.node.size.y*.65)
@@ -267,6 +277,7 @@ func update_garden():
 		var n=16 if wide else 14
 		while n>12 and A.measure(label,n,660)>obj.value.size.x-2:n-=1
 		obj.value.add_theme_font_size_override("font_size",n)
+		if watered:continue
 		if sunlit:obj.box.restyle("active" if bright_ else "veil",{"corner":-7.,"trim":col})
 		else:obj.box.restyle("active" if bright_ else "veil",{"corner":-7.,"trim":col if bright_ else Color(col,.42),"high":Color(col.darkened(.68),.96) if bright_ else Color("11233fea")})
 		# 고른 화분의 이름표는 낮에는 남색, 밤에는 밝은 하늘색이다. 글자색은 바탕 밝기에 맞춘다.
@@ -280,28 +291,49 @@ func clear(parent):
 		child.queue_free()
 
 func update_growth():
-	clear(garden_stats)
-	clear(tray)
 	var item=sets[selected]
 	var lv=p.beds[selected]
 	var cost=P.bed_cost(selected,lv)
 	var data=P.G.BED_UI[selected]
 	var ready=item.ready.visible
+	# 공통 프레임과 수치 노드는 선택 또는 잠금·구매 상태가 변할 때만 교체한다.
+	var reuse=item.open and readout.get("id","")==selected and readout.ready==ready
+	if not reuse:
+		clear(garden_stats)
+		clear(tray)
+		readout={"id":selected if item.open else "","ready":ready}
 	var c=item.color
 	var w=garden_stats.size.x
 	var h=garden_stats.size.y
-	var y=h*.254 if h<95 else h*.245
 	var left=21 if wide else 14
+	var k=stat(selected,lv) if item.open else ""
+	var tw=clampf(A.measure(k,26,740)+6.,48.,w*.399)
+	var value=fmt(cost)
+	var width=clampf(A.measure(value,18 if wide else 16,750)+6.,31.,tray.size.x-56.)
+	var x=(tray.size.x-25.-width)*.5
+	if reuse:
+		readout.before.text=k
+		readout.before.size.x=tw
+		readout.arrow.position.x=left+tw+7.-8.5
+		readout.after.text=stat(selected,lv+1)
+		readout.after.position.x=left+tw+25
+		readout.after.size.x=w-left-tw-30
+		if ready:
+			readout.pill.position.x=x-7.
+			readout.pill.size.x=width+36.
+		readout.dust.position.x=x
+		readout.cost.position.x=x+25.
+		readout.cost.size.x=width
+		readout.cost.text=value
+		return
 	if sunlit:ui.restyle("panel",{"trim":c,"corner":-10.,"inlay":.0})
 	else:ui.restyle("panel",{"trim":Color(c,.82),"corner":-10.,"inlay":.0,"high":Color(c.lerp(DEEP,.84),.98)})
 	txt(garden_stats,data.effect,Rect2(left,6,w-left-6,h*.35),20 if wide else 16,CREAM,670,LEFT)
 	if wide and item.open:txt(garden_stats,"길게 누르면 연속 강화",Rect2(w*.5,h*.46,w*.5-14.,h*.40),15,MUTE,660,RIGHT)
 	if item.open:
-		var k=stat(selected,lv)
-		var tw=clampf(A.measure(k,26,740)+6.,48.,w*.399)
-		txt(garden_stats,k,Rect2(left,h*.393,tw,h*.459),27 if wide else 23,WHITE,745,LEFT)
-		icon(garden_stats,"next",left+tw+7,h*.615,17,MUTE)
-		txt(garden_stats,stat(selected,lv+1),Rect2(left+tw+25,h*.393,w-left-tw-30,h*.459),29 if wide else 24,AQUA,775,LEFT)
+		readout.before=txt(garden_stats,k,Rect2(left,h*.393,tw,h*.459),27 if wide else 23,WHITE,745,LEFT)
+		readout.arrow=icon(garden_stats,"next",left+tw+7,h*.615,17,MUTE)
+		readout.after=txt(garden_stats,stat(selected,lv+1),Rect2(left+tw+25,h*.393,w-left-tw-30,h*.459),29 if wide else 24,AQUA,775,LEFT)
 	else:
 		txt(garden_stats,"잠겨 있는 화단입니다.",Rect2(left,h*.404,w-left-6,h*.432),19,SKY,700,LEFT)
 	w=tray.size.x
@@ -309,13 +341,10 @@ func update_growth():
 	grow_control.restyle("gold" if ready else "off")
 	if item.open:
 		txt(tray,"물 주기",Rect2(6,2,w-12,h*.49),23 if wide else 19,INK if ready else WHITE,800)
-		var value=fmt(cost)
-		var width=clampf(A.measure(value,17,750)+4,31.,w-56.)
-		var x=(w-25.-width)*.5
 		# 별가루 그림은 레몬색 면에 묻히므로 값표를 흰 바탕에 올린다.
-		if ready:plate(tray,Rect2(x-7.,h*.685-13.,width+36.,26.),"tag",{"fill":Color.WHITE,"tone":true,"corner":13.,"lean":0.})
-		icon(tray,"dust",x+10.5,h*.685,21)
-		txt(tray,value,Rect2(x+25,h*.486,width,h*.39),18 if wide else 16,INK if ready else ROSE,750)
+		if ready:readout.pill=plate(tray,Rect2(x-7.,h*.685-13.,width+36.,26.),"tag",{"fill":Color.WHITE,"tone":true,"corner":13.,"lean":0.})
+		readout.dust=icon(tray,"dust",x+10.5,h*.685,21)
+		readout.cost=txt(tray,value,Rect2(x+25,h*.486,width,h*.39),18 if wide else 16,INK if ready else ROSE,750)
 	else:
 		icon(tray,"lock",w*.5,h*.266,22,MUTE)
 		txt(tray,"스테이지 %d"%P.T.beds[selected].unlock,Rect2(3,h*.46,w-6,h*.41),17,MUTE,680)
@@ -353,40 +382,53 @@ func grow():
 	var old=bed_stage(selected)
 	var receipt=act("bed",{"id":selected})
 	if not receipt.ok:return false
-	update_garden()
+	update_garden(true)
 	update_alerts()
 	var stage_changed=bed_stage(selected)!=old
 	var item=sets[selected]
 	app.cue("flower" if stage_changed else "water")
 	if not reduced:
-		if shine and shine.is_valid():
-			shine.kill()
-			for obj in sets.values():
-				obj.sprite.scale=Vector2.ONE
-				obj.sprite.material.set_shader_parameter("wet",.0)
-		var sprite=item.sprite
-		sprite.scale=Vector2.ONE
-		shine=sprite.create_tween().set_parallel()
-		shine.tween_property(sprite,"scale",Vector2(1.065,.912),.088)
-		shine.tween_property(sprite,"scale",Vector2(.969,1.135) if stage_changed else Vector2(.969,1.069),.14).set_delay(.091).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		shine.tween_property(sprite,"scale",Vector2.ONE,.28).set_delay(.231).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		sprite.material.set_shader_parameter("wet",.0)
-		shine.tween_method(func(v):sprite.material.set_shader_parameter("wet",v),.0,.72,.125)
-		shine.tween_method(func(v):sprite.material.set_shader_parameter("wet",v),.72,.0,.32).set_delay(.126)
-		Dew.new().pour(fields,item.pos,item.n,item.color,stage_changed)
-		if stage_changed:sparkle(fields,item.pos,item.color,1.86)
-		if stage_changed or not repeated:
-			var flash=txt(fields,"Lv. %d"%receipt.level,A.center(item.pos-Vector2(0,item.n*.23),Vector2(120,44)),28 if stage_changed else 21,GOLD,830,MID,"body",2)
-			var tw=flash.create_tween().set_parallel()
-			tw.tween_property(flash,"position:y",flash.position.y-39,.82).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			tw.tween_property(flash,"modulate:a",.0,.36).set_delay(.45)
-			tw.chain().tween_callback(flash.queue_free)
+		animate_water(item,stage_changed,receipt.level)
 	if not item.ready.visible:
 		end_hold()
 		grow_control.scale=Vector2.ONE
 		grow_control.light=0.
 	return true
 
+
+func animate_water(item,stage_changed,level):
+	var sprite=item.sprite
+	if shine and shine.is_valid():shine.kill()
+	if is_instance_valid(shining_pot) and shining_pot!=sprite:
+		shining_pot.scale=Vector2.ONE
+		shining_pot.material.set_shader_parameter("wet",.0)
+	shining_pot=sprite
+	# 연타 도중 크기를 강제로 되돌리지 않는다. 눌린 자리에서 다음 작은 반동으로 잇는다.
+	var k=1. if stage_changed else .50 if repeated else .76
+	shine=sprite.create_tween().set_parallel()
+	shine.tween_property(sprite,"scale",Vector2(1.+.06*k,1.-.076*k),.047)
+	shine.tween_property(sprite,"scale",Vector2(1.-.04*k,1.+.116*k),.078).set_delay(.047).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	shine.tween_property(sprite,"scale",Vector2.ONE,.18).set_delay(.125).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	var wet=sprite.material.get_shader_parameter("wet")
+	if wet==null:wet=.0
+	shine.tween_method(func(v):sprite.material.set_shader_parameter("wet",v),wet,.66,.065)
+	shine.tween_method(func(v):sprite.material.set_shader_parameter("wet",v),.66,.0,.24).set_delay(.065)
+	if not is_instance_valid(stream):
+		stream=Dew.new()
+		fields.add_child(stream)
+	stream.pour(item.pos,item.n,item.color,stage_changed)
+	if stage_changed:sparkle(fields,item.pos,item.color,1.86)
+	if repeated and not stage_changed:return
+	if rise and rise.is_valid():rise.kill()
+	if not is_instance_valid(level_flash):
+		level_flash=txt(fields,"",Rect2(0,0,132,44),21,GOLD,830,MID,"body",2)
+	level_flash.text="Lv. %d"%level
+	level_flash.add_theme_font_size_override("font_size",28 if stage_changed else 21)
+	level_flash.position=item.pos-Vector2(66,item.n*.23+22.)
+	level_flash.modulate.a=1.
+	rise=level_flash.create_tween().set_parallel()
+	rise.tween_property(level_flash,"position:y",level_flash.position.y-37.,.58).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	rise.tween_property(level_flash,"modulate:a",.0,.23).set_delay(.35)
 
 func set_services():
 	if body_:
