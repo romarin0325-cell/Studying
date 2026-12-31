@@ -1,0 +1,3081 @@
+{
+  "cherry_prince": {
+    "match": "eeebc0856088727a2cfe8134e146f38a33f5e89cd20357927da41e3f6e4a86b9",
+    "frame": [
+      255,
+      197
+    ],
+    "pattern": "e3e0fe0a56840960f1e0db1ae66bfd126f75609d1e085805f0470dd49958b806",
+    "sha256": "a43bca8b5155dafbeedfc325e0feb8fe1ec2e7e19366b47ac2fc19a136d08b18",
+    "parts": [
+      {
+        "name": "cherry",
+        "motion": "lock",
+        "axis": [
+          221,
+          111,
+          251,
+          77
+        ],
+        "gain": 0.95,
+        "origin": [
+          192,
+          64
+        ],
+        "region": [
+          672,
+          0,
+          88,
+          64
+        ]
+      },
+      {
+        "name": "peach_west",
+        "motion": "sash",
+        "axis": [
+          190,
+          336,
+          165,
+          380
+        ],
+        "gain": 0.73,
+        "origin": [
+          144,
+          288
+        ],
+        "region": [
+          512,
+          0,
+          88,
+          136
+        ],
+        "tuck": [
+          201,
+          384,
+          64,
+          69
+        ]
+      },
+      {
+        "name": "peach_east",
+        "motion": "sash",
+        "axis": [
+          324,
+          336,
+          342,
+          380
+        ],
+        "gain": -0.7,
+        "origin": [
+          288,
+          296
+        ],
+        "region": [
+          600,
+          0,
+          72,
+          120
+        ],
+        "phase": 0.57,
+        "tuck": [
+          313,
+          381,
+          50,
+          63
+        ]
+      }
+    ]
+  },
+  "venom": {
+    "match": "1874c815ceba1eab42abb61c92cdb92eb78686adf73827045c8e612005e34319",
+    "frame": [
+      251,
+      228
+    ],
+    "pattern": "d12d3b18da59ec6816a24c866226f774a137b3c7d83eef53037dd6c6742a30fb",
+    "sha256": "0de113f4089c1d116555d8a9330d5b0b7f92238bb05ff384deaa7d6bda187e6e",
+    "parts": [
+      {
+        "name": "ivy_west",
+        "motion": "curl",
+        "axis": [
+          169,
+          358,
+          157,
+          434
+        ],
+        "gain": 0.93,
+        "origin": [
+          96,
+          312
+        ],
+        "region": [
+          624,
+          0,
+          112,
+          144
+        ],
+        "tuck": [
+          193,
+          390,
+          56,
+          70
+        ]
+      },
+      {
+        "name": "ivy_east",
+        "motion": "curl",
+        "axis": [
+          359,
+          355,
+          365,
+          434
+        ],
+        "gain": -0.9,
+        "origin": [
+          304,
+          296
+        ],
+        "region": [
+          512,
+          0,
+          112,
+          160
+        ],
+        "phase": 0.67,
+        "tuck": [
+          323,
+          409,
+          54,
+          61
+        ]
+      },
+      {
+        "name": "nephrite",
+        "motion": "enamel",
+        "axis": [
+          301,
+          84,
+          364,
+          196
+        ],
+        "gain": 1,
+        "origin": [
+          280,
+          80
+        ],
+        "region": [
+          736,
+          0,
+          128,
+          144
+        ],
+        "front": true
+      }
+    ]
+  },
+  "behemoth": {
+    "match": "884bb310a1194114179c14af2619840887c3eb75bd7ec2ce10cee59f022a7baa",
+    "frame": [
+      257,
+      222
+    ],
+    "pattern": "6a5580fd2a3c65c4c8bdb428c92a10aa7cb369a083cbf1eac2527854202ad0ca",
+    "sha256": "f50a1dd5097b87e5250a24493a38e29f7960514a3bcac2226fd4eefaecc54504",
+    "parts": [
+      {
+        "name": "meteor",
+        "motion": "bell",
+        "axis": [
+          388,
+          224,
+          410,
+          325
+        ],
+        "gain": -0.72,
+        "origin": [
+          352,
+          192
+        ],
+        "region": [
+          512,
+          0,
+          80,
+          152
+        ],
+        "tuck": [
+          378,
+          279,
+          41,
+          53
+        ]
+      },
+      {
+        "name": "spike",
+        "motion": "lock",
+        "axis": [
+          230,
+          137,
+          247,
+          96
+        ],
+        "gain": 0.83,
+        "origin": [
+          200,
+          80
+        ],
+        "region": [
+          712,
+          0,
+          88,
+          72
+        ]
+      },
+      {
+        "name": "chain_west",
+        "motion": "sash",
+        "axis": [
+          152,
+          401,
+          143,
+          434
+        ],
+        "gain": 1.04,
+        "origin": [
+          120,
+          360
+        ],
+        "region": [
+          592,
+          0,
+          56,
+          88
+        ],
+        "tuck": [
+          161,
+          404,
+          27,
+          45
+        ]
+      },
+      {
+        "name": "chain_east",
+        "motion": "sash",
+        "axis": [
+          365,
+          403,
+          374,
+          434
+        ],
+        "gain": -1.03,
+        "origin": [
+          336,
+          360
+        ],
+        "region": [
+          648,
+          0,
+          64,
+          88
+        ],
+        "phase": 0.29,
+        "tuck": [
+          359,
+          404,
+          28,
+          45
+        ]
+      }
+    ]
+  },
+  "time_ruler": {
+    "match": "4e8e3c3f7f1f630385cc098c0811c03fe502215795ce58405b5de175fa01579c",
+    "frame": [
+      256,
+      204
+    ],
+    "pattern": "5ff464f60b600df3aa1fb0739ef6459acaab05806ed6958d391181a7add51b6d",
+    "sha256": "85d5d77e315ccd142f2f647c9ae9bc45e65a11b14039eda74cf646f3d8b44768",
+    "parts": [
+      {
+        "name": "horizon",
+        "motion": "enamel",
+        "axis": [
+          114,
+          297,
+          163,
+          314
+        ],
+        "gain": 1,
+        "origin": [
+          96,
+          256
+        ],
+        "region": [
+          800,
+          0,
+          88,
+          72
+        ],
+        "front": true
+      },
+      {
+        "name": "orbit_west",
+        "motion": "curl",
+        "axis": [
+          158,
+          345,
+          142,
+          409
+        ],
+        "gain": 0.87,
+        "origin": [
+          96,
+          304
+        ],
+        "region": [
+          656,
+          0,
+          144,
+          128
+        ],
+        "tuck": [
+          194,
+          395,
+          74,
+          73
+        ]
+      },
+      {
+        "name": "orbit_east",
+        "motion": "curl",
+        "axis": [
+          361,
+          316,
+          377,
+          432
+        ],
+        "gain": -0.92,
+        "origin": [
+          296,
+          264
+        ],
+        "region": [
+          512,
+          0,
+          144,
+          192
+        ],
+        "phase": 0.42,
+        "tuck": [
+          328,
+          397,
+          91,
+          97
+        ]
+      }
+    ]
+  },
+  "galaxy_whale": {
+    "match": "044d4d765f6555ba7560fe34692ec0768f54939ac03b6bd956b7b1bf1b27b701",
+    "frame": [
+      277,
+      217
+    ],
+    "pattern": "924b2669be5285d645c5e9b7e4df157fd76ccba5f67a42fd5c3a2d9ba0e2ddea",
+    "sha256": "05a8474e95cf031177b531050ccbc45a418723a481b80daec1ac6f7fc8623518",
+    "parts": [
+      {
+        "name": "north",
+        "motion": "lock",
+        "axis": [
+          233,
+          137,
+          242,
+          102
+        ],
+        "gain": 1.1,
+        "origin": [
+          200,
+          88
+        ],
+        "region": [
+          848,
+          0,
+          72,
+          72
+        ]
+      },
+      {
+        "name": "star",
+        "motion": "enamel",
+        "axis": [
+          134,
+          273,
+          188,
+          242
+        ],
+        "gain": 1,
+        "origin": [
+          120,
+          208
+        ],
+        "region": [
+          760,
+          0,
+          88,
+          88
+        ],
+        "front": true
+      },
+      {
+        "name": "ocean_west",
+        "motion": "curl",
+        "axis": [
+          168,
+          353,
+          157,
+          417
+        ],
+        "gain": 0.92,
+        "origin": [
+          120,
+          304
+        ],
+        "region": [
+          648,
+          0,
+          112,
+          136
+        ],
+        "tuck": [
+          191,
+          393,
+          68,
+          76
+        ]
+      },
+      {
+        "name": "ocean_east",
+        "motion": "curl",
+        "axis": [
+          361,
+          311,
+          394,
+          411
+        ],
+        "gain": -1,
+        "origin": [
+          320,
+          264
+        ],
+        "region": [
+          512,
+          0,
+          136,
+          168
+        ],
+        "phase": 0.48,
+        "tuck": [
+          365,
+          408,
+          76,
+          77
+        ]
+      }
+    ]
+  },
+  "doom": {
+    "match": "bd487025d518e156d2ae3fac4a080e2fb56c5bc0320da1894801c79c10934fe5",
+    "frame": [
+      254,
+      199
+    ],
+    "pattern": "54e741588c8d810ec16336a09792e5b6b65d54cd93d7a1853c48f16c98cb5d67",
+    "sha256": "483d0c6c9bb3d53c840c6bd1969d2a40cd4210061b71473d14fc1052baee59a3",
+    "parts": [
+      {
+        "name": "edge",
+        "motion": "enamel",
+        "axis": [
+          175,
+          398,
+          196,
+          487
+        ],
+        "gain": 1,
+        "origin": [
+          160,
+          384
+        ],
+        "region": [
+          512,
+          0,
+          48,
+          112
+        ],
+        "front": true,
+        "phase": 0.27
+      },
+      {
+        "name": "raven",
+        "motion": "lock",
+        "axis": [
+          222,
+          127,
+          250,
+          89
+        ],
+        "gain": 0.74,
+        "origin": [
+          192,
+          72
+        ],
+        "region": [
+          560,
+          0,
+          88,
+          80
+        ]
+      }
+    ]
+  },
+  "frost_witch": {
+    "match": "94d170ffeda2c6bf2d168771278d77cdf9d15d9a94a91022de0dcb2fa8deabf8",
+    "frame": [
+      241,
+      208
+    ],
+    "pattern": "09b01a52f2fda6e63d61fb06f7dc3354ed531154a70aad2e3baf9311f2f3967b",
+    "sha256": "3373bbf483350b127279fab38f30391027dc44e9095e4469fee24e0c05454f89",
+    "parts": [
+      {
+        "name": "diamond",
+        "motion": "enamel",
+        "axis": [
+          143,
+          322,
+          136,
+          264
+        ],
+        "gain": 1,
+        "origin": [
+          120,
+          256
+        ],
+        "region": [
+          744,
+          0,
+          56,
+          72
+        ],
+        "front": true
+      },
+      {
+        "name": "winter",
+        "motion": "sash",
+        "axis": [
+          173,
+          363,
+          166,
+          401
+        ],
+        "gain": 0.76,
+        "origin": [
+          152,
+          344
+        ],
+        "region": [
+          704,
+          0,
+          40,
+          80
+        ],
+        "front": true
+      },
+      {
+        "name": "ice_west",
+        "motion": "curl",
+        "axis": [
+          144,
+          359,
+          136,
+          426
+        ],
+        "gain": 0.98,
+        "origin": [
+          104,
+          320
+        ],
+        "region": [
+          616,
+          0,
+          88,
+          136
+        ],
+        "tuck": [
+          162,
+          396,
+          53,
+          63
+        ]
+      },
+      {
+        "name": "ice_east",
+        "motion": "curl",
+        "axis": [
+          358,
+          309,
+          370,
+          402
+        ],
+        "gain": -1,
+        "origin": [
+          296,
+          272
+        ],
+        "region": [
+          512,
+          0,
+          104,
+          176
+        ],
+        "phase": 0.35,
+        "tuck": [
+          321,
+          379,
+          67,
+          72
+        ]
+      }
+    ]
+  },
+  "phantom": {
+    "match": "9eae3bf6da53b86d96ccd4e98a1a75a2c428e388e0f3b26d5925c5fffc89a9dd",
+    "frame": [
+      245,
+      245
+    ],
+    "pattern": "a4c5dea37aabc55fe724a458abfb56ddee26be844464b1e29fa0d3ef1dd721a2",
+    "sha256": "7ff40d128cf329280ef1aa3e6fbd88addb04ddd1b44ae17a94cfd0698e5f5be2",
+    "parts": [
+      {
+        "name": "cowlick",
+        "motion": "lock",
+        "axis": [
+          222,
+          155,
+          235,
+          118
+        ],
+        "gain": 1.1,
+        "origin": [
+          192,
+          96
+        ],
+        "region": [
+          608,
+          0,
+          72,
+          72
+        ]
+      },
+      {
+        "name": "teddy",
+        "motion": "drop",
+        "axis": [
+          253,
+          360,
+          248,
+          311
+        ],
+        "gain": -0.84,
+        "origin": [
+          200,
+          296
+        ],
+        "region": [
+          512,
+          0,
+          96,
+          80
+        ],
+        "front": true
+      }
+    ]
+  },
+  "cure_master": {
+    "match": "9895b3bda44407146e23e12fd2020953c4d56e0fa460e7af32e27961a9c0b370",
+    "frame": [
+      255,
+      213
+    ],
+    "pattern": "2e9939bd7818f2ff82aeedf1121ae036dba9c9a1346cd82eab14fc1e9a816dca",
+    "sha256": "ad1dce6d08937f64f468224d1c03023f7019cc96cb128da04a6fa97115890ac5",
+    "parts": [
+      {
+        "name": "heart_west",
+        "motion": "ear",
+        "axis": [
+          164,
+          163,
+          108,
+          189
+        ],
+        "gain": 0.76,
+        "origin": [
+          88,
+          104
+        ],
+        "region": [
+          640,
+          0,
+          120,
+          128
+        ],
+        "tuck": [
+          139,
+          216,
+          44,
+          61
+        ]
+      },
+      {
+        "name": "heart_east",
+        "motion": "ear",
+        "axis": [
+          337,
+          164,
+          394,
+          182
+        ],
+        "gain": -0.82,
+        "origin": [
+          296,
+          96
+        ],
+        "region": [
+          512,
+          0,
+          128,
+          136
+        ],
+        "phase": 0.35,
+        "tuck": [
+          368,
+          212,
+          50,
+          58
+        ]
+      },
+      {
+        "name": "small_west",
+        "motion": "wing",
+        "axis": [
+          144,
+          284,
+          124,
+          265
+        ],
+        "gain": 1.22,
+        "origin": [
+          88,
+          240
+        ],
+        "region": [
+          760,
+          0,
+          88,
+          80
+        ],
+        "tuck": [
+          123,
+          294,
+          35,
+          39
+        ]
+      },
+      {
+        "name": "small_east",
+        "motion": "wing",
+        "axis": [
+          360,
+          282,
+          383,
+          267
+        ],
+        "gain": -1.18,
+        "origin": [
+          336,
+          248
+        ],
+        "region": [
+          848,
+          0,
+          72,
+          56
+        ],
+        "tuck": [
+          380,
+          293,
+          40,
+          38
+        ]
+      }
+    ]
+  },
+  "ash": {
+    "match": "0b7b4e2eb7f26458786b33e3692510d21d4330e74a746cd050fd678c33ac7499",
+    "frame": [
+      261,
+      198
+    ],
+    "pattern": "10d7f14a8c91d4b870757280b8cc19e90d3000154e7cf67416a181dc2c5452f5",
+    "sha256": "4c50a98085114f74660c4c153870d57ead22d3fb3d18a63e43a571a3af9965fb",
+    "parts": [
+      {
+        "name": "plumes",
+        "motion": "wing",
+        "axis": [
+          126,
+          296,
+          70,
+          276
+        ],
+        "gain": 0.72,
+        "origin": [
+          56,
+          248
+        ],
+        "region": [
+          752,
+          0,
+          96,
+          96
+        ]
+      },
+      {
+        "name": "kindle",
+        "motion": "fire",
+        "axis": [
+          148,
+          314,
+          140,
+          254
+        ],
+        "gain": 0.75,
+        "origin": [
+          112,
+          224
+        ],
+        "region": [
+          680,
+          0,
+          72,
+          104
+        ],
+        "front": true
+      },
+      {
+        "name": "scarlet",
+        "motion": "curl",
+        "axis": [
+          367,
+          311,
+          367,
+          419
+        ],
+        "gain": -0.67,
+        "origin": [
+          296,
+          280
+        ],
+        "region": [
+          512,
+          0,
+          168,
+          176
+        ],
+        "phase": 0.41,
+        "tuck": [
+          333,
+          376,
+          48,
+          82
+        ]
+      }
+    ]
+  },
+  "miracle_larva": {
+    "match": "36ba8433aa28c2fa41b73a40478bb8fd938cd11c985630a6c07ac63e2618c150",
+    "frame": [
+      255,
+      222
+    ],
+    "pattern": "ea9dff62867a0f50375fbaa6faf63f80527288b22d7ff94574347a74cab69560",
+    "sha256": "8451f48c87dbec07233736616bb69e506ec3f9eb8cd781db059a20e7c90f22bb",
+    "parts": [
+      {
+        "name": "silk",
+        "motion": "antenna",
+        "axis": [
+          258,
+          126,
+          108,
+          248
+        ],
+        "gain": 0.86,
+        "origin": [
+          96,
+          80
+        ],
+        "region": [
+          512,
+          0,
+          184,
+          192
+        ]
+      },
+      {
+        "name": "feeler",
+        "motion": "ear",
+        "axis": [
+          309,
+          130,
+          316,
+          87
+        ],
+        "gain": 0.8,
+        "origin": [
+          248,
+          72
+        ],
+        "region": [
+          696,
+          0,
+          96,
+          88
+        ],
+        "tuck": [
+          274,
+          122,
+          57,
+          46
+        ]
+      }
+    ]
+  },
+  "zeke": {
+    "match": "0bf9ea60600851e4b78fddb097c15ea9b0b8bf71b29689502cac2f40c48c8ea9",
+    "frame": [
+      255,
+      198
+    ],
+    "pattern": "7167a12c57a91c90eb983e1f8ddc9fe1ea27b1fe27352cd25db7a820274ff7df",
+    "sha256": "35f599c4edfc28f21b4c41c6c74f219b41edacdb919cbe00eb4f688e3b0baf09",
+    "parts": [
+      {
+        "name": "mane",
+        "motion": "curl",
+        "axis": [
+          351,
+          285,
+          418,
+          406
+        ],
+        "gain": -0.82,
+        "origin": [
+          312,
+          232
+        ],
+        "region": [
+          512,
+          0,
+          176,
+          208
+        ],
+        "tuck": [
+          358,
+          406,
+          83,
+          103
+        ]
+      },
+      {
+        "name": "firecrest",
+        "motion": "lock",
+        "axis": [
+          282,
+          91,
+          272,
+          61
+        ],
+        "gain": -0.82,
+        "origin": [
+          240,
+          48
+        ],
+        "region": [
+          816,
+          0,
+          72,
+          64
+        ]
+      },
+      {
+        "name": "sword",
+        "motion": "enamel",
+        "axis": [
+          353,
+          201,
+          458,
+          160
+        ],
+        "gain": 1,
+        "origin": [
+          360,
+          128
+        ],
+        "region": [
+          688,
+          0,
+          128,
+          112
+        ],
+        "front": true
+      }
+    ]
+  },
+  "luna": {
+    "match": "9989d6ceaf278f454498b63b3529d50beb4ff2e262e5980f92a5176c4f7c35bd",
+    "frame": [
+      250,
+      204
+    ],
+    "pattern": "197ad7d62fae36a7daf94fd5749aa295e3e625f3fe560dc23b88a992e13e79a2",
+    "sha256": "d85f81b2c6bd4e769b8e8d72555d09ec0ac95d127c69bebbe8e63e313eb26135",
+    "parts": [
+      {
+        "name": "steel",
+        "motion": "enamel",
+        "axis": [
+          245,
+          377,
+          344,
+          388
+        ],
+        "gain": 1,
+        "origin": [
+          232,
+          344
+        ],
+        "region": [
+          728,
+          0,
+          128,
+          56
+        ],
+        "front": true
+      },
+      {
+        "name": "hood_west",
+        "motion": "sash",
+        "axis": [
+          180,
+          381,
+          151,
+          440
+        ],
+        "gain": 0.53,
+        "origin": [
+          120,
+          352
+        ],
+        "region": [
+          512,
+          0,
+          112,
+          128
+        ]
+      },
+      {
+        "name": "hood_east",
+        "motion": "sash",
+        "axis": [
+          323,
+          400,
+          332,
+          452
+        ],
+        "gain": -0.58,
+        "origin": [
+          272,
+          368
+        ],
+        "region": [
+          624,
+          0,
+          104,
+          112
+        ],
+        "phase": 0.47
+      }
+    ]
+  },
+  "jasmine": {
+    "match": "8117b0e040ab12747383636649c3303b53ed4337e29b91ebccc8e70d02fbece0",
+    "frame": [
+      257,
+      221
+    ],
+    "pattern": "a508cecb66c3a3041ac936c0e9fb86c2bc2b5d32d493512290a75ce3f34b7ab3",
+    "sha256": "2ce4835e0bb1befa1ec0144a66e3a3ff3a6ded03c9cefc8bf64e8a8f783178e9",
+    "parts": [
+      {
+        "name": "moonstone",
+        "motion": "enamel",
+        "axis": [
+          375,
+          133,
+          399,
+          184
+        ],
+        "gain": 1,
+        "origin": [
+          352,
+          120
+        ],
+        "region": [
+          720,
+          0,
+          72,
+          72
+        ],
+        "front": true
+      },
+      {
+        "name": "veil_west",
+        "motion": "curl",
+        "axis": [
+          161,
+          332,
+          125,
+          422
+        ],
+        "gain": 0.78,
+        "origin": [
+          88,
+          280
+        ],
+        "region": [
+          512,
+          0,
+          112,
+          168
+        ],
+        "tuck": [
+          159,
+          399,
+          46,
+          64
+        ]
+      },
+      {
+        "name": "veil_east",
+        "motion": "curl",
+        "axis": [
+          381,
+          333,
+          406,
+          401
+        ],
+        "gain": -0.86,
+        "origin": [
+          336,
+          288
+        ],
+        "region": [
+          624,
+          0,
+          96,
+          160
+        ],
+        "phase": 0.59,
+        "tuck": [
+          367,
+          391,
+          46,
+          74
+        ]
+      }
+    ]
+  },
+  "queen": {
+    "match": "5119f493a79b37566b67af0ec855f0106e8d9b49cad8a573b467a22bdb4aca46",
+    "frame": [
+      253,
+      223
+    ],
+    "pattern": "358dfd09297be69cbe6550f8a89bdd0fca1dca73e3a25c2db20c3367a05692d0",
+    "sha256": "cb826c81e12be6fa48a7ce0aee749e6fea954c0eae6686d5dcbbd9670a23ce2f",
+    "parts": [
+      {
+        "name": "wreath",
+        "motion": "enamel",
+        "axis": [
+          113,
+          147,
+          355,
+          107
+        ],
+        "gain": 1,
+        "origin": [
+          96,
+          48
+        ],
+        "region": [
+          632,
+          0,
+          304,
+          168
+        ],
+        "front": true,
+        "phase": 0.18
+      },
+      {
+        "name": "silver_west",
+        "motion": "curl",
+        "axis": [
+          165,
+          349,
+          128,
+          420
+        ],
+        "gain": 0.89,
+        "origin": [
+          96,
+          304
+        ],
+        "region": [
+          632,
+          168,
+          112,
+          144
+        ],
+        "tuck": [
+          186,
+          393,
+          46,
+          66
+        ]
+      },
+      {
+        "name": "silver_east",
+        "motion": "curl",
+        "axis": [
+          351,
+          333,
+          373,
+          423
+        ],
+        "gain": -0.95,
+        "origin": [
+          304,
+          280
+        ],
+        "region": [
+          512,
+          0,
+          120,
+          184
+        ],
+        "phase": 0.42,
+        "tuck": [
+          349,
+          410,
+          63,
+          73
+        ]
+      }
+    ]
+  },
+  "santa": {
+    "match": "d7108d2192ad897eff0046bfb0e867156f4295177dcafa66160fcaf9a8c61bea",
+    "frame": [
+      253,
+      210
+    ],
+    "pattern": "567d85ca9fefbbbc70604b0e30d74c6d9fb36c4c64a2f8aa4c76514718a7f79a",
+    "sha256": "fd568d2e465123fe407e0272c373c19a8c1502381bf15ed52b6c92c374ba0b13",
+    "parts": [
+      {
+        "name": "pom",
+        "motion": "bell",
+        "axis": [
+          131,
+          179,
+          109,
+          233
+        ],
+        "gain": 0.78,
+        "origin": [
+          72,
+          128
+        ],
+        "region": [
+          512,
+          0,
+          96,
+          144
+        ],
+        "tuck": [
+          127,
+          236,
+          42,
+          42
+        ]
+      },
+      {
+        "name": "velvet_west",
+        "motion": "sash",
+        "axis": [
+          165,
+          371,
+          144,
+          417
+        ],
+        "gain": 0.55,
+        "origin": [
+          120,
+          352
+        ],
+        "region": [
+          608,
+          0,
+          64,
+          80
+        ],
+        "front": true
+      },
+      {
+        "name": "velvet_east",
+        "motion": "sash",
+        "axis": [
+          179,
+          383,
+          184,
+          426
+        ],
+        "gain": -0.65,
+        "origin": [
+          160,
+          368
+        ],
+        "region": [
+          672,
+          0,
+          40,
+          80
+        ],
+        "front": true,
+        "phase": 0.47
+      }
+    ]
+  },
+  "aurora": {
+    "match": "4c9471e73172626b3549628a82413aca67db2ffc898c679aa8e10e169c5e7f8c",
+    "frame": [
+      258,
+      224
+    ],
+    "pattern": "b0e6d99f8aabf85fce2306328fad7aea13d92195412791c2d1d08344189ab713",
+    "sha256": "a44c9901695b8b2d0193493d1f4a5079d0e455a6b46013b51d5b3b5ace6268a5",
+    "parts": [
+      {
+        "name": "pearl_west",
+        "motion": "curl",
+        "axis": [
+          173,
+          308,
+          133,
+          405
+        ],
+        "gain": 0.86,
+        "origin": [
+          80,
+          264
+        ],
+        "region": [
+          512,
+          0,
+          144,
+          168
+        ],
+        "tuck": [
+          170,
+          406,
+          87,
+          69
+        ]
+      },
+      {
+        "name": "pearl_east",
+        "motion": "curl",
+        "axis": [
+          342,
+          308,
+          379,
+          405
+        ],
+        "gain": -0.95,
+        "origin": [
+          288,
+          272
+        ],
+        "region": [
+          656,
+          0,
+          152,
+          160
+        ],
+        "phase": 0.54,
+        "tuck": [
+          343,
+          406,
+          87,
+          69
+        ]
+      },
+      {
+        "name": "glass",
+        "motion": "enamel",
+        "axis": [
+          278,
+          301,
+          301,
+          348
+        ],
+        "gain": 1,
+        "origin": [
+          264,
+          288
+        ],
+        "region": [
+          808,
+          0,
+          48,
+          64
+        ],
+        "front": true
+      }
+    ]
+  },
+  "antropy": {
+    "match": "84bb740689d5698475a70cf357cbd646e3ebde9af05b0d29b65a51ef8101751a",
+    "frame": [
+      246,
+      219
+    ],
+    "pattern": "984387b5dec00aacdc586b44e3caabee69f4aaab623d0284dd90360cf1b5cd62",
+    "sha256": "09547286fc63cd548086d6807d763021dc271700e5246f54644e2a639b98ac4a",
+    "parts": [
+      {
+        "name": "nimbus",
+        "motion": "halo",
+        "axis": [
+          250,
+          99,
+          285,
+          99
+        ],
+        "gain": -0.85,
+        "origin": [
+          176,
+          72
+        ],
+        "region": [
+          512,
+          0,
+          144,
+          56
+        ]
+      },
+      {
+        "name": "stardust",
+        "motion": "enamel",
+        "axis": [
+          325,
+          307,
+          353,
+          324
+        ],
+        "gain": 1,
+        "origin": [
+          312,
+          288
+        ],
+        "region": [
+          656,
+          0,
+          56,
+          48
+        ],
+        "front": true,
+        "phase": 0.4
+      }
+    ]
+  },
+  "demon_king": {
+    "match": "a119bb6b13ced91bf94bf78673a2e44b24b3f63197a0ee07a7f715e0622420ca",
+    "frame": [
+      255,
+      204
+    ],
+    "pattern": "941831dc3144a5b91c1ba0203d33971c4799ca2d28bc3fa77094ec569f53567a",
+    "sha256": "c7232b98ed543d15908b3e972ab1dc5c696041747e1e3cbc18c2e25eeb89e64c",
+    "parts": [
+      {
+        "name": "crown",
+        "motion": "lock",
+        "axis": [
+          246,
+          129,
+          225,
+          96
+        ],
+        "gain": -1,
+        "origin": [
+          184,
+          80
+        ],
+        "region": [
+          512,
+          0,
+          88,
+          64
+        ]
+      },
+      {
+        "name": "pentacle",
+        "motion": "drop",
+        "axis": [
+          310,
+          264,
+          310,
+          282
+        ],
+        "gain": -2.4,
+        "origin": [
+          288,
+          256
+        ],
+        "region": [
+          600,
+          0,
+          48,
+          40
+        ],
+        "front": true
+      }
+    ]
+  },
+  "storm_sage": {
+    "match": "4e1ff51e98dc88c9b8dfc6880a4ae78864e48038a3facd22ddb453dc3e071422",
+    "frame": [
+      258,
+      214
+    ],
+    "pattern": "5edeb894b8324c225c336772563f56ab9da2f8380b184304f0766cecddc06e29",
+    "sha256": "f68ca139fbe6bd64e922e572c4c5ffeec64b6c7b81ce54e07c27a86db698bcd0",
+    "parts": [
+      {
+        "name": "gale_west",
+        "motion": "sash",
+        "axis": [
+          188,
+          402,
+          128,
+          444
+        ],
+        "gain": 0.92,
+        "origin": [
+          112,
+          360
+        ],
+        "region": [
+          640,
+          0,
+          112,
+          104
+        ]
+      },
+      {
+        "name": "gale_east",
+        "motion": "sash",
+        "axis": [
+          337,
+          399,
+          402,
+          444
+        ],
+        "gain": -1.02,
+        "origin": [
+          296,
+          352
+        ],
+        "region": [
+          512,
+          0,
+          128,
+          112
+        ],
+        "phase": 0.39
+      },
+      {
+        "name": "wind",
+        "motion": "lock",
+        "axis": [
+          267,
+          132,
+          204,
+          111
+        ],
+        "gain": 0.82,
+        "origin": [
+          184,
+          80
+        ],
+        "region": [
+          752,
+          0,
+          112,
+          80
+        ]
+      }
+    ]
+  },
+  "flame_sage": {
+    "match": "78637d67593a768beb9f1274b935629396841dd2dcc3c912382a84c0712cfc1d",
+    "frame": [
+      249,
+      217
+    ],
+    "pattern": "f16fd63a83fcad3cbd5b44846986ac4bbc63a70ddf971831b94372167122e650",
+    "sha256": "5004e3b3b529f59a0771a1c5f2621d0f4caf55f5c36237734acf355c66816db4",
+    "parts": [
+      {
+        "name": "embers",
+        "motion": "fire",
+        "axis": [
+          351,
+          322,
+          349,
+          279
+        ],
+        "gain": 1.12,
+        "origin": [
+          320,
+          256
+        ],
+        "region": [
+          632,
+          0,
+          64,
+          88
+        ]
+      },
+      {
+        "name": "comet",
+        "motion": "tail",
+        "axis": [
+          189,
+          305,
+          128,
+          357
+        ],
+        "gain": 0.84,
+        "origin": [
+          96,
+          272
+        ],
+        "region": [
+          512,
+          0,
+          120,
+          128
+        ]
+      }
+    ]
+  },
+  "lightning_sage": {
+    "match": "65694e129790428f246a1f4979a7c02dce4cc696d8b6a3e5001dbb1fafd8bee8",
+    "frame": [
+      234,
+      227
+    ],
+    "pattern": "b2008f9862df90fa803a7753519954a726fb505a719d2929cf45cc913d2694fb",
+    "sha256": "3ffb47fda395b2ca1dc76b28b1043f10e79f96d7b0781be5db22a6bf2af6e4b3",
+    "parts": [
+      {
+        "name": "storm_lock",
+        "motion": "lock",
+        "axis": [
+          267,
+          143,
+          215,
+          109
+        ],
+        "gain": 1,
+        "origin": [
+          192,
+          88
+        ],
+        "region": [
+          680,
+          0,
+          104,
+          80
+        ]
+      },
+      {
+        "name": "thunder_east",
+        "motion": "sash",
+        "axis": [
+          328,
+          400,
+          342,
+          444
+        ],
+        "gain": -0.93,
+        "origin": [
+          288,
+          352
+        ],
+        "region": [
+          592,
+          0,
+          88,
+          112
+        ],
+        "tuck": [
+          311,
+          422,
+          42,
+          54
+        ]
+      },
+      {
+        "name": "sky",
+        "motion": "enamel",
+        "axis": [
+          96,
+          242,
+          103,
+          140
+        ],
+        "gain": 1,
+        "origin": [
+          80,
+          128
+        ],
+        "region": [
+          512,
+          0,
+          80,
+          152
+        ],
+        "front": true
+      }
+    ]
+  },
+  "time_magician": {
+    "match": "497d5c23d1562209842d0573f51485dabcf559606253cdbf7031efb463a663a1",
+    "frame": [
+      248,
+      207
+    ],
+    "pattern": "3e74dc9ac2d1621cf036e44c034fd1e257166b08e7deed1a1194cc1d9e791a75",
+    "sha256": "528bb6318cc42fd16e9f7de3008c2b4c212d48fc4f0abfbd42a1445c42679bdf",
+    "parts": [
+      {
+        "name": "tick",
+        "motion": "lock",
+        "axis": [
+          202,
+          119,
+          226,
+          84
+        ],
+        "gain": -0.86,
+        "origin": [
+          168,
+          72
+        ],
+        "region": [
+          728,
+          0,
+          104,
+          72
+        ]
+      },
+      {
+        "name": "prism",
+        "motion": "enamel",
+        "axis": [
+          87,
+          280,
+          146,
+          223
+        ],
+        "gain": 1,
+        "origin": [
+          72,
+          192
+        ],
+        "region": [
+          632,
+          0,
+          96,
+          136
+        ],
+        "front": true
+      },
+      {
+        "name": "coat",
+        "motion": "sash",
+        "axis": [
+          341,
+          396,
+          374,
+          451
+        ],
+        "gain": -0.82,
+        "origin": [
+          288,
+          336
+        ],
+        "region": [
+          512,
+          0,
+          120,
+          144
+        ],
+        "tuck": [
+          317,
+          419,
+          48,
+          56
+        ]
+      }
+    ]
+  },
+  "star_boy": {
+    "match": "484cc16ca5cc65c4f54db462411d89b1a4374fda3625b2366df82346fa3b115a",
+    "frame": [
+      246,
+      226
+    ],
+    "pattern": "6ed8f3e7d1fc75af3f7ccafe1e22afb3b5987d5d1798302dddc76fe4f226a413",
+    "sha256": "91450fe11b253502cd1b5b632ef2779e47c2b37a1dbd4bed8a3a98c15280e1db",
+    "parts": [
+      {
+        "name": "north_lock",
+        "motion": "lock",
+        "axis": [
+          230,
+          146,
+          251,
+          102
+        ],
+        "gain": 1.05,
+        "origin": [
+          192,
+          88
+        ],
+        "region": [
+          600,
+          0,
+          88,
+          80
+        ]
+      },
+      {
+        "name": "guide_star",
+        "motion": "sash",
+        "axis": [
+          287,
+          394,
+          322,
+          431
+        ],
+        "gain": -0.82,
+        "origin": [
+          256,
+          368
+        ],
+        "region": [
+          512,
+          0,
+          88,
+          96
+        ],
+        "phase": 0.22
+      }
+    ]
+  },
+  "siren": {
+    "match": "71975199d648cd346cfaece5da837ef28a9ccf5f80074dcbccc59f38f102f2db",
+    "frame": [
+      253,
+      209
+    ],
+    "pattern": "8f94b9a47cd240ce71e5488f136e2f5d04a491177240ed4fb72500d05ac93745",
+    "sha256": "30a5c4e9704c1edb796b2e36087308f78945e54a423fb369ac19167ae79cfd5c",
+    "parts": [
+      {
+        "name": "wave_west",
+        "motion": "curl",
+        "axis": [
+          176,
+          289,
+          160,
+          405
+        ],
+        "gain": 1,
+        "origin": [
+          112,
+          248
+        ],
+        "region": [
+          512,
+          0,
+          120,
+          184
+        ],
+        "tuck": [
+          185,
+          365,
+          64,
+          83
+        ]
+      },
+      {
+        "name": "wave_east",
+        "motion": "curl",
+        "axis": [
+          339,
+          284,
+          355,
+          408
+        ],
+        "gain": -1,
+        "origin": [
+          272,
+          256
+        ],
+        "region": [
+          632,
+          0,
+          128,
+          176
+        ],
+        "phase": 0.62,
+        "tuck": [
+          326,
+          367,
+          61,
+          86
+        ]
+      }
+    ]
+  },
+  "mushroom_king": {
+    "match": "5639f57e010a671480e09a92e66aefc3d4ce613eea5315f9bb01c313a6383253",
+    "frame": [
+      266,
+      224
+    ],
+    "pattern": "e5aa6243bd04753aeb359fe4bd5d0704d91c7a4170763f29c245d5d8d8cc5710",
+    "sha256": "4327f9561b508c8955ca49f96735f6939e7ea2219e05eca076dddab7aead0711",
+    "parts": [
+      {
+        "name": "belt_west",
+        "motion": "sash",
+        "axis": [
+          180,
+          374,
+          162,
+          447
+        ],
+        "gain": 1.2,
+        "origin": [
+          144,
+          352
+        ],
+        "region": [
+          512,
+          0,
+          64,
+          112
+        ],
+        "tuck": [
+          190,
+          424,
+          44,
+          42
+        ]
+      },
+      {
+        "name": "belt_east",
+        "motion": "sash",
+        "axis": [
+          337,
+          381,
+          351,
+          447
+        ],
+        "gain": -1.14,
+        "origin": [
+          312,
+          368
+        ],
+        "region": [
+          576,
+          0,
+          64,
+          96
+        ],
+        "phase": 0.6
+      }
+    ]
+  },
+  "underdog": {
+    "match": "3dbe8276c48d34d6d8c5a11c3952082ac3f274306e7b0151a2b440004881b117",
+    "frame": [
+      259,
+      226
+    ],
+    "pattern": "a36c8cd015bb0a3354e3e7c251cafd38c9353b66b98c48d5d7dddd8144b9fada",
+    "sha256": "a1b87d1c19b7ae5ea5381f38dcad82c78bf2837b66e2c364000bd13b03e23f55",
+    "parts": [
+      {
+        "name": "silver_chain",
+        "motion": "drop",
+        "axis": [
+          290,
+          368,
+          313,
+          416
+        ],
+        "gain": -1.8,
+        "origin": [
+          272,
+          352
+        ],
+        "region": [
+          512,
+          0,
+          56,
+          80
+        ],
+        "front": true
+      },
+      {
+        "name": "tuft",
+        "motion": "lock",
+        "axis": [
+          338,
+          168,
+          381,
+          182
+        ],
+        "gain": -0.83,
+        "origin": [
+          304,
+          120
+        ],
+        "region": [
+          568,
+          0,
+          96,
+          80
+        ],
+        "phase": 0.22
+      }
+    ]
+  },
+  "sunflower": {
+    "match": "b05ca114b97ebabe0a777ed6049c89400b681b701cd81f79129555e3336ca8a8",
+    "frame": [
+      255,
+      230
+    ],
+    "pattern": "443b6565b0927246f1c4fcae4123abdcb97f53a4fe112d4f2757356e757e8113",
+    "sha256": "d61fd3037f7c03dfe131d805a99bb0d8ab87219bab7b1ab613e33989790ae43f",
+    "parts": [
+      {
+        "name": "sun_stem",
+        "motion": "lock",
+        "axis": [
+          177,
+          151,
+          121,
+          186
+        ],
+        "gain": -0.74,
+        "origin": [
+          96,
+          120
+        ],
+        "region": [
+          512,
+          0,
+          112,
+          104
+        ]
+      },
+      {
+        "name": "moon_stem",
+        "motion": "ear",
+        "axis": [
+          299,
+          134,
+          292,
+          89
+        ],
+        "gain": 0.64,
+        "origin": [
+          248,
+          72
+        ],
+        "region": [
+          624,
+          0,
+          112,
+          96
+        ],
+        "tuck": [
+          337,
+          155,
+          48,
+          76
+        ]
+      }
+    ]
+  },
+  "great_detective": {
+    "match": "1f072df8db4df147f9ebcb3dc31e7a5fc79cfdd1406dd8e750e0bcda7ab5dc15",
+    "frame": [
+      263,
+      229
+    ],
+    "pattern": "83e0bb7c7975e7a3602ce14b1d818d71d7d588e3245704f6b4f310e67d64693b",
+    "sha256": "35185f1a4b49503cbc285124a1098cab936fd0281a0d82951fc324cb67d983b2",
+    "parts": [
+      {
+        "name": "lens",
+        "motion": "enamel",
+        "axis": [
+          182,
+          305,
+          219,
+          317
+        ],
+        "gain": 1,
+        "origin": [
+          176,
+          280
+        ],
+        "region": [
+          584,
+          0,
+          48,
+          48
+        ],
+        "front": true
+      },
+      {
+        "name": "insight",
+        "motion": "lock",
+        "axis": [
+          283,
+          136,
+          280,
+          108
+        ],
+        "gain": -0.93,
+        "origin": [
+          248,
+          96
+        ],
+        "region": [
+          512,
+          0,
+          72,
+          64
+        ],
+        "phase": 0.34
+      }
+    ]
+  },
+  "guardian": {
+    "match": "fe7076c42d6ddd58cca90967fa477e8194e7e797701ebdef5d9afc318562555d",
+    "frame": [
+      249,
+      236
+    ],
+    "pattern": "1da877ab822d691d710ce156faab3de6235278a7c51ac72e30e1d94bdd8861aa",
+    "sha256": "33165e942293fc7f4aff4ceeaf076898e7261efb1618640be3f6607207316938",
+    "parts": [
+      {
+        "name": "sprout",
+        "motion": "lock",
+        "axis": [
+          246,
+          161,
+          257,
+          121
+        ],
+        "gain": 0.39,
+        "origin": [
+          208,
+          104
+        ],
+        "region": [
+          512,
+          0,
+          104,
+          72
+        ],
+        "front": true
+      }
+    ]
+  },
+  "cinderella": {
+    "match": "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2",
+    "frame": [
+      253,
+      204
+    ],
+    "pattern": "400ad20427e825746541cfe1aa1b1d34a4c3478b570e648dcf5f3cc5b0143be9",
+    "sha256": "9cfae7a3044396007f5931b8b986d457a8cdc24064fa63164c1d925b798d15cd",
+    "parts": [
+      {
+        "name": "ribbon_west",
+        "motion": "curl",
+        "axis": [
+          112,
+          244,
+          103,
+          376
+        ],
+        "gain": 0.89,
+        "origin": [
+          32,
+          200
+        ],
+        "region": [
+          624,
+          0,
+          152,
+          200
+        ]
+      },
+      {
+        "name": "ribbon_east",
+        "motion": "curl",
+        "axis": [
+          382,
+          241,
+          391,
+          374
+        ],
+        "gain": -0.85,
+        "origin": [
+          328,
+          192
+        ],
+        "region": [
+          512,
+          0,
+          112,
+          208
+        ],
+        "phase": 0.58
+      },
+      {
+        "name": "pink_west",
+        "motion": "sash",
+        "axis": [
+          171,
+          396,
+          144,
+          458
+        ],
+        "gain": 1.47,
+        "origin": [
+          112,
+          360
+        ],
+        "region": [
+          776,
+          0,
+          88,
+          120
+        ]
+      },
+      {
+        "name": "pink_east",
+        "motion": "sash",
+        "axis": [
+          328,
+          396,
+          355,
+          458
+        ],
+        "gain": -1.35,
+        "origin": [
+          304,
+          360
+        ],
+        "region": [
+          864,
+          0,
+          88,
+          120
+        ],
+        "phase": 0.26
+      }
+    ]
+  },
+  "harmonious": {
+    "match": "0b29f34ec4224dc0464fdafcbfdcfdcb93398877892fa74f97e2290ac87360a6",
+    "frame": [
+      255,
+      225
+    ],
+    "pattern": "7c1072540f1b24756512029ede65f24bd048c36a93b508993fdcd94cd1cde5d0",
+    "sha256": "496107c53d75c9ac56d30890aed13282a9810dcc9c65c4040cffc4679da04324",
+    "parts": [
+      {
+        "name": "candy_west",
+        "motion": "curl",
+        "axis": [
+          130,
+          348,
+          114,
+          436
+        ],
+        "gain": 1.34,
+        "origin": [
+          56,
+          312
+        ],
+        "region": [
+          632,
+          0,
+          120,
+          152
+        ]
+      },
+      {
+        "name": "candy_east",
+        "motion": "curl",
+        "axis": [
+          364,
+          282,
+          381,
+          451
+        ],
+        "gain": -1.01,
+        "origin": [
+          320,
+          240
+        ],
+        "region": [
+          512,
+          0,
+          120,
+          232
+        ],
+        "phase": 0.8
+      }
+    ]
+  },
+  "avalanche_maid": {
+    "match": "566312d69b85bf577a38c95ff803c9ab40b9c645f500c5e15d3510fe2b3776ff",
+    "frame": [
+      247,
+      215
+    ],
+    "pattern": "05ef8e6f271e5f98a701e4be3aadf6a019e01118a9686ae6606b7cc7bf412f54",
+    "sha256": "76ec81f7e90548b7dafff18119c8ba3557ac01f602f733897abf04db570513ef",
+    "parts": [
+      {
+        "name": "blue_west",
+        "motion": "curl",
+        "axis": [
+          121,
+          264,
+          112,
+          425
+        ],
+        "gain": 0.98,
+        "origin": [
+          40,
+          192
+        ],
+        "region": [
+          512,
+          0,
+          144,
+          264
+        ]
+      },
+      {
+        "name": "blue_east",
+        "motion": "curl",
+        "axis": [
+          357,
+          265,
+          365,
+          425
+        ],
+        "gain": -1,
+        "origin": [
+          312,
+          200
+        ],
+        "region": [
+          656,
+          0,
+          128,
+          248
+        ],
+        "phase": 0.63
+      }
+    ]
+  },
+  "toffee_apple": {
+    "match": "99dcd643135744929683ea2d3ec65be9297c069ecd0293147622134af774f6dd",
+    "frame": [
+      244,
+      217
+    ],
+    "pattern": "8a4ad51ada039c3405a207313fb2a4769f694ea5ffc929a8114757d5da071bfe",
+    "sha256": "9168c8d4de2a7ad110c65d15c6fc64fe2eba7098e19034c654e40e1b577d42e2",
+    "parts": [
+      {
+        "name": "apple_west",
+        "motion": "curl",
+        "axis": [
+          126,
+          201,
+          122,
+          279
+        ],
+        "gain": 1.12,
+        "origin": [
+          96,
+          144
+        ],
+        "region": [
+          600,
+          0,
+          80,
+          168
+        ],
+        "tuck": [
+          144,
+          225,
+          22,
+          66
+        ]
+      },
+      {
+        "name": "apple_east",
+        "motion": "curl",
+        "axis": [
+          367,
+          195,
+          369,
+          277
+        ],
+        "gain": -1.03,
+        "origin": [
+          328,
+          144
+        ],
+        "region": [
+          512,
+          0,
+          88,
+          184
+        ],
+        "phase": 1.12
+      },
+      {
+        "name": "tuft",
+        "motion": "lock",
+        "axis": [
+          240,
+          125,
+          178,
+          116
+        ],
+        "gain": -1.3,
+        "origin": [
+          160,
+          88
+        ],
+        "region": [
+          680,
+          0,
+          104,
+          56
+        ]
+      }
+    ]
+  },
+  "joker": {
+    "match": "08cbf5ed35ec73bd7a9a1380360870ffc58b68faf8cbe9fe4b3bbe66edf1c779",
+    "frame": [
+      237,
+      215
+    ],
+    "pattern": "0732a0542bce545f80f8b653a56323cd5a74c259d1e161b6893093b380ef9864",
+    "sha256": "d321707fb25b44e22ccfb16700576c7580c3023c4a95a9355e9ed50b2ea5ff55",
+    "parts": [
+      {
+        "name": "bell",
+        "motion": "bell",
+        "axis": [
+          345,
+          189,
+          395,
+          251
+        ],
+        "gain": -1,
+        "origin": [
+          280,
+          96
+        ],
+        "region": [
+          512,
+          0,
+          144,
+          184
+        ],
+        "tuck": [
+          334,
+          211,
+          52,
+          64
+        ],
+        "bend": 0.44
+      },
+      {
+        "name": "star",
+        "motion": "sash",
+        "axis": [
+          320,
+          405,
+          350,
+          449
+        ],
+        "gain": -1.34,
+        "origin": [
+          272,
+          360
+        ],
+        "region": [
+          656,
+          0,
+          104,
+          120
+        ]
+      }
+    ]
+  },
+  "red_dragon": {
+    "match": "6c55bc6d2a4733e27514f6176b36d7e22fdbd04f33e6197c37459f20898c47b8",
+    "frame": [
+      255,
+      199
+    ],
+    "pattern": "9a6994d86a0752a1653613dc946aef190abb3d0c7ac65a19b8e8d38e04e88ab3",
+    "sha256": "cc0e8582d2f999b59f1fddf2b90e9e730ed610870971472e5acb87813b47e2be",
+    "parts": [
+      {
+        "name": "west_wing",
+        "motion": "wing",
+        "axis": [
+          174,
+          306,
+          63,
+          312
+        ],
+        "gain": 1,
+        "origin": [
+          48,
+          216
+        ],
+        "region": [
+          512,
+          0,
+          168,
+          152
+        ]
+      },
+      {
+        "name": "east_wing",
+        "motion": "wing",
+        "axis": [
+          334,
+          306,
+          440,
+          312
+        ],
+        "gain": -1,
+        "origin": [
+          296,
+          216
+        ],
+        "region": [
+          680,
+          0,
+          168,
+          152
+        ]
+      },
+      {
+        "name": "torch",
+        "motion": "tail",
+        "axis": [
+          318,
+          423,
+          404,
+          415
+        ],
+        "gain": -1.02,
+        "origin": [
+          288,
+          368
+        ],
+        "region": [
+          848,
+          0,
+          144,
+          104
+        ]
+      }
+    ]
+  },
+  "gold_dragon": {
+    "match": "dfc6eff672c67173c852e3d56e35f5fe096e129c3774928b6499fa65714a1b7e",
+    "frame": [
+      250,
+      215
+    ],
+    "pattern": "16237fdef7a6897c5e9b1c09a5ab4608e99deb5ea17d8e9bd28944c2075adebf",
+    "sha256": "5759c3a3bae3355a7425bf57005701484b8e164bebafb49022091dc70194083c",
+    "parts": [
+      {
+        "name": "west_wing",
+        "motion": "wing",
+        "axis": [
+          121,
+          324,
+          62,
+          325
+        ],
+        "gain": 0.72,
+        "origin": [
+          48,
+          256
+        ],
+        "region": [
+          512,
+          0,
+          112,
+          152
+        ]
+      },
+      {
+        "name": "east_wing",
+        "motion": "wing",
+        "axis": [
+          379,
+          324,
+          447,
+          325
+        ],
+        "gain": -0.72,
+        "origin": [
+          344,
+          256
+        ],
+        "region": [
+          624,
+          0,
+          112,
+          152
+        ],
+        "tuck": [
+          381,
+          366,
+          23,
+          54
+        ]
+      },
+      {
+        "name": "golden_tail",
+        "motion": "tail",
+        "axis": [
+          151,
+          432,
+          90,
+          452
+        ],
+        "gain": 0.87,
+        "origin": [
+          80,
+          400
+        ],
+        "region": [
+          736,
+          0,
+          104,
+          88
+        ]
+      }
+    ]
+  },
+  "ancient_dragon": {
+    "match": "2c72691d1f4fde3d65ef624fb34d8dc120282fa71f59ea751cfec6f42eb9d781",
+    "frame": [
+      252,
+      215
+    ],
+    "pattern": "195c6cae633e65ff37dc25ef080c195b55243826f418aca2d5b25f0a41e7a1b9",
+    "sha256": "b1054b9354476209eac34e134466ade8d7687809daa1b2cd33261bfd1bed9167",
+    "parts": [
+      {
+        "name": "west_wing",
+        "motion": "wing",
+        "axis": [
+          131,
+          319,
+          77,
+          333
+        ],
+        "gain": 0.76,
+        "origin": [
+          64,
+          264
+        ],
+        "region": [
+          624,
+          0,
+          104,
+          144
+        ]
+      },
+      {
+        "name": "east_wing",
+        "motion": "wing",
+        "axis": [
+          374,
+          319,
+          423,
+          333
+        ],
+        "gain": -0.76,
+        "origin": [
+          328,
+          256
+        ],
+        "region": [
+          512,
+          0,
+          112,
+          152
+        ]
+      }
+    ]
+  },
+  "snow_rabbit": {
+    "match": "47df83cc095f80f489fc35cf63f625c4fc4685d54a4ba92788fd7d8a6bd28f95",
+    "frame": [
+      240,
+      234
+    ],
+    "pattern": "ff0ef74ad488dc843267fca3eb3b45a766b89fbeaf4cefabf0882ca7d44eb361",
+    "sha256": "2d6dcdee20cb7a59e962b1b6bbb5a6b7d72a0551a0dc23505b8e73854efa9da7",
+    "parts": [
+      {
+        "name": "left_listen",
+        "motion": "ear",
+        "axis": [
+          178,
+          140,
+          130,
+          73
+        ],
+        "gain": 1.03,
+        "origin": [
+          112,
+          56
+        ],
+        "region": [
+          512,
+          0,
+          104,
+          136
+        ]
+      },
+      {
+        "name": "right_listen",
+        "motion": "ear",
+        "axis": [
+          292,
+          135,
+          335,
+          73
+        ],
+        "gain": -0.81,
+        "origin": [
+          256,
+          56
+        ],
+        "region": [
+          616,
+          0,
+          104,
+          128
+        ],
+        "phase": 0.74
+      }
+    ]
+  },
+  "silver_rabbit": {
+    "match": "5e63b73f8c01b69564620efed33699f192bd83d3f252d0831e8a55e5cb418837",
+    "frame": [
+      247,
+      240
+    ],
+    "pattern": "8a706560f52c40848a75d75287e4af6aea6667200ad0f32265c4e7e23557a69c",
+    "sha256": "b46b35f4516d7af9cd3b20cd22c7a8d330f11641061254240518ff638673a1ae",
+    "parts": [
+      {
+        "name": "west_lop",
+        "motion": "ear",
+        "axis": [
+          186,
+          164,
+          105,
+          121
+        ],
+        "gain": 1,
+        "origin": [
+          88,
+          104
+        ],
+        "region": [
+          600,
+          0,
+          136,
+          104
+        ]
+      },
+      {
+        "name": "east_points",
+        "motion": "ear",
+        "axis": [
+          284,
+          142,
+          289,
+          50
+        ],
+        "gain": -0.86,
+        "origin": [
+          240,
+          32
+        ],
+        "region": [
+          512,
+          0,
+          88,
+          136
+        ],
+        "phase": 0.28
+      }
+    ]
+  },
+  "night_rabbit": {
+    "match": "ce19100514b4efb6f676b70e956d9a04761c1b4141a5a4e14c30d17deaeb64ac",
+    "frame": [
+      257,
+      224
+    ],
+    "pattern": "0d774bcf05904e52f356a7a3e0cf62e4cf17a06f6bc055ea2240b6d92309712d",
+    "sha256": "33f05ff972c3e156521c2d864b04097e2713e301c93876d00476e27fb0dba331",
+    "parts": [
+      {
+        "name": "left_listen",
+        "motion": "ear",
+        "axis": [
+          189,
+          125,
+          118,
+          46
+        ],
+        "gain": 0.74,
+        "origin": [
+          96,
+          32
+        ],
+        "region": [
+          512,
+          0,
+          136,
+          144
+        ]
+      },
+      {
+        "name": "right_fold",
+        "motion": "ear",
+        "axis": [
+          309,
+          128,
+          399,
+          100
+        ],
+        "gain": -1,
+        "origin": [
+          272,
+          64
+        ],
+        "region": [
+          648,
+          0,
+          144,
+          104
+        ],
+        "phase": 1.27,
+        "bend": 1.62
+      }
+    ]
+  },
+  "rumi": {
+    "match": "efcb04b1cf12642059b7e85d9aa94500978be0cc390cda8d4c26ed19e84c9420",
+    "frame": [
+      261,
+      205
+    ],
+    "pattern": "81a54d959fa9cb0ec807bd0d99e937b61a09e9e93db9eb04e20835c2c3e09374",
+    "sha256": "e1c360a1725bc35ad0145629ba20c164e9d97e7c4b3d5563b81495234361db2c",
+    "parts": [
+      {
+        "name": "west_veil",
+        "motion": "veil",
+        "axis": [
+          161,
+          276,
+          151,
+          441
+        ],
+        "gain": 1,
+        "origin": [
+          96,
+          224
+        ],
+        "region": [
+          512,
+          0,
+          152,
+          248
+        ],
+        "tuck": [
+          200,
+          401,
+          70,
+          123
+        ]
+      },
+      {
+        "name": "east_veil",
+        "motion": "veil",
+        "axis": [
+          352,
+          278,
+          361,
+          439
+        ],
+        "gain": -0.94,
+        "origin": [
+          264,
+          224
+        ],
+        "region": [
+          664,
+          0,
+          152,
+          248
+        ],
+        "phase": 0.45,
+        "tuck": [
+          313,
+          401,
+          70,
+          123
+        ]
+      },
+      {
+        "name": "topaz_west",
+        "motion": "drop",
+        "axis": [
+          176,
+          168,
+          158,
+          215
+        ],
+        "gain": 1,
+        "origin": [
+          144,
+          152
+        ],
+        "region": [
+          816,
+          0,
+          48,
+          80
+        ],
+        "front": true
+      },
+      {
+        "name": "topaz_east",
+        "motion": "drop",
+        "axis": [
+          334,
+          168,
+          357,
+          215
+        ],
+        "gain": -0.96,
+        "origin": [
+          320,
+          152
+        ],
+        "region": [
+          864,
+          0,
+          48,
+          80
+        ],
+        "front": true,
+        "phase": 0.24
+      }
+    ]
+  }
+}

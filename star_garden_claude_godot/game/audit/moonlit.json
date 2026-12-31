@@ -1,0 +1,150 @@
+{
+  "source": {
+    "git": "bdc48d4df1e6a2f63b6df8efe581810661f9c94d",
+    "sha256": "e82bf71f8c4fc41338f52d029660febd4b91ab3c9c5bcd584a64905e22a9697c",
+    "official": "15a07ee511f0a16ec75b7cef56b6c9fc55468c0d62c0327afc3f117394480490",
+    "N": 1254
+  },
+  "output": "6c90a229cd6b2f95c0ee5d28825b1a4203dbc831438482777b8e7354db60be94",
+  "cell": 352,
+  "span": 313.5,
+  "groups": 97,
+  "inside": 755794,
+  "openings": 25,
+  "trappedWhite": 6187,
+  "pinholes": 210,
+  "levels": 249,
+  "priorWhiteRMSE": 5.617222111069644,
+  "rmsWhite": 0.05505009746114322,
+  "beyondLegacyCell": 241,
+  "stats": [
+    {
+      "frame": 0,
+      "parts": 36097,
+      "beyondLegacyCell": 0,
+      "margin": 46,
+      "partial": 2253,
+      "alphaMass": 8998225
+    },
+    {
+      "frame": 1,
+      "parts": 38612,
+      "beyondLegacyCell": 0,
+      "margin": 41,
+      "partial": 2529,
+      "alphaMass": 9611801
+    },
+    {
+      "frame": 2,
+      "parts": 37344,
+      "beyondLegacyCell": 0,
+      "margin": 42,
+      "partial": 3140,
+      "alphaMass": 9216190
+    },
+    {
+      "frame": 3,
+      "parts": 55601,
+      "beyondLegacyCell": 0,
+      "margin": 34,
+      "partial": 2317,
+      "alphaMass": 13942108
+    },
+    {
+      "frame": 4,
+      "parts": 47685,
+      "beyondLegacyCell": 22,
+      "margin": 16,
+      "partial": 3198,
+      "alphaMass": 11851015
+    },
+    {
+      "frame": 5,
+      "parts": 42215,
+      "beyondLegacyCell": 0,
+      "margin": 35,
+      "partial": 3151,
+      "alphaMass": 10453916
+    },
+    {
+      "frame": 6,
+      "parts": 37213,
+      "beyondLegacyCell": 0,
+      "margin": 23,
+      "partial": 3965,
+      "alphaMass": 9089376
+    },
+    {
+      "frame": 7,
+      "parts": 43854,
+      "beyondLegacyCell": 0,
+      "margin": 28,
+      "partial": 3856,
+      "alphaMass": 10796753
+    },
+    {
+      "frame": 8,
+      "parts": 40789,
+      "beyondLegacyCell": 0,
+      "margin": 25,
+      "partial": 4334,
+      "alphaMass": 10017392
+    },
+    {
+      "frame": 9,
+      "parts": 47052,
+      "beyondLegacyCell": 0,
+      "margin": 23,
+      "partial": 4510,
+      "alphaMass": 11590574
+    },
+    {
+      "frame": 10,
+      "parts": 67872,
+      "beyondLegacyCell": 58,
+      "margin": 16,
+      "partial": 4772,
+      "alphaMass": 16867584
+    },
+    {
+      "frame": 11,
+      "parts": 56706,
+      "beyondLegacyCell": 8,
+      "margin": 17,
+      "partial": 4113,
+      "alphaMass": 14086296
+    },
+    {
+      "frame": 12,
+      "parts": 53814,
+      "beyondLegacyCell": 135,
+      "margin": 16,
+      "partial": 4792,
+      "alphaMass": 13261908
+    },
+    {
+      "frame": 13,
+      "parts": 58502,
+      "beyondLegacyCell": 18,
+      "margin": 16,
+      "partial": 4683,
+      "alphaMass": 14484918
+    },
+    {
+      "frame": 14,
+      "parts": 31567,
+      "beyondLegacyCell": 0,
+      "margin": 25,
+      "partial": 3110,
+      "alphaMass": 7780555
+    },
+    {
+      "frame": 15,
+      "parts": 60871,
+      "beyondLegacyCell": 0,
+      "margin": 24,
+      "partial": 2537,
+      "alphaMass": 15282092
+    }
+  ]
+}

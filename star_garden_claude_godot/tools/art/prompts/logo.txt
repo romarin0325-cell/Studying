@@ -1,0 +1,10 @@
+Use the image generation tool once to create ONE image and save it as the output file described at the end.
+
+Subject: the title logotype of a bright Japanese-style subculture mobile game. The lettering must read exactly these four Korean syllables, in this order, with a word gap after the second one: 별빛 정원
+(별 = ㅂ+ㅕ+ㄹ, 빛 = ㅂ+ㅣ+ㅊ, 정 = ㅈ+ㅓ+ㅇ, 원 = ㅇ+ㅝ+ㄴ). Spelling accuracy is the most important requirement.
+
+Lettering style: custom-drawn modern bold gothic, wide, slightly slanted to the right (about 8 degrees), crisp straight strokes with sharp cut terminals, very even stroke weight, tight spacing. Flat solid deep navy fill (#24407F). A thick clean white outline around the whole word shape, then a thin sky-cyan outline outside of it. One stroke end of 별 is cut into a small four-pointed star in lemon yellow (#FFDB3C). A thin cyan halo ring (an open ellipse, like an angel halo) crosses behind the letters diagonally. Under the word, very small letter-spaced English capitals in navy: STARLIT GARDEN
+
+Mood: fresh, clean, airy, confident, like the logotypes of Blue Archive or Stella Sora. Flat vector look. No gradients on the letters except a very faint one, no gold, no bevel, no 3D, no glitter, no sparkles, no flowers, no crest, no frame.
+
+Canvas: landscape 3:2, the logotype centred and filling about 85 percent of the width, fully transparent background (real alpha), nothing else in the picture.
