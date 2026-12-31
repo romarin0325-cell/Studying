@@ -1,0 +1,13 @@
+.godot/
+local/
+build/
+*.tmp
+*.pck
+GardenSave/
+*.p12
+*.jks
+*.keystore
+*.apk
+*.aab
+*.exe
+export_credentials.cfg

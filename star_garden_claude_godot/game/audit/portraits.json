@@ -1,0 +1,506 @@
+[
+  {
+    "id": "star_boy",
+    "from": "일러스트/별똥별소년.png",
+    "sha256": "15050a4aeb7ab68490b0915569f08071e680ad020dcc9ac4eda8434d523e0bf8",
+    "box": {
+      "left": 39,
+      "top": 556,
+      "width": 522,
+      "height": 198
+    },
+    "file": "art/eyes/star_boy.png"
+  },
+  {
+    "id": "snow_rabbit",
+    "from": "일러스트/눈토끼.png",
+    "sha256": "b673c4dc5e7ac71ad2d48a3ceeb6850e9c6ceb9196c4c9d621ff0698c1e456c2",
+    "box": {
+      "left": 73,
+      "top": 363,
+      "width": 576,
+      "height": 219
+    },
+    "file": "art/eyes/snow_rabbit.png"
+  },
+  {
+    "id": "silver_rabbit",
+    "from": "일러스트/은토끼.png",
+    "sha256": "29245c321639ba6954b84e4d195b6ba0e7445dc597f8acdb6dbe10c8f9f5ad88",
+    "box": {
+      "left": 157,
+      "top": 314,
+      "width": 486,
+      "height": 185
+    },
+    "file": "art/eyes/silver_rabbit.png"
+  },
+  {
+    "id": "night_rabbit",
+    "from": "일러스트/밤토끼.png",
+    "sha256": "7c6e8af7f4b557610cd45b28af5818ff40a7142d4ebb4cb5c60a36945d77a858",
+    "box": {
+      "left": 133,
+      "top": 304,
+      "width": 580,
+      "height": 220
+    },
+    "file": "art/eyes/night_rabbit.png"
+  },
+  {
+    "id": "siren",
+    "from": "일러스트/세이렌.png",
+    "sha256": "efd51b5190b1b40b889b838848813be247829e4c4d33c21a1ba3307dec169b21",
+    "box": {
+      "left": 69,
+      "top": 304,
+      "width": 445,
+      "height": 169
+    },
+    "file": "art/eyes/siren.png"
+  },
+  {
+    "id": "mushroom_king",
+    "from": "일러스트/머쉬룸킹.png",
+    "sha256": "47d4ee6ed046cb1de53fe6af65bf712f912384acffbf7ced2b2b8caf56e4a713",
+    "box": {
+      "left": 161,
+      "top": 234,
+      "width": 492,
+      "height": 187
+    },
+    "file": "art/eyes/mushroom_king.png"
+  },
+  {
+    "id": "underdog",
+    "from": "일러스트/언더독.png",
+    "sha256": "4fe4555f3c01e789d26e329f7eeee91640e49bb68e677329df2d91221f931faf",
+    "box": {
+      "left": 296,
+      "top": 95,
+      "width": 422,
+      "height": 160
+    },
+    "file": "art/eyes/underdog.png"
+  },
+  {
+    "id": "joker",
+    "from": "일러스트/조커.png",
+    "sha256": "46443a862a78f06de7fbbb8bf1906c7952ccc94d43e0941cd03f0acdebcdd957",
+    "box": {
+      "left": 142,
+      "top": 263,
+      "width": 499,
+      "height": 190
+    },
+    "file": "art/eyes/joker.png"
+  },
+  {
+    "id": "sunflower",
+    "from": "일러스트/해바라기.png",
+    "sha256": "df4d190921fc7d351681b2e7e9369f870e49ed5a0dbba4e92d19ec48937c3713",
+    "box": {
+      "left": 208,
+      "top": 245,
+      "width": 464,
+      "height": 176
+    },
+    "file": "art/eyes/sunflower.png"
+  },
+  {
+    "id": "great_detective",
+    "from": "일러스트/명탐정.png",
+    "sha256": "0901b0bbc5d4f1d03e24e89160f51675607c516963186d819176329d92b11375",
+    "box": {
+      "left": 223,
+      "top": 255,
+      "width": 583,
+      "height": 222
+    },
+    "file": "art/eyes/great_detective.png"
+  },
+  {
+    "id": "guardian",
+    "from": "일러스트/가디언.png",
+    "sha256": "a063569679c24f98630f8fe64afd624ec40ba75ba43bd7fff963161b8523ab24",
+    "box": {
+      "left": 165,
+      "top": 222,
+      "width": 438,
+      "height": 166
+    },
+    "file": "art/eyes/guardian.png"
+  },
+  {
+    "id": "avalanche_maid",
+    "from": "art/memory/avalanche_maid.png",
+    "sha256": "6c2f7e0900e79c8bb8e17a2fc7a0ee6029c411109c296faa5e08952955b3e894",
+    "box": {
+      "left": 276,
+      "top": 114,
+      "width": 553,
+      "height": 210
+    },
+    "file": "art/eyes/avalanche_maid.png"
+  },
+  {
+    "id": "santa",
+    "from": "일러스트/산타.png",
+    "sha256": "bed8703b691f830dd4efce22343c90d8bb55253b8edb7e5414f15b5f2327bfed",
+    "box": {
+      "left": 168,
+      "top": 301,
+      "width": 544,
+      "height": 207
+    },
+    "file": "art/eyes/santa.png"
+  },
+  {
+    "id": "red_dragon",
+    "from": "일러스트/레드드래곤.png",
+    "sha256": "436fabcc03127e43eca7af634918fe07d13efd276515de9104cda8a20fbb919b",
+    "box": {
+      "left": 177,
+      "top": 178,
+      "width": 430,
+      "height": 163
+    },
+    "file": "art/eyes/red_dragon.png"
+  },
+  {
+    "id": "aurora",
+    "from": "일러스트/아우로라.png",
+    "sha256": "1e35e5c63b2fda065f209fe85a9470b8f56705e2c85e5dfd17cb2fb2abe72413",
+    "box": {
+      "left": 145,
+      "top": 221,
+      "width": 478,
+      "height": 182
+    },
+    "file": "art/eyes/aurora.png"
+  },
+  {
+    "id": "toffee_apple",
+    "from": "일러스트/토피애플.jpg",
+    "sha256": "0c1827fa0b33b2a53715168b5e3735f5d489abed5537523dbec88b3e75c200af",
+    "box": {
+      "left": 496,
+      "top": 404,
+      "width": 1104,
+      "height": 420
+    },
+    "file": "art/eyes/toffee_apple.png"
+  },
+  {
+    "id": "antropy",
+    "from": "일러스트/앤트로피.png",
+    "sha256": "a4e6aaae96ffb59271082c7582d9a97fc66ff4de384fb93341fcd506887c6b5d",
+    "box": {
+      "left": 133,
+      "top": 290,
+      "width": 486,
+      "height": 185
+    },
+    "file": "art/eyes/antropy.png"
+  },
+  {
+    "id": "demon_king",
+    "from": "일러스트/마왕.png",
+    "sha256": "983095f9b595fc72d62cbbee2bda7baa43413f0cf21212a508841bbb9e5992d6",
+    "box": {
+      "left": 200,
+      "top": 313,
+      "width": 447,
+      "height": 170
+    },
+    "file": "art/eyes/demon_king.png"
+  },
+  {
+    "id": "storm_sage",
+    "from": "일러스트/폭풍의현자.png",
+    "sha256": "b27f3246e7050557ca777a098eec69ba6ac0f4879665745a9fb9e6a22815bad8",
+    "box": {
+      "left": 203,
+      "top": 207,
+      "width": 392,
+      "height": 149
+    },
+    "file": "art/eyes/storm_sage.png"
+  },
+  {
+    "id": "flame_sage",
+    "from": "일러스트/화염의현자.png",
+    "sha256": "ef4ed2fa2601cda456e3fa2cd0898c5c098b99db08cad905f18498a1aebcc82f",
+    "box": {
+      "left": 207,
+      "top": 132,
+      "width": 430,
+      "height": 163
+    },
+    "file": "art/eyes/flame_sage.png"
+  },
+  {
+    "id": "lightning_sage",
+    "from": "일러스트/번개의현자.png",
+    "sha256": "799131eb3485a47be98033a2a9ff21dd2c6b0fc44a808d419b4163ba865ec6ce",
+    "box": {
+      "left": 204,
+      "top": 141,
+      "width": 408,
+      "height": 155
+    },
+    "file": "art/eyes/lightning_sage.png"
+  },
+  {
+    "id": "time_magician",
+    "from": "일러스트/시간의마술사.png",
+    "sha256": "7bc5b6b2cf58ba39a02671eb48a158ecf8c80fe8fa58106c3dbc0e6ba1b41429",
+    "box": {
+      "left": 169,
+      "top": 257,
+      "width": 445,
+      "height": 169
+    },
+    "file": "art/eyes/time_magician.png"
+  },
+  {
+    "id": "ancient_dragon",
+    "from": "일러스트/에인션트드래곤.png",
+    "sha256": "b2af5481fde7747273858fd9619acaaf0f621a92a8b6d965af2216f6964c3e70",
+    "box": {
+      "left": 200,
+      "top": 180,
+      "width": 415,
+      "height": 158
+    },
+    "file": "art/eyes/ancient_dragon.png"
+  },
+  {
+    "id": "phantom",
+    "from": "일러스트/팬텀.png",
+    "sha256": "c12dc373eca65c8301bed054247ecd485c9d4cea852bc2299e040580393afd6d",
+    "box": {
+      "left": 176,
+      "top": 598,
+      "width": 528,
+      "height": 201
+    },
+    "file": "art/eyes/phantom.png"
+  },
+  {
+    "id": "cure_master",
+    "from": "일러스트/큐어마스터.png",
+    "sha256": "a824512c1cd1e87f933b5faf90695fec09b9aacaf5737369a93db96abf32fe48",
+    "box": {
+      "left": 88,
+      "top": 301,
+      "width": 544,
+      "height": 207
+    },
+    "file": "art/eyes/cure_master.png"
+  },
+  {
+    "id": "ash",
+    "from": "일러스트/애쉬.png",
+    "sha256": "9b9ae3246a59f25d5f6ffd228bd7f9ba0950b6cef81b50965ec415edadd95834",
+    "box": {
+      "left": 137,
+      "top": 158,
+      "width": 446,
+      "height": 169
+    },
+    "file": "art/eyes/ash.png"
+  },
+  {
+    "id": "miracle_larva",
+    "from": "art/memory/miracle_larva.png",
+    "sha256": "674d4cdd255c808ebd16e2b7a8710da4ff2b5f9d66df44e7a847b2b493bd6f54",
+    "box": {
+      "left": 169,
+      "top": 239,
+      "width": 666,
+      "height": 253
+    },
+    "file": "art/eyes/miracle_larva.png"
+  },
+  {
+    "id": "zeke",
+    "from": "일러스트/지크.png",
+    "sha256": "33025983e4462da08d7366bbeebe325c0b5493117d51ade5e652f1d1fa315f1a",
+    "box": {
+      "left": 269,
+      "top": 89,
+      "width": 415,
+      "height": 158
+    },
+    "file": "art/eyes/zeke.png"
+  },
+  {
+    "id": "luna",
+    "from": "일러스트/루나.png",
+    "sha256": "179947bf84570a55678267135ee1549b904a2ad15773d0d747b0aa9c1aa6e9c4",
+    "box": {
+      "left": 192,
+      "top": 246,
+      "width": 431,
+      "height": 164
+    },
+    "file": "art/eyes/luna.png"
+  },
+  {
+    "id": "jasmine",
+    "from": "일러스트/자스민.png",
+    "sha256": "3bdde0063410d618341bbb0bf22c642a9ccae72d95d99dd454ee0a221c52933b",
+    "box": {
+      "left": 176,
+      "top": 173,
+      "width": 447,
+      "height": 170
+    },
+    "file": "art/eyes/jasmine.png"
+  },
+  {
+    "id": "queen",
+    "from": "art/memory/queen.png",
+    "sha256": "ad7b80b51bdf29ee123211de718e0a03032e4f41babd4457404d910c02626f14",
+    "box": {
+      "left": 220,
+      "top": 201,
+      "width": 481,
+      "height": 183
+    },
+    "file": "art/eyes/queen.png"
+  },
+  {
+    "id": "rumi",
+    "from": "art/memory/rumi.png",
+    "sha256": "6b61e3a56dbd7e18d370ed40e877d0663b9304785e4ef1b30792f0eb3aa4faba",
+    "box": {
+      "left": 261,
+      "top": 226,
+      "width": 543,
+      "height": 206
+    },
+    "file": "art/eyes/rumi.png"
+  },
+  {
+    "id": "cherry_prince",
+    "from": "일러스트/체리프린스.png",
+    "sha256": "04a79147e51283003683fcbd768815adca9adb81820be8c3ec6fa65ccd78244b",
+    "box": {
+      "left": 208,
+      "top": 226,
+      "width": 400,
+      "height": 152
+    },
+    "file": "art/eyes/cherry_prince.png"
+  },
+  {
+    "id": "venom",
+    "from": "일러스트/베놈.png",
+    "sha256": "ea8a93dd15ff76d87170a307a60b2d85100ca36163811e98e9df36a7e814b566",
+    "box": {
+      "left": 334,
+      "top": 192,
+      "width": 392,
+      "height": 149
+    },
+    "file": "art/eyes/venom.png"
+  },
+  {
+    "id": "behemoth",
+    "from": "일러스트/베히모스.png",
+    "sha256": "c432505c8acd2448d6feb381b51a37f6ae62f5a58fdbc18cd818f0dde2d5f1b7",
+    "box": {
+      "left": 200,
+      "top": 145,
+      "width": 399,
+      "height": 152
+    },
+    "file": "art/eyes/behemoth.png"
+  },
+  {
+    "id": "gold_dragon",
+    "from": "일러스트/골드드래곤.png",
+    "sha256": "8644f560115f835e6b5c5d7700b5b0cc81cd3a6a9953c61490e33579ffa721d3",
+    "box": {
+      "left": 219,
+      "top": 169,
+      "width": 392,
+      "height": 149
+    },
+    "file": "art/eyes/gold_dragon.png"
+  },
+  {
+    "id": "time_ruler",
+    "from": "일러스트/시간의지배자.png",
+    "sha256": "c914ec79df8c27eff9bd5131e24dd6b65b049c21eee831fd9f8831776c4e0b99",
+    "box": {
+      "left": 231,
+      "top": 175,
+      "width": 445,
+      "height": 169
+    },
+    "file": "art/eyes/time_ruler.png"
+  },
+  {
+    "id": "galaxy_whale",
+    "from": "일러스트/은하고래.png",
+    "sha256": "37ff55e72208704932ba507544db946b0684bfc6b8e03a998e843ff4f375a4ff",
+    "box": {
+      "left": 200,
+      "top": 172,
+      "width": 432,
+      "height": 164
+    },
+    "file": "art/eyes/galaxy_whale.png"
+  },
+  {
+    "id": "doom",
+    "from": "일러스트/둠.png",
+    "sha256": "80edeaf823c9a6b901a1ab1597e822b31737d82f3a2c0ae2a0e74efa3f900cc4",
+    "box": {
+      "left": 200,
+      "top": 83,
+      "width": 400,
+      "height": 152
+    },
+    "file": "art/eyes/doom.png"
+  },
+  {
+    "id": "cinderella",
+    "from": "일러스트/신데렐라.png",
+    "sha256": "b06e60259ce2022ce94cf0ea4b0b0a03b4cf4ad3865c1d0be184d1b28fa7fd37",
+    "box": {
+      "left": 169,
+      "top": 216,
+      "width": 430,
+      "height": 163
+    },
+    "file": "art/eyes/cinderella.png"
+  },
+  {
+    "id": "harmonious",
+    "from": "일러스트/하모니어스.png",
+    "sha256": "cb8244e602b19653c084bbba8da2aa7c4d4dc7d5ce484a0f71917bb26c2a37f2",
+    "box": {
+      "left": 332,
+      "top": 200,
+      "width": 1129,
+      "height": 429
+    },
+    "file": "art/eyes/harmonious.png"
+  },
+  {
+    "id": "frost_witch",
+    "from": "일러스트/혹한의마녀.png",
+    "sha256": "a3f72e41915c0358614c551b559ca2c11db961d699e4af178e587b0279f06e65",
+    "box": {
+      "left": 184,
+      "top": 310,
+      "width": 432,
+      "height": 164
+    },
+    "file": "art/eyes/frost_witch.png"
+  }
+]

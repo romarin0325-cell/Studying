@@ -1,0 +1,571 @@
+{
+  "ACTIVE_SKILLS": {
+    "rumi": "echo",
+    "siren": "haste",
+    "ancient_dragon": "awaken",
+    "silver_rabbit": "march",
+    "santa": "festive",
+    "jasmine": "radiance",
+    "time_magician": "trauma",
+    "harmonious": "harmony",
+    "cinderella": "midnight",
+    "frost_witch": "winter",
+    "venom": "venom"
+  },
+  "APPLEBOMB": {
+    "factor": 18,
+    "max": 5,
+    "trigger": 80,
+    "stun": 3,
+    "radius": 200,
+    "bloom": 0.3
+  },
+  "ARMAGEDDON": {
+    "factor": 22,
+    "radius": 180
+  },
+  "ATTACK_WINDUP": 0.13,
+  "BOARD": {
+    "x": 135,
+    "y": 212,
+    "cell": 90
+  },
+  "BOSS_CONTROL_IMMUNITY": 2,
+  "BOSS_CONTROL_SCALE": 0.5,
+  "BOSS_GOLD": 30,
+  "BOSS_HEALTH_SCALE": 0.65,
+  "BOSS_PUSH_SCALE": 0.5,
+  "BURN": {
+    "attack": 0.3,
+    "attackSeconds": 4,
+    "skill": 0.7,
+    "skillSeconds": 7
+  },
+  "CHECKPOINT_REVISION": 1,
+  "CINDERELLA": {
+    "top": 1.5,
+    "bell": 10,
+    "splash": 3,
+    "radius": 150,
+    "ult": 3,
+    "haste": 0.5
+  },
+  "CRUSH": {
+    "factor": 6,
+    "radius": 112.5,
+    "trainingRadius": 0.05,
+    "hits": 3,
+    "first": 0.25,
+    "gap": 0.5,
+    "queue": 24
+  },
+  "DAMAGE_TAKEN_CAP": 0.8,
+  "DEATHHAND": {
+    "base": 4,
+    "perDebuff": 4,
+    "radius": 180,
+    "critDamage": 0.5
+  },
+  "DIVINE_BOSS_GAUGE": 3,
+  "DIVINE_CAP": 3,
+  "DIVINE_GAUGE": 0.5,
+  "DOOM_REFUND": 40,
+  "FINISHER_DELAY": 0.3,
+  "FROST_RELOCK": 3,
+  "GAUGE_MAX": 120,
+  "GOLD_DRAGON": {
+    "opening": 10,
+    "bonus": 1,
+    "charge": 5,
+    "factor": 22,
+    "radius": 180,
+    "flight": 0.62
+  },
+  "GROUND_BOUNDS": {
+    "left": 24,
+    "right": 696,
+    "top": 72,
+    "bottom": 734
+  },
+  "JOKER": {
+    "colors": [
+      "red",
+      "blue",
+      "green",
+      "white",
+      "black"
+    ],
+    "all": 31,
+    "chaosCost": 100,
+    "roulette": 3,
+    "chaosRoulette": 6,
+    "burn": 0.3,
+    "slow": 0.2,
+    "exposure": 0.06
+  },
+  "JOKER_NAMES": {
+    "red": "빨강 · 화상",
+    "blue": "파랑 · 감속",
+    "green": "초록 · 중독",
+    "white": "하양 · 성광",
+    "black": "검정 · 노출",
+    "chaos": "카오스 룰렛"
+  },
+  "LEMONADE": {
+    "seconds": 4
+  },
+  "LIGHTNING_LINK": {
+    "2": 0.2,
+    "3": 0.4,
+    "4": 0.6,
+    "5": 0.8
+  },
+  "MAIN_WAVES": 6,
+  "MERGE_STARLIGHT": 4,
+  "MIRACLE_FORMS": {
+    "miracle_larva": {
+      "name": "미라클라바",
+      "damage": 43.2,
+      "interval": 1.3,
+      "range": 490,
+      "radius": 64,
+      "shape": "splash",
+      "attack": "leaf",
+      "color": "#a9df9b",
+      "art": {
+        "atlas": "unit-miracle_larva",
+        "row": 0,
+        "columns": 2,
+        "foot": 0.9375,
+        "scale": 1,
+        "directional": true,
+        "portrait": {
+          "x": 255,
+          "y": 222,
+          "size": 250
+        }
+      },
+      "trait": {
+        "type": "eclose",
+        "text": "필살기 사용 시 미라클윙 또는 어비스윙으로 우화합니다. 합성 시 미라클코쿤이 됩니다."
+      }
+    },
+    "miracle_cocoon": {
+      "name": "미라클코쿤",
+      "damage": 36,
+      "interval": 1.8,
+      "range": 230,
+      "radius": 230,
+      "shape": "pulse",
+      "attack": "silk",
+      "color": "#d9d1f2",
+      "art": {
+        "atlas": "unit-miracle_cocoon",
+        "row": 0,
+        "columns": 2,
+        "foot": 0.9375,
+        "scale": 1,
+        "directional": true,
+        "portrait": {
+          "x": 256,
+          "y": 214,
+          "size": 250
+        }
+      },
+      "trait": {
+        "type": "eclose",
+        "text": "자기 칸 주변(반경 230)의 적을 공격합니다. 필살기 사용 시 미라클윙 또는 어비스윙으로 우화합니다."
+      }
+    },
+    "miracle_wing": {
+      "name": "미라클윙",
+      "damage": 52,
+      "interval": 1.25,
+      "range": 520,
+      "radius": 72,
+      "shape": "splash",
+      "attack": "prism",
+      "color": "#f4d883",
+      "art": {
+        "atlas": "unit-miracle_wing",
+        "row": 0,
+        "columns": 2,
+        "foot": 0.9375,
+        "scale": 1,
+        "directional": true,
+        "portrait": {
+          "x": 255,
+          "y": 210,
+          "size": 250
+        }
+      },
+      "trait": {
+        "type": "critAura",
+        "text": "상하좌우 동료의 치명타 확률이 +20%p 증가합니다. 합성 시 미라클코쿤이 됩니다."
+      }
+    },
+    "abyss_wing": {
+      "name": "어비스윙",
+      "damage": 38,
+      "interval": 1.25,
+      "range": 520,
+      "radius": 72,
+      "shape": "splash",
+      "attack": "venom",
+      "color": "#d28ee9",
+      "art": {
+        "atlas": "unit-abyss_wing",
+        "row": 0,
+        "columns": 2,
+        "foot": 0.9375,
+        "scale": 1,
+        "directional": true,
+        "portrait": {
+          "x": 255,
+          "y": 217,
+          "size": 250
+        }
+      },
+      "trait": {
+        "type": "abyss",
+        "text": "기본 공격 시 적을 2초간 25% 감속시키고 8초간 중독 1중첩을 부여합니다. 합성 시 미라클코쿤이 됩니다."
+      }
+    }
+  },
+  "MONTHLY_HEALTH": 7,
+  "PATH": [
+    [
+      76,
+      142
+    ],
+    [
+      644,
+      142
+    ],
+    [
+      644,
+      684
+    ],
+    [
+      76,
+      684
+    ],
+    [
+      76,
+      142
+    ]
+  ],
+  "PATH_LENGTH": 2220,
+  "POISON_CAP": 40,
+  "POISON_POWER_RATIO": 0.13636363636363635,
+  "PURE_BUFFS": [
+    "echo",
+    "haste",
+    "awaken",
+    "march",
+    "harmony"
+  ],
+  "QUAKE_FACTOR": 2.4,
+  "QUEEN_CAP": 90,
+  "QUEEN_TAX": 20,
+  "RELIC_VALUES": {
+    "hourglass": {
+      "starlight": 10,
+      "store": 60
+    },
+    "ember": {
+      "burn": 0.7
+    },
+    "frost": {
+      "slowed": 0.22
+    },
+    "banner": {
+      "power": 0.21
+    },
+    "chorus": {
+      "speed": 0.35,
+      "count": 3
+    },
+    "lantern": {
+      "refund": 0.2
+    },
+    "lens": {
+      "boss": 0.3
+    },
+    "seed": {
+      "poison": 0.5
+    },
+    "feather": {
+      "base": 6,
+      "perWave": 3,
+      "cap": 60
+    },
+    "crown": {
+      "power": 0.16
+    },
+    "sprout": {
+      "power": 0.2,
+      "discount": 2
+    },
+    "amulet": {
+      "near": 0.35,
+      "starlight": 5
+    },
+    "meteor": {
+      "hit": 1.1
+    },
+    "prism": {
+      "chain": 1
+    },
+    "tide": {
+      "power": 0.3,
+      "gauge": 100
+    },
+    "roots": {
+      "life": 0.2,
+      "radius": 0.1
+    },
+    "guild": {
+      "power": 0.25
+    },
+    "phoenix": {
+      "taken": 0.2,
+      "uses": 1
+    },
+    "twin": {
+      "echo": 1.2
+    },
+    "constellation": {
+      "three": 0.32,
+      "four": 0.5
+    },
+    "alchemy": {
+      "power": 0.6,
+      "waves": 2
+    },
+    "orbit": {
+      "tick": 0.05
+    },
+    "tempo_bell": {
+      "perWave": 0.04,
+      "cap": 0.36
+    },
+    "chalice": {
+      "taken": 0.7,
+      "poison": 3
+    },
+    "royal_seal": {
+      "starlight": 30,
+      "boss": 0.4
+    },
+    "gift_ribbon": {
+      "chance": 0.25
+    },
+    "broken_clock": {
+      "duration": 1
+    },
+    "spotlight": {
+      "top": 1,
+      "rest": 0.5
+    },
+    "royal_crown": {
+      "core": 3,
+      "gold": 30
+    },
+    "dream_crystal": {
+      "starlight": 10,
+      "rumi": 1
+    }
+  },
+  "REQUIEM": {
+    "factor": 9
+  },
+  "RUMI_DREAM": {
+    "rank": 5,
+    "name": "꿈의 형태",
+    "phases": [
+      {
+        "at": 0.45,
+        "factor": 12
+      },
+      {
+        "at": 1,
+        "factor": 12
+      },
+      {
+        "at": 1.55,
+        "factor": 12
+      },
+      {
+        "at": 2.3,
+        "factor": 14
+      }
+    ]
+  },
+  "RUSH_BOSS_HP": {
+    "astea": 0.7
+  },
+  "SNOW_RABBIT": {
+    "slow": 0.35,
+    "trainingSlow": 0.02,
+    "freeze": 2,
+    "skillSlow": 0.5,
+    "seconds": 6
+  },
+  "STARFALL_FACTOR": 0.5,
+  "STARLIGHT_PER_SECOND": 2,
+  "SUNFLOWER": {
+    "max": 3,
+    "radius": [
+      0,
+      30,
+      60,
+      90
+    ],
+    "base": 2,
+    "per": 4
+  },
+  "TELEGRAPH_TIME": {
+    "seal": 3.5,
+    "storm": 3.5,
+    "stun1": 3.5,
+    "judgement": 3.5
+  },
+  "THUNDER_FACTOR": 8,
+  "TRAINING_STEP": 0.25,
+  "TRAUMA": {
+    "power": 1.5,
+    "speed": 0.35
+  },
+  "ULT_BUFF": {
+    "haste": {
+      "speed": 0.35,
+      "seconds": 10
+    },
+    "awaken": {
+      "power": 0.4,
+      "seconds": 10
+    },
+    "march": {
+      "speed": 0.2,
+      "seconds": 10
+    },
+    "festive": {
+      "speed": 0.2,
+      "seconds": 6
+    },
+    "radiance": {
+      "power": 0.5,
+      "seconds": 10
+    },
+    "harmony": {
+      "power": 0.25,
+      "speed": 0.25,
+      "seconds": 10
+    },
+    "echo": {
+      "ratio": 0.65,
+      "seconds": 10
+    }
+  },
+  "ULT_CONTROL_REPEAT": 0.5,
+  "UNDERDOG": {
+    "bonus": 1,
+    "factor": 10,
+    "stun": 2
+  },
+  "VENOM_PLAGUE": {
+    "factor": 3,
+    "stacks": 3,
+    "seconds": 10,
+    "amp": 1
+  },
+  "WAVE_BASE_HEALTH": 100,
+  "WHALE": {
+    "factor": 8,
+    "perMark": 1
+  },
+  "WINTER_COURT": {
+    "slow": 0.5,
+    "seconds": 6,
+    "killFreeze": 0.8
+  },
+  "WINTER_EXPOSURE": 0.15,
+  "ZONE_CADENCE": 1.15,
+  "ZONE_CAP": 75,
+  "statusTypes": [
+    "poison",
+    "burn",
+    "exposure",
+    "stun",
+    "freeze",
+    "divine"
+  ],
+  "TRANSFORM_ART": {
+    "miracle_larva": {
+      "atlas": "unit-miracle_larva",
+      "row": 0,
+      "columns": 2,
+      "foot": 0.9375,
+      "scale": 1,
+      "directional": true,
+      "portrait": {
+        "x": 255,
+        "y": 222,
+        "size": 250
+      }
+    },
+    "miracle_cocoon": {
+      "atlas": "unit-miracle_cocoon",
+      "row": 0,
+      "columns": 2,
+      "foot": 0.9375,
+      "scale": 1,
+      "directional": true,
+      "portrait": {
+        "x": 256,
+        "y": 214,
+        "size": 250
+      }
+    },
+    "miracle_wing": {
+      "atlas": "unit-miracle_wing",
+      "row": 0,
+      "columns": 2,
+      "foot": 0.9375,
+      "scale": 1,
+      "directional": true,
+      "portrait": {
+        "x": 255,
+        "y": 210,
+        "size": 250
+      }
+    },
+    "abyss_wing": {
+      "atlas": "unit-abyss_wing",
+      "row": 0,
+      "columns": 2,
+      "foot": 0.9375,
+      "scale": 1,
+      "directional": true,
+      "portrait": {
+        "x": 255,
+        "y": 217,
+        "size": 250
+      }
+    },
+    "trauma": {
+      "atlas": "unit-trauma",
+      "row": 0,
+      "columns": 2,
+      "foot": 0.9375,
+      "scale": 1,
+      "directional": true,
+      "portrait": {
+        "x": 252,
+        "y": 204,
+        "size": 250
+      }
+    }
+  }
+}

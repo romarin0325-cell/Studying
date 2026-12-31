@@ -1,0 +1,7 @@
+The SAME world, painting technique and light palette as the reference picture: a bright anime mobile game title screen, blue sky, towering white clouds, a white glass greenhouse garden on a floating island with waterfalls of flowers and a few white doves.
+NEW COMPOSITION, landscape 3:2. Camera at standing height, eye level, horizon at about 50% of the height.
+FOREGROUND: a broad, flat, pale marble terrace FLOOR fills the whole lower 34% of the picture from the left edge to the right edge. We look across its surface: large smooth pale stone tiles with thin joints that converge toward the horizon, a big round inlaid pattern in very pale blue in the middle of the floor, soft leaf shadows and sunlight. The floor surface is completely EMPTY and unobstructed between 15% and 85% of the width, because three characters will stand on it.
+BEHIND THE FLOOR: at the far edge of the terrace a LOW white marble balustrade runs straight across, its top edge at about 62% of the height, with small pots of white and lilac flowers at the far left and far right only.
+BACKGROUND: the right half shows the greenhouse on its floating island beyond the balustrade; the left half is open bright sky with clouds where a logo will be placed.
+Corners: a few white and lilac blossoms peek into the lower left and lower right corner only.
+Fresh, airy, high-key, clean edges, crisp, no blur. No people, no animals except the tiny doves, no text, no letters, no logo, no UI, no frame. As large as possible (1536x1024).

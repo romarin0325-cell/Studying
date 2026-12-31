@@ -1,0 +1,751 @@
+{
+ "about": "자동 편성의 근거표. tools/affinity.gd의 전투 2137판을 tools/balance/fit.py로 정리했다. 손으로 고치지 않는다.",
+ "battles": 2137,
+ "unseen_r2": 0.774,
+ "leak": 1.2,
+ "traits": {
+  "burn": [
+   "red_dragon",
+   "flame_sage",
+   "ash",
+   "zeke",
+   "venom"
+  ],
+  "poison": [
+   "mushroom_king",
+   "phantom",
+   "venom"
+  ],
+  "slow": [
+   "snow_rabbit",
+   "storm_sage",
+   "phantom",
+   "time_ruler",
+   "galaxy_whale",
+   "frost_witch"
+  ],
+  "aura": [
+   "siren",
+   "ancient_dragon",
+   "harmonious"
+  ],
+  "zone": [
+   "mushroom_king",
+   "flame_sage",
+   "phantom",
+   "cure_master",
+   "time_ruler",
+   "galaxy_whale"
+  ],
+  "chain": [
+   "night_rabbit",
+   "lightning_sage",
+   "storm_sage"
+  ],
+  "rumi": [
+   "rumi"
+  ],
+  "nuke": [
+   "star_boy",
+   "night_rabbit",
+   "mushroom_king",
+   "sunflower",
+   "avalanche_maid",
+   "red_dragon",
+   "toffee_apple",
+   "demon_king",
+   "storm_sage",
+   "flame_sage",
+   "lightning_sage",
+   "ash",
+   "zeke",
+   "luna",
+   "cherry_prince",
+   "venom",
+   "behemoth",
+   "gold_dragon",
+   "galaxy_whale",
+   "cinderella",
+   "frost_witch"
+  ],
+  "buff": [
+   "silver_rabbit",
+   "siren",
+   "underdog",
+   "great_detective",
+   "aurora",
+   "time_magician",
+   "ancient_dragon",
+   "cure_master",
+   "jasmine",
+   "rumi",
+   "doom",
+   "harmonious"
+  ]
+ },
+ "heroes": {
+  "star_boy": {
+   "hit": 0.705,
+   "aid": -0.125,
+   "slip": 0.3,
+   "vs": {
+    "curse_iris": -0.15,
+    "ares": 0.17,
+    "beelzebub": -0.11,
+    "astea": -0.09
+   }
+  },
+  "snow_rabbit": {
+   "hit": 0.266,
+   "aid": 0.25,
+   "slip": -0.52,
+   "vs": {
+    "flora": 0.22,
+    "love_iris": 0.2,
+    "ares": -0.17,
+    "astea": -0.12
+   }
+  },
+  "silver_rabbit": {
+   "hit": 0.404,
+   "aid": -0.126,
+   "slip": 0.49,
+   "vs": {
+    "flora": 0.09,
+    "thor": 0.18,
+    "beelzebub": -0.08,
+    "astea": -0.27
+   }
+  },
+  "night_rabbit": {
+   "hit": 0.873,
+   "aid": -0.175,
+   "slip": -0.03,
+   "vs": {
+    "curse_iris": 0.12,
+    "thor": -0.11,
+    "poseidon": -0.16,
+    "beelzebub": -0.2,
+    "astea": 0.39
+   }
+  },
+  "siren": {
+   "hit": 0.074,
+   "aid": -0.036,
+   "slip": 0.42,
+   "vs": {
+    "love_iris": 0.23,
+    "beelzebub": -0.1,
+    "astea": -0.08
+   }
+  },
+  "mushroom_king": {
+   "hit": 0.459,
+   "aid": -0.048,
+   "slip": 0.15,
+   "vs": {
+    "flora": -0.7,
+    "curse_iris": 0.19,
+    "poseidon": 0.48,
+    "beelzebub": -0.14,
+    "astea": 0.18
+   }
+  },
+  "underdog": {
+   "hit": 0.369,
+   "aid": -0.115,
+   "slip": 0.32,
+   "vs": {
+    "artificial_demon": 0.18,
+    "curse_iris": 0.13,
+    "thor": 0.18,
+    "poseidon": -0.19,
+    "ares": 0.11,
+    "beelzebub": -0.23,
+    "astea": -0.17
+   }
+  },
+  "joker": {
+   "hit": 0.365,
+   "aid": -0.064,
+   "slip": 0.27,
+   "vs": {
+    "flora": 0.29,
+    "poseidon": -0.15,
+    "ares": -0.1,
+    "beelzebub": -0.23,
+    "astea": 0.22
+   }
+  },
+  "sunflower": {
+   "hit": 0.727,
+   "aid": -0.034,
+   "slip": 0.0,
+   "vs": {
+    "artificial_demon": -0.11,
+    "flora": 0.22,
+    "love_iris": 0.09,
+    "poseidon": -0.13,
+    "beelzebub": -0.12,
+    "astea": -0.09
+   }
+  },
+  "great_detective": {
+   "hit": 0.337,
+   "aid": 0.0,
+   "slip": 0.42,
+   "vs": {
+    "flora": -0.19,
+    "love_iris": 0.11,
+    "curse_iris": -0.21,
+    "thor": -0.1,
+    "ares": 0.1
+   }
+  },
+  "guardian": {
+   "hit": 0.193,
+   "aid": -0.015,
+   "slip": -0.05,
+   "vs": {
+    "artificial_demon": -0.11,
+    "flora": -0.21,
+    "poseidon": 0.22,
+    "beelzebub": 0.28,
+    "astea": -0.12
+   }
+  },
+  "avalanche_maid": {
+   "hit": 0.596,
+   "aid": -0.083,
+   "slip": -0.02,
+   "vs": {
+    "artificial_demon": 0.23,
+    "flora": -0.11,
+    "curse_iris": -0.09,
+    "poseidon": 0.09,
+    "ares": -0.09
+   }
+  },
+  "santa": {
+   "hit": 0.283,
+   "aid": 0.095,
+   "slip": -0.1,
+   "vs": {
+    "flora": 0.14,
+    "astea": -0.1
+   }
+  },
+  "red_dragon": {
+   "hit": 0.493,
+   "aid": -0.057,
+   "slip": 0.1,
+   "vs": {
+    "artificial_demon": -0.4,
+    "flora": 0.29,
+    "love_iris": -0.17,
+    "thor": 0.34,
+    "poseidon": -0.17,
+    "ares": 0.12,
+    "beelzebub": -0.19,
+    "astea": 0.12
+   }
+  },
+  "aurora": {
+   "hit": 0.961,
+   "aid": -0.191,
+   "slip": 0.29,
+   "vs": {
+    "artificial_demon": 0.15,
+    "curse_iris": 0.26,
+    "thor": -0.12,
+    "poseidon": 0.09,
+    "ares": -0.12,
+    "beelzebub": -0.15,
+    "astea": -0.21
+   }
+  },
+  "toffee_apple": {
+   "hit": 0.484,
+   "aid": -0.153,
+   "slip": 0.24,
+   "vs": {
+    "artificial_demon": 0.16,
+    "flora": -0.16,
+    "love_iris": -0.12,
+    "curse_iris": 0.1,
+    "poseidon": 0.08
+   }
+  },
+  "antropy": {
+   "hit": 0.521,
+   "aid": -0.136,
+   "slip": 0.1,
+   "vs": {
+    "curse_iris": 0.2,
+    "thor": 0.12,
+    "ares": -0.12,
+    "beelzebub": -0.11,
+    "astea": 0.09
+   }
+  },
+  "demon_king": {
+   "hit": 0.618,
+   "aid": -0.097,
+   "slip": 0.22,
+   "vs": {
+    "flora": -0.16,
+    "curse_iris": 0.26,
+    "thor": 0.17,
+    "poseidon": -0.14,
+    "ares": -0.08
+   }
+  },
+  "storm_sage": {
+   "hit": 0.892,
+   "aid": -0.089,
+   "slip": -0.19,
+   "vs": {
+    "artificial_demon": 0.17,
+    "flora": -0.09,
+    "love_iris": 0.12,
+    "thor": -0.21,
+    "poseidon": 0.25,
+    "ares": -0.17
+   }
+  },
+  "flame_sage": {
+   "hit": 0.511,
+   "aid": -0.107,
+   "slip": -0.29,
+   "vs": {
+    "flora": 0.28,
+    "love_iris": -0.12,
+    "poseidon": -0.6,
+    "ares": 0.11,
+    "beelzebub": 0.12,
+    "astea": 0.27
+   }
+  },
+  "lightning_sage": {
+   "hit": 0.765,
+   "aid": -0.111,
+   "slip": -0.05,
+   "vs": {
+    "artificial_demon": 0.26,
+    "poseidon": -0.19,
+    "beelzebub": 0.08,
+    "astea": -0.09
+   }
+  },
+  "time_magician": {
+   "hit": 0.453,
+   "aid": 0.042,
+   "slip": 0.07,
+   "vs": {
+    "love_iris": 0.42,
+    "thor": 0.17,
+    "ares": -0.1,
+    "beelzebub": -0.21
+   }
+  },
+  "ancient_dragon": {
+   "hit": 0.033,
+   "aid": 0.052,
+   "slip": 0.15,
+   "vs": {}
+  },
+  "phantom": {
+   "hit": 0.538,
+   "aid": 0.14,
+   "slip": -0.45,
+   "vs": {
+    "love_iris": -0.15,
+    "curse_iris": 0.29,
+    "beelzebub": 0.12,
+    "astea": -0.37
+   }
+  },
+  "cure_master": {
+   "hit": 0.555,
+   "aid": 0.025,
+   "slip": -0.14,
+   "vs": {
+    "artificial_demon": 0.13,
+    "love_iris": -0.11,
+    "curse_iris": 0.2,
+    "poseidon": -0.13,
+    "ares": -0.09
+   }
+  },
+  "ash": {
+   "hit": 0.75,
+   "aid": -0.22,
+   "slip": 0.42,
+   "vs": {
+    "flora": 0.22,
+    "love_iris": -0.15,
+    "curse_iris": -0.19,
+    "poseidon": -0.31,
+    "ares": 0.23,
+    "beelzebub": 0.1,
+    "astea": 0.17
+   }
+  },
+  "miracle_larva": {
+   "hit": 1.334,
+   "aid": 0.028,
+   "slip": -0.49,
+   "vs": {
+    "artificial_demon": 0.18,
+    "flora": -0.59,
+    "love_iris": -0.13,
+    "curse_iris": -0.17,
+    "poseidon": 0.45,
+    "astea": 0.26
+   }
+  },
+  "zeke": {
+   "hit": 0.308,
+   "aid": -0.019,
+   "slip": -0.03,
+   "vs": {
+    "artificial_demon": -0.09,
+    "love_iris": 0.19,
+    "curse_iris": -0.28,
+    "poseidon": -0.18,
+    "ares": 0.08,
+    "beelzebub": 0.14,
+    "astea": 0.08
+   }
+  },
+  "luna": {
+   "hit": 1.323,
+   "aid": -0.145,
+   "slip": 0.38,
+   "vs": {
+    "artificial_demon": -0.33,
+    "flora": -0.09,
+    "love_iris": -0.18,
+    "thor": 0.23,
+    "poseidon": 0.09,
+    "beelzebub": 0.11,
+    "astea": 0.21
+   }
+  },
+  "jasmine": {
+   "hit": 0.55,
+   "aid": 0.073,
+   "slip": 0.09,
+   "vs": {
+    "love_iris": 0.08,
+    "thor": -0.23,
+    "poseidon": 0.18,
+    "beelzebub": 0.2,
+    "astea": -0.17
+   }
+  },
+  "queen": {
+   "hit": 0.576,
+   "aid": 0.163,
+   "slip": -0.24,
+   "vs": {
+    "artificial_demon": -0.4,
+    "curse_iris": 0.17,
+    "poseidon": 0.12,
+    "ares": 0.12
+   }
+  },
+  "rumi": {
+   "hit": 0.001,
+   "aid": 0.269,
+   "slip": 0.03,
+   "vs": {}
+  },
+  "cherry_prince": {
+   "hit": 1.348,
+   "aid": -0.139,
+   "slip": 0.5,
+   "vs": {
+    "flora": 0.09,
+    "curse_iris": -0.29,
+    "astea": 0.21
+   }
+  },
+  "venom": {
+   "hit": 1.12,
+   "aid": 0.06,
+   "slip": 0.11,
+   "vs": {
+    "love_iris": 0.35,
+    "thor": -0.11,
+    "ares": -0.1,
+    "beelzebub": -0.12
+   }
+  },
+  "behemoth": {
+   "hit": 0.389,
+   "aid": -0.165,
+   "slip": 0.18,
+   "vs": {
+    "artificial_demon": 0.13,
+    "flora": -0.23,
+    "love_iris": -0.18,
+    "curse_iris": 0.14,
+    "thor": -0.42,
+    "ares": 0.21,
+    "astea": 0.21
+   }
+  },
+  "gold_dragon": {
+   "hit": 0.284,
+   "aid": -0.021,
+   "slip": 0.12,
+   "vs": {
+    "artificial_demon": 0.09,
+    "flora": 0.11,
+    "love_iris": -0.18,
+    "curse_iris": -0.27,
+    "poseidon": 0.15
+   }
+  },
+  "time_ruler": {
+   "hit": 1.871,
+   "aid": 0.199,
+   "slip": -0.97,
+   "vs": {
+    "flora": 0.33,
+    "love_iris": 0.15,
+    "curse_iris": -0.16,
+    "thor": -0.09,
+    "ares": -0.25,
+    "beelzebub": 0.17
+   }
+  },
+  "galaxy_whale": {
+   "hit": 0.692,
+   "aid": 0.455,
+   "slip": -0.92,
+   "vs": {
+    "artificial_demon": -0.23,
+    "flora": 0.2,
+    "love_iris": -0.32,
+    "curse_iris": 0.09,
+    "thor": 0.15,
+    "poseidon": -0.19,
+    "ares": 0.25,
+    "beelzebub": 0.08
+   }
+  },
+  "doom": {
+   "hit": 0.852,
+   "aid": 0.162,
+   "slip": -0.09,
+   "vs": {
+    "artificial_demon": -0.17,
+    "love_iris": -0.16,
+    "curse_iris": -0.11,
+    "thor": 0.41
+   }
+  },
+  "cinderella": {
+   "hit": 1.811,
+   "aid": -0.131,
+   "slip": 0.01,
+   "vs": {
+    "artificial_demon": 0.14,
+    "curse_iris": -0.14,
+    "thor": -0.27,
+    "poseidon": 0.14,
+    "ares": 0.2,
+    "beelzebub": 0.36,
+    "astea": -0.37
+   }
+  },
+  "harmonious": {
+   "hit": 0.17,
+   "aid": 0.138,
+   "slip": 0.11,
+   "vs": {
+    "flora": 0.12,
+    "ares": -0.13,
+    "astea": -0.14
+   }
+  },
+  "frost_witch": {
+   "hit": 1.08,
+   "aid": 0.449,
+   "slip": -0.9,
+   "vs": {
+    "artificial_demon": 0.1,
+    "love_iris": -0.14,
+    "thor": 0.09,
+    "poseidon": -0.09,
+    "ares": -0.16,
+    "beelzebub": 0.21
+   }
+  }
+ },
+ "relics": {
+  "hourglass": {
+   "base": 0.078,
+   "slip": 0.12
+  },
+  "ember": {
+   "base": 0.107,
+   "slip": -0.03,
+   "own": {
+    "trait": "burn",
+    "gain": 0.241
+   }
+  },
+  "frost": {
+   "base": 0.005,
+   "slip": -0.03,
+   "deck": {
+    "trait": "slow",
+    "gain": 0.347
+   }
+  },
+  "banner": {
+   "base": 0.09,
+   "slip": 0.11
+  },
+  "chorus": {
+   "base": 0.165,
+   "slip": 0.04
+  },
+  "lens": {
+   "base": 0.367,
+   "slip": 0.14
+  },
+  "seed": {
+   "base": 0.103,
+   "slip": 0.03,
+   "own": {
+    "trait": "poison",
+    "gain": 0.149
+   }
+  },
+  "feather": {
+   "base": 0.157,
+   "slip": -0.03
+  },
+  "crown": {
+   "base": 0.215,
+   "slip": -0.04
+  },
+  "sprout": {
+   "base": 0.212,
+   "slip": -0.04
+  },
+  "amulet": {
+   "base": 0.217,
+   "slip": -0.16
+  },
+  "dream_crystal": {
+   "base": 0.101,
+   "slip": 0.1,
+   "deck": {
+    "trait": "rumi",
+    "gain": 0.0
+   }
+  },
+  "meteor": {
+   "base": 0.141,
+   "slip": -0.02
+  },
+  "prism": {
+   "base": 0.08,
+   "slip": 0.08,
+   "own": {
+    "trait": "chain",
+    "gain": 0.087
+   }
+  },
+  "tide": {
+   "base": 0.138,
+   "slip": 0.04
+  },
+  "roots": {
+   "base": 0.136,
+   "slip": 0.04,
+   "own": {
+    "trait": "zone",
+    "gain": 0.0
+   }
+  },
+  "guild": {
+   "base": 0.096,
+   "slip": 0.02,
+   "deck": {
+    "trait": "aura",
+    "gain": 0.171
+   }
+  },
+  "phoenix": {
+   "base": 0.51,
+   "slip": 0.1
+  },
+  "lantern": {
+   "base": 0.192,
+   "slip": -0.08
+  },
+  "constellation": {
+   "base": 0.214,
+   "slip": -0.08
+  },
+  "orbit": {
+   "base": 0.226,
+   "slip": -0.13
+  },
+  "tempo_bell": {
+   "base": 0.164,
+   "slip": -0.04
+  },
+  "spotlight": {
+   "base": -0.069,
+   "slip": 0.05,
+   "deck": {
+    "trait": "buff",
+    "gain": 0.148
+   }
+  },
+  "royal_crown": {
+   "base": 0.23,
+   "slip": -0.1,
+   "risk": true
+  },
+  "twin": {
+   "base": 0.201,
+   "slip": -0.06,
+   "own": {
+    "trait": "nuke",
+    "gain": 0.007
+   }
+  },
+  "alchemy": {
+   "base": 0.428,
+   "slip": -0.05
+  },
+  "chalice": {
+   "base": 0.249,
+   "slip": 0.01
+  },
+  "royal_seal": {
+   "base": 0.497,
+   "slip": 0.12
+  },
+  "gift_ribbon": {
+   "base": 0.431,
+   "slip": -0.32
+  },
+  "broken_clock": {
+   "base": 0.064,
+   "slip": 0.19,
+   "deck": {
+    "trait": "buff",
+    "gain": 0.079
+   }
+  }
+ }
+}
