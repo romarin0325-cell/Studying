@@ -84,6 +84,7 @@ func launch():
 	if not app.store._memory_only:
 		quit(3)
 		return
+	if mode=="gallery":await gallery()
 	if mode=="bench":
 		frames_log=FileAccess.open(out.path_join("frames.csv"),FileAccess.WRITE)
 		frames_log.store_line("test,frame,us,nodes,objects,static_bytes,video_bytes")
@@ -217,3 +218,48 @@ func sample(label,count):
 	elapsed.sort()
 	print("STATS ",label," n=",count," p95_us=",elapsed[ceili(count*.95)-1]," p99_us=",elapsed[ceili(count*.99)-1]," max_us=",elapsed.back()," >33ms=",elapsed.filter(func(n):return n>33333).size()," static=",OS.get_static_memory_usage())
 
+func gallery():
+	var a=preload("res://ui/art.gd")
+	var board=ColorRect.new()
+	board.size=root.get_visible_rect().size
+	board.color=Color("213452")
+	root.add_child(board)
+	var n=0
+	for key in P.C.BOSSES:
+		var x=12.+(n%3)*420.
+		var y=15.+(n/3)*260.
+		for cfg in [[Vector2(108,108),1.22,Vector2(.52,.52)],[Vector2(272,108),2.25,Vector2(.60,.46)],[Vector2(122,121),3.1,Vector2(.45,.46)]]:
+			var r=TextureRect.new()
+			r.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+			r.texture=a.bust("boss-"+key,cfg[0],cfg[1],cfg[2])
+			r.size=cfg[0]
+			r.position=Vector2(x,y) if cfg[1]<2 else Vector2(x+117,y) if cfg[1]<3 else Vector2(x+117,y+114)
+			board.add_child(r)
+		var medallion=TextureRect.new()
+		medallion.texture=a.boss(key)
+		medallion.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		medallion.position=Vector2(x,y+118)
+		medallion.size=Vector2(108,108)
+		board.add_child(medallion)
+		var wave=TextureRect.new()
+		var script=load("res://ui/rounds.gd")
+		wave.size=Vector2(112,93)
+		wave.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		if script.has_method("wave_portrait"):
+			wave.texture=script.wave_portrait(key,wave.size)
+		else:
+			var ts=Vector2(medallion.texture.get_size())
+			var span=ts.x*.74
+			var tall=span*98./112.
+			wave.texture=a.cover(a.cut(medallion.texture,Rect2((ts.x-span)*.5,ts.y*.36-tall*.5,span,tall)),wave.size)
+		wave.position=Vector2(x+250,y+112)
+		board.add_child(wave)
+		var tag=Label.new()
+		tag.position=Vector2(x+246,y+210)
+		tag.text=key
+		board.add_child(tag)
+		n+=1
+	check(n==9,"boss compositions")
+	await wait_frames(4)
+	await capture("boss")
+	board.queue_free()
