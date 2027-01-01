@@ -3,7 +3,8 @@ extends SceneTree
 ## --fixed-fps 60 --disable-vsync --audio-driver Dummy --script ... -- compare <out>
 ## Only an in-memory account is used. No rule is active in the three-way comparison.
 const Game=preload("res://scenes/Garden.tscn")
-const P=preload("res://profile/journal.gd")
+# Older public builds have no chapter API. Resolve it only in the relevant probes.
+var P=preload("res://profile/journal.gd")
 const AT=1797894000000
 const SEED=20270101
 const DECK=["guardian","gold_dragon","red_dragon","luna","zeke"]
@@ -90,7 +91,7 @@ func launch():
 	app.fixture=account()
 	app.show_title=false
 	app.bright=data!="night"
-	if mode in ["compare","bench"] and P.C.has("CHAPTER_RULES"):P.C.CHAPTER_RULES=[]
+	if mode in ["compare","bench","basics"] and P.C.has("CHAPTER_RULES"):P.C.CHAPTER_RULES=[]
 	root.add_child(app)
 	print("RUN ",mode," seed=",SEED," size=",root.size," store=",ProjectSettings.globalize_path("user://"))
 	await wait_frames(45)
@@ -98,6 +99,8 @@ func launch():
 	if not app.store._memory_only:
 		quit(3)
 		return
+	if mode=="basics":await basics()
+	if mode=="hazard":await hazard()
 	if mode=="gallery":await gallery()
 	if mode=="chains":await chain_check()
 	if mode=="dragons":await dragon_check()
@@ -136,6 +139,9 @@ func launch():
 
 func begin(stage):
 	var deck=DECK.duplicate()
+	if mode=="basics" and data=="range":deck=["guardian","gold_dragon","lightning_sage","siren","frost_witch"]
+	if mode=="basics" and data=="arc":deck=["zeke","ancient_dragon","luna","galaxy_whale","great_detective"]
+	if mode=="hazard":deck[1]="ancient_dragon" # No wave-time-dependent Gold opening.
 	if mode=="maps" and stage==10:
 		deck[0]="siren"
 		deck[4]="cure_master"
@@ -172,7 +178,7 @@ func populate(id,dense=false,cell=7):
 	app.slow_motion=0.
 	app.hit_stop=0.
 	for i in (25 if dense else 1):
-		var u=run_.make_unit(DECK[i%5] if dense else id,3)
+		var u=run_.make_unit(s.deck[i%5] if dense else id,3)
 		u.born=-1.
 		u.cooldown=i*.018 if dense else 99.
 		s.board[i if dense else cell]=u
@@ -262,6 +268,109 @@ func sample(label,count):
 		check(not app.write_failed and run_.s.time>first+count/120.,"live simulation "+label)
 	elapsed.sort()
 	print("STATS ",label," n=",count," p95_us=",elapsed[ceili(count*.95)-1]," p99_us=",elapsed[ceili(count*.99)-1]," max_us=",elapsed.back()," >33ms=",elapsed.filter(func(n):return n>33333).size()," static=",OS.get_static_memory_usage())
+
+# Cover every attack geometry with the same two parties in all three editions.
+# These actors use real cooldowns after their staggered entry. Only the targets
+# are pinned, so an edition cannot gain an advantage by clearing the lane early.
+func basics():
+	await begin(12)
+	var s=run_.s
+	check(s.get("rule","")=="","matched neutral chapter")
+	for id in s.deck:
+		populate(id)
+		s.gauge=s.gaugeMax
+		for foe in s.enemies:foe.hp=foe.maxHp
+		await wait_frames(16)
+		app.accumulator=0.
+		if not run_.attack(s.board[7],7):
+			check(false,"attack "+id)
+			continue
+		var shot=s.shots.back()
+		var end=maxi(3,ceili(shot.total/.05)*3)
+		print("BASIC ",id," shape=",P.H[id].shape," target=",shot.target," from=",shot.origin," to=",shot.to," duration=",shot.total)
+		app.events()
+		await series(id,[1,maxi(2,roundi(end*.42)),end-1,end+3,end+9,end+16])
+		await wait_frames(75)
+	for dense in [false,true]:
+		var label="dense" if dense else "normal"
+		populate(s.deck[0],dense)
+		s.gauge=s.gaugeMax
+		if not dense:
+			s.board.fill(null)
+			var slots=[6,7,13,17,21]
+			for i in slots.size():
+				var u=run_.make_unit(s.deck[i],3)
+				u.born=-1.
+				u.cooldown=i*.063
+				s.board[slots[i]]=u
+		layer_.update_hud()
+		var samples=range(1,37)
+		samples.append_array([51,84,120,166])
+		await series(label,samples)
+		var counts={}
+		for u in s.board:
+			if u:counts[u.hero]=counts.get(u.hero,0)+u.attacks
+		print("MIX ",label," time=",s.time," attacks=",counts," foes=",s.enemies.size()," allies=",25-s.board.count(null))
+		check(counts.size()==5 and counts.values().min()>0,"all five firing "+label)
+		check(not app.write_failed and s.stats.skills==0,"live basic attacks only "+label)
+		await wait_frames(80)
+
+# Two separate processes per pair. Same arena, stagger, enemies, Poseidon
+# telegraph and manual Red Dragon cast. Offset waveTime once to compare
+# an idle interval with one uninterrupted warning, impact and recovery.
+func hazard():
+	var stage=int(data.get_slice("-",0))
+	var live=data.ends_with("-live")
+	await begin(stage)
+	populate("",true)
+	var s=run_.s
+	var rule=P.trail_rules[s.rule]
+	s.gauge=s.gaugeMax
+	s.waveTime=rule.first-rule.warning-1.2 if live else .1
+	var boss=run_.spawn_enemy({"kind":"boss","hp":9000000,"boss":"poseidon"})
+	boss.boss="poseidon"
+	boss.progress=1010.
+	boss.speed=0.
+	run_._warn(boss,"seal","가로줄 기절",9.)
+	app.events()
+	var phases={}
+	var disabled=0
+	var overlaps=0
+	var elapsed=[]
+	var samples=[]
+	var first=s.time
+	var prev=Time.get_ticks_usec()
+	for i in 456:
+		if i==219:
+			layer_.manual="red_dragon"
+			check(app.command(run_.cast(layer_.manual)),"one Red Dragon cast")
+			layer_.manual=""
+		await process_frame
+		var now=Time.get_ticks_usec()
+		var us=now-prev
+		prev=now
+		var state=run_.rule_status()
+		var stunned=0
+		for u in s.board:
+			if u.disabled>0.:stunned+=1
+		disabled=maxi(disabled,stunned)
+		if s.telegraph and (state.warning or state.active or stunned):overlaps+=1
+		phases[state.phase]=phases.get(state.phase,0)+1
+		elapsed.append(us)
+		samples.append("%s,%d,%d,%.3f,%.3f,%s,%d,%d,%d,%d,%d,%d"%[
+			data,i,us,s.time,s.waveTime,state.phase,int(s.telegraph!=null),stunned,s.shots.size(),s.enemies.size(),OS.get_static_memory_usage(),Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)])
+	var log_file=FileAccess.open(out.path_join("hazard.csv"),FileAccess.WRITE)
+	log_file.store_line("test,frame,us,sim_s,wave_s,phase,boss,disabled,shots,foes,static_bytes,video_bytes")
+	for row in samples:log_file.store_line(row)
+	log_file.close()
+	elapsed.sort()
+	print("HAZARD ",data," n=",elapsed.size()," phases=",phases," max_disabled=",disabled," overlap_frames=",overlaps," p95_us=",elapsed[ceili(.95*elapsed.size())-1]," p99_us=",elapsed[ceili(.99*elapsed.size())-1]," max_us=",elapsed.back())
+	check(not app.write_failed and s.time-first>6. and s.enemies.size()==53 and s.stats.skills==1,"whole encounter")
+	if live:
+		check(phases.get("warning",0)>100 and overlaps>120,"simultaneous warning and boss")
+		check(disabled==(25 if stage==19 else 5),"observed backlash or thunder")
+		check((stage==28 or phases.get("active",0)>160) and run_.rule_status().phase=="idle","hazard resolved")
+	else:check(phases.size()==1 and phases.has("idle") and disabled==0,"quiet comparison")
 
 func gallery():
 	var a=preload("res://ui/art.gd")
@@ -543,8 +652,11 @@ func maps(stage):
 	s.gauge=s.gaugeMax
 	await wait_frames(12)
 	layer_.reserve_cast(id)
+	var issued=s.stats.skills
+	check(layer_.playing() and not layer_.cut_busy() and run_.rule_status().active and run_.cast_problem(id)==null,"manual input ready")
 	await click_key("skill_"+id,true)
-	check(s.board[7].disabled>0. and layer_.next_cast=="" and s.gauge==s.gaugeMax-cost,"manual cast + backlash once")
+	print("MANUAL casts=",s.stats.skills-issued," stun=",s.board[7].disabled," gauge=",s.gauge," max=",s.gaugeMax," cost=",cost," pending=",layer_.next_cast," busy=",layer_.cut_busy()," hold=",layer_.held_stopped," failed=",app.write_failed)
+	check(s.stats.skills==issued+1 and s.board[7].disabled>0. and layer_.next_cast=="" and s.gauge==s.gaugeMax-cost,"manual cast + backlash once")
 	await wait_frames(16)
 	await capture("backlash")
 
