@@ -99,6 +99,7 @@ func launch():
 		quit(3)
 		return
 	if mode=="gallery":await gallery()
+	if mode=="chains":await chain_check()
 	if mode=="screens":await screens()
 	if mode=="inputs":
 		preload_check()
@@ -134,7 +135,9 @@ func launch():
 
 func begin(stage):
 	var deck=DECK.duplicate()
-	if mode=="maps" and stage==10:deck[0]="siren"
+	if mode=="maps" and stage==10:
+		deck[0]="siren"
+		deck[4]="cure_master"
 	var result=app.act("begin",{"mode":"main","stage":stage,"deck":deck,"relics":[]})
 	check(result.ok,"begin %d"%stage)
 	app.store.value.active.seed=SEED
@@ -305,6 +308,25 @@ func gallery():
 	await capture("boss")
 	board.queue_free()
 
+func chain_check():
+	await begin(12)
+	for kills in [0,4,7]:
+		populate("luna",false,17)
+		var s=run_.s
+		for i in s.enemies.size():s.enemies[i].hp=1. if i<kills else s.enemies[i].maxHp
+		await wait_frames(18)
+		await click_key("skill_luna",true)
+		await wait_frames(76)
+		var fx=layer_.field.effects
+		var item=fx.skills.filter(func(a):return a.id=="luna")
+		var cues=fx.floats.filter(func(f):return f.text.begins_with("연쇄 +")).map(func(f):return f.text)
+		print("LUNA low=",kills," resolved=",item[0].targets.size() if item else 0," labels=",cues)
+		var targets={0:5,4:9,7:10}[kills]
+		check(item.size()==1 and item[0].targets.size()==targets,"Luna target count "+str(targets))
+		check(cues==([] if kills==0 else ["연쇄 +"+str(targets-5)]),"Luna extension display "+str(kills))
+		await capture("chain_"+str(kills))
+		await wait_frames(152)
+
 func maps(stage):
 	await begin(stage)
 	if stage==1:
@@ -328,6 +350,8 @@ func maps(stage):
 		await wait_frames(25)
 		if app.paused:layer_.pause()
 		check(layer_.playing(),"return to battle")
+		layer_.pick(-1)
+		await wait_frames(165) # Do not photograph the previous spell over the map.
 	populate("red_dragon")
 	var s=run_.s
 	var region=s.rule
@@ -365,6 +389,22 @@ func maps(stage):
 		print("TEMPLE ",layer_.field.effects.floats.map(func(f):return f.text)," casts=",s.stats.skills," factor=",run_.chapter_ult_factor("haste"))
 		check(layer_.field.effects.floats.any(func(f):return f.text=="축복 · 전체 버프 ×2"),"temple buff cue")
 		await capture("blessing")
+		await wait_frames(133)
+		s.board[20]=run_.make_unit("cure_master",3)
+		s.board[20].cooldown=99.
+		s.gauge=s.gaugeMax
+		await wait_frames(8)
+		await click_key("skill_cure_master",true)
+		await wait_frames(50)
+		var fx=layer_.field.effects
+		check(fx.floats.any(func(f):return f.text=="축복 · 무적 시간 ×2") and s.board[7].invincible>0.,"temple duration cue")
+		await capture("protection")
+		await wait_frames(145)
+		s.gauge=s.gaugeMax
+		var count=s.stats.skills
+		await click_key("skill_red_dragon",true)
+		await wait_frames(52)
+		check(s.stats.skills==count+1 and not fx.floats.any(func(f):return f.text.begins_with("축복 ·")),"no direct damage multiplier cue")
 		return
 	s.waveTime=rule.first-rule.warning-.08
 	await wait_frames(32)
@@ -401,7 +441,7 @@ func maps(stage):
 	s.gauge=s.gaugeMax
 	await wait_frames(12)
 	layer_.reserve_cast(id)
-	layer_.cast_now(id)
+	await click_key("skill_"+id,true)
 	check(s.board[7].disabled>0. and layer_.next_cast=="" and s.gauge==s.gaugeMax-cost,"manual cast + backlash once")
 	await wait_frames(16)
 	await capture("backlash")
@@ -624,15 +664,28 @@ func number_test():
 	for value in [9,99,999,9999,99999,100000,888888,999999]:
 		var host=layer_.layer(layer_,Rect2(0,0,w,30))
 		host.visible=false
-		layer_.unit_stats(host,x,0.,room,false,layer_.strength(value),"88.88초")
+		layer_.unit_stats(host,x,0.,room,false,layer_.fmt(value),"88.88초")
 		var power=host.get_child(1)
 		var interval=host.get_child(3)
 		var a=measure_label(power)
 		var z=measure_label(interval)
 		var now=[power.position.x,interval.position.x,a[0],z[0]]
-		print("WIDTH ",value," display=",power.text," power=",a," interval=",z," room=",room," end=",interval.get_rect().end.x," limit=",w-84.)
-		check(a[1]<=a[2] and z[1]<=z[2] and interval.get_rect().end.x<=w-84. and (prior.is_empty() or prior==now),"stable stats "+str(value))
+		print("WIDTH ",value," display=",power.text," power=",a," interval=",z," room=",room," end=",interval.get_rect().end.x," limit=",w-88.)
+		check(a[1]<=a[2] and z[1]<=z[2] and interval.get_rect().end.x<=w-88. and (prior.is_empty() or prior==now),"stable stats "+str(value))
 		prior=now
+		host.queue_free()
+	# The game uses fmt from 100,000. Check the unshortened six-digit string
+	# as well, including the two narrowest available number styles.
+	for span_ in [180.,190.,220.,room]:
+		var host=layer_.layer(layer_,Rect2(0,0,span_,30))
+		host.visible=false
+		layer_.unit_stats(host,0.,0.,span_,true,"888,888","88.88초")
+		var a=measure_label(host.get_child(1))
+		var speed=host.get_child(3)
+		var z=measure_label(speed)
+		var end=speed.get_rect().end.x
+		print("SIX span=",span_," raw=888,888 power=",a," interval=",z," end=",end)
+		check(a[1]<=a[2] and z[1]<=z[2] and end<=span_,"unabridged six digits "+str(span_))
 		host.queue_free()
 	layer_.train()
 	await snap_page("training")
@@ -653,6 +706,17 @@ func number_test():
 		print("TRAIN ",value," display=",first.text," widths=",a," span=",span," end=",second.get_rect().end.x)
 		check(a[1]<=a[2] and z[1]<=z[2] and second.get_rect().end.x<=span and (prior.is_empty() or prior==now),"stable training "+str(value))
 		prior=now
+		host.queue_free()
+
+	for compact in [150.,175.,176.]:
+		var host=sheet.layer(sheet,Rect2(0,0,compact,60))
+		host.visible=false
+		var bottom=sheet.drill_line(host,0.,0.,compact,sheet.strength(99999),sheet.strength(888888))
+		var a=measure_label(host.get_child(1))
+		var second=host.get_child(-1)
+		var z=measure_label(second)
+		print("SHORT span=",compact," from=",a," to=",z," end=",second.get_rect().end.x," row=",bottom)
+		check(a[1]<=a[2] and z[1]<=z[2] and second.get_rect().end.x<=compact and bottom<=40.,"compact training "+str(compact))
 		host.queue_free()
 
 # Exercise every pair with this viewport's own logical draft measurements.

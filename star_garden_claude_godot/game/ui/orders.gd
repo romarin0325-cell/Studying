@@ -468,7 +468,7 @@ func unit_stats(parent,x,y,room,flame,power,speed_):
 	var power_w=ceilf(A.measure("888,888",px,900,"num"))+5.
 	var speed_w=ceilf(A.measure("88.88초",px,900,"num"))+4.
 	var left=42. if room>=220. else 36.
-	var mid=left+power_w+clampf(room-left-power_w-speed_w-32.,4.,15.)
+	var mid=left+power_w+clampf(room-left-power_w-speed_w-32.,2. if room<190. else 4.,15.)
 	txt(parent,"장판" if flame else "공격력",Rect2(x,y,left,20),label_px,MUTE,700,LEFT)
 	txt(parent,power,Rect2(x+left,y,power_w,20),px,WHITE,880,LEFT,"num",0,0,false)
 	txt(parent,"간격",Rect2(x+mid,y,28,20),label_px,MUTE,700,LEFT)
