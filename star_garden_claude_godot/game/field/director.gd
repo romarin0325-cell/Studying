@@ -601,6 +601,13 @@ func plan(e,centre):
 			if pose_.id==id and (pose_.cell-Vector2(0,13)).distance_to(origin)<1.:
 				event.caster=pose_.hero.uid
 				break
+	if field.s.get("rule","")=="temple" and e.kind!="dream" and field.b.has_method("chapter_ult_factor"):
+		# Combat decides which effect is amplified. A direct or summoning part is never labelled as doubled.
+		var key=B.F.ACTIVE_SKILLS.get(id,e.kind)
+		var factor=field.b.chapter_ult_factor(key)
+		if factor>1.:
+			var label="무적 시간" if key=="lemonade" else "전체 버프"
+			schedule(start+(0. if reduced else peak),floater.bind("축복 · %s ×%s"%[label,String.num(factor,1).trim_suffix(".0")],Vector2(360,612),A.GOLD,23,true))
 	if e.kind=="execute" and pts.size()>5:
 		# Count only the targets returned by combat. Threshold marks are independent.
 		schedule(start+pts[5].at,floater.bind("연쇄 +%d"%(pts.size()-5),Vector2(360,607),A.GOLD,23,true))

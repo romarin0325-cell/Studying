@@ -17,6 +17,7 @@ var layer_
 var run_
 var frames_log
 var last_us=0
+var requested=Vector2i.ZERO
 
 func _initialize():
 	var args=OS.get_cmdline_user_args()
@@ -25,7 +26,13 @@ func _initialize():
 		return
 	mode=args[0]
 	out=args[1]
-	data=args[2] if args.size()>2 else ""
+	data=args[2] if args.size()>2 and not args[2].begins_with("size=") else ""
+	var actual=OS.get_cmdline_args()
+	var index=actual.find("--resolution")
+	var size_arg=actual[index+1] if index>=0 and index+1<actual.size() else ""
+	if args[args.size()-1].begins_with("size="):size_arg=args[args.size()-1].trim_prefix("size=")
+	if size_arg.contains("x"):
+		requested=Vector2i(int(size_arg.get_slice("x",0)),int(size_arg.get_slice("x",1)))
 	if not out.is_absolute_path() or out.begins_with("user://"):
 		quit(2)
 		return
@@ -70,6 +77,13 @@ func wait_frames(count):
 	for i in count:await process_frame
 
 func launch():
+	# Windows may clamp the initial command line size to its work area.
+	if requested!=Vector2i.ZERO:
+		if root.size!=requested:
+			root.size=requested
+			root.position=Vector2i(-5600,-4400)
+			await process_frame
+		check(root.size==requested,"requested viewport "+str(requested))
 	seed(SEED)
 	app=Game.instantiate()
 	app.clock_override=AT
@@ -88,11 +102,12 @@ func launch():
 	if mode=="screens":await screens()
 	if mode=="inputs":
 		preload_check()
+		matrix_check()
 		await garden_input()
 		await number_test()
 	if mode=="maps":
 		await maps(int(data))
-		await wait_frames(155)
+		await wait_frames(300 if int(data)==10 else 155)
 	if mode=="bench":
 		frames_log=FileAccess.open(out.path_join("frames.csv"),FileAccess.WRITE)
 		frames_log.store_line("test,frame,us,nodes,objects,static_bytes,video_bytes")
@@ -118,7 +133,9 @@ func launch():
 	quit(1 if failed else 0)
 
 func begin(stage):
-	var result=app.act("begin",{"mode":"main","stage":stage,"deck":DECK.duplicate(),"relics":[]})
+	var deck=DECK.duplicate()
+	if mode=="maps" and stage==10:deck[0]="siren"
+	var result=app.act("begin",{"mode":"main","stage":stage,"deck":deck,"relics":[]})
 	check(result.ok,"begin %d"%stage)
 	app.store.value.active.seed=SEED
 	last_us=Time.get_ticks_usec()
@@ -192,6 +209,7 @@ func series(label,moments):
 func capture(label):
 	await RenderingServer.frame_post_draw
 	var img=root.get_texture().get_image()
+	if requested!=Vector2i.ZERO and img.get_size()!=requested:check(false,"capture dimensions "+label+" "+str(img.get_size()))
 	var fp=out.path_join(label)
 	if img.get_format()>=Image.FORMAT_RF:
 		img.convert(Image.FORMAT_RGBAH)
@@ -292,13 +310,21 @@ func maps(stage):
 	if stage==1:
 		check(app.command(run_.summon(7)),"summon for detail")
 		await wait_frames(16)
-		var initial=run_.s.gauge
+		run_.s.gauge=run_.s.gaugeMax
+		var initial=run_.s.stats.skills
 		layer_.pick(7)
-		layer_.detail(true)
+		await wait_frames(6)
+		await click_key("skill_info",true)
 		await wait_frames(26)
-		check(run_.s.gauge==initial and app.top().page_id=="skill_info","info only")
+		check(run_.s.stats.skills==initial and app.top().page_id=="skill_info","info only")
 		await capture("info")
-		app.close()
+		if app.top().page_id=="skill_info" and not app.by_key("cast_now").disabled:
+			await click_key("cast_now",true)
+			check(run_.s.stats.skills==initial+1,"detail action casts exactly once")
+		else:
+			app.close()
+			check(false,"expected an affordable live skill")
+
 		await wait_frames(25)
 		if app.paused:layer_.pause()
 		check(layer_.playing(),"return to battle")
@@ -310,7 +336,7 @@ func maps(stage):
 	s.waveTime=.1
 	s.board[12]=run_.make_unit("gold_dragon",3)
 	s.board[12].cooldown=99.
-	s.board[0]=run_.make_unit("guardian",3)
+	s.board[0]=run_.make_unit("siren" if region=="temple" else "guardian",3)
 	s.board[0].cooldown=99.
 	s.gauge=s.gaugeMax
 	await wait_frames(28)
@@ -330,7 +356,16 @@ func maps(stage):
 		await capture("starlight")
 		await controls()
 		return
-	if region=="temple":return
+	if region=="temple":
+		var preview=" ".join(run_.cast_preview("siren").lines)
+		print("PREVIEW ",preview)
+		check(preview.contains("84%") and run_.chapter_ult_factor("haste")==2.,"temple live preview with this enhanced Siren")
+		await click_key("skill_siren",true)
+		await wait_frames(48)
+		print("TEMPLE ",layer_.field.effects.floats.map(func(f):return f.text)," casts=",s.stats.skills," factor=",run_.chapter_ult_factor("haste"))
+		check(layer_.field.effects.floats.any(func(f):return f.text=="축복 · 전체 버프 ×2"),"temple buff cue")
+		await capture("blessing")
+		return
 	s.waveTime=rule.first-rule.warning-.08
 	await wait_frames(32)
 	check(run_.rule_status().warning,"warning")
@@ -375,13 +410,16 @@ func controls():
 	var s=run_.s
 	var id="red_dragon"
 	s.gauge=0.
-	layer_.cast_now(id)
-	check(s.gauge==0. and run_.cast_problem(id)!=null,"insufficient")
+	var calls=s.stats.skills
+	await click_key("skill_"+id,true)
+	check(s.gauge==0. and s.stats.skills==calls and run_.cast_problem(id)!=null,"insufficient")
 	var cost=run_.skill_cost(id)
 	s.gauge=s.gaugeMax
+	await click_key("skill_"+id,false,29)
+	check(s.gauge==s.gaugeMax and s.stats.skills==calls,"hold previews without casting")
 	s.board[7].disabled=1.
 	var allowed=run_.cast_problem(id)==null
-	layer_.cast_now(id)
+	await click_key("skill_"+id,true)
 	print("CAST gauge=",s.gauge," max=",s.gaugeMax," cost=",cost," playing=",layer_.playing()," top=",app.top().page_id," paused=",app.paused," queue=",layer_.next_cast)
 	check(s.gauge==s.gaugeMax-(cost if allowed else 0),"stun per combat, allowed="+str(allowed))
 	s.board[7].disabled=0.
@@ -389,19 +427,20 @@ func controls():
 	check(layer_.playing(),"ready to cast again")
 	s.gauge=s.gaugeMax
 	app.store.value.settings.cutin=true
-	layer_.cast_now("gold_dragon")
+	calls=s.stats.skills
+	await click_key("skill_gold_dragon",true)
 	var after=s.gauge
 	print("CAST top=",app.top().page_id," gold=",after," busy=",layer_.cut_busy()," stop=",app.hit_stop," lead=",layer_.omen.lead," problem=",run_.cast_problem("gold_dragon"))
 	check(after==s.gaugeMax-run_.skill_cost("gold_dragon") and layer_.cut_busy(),"one cast with cut-in")
-	layer_.cast_now(id)
-	check(layer_.next_cast==id and s.gauge==after,"no double spending during cut-in")
+	await click_key("skill_"+id,true)
+	check(layer_.next_cast==id and s.gauge==after and s.stats.skills==calls+1,"no double spending during cut-in")
 	s.gauge=s.gaugeMax # Supply the second cost while the cut-in is open.
 	await wait_frames(115)
-	check(layer_.next_cast=="" and s.gauge==s.gaugeMax-cost,"one cast after cut-in")
+	check(layer_.next_cast=="" and s.gauge==s.gaugeMax-cost and s.stats.skills==calls+2,"one cast after cut-in")
 	app.store.value.settings.cutin=false
 	s.gauge=s.gaugeMax
-	layer_.cast_now("gold_dragon")
-	check(run_.cast_lock("gold_dragon") and s.gauge==s.gaugeMax,"no recast during charge")
+	await click_key("skill_gold_dragon",false)
+	check(run_.cast_lock("gold_dragon") and s.gauge==s.gaugeMax and s.stats.skills==calls+2,"no recast during charge")
 
 func snap_page(label,delay=37):
 	await wait_frames(delay)
@@ -472,6 +511,15 @@ func pointer(pos,down,touch=false):
 		ev.button_mask=MOUSE_BUTTON_MASK_LEFT if down else 0
 	Input.parse_input_event(ev)
 	Input.flush_buffered_events()
+
+func click_key(key,touch=false,duration=2):
+	var control=app.by_key(key)
+	check(is_instance_valid(control),"button "+key)
+	if not is_instance_valid(control):return
+	var pos=control.get_global_rect().get_center()
+	pointer(pos,true,touch)
+	await wait_frames(duration)
+	pointer(pos,false,touch)
 
 func move_pointer(pos,down):
 	var ev=InputEventMouseMotion.new()
@@ -546,7 +594,7 @@ func preload_check():
 		var key=P.rule_of(stage-1)
 		var paths=stream.stage_art(stage)
 		var site=P.chapters[stage-1]
-		var actual=preload("res://field/landmarks.gd").place(site,key)
+		var actual=load("res://field/landmarks.gd").place(site,key)
 		check(paths[0]==app.base.A.scenery_path(actual) and (not key or paths[1]=="res://art/ui/rule-"+key+".svg"),"warm stage "+str(stage))
 		check(stream.stage_rule(stage,"weekly")=="" and stream.stage_rule(stage,"main",{"legacyMainStage":66})=="","non-main and legacy "+str(stage))
 		check(stream.stage_rule(stage,"main",{"run":P.encode({"rule":"moonlit"})})=="moonlit","restored active rule "+str(stage))
@@ -606,3 +654,31 @@ func number_test():
 		check(a[1]<=a[2] and z[1]<=z[2] and second.get_rect().end.x<=span and (prior.is_empty() or prior==now),"stable training "+str(value))
 		prior=now
 		host.queue_free()
+
+# Exercise every pair with this viewport's own logical draft measurements.
+func matrix_check():
+	var draft_view=load("res://ui/draft.gd")
+	var sy=minf(1.23,app.base.H/897.)
+	var wide=app.base.wide
+	var width=minf(app.base.W-2.*app.base.margin,770. if wide else 552.)
+	var w=minf((width-(22. if wide else 10.))*.5,512.*sy*.69)
+	var ids=P.H.keys()
+	var pairs=0
+	var invalid=0
+	for i in ids.size():
+		for j in i:
+			var offers=[{"id":ids[i]},{"id":ids[j]}]
+			var k=0.
+			var foot=0.
+			for offer in offers:
+				var b=draft_view.offer_rect(offer.id,offers,w,324.*sy)
+				var src=app.base.A.box(app.base.A.region.figures[offer.id])
+				var scale_=b.size.x/src.size.x
+				var y=b.position.y+(480.-src.position.y)*scale_
+				if b.position.x<9.99 or b.end.x>w-9.99 or b.position.y<48.99 or b.end.y>324.*sy-10.99 or absf(b.size.y/src.size.y-scale_)>.001:invalid+=1
+				if k>0. and (absf(k-scale_)>.001 or absf(foot-y)>.01):invalid+=1
+				k=scale_
+				foot=y
+			pairs+=1
+	print("MATRIX offers=",pairs," invalid=",invalid," card_width=",w)
+	check(pairs>0 and invalid==0,"all draft pairs")
