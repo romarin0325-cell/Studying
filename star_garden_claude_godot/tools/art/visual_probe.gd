@@ -86,6 +86,10 @@ func launch():
 		return
 	if mode=="gallery":await gallery()
 	if mode=="screens":await screens()
+	if mode=="inputs":
+		preload_check()
+		await garden_input()
+		await number_test()
 	if mode=="maps":
 		await maps(int(data))
 		await wait_frames(155)
@@ -105,7 +109,7 @@ func launch():
 		else:
 			populate("",true)
 			await sample("dense",900)
-			await sample("sustain",1800)
+			await sample("sustain",3600 if data=="long" else 1800)
 			frames_log.close()
 	print("DONE failures=",failed)
 	run_=null
@@ -211,14 +215,29 @@ func water():
 func sample(label,count):
 	if label!="cold":last_us=Time.get_ticks_usec()
 	var elapsed=[]
+	var presses=[]
+	var first=run_.s.time if run_ else 0.
 	for i in count:
-		if label=="water" and i%9==0:app.base.grow()
+		if label=="water" and i%9==0:
+			var t0=Time.get_ticks_usec()
+			app.base.grow()
+			presses.append(Time.get_ticks_usec()-t0)
 		await process_frame
 		var now=Time.get_ticks_usec()
 		var us=now-last_us
 		last_us=now
 		elapsed.append(us)
 		frames_log.store_line("%s,%d,%d,%d,%d,%d,%d"%[label,i,us,get_node_count(),Performance.get_monitor(Performance.OBJECT_COUNT),OS.get_static_memory_usage(),Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)])
+	if presses:
+		var f=FileAccess.open(out.path_join("pours.csv"),FileAccess.WRITE)
+		f.store_line("pour,us")
+		for i in presses.size():f.store_line("%d,%d"%[i,presses[i]])
+		f.close()
+		presses.sort()
+		print("TIME grow n=",presses.size()," p50_us=",presses[19]," p95_us=",presses[37]," p99_us=",presses[39])
+	if label in ["dense","sustain"]:
+		print("CASE ",label," start=",first," end=",run_.s.time," foes=",run_.s.enemies.size()," allies=",run_.s.board.size()-run_.s.board.count(null))
+		check(not app.write_failed and run_.s.time>first+count/120.,"live simulation "+label)
 	elapsed.sort()
 	print("STATS ",label," n=",count," p95_us=",elapsed[ceili(count*.95)-1]," p99_us=",elapsed[ceili(count*.99)-1]," max_us=",elapsed.back()," >33ms=",elapsed.filter(func(n):return n>33333).size()," static=",OS.get_static_memory_usage())
 
@@ -441,3 +460,149 @@ func screens():
 			feet.append(item[1].position.y+(480.-box.position.y)*k)
 			check(absf(item[1].size.y/box.size.y-k)<.001 and item[1].position.x>=6. and item[1].get_rect().end.x<=item[0].size.x-6.,"aspect and bounds "+id)
 		check(absf(scales[0]-scales[1])<.001 and absf(feet[0]-feet[1])<.25,"shared scale and feet "+str(pair))
+
+func pointer(pos,down,touch=false):
+	var ev=InputEventScreenTouch.new() if touch else InputEventMouseButton.new()
+	ev.position=root.get_final_transform()*pos
+	ev.pressed=down
+	if touch:ev.index=0
+	else:
+		ev.global_position=ev.position
+		ev.button_index=MOUSE_BUTTON_LEFT
+		ev.button_mask=MOUSE_BUTTON_MASK_LEFT if down else 0
+	Input.parse_input_event(ev)
+	Input.flush_buffered_events()
+
+func move_pointer(pos,down):
+	var ev=InputEventMouseMotion.new()
+	ev.position=root.get_final_transform()*pos
+	ev.global_position=ev.position
+	ev.button_mask=MOUSE_BUTTON_MASK_LEFT if down else 0
+	Input.parse_input_event(ev)
+	Input.flush_buffered_events()
+
+func garden_input():
+	app.go("garden",{},true)
+	await wait_frames(75)
+	var garden=app.base
+	var btn=app.by_key("water")
+	var pos=btn.get_global_rect().get_center()
+	var id=garden.selected
+	var initial=app.store.value.beds[id]
+	var dust=app.store.value.dust
+	var paid=0
+	var purchases=0
+	var stream_id=0
+	for action in ["tap","hold","outside","focus","window","scroll","touch"]:
+		move_pointer(pos,false)
+		await wait_frames(2)
+		var start=app.store.value.beds[id]
+		var touch=action=="touch"
+		pointer(pos,true,touch)
+		var ticks=[]
+		var duration=58 if action=="hold" else 34 if action in ["focus","window"] else 5
+		for i in duration:
+			await process_frame
+			if app.store.value.beds[id]>start+ticks.size():
+				ticks.append(i+1)
+				if is_instance_valid(garden.stream):
+					if not stream_id:stream_id=garden.stream.get_instance_id()
+					check(stream_id==garden.stream.get_instance_id(),"same water stream")
+		match action:
+			"outside":
+				move_pointer(Vector2(6,6),true)
+				await wait_frames(24)
+				move_pointer(pos,true)
+			"focus":
+				btn.release_focus()
+			"window":
+				garden.propagate_notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+			"scroll":
+				btn.notification(Control.NOTIFICATION_SCROLL_BEGIN)
+		if action in ["outside","focus","window","scroll"]:await wait_frames(24)
+		else:await wait_frames(1)
+		pointer(pos,false,touch)
+		if action=="window":garden.propagate_notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+		await wait_frames(3)
+		var count=app.store.value.beds[id]-start
+		var expected={"tap":1,"hold":4,"outside":0,"focus":1,"window":1,"scroll":0,"touch":1}[action]
+		for j in expected:paid+=P.bed_cost(id,initial+purchases+j)
+		purchases+=expected
+		print("WATER ",action," ticks=",ticks," bought=",count," total=",app.store.value.beds[id]-initial," dust=",app.store.value.dust," expected=",dust-paid)
+		check(count==expected and app.store.value.dust==dust-paid,"cost and purchases "+action)
+		if action=="hold":
+			check(ticks.size()==4 and ticks[0] in [26,27] and ticks[1]-ticks[0]==9 and ticks[2]-ticks[1]==9 and ticks[3]-ticks[2]==9,"hold cadence")
+			await capture("water_hold")
+		await wait_frames(24)
+		check(not garden.holding and app.store.value.beds[id]==start+count and app.store.value.dust==dust-paid,"no late purchase "+action)
+	await wait_frames(35)
+	check(is_instance_valid(garden.stream) and not garden.stream.visible and not garden.stream.is_processing(),"idle stream asleep")
+	app.go("home",{},true)
+	await wait_frames(30)
+
+func preload_check():
+	var stream=app.stream
+	for stage in [1,9,10,18,19,27,28,36]:
+		var key=P.rule_of(stage-1)
+		var paths=stream.stage_art(stage)
+		var site=P.chapters[stage-1]
+		var actual=preload("res://field/landmarks.gd").place(site,key)
+		check(paths[0]==app.base.A.scenery_path(actual) and (not key or paths[1]=="res://art/ui/rule-"+key+".svg"),"warm stage "+str(stage))
+		check(stream.stage_rule(stage,"weekly")=="" and stream.stage_rule(stage,"main",{"legacyMainStage":66})=="","non-main and legacy "+str(stage))
+		check(stream.stage_rule(stage,"main",{"run":P.encode({"rule":"moonlit"})})=="moonlit","restored active rule "+str(stage))
+
+func measure_label(label):
+	var font=label.get_theme_font("font")
+	var px=label.get_theme_font_size("font_size")
+	var width=font.get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
+	return [px,width,label.size.x]
+
+func number_test():
+	await begin(1)
+	var s=run_.s
+	check(app.command(run_.summon(7)),"summon for stats")
+	await wait_frames(18)
+	var id=s.board[7].hero
+	s.gold=800
+	layer_.pick(7)
+	await snap_page("plain")
+	check(layer_.train_hero(id),"train")
+	await snap_page("trained")
+	var slot=layer_.drawer
+	var w=slot.size.x
+	var x=roundf(clampf(slot.size.y*.86,84.,112.))+6.
+	var room=w-88.-x
+	var prior=[]
+	for value in [9,99,999,9999,99999,100000,888888,999999]:
+		var host=layer_.layer(layer_,Rect2(0,0,w,30))
+		host.visible=false
+		layer_.unit_stats(host,x,0.,room,false,layer_.strength(value),"88.88초")
+		var power=host.get_child(1)
+		var interval=host.get_child(3)
+		var a=measure_label(power)
+		var z=measure_label(interval)
+		var now=[power.position.x,interval.position.x,a[0],z[0]]
+		print("WIDTH ",value," display=",power.text," power=",a," interval=",z," room=",room," end=",interval.get_rect().end.x," limit=",w-84.)
+		check(a[1]<=a[2] and z[1]<=z[2] and interval.get_rect().end.x<=w-84. and (prior.is_empty() or prior==now),"stable stats "+str(value))
+		prior=now
+		host.queue_free()
+	layer_.train()
+	await snap_page("training")
+	check(app.top().page_id=="training","training dialog")
+	if app.top().page_id!="training":return
+	var sheet=app.top()
+	var span=sheet.bw-156.
+	prior=[]
+	for value in [9,99,999,9999,99999,100000,888888,999999]:
+		var host=sheet.layer(sheet,Rect2(0,0,span,60))
+		host.visible=false
+		sheet.drill_line(host,0.,0.,span,sheet.strength(value),sheet.strength(99999) if value!=999999 else "")
+		var first=host.get_child(1)
+		var second=host.get_child(-1)
+		var a=measure_label(first)
+		var z=measure_label(second)
+		var now=[first.position.x,a[0]]
+		print("TRAIN ",value," display=",first.text," widths=",a," span=",span," end=",second.get_rect().end.x)
+		check(a[1]<=a[2] and z[1]<=z[2] and second.get_rect().end.x<=span and (prior.is_empty() or prior==now),"stable training "+str(value))
+		prior=now
+		host.queue_free()

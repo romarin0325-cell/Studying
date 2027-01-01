@@ -81,21 +81,10 @@ func training():
 			block(r,Rect2(x+i*(seg+4),36,seg,5),A.AQUA if i<amount else Color("cfdcec") if bright else Color("46579a"))
 		var line_y=47.
 		if gain:
-			if now_ and then_:
-				# 두 숫자 사이의 화살표가 자릿수에 따라 옮겨 다니지 않도록 같은 폭을 쓴다.
-				var px=16 if w>=176. else 14
-				var cw=ceilf(A.measure("88,888",px,900,"num"))+6.
-				var label_w=minf(48.,w-cw*2.-18.)
-				if label_w<36.:
-					txt(r,"공격력",Rect2(x,line_y,w,19),13,MUTE,700,LEFT)
-					line_y+=18.
-					label_w=0.
-				else:txt(r,"공격력",Rect2(x,line_y,label_w,22),13,MUTE,700,LEFT)
-				txt(r,now_,Rect2(x+label_w,line_y,cw,22),px,WHITE,820,LEFT,"num",0,0,false)
-				icon(r,"next",x+label_w+cw+8.,line_y+11.,12,MUTE)
-				txt(r,then_,Rect2(x+label_w+cw+18.,line_y,cw,22),px,AQUA,820,LEFT,"num",0,0,false)
-			else:txt(r,gain,Rect2(x,line_y,w,22),15,WHITE,700,LEFT)
-			line_y+=22.
+			if now_:line_y=drill_line(r,x,line_y,w,now_,then_)
+			else:
+				txt(r,gain,Rect2(x,line_y,w,22),15,WHITE,700,LEFT)
+				line_y+=22.
 		elif not role:
 			txt(r,"공격력 +25%",Rect2(x,line_y,w,22),15,AQUA,700,LEFT)
 			line_y+=22.
@@ -116,6 +105,22 @@ func training():
 	prose("훈련하면 오라와 감속 등 일부 특성 수치도 함께 증가합니다.",MUTE,14,LEFT,560,0)
 	primary("전투로 돌아가기")
 	end()
+
+# 완료 후에도 첫 수치의 시작점과 글자 크기를 유지한다. 10만 이상은 공통 단위를 사용한다.
+func drill_line(r,x,line_y,w,now_,then_):
+	var px=16 if w>=176. else 14
+	var cw=ceilf(maxf(A.measure("88,888",px,900,"num"),A.measure("88.8만",px,900,"num")))+6.
+	var label_w=minf(48.,w-cw*2.-18.)
+	if label_w<36.:
+		txt(r,"공격력",Rect2(x,line_y,w,19),13,MUTE,700,LEFT)
+		line_y+=18.
+		label_w=0.
+	else:txt(r,"공격력",Rect2(x,line_y,label_w,22),13,MUTE,700,LEFT)
+	txt(r,now_,Rect2(x+label_w,line_y,cw,22),px,WHITE,820,LEFT,"num",0,0,false)
+	if then_:
+		icon(r,"next",x+label_w+cw+8.,line_y+11.,12,MUTE)
+		txt(r,then_,Rect2(x+label_w+cw+18.,line_y,cw,22),px,AQUA,820,LEFT,"num",0,0,false)
+	return line_y+22.
 
 ## 지금 배치 그대로 훈련을 한 번 더 했을 때의 공격력. 셈은 전투 엔진이 한다.
 func drill(u,id,more):
