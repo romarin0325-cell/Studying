@@ -38,6 +38,7 @@ const FLASH=15
 const TIDE=16
 const STREAM=17 # 17~20. 모퉁이에 닿는 쪽에 따라 번호가 갈린다.
 const TONGUE=21
+const RIPPLE=22
 static var _dot:ImageTexture
 var fx
 var atlas

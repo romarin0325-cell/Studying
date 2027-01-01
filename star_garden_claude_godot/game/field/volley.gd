@@ -1,6 +1,6 @@
 extends "res://field/brush.gd"
 ## Normal attacks and serialized, travelling finishers share one draw list.
-## Only the main attack silhouette is affected by the quality budget.
+const CARDINAL=[Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT,Vector2.UP]
 func _draw():
 	if not field:return
 	var s=field.s
@@ -17,17 +17,20 @@ func _draw():
 		var k=field.actors.shot_phase(shot,field.alpha)
 		var hero=shot.hero
 		var h=B.H[hero]
+		var col=atlas.color[hero]
+		var gain=1.+.075*(shot.rank-1)
+		if h.shape in ["pulse","cross"]:
+			spread(hero,D.unit_point(shot.origin),col,gain,k,0.)
+			continue
 		var v=atlas.specs[hero]
 		var p=D.unit_point(shot.from)-Vector2(0,20)
-		if h.shape not in ["pulse","cross"]:p=field.actors.launch_point(shot,p)
+		p=field.actors.launch_point(shot,p)
 		var target=D.lane_point(shot.to)-Vector2(0,21)
 		var enemy=field.actors.enemies.get(shot.target)
 		if enemy:target=enemy.mid
 		var angle=p.angle_to_point(target)
-		var col=atlas.color[hero]
 		var distance=p.distance_to(target)
 		var span=clampf(distance,68.,h.range)
-		var gain=1.+.075*(shot.rank-1)
 		var q=clampf(k*1.08,0.,1.)
 		var power=clampf(1.6-k,.35,1.)
 		var size=49.*gain
@@ -36,9 +39,6 @@ func _draw():
 		var aim=axis(angle)
 		var side=aim.orthogonal()
 		var to=p.lerp(target,k)
-		if h.shape in ["pulse","cross"]:
-			spread(hero,D.unit_point(shot.origin),col,gain,k,0.)
-			continue
 		if travel=="bolt":
 			var end=p.lerp(target,rise(q,0.,.84))
 			bolt(p,end,shot.uid,clock,col,3.2*gain,power)
@@ -136,30 +136,37 @@ func _draw():
 func spread(id,p,c,gain,q,wake):
 	var fade=1.-smoothstep(0.,1.,wake)
 	var amount=smoothstep(0.,.42,q)*fade*lerpf(.25,1.,alpha_gain)
-	var travel=1.-pow(1.-q,1.42)
+	if amount*alpha_gain<=.004:return
+	var travel=1. if q>=1. else 1.-pow(1.-q,1.42)
 	if B.H[id].shape=="pulse":
 		var radius=B.H[id].radius
-		var r=radius*(.09+.91*travel+.065*rise(wake,0.,1.))
-		var inner=radius*(.06+.52*travel+.37*rise(wake,0.,1.))
-		tide(p,r,c,amount*.48,31.*gain,.04)
-		ring(p,r,c,amount*.81,3.8*gain)
-		ring(p,inner,c.lightened(.32),amount*.58,2.4*gain)
+		# The blade is the focus of Zeke's spin. Let the outline recede behind it.
+		if id=="zeke":amount*=.86-.37*minf(1.,wake*2.)
+		var progress=rise(wake,0.,1.)
+		var r=radius*(.09+.91*travel+.065*progress)
+		var inner=radius*(.06+.52*travel+.37*progress)
+		# Both rims and the gradient share one quad. A stack of pulses no longer
+		# composites three separate glows over every face in the formation.
+		form(RIPPLE,p,r*2.24,c,amount,clampf(3.8*gain/r,.006,.31),inner/r)
 		if id=="guardian":
-			for j in (3 if low else 6):
-				var a=j*TAU/(3. if low else 6.)+.28*(q+wake)
-				var tip=p+axis(a)*lerpf(inner,r,.64)
-				spark(tip,7.*gain,c.lightened(.51),.7*amount,a,1.26)
+			var n=3 if low else 6
+			var tint=c.lightened(.51)
+			var orbit=lerpf(inner,r,.64)
+			for j in n:
+				var a=j*TAU/n+.28*(q+wake)
+				spark(p+axis(a)*orbit,7.*gain,tint,.7*amount,a,1.26)
 		elif id=="zeke":
 			part("zeke-spin",mini(2,int(q*3)),p,r*1.30,amount*.62,(q+wake)*2.)
 		elif id=="behemoth":part("effects-behemoth",2,p,r*1.66,amount*.70,(q+wake)*.6)
 		return
 	var reach=B.H[id].range
-	var edge=[680.-p.x,722.-p.y,p.x-40.,p.y-126.]
+	var edge=Vector4(680.-p.x,722.-p.y,p.x-40.,p.y-126.)
+	var width=(9.+6.*bell(q))*gain
 	var rear=smoothstep(0.,.94,wake)*.87
 	for i in 4:
-		var finish=p+axis(PI*i/2.)*minf(reach,edge[i])*travel
+		var finish=p+CARDINAL[i]*minf(reach,edge[i])*travel
 		var start=p.lerp(finish,rear)
-		ray(start,finish,c,(9.+6.*bell(q))*gain,.50*amount)
+		ray(start,finish,c,width,.50*amount)
 		stroke(start,finish,PEARL,3.2*gain,.62*amount)
 		glyph("star",finish,24.*gain,c,(q+wake)*.42,.91*amount)
 	part("ancient-cross",0,p,178.*travel,amount*.68,0.,c.lightened(.16))
