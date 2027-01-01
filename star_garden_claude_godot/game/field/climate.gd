@@ -25,6 +25,12 @@ var meteors=[]
 var crescent:PackedVector2Array
 var rim_:PackedVector2Array
 var notes
+var status={}
+var strike={}
+var strike_at=-10.
+var next_status=-1.
+var last_phase=""
+var occupied=-1
 
 func bind(world):
 	field=world
@@ -36,6 +42,15 @@ func bind(world):
 	crescent=moon_shape(17.)
 	rim_=crescent.duplicate()
 	rim_.append(crescent[0])
+	if rule in ["ruins","canyon"] and field.b.has_method("rule_status"):
+		status=field.b.rule_status()
+		cells=status.cells
+		if rule=="canyon":clear_tiles()
+		notes=Node2D.new()
+		notes.z_as_relative=false
+		notes.z_index=21
+		add_child(notes)
+		notes.draw.connect(strike_marks)
 	if rule=="moonlit":
 		cells=field.s.moonlit.duplicate()
 		clear_tiles()
@@ -85,7 +100,13 @@ func open(kind,e):
 			cells=e.cells
 			changed=clock
 			clear_tiles()
-		"ruleShower":
+		"ruleThunder","ruleBacklash":
+			strike=e
+			strike_at=field.clock
+			if notes:notes.queue_redraw()
+		"ruleWarning","ruleAwaken","ruleSleep":
+			next_status=-1.
+		"ruleShower","ruleStarlight":
 			if still:return
 			meteors.clear()
 			for i in 6:
@@ -96,6 +117,26 @@ func advance(t):
 	if rule=="":return
 	clock=t if not still else 3.
 	match rule:
+		"ruins","canyon":
+			if not notes:return
+			# Read the same fixed tick as combat, even after a pause or a restored checkpoint.
+			var prev=status.phase
+			if next_status!=field.s.waveTime or last_phase!=field.s.phase:
+				next_status=field.s.waveTime
+				last_phase=field.s.phase
+				status=field.b.rule_status()
+				cells=status.cells
+			if strike and t-strike_at>.60:
+				strike={}
+				notes.queue_redraw()
+			var taken=0
+			if rule=="canyon":
+				for i in cells:
+					if field.s.board[i]:taken|=1<<i
+			if strike or status.warning or status.active or prev!=status.phase or occupied!=taken:
+				occupied=taken
+				queue_redraw()
+				notes.queue_redraw()
 		"mist":
 			amount=1.
 			if low_:
@@ -108,7 +149,7 @@ func advance(t):
 		"moonlit":
 			light_tiles()
 			queue_redraw()
-		"shower":
+		"shower","empire":
 			if meteors:
 				meteors=meteors.filter(func(m):return clock-m.at<FALL)
 				queue_redraw()
@@ -119,8 +160,15 @@ func _draw():
 			var rows=risen()
 			for i in rows:moonlight(i,rows[i])
 		"mist":clearing()
-		"shower":
+		"shower","empire":
 			for m in meteors:meteor(m)
+		"ruins","canyon":
+			if status:danger_floor()
+		"temple":
+			# A gilt floor seal, kept below units and status pins.
+			D.ellipse(self,Vector2(360,424),188.,1.,Color("ffcb69",.38),3.)
+			for j in 8:D.star(self,Vector2(360,424)+Vector2.from_angle(j*PI/4.)*188.,10.,Color("fff5bd",.84))
+
 
 # 칸마다 달빛이 차오른 정도. 웨이브가 바뀌면 옛 자리는 꺼지고 새 자리가 차례로 켜진다.
 func risen():
@@ -243,3 +291,51 @@ func meteor(m):
 	if f>.72:
 		var r=(f-.72)/.28
 		draw_arc(m.to,14.+46.*r,0,TAU,36,Color(gold,(1.-r)*.9),5.*(1.-r)+.6,true)
+
+# Boss forecasts keep their own layer and timer. Board hazards use only the returned cells.
+func danger_floor():
+	var pulse=.65 if still else .5+.5*sin(clock*6.)
+	if rule=="canyon":
+		for i in cells:
+			var at=D.cell(i)
+			var warning=status.warning
+			var tint=Color("ffb638") if warning else Color("578bea" if day else "9caaff")
+			draw_colored_polygon(D.masks[i],Color(tint,.25+.14*pulse if warning else .16))
+			draw_polyline(D.outline(D.masks[i]),Color(tint,.98 if warning else .73),5. if warning else 2.4,true)
+			if not field.s.board[i]:
+				draw_texture_rect(A.icon("rule-canyon"),A.center(at,37. if warning else 26.),false,Color("603270" if day else "ecf7ff",.93 if warning else .63))
+			if warning:
+				var f=1.-clampf(status.remaining/maxf(status.total,.01),0.,1.)
+				draw_arc(at,33.,-PI*.5,-PI*.5+TAU*f,32,Color("7c2f37" if day else "fffbd1"),3.8,true)
+	elif status.active or status.warning:
+		var tint=Color("de355e") if status.active else Color("ffb745")
+		for i in cells:
+			draw_colored_polygon(D.masks[i],Color(tint,(.13 if status.active else .055)+.043*pulse))
+		var rim=D.outline(D.plate(Vector2(360,424),Vector2(227,227),18.))
+		draw_polyline(rim,Color(tint,.74+.24*pulse),5.,true)
+		for i in [0,4,20,24]:
+			if not field.s.board[i]:
+				draw_texture_rect(A.icon("rule-ruins"),A.center(D.cell(i),36.),false,Color(tint,.90))
+
+func strike_marks():
+	if not status:return
+	if rule=="canyon" and status.warning:
+		for i in cells:
+			var at=D.cell(i)+Vector2(29,-30)
+			notes.draw_circle(at,13.,Color("651e45"),true,-1.,true)
+			notes.draw_texture_rect(A.icon("rule-canyon"),A.center(at,20.),false,Color("fff494"))
+	if not strike:return
+	var age=field.clock-strike_at
+	var a=1.-smoothstep(.18,.60,age)
+	for i in strike.cells:
+		var p=D.cell(i)
+		var safe=i in strike.get("guarded",[])
+		var hit=i in strike.get("victims",[])
+		if rule=="ruins" and not safe and not hit:continue
+		var tint=Color("6affdb") if safe else Color("ff6d81") if rule=="ruins" else Color("ffde64")
+		if rule=="canyon" and not still and age<.32:
+			var bolt=PackedVector2Array([p+Vector2(12,-98),p+Vector2(-9,-49),p+Vector2(9,-54),p])
+			notes.draw_polyline(bolt,Color("5441be",a*.72),12.,true)
+			notes.draw_polyline(bolt,Color("fffbd0",a),4.,true)
+		notes.draw_arc(p,34. if still else 16.+28.*smoothstep(0.,.50,age),0,TAU,30,Color(tint,a),4.,true)
+		if safe:notes.draw_texture_rect(A.icon("check"),A.center(p-Vector2(0,37),28.),false,Color(tint,a))

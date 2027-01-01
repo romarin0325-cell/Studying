@@ -1,0 +1,1383 @@
+HANA / Windows   Godot 4.8.stable.official.6b1d9928d
+Game and script revision 384d4d5c4e6ff3746d2a02a9dbdf220a1a5b5d5e
+Base a3a85a77c9b564548002a243f6a75853d7dc70ca
+Rule overlay c88940f5ac193ab9d09f68cbdd266eea6f1fde31
+See RENEWAL_VISUAL.md for the test environments, versions, fixture and step clock.
+Source logs are retained on HANA. This record omits blank lines, machine paths and long import/export progress.
+The early controls-viewport runs reproduce a shutdown warning in both editions. See controls-grace for a settled shutdown.
+
+=== verify-import-visual exit=0 bad=0 rows=21 seconds=10.73  critical=0 warnings=0  sha256=e596b100bce32422e3c8f3a604fbc7a13d937b1fe2a3e9e74a007d152061a807
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+
+=== verify-syntax-visual exit=0 bad=0 rows=3 seconds=11.93  critical=0 warnings=0  sha256=2060188878797a5c294516ff76547b5945825f668e117523301f995308f23a88
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+scripts=191 bad=0
+
+=== probe-check-final exit=0 bad=0 rows=2 seconds=3.96  critical=0 warnings=0  sha256=0dceb88cb0b91f75adab7732c1cc0c8e5ff435ffc22689b3c4bfd47bfff363fa
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+=== fmt-current exit=0  critical=0 warnings=0  sha256=c8eb60d7695a5b650189919c5a0821d632c0262fd63315307b09e9b4b0365dc5
+bad 0
+
+=== import-combined exit=0 bad=0 rows=24 seconds=11.54  critical=0 warnings=0  sha256=9b17980579f585ea922c4de011e94ef4fa2319aced53a805b7b7a30b641e4416
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+
+=== syntax-combined exit=0 bad=0 rows=3 seconds=11.85  critical=0 warnings=0  sha256=298424079da514ac40391df8caba1251b73b59295994617aff08b619b94f42e8
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+scripts=192 bad=0
+
+=== rules-combined exit=0 bad=0 rows=20 seconds=1.48  critical=0 warnings=0  sha256=df456225d1e76f0911fb99924c757e3da50dac01cf5ae02cdf2acdf721f31a8c
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+RULE_TEST seed=20270101 step=0.05 engine=4.8-stable (official)
+OBS empire opening=110.0 requested=20 capped_event=3
+OBS temple siren scale=2.0 duration=9.9
+OBS temple ancient_dragon scale=2.0 duration=9.9
+OBS temple silver_rabbit scale=2.0 duration=9.9
+OBS temple santa scale=2.0 duration=5.9
+OBS temple jasmine scale=2.0 duration=9.9
+OBS temple harmonious scale=2.0 duration=9.9
+OBS temple rumi scale=2.0 duration=9.9
+OBS ruins Santa all-existing-protected warning=유적 각성 · 새로 소환되는 동료가 기절할 수 있습니다. new_stun=1.5
+OBS ruins warning=8 active=[10,14) repeat=18 stun=1.5 direct_resolves=true
+OBS canyon cells=[7,11,12,13,17] warning=2.5 impact=12 repeat=12 stun=2
+OBS luna enemies=12 enemy_hp=1000000 hit=5 kills=0
+OBS luna enemies=12 enemy_hp=1 hit=10 kills=10
+OBS luna enemies=3 enemy_hp=1 hit=3 kills=3
+OBS luna basic_factors normal=1 low_hp=2 boss=1.35 low_boss=2.7 ultimate_low_boss=30*1.35
+OBS library total=67 replay_receipts=[{"perfect":false,"star":{"constellation":"boat","stars":1,"of":7,"completed":null},"firstPerfect":false},{"perfect":true,"star":{"constellation":"boat","stars":2,"of":7,"completed":null},"firstPerfect":true},{"perfect":true,"star":{"constellation":"boat","stars":3,"of":7,"completed":null},"firstPerfect":false}]
+CHAPTER_RULES checks=334 errors=0
+
+=== modes_digest-current exit=0 bad=0 rows=11 seconds=33.97  critical=0 warnings=0  sha256=f60c54689252c0189346a6148c1f446576d7cf066819ec9490f88c77c27baa09
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+D plan_weekly 1bf8d4928000b1ff
+D plan_monthly 302f5b8919e75dc5
+D plan_oath 30ec0b7786714940
+D plan_twin a2375735ee33cc85
+D plan_legacy_main 1ab66aa79037d032
+D play_weekly 1e6df8f094713657 [[18,13,411.30000000005924],[18,20,335.65000000004204],[18,20,304.45000000003495]]
+D play_monthly bc4fd94c57ebd965 [[14,7,439.6000000000657],[12,0,431.20000000006377],[13,7,440.40000000006586]]
+D play_oath c66ba322407a6771 [[9,20,139.29999999999742],[9,20,155.20000000000104],[9,20,132.24999999999582]]
+D play_twin 5489684a867f2159 [[6,20,115.84999999999556],[6,20,133.54999999999612],[6,20,112.09999999999577]]
+Digest expected=9 actual=9 diff=0
+
+=== forecast_check-current exit=0 bad=0 rows=3 seconds=46.83  critical=0 warnings=0  sha256=534272bb9d495c0b717703e78c9d5f39eee24782b82450396105e4a22ae7e6f1
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+FORECAST waves=216 paid={ "dividend": 144, "edict": 111, "feather": 108, "crown": 108 } wrong=0
+
+=== check_release-current exit=0 bad=0 rows=3 seconds=1.47  critical=0 warnings=0  sha256=53ba4c35c2de990f6c0130e781a8175f3f8b6734a3d5c47100f39ab1fac8873e
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+EDITION public tests 15 errors 0
+
+=== loop_check-current exit=0 bad=0 rows=12 seconds=0.78  critical=0 warnings=0  sha256=ab6138d3a87e833f2b23cb6da2d053f07f8fe9c2d5b3d8e01174b0af16233a7b
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+L title length=145.149185180664 mixed=48000 loops=1
+L lobby length=129.026107788086 mixed=48000 loops=1
+L lobby_night length=142.745681762695 mixed=48000 loops=1
+L summon length=86.3936462402344 mixed=48000 loops=1
+L battle1 length=136.141784667969 mixed=48000 loops=1
+L battle2 length=121.455871582031 mixed=48000 loops=1
+L challenge length=125.821434020996 mixed=48000 loops=1
+L boss length=104.086936950684 mixed=48000 loops=1
+L final length=127.510772705078 mixed=48000 loops=1
+DIR %USERPROFILE%/AppData/Roaming/StarGardenQA0101/current/loops
+
+=== catalog_check-current exit=0 bad=0 rows=35 seconds=8.93  critical=0 warnings=0  sha256=24fdaee64b00d1de46d48ea962c252f21741cea4cf6d0884457cfad20539df0d
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+CHECKED  42 companions / 30 relics / 126 requests / 258 textures / 147 sounds / 19 tables
+RESULT  0 errors, 0 notes, 243 differences
+
+=== rebuild_art-current exit=0 bad=0 rows=9 seconds=23.59  critical=0 warnings=0  sha256=1728e9d839e64576680403e1f726717df13f36dc02d2573073f7f3fafe6cab11
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+CHECKED  42 companions / 30 relics / 126 requests / 258 textures / 147 sounds / 18 tables
+faces  (1792, 1536)   42 frames
+figures  (2016, 2016)   42 frames
+album  (1568, 1968)   42 frames
+royal  (816, 816)   9 frames
+relics  (1152, 960)   30 frames
+CHECKED  39 outputs, 0 to update (preview)
+
+=== hair-proof exit=0  critical=0 warnings=0  sha256=12eec47137971e2253c1db0dd5412a0c50362e769e87e5532554bd56943c2c80
+BEFORE cinderella.png 1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2 AFTER 7e161d308a48b42e533ae99f7fd9255c628a1b09435347f57a6ad69bbf730ad8
+diff 0 0 520 [426, 274, 15, 63]
+diff 0 512 795 [577, 272, 22, 70]
+diff 512 0 0 identical
+diff 512 512 0 identical
+PASS exactly two patches
+Luna package hashes refer to decoded images, not PCK file hashes.
+
+=== luna-baseline exit=0 bad=0 rows=3 seconds=0.81  critical=0 warnings=0  sha256=9f3ece4f9c448f2708f2321f6fbf47301f750e32ceabdfe3714e2e9a8c342c15
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+LUNA width=1024 height=1536 source=res://art/memory/luna.png
+
+=== luna-current exit=0 bad=0 rows=3 seconds=0.7  critical=0 warnings=0  sha256=9f3ece4f9c448f2708f2321f6fbf47301f750e32ceabdfe3714e2e9a8c342c15
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+LUNA width=1024 height=1536 source=res://art/memory/luna.png
+
+=== luna-oldpack exit=0 bad=0 rows=3 seconds=1.22  critical=0 warnings=0  sha256=9f3ece4f9c448f2708f2321f6fbf47301f750e32ceabdfe3714e2e9a8c342c15
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+LUNA width=1024 height=1536 source=res://art/memory/luna.png
+
+=== luna-final exit=0 bad=0 rows=3 seconds=0.7  critical=0 warnings=0  sha256=9f3ece4f9c448f2708f2321f6fbf47301f750e32ceabdfe3714e2e9a8c342c15
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+LUNA width=1024 height=1536 source=res://art/memory/luna.png
+
+=== export-final exit=0 bad=0 rows=1836 seconds=10.2  critical=0 warnings=0  sha256=4f3c15cf68f3540ef19d18bb11369f19c0bd8035147e6bcdf7d3aab78b4c5bb8
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+[92m[ DONE ][39m [1msavepack[22m
+[0m
+
+=== win-final exit=0 errors=0 version=1.2.0.0  critical=0 warnings=0  sha256=c3996d158347646120c4a9fa67324cb2e6b2b4d1007331bcbaa1c64cd2d01b40
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+
+=== controls-390x844 exit=0 bad=0 rows=4 seconds=7.88  critical=0 warnings=0  sha256=02ba17d8df71418f422e4079aa4f68caa380a24c5d4abbab14d44e379e1950e8
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+INPUT public (390, 844) checks 69 errors 0
+
+=== controls-1280x800 exit=0 bad=0 rows=4 seconds=7.95  critical=0 warnings=0  sha256=5a8c211c89ed62cad33cbddf69c2433af109b94b7241b2bed9083c0c18520029
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+INPUT public (1280, 800) checks 69 errors 0
+
+=== controls-viewport-base exit=0 bad=0 rows=6 seconds=7.67  critical=0 warnings=1  sha256=1110114fca04af2e30761fc73605fe836ac3467ddd9c593b2667a8e44962e6f2
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+INPUT public (720, 1280) checks 69 errors 0
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+
+=== controls-viewport exit=0 bad=0 rows=6 seconds=7.44  critical=0 warnings=1  sha256=1110114fca04af2e30761fc73605fe836ac3467ddd9c593b2667a8e44962e6f2
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+INPUT public (720, 1280) checks 69 errors 0
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+
+=== controls-grace exit=0 bad=0 rows=4 seconds=9.76  critical=0 warnings=0  sha256=a2c8aa15f2271c1f0fc9f737a26ce5ad98d969c155d295e944abef6bc93df808
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+INPUT public (720, 1280) checks 69 errors 0
+
+=== last-inputs-390x844 exit=0  critical=0 warnings=0  sha256=ebf9cb0cecbc62e44db736600f6b1f512707e7a08b402c757035c36963ac313c
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (390, 844)
+RUN inputs seed=20270101 size=(390, 844) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS warm stage 1
+PASS non-main and legacy 1
+PASS restored active rule 1
+PASS warm stage 9
+PASS non-main and legacy 9
+PASS restored active rule 9
+PASS warm stage 10
+PASS non-main and legacy 10
+PASS restored active rule 10
+PASS warm stage 18
+PASS non-main and legacy 18
+PASS restored active rule 18
+PASS warm stage 19
+PASS non-main and legacy 19
+PASS restored active rule 19
+PASS warm stage 27
+PASS non-main and legacy 27
+PASS restored active rule 27
+PASS warm stage 28
+PASS non-main and legacy 28
+PASS restored active rule 28
+PASS warm stage 36
+PASS non-main and legacy 36
+PASS restored active rule 36
+MATRIX offers=861 invalid=0 card_width=194.52
+PASS all draft pairs
+WATER tap ticks=[] bought=1 total=1 dust=1899822 expected=1899822
+PASS cost and purchases tap
+PASS no late purchase tap
+PASS same water stream
+PASS same water stream
+PASS same water stream
+PASS same water stream
+WATER hold ticks=[26, 35, 44, 53] bought=4 total=5 dust=1899017 expected=1899017
+PASS cost and purchases hold
+PASS hold cadence
+SHOT water_hold frame=218 sim=0.0 shots=0
+PASS no late purchase hold
+WATER outside ticks=[] bought=0 total=5 dust=1899017 expected=1899017
+PASS cost and purchases outside
+PASS no late purchase outside
+PASS same water stream
+WATER focus ticks=[26] bought=1 total=6 dust=1898790 expected=1898790
+PASS cost and purchases focus
+PASS no late purchase focus
+PASS same water stream
+WATER window ticks=[26] bought=1 total=7 dust=1898552 expected=1898552
+PASS cost and purchases window
+PASS no late purchase window
+WATER scroll ticks=[] bought=0 total=7 dust=1898552 expected=1898552
+PASS cost and purchases scroll
+PASS no late purchase scroll
+WATER touch ticks=[] bought=1 total=8 dust=1898302 expected=1898302
+PASS cost and purchases touch
+PASS no late purchase touch
+PASS idle stream asleep
+PASS begin 1
+CASE stage=1 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(706, 764) rule=empire
+PASS summon for stats
+SHOT plain frame=837 sim=2.5 shots=1
+PASS train
+SHOT trained frame=874 sim=3.1 shots=0
+WIDTH 9 display=9 power=[14, 10.0, 65.0] interval=[14, 53.0, 57.0] room=214.0 end=307.0 limit=320.0
+PASS stable stats 9
+WIDTH 99 display=99 power=[14, 19.0, 65.0] interval=[14, 53.0, 57.0] room=214.0 end=307.0 limit=320.0
+PASS stable stats 99
+WIDTH 999 display=999 power=[14, 28.0, 65.0] interval=[14, 53.0, 57.0] room=214.0 end=307.0 limit=320.0
+PASS stable stats 999
+WIDTH 9999 display=9,999 power=[14, 41.0, 65.0] interval=[14, 53.0, 57.0] room=214.0 end=307.0 limit=320.0
+PASS stable stats 9999
+WIDTH 99999 display=99,999 power=[14, 50.0, 65.0] interval=[14, 53.0, 57.0] room=214.0 end=307.0 limit=320.0
+PASS stable stats 99999
+WIDTH 100000 display=10만 power=[14, 29.0, 65.0] interval=[14, 53.0, 57.0] room=214.0 end=307.0 limit=320.0
+PASS stable stats 100000
+WIDTH 888888 display=88.9만 power=[14, 44.0, 65.0] interval=[14, 53.0, 57.0] room=214.0 end=307.0 limit=320.0
+PASS stable stats 888888
+WIDTH 999999 display=100만 power=[14, 39.0, 65.0] interval=[14, 53.0, 57.0] room=214.0 end=307.0 limit=320.0
+PASS stable stats 999999
+SIX span=180.0 raw=888,888 power=[13, 56.0, 61.0] interval=[13, 49.0, 53.0] end=180.0
+PASS unabridged six digits 180.0
+SIX span=190.0 raw=888,888 power=[14, 60.0, 65.0] interval=[14, 53.0, 57.0] end=190.0
+PASS unabridged six digits 190.0
+SIX span=220.0 raw=888,888 power=[16, 68.0, 73.0] interval=[16, 61.0, 65.0] end=216.0
+PASS unabridged six digits 220.0
+SIX span=214.0 raw=888,888 power=[14, 60.0, 65.0] interval=[14, 53.0, 57.0] end=201.0
+PASS unabridged six digits 214.0
+SHOT training frame=911 sim=3.1 shots=0
+PASS training dialog
+TRAIN 9 display=9 widths=[16, 11.0, 64.0] span=220.0 end=194.0
+PASS stable training 9
+TRAIN 99 display=99 widths=[16, 21.0, 64.0] span=220.0 end=194.0
+PASS stable training 99
+TRAIN 999 display=999 widths=[16, 32.0, 64.0] span=220.0 end=194.0
+PASS stable training 999
+TRAIN 9999 display=9,999 widths=[16, 47.0, 64.0] span=220.0 end=194.0
+PASS stable training 9999
+TRAIN 99999 display=99,999 widths=[16, 57.0, 64.0] span=220.0 end=194.0
+PASS stable training 99999
+TRAIN 100000 display=10만 widths=[16, 33.0, 64.0] span=220.0 end=194.0
+PASS stable training 100000
+TRAIN 888888 display=88.9만 widths=[16, 50.0, 64.0] span=220.0 end=194.0
+PASS stable training 888888
+TRAIN 999999 display=100만 widths=[16, 44.0, 64.0] span=220.0 end=112.0
+PASS stable training 999999
+SHORT span=150.0 from=[14, 50.0, 57.0] to=[14, 44.0, 57.0] end=132.0 row=40.0
+PASS compact training 150.0
+SHORT span=175.0 from=[14, 50.0, 57.0] to=[14, 44.0, 57.0] end=175.0 row=22.0
+PASS compact training 175.0
+SHORT span=176.0 from=[16, 57.0, 64.0] to=[16, 50.0, 64.0] end=146.0 row=40.0
+PASS compact training 176.0
+DONE failures=0
+
+=== last-inputs-320x568 exit=0  critical=0 warnings=0  sha256=ca1f8f7253d5f8a79adcda1aac0fe2dca8cd79e4296191d50c5f9b964c528792
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (320, 568)
+RUN inputs seed=20270101 size=(320, 568) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS warm stage 1
+PASS non-main and legacy 1
+PASS restored active rule 1
+PASS warm stage 9
+PASS non-main and legacy 9
+PASS restored active rule 9
+PASS warm stage 10
+PASS non-main and legacy 10
+PASS restored active rule 10
+PASS warm stage 18
+PASS non-main and legacy 18
+PASS restored active rule 18
+PASS warm stage 19
+PASS non-main and legacy 19
+PASS restored active rule 19
+PASS warm stage 27
+PASS non-main and legacy 27
+PASS restored active rule 27
+PASS warm stage 28
+PASS non-main and legacy 28
+PASS restored active rule 28
+PASS warm stage 36
+PASS non-main and legacy 36
+PASS restored active rule 36
+MATRIX offers=861 invalid=0 card_width=194.52
+PASS all draft pairs
+WATER tap ticks=[] bought=1 total=1 dust=1899822 expected=1899822
+PASS cost and purchases tap
+PASS no late purchase tap
+PASS same water stream
+PASS same water stream
+PASS same water stream
+PASS same water stream
+WATER hold ticks=[26, 35, 44, 53] bought=4 total=5 dust=1899017 expected=1899017
+PASS cost and purchases hold
+PASS hold cadence
+SHOT water_hold frame=218 sim=0.0 shots=0
+PASS no late purchase hold
+WATER outside ticks=[] bought=0 total=5 dust=1899017 expected=1899017
+PASS cost and purchases outside
+PASS no late purchase outside
+PASS same water stream
+WATER focus ticks=[26] bought=1 total=6 dust=1898790 expected=1898790
+PASS cost and purchases focus
+PASS no late purchase focus
+PASS same water stream
+WATER window ticks=[26] bought=1 total=7 dust=1898552 expected=1898552
+PASS cost and purchases window
+PASS no late purchase window
+WATER scroll ticks=[] bought=0 total=7 dust=1898552 expected=1898552
+PASS cost and purchases scroll
+PASS no late purchase scroll
+WATER touch ticks=[] bought=1 total=8 dust=1898302 expected=1898302
+PASS cost and purchases touch
+PASS no late purchase touch
+PASS idle stream asleep
+PASS begin 1
+CASE stage=1 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(706, 764) rule=empire
+PASS summon for stats
+SHOT plain frame=837 sim=2.5 shots=1
+PASS train
+SHOT trained frame=874 sim=3.1 shots=0
+WIDTH 9 display=9 power=[16, 11.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 9
+WIDTH 99 display=99 power=[16, 22.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 99
+WIDTH 999 display=999 power=[16, 32.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 999
+WIDTH 9999 display=9,999 power=[16, 47.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 9999
+WIDTH 99999 display=99,999 power=[16, 58.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 99999
+WIDTH 100000 display=10만 power=[16, 33.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 100000
+WIDTH 888888 display=88.9만 power=[16, 50.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 888888
+WIDTH 999999 display=100만 power=[16, 44.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 999999
+SIX span=180.0 raw=888,888 power=[13, 56.0, 61.0] interval=[13, 49.0, 53.0] end=180.0
+PASS unabridged six digits 180.0
+SIX span=190.0 raw=888,888 power=[14, 60.0, 65.0] interval=[14, 53.0, 57.0] end=190.0
+PASS unabridged six digits 190.0
+SIX span=220.0 raw=888,888 power=[16, 68.0, 73.0] interval=[16, 61.0, 65.0] end=216.0
+PASS unabridged six digits 220.0
+SIX span=232.0 raw=888,888 power=[16, 68.0, 73.0] interval=[16, 61.0, 65.0] end=223.0
+PASS unabridged six digits 232.0
+SHOT training frame=911 sim=3.1 shots=0
+PASS training dialog
+TRAIN 9 display=9 widths=[16, 11.0, 64.0] span=220.0 end=194.0
+PASS stable training 9
+TRAIN 99 display=99 widths=[16, 21.0, 64.0] span=220.0 end=194.0
+PASS stable training 99
+TRAIN 999 display=999 widths=[16, 32.0, 64.0] span=220.0 end=194.0
+PASS stable training 999
+TRAIN 9999 display=9,999 widths=[16, 47.0, 64.0] span=220.0 end=194.0
+PASS stable training 9999
+TRAIN 99999 display=99,999 widths=[16, 57.0, 64.0] span=220.0 end=194.0
+PASS stable training 99999
+TRAIN 100000 display=10만 widths=[16, 33.0, 64.0] span=220.0 end=194.0
+PASS stable training 100000
+TRAIN 888888 display=88.9만 widths=[16, 50.0, 64.0] span=220.0 end=194.0
+PASS stable training 888888
+TRAIN 999999 display=100만 widths=[16, 44.0, 64.0] span=220.0 end=112.0
+PASS stable training 999999
+SHORT span=150.0 from=[14, 50.0, 57.0] to=[14, 44.0, 57.0] end=132.0 row=40.0
+PASS compact training 150.0
+SHORT span=175.0 from=[14, 50.0, 57.0] to=[14, 44.0, 57.0] end=175.0 row=22.0
+PASS compact training 175.0
+SHORT span=176.0 from=[16, 57.0, 64.0] to=[16, 50.0, 64.0] end=146.0 row=40.0
+PASS compact training 176.0
+DONE failures=0
+
+=== v5-inputs-1280x800 exit=0  critical=0 warnings=0  sha256=44524b5da219165bf5547f543474cf9794b226791f69ee41250517e338948af5
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (1280, 800)
+RUN inputs seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS warm stage 1
+PASS non-main and legacy 1
+PASS restored active rule 1
+PASS warm stage 9
+PASS non-main and legacy 9
+PASS restored active rule 9
+PASS warm stage 10
+PASS non-main and legacy 10
+PASS restored active rule 10
+PASS warm stage 18
+PASS non-main and legacy 18
+PASS restored active rule 18
+PASS warm stage 19
+PASS non-main and legacy 19
+PASS restored active rule 19
+PASS warm stage 27
+PASS non-main and legacy 27
+PASS restored active rule 27
+PASS warm stage 28
+PASS non-main and legacy 28
+PASS restored active rule 28
+PASS warm stage 36
+PASS non-main and legacy 36
+PASS restored active rule 36
+MATRIX offers=861 invalid=0 card_width=340.283076923077
+PASS all draft pairs
+WATER tap ticks=[] bought=1 total=1 dust=1899822 expected=1899822
+PASS cost and purchases tap
+PASS no late purchase tap
+PASS same water stream
+PASS same water stream
+PASS same water stream
+PASS same water stream
+WATER hold ticks=[26, 35, 44, 53] bought=4 total=5 dust=1899017 expected=1899017
+PASS cost and purchases hold
+PASS hold cadence
+SHOT water_hold frame=218 sim=0.0 shots=0
+PASS no late purchase hold
+WATER outside ticks=[] bought=0 total=5 dust=1899017 expected=1899017
+PASS cost and purchases outside
+PASS no late purchase outside
+PASS same water stream
+WATER focus ticks=[26] bought=1 total=6 dust=1898790 expected=1898790
+PASS cost and purchases focus
+PASS no late purchase focus
+PASS same water stream
+WATER window ticks=[26] bought=1 total=7 dust=1898552 expected=1898552
+PASS cost and purchases window
+PASS no late purchase window
+WATER scroll ticks=[] bought=0 total=7 dust=1898552 expected=1898552
+PASS cost and purchases scroll
+PASS no late purchase scroll
+WATER touch ticks=[] bought=1 total=8 dust=1898302 expected=1898302
+PASS cost and purchases touch
+PASS no late purchase touch
+PASS idle stream asleep
+PASS begin 1
+CASE stage=1 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(785, 851) rule=empire
+PASS summon for stats
+SHOT plain frame=837 sim=2.5 shots=1
+PASS train
+SHOT trained frame=874 sim=3.1 shots=0
+WIDTH 9 display=9 power=[16, 11.0, 73.0] interval=[16, 61.0, 65.0] room=312.776062011719 end=340.0 limit=429.776062011719
+PASS stable stats 9
+WIDTH 99 display=99 power=[16, 22.0, 73.0] interval=[16, 61.0, 65.0] room=312.776062011719 end=340.0 limit=429.776062011719
+PASS stable stats 99
+WIDTH 999 display=999 power=[16, 32.0, 73.0] interval=[16, 61.0, 65.0] room=312.776062011719 end=340.0 limit=429.776062011719
+PASS stable stats 999
+WIDTH 9999 display=9,999 power=[16, 47.0, 73.0] interval=[16, 61.0, 65.0] room=312.776062011719 end=340.0 limit=429.776062011719
+PASS stable stats 9999
+WIDTH 99999 display=99,999 power=[16, 58.0, 73.0] interval=[16, 61.0, 65.0] room=312.776062011719 end=340.0 limit=429.776062011719
+PASS stable stats 99999
+WIDTH 100000 display=10만 power=[16, 33.0, 73.0] interval=[16, 61.0, 65.0] room=312.776062011719 end=340.0 limit=429.776062011719
+PASS stable stats 100000
+WIDTH 888888 display=88.9만 power=[16, 50.0, 73.0] interval=[16, 61.0, 65.0] room=312.776062011719 end=340.0 limit=429.776062011719
+PASS stable stats 888888
+WIDTH 999999 display=100만 power=[16, 44.0, 73.0] interval=[16, 61.0, 65.0] room=312.776062011719 end=340.0 limit=429.776062011719
+PASS stable stats 999999
+SIX span=180.0 raw=888,888 power=[13, 56.0, 61.0] interval=[13, 49.0, 53.0] end=180.0
+PASS unabridged six digits 180.0
+SIX span=190.0 raw=888,888 power=[14, 60.0, 65.0] interval=[14, 53.0, 57.0] end=190.0
+PASS unabridged six digits 190.0
+SIX span=220.0 raw=888,888 power=[16, 68.0, 73.0] interval=[16, 61.0, 65.0] end=216.0
+PASS unabridged six digits 220.0
+SIX span=312.776062011719 raw=888,888 power=[16, 68.0, 73.0] interval=[16, 61.0, 65.0] end=223.0
+PASS unabridged six digits 312.776062011719
+SHOT training frame=911 sim=3.1 shots=0
+PASS training dialog
+TRAIN 9 display=9 widths=[16, 11.0, 64.0] span=405.0 end=194.0
+PASS stable training 9
+TRAIN 99 display=99 widths=[16, 21.0, 64.0] span=405.0 end=194.0
+PASS stable training 99
+TRAIN 999 display=999 widths=[16, 32.0, 64.0] span=405.0 end=194.0
+PASS stable training 999
+TRAIN 9999 display=9,999 widths=[16, 47.0, 64.0] span=405.0 end=194.0
+PASS stable training 9999
+TRAIN 99999 display=99,999 widths=[16, 57.0, 64.0] span=405.0 end=194.0
+PASS stable training 99999
+TRAIN 100000 display=10만 widths=[16, 33.0, 64.0] span=405.0 end=194.0
+PASS stable training 100000
+TRAIN 888888 display=88.9만 widths=[16, 50.0, 64.0] span=405.0 end=194.0
+PASS stable training 888888
+TRAIN 999999 display=100만 widths=[16, 44.0, 64.0] span=405.0 end=112.0
+PASS stable training 999999
+SHORT span=150.0 from=[14, 50.0, 57.0] to=[14, 44.0, 57.0] end=132.0 row=40.0
+PASS compact training 150.0
+SHORT span=175.0 from=[14, 50.0, 57.0] to=[14, 44.0, 57.0] end=175.0 row=22.0
+PASS compact training 175.0
+SHORT span=176.0 from=[16, 57.0, 64.0] to=[16, 50.0, 64.0] end=146.0 row=40.0
+PASS compact training 176.0
+DONE failures=0
+
+=== v5-inputs-720x1280 exit=0  critical=0 warnings=0  sha256=07220450c2be767984e00d5a25870f6ba3ad84f354e64f7c4a3fabe252e16636
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (720, 1280)
+RUN inputs seed=20270101 size=(720, 1280) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS warm stage 1
+PASS non-main and legacy 1
+PASS restored active rule 1
+PASS warm stage 9
+PASS non-main and legacy 9
+PASS restored active rule 9
+PASS warm stage 10
+PASS non-main and legacy 10
+PASS restored active rule 10
+PASS warm stage 18
+PASS non-main and legacy 18
+PASS restored active rule 18
+PASS warm stage 19
+PASS non-main and legacy 19
+PASS restored active rule 19
+PASS warm stage 27
+PASS non-main and legacy 27
+PASS restored active rule 27
+PASS warm stage 28
+PASS non-main and legacy 28
+PASS restored active rule 28
+PASS warm stage 36
+PASS non-main and legacy 36
+PASS restored active rule 36
+MATRIX offers=861 invalid=0 card_width=194.52
+PASS all draft pairs
+WATER tap ticks=[] bought=1 total=1 dust=1899822 expected=1899822
+PASS cost and purchases tap
+PASS no late purchase tap
+PASS same water stream
+PASS same water stream
+PASS same water stream
+PASS same water stream
+WATER hold ticks=[26, 35, 44, 53] bought=4 total=5 dust=1899017 expected=1899017
+PASS cost and purchases hold
+PASS hold cadence
+SHOT water_hold frame=219 sim=0.0 shots=0
+PASS no late purchase hold
+WATER outside ticks=[] bought=0 total=5 dust=1899017 expected=1899017
+PASS cost and purchases outside
+PASS no late purchase outside
+PASS same water stream
+WATER focus ticks=[26] bought=1 total=6 dust=1898790 expected=1898790
+PASS cost and purchases focus
+PASS no late purchase focus
+PASS same water stream
+WATER window ticks=[26] bought=1 total=7 dust=1898552 expected=1898552
+PASS cost and purchases window
+PASS no late purchase window
+WATER scroll ticks=[] bought=0 total=7 dust=1898552 expected=1898552
+PASS cost and purchases scroll
+PASS no late purchase scroll
+WATER touch ticks=[] bought=1 total=8 dust=1898302 expected=1898302
+PASS cost and purchases touch
+PASS no late purchase touch
+PASS idle stream asleep
+PASS begin 1
+CASE stage=1 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(706, 764) rule=empire
+PASS summon for stats
+SHOT plain frame=838 sim=2.5 shots=1
+PASS train
+SHOT trained frame=875 sim=3.1 shots=0
+WIDTH 9 display=9 power=[16, 11.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 9
+WIDTH 99 display=99 power=[16, 22.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 99
+WIDTH 999 display=999 power=[16, 32.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 999
+WIDTH 9999 display=9,999 power=[16, 47.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 9999
+WIDTH 99999 display=99,999 power=[16, 58.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 99999
+WIDTH 100000 display=10만 power=[16, 33.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 100000
+WIDTH 888888 display=88.9만 power=[16, 50.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 888888
+WIDTH 999999 display=100만 power=[16, 44.0, 73.0] interval=[16, 61.0, 65.0] room=232.0 end=317.0 limit=326.0
+PASS stable stats 999999
+SIX span=180.0 raw=888,888 power=[13, 56.0, 61.0] interval=[13, 49.0, 53.0] end=180.0
+PASS unabridged six digits 180.0
+SIX span=190.0 raw=888,888 power=[14, 60.0, 65.0] interval=[14, 53.0, 57.0] end=190.0
+PASS unabridged six digits 190.0
+SIX span=220.0 raw=888,888 power=[16, 68.0, 73.0] interval=[16, 61.0, 65.0] end=216.0
+PASS unabridged six digits 220.0
+SIX span=232.0 raw=888,888 power=[16, 68.0, 73.0] interval=[16, 61.0, 65.0] end=223.0
+PASS unabridged six digits 232.0
+SHOT training frame=912 sim=3.1 shots=0
+PASS training dialog
+TRAIN 9 display=9 widths=[16, 11.0, 64.0] span=220.0 end=194.0
+PASS stable training 9
+TRAIN 99 display=99 widths=[16, 21.0, 64.0] span=220.0 end=194.0
+PASS stable training 99
+TRAIN 999 display=999 widths=[16, 32.0, 64.0] span=220.0 end=194.0
+PASS stable training 999
+TRAIN 9999 display=9,999 widths=[16, 47.0, 64.0] span=220.0 end=194.0
+PASS stable training 9999
+TRAIN 99999 display=99,999 widths=[16, 57.0, 64.0] span=220.0 end=194.0
+PASS stable training 99999
+TRAIN 100000 display=10만 widths=[16, 33.0, 64.0] span=220.0 end=194.0
+PASS stable training 100000
+TRAIN 888888 display=88.9만 widths=[16, 50.0, 64.0] span=220.0 end=194.0
+PASS stable training 888888
+TRAIN 999999 display=100만 widths=[16, 44.0, 64.0] span=220.0 end=112.0
+PASS stable training 999999
+SHORT span=150.0 from=[14, 50.0, 57.0] to=[14, 44.0, 57.0] end=132.0 row=40.0
+PASS compact training 150.0
+SHORT span=175.0 from=[14, 50.0, 57.0] to=[14, 44.0, 57.0] end=175.0 row=22.0
+PASS compact training 175.0
+SHORT span=176.0 from=[16, 57.0, 64.0] to=[16, 50.0, 64.0] end=146.0 row=40.0
+PASS compact training 176.0
+DONE failures=0
+
+=== v5-chains-390x844 exit=0  critical=0 warnings=0  sha256=d16fcc5ea27bfcf4fe114e393d95f35fa473b66ba9efe9f4c1dea7f5e6a87e99
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (390, 844)
+RUN chains seed=20270101 size=(390, 844) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 12
+CASE stage=12 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(706, 764) rule=temple
+PASS button skill_luna
+LUNA low=0 resolved=5 labels=[]
+PASS Luna target count 5
+PASS Luna extension display 0
+SHOT chain_0 frame=266 sim=9.30000000000002 shots=0
+PASS button skill_luna
+LUNA low=4 resolved=9 labels=["연쇄 +4"]
+PASS Luna target count 9
+PASS Luna extension display 4
+SHOT chain_4 frame=514 sim=9.30000000000002 shots=0
+PASS button skill_luna
+LUNA low=7 resolved=10 labels=["연쇄 +5"]
+PASS Luna target count 10
+PASS Luna extension display 7
+SHOT chain_7 frame=762 sim=9.30000000000002 shots=0
+DONE failures=0
+
+=== v6-1-390x844 exit=0  critical=0 warnings=0  sha256=2927841df7ea5b73164a4a2d9ee7f082e11fae6618c945d33acc6ea2dff3a8fc
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (390, 844)
+RUN maps seed=20270101 size=(390, 844) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 1
+CASE stage=1 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(706, 764) rule=empire
+PASS summon for detail
+PASS button skill_info
+PASS info only
+SHOT info frame=220 sim=1.95 shots=0
+PASS button cast_now
+PASS detail action casts exactly once
+PASS return to battle
+PASS chapter
+RULE LABEL 매 웨이브 시작 · 별빛 20 회복 measured=[13, 157.0, 174.0]
+PASS full rule label
+SHOT empire frame=440 sim=8.45000000000001 shots=0
+PASS no zero gain
+PASS fractional gain
+SHOT starlight frame=454 sim=8.70000000000001 shots=0
+PASS button skill_red_dragon
+PASS insufficient
+PASS button skill_red_dragon
+PASS hold previews without casting
+PASS button skill_red_dragon
+CAST gauge=38.0 max=128 cost=90 playing=true top=battle paused=false queue=
+PASS stun per combat, allowed=true
+PASS ready to cast again
+PASS button skill_gold_dragon
+CAST top=battle gold=48.0 busy=true stop=0.716 lead=0.68 problem={ "ok": false, "reason": "힘을 모으는 중입니다.", "kind": "charge" }
+PASS one cast with cut-in
+PASS button skill_red_dragon
+PASS no double spending during cut-in
+PASS one cast after cut-in
+PASS button skill_gold_dragon
+PASS no recast during charge
+DONE failures=0
+
+=== v6-10-390x844 exit=0  critical=0 warnings=0  sha256=63607685bfd12b3ce9c6acf883d4fb0124bf1b69d906412b15a01e071c834169
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (390, 844)
+RUN maps seed=20270101 size=(390, 844) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 10
+CASE stage=10 speed=1 deck=["siren", "gold_dragon", "red_dragon", "luna", "cure_master"] seed=20270101 field=(706, 764) rule=temple
+PASS chapter
+RULE LABEL 전체 아군 필살기 버프 효과 2배 measured=[13, 163.0, 174.0]
+PASS full rule label
+SHOT temple frame=198 sim=8.45000000000001 shots=0
+PREVIEW 10초간 모든 동료의 공격 속도가 84% 증가합니다.
+PASS temple live preview with this enhanced Siren
+PASS button skill_siren
+TEMPLE ["축복 · 전체 버프 ×2"] casts=1 factor=2.0
+PASS temple buff cue
+SHOT blessing frame=248 sim=9.10000000000002 shots=0
+PASS button skill_cure_master
+PASS temple duration cue
+SHOT protection frame=441 sim=12.1000000000001 shots=0
+PASS button skill_red_dragon
+PASS no direct damage multiplier cue
+DONE failures=0
+
+=== v6-19-390x844 exit=0  critical=0 warnings=0  sha256=b933799cbb363bd16f98f91163562e215b20e128c91b040c887e5c0e244129be
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (390, 844)
+RUN maps seed=20270101 size=(390, 844) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 19
+CASE stage=19 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(706, 764) rule=ruins
+PASS chapter
+RULE LABEL 각성 중 필살기 · 전원 1.5초 기절 measured=[13, 169.0, 174.0]
+PASS full rule label
+SHOT ruins frame=198 sim=8.45000000000001 shots=0
+PASS warning
+SHOT warning frame=230 sim=9.00000000000001 shots=0
+PASS boss and chapter
+SHOT simultaneous frame=248 sim=9.30000000000002 shots=0
+SHOT impact frame=261 sim=9.50000000000002 shots=0
+PASS unsafe cast
+PASS reservation held
+SHOT reserved frame=289 sim=10.0 shots=0
+PASS single release after sleep
+SHOT released frame=310 sim=10.15 shots=0
+PASS button skill_red_dragon
+PASS manual cast + backlash once
+SHOT backlash frame=340 sim=10.4 shots=0
+DONE failures=0
+
+=== v6-28-390x844 exit=0  critical=0 warnings=0  sha256=e4ab178fd0ef30a8eb99e36455c5561082b47ac8ee75f0b1208c51383025cf7c
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (390, 844)
+RUN maps seed=20270101 size=(390, 844) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 28
+CASE stage=28 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(706, 764) rule=canyon
+PASS chapter
+RULE LABEL 12초마다 중앙 십자 5칸 · 2초 기절 measured=[12, 168.0, 174.0]
+PASS full rule label
+SHOT canyon frame=198 sim=8.45000000000001 shots=0
+PASS warning
+SHOT warning frame=230 sim=9.00000000000001 shots=0
+PASS boss and chapter
+SHOT simultaneous frame=248 sim=9.30000000000002 shots=0
+SHOT impact frame=261 sim=9.50000000000002 shots=0
+PASS five marked cells
+PASS targeted occupants
+DONE failures=0
+
+=== v6-1-1280x800 exit=0  critical=0 warnings=0  sha256=b3b3aa5da1faa5c0428331c69d6c2c7ab221cfdc2224f19cfcb5a8a9fbdb4d75
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (1280, 800)
+RUN maps seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 1
+CASE stage=1 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(785, 851) rule=empire
+PASS summon for detail
+PASS button skill_info
+PASS info only
+SHOT info frame=220 sim=1.95 shots=0
+PASS button cast_now
+PASS detail action casts exactly once
+PASS return to battle
+PASS chapter
+RULE LABEL 매 웨이브 시작 · 별빛 20 회복 measured=[13, 157.0, 255.776000976563]
+PASS full rule label
+SHOT empire frame=440 sim=8.45000000000001 shots=0
+PASS no zero gain
+PASS fractional gain
+SHOT starlight frame=454 sim=8.70000000000001 shots=0
+PASS button skill_red_dragon
+PASS insufficient
+PASS button skill_red_dragon
+PASS hold previews without casting
+PASS button skill_red_dragon
+CAST gauge=38.0 max=128 cost=90 playing=true top=battle paused=false queue=
+PASS stun per combat, allowed=true
+PASS ready to cast again
+PASS button skill_gold_dragon
+CAST top=battle gold=48.0 busy=true stop=0.716 lead=0.68 problem={ "ok": false, "reason": "힘을 모으는 중입니다.", "kind": "charge" }
+PASS one cast with cut-in
+PASS button skill_red_dragon
+PASS no double spending during cut-in
+PASS one cast after cut-in
+PASS button skill_gold_dragon
+PASS no recast during charge
+DONE failures=0
+
+=== v6-10-1280x800 exit=0  critical=0 warnings=0  sha256=8fae83d05efb89d803a9a040b33baec286b0819d1d7ca485e579019b3e6aa4f9
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (1280, 800)
+RUN maps seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 10
+CASE stage=10 speed=1 deck=["siren", "gold_dragon", "red_dragon", "luna", "cure_master"] seed=20270101 field=(785, 851) rule=temple
+PASS chapter
+RULE LABEL 전체 아군 필살기 버프 효과 2배 measured=[13, 163.0, 255.776000976563]
+PASS full rule label
+SHOT temple frame=198 sim=8.45000000000001 shots=0
+PREVIEW 10초간 모든 동료의 공격 속도가 84% 증가합니다.
+PASS temple live preview with this enhanced Siren
+PASS button skill_siren
+TEMPLE ["축복 · 전체 버프 ×2"] casts=1 factor=2.0
+PASS temple buff cue
+SHOT blessing frame=248 sim=9.10000000000002 shots=0
+PASS button skill_cure_master
+PASS temple duration cue
+SHOT protection frame=441 sim=12.1000000000001 shots=0
+PASS button skill_red_dragon
+PASS no direct damage multiplier cue
+DONE failures=0
+
+=== v6-19-1280x800 exit=0  critical=0 warnings=0  sha256=ba509def7217f748583417a1a087d2a97afa60f61ccb18f27727b05973898628
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (1280, 800)
+RUN maps seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 19
+CASE stage=19 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(785, 851) rule=ruins
+PASS chapter
+RULE LABEL 각성 중 필살기 사용 · 아군 전체 1.5초 기절 measured=[13, 222.0, 255.776000976563]
+PASS full rule label
+SHOT ruins frame=198 sim=8.45000000000001 shots=0
+PASS warning
+SHOT warning frame=230 sim=9.00000000000001 shots=0
+PASS boss and chapter
+SHOT simultaneous frame=248 sim=9.30000000000002 shots=0
+SHOT impact frame=261 sim=9.50000000000002 shots=0
+PASS unsafe cast
+PASS reservation held
+SHOT reserved frame=289 sim=10.0 shots=0
+PASS single release after sleep
+SHOT released frame=310 sim=10.15 shots=0
+PASS button skill_red_dragon
+PASS manual cast + backlash once
+SHOT backlash frame=340 sim=10.4 shots=0
+DONE failures=0
+
+=== v6-28-1280x800 exit=0  critical=0 warnings=0  sha256=f07eec2ef84e9c11cb4fc06057519783b000b72d95d0784fff1a700f6c8f53db
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (1280, 800)
+RUN maps seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 28
+CASE stage=28 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(785, 851) rule=canyon
+PASS chapter
+RULE LABEL 12초마다 중앙 십자 5칸 · 2초 기절 measured=[13, 182.0, 255.776000976563]
+PASS full rule label
+SHOT canyon frame=198 sim=8.45000000000001 shots=0
+PASS warning
+SHOT warning frame=230 sim=9.00000000000001 shots=0
+PASS boss and chapter
+SHOT simultaneous frame=248 sim=9.30000000000002 shots=0
+SHOT impact frame=261 sim=9.50000000000002 shots=0
+PASS five marked cells
+PASS targeted occupants
+DONE failures=0
+
+=== v6-1-720x1280 exit=0  critical=0 warnings=0  sha256=3efcc38053a89f506c2ddeb9bee83906355f852700a1ad389689ed13e302ef72
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (720, 1280)
+RUN maps seed=20270101 size=(720, 1280) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 1
+CASE stage=1 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(706, 764) rule=empire
+PASS summon for detail
+PASS button skill_info
+PASS info only
+SHOT info frame=221 sim=1.95 shots=0
+PASS button cast_now
+PASS detail action casts exactly once
+PASS return to battle
+PASS chapter
+RULE LABEL 매 웨이브 시작 · 별빛 20 회복 measured=[13, 157.0, 193.0]
+PASS full rule label
+SHOT empire frame=441 sim=8.45000000000001 shots=0
+PASS no zero gain
+PASS fractional gain
+SHOT starlight frame=455 sim=8.70000000000001 shots=0
+PASS button skill_red_dragon
+PASS insufficient
+PASS button skill_red_dragon
+PASS hold previews without casting
+PASS button skill_red_dragon
+CAST gauge=38.0 max=128 cost=90 playing=true top=battle paused=false queue=
+PASS stun per combat, allowed=true
+PASS ready to cast again
+PASS button skill_gold_dragon
+CAST top=battle gold=48.0 busy=true stop=0.716 lead=0.68 problem={ "ok": false, "reason": "힘을 모으는 중입니다.", "kind": "charge" }
+PASS one cast with cut-in
+PASS button skill_red_dragon
+PASS no double spending during cut-in
+PASS one cast after cut-in
+PASS button skill_gold_dragon
+PASS no recast during charge
+DONE failures=0
+
+=== v6-10-720x1280 exit=0  critical=0 warnings=0  sha256=562d9ecbf6c24eed9865faaa433304bb0bf8f3a53cf03aae32a6d152f89af1e7
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (720, 1280)
+RUN maps seed=20270101 size=(720, 1280) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 10
+CASE stage=10 speed=1 deck=["siren", "gold_dragon", "red_dragon", "luna", "cure_master"] seed=20270101 field=(706, 764) rule=temple
+PASS chapter
+RULE LABEL 전체 아군 필살기 버프 효과 2배 measured=[13, 163.0, 193.0]
+PASS full rule label
+SHOT temple frame=199 sim=8.45000000000001 shots=0
+PREVIEW 10초간 모든 동료의 공격 속도가 84% 증가합니다.
+PASS temple live preview with this enhanced Siren
+PASS button skill_siren
+TEMPLE ["축복 · 전체 버프 ×2"] casts=1 factor=2.0
+PASS temple buff cue
+SHOT blessing frame=249 sim=9.10000000000002 shots=0
+PASS button skill_cure_master
+PASS temple duration cue
+SHOT protection frame=442 sim=12.1000000000001 shots=0
+PASS button skill_red_dragon
+PASS no direct damage multiplier cue
+DONE failures=0
+
+=== v6-19-720x1280 exit=0  critical=0 warnings=0  sha256=dc5d75549fc15cb368a8b55b6cebd2d58972b4c9dd09d886424de3b4e850c906
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (720, 1280)
+RUN maps seed=20270101 size=(720, 1280) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 19
+CASE stage=19 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(706, 764) rule=ruins
+PASS chapter
+RULE LABEL 각성 중 필살기 · 전원 1.5초 기절 measured=[13, 169.0, 193.0]
+PASS full rule label
+SHOT ruins frame=199 sim=8.45000000000001 shots=0
+PASS warning
+SHOT warning frame=231 sim=9.00000000000001 shots=0
+PASS boss and chapter
+SHOT simultaneous frame=249 sim=9.30000000000002 shots=0
+SHOT impact frame=262 sim=9.50000000000002 shots=0
+PASS unsafe cast
+PASS reservation held
+SHOT reserved frame=290 sim=10.0 shots=0
+PASS single release after sleep
+SHOT released frame=311 sim=10.15 shots=0
+PASS button skill_red_dragon
+PASS manual cast + backlash once
+SHOT backlash frame=341 sim=10.4 shots=0
+DONE failures=0
+
+=== v6-28-720x1280 exit=0  critical=0 warnings=0  sha256=29cfca0e8342f6bdcd95ad992f23fc5f414690318b90eec993f8bcce45aee1ac
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (720, 1280)
+RUN maps seed=20270101 size=(720, 1280) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+PASS begin 28
+CASE stage=28 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(706, 764) rule=canyon
+PASS chapter
+RULE LABEL 12초마다 중앙 십자 5칸 · 2초 기절 measured=[13, 182.0, 193.0]
+PASS full rule label
+SHOT canyon frame=199 sim=8.45000000000001 shots=0
+PASS warning
+SHOT warning frame=231 sim=9.00000000000001 shots=0
+PASS boss and chapter
+SHOT simultaneous frame=249 sim=9.30000000000002 shots=0
+SHOT impact frame=262 sim=9.50000000000002 shots=0
+PASS five marked cells
+PASS targeted occupants
+DONE failures=0
+
+=== screen-c-390x844 exit=0  critical=0 warnings=0  sha256=231920ced9ee6cfd89d48281afced57382aec3643282688c8f981584dbcbe253
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+RUN screens seed=20270101 size=(390, 844) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+SHOT collection frame=81 sim=0.0 shots=0
+SHOT hair frame=118 sim=0.0 shots=0
+SHOT growth frame=132 sim=0.0 shots=0
+PASS enhancement
+SHOT bond frame=169 sim=0.0 shots=0
+SHOT album frame=219 sim=0.0 shots=0
+SHOT luna frame=271 sim=0.0 shots=0
+PASS unlocked Luna illustration
+SHOT summon frame=308 sim=0.0 shots=0
+SHOT reveal_red_dragon frame=331 sim=0.0 shots=0
+SHOT reveal_gold_dragon frame=354 sim=0.0 shots=0
+SHOT adventure frame=391 sim=0.0 shots=0
+SHOT formation frame=428 sim=0.0 shots=0
+SHOT guide0 frame=465 sim=0.0 shots=0
+SHOT guide1 frame=502 sim=0.0 shots=0
+SHOT guide2 frame=539 sim=0.0 shots=0
+SHOT guide3 frame=576 sim=0.0 shots=0
+PASS draft
+SHOT draft_gold_dragon frame=626 sim=0.0 shots=0
+PASS aspect and bounds gold_dragon
+PASS aspect and bounds doom
+PASS shared scale and feet ["gold_dragon", "doom"]
+SHOT draft_joker frame=676 sim=0.0 shots=0
+PASS aspect and bounds joker
+PASS aspect and bounds guardian
+PASS shared scale and feet ["joker", "guardian"]
+SHOT draft_silver_rabbit frame=726 sim=0.0 shots=0
+PASS aspect and bounds silver_rabbit
+PASS aspect and bounds luna
+PASS shared scale and feet ["silver_rabbit", "luna"]
+DONE failures=0
+
+=== screen-c-1280x800 exit=0  critical=0 warnings=0  sha256=1a4bdd148fc2d88e42a413f39c238cbae86de8053bb273bcbab136741e1fc1ab
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+RUN screens seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+SHOT collection frame=81 sim=0.0 shots=0
+SHOT hair frame=118 sim=0.0 shots=0
+SHOT growth frame=132 sim=0.0 shots=0
+PASS enhancement
+SHOT bond frame=169 sim=0.0 shots=0
+SHOT album frame=219 sim=0.0 shots=0
+SHOT luna frame=271 sim=0.0 shots=0
+PASS unlocked Luna illustration
+SHOT summon frame=308 sim=0.0 shots=0
+SHOT reveal_red_dragon frame=331 sim=0.0 shots=0
+SHOT reveal_gold_dragon frame=354 sim=0.0 shots=0
+SHOT adventure frame=391 sim=0.0 shots=0
+SHOT formation frame=428 sim=0.0 shots=0
+SHOT guide0 frame=465 sim=0.0 shots=0
+SHOT guide1 frame=502 sim=0.0 shots=0
+SHOT guide2 frame=539 sim=0.0 shots=0
+SHOT guide3 frame=576 sim=0.0 shots=0
+PASS draft
+SHOT draft_gold_dragon frame=626 sim=0.0 shots=0
+PASS aspect and bounds gold_dragon
+PASS aspect and bounds doom
+PASS shared scale and feet ["gold_dragon", "doom"]
+SHOT draft_joker frame=676 sim=0.0 shots=0
+PASS aspect and bounds joker
+PASS aspect and bounds guardian
+PASS shared scale and feet ["joker", "guardian"]
+SHOT draft_silver_rabbit frame=726 sim=0.0 shots=0
+PASS aspect and bounds silver_rabbit
+PASS aspect and bounds luna
+PASS shared scale and feet ["silver_rabbit", "luna"]
+DONE failures=0
+
+=== exact-screens exit=0  critical=0 warnings=0  sha256=5cd100be0ac6d8555bf363001973f188d2f466f0ce509ad8f48e889757f53d02
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (720, 1280)
+RUN screens seed=20270101 size=(720, 1280) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/mix/
+PASS memory profile
+SHOT collection frame=82 sim=0.0 shots=0
+SHOT hair frame=119 sim=0.0 shots=0
+SHOT growth frame=133 sim=0.0 shots=0
+PASS enhancement
+SHOT bond frame=170 sim=0.0 shots=0
+SHOT album frame=220 sim=0.0 shots=0
+SHOT luna frame=272 sim=0.0 shots=0
+PASS unlocked Luna illustration
+SHOT summon frame=309 sim=0.0 shots=0
+SHOT reveal_red_dragon frame=332 sim=0.0 shots=0
+SHOT reveal_gold_dragon frame=355 sim=0.0 shots=0
+SHOT adventure frame=392 sim=0.0 shots=0
+SHOT formation frame=429 sim=0.0 shots=0
+SHOT guide0 frame=466 sim=0.0 shots=0
+SHOT guide1 frame=503 sim=0.0 shots=0
+SHOT guide2 frame=540 sim=0.0 shots=0
+SHOT guide3 frame=577 sim=0.0 shots=0
+PASS draft
+SHOT draft_gold_dragon frame=627 sim=0.0 shots=0
+PASS aspect and bounds gold_dragon
+PASS aspect and bounds doom
+PASS shared scale and feet ["gold_dragon", "doom"]
+SHOT draft_joker frame=677 sim=0.0 shots=0
+PASS aspect and bounds joker
+PASS aspect and bounds guardian
+PASS shared scale and feet ["joker", "guardian"]
+SHOT draft_silver_rabbit frame=727 sim=0.0 shots=0
+PASS aspect and bounds silver_rabbit
+PASS aspect and bounds luna
+PASS shared scale and feet ["silver_rabbit", "luna"]
+DONE failures=0
+
+=== boss2-base exit=0  critical=0 warnings=0  sha256=94679ea4af9270cd6e058e438de8eed11b55cee11521da400d22e77c9f177aea
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+RUN gallery seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/base/
+PASS memory profile
+PASS boss compositions
+SHOT boss frame=48 sim=0.0 shots=0
+DONE failures=0
+
+=== boss2-current exit=0  critical=0 warnings=0  sha256=0d72d18b91318bd76a74f2b8a10b62c671030abd66988e668d58d4962a897150
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+RUN gallery seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/current/
+PASS memory profile
+PASS boss compositions
+SHOT boss frame=48 sim=0.0 shots=0
+DONE failures=0
+
+=== compare2-gpt exit=0  critical=0 warnings=0  sha256=09d4ea52de6e54314764395767d1f565ecd0bca3e5104ed54026556b09e321fb
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+RUN compare seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/gpt/
+PASS memory profile
+PASS begin 12
+CASE stage=12 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(766, 830) rule=
+PASS attack gold_dragon
+PASS attack guardian
+PASS cast red_dragon
+PASS cast gold_dragon
+PASS cast luna
+PASS cast zeke
+DONE failures=0
+
+=== compare2-base exit=0  critical=0 warnings=0  sha256=ff41f5cf73d3a401688af07fabaf9f81946daf14f05d17b3dfe51916c77115fb
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+RUN compare seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/base/
+PASS memory profile
+PASS begin 12
+CASE stage=12 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(785, 851) rule=
+PASS attack gold_dragon
+PASS attack guardian
+PASS cast red_dragon
+PASS cast gold_dragon
+PASS cast luna
+PASS cast zeke
+DONE failures=0
+
+=== compare5-new exit=0  critical=0 warnings=0  sha256=7b73958ea5a58fd2c35abbb3e59f92da3b6864c4fabcd317cfb0df743113b6b8
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (1280, 800)
+RUN compare seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/current/
+PASS memory profile
+PASS begin 12
+CASE stage=12 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(785, 851) rule=
+PASS attack gold_dragon
+SHOT gold_dragon_attack_001 frame=187 sim=8.25 shots=1
+SHOT gold_dragon_attack_003 frame=189 sim=8.3 shots=1
+SHOT gold_dragon_attack_005 frame=191 sim=8.35000000000001 shots=1
+SHOT gold_dragon_attack_007 frame=193 sim=8.35000000000001 shots=1
+SHOT gold_dragon_attack_009 frame=195 sim=8.40000000000001 shots=0
+SHOT gold_dragon_attack_012 frame=198 sim=8.45000000000001 shots=0
+SHOT gold_dragon_attack_017 frame=203 sim=8.55000000000001 shots=0
+SHOT gold_dragon_attack_023 frame=209 sim=8.65000000000001 shots=0
+PASS attack guardian
+SHOT guardian_attack_001 frame=281 sim=8.25 shots=1
+SHOT guardian_attack_003 frame=283 sim=8.3 shots=1
+SHOT guardian_attack_005 frame=285 sim=8.35000000000001 shots=1
+SHOT guardian_attack_007 frame=287 sim=8.35000000000001 shots=1
+SHOT guardian_attack_009 frame=289 sim=8.40000000000001 shots=0
+SHOT guardian_attack_012 frame=292 sim=8.45000000000001 shots=0
+SHOT guardian_attack_017 frame=297 sim=8.55000000000001 shots=0
+SHOT guardian_attack_023 frame=303 sim=8.65000000000001 shots=0
+PASS cast red_dragon
+SHOT red_dragon_cast_005 frame=381 sim=8.3 shots=0
+SHOT red_dragon_cast_013 frame=389 sim=8.35000000000001 shots=0
+SHOT red_dragon_cast_019 frame=395 sim=8.40000000000001 shots=0
+SHOT red_dragon_cast_024 frame=400 sim=8.50000000000001 shots=0
+SHOT red_dragon_cast_031 frame=407 sim=8.55000000000001 shots=0
+SHOT red_dragon_cast_043 frame=419 sim=8.75000000000001 shots=0
+SHOT red_dragon_cast_058 frame=434 sim=9.00000000000001 shots=0
+SHOT red_dragon_cast_076 frame=452 sim=9.30000000000002 shots=0
+PASS cast gold_dragon
+SHOT gold_dragon_cast_012 frame=602 sim=8.35000000000001 shots=0
+SHOT gold_dragon_cast_029 frame=619 sim=8.60000000000001 shots=0
+SHOT gold_dragon_cast_059 frame=649 sim=9.10000000000002 shots=0
+SHOT gold_dragon_cast_272 frame=862 sim=12.6500000000001 shots=0
+SHOT gold_dragon_cast_287 frame=877 sim=12.9000000000001 shots=0
+SHOT gold_dragon_cast_293 frame=883 sim=13.0000000000001 shots=0
+SHOT gold_dragon_cast_298 frame=888 sim=13.0500000000001 shots=0
+SHOT gold_dragon_cast_302 frame=892 sim=13.1500000000001 shots=0
+SHOT gold_dragon_cast_307 frame=897 sim=13.2000000000001 shots=0
+SHOT gold_dragon_cast_313 frame=903 sim=13.3000000000001 shots=0
+SHOT gold_dragon_cast_319 frame=909 sim=13.4000000000001 shots=0
+SHOT gold_dragon_cast_327 frame=917 sim=13.5500000000001 shots=0
+SHOT gold_dragon_cast_334 frame=924 sim=13.6500000000001 shots=0
+SHOT gold_dragon_cast_342 frame=932 sim=13.8000000000001 shots=0
+SHOT gold_dragon_cast_357 frame=947 sim=13.9500000000001 shots=0
+SHOT gold_dragon_cast_373 frame=963 sim=14.2000000000001 shots=0
+SHOT gold_dragon_cast_389 frame=979 sim=14.5000000000001 shots=0
+PASS cast luna
+SHOT luna_cast_005 frame=1122 sim=8.3 shots=0
+SHOT luna_cast_013 frame=1130 sim=8.35000000000001 shots=0
+SHOT luna_cast_019 frame=1136 sim=8.40000000000001 shots=0
+SHOT luna_cast_024 frame=1141 sim=8.50000000000001 shots=0
+SHOT luna_cast_031 frame=1148 sim=8.55000000000001 shots=0
+SHOT luna_cast_043 frame=1160 sim=8.75000000000001 shots=0
+SHOT luna_cast_058 frame=1175 sim=9.00000000000001 shots=0
+SHOT luna_cast_076 frame=1193 sim=9.30000000000002 shots=0
+PASS cast zeke
+SHOT zeke_cast_005 frame=1336 sim=8.3 shots=0
+SHOT zeke_cast_013 frame=1344 sim=8.35000000000001 shots=0
+SHOT zeke_cast_019 frame=1350 sim=8.40000000000001 shots=0
+SHOT zeke_cast_024 frame=1355 sim=8.50000000000001 shots=0
+SHOT zeke_cast_031 frame=1362 sim=8.60000000000001 shots=0
+SHOT zeke_cast_043 frame=1374 sim=8.75000000000001 shots=0
+SHOT zeke_cast_058 frame=1389 sim=9.00000000000001 shots=0
+SHOT zeke_cast_076 frame=1407 sim=9.30000000000002 shots=0
+SHOT dense_014 frame=1542 sim=8.25 shots=6
+SHOT dense_040 frame=1568 sim=8.70000000000001 shots=7
+SHOT dense_108 frame=1636 sim=9.80000000000003 shots=4
+DONE failures=0
+
+=== bench-b-base exit=0  critical=0 warnings=0  sha256=66ba36a56c273e85fcf0e96ea0312ab24b8f727b10dbc233153c39111d6bfee2
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+RUN bench seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/base/
+PASS memory profile
+TIME grow n=40 p50_us=9212 p95_us=11503 p99_us=13781
+STATS water n=360 p95_us=20520 p99_us=22937 max_us=59177 >33ms=1 static=219378551
+PASS 40 pours at 9-frame intervals
+PASS begin 12
+STATS cold n=120 p95_us=8405 p99_us=88485 max_us=1525848 >33ms=2 static=238667597
+STATS warm n=240 p95_us=11306 p99_us=12800 max_us=16267 >33ms=0 static=238985727
+CASE stage=12 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(785, 851) rule=
+CASE dense start=8.0 end=23.0000000000002 foes=52 allies=25
+PASS live simulation dense
+STATS dense n=900 p95_us=27865 p99_us=55101 max_us=83786 >33ms=20 static=241544663
+CASE sustain start=23.0000000000002 end=82.9999999999974 foes=52 allies=25
+PASS live simulation sustain
+STATS sustain n=3600 p95_us=28523 p99_us=65841 max_us=107793 >33ms=91 static=242444751
+DONE failures=0
+
+=== bench-b-new exit=0  critical=0 warnings=0  sha256=00290cfc1b074430335db08d1494dbf53815660010dd221d4637660c682d93d6
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+RUN bench seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/current/
+PASS memory profile
+TIME grow n=40 p50_us=4408 p95_us=6607 p99_us=9036
+STATS water n=360 p95_us=13772 p99_us=18560 max_us=33703 >33ms=1 static=223159641
+PASS 40 pours at 9-frame intervals
+PASS begin 12
+STATS cold n=120 p95_us=9456 p99_us=18367 max_us=1060587 >33ms=1 static=238541925
+STATS warm n=240 p95_us=8781 p99_us=12102 max_us=13605 >33ms=0 static=238904991
+CASE stage=12 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(785, 851) rule=
+CASE dense start=8.0 end=23.0000000000002 foes=52 allies=25
+PASS live simulation dense
+STATS dense n=900 p95_us=25505 p99_us=57061 max_us=69268 >33ms=18 static=241664477
+CASE sustain start=23.0000000000002 end=82.9999999999974 foes=52 allies=25
+PASS live simulation sustain
+STATS sustain n=3600 p95_us=28823 p99_us=63292 max_us=89604 >33ms=93 static=242571181
+DONE failures=0
+
+=== bench-c-new exit=0  critical=0 warnings=0  sha256=b8350cce3658ed36ca26f7cfcabd89545eee606a07d928101dfe03c891a555eb
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (1280, 800)
+RUN bench seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/current/
+PASS memory profile
+TIME grow n=40 p50_us=4079 p95_us=6851 p99_us=7537
+STATS water n=360 p95_us=12209 p99_us=15907 max_us=18522 >33ms=0 static=246013074
+PASS 40 pours at 9-frame intervals
+PASS begin 12
+STATS cold n=120 p95_us=10223 p99_us=11646 max_us=646431 >33ms=1 static=246970678
+STATS warm n=240 p95_us=10301 p99_us=12758 max_us=13986 >33ms=0 static=247043520
+CASE stage=12 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(785, 851) rule=
+CASE dense start=8.0 end=23.0000000000002 foes=52 allies=25
+PASS live simulation dense
+STATS dense n=900 p95_us=25685 p99_us=56539 max_us=75819 >33ms=18 static=249797766
+CASE sustain start=23.0000000000002 end=82.9999999999974 foes=52 allies=25
+PASS live simulation sustain
+STATS sustain n=3600 p95_us=27851 p99_us=54100 max_us=83968 >33ms=89 static=250748622
+DONE failures=0
+
+=== bench-c-base exit=0  critical=0 warnings=0  sha256=f93d069a47ff8a3266d11b8b1005106e2301bf055a3a45b6ac1ceae22b5c8b13
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+PASS requested viewport (1280, 800)
+RUN bench seed=20270101 size=(1280, 800) store=%USERPROFILE%/AppData/Roaming/StarGardenQA0101/base/
+PASS memory profile
+TIME grow n=40 p50_us=8195 p95_us=11809 p99_us=12590
+STATS water n=360 p95_us=19060 p99_us=22684 max_us=27126 >33ms=0 static=239280447
+PASS 40 pours at 9-frame intervals
+PASS begin 12
+STATS cold n=120 p95_us=10285 p99_us=81056 max_us=636280 >33ms=2 static=246996337
+STATS warm n=240 p95_us=9991 p99_us=12444 max_us=13259 >33ms=0 static=247069099
+CASE stage=12 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(785, 851) rule=
+CASE dense start=8.0 end=23.0000000000002 foes=52 allies=25
+PASS live simulation dense
+STATS dense n=900 p95_us=25683 p99_us=53274 max_us=76190 >33ms=19 static=249604935
+CASE sustain start=23.0000000000002 end=82.9999999999974 foes=52 allies=25
+PASS live simulation sustain
+STATS sustain n=3600 p95_us=25935 p99_us=56319 max_us=86387 >33ms=67 static=250526491
+DONE failures=0
+
+=== drift-difference.log
+InputObject                                SideIndicator
+-----------                                -------------
+REVIEW + res://art/ui/rule-canyon.svg      =>
+REVIEW + res://art/ui/rule-empire.svg      =>
+REVIEW + res://art/ui/rule-ruins.svg       =>
+REVIEW + res://art/ui/rule-temple.svg      =>
+REVIEW ~ companions                        =>
+REVIEW ~ drape                             =>
+REVIEW ~ lids                              =>
+REVIEW ~ regions                           =>
+REVIEW ~ res://art/cast/cinderella.png     =>
+REVIEW ~ res://art/catalog/figures.png     =>
+REVIEW ~ res://art/wardrobe/cinderella.png =>
+CHANGES 243                                =>
+CHANGES 232                                <=
+
+=== luna-hashes-final.log
+Hash                                                             Path
+----                                                             ----
+CF0D62A41605257DF7DA688E30B23F9BF03D2D450172981546DC1959A1D4346E %USERPROFILE%\sgv0101-qa\luna-baseline.png
+CF0D62A41605257DF7DA688E30B23F9BF03D2D450172981546DC1959A1D4346E %USERPROFILE%\sgv0101-qa\luna-current.png
+CF0D62A41605257DF7DA688E30B23F9BF03D2D450172981546DC1959A1D4346E %USERPROFILE%\sgv0101-qa\luna-export.png
+CF0D62A41605257DF7DA688E30B23F9BF03D2D450172981546DC1959A1D4346E %USERPROFILE%\sgv0101-qa\luna-final.png
+DFE653B5856A68F9166C12D2355694BF8AEA82F0234228B1B383062DF0AF8E9B %USERPROFILE%\sgv0101-qa\luna-oldpack.png
+3E7B7DE3C65978C2C17106CBFABB12E1742157DE8A5939F545F5DDB5AC0624D9 %USERPROFILE%\sgv0101-qa\luna-pack-source.png
+
+=== saves-result.log
+SAVES before=4 after=4 diff=0
+
+=== Windows-final isolated QA outputs
+StarGarden.exe bytes=104577024 sha256=c0b5f90bc602a594a8dcb5e24bcf6ae45c2782cd03e0c16dc7ec50bac476373e
+StarGarden.pck bytes=275967312 sha256=fe46bf829f9b112d4f96a67c91f5e117f17aefd7ca69bb7d2f72eafa0c15575f
+
+=== visual_probe  calls=29 assertions=587 captures=306
+last-inputs-390x844  assertions=76  image_sizes_checked=4
+last-inputs-320x568  assertions=76  image_sizes_checked=4
+v5-inputs-1280x800  assertions=76  image_sizes_checked=4
+v5-inputs-720x1280  assertions=76  image_sizes_checked=4
+v5-chains-390x844  assertions=12  image_sizes_checked=3
+v6-1-390x844  assertions=27  image_sizes_checked=3
+v6-10-390x844  assertions=12  image_sizes_checked=3
+v6-19-390x844  assertions=12  image_sizes_checked=7
+v6-28-390x844  assertions=9  image_sizes_checked=4
+v6-1-1280x800  assertions=27  image_sizes_checked=3
+v6-10-1280x800  assertions=12  image_sizes_checked=3
+v6-19-1280x800  assertions=12  image_sizes_checked=7
+v6-28-1280x800  assertions=9  image_sizes_checked=4
+v6-1-720x1280  assertions=27  image_sizes_checked=3
+v6-10-720x1280  assertions=12  image_sizes_checked=3
+v6-19-720x1280  assertions=12  image_sizes_checked=7
+v6-28-720x1280  assertions=9  image_sizes_checked=4
+screen-c-390x844  assertions=13  image_sizes_checked=18
+screen-c-1280x800  assertions=13  image_sizes_checked=18
+exact-screens  assertions=14  image_sizes_checked=18
+boss2-base  assertions=2  image_sizes_checked=1
+boss2-current  assertions=2  image_sizes_checked=1
+compare2-gpt  assertions=8  image_sizes_checked=60
+compare2-base  assertions=8  image_sizes_checked=60
+compare5-new  assertions=9  image_sizes_checked=60
+bench-b-base  assertions=5  image_sizes_checked=0
+bench-b-new  assertions=5  image_sizes_checked=0
+bench-c-new  assertions=6  image_sizes_checked=0
+bench-c-base  assertions=6  image_sizes_checked=0

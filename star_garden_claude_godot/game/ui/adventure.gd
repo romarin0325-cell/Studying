@@ -226,7 +226,7 @@ func trail_strip(rect):
 	var strip=click(self,rect,"trail_rule",show_sheet.bind("trail",{"cycle":cycle}),"light",{"lean":10.,"corner":4.})
 	var h=rect.size.y
 	var tile=plate(strip,Rect2(0,0,h*1.35,h),"tag",{"fill":Color(r.color),"corner":4.,"lean":10.,"drop":Color.TRANSPARENT})
-	icon(tile,"rule-"+id,h*.66,h*.5,h*.62,INK if id in ["shower","mist"] else Color.WHITE)
+	icon(tile,"rule-"+id,h*.66,h*.5,h*.62,INK if id in ["shower","mist","temple","ruins","canyon"] else Color.WHITE)
 	var x=h*1.35+11.
 	var nw=A.measure(r.name,16,840)+3.
 	txt(strip,r.name,Rect2(x,0,nw,h),16,WHITE,840,LEFT)

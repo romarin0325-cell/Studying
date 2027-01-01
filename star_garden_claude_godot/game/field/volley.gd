@@ -1,6 +1,6 @@
 extends "res://field/brush.gd"
 ## Normal attacks and serialized, travelling finishers share one draw list.
-## Only the main attack silhouette is affected by the quality budget.
+const CARDINAL=[Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT,Vector2.UP]
 func _draw():
 	if not field:return
 	var s=field.s
@@ -11,22 +11,26 @@ func _draw():
 		var glow=cue[2]
 		mist(cue[0],24.+glow*19.,cue[1],glow*.53)
 		spark(cue[0],7.*glow,PEARL,.75*glow,.29*glow,1.36)
-	alpha_gain=clampf(1.07-count*.019,.48,1.)
+	var density=clampf(1.08-count*.018-fx.traces.size()*.004,.48,1.)
+	alpha_gain=density
 	for shot in s.shots:
 		var k=field.actors.shot_phase(shot,field.alpha)
 		var hero=shot.hero
 		var h=B.H[hero]
+		var col=atlas.color[hero]
+		var gain=1.+.075*(shot.rank-1)
+		if h.shape in ["pulse","cross"]:
+			spread(hero,D.unit_point(shot.origin),col,gain,k,0.)
+			continue
 		var v=atlas.specs[hero]
 		var p=D.unit_point(shot.from)-Vector2(0,20)
-		if h.shape not in ["pulse","cross"]:p=field.actors.launch_point(shot,p)
+		p=field.actors.launch_point(shot,p)
 		var target=D.lane_point(shot.to)-Vector2(0,21)
 		var enemy=field.actors.enemies.get(shot.target)
 		if enemy:target=enemy.mid
 		var angle=p.angle_to_point(target)
-		var col=atlas.color[hero]
 		var distance=p.distance_to(target)
 		var span=clampf(distance,68.,h.range)
-		var gain=1.+.075*(shot.rank-1)
 		var q=clampf(k*1.08,0.,1.)
 		var power=clampf(1.6-k,.35,1.)
 		var size=49.*gain
@@ -35,19 +39,6 @@ func _draw():
 		var aim=axis(angle)
 		var side=aim.orthogonal()
 		var to=p.lerp(target,k)
-		if h.shape=="pulse":
-			ground_attack(shot,p,target,hero,col,angle,gain,q)
-			continue
-		if h.shape=="cross":
-			for i in 4:
-				var d=axis(PI*i/2)
-				var end=p+d*minf(h.range,680.)*rise(k,0.,.9)
-				ray(p,end,col,22.*gain*bell(k),power*.59)
-				var n=p+d*h.range*k
-				glyph("star",n,26.*gain,col,angle,power)
-			part("ancient-cross",0,p,222.*q,power,.0,col.lightened(.16))
-			if hero=="gold_dragon":part("gold-breath",0,p,130.*q,power,q*TAU)
-			continue
 		if travel=="bolt":
 			var end=p.lerp(target,rise(q,0.,.84))
 			bolt(p,end,shot.uid,clock,col,3.2*gain,power)
@@ -97,7 +88,7 @@ func _draw():
 			for j in (1 if low else 3):
 				var u=k-(13.+j*14.)/maxf(distance,1.)
 				if u<=0.:break
-				var b=p.lerp(target,u)+arc*sin(u*PI)+side*sin(k*15.+j*1.4)*7.
+				var b=p.lerp(target,u)+arc*sin(u*PI)+side*sin(u*8.+j*.92)*3.6
 				spark(b,4.5+j,col,power*.7)
 		elif travel in ["royal_blade","daggers","falling_star","halo","mirror_shard"]:
 			comet(p,target,arc,k,distance,93. if travel=="falling_star" else 70.,8.*gain,col,power)
@@ -114,8 +105,8 @@ func _draw():
 			glyph("crescent",to,size*1.18,col,angle,power)
 		var width=size*(1.42 if travel in ["daggers","ice_lance","royal_blade","dragon"] else .96)
 		stamp(tex,to,Vector2(width,size),angle+v.rot,power)
-	alpha_gain=1.
 	for e in fx.traces:trace(e)
+	alpha_gain=1.
 	for f in s.finishers:
 		var k=ramp(f.total-f.life,0,f.total)
 		var target=field.actors.enemies.get(f.target)
@@ -140,19 +131,46 @@ func _draw():
 	for v in s.volleys:
 		if v.kind=="gold_breath":breath(v)
 
-func ground_attack(shot,p,dest,hero,c,angle,gain,q):
-	var powr=bell(q,.0,1.12)
-	var r=B.H[hero].radius*(.1+.9*q)
-	if hero=="zeke":
-		# 기본 공격은 필살기보다 조용해야 한다. 칼자국 하나와 옅은 범위 고리만 남긴다.
-		part("zeke-spin",mini(2,int(q*3)),p,r*1.30,powr*.62,angle+q*2.)
-		ring(p,r,c,powr*.75,3.4*gain,.88)
-	else:
-		ring(p,r,c,powr,5.*gain,.88)
-		if hero=="behemoth":
-			part("effects-behemoth",2,p,r*1.66,powr*.83,q*.6)
-		else:
-			for j in 5:glyph("shard",p+axis(j*TAU/5.)*r,29.*gain,c,j*TAU/5.,powr)
+# The live simulation supplies the leading edge. At impact, the same geometry
+# continues as a fading wake. No new positions, hits or timers enter battle.
+func spread(id,p,c,gain,q,wake):
+	var fade=1.-smoothstep(0.,1.,wake)
+	var amount=smoothstep(0.,.42,q)*fade*lerpf(.25,1.,alpha_gain)
+	if amount*alpha_gain<=.004:return
+	var travel=1. if q>=1. else 1.-pow(1.-q,1.42)
+	if B.H[id].shape=="pulse":
+		var radius=B.H[id].radius
+		# The blade is the focus of Zeke's spin. Let the outline recede behind it.
+		if id=="zeke":amount*=.86-.37*minf(1.,wake*2.)
+		var progress=rise(wake,0.,1.)
+		var r=radius*(.09+.91*travel+.065*progress)
+		var inner=radius*(.06+.52*travel+.37*progress)
+		# Both rims and the gradient share one quad. A stack of pulses no longer
+		# composites three separate glows over every face in the formation.
+		form(RIPPLE,p,r*2.24,c,amount,clampf(3.8*gain/r,.006,.31),inner/r)
+		if id=="guardian":
+			var n=3 if low else 6
+			var tint=c.lightened(.51)
+			var orbit=lerpf(inner,r,.64)
+			for j in n:
+				var a=j*TAU/n+.28*(q+wake)
+				spark(p+axis(a)*orbit,7.*gain,tint,.7*amount,a,1.26)
+		elif id=="zeke":
+			part("zeke-spin",mini(2,int(q*3)),p,r*1.30,amount*.62,(q+wake)*2.)
+		elif id=="behemoth":part("effects-behemoth",2,p,r*1.66,amount*.70,(q+wake)*.6)
+		return
+	var reach=B.H[id].range
+	var edge=Vector4(680.-p.x,722.-p.y,p.x-40.,p.y-126.)
+	var width=(9.+6.*bell(q))*gain
+	var rear=smoothstep(0.,.94,wake)*.87
+	for i in 4:
+		var finish=p+CARDINAL[i]*minf(reach,edge[i])*travel
+		var start=p.lerp(finish,rear)
+		ray(start,finish,c,width,.50*amount)
+		stroke(start,finish,PEARL,3.2*gain,.62*amount)
+		glyph("star",finish,24.*gain,c,(q+wake)*.42,.91*amount)
+	part("ancient-cross",0,p,178.*travel,amount*.68,0.,c.lightened(.16))
+	if id=="gold_dragon":part("gold-breath",0,p,126.*travel,amount*.69,(q+wake)*.73)
 
 func trace(e):
 	var k=clampf((clock-e.birth)/e.life,0.,1.)
@@ -160,6 +178,8 @@ func trace(e):
 	var pos=e.pos
 	var hue=e.color
 	match e.kind:
+		"wake":
+			spread(e.id,e.origin,hue,e.gain,1.,k)
 		"chain":
 			if e.id=="lightning_sage":bolt(e.origin,pos,e.seed,clock,hue,5.,alpha)
 			else:ray(e.origin,pos,hue,5.,alpha)
@@ -177,18 +197,18 @@ func trace(e):
 			elif hit=="cinderella":
 				part("ur-kit",11,pos,e.size,alpha,angle,hue)
 			elif hit in ["guardian","behemoth","zeke"]:
-				ring(pos,e.size*k,hue,alpha,5.*(1.-k),.49)
+				ring(pos,e.size*(.17+.43*rise(k,0.,1.)),hue,alpha*.64,3.*(1.-k),.62)
 			elif hit in ["time_ruler","time_magician"]:glyph("gear",pos,e.size,hue,k*PI,alpha)
 			elif hit=="galaxy_whale":part("orbit-sea",0,pos,e.size,alpha,angle+k)
 			elif hit=="venom":glyph("lily",pos,e.size,hue,angle,alpha)
-			elif hit=="gold_dragon":part("gold-breath",5,pos,e.size,alpha,angle)
+			elif hit=="gold_dragon":part("gold-breath",5,pos,e.size*.83,alpha*.68,angle)
 			elif hit=="frost_witch":glyph("spikes",pos,e.size,FROST,0.,alpha)
-			stamp(atlas.contact(hit,e.form),pos,e.size*(.45+.8*rise(k,0.,.69)),angle,alpha*.93)
+			stamp(atlas.contact(hit,e.form),pos,e.size*(.45+.8*rise(k,0.,.69)),angle,alpha*(.54 if hit in ["guardian","gold_dragon"] else .84))
 			spray(pos,e.seed,k,5 if e.size>90 else 3,e.size*.67,hue,2.,14.,angle,4.)
 		"fire":
 			var dir=axis(e.angle)
 			ray(pos,pos+dir*23.*k,hue,4.,alpha)
-			spark(pos,13.*(1.+k),hue,alpha,e.angle,1.6)
+			spark(pos,10.*(1.+k),hue,alpha*.78,e.angle,1.35)
 		"lock":
 			ring(pos,32.-17.*rise(k,0.,1.),hue,alpha,2.)
 			glyph("ring",pos,86.,hue,k*TAU,alpha)

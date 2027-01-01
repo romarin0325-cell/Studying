@@ -367,7 +367,9 @@ func cut_busy():
 	return false
 
 func cast_waiting():
-	if next_cast=="" or cut_busy():return
+	if next_cast=="" or cut_busy() or not playing():return
+	# 예약만 안전한 순간까지 보류한다. 직접 누른 입력은 아래의 기존 시전 경로를 쓴다.
+	if b.has_method("rule_cast_warning") and b.rule_cast_warning(next_cast):return
 	var id=next_cast
 	reserve_cast("")
 	cast_now(id)
@@ -384,6 +386,8 @@ func cast_now(id):
 	if cut_busy():
 		reserve_cast(id if next_cast!=id else "")
 		return
+	# 위험 시간에 플레이어가 직접 시전하면 대기 중이던 주문을 다시 시전하지 않는다.
+	if next_cast==id:reserve_cast("")
 	manual=id
 	var success=app.command(b.cast(id))
 	manual=""

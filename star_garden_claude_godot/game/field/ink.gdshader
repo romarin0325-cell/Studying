@@ -157,6 +157,21 @@ vec4 shape(float id, vec2 uv, float a, float b, vec3 h) {
 		// 10 번지는 빛
 		float f = pow(max(1. - r, 0.), 1.9);
 		return vec4(mix(vivid(h), vec3(1.), f * f * .55) * f, f * mix(.12, .74, cover));
+	} else if (id > 21.5) {
+		// 22 동료의 파문. a 외곽선 굵기, b 뒤따르는 고리의 반지름 비율.
+		// 겹치는 지점에서는 밝은 쪽을 택해 밀집 전투에서 빛이 누적되지 않게 한다.
+		float d = .89286 - r;
+		float echo = abs(r - b * .89286);
+		float w = max(a * .71, aa * .86);
+		float front = 1. - smoothstep(max(0., w - aa), w + aa * .36, abs(d));
+		float back = 1. - smoothstep(max(0., w * .66 - aa), w * .66 + aa * .45, echo);
+		float edge = max(front, back * .64);
+		float grain_ = textureLod(grain, p * 1.5 + vec2(b, .31), 1.).r;
+		float band = exp(-abs(d) / max(.01, a * (2.9 + grain_ * 3.6)));
+		band *= smoothstep(-aa, aa, d);
+		m = max(.84 * edge, band * (.21 + .21 * grain_));
+		t = mix(.49 + band * .16, .96, max(front, back * .86));
+		glow = max(exp(-abs(d) * 22.), exp(-echo * 29.) * .48) * .42 * (1. - edge) * (1. - smoothstep(.92, 1., r));
 	} else if (id > 20.5) {
 		// 21 작은 불꽃. a 사그라짐, b 씨앗. 키가 다른 혀 셋이 따로 흔들리고 안쪽으로 갈수록 노랗다.
 		// 작은 크기에서 11번처럼 결을 섞으면 부스러기로, 혀 하나만 그리면 촛불로 보인다.

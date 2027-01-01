@@ -41,10 +41,11 @@ func _draw():
 	A.slab(self,Rect2(a-Vector2(35,35),span+Vector2(70,70)),Color("dfe8f5") if day else Color("3a4886"),27.)
 	A.slab(self,Rect2(a+Vector2(28,28),span-Vector2(56,56)),hem,22.)
 	A.slab(self,Rect2(a+Vector2(36,36),span-Vector2(72,72)),Color("a9dcc9") if day else Color("2c3f7c"),16.)
-	for i in 20:
+	for i in B.CELLS:
 		draw_colored_polygon(D.masks[i],Color("c5e6f6") if day else Color("4b62b4"))
 		draw_polyline(D.outline(D.masks[i]),Color(1,1,1,.95 if day else .30),4.,true)
 	match rule:
+		"empire","temple","canyon","ruins":regional()
 		"shower":shower()
 		"moonlit":moonlit()
 		"mist":mist()
@@ -135,3 +136,24 @@ func march():
 	for i in 3:
 		var p=at(620.+lead-372.-i*62.)
 		draw_circle(p,8.,Color(NAVY if day else Color.WHITE,.28),true,-1.,true)
+
+func regional():
+	var info=B.trail_rules[rule]
+	var glow=Color(info.color)
+	for i in [0,4,20,24]:ally(i,24.)
+	if rule=="canyon":
+		for i in info.cells:
+			draw_colored_polygon(D.masks[i],Color("ffd15c"))
+			draw_texture_rect(A.icon("rule-canyon"),A.center(D.cell(i),55.),false,NAVY)
+		return
+	var at_=D.cell(12)
+	var k=.6 if still else fposmod(time*.42,1.)
+	if rule=="ruins":
+		draw_circle(at_,93.,Color("b92e54"))
+		draw_texture_rect(A.icon("rule-ruins"),A.center(at_,130.),false,Color.WHITE)
+		note(Vector2(360,615),"기절 %s초"%str(info.stun),Color("b92e54"),Color.WHITE,45)
+	else:
+		draw_arc(at_,92.+80.*k,0,TAU,44,Color(glow,1.-k),12.,true)
+		draw_circle(at_,82.,NAVY)
+		draw_texture_rect(A.icon("rule-"+rule),A.center(at_,112.),false,glow)
+		note(Vector2(360,615),"+%d"%info.starlight if rule=="empire" else "×%d"%info.buffMultiplier,glow,NAVY)

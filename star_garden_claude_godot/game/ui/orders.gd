@@ -94,6 +94,9 @@ func ranks(rect):
 	var main=s.mode=="main"
 	var x=bleed+(4. if bleed else 14.)
 	var name_=B.chapter_for(s).name if main else mode_name(s.mode,s.side)
+	var law=B.trail_rules.get(s.get("rule",""),{})
+	var current=main and law and s.rule in ["empire","temple","ruins","canyon"]
+	if current:name_=law.name
 	var lead_px=14
 	var lead_w=ceilf(A.measure("STAGE",lead_px,850,"slant",1))+3. if main else 46.
 	if main:
@@ -108,7 +111,6 @@ func ranks(rect):
 	var room=stage_label.size.x-x-12.
 	# 글자 칸이 줄 높이보다 낮으면 글자가 아래로 밀린다. 두 줄 모두 가운데 높이를 정해 놓는다.
 	controls.stage_name=txt(stage_label,name_,Rect2(x,high*.335-14.,room,28),roundf(clampf(high*.44,17.,22.)),WHITE,840,LEFT,"title")
-	var law=B.trail_rules.get(s.get("rule",""),{})
 	var line=Rect2(x,high*.755-9.,room,18)
 	controls.sub=layer(stage_label,line)
 	var inset=0.
@@ -116,7 +118,10 @@ func ranks(rect):
 		# 장 규칙 표식은 동료를 고른 동안에도 남는다.
 		inset=18.
 		icon(stage_label,"rule-"+s.rule,line.position.x+7.,line.position.y+9.,13,Color(law.color).lerp(Color.WHITE,.35))
-		txt(controls.sub,law.name,Rect2(inset,0,room-inset,18),12.5,WHITE,740,LEFT)
+		var note=law.short if current else law.name
+		if current and s.rule=="ruins" and A.measure(note,13,740)>room-inset:
+			note="각성 중 필살기 · 전원 %s초 기절"%str(law.stun)
+		txt(controls.sub,note,Rect2(inset,0,room-inset,18),12.5,WHITE,740,LEFT)
 	else:txt(controls.sub,part_name(),Rect2(0,0,room,18),12,SKY,700,LEFT)
 	# 동료 정보 칸이 웨이브 띠를 덮는 동안에는 이 줄이 웨이브와 남은 적을, 보스가 나와 있으면 보스의 남은 생명력을 알려 준다.
 	controls.wave_note=txt(stage_label,"",Rect2(line.position+Vector2(inset,0.),line.size-Vector2(inset,0.)),12.5,GOLD,820,LEFT)
@@ -228,6 +233,14 @@ func notices():
 	icon(stiff,"swap",18,14,17,WHITE)
 	controls.stiff=txt(stiff,"",Rect2(30,0,82,28),14,WHITE,800,LEFT)
 	stiff.visible=false
+	if s.get("rule","") in ["ruins","canyon"] and b.has_method("rule_status"):
+		var span=clampf(area.size.x*.72,274.,355.)
+		var box=Rect2(area.get_center().x-span*.5,area.end.y-29.,span,26.)
+		var chip=plate(self,box,"royal",{"lean":6.,"corner":5.,"facet":0.,"drop":Color.TRANSPARENT})
+		Day.mark(chip,false)
+		controls.hazard=chip
+		controls.hazard_text=txt(chip,"",Rect2(5,0,span-10.,25),14,WHITE,800)
+		controls.hazard_bar=block(chip,Rect2(6,23,span-12.,3),GOLD)
 	pause_overlay=layer(self,lane)
 	pause_overlay.visible=false
 
@@ -262,7 +275,7 @@ func controls_ready():
 	var card=plate(pause_overlay,Rect2(mid.x-span*.5,top+146.,span,60),"tag",{"fill":Color("1f2c63"),"corner":6.,"lean":8.,"drop":Color.TRANSPARENT})
 	Day.mark(card,false)
 	var tile=plate(card,Rect2(0,0,52,60),"tag",{"fill":Color(law.color),"corner":6.,"lean":8.,"drop":Color.TRANSPARENT})
-	icon(tile,"rule-"+s.rule,26,30,28,INK if s.rule in ["shower","mist"] else Color.WHITE)
+	icon(tile,"rule-"+s.rule,26,30,28,INK if s.rule in ["shower","mist","temple","ruins","canyon"] else Color.WHITE)
 	txt(card,law.name,Rect2(64,8,span-80,22),16,WHITE,820,LEFT)
 	txt(card,lines,Rect2(63,31,span-78,20),14,SKY,650,LEFT)
 
@@ -412,7 +425,30 @@ func update_hud():
 	if is_instance_valid(pause_shade):pause_shade.visible=pause_overlay.visible
 	hud_age=0.
 
+func show_rule_alarm():
+	if not controls.has("hazard"):return
+	var state=field.climate.status
+	var chip=controls.hazard
+	chip.visible=not end_state and state and state.phase!="inactive"
+	if not chip.visible:return
+	var label=controls.hazard_text
+	var seconds="%.1f초"%(ceilf(state.remaining*10.)*.1)
+	var danger_=state.active or state.warning
+	var line="중앙 십자 낙뢰" if state.id=="canyon" else "유적 각성"
+	if state.active:
+		line="각성 중 · 필살기 사용 시 아군 기절"
+		if next_cast and b.rule_cast_warning(next_cast):line="각성 중 · 예약 필살기 대기"
+	elif state.warning:
+		line="낙뢰 예고 · 십자 5칸 대피" if state.id=="canyon" else "각성 예고 · 필살기 주의"
+	label.text=line+"  "+seconds
+	var color=Color("ffaeb9") if state.active else GOLD if state.warning else SKY
+	label.add_theme_color_override("font_color",color)
+	controls.hazard_bar.visible=danger_
+	controls.hazard_bar.color=color
+	controls.hazard_bar.size.x=(chip.size.x-12.)*clampf(state.remaining/maxf(.01,state.total),0.,1.)
+
 func show_alarm():
+	show_rule_alarm()
 	var alert=s.telegraph
 	var wait=b.move_wait() if s.oathMods.get("moveCooldown",0) else 0.
 	stiff.visible=wait>0. and not end_state and not alert
@@ -427,16 +463,18 @@ func show_alarm():
 	if clear:call_="보호막으로 막아 냅니다" if glance.protected else "마지막 동료는 소멸하지 않습니다" if glance.last else "모두 대피 완료"
 	danger.call_out(TITLES.get(alert.pattern,alert.text.get_slice(" · ",0)),call_,remaining,alert.total,clear)
 
-## 수치 줄이 오른쪽 단추에 닿지 않게 글자와 간격을 고른다. [숫자, 이름, 간격, 짧은 이름]
-func stat_fit(pair,room):
-	var plans=[[16,12,11.,false],[16,12,8.,true],[15,12,6.,true],[14,11,5.,true],[13,11,4.,true]]
-	for q in plans:
-		var sum=0.
-		for item in pair:
-			var cap=item[0] if not q[3] else {"공격 간격":"간격","장판 피해":"피해"}.get(item[0],item[0])
-			sum+=A.measure(cap,q[1],700)+A.measure(item[1],q[0],880,"num")+9.+q[2]
-		if sum-q[2]<=room:return q
-	return plans.back()
+## 선택을 바꿔도 두 값의 시작점과 글자 크기를 고정한다. 쉼표를 포함한 여섯 자리까지 예약한다.
+func unit_stats(parent,x,y,room,flame,power,speed_):
+	var px=16 if room>=220. else 14 if room>=190. else 13
+	var label_px=12
+	var power_w=ceilf(A.measure("888,888",px,900,"num"))+5.
+	var speed_w=ceilf(A.measure("88.88초",px,900,"num"))+4.
+	var left=42. if room>=220. else 36.
+	var mid=left+power_w+clampf(room-left-power_w-speed_w-32.,2. if room<190. else 4.,15.)
+	txt(parent,"장판" if flame else "공격력",Rect2(x,y,left,20),label_px,MUTE,700,LEFT)
+	txt(parent,power,Rect2(x+left,y,power_w,20),px,WHITE,880,LEFT,"num",0,0,false)
+	txt(parent,"간격",Rect2(x+mid,y,28,20),label_px,MUTE,700,LEFT)
+	txt(parent,speed_,Rect2(x+mid+28.,y,speed_w,20),px,WHITE,880,LEFT,"num",0,0,false)
 
 func inspect():
 	if not strip:return
@@ -507,17 +545,11 @@ func inspect():
 	badge(drawer,h.get("rarity","UR"),minf(right-32.,x+A.measure(name_,19,850,"title")+8.),top+4.,32)
 	# 수치
 	var yy=24. if snug else 28.
-	var pair=[["장판 피해" if flame else "공격력",power],["공격 간격",speed_]]
-	if s.upgrades[id]>0:pair.append(["훈련","%d단계"%s.upgrades[id]])
-	var xx=x-1.
-	var fit=stat_fit(pair,w-88.-xx)
-	for item in pair:
-		var cap=item[0] if not fit[3] else {"공격 간격":"간격","장판 피해":"피해"}.get(item[0],item[0])
-		var cw=A.measure(cap,fit[1],700)+3.
-		txt(drawer,cap,Rect2(xx,yy,cw,20),fit[1],MUTE,700,LEFT)
-		var vw=A.measure(item[1],fit[0],880,"num")+4.
-		txt(drawer,item[1],Rect2(xx+cw+2.,yy,vw,20),fit[0],WHITE,880,LEFT,"num")
-		xx+=cw+vw+fit[2]
+	unit_stats(drawer,x-1.,yy,w-88.-(x-1.),flame,power,speed_)
+	if s.upgrades[id]>0:
+		# 훈련 단계는 성급과 같은 그림 안에 둔다. 훈련 전후로 수치가 밀리지 않는다.
+		var level=plate(drawer,Rect2(5,5,54,20),"royal",{"corner":4.,"lean":6.})
+		txt(level,"훈련 +%d"%s.upgrades[id],Rect2(1,0,52,20),12,AQUA,800)
 	if snug or not low_strip:
 		var by=yy+(18. if snug else 20.)
 		# 칸 위에 뜨는 특성 표식과 같은 그림을 앞에 붙여 무슨 표식인지 알게 한다.
@@ -532,11 +564,16 @@ func inspect():
 	var span=w-x-6.
 	var cost_w=roundf(clampf(span*.27,82.,112.))
 	var skill_w=span-cost_w*2.-10.
-	var entry=click(drawer,Rect2(x,y,skill_w,foot),"skill_info",detail.bind(true),"teal" if ready else "button")
+	var entry=click(drawer,Rect2(x,y,skill_w,foot),"skill_info",detail.bind(true),"button")
 	var sn=B.F.RUMI_DREAM.name if b.rumi_dream(caster) else b.skill_name(id)
-	txt(entry,sn,Rect2(7,foot*.31-11.,skill_w-14,22),14,WHITE,830)
-	var indicator="모두 변신" if id=="miracle_larva" else "직접 사용" if me else "%d성이 사용"%who if who else "대기"
-	txt(entry,"별빛 "+tx.replace("  ·  "," · ")+" · "+indicator,Rect2(5,foot*.72-9.,skill_w-10,18),12,WHITE,700)
+	# 누르면 설명 창이 열린다. 카드 탭과 설명 창 안의 '바로 사용'만 시전 입력이다.
+	var title=sn+" · 정보"
+	if A.measure(title,13,860)>skill_w-12.:title="필살기 정보"
+	txt(entry,title,Rect2(5,foot*.31-11.,skill_w-10,22),14,WHITE,830)
+	var indicator="전체 변신" if id=="miracle_larva" else "%d성 시전"%who if who else "대기"
+	var skill_fee="별빛 "+tx.replace("  ·  "," · ")
+	if A.measure(skill_fee+" · "+indicator,12,730)<=skill_w-10.:skill_fee+=" · "+indicator
+	txt(entry,skill_fee,Rect2(5,foot*.72-9.,skill_w-10,18),12,AQUA if ready else MUTE,700)
 	var target="경로 위" if flame else AIM.get(u.priority,"무작위")
 	var targeted=B.targeting_locked(id)
 	var a=click(drawer,Rect2(x+skill_w+5.,y,cost_w,foot),"target",null if targeted else switch_target,"off" if targeted else "button")

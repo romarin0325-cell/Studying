@@ -298,9 +298,9 @@
         ],
         "cinderella": [
           1736,
-          36,
+          40,
           272,
-          263
+          256
         ],
         "snow_rabbit": [
           52,
@@ -1074,7 +1074,7 @@
     "cinderella": [
       47,
       110,
-      383,
+      394,
       371
     ],
     "snow_rabbit": [
@@ -1304,7 +1304,7 @@
     "zeke": "0bf9ea60600851e4b78fddb097c15ea9b0b8bf71b29689502cac2f40c48c8ea9",
     "rumi": "efcb04b1cf12642059b7e85d9aa94500978be0cc390cda8d4c26ed19e84c9420",
     "luna": "9989d6ceaf278f454498b63b3529d50beb4ff2e262e5980f92a5176c4f7c35bd",
-    "cinderella": "1de2221fd57d58e6b75b96fec7e71aa3c1ed8d1280b6a8b9c377024c4006ecb2",
+    "cinderella": "7e161d308a48b42e533ae99f7fd9255c628a1b09435347f57a6ad69bbf730ad8",
     "snow_rabbit": "47df83cc095f80f489fc35cf63f625c4fc4685d54a4ba92788fd7d8a6bd28f95",
     "avalanche_maid": "566312d69b85bf577a38c95ff803c9ab40b9c645f500c5e15d3510fe2b3776ff",
     "night_rabbit": "ce19100514b4efb6f676b70e956d9a04761c1b4141a5a4e14c30d17deaeb64ac",
@@ -1429,10 +1429,10 @@
       "2": "res://art/catalog/objects/realms-expansion-2.png"
     }
   },
-  "inputs": "24d303b292ff2a81a618d481a7cd3f73295a3daccafc6daebff4ae02defbd9f7",
+  "inputs": "fa9f243493716d51dd4fbe36ee8123082f3ce983a31ebbfce08283e54f378215",
   "outputs": {
     "res://art/catalog/faces.png": "ca78df5c64e48d98cbf4a6cf8e448acde9c657edd9d8a691cde3acd6248795d8",
-    "res://art/catalog/figures.png": "92c6211f1cddeced03b9dac5c3e955b32fe39ae807d10291316a30a059294818",
+    "res://art/catalog/figures.png": "7b0a77fa25af0d22cc4b1d5e9aaee3bee9758817c2740f74f33ded3300651775",
     "res://art/catalog/album.png": "53af35ea6de8bfda9adac1d863b6f11b53edef6bdc06c571a4710d3016386e4a",
     "res://art/catalog/royal.png": "4b9e51e9b93b1fb9bd6a0e0036ce3f852159e628297df2489abf1e9bda2ea8ae",
     "res://art/catalog/objects/relics-v2-0.png": "eecf36008b0d8c465b76827481752c5c762214cbe84d23d7e39ec924bb95ace0",

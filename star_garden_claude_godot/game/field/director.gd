@@ -318,6 +318,9 @@ func events(batch):
 				if not e.get("extra"):app.cue("shot_"+B.H[id].attack,D.unit_point(e.origin).x)
 			"impact":
 				pos=body_at(e.get("on",-1),pos)
+				if e.has("origin") and e.get("shape") in ["cross","pulse"]:
+					trace("wake",e,D.unit_point(e.origin),pos,.32)
+					traces.back().gain=1.+.075*(e.rank-1)
 				trace("impact",e,pos,pos,.39 if id in ["luna","lightning_sage","red_dragon","santa","frost_witch"] else .29)
 			"chain":trace("chain",e,body_at(e.on[0],D.lane_point(e.from)-Vector2(0,24)),body_at(e.on[1],D.lane_point(e.to)-Vector2(0,24)),.30)
 			"targetLock":trace("lock",e,pos,pos,.56)
@@ -393,6 +396,19 @@ func events(batch):
 				remember_caster()
 				app.cue("warning")
 			"seal":seal_burst(e.cells)
+			"ruleWarning","ruleAwaken","ruleSleep","ruleThunder","ruleBacklash":
+				field.climate.open(e.type,e)
+				if e.type=="ruleWarning":app.cue("warning")
+				if e.type in ["ruleBacklash","ruleThunder"]:
+					var n=e.get("victims",[]).size()
+					var line=e.text+" · %d명 기절"%n if n else e.text+" · 방어" if e.get("guarded",[]) else e.text+" · 회피"
+					floater(line,Vector2(360,90),A.ROSE if n else A.MINT,22,true)
+			"ruleStarlight":
+				if e.amount>0.:
+					field.climate.open(e.type,e)
+					floater("별빛 +"+String.num(e.amount,3),Vector2(360,600),A.GOLD,26,true)
+					floats.back().life=1.2
+					app.cue("starfall")
 			"ruleMoonlit":
 				field.climate.open(e.type,e)
 				for i in e.cells:
@@ -580,6 +596,22 @@ func plan(e,centre):
 	var event={"birth":start,"lead":lead,"life":length,"peak":peak,"cue":e,"origin":origin,"main":main,"targets":pts,"id":id,"kind":e.kind,
 		"seed":idx,"color":act.hue,"hits":hits,"amount":opulence,"manual":manual,"punch":spec.punch,"voice":spec.voice,
 		"tier":Score.GRADE[B.H[id].rarity],"scope":act.scope,"pace":pace,"reach":Score.reach_of(e.kind)[3],"wave":wave,"act":act,"chain":chain}
+	if e.kind=="dragon":
+		# A move and cast can land before actors render the new cell. Resolve
+		# the combat origin once and follow this unit, even after another move.
+		var slot=B.cell_at(e.origin.x,e.origin.y)
+		var source=field.s.board[slot] if slot>=0 else null
+		if source and source.hero==id:event.caster=source.uid
+	if field.s.get("rule","")=="temple" and e.kind!="dream" and field.b.has_method("chapter_ult_factor"):
+		# Combat decides which effect is amplified. A direct or summoning part is never labelled as doubled.
+		var key=B.F.ACTIVE_SKILLS.get(id,e.kind)
+		var factor=field.b.chapter_ult_factor(key)
+		if factor>1.:
+			var label="무적 시간" if key=="lemonade" else "전체 버프"
+			schedule(start+(0. if reduced else peak),floater.bind("축복 · %s ×%s"%[label,String.num(factor,1).trim_suffix(".0")],Vector2(360,612),A.GOLD,23,true))
+	if e.kind=="execute" and pts.size()>5:
+		# Count only the targets returned by combat. Threshold marks are independent.
+		schedule(start+pts[5].at,floater.bind("연쇄 +%d"%(pts.size()-5),Vector2(360,607),A.GOLD,23,true))
 	skills.append(event)
 	if skills.size()>5:skills.pop_front()
 	if e.kind=="dividend" and not reduced:money.append({"value":B.F.QUEEN_TAX,"time":start+.94})
