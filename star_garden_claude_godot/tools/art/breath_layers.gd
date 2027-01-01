@@ -6,38 +6,54 @@ class Red extends "res://field/royals.gd":
 	var nozzle
 	var drawn_at=-1.
 
-	func stamp(tex,p,n,theta=0.,alpha=1.,c=Color.WHITE,flip=false,mode=-1,gone=0.):
-		super.stamp(tex,p,n,theta,alpha,c,flip,mode,gone)
-		if tex and tex==atlas.prop("fire_breath") and alpha>.01:
-			# Reconstruct the centre of the painted inlet in field space.
-			nozzle=p+(Vector2(-.496,.02)*n).rotated(theta)
+	var intake_at=-1.
+	var intake
+
+	func form(id,p,n,c,op=1.,a=1.,b=0.,theta=0.,flip=false):
+		super.form(id,p,n,c,op,a,b,theta,flip)
+		if id==JET and op>.01:
+			# The shader starts at local x=0. Reconstruct it from actual draw geometry.
+			nozzle=p-Vector2.from_angle(theta)*n.x*.5
 			drawn_at=clock
+
+	func dragon_stream(mouth,to,c,age,arrival,hold,gold,power=1.,head_progress=-1.):
+		if age<arrival*RED_LAUNCH:
+			intake=mouth
+			intake_at=clock
+		super.dragon_stream(mouth,to,c,age,arrival,hold,gold,power,head_progress)
 
 class Gold extends "res://field/bursts.gd":
 	var nozzle
-	var jaw
-	var inlet
+	var in_stream=false
 	var leg=""
 	var drawn_leg=""
-	var flipped
-	var head_at=-1.
+	var used_bitmap=false
+	var watching=false
+	var direction=0.
 	var drawn_at=-1.
 
 	func dragon_stream(mouth,to,c,age,arrival,hold,gold,power=1.,head_progress=-1.):
-		inlet=mouth
+		in_stream=true
 		leg="rise" if to.y<mouth.y else "fall"
+		if leg=="rise":direction=signf(to.x-mouth.x)
 		super.dragon_stream(mouth,to,c,age,arrival,hold,gold,power,head_progress)
+
+		in_stream=false
+
+	func form(id,p,n,c,op=1.,a=1.,b=0.,theta=0.,flip=false):
+		super.form(id,p,n,c,op,a,b,theta,flip)
+		if in_stream and id==JET and op>.01:
+			# Only the main jet is rooted. Subsequent wisps and the sky bridge are free.
+			nozzle=p-Vector2.from_angle(theta)*n.x*.5
+			drawn_leg=leg
+			drawn_at=clock
+			in_stream=false
+
+	func strike(r,k,age):
+		watching=r.kind=="breathOut"
+		super.strike(r,k,age)
+		watching=false
 
 	func stamp(tex,p,n,theta=0.,alpha=1.,c=Color.WHITE,flip=false,mode=-1,gone=0.):
 		super.stamp(tex,p,n,theta,alpha,c,flip,mode,gone)
-		if not tex or alpha<=.01:return
-		if tex==atlas.prop("gold_dragon"):
-			var pixel=Vector2(633,250)/Vector2(760,532)-Vector2(.5,.5)
-			if flip:pixel.x=-pixel.x
-			jaw=p+(pixel*n).rotated(theta)
-			flipped=flip
-			head_at=clock
-		elif tex==atlas.prop("gold_breath"):
-			nozzle=p+(Vector2(-.496,0.)*n).rotated(theta)
-			drawn_leg=leg
-			drawn_at=clock
+		if watching and tex and alpha>.01:used_bitmap=true

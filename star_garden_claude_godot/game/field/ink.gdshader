@@ -157,6 +157,109 @@ vec4 shape(float id, vec2 uv, float a, float b, vec3 h) {
 		// 10 번지는 빛
 		float f = pow(max(1. - r, 0.), 1.9);
 		return vec4(mix(vivid(h), vec3(1.), f * f * .55) * f, f * mix(.12, .74, cover));
+	} else if (id > 25.5) {
+		// 26 회전하는 불덩어리. 바깥으로 밀리며 말려 올라가고 식은 가장자리부터 흩어진다.
+		float angle = atan(p.y, p.x) + b * TAU;
+		float phase = angle * 4. + r * 4. - a * 7.;
+		vec2 sample_ = p * (.4 - a * .16) + vec2(b, .31 * a);
+		float n = textureLod(grain, sample_, 2.2).r;
+		float curl = .11 * sin(phase) + .07 * sin(phase * 2. + r * 2.) + .12 * (n - .5);
+		float shell = .68 + curl - r;
+		float t2 = max(.0, shell + n * .23 - a * .66);
+		float split = smoothstep(.0, .04, t2);
+		float alpha = smoothstep(.0, .031 + aa, shell) * split;
+		vec3 rim = mix(vec3(.55, .042, .022), vec3(.26, .13, .17), a);
+		vec3 lobe = mix(rim, vec3(.98, .16, .013), smoothstep(.035, .061, t2));
+		lobe = mix(lobe, vec3(1., .58, .04), smoothstep(.090, .136, t2));
+		lobe = mix(lobe, vec3(1.13, .92, .54), smoothstep(.18, .26, t2));
+		lobe = mix(lobe, vec3(1.18, 1.15, 1.06), smoothstep(.43, .58, t2));
+		return vec4(lobe * alpha, alpha);
+	} else if (id > 24.5) {
+		// 25 금빛 소용돌이. 틈이 회전하며 열리고 잔광이 가장자리로 빠진다.
+		float phase = atan(p.y, p.x) + b * TAU;
+		float u = phase * 3. - r * 10. + a * 8.;
+		float swirl = .47 * sin(u) + .20 * sin(phase * 7. - a * 10. - r * 15.);
+		float rad = r - .068 * swirl;
+		float front = .20 + .53 * (1. - pow(1. - a, 3.));
+		float dist = abs(rad - front);
+		float flick = .45 + .55 * smoothstep(-.52, .7, sin(u + .45));
+		float wing = abs(rad - front * .78 + sin(u) * .13);
+		float rim = 1. - smoothstep(.018, .038 + aa, dist);
+		float spiral = 1. - smoothstep(.035, .081 + aa, wing);
+		m = max(rim * flick, spiral * flick);
+		m = max(m, .7 * (1. - smoothstep(.0, .25, dist)) * flick);
+		m *= 1. - smoothstep(.88, 1., r);
+		t = .40 + .58 * max(rim, spiral * .81);
+		glow = (.32 + .56 * flick) * (1. - smoothstep(.0, .46, dist)) * (1. - smoothstep(.84, .99, r));
+	} else if (id > 23.5) {
+		// 24 폭발. 바깥쪽의 불꽃과 안쪽으로 말리는 불씨는 서로 다른 속도로 분리된다.
+		float angle = atan(p.y, p.x);
+		float flow = b * TAU - a * 3.4;
+		float v = sin(7. * angle + flow - r * 4.) + .56 * sin(12. * angle - flow + r * 8.);
+		float teeth = pow(.5 + .5 * sin(19. * angle - r * 8. + flow + v * 1.2), 3.);
+		float n = textureLod(grain, p * .62 / (.56 + .48 * a) + vec2(b, .25 * a), 1.).r;
+		float front = (.16 + .79 * (1. - pow(1. - a, 3.))) * (.81 + v * .091 + teeth * .13);
+		float shell = r + .25 * (.50 - n) * a;
+		float edge = front - shell;
+		float void_r = smoothstep(.13, .93, a) * 1.03;
+		float split = smoothstep(void_r - .23, void_r + .01, shell + .09 * v + .17 * teeth);
+		float cover_ = smoothstep(-aa, .038, edge) * split;
+		float heat = smoothstep(.0, .24, edge + .09 * v + teeth * .15);
+		vec3 red = mix(vec3(.64, .063, .043), vec3(1., .25, .035), smoothstep(.01, .05, edge));
+		vec3 yellow = mix(vec3(.88, .37, .045), vec3(1., .76, .15), smoothstep(.01, .05, edge));
+		vec3 hue = mix(red, yellow, smoothstep(.46, .63, h.g));
+		hue = mix(hue, vec3(1., .78, .18), smoothstep(.12, .29, heat));
+		hue = mix(hue, vec3(1.25, 1.13, .82), smoothstep(.60, .81, heat) * (1. - a * .63));
+		cover_ *= 1. - smoothstep(.91, 1., r);
+		float fire = (1. - smoothstep(.0, .19, abs(edge))) * (1. - a) * (1. - smoothstep(.83, 1., r));
+		return vec4(hue * cover_ + h * fire * .48, cover_ + fire * .1);
+	} else if (id > 22.5) {
+		// 23 용의 숨결. 길이가 고정된 공간 속에서 유체의 앞선만 움직인다.
+		// a는 앞선, b는 흐름의 위상. 밝은 심, 휘말리는 두 가닥, 가장자리 불티를 따로 계산한다.
+		float x = uv.x;
+		float u = x / max(.001, a);
+		float travel = x * 14. - b * TAU * 3.;
+		float flick = sin(travel) + .48 * sin(x * 27. - b * TAU * 5. + 1.24);
+		float envelope = sin(PI * clamp(u, 0., 1.));
+		float cross_ = p.y - envelope * (.082 * flick + .13 * sin(6. * x - TAU * b * 2.));
+		vec2 flow = vec2(x * 2.25 - b * 2., cross_ * .54 + .5);
+		float n = textureLod(grain, flow, .5).r;
+		float n2 = textureLod(grain, flow * vec2(2., .78) + vec2(b * 1., .16), .5).b;
+		float crown = smoothstep(.62, 1., u) * .23;
+		float tip = sqrt(smoothstep(.0, .118, a - x));
+		float wind = sin(x * 9.94 - b * TAU * 2. + 1.4) * .21 * envelope;
+		float w = (.17 + .044 * x + .07 * flick * envelope + crown + .21 * (n - .5)) * tip;
+		float d = abs(cross_ + wind);
+		float aa_ = fwidth(p.y) * .77 + .006;
+		// Two waves of curved fire peel off the main current. A channel of negative
+		// space separates the hot flowing curls from the white centre.
+		float strands = -1.;
+		for (int i = 0; i < 2; i++) {
+			float side = i == 0 ? -1. : 1.;
+			float arc = x * 9.4 - b * TAU * 2. + side * 1.9;
+			float cork = .32 * sin(arc) + .07 * sin(arc * 2. + side * x * 3.);
+			float sweep = (.32 + cork + .095 * flick) * (envelope + .29 * crown);
+			float offset = cross_ * side - sweep;
+			float thick = (.094 + .051 * cos(arc - 1.1) + .086 * (n2 - .46)) * tip;
+			thick *= smoothstep(.0, .12, x);
+			strands = max(strands, thick - abs(offset));
+			float fringe = abs(offset - (.21 + .13 * sin(arc)) * envelope);
+			strands = max(strands, thick * .57 + (n - .54) * .12 - fringe);
+		}
+		float edge = max(w - d, strands);
+		float mask = smoothstep(.0, aa_, edge) * smoothstep(.0, .016, x) * step(x, a);
+		mask *= 1. - smoothstep(.86, 1., abs(p.y));
+		float vein = abs(.48 * w + .058 * flick - d);
+		float hot = max((w - d) / max(.04, w), strands * 4.9);
+		float gold = smoothstep(.49, .64, h.g);
+		vec3 ink_ = mix(vec3(.60, .043, .013), vec3(.76, .27, .01), gold);
+		ink_ = mix(ink_, h, smoothstep(.011, .044, edge));
+		ink_ = mix(ink_, mix(vec3(1., .64, .07), vec3(1., .83, .24), gold), smoothstep(.16, .25, hot + (n - .5) * .58));
+		ink_ = mix(ink_, vec3(1.38, 1.18, .90), smoothstep(.54, .68, hot + .14 * flick));
+		ink_ = mix(ink_, h * .85, .62 * (1. - smoothstep(.0, .034, vein)) * smoothstep(.31, .55, n2));
+		float light = (1. - smoothstep(.0, .31, max(-edge, .0))) * (1. - smoothstep(.74, 1., abs(p.y)));
+		light *= smoothstep(.0, .05, x) * smoothstep(.0, .08, a - x) * (1. - mask);
+		return vec4(ink_ * mask + h * light * .52, mask + light * .15);
 	} else if (id > 21.5) {
 		// 22 동료의 파문. a 외곽선 굵기, b 뒤따르는 고리의 반지름 비율.
 		// 겹치는 지점에서는 밝은 쪽을 택해 밀집 전투에서 빛이 누적되지 않게 한다.

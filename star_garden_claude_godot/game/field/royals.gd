@@ -334,17 +334,19 @@ func act_crush():
 func act_ultimate_breath():
 	var c=HOLY
 	cast(c,false)
-	var up=rise(t,.05,.62)
-	var a=gate(t,.05,.16,.92,1.26)
+	var k=ramp(t,.0,1.20)
+	var focus_=charge_position(e.origin)
 	if ground:
-		form(HAZE,e.origin,Vector2(560,560),Color("8a4c06"),gate(t,.02,.2,.8,1.3)*.8)
-		var k=ramp(t,.30,1.02)
-		if k>0. and k<1.:tide(e.origin-Vector2(0,60),40.+150.*rise(k,0.,1.),c,1.-k*k,lerpf(64.,34.,k),.24)
-		part("gold-breath",2,e.origin+Vector2(0,-150.),Vector2(250,430)*Vector2(bloom(.03,.22),up),gate(t,.03,.10,.62,1.05),0.,Color.WHITE,gone(.70,1.10))
+		form(HAZE,e.origin,Vector2(460,460),Color("905116"),bell(k)*.64)
+		form(VORTEX,e.origin+Vector2(0,20),Vector2(238.,88.),c,bell(k),rise(k,0.,.43),k)
 		return
-	var roar=ramp(t,.28,.40)*(1.-ramp(t,.74,.94))
-	var jitter=Vector2(sin(t*71.),cos(t*83.))*2.6*roar
-	prop("gold_dragon",e.origin-Vector2(6.,74.+58.*up)+jitter,268.*bloom(.05,.32)*(1.+.05*roar),a,-.34*up-.10*roar,gone(.90,1.28))
+	for j in (5 if low else 11):
+		var u=ramp(t,.012*j,.66+j*.038)
+		if u>=1.:continue
+		var heading=axis(j*2.399+u*3.6)
+		var pos=focus_+heading*(142.-125.*u)+Vector2(0.,98.*(1.-u))
+		spark(pos,4.+5.*u,c,bell(u),heading.angle(),1.6)
+		spark(pos-heading.orthogonal()*9.,2.8,PEARL,bell(u))
 
 # 한 동료에게만 걸린 강화는 그 동료의 발밑에서만 돈다.
 func own_blessing():
@@ -391,7 +393,7 @@ func breath_aim():
 		return
 	aim=aim_goal if aim==null or reduced else aim.lerp(aim_goal,1.-exp(-7.*dt))
 	var k=clampf(1.-(charge.ends-field.s.time)/D.B.F.GOLD_DRAGON.charge,0.,1.)
-	zone(aim,R,HOLY,ramp(k,.02,.16)*lerpf(.62,1.,k),k,0.)
+	zone(aim,R,HOLY,ramp(k,.02,.16)*lerpf(.51,.80,k)*(1.-.38*smoothstep(.85,1.,k)),k,0.)
 
 # 모으는 동안 계속 보이는 빛. 얼마나 찼는지가 구슬 크기로 보인다.
 func embers_of_charge():
@@ -401,14 +403,25 @@ func embers_of_charge():
 		var item=field.actors.poses[uid]
 		if not item.charge:continue
 		var k=clampf(1.-(charge.ends-field.s.time)/D.B.F.GOLD_DRAGON.charge,0.,1.)
-		var seat=item.cell-Vector2(0,78)
-		form(HAZE,seat,90.+120.*k,HOLY,.8)
-		form(SPARK,seat,Vector2(44.+58.*k,44.+58.*k)*(1.+.06*sin(clock*18.)),HOLY,1.,0.,0.,clock*1.4)
-		for j in (4 if low else 9):
-			var f=fposmod(clock*(1.1+k)+j*.31,1.)
-			var dir=axis(j*2.399+floorf(clock*(1.1+k)+j*.31))
-			var q=seat+dir*(130.*(1.-f))
-			streak(q+dir*24.*(1.-f),q,HOLY,4.6,1.,0.,bell(f))
+		var seat=charge_position(item.cell)
+		var phase=(field.s.time-charge.started)
+		var pulse=1.+.064*sin(phase*7.+k*k*13.)
+		var r=(25.+31.*k)*(1.-.23*smoothstep(.92,1.,k))*pulse
+		var glow=smoothstep(.71,1.,k)
+		mist(seat,Vector2(4.,4.)*r,HOLY,.64+.28*k)
+		form(VORTEX,seat,Vector2(2.6,2.4)*r,HOLY,.72+.28*k,.64+.36*k,fposmod(phase*.21+k*k,1.))
+		spark(seat,r*.50,PEARL,.90,phase*.82,1.14)
+		spark(seat,r*.37,BRIGHT,glow,0.,1.53)
+		for j in (5 if low else 12):
+			var phase_=phase*.67+k*k*2.1+j*.38197
+			var f=fposmod(phase_,1.)
+			var dir=axis(j*2.399+f*1.9+floorf(phase_))
+			var q=seat+dir*(r*.23+104.*(1.-f))
+			spark(q,2.+4.*f,HOLY,bell(f),dir.angle(),.68)
+			streak(q+dir*13.*(1.-f),q,PEARL,2.2,1.,0.,bell(f)*.88)
+		if glow>.01:
+			var intake=1.-smoothstep(.77,1.,k)
+			form(VORTEX,seat,Vector2(184.,85.)*(.40+.60*intake),HOLY,glow*.80,1.-intake,fposmod(phase*.6,1.))
 
 # ---- 타임룰러, 아직 오지 않은 순간: 거대한 시계가 거꾸로 돌고 적들이 지나온 길로 되돌아간다
 func act_rewind():

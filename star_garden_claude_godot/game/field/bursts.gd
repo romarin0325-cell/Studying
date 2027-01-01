@@ -193,27 +193,30 @@ func strike(r,k,age):
 		"goldMark":
 			# 숨결이 떨어질 자리. 모으는 동안 다 차오른 원이 그대로 남아 숨결을 맞는다.
 			var R=r.meta.radius
-			zone(p,R,c,1.-ramp(k,.8,1.),1.,0.)
+			zone(p,R,c,.44*(1.-ramp(k,.30,.84)),1.,0.)
 		"goldCrater":
-			# 녹은 금이 고였다가 식는다
 			var R=r.meta.radius
-			var spread=clampf(swell(age,0.,.22),0.,1.1)
-			form(HAZE,p,R*3.,c,1.-ramp(k,.3,.95))
-			zone(p,R,c,1.-ramp(k,.45,.8),1.,0.)
-			prop("gold_pool",p,R*2.16*spread,1.,r.seed*.7,ramp(k,.52,1.),false,Vector2(.5,.5),Vector2(1.,.94))
-			var f=ramp(age,0.,.56)
-			if f<1.:tide(p,R*(.4+1.35*rise(f,0.,1.)),Color("ffe08a"),1.-f*f,lerpf(76.,18.,f),.4)
+			var heat=.75*(1.-smoothstep(.05,.68,k))
+			var spread=rise(age,0.,.15)
+			form(HAZE,p,R*2.6,c,.68*heat)
+			form(CRACK,p,R*2.14,c,heat,spread,smoothstep(.03,.70,k))
+			form(VORTEX,p,Vector2(R*2.28,R*1.96),c,.66*heat,spread,fposmod(.13+.28*k,1.))
+			zone(p,R,c,.28*heat,1.,0.)
 		"goldBreathImpact":
 			var R=r.meta.radius
 			dragon_bloom(p,c,age,R,r.seed,true)
-			# 낙하의 세로 방향은 짧게 남고, 타격 뒤에는 불꽃 조각이 바깥으로 흩어진다.
-			column(p+Vector2(0,22),R*.48,R*1.5,c,gate(age,-.01,.02,.08,.27),1.-ramp(age,.04,.27),r.seed)
-			for j in (4 if low else 8):
-				var d=axis(j*2.399+r.seed)
-				var f=ramp(k,.0,.55+.4*rand01(r.seed,j))
-				if f<=0. or f>=1.:continue
-				var q=p+d*R*(.35+.75*rand01(r.seed+3,j))*rise(f,0.,1.)+Vector2(0,-100.*bell(f)+50.*f*f)
-				prop("gold_pool",q,(19.+19.*rand01(r.seed+5,j))*(1.-.45*f),.8,j+f*5.,ramp(f,.56,1.))
+			# 관통한 빛의 꼬리를 말아 올리면서 위에서부터 걷어 낸다.
+			var collapse=smoothstep(.065,.26,age)
+			var upper=gold_sky(p)
+			var beam=p-upper
+			var root=upper.lerp(p,collapse)
+			if collapse<1.:
+				form(JET,root.lerp(p,.5),Vector2(beam.length()*(1.-collapse),137.-100.*collapse),c,1.-collapse,1.,age*3.,PI*.5)
+			var crest=bell(age,0.,.44)
+			for side in [-1.,1.]:
+				var arc=rise(age,.02,.33)
+				var pivot=p+Vector2(side*R*.47*arc,-26.*crest)
+				arc_cut(pivot,R*.55,Color("ffdf78"),-1.6,side*3.6,arc,crest,6.,.64,side*.34)
 		"dreamPhase":
 			var last=r.meta.phase==3
 			for j in r.meta.targets.size():
@@ -229,21 +232,14 @@ func strike(r,k,age):
 		"breathOut":
 			var to=r.meta.dest
 			var flight=r.meta.flight
-			var rest=p-Vector2(0,31.)
-			var side=-1. if to.x<rest.x else 1.
-			var way=Vector2(side*84.,-220.).normalized()
-			var d=way.angle()
-			var left=way.x<0.
-			var inhale=bell(age,0.,flight*.35)
-			var push=smoothstep(flight*.18,flight*.50,age)
-			var recoil=bell(age,flight*.48,flight+.42)
-			var n=292.*smoothstep(-.04,flight*.25,age)
-			var reach=minf(74.,rest.distance_to(to)*.28)
-			var mouth=rest+way*(reach*(.57+.43*push)-24.*inhale-11.*recoil)
-			var gone_=smoothstep(flight+.33,flight+.62,age)
-			# Painted gold dragon jaw is at (633,250) in its 760 by 532 source.
-			prop("gold_dragon",mouth,n,1.-gone_,d-PI if left else d,gone_,left,Vector2(.833,.47))
-			gold_sky_breath(mouth,to,c,age,flight,r.meta.power,side)
+			# 차지하던 별의 중심이 곧 발사점이다. 별도 용 그림을 붙이지 않는다.
+			var source=charge_position(p)
+			var side=signf(to.x-source.x)
+			var jet=gate(age,-.02,.03,flight*.16,flight*.39)
+			mist(source,128.,c,jet*.73)
+			spark(source,25.*jet,PEARL,jet,.0,1.44)
+			form(VORTEX,source,Vector2(102.,81.)*(.6+.4*jet),c,jet,.89,fposmod(age*2.,1.))
+			gold_sky_breath(source,to,c,age,flight,r.meta.power,side)
 
 # 보스의 방해. 색과 모양이 필살기와 섞이지 않게 짙은 자주와 노랑만 쓴다.
 func trouble(r,k,age):
