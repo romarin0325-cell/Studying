@@ -1,0 +1,31 @@
+# Tester-only factory. Reopening a save must not undo a tester's lower stage,
+# lower wallet balance, tutorial flags or chosen first-day configuration.
+static func create_profile(now=-1) -> Dictionary:
+	var p=plain_profile(now)
+	p.godotEdition=Edition.ID
+	p.cleared=C.MAIN_STAGES
+	p.ftue=fresh_ftue(true)
+	p.beginner=null
+	p.firstTen=true
+	p.dreams=99999
+	p.dust=99999
+	p.noticeLate=C.LATE_COMPANIONS.duplicate()
+	p.settings.auto=false
+	p.eventSeen=period("event",p.clockAt).id
+	test_roster(p,true)
+	return p
+
+static func test_roster(p,defaults=false):
+	for id in H:
+		var h=p.heroes[id]
+		if defaults or not h.owned:
+			h.bond={"star_boy":6,"siren":3,"snow_rabbit":8}.get(id,10)
+			h.bondXp=0
+		h.owned=true
+	for id in R:
+		var r=p.relics[id]
+		if defaults or not r.owned:
+			r.enhance={"C":6,"R":4,"SR":3,"UR":1}[R[id].rarity]
+			r.copies={"C":20,"R":8,"SR":5,"UR":3}[R[id].rarity]
+		r.owned=true
+	for k in p.gifts:p.gifts[k]=maxi(p.gifts[k],30)
