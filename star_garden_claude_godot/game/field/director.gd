@@ -597,10 +597,11 @@ func plan(e,centre):
 		"seed":idx,"color":act.hue,"hits":hits,"amount":opulence,"manual":manual,"punch":spec.punch,"voice":spec.voice,
 		"tier":Score.GRADE[B.H[id].rarity],"scope":act.scope,"pace":pace,"reach":Score.reach_of(e.kind)[3],"wave":wave,"act":act,"chain":chain}
 	if e.kind=="dragon":
-		for pose_ in field.actors.poses.values():
-			if pose_.id==id and (pose_.cell-Vector2(0,13)).distance_to(origin)<1.:
-				event.caster=pose_.hero.uid
-				break
+		# A move and cast can land before actors render the new cell. Resolve
+		# the combat origin once and follow this unit, even after another move.
+		var slot=B.cell_at(e.origin.x,e.origin.y)
+		var source=field.s.board[slot] if slot>=0 else null
+		if source and source.hero==id:event.caster=source.uid
 	if field.s.get("rule","")=="temple" and e.kind!="dream" and field.b.has_method("chapter_ult_factor"):
 		# Combat decides which effect is amplified. A direct or summoning part is never labelled as doubled.
 		var key=B.F.ACTIVE_SKILLS.get(id,e.kind)

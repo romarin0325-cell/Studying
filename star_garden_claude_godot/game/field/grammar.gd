@@ -238,8 +238,10 @@ func burst_ring(p,c,at,r,w=20.,out=.42):
 
 # 시전자의 몸짓. 강화처럼 모두가 받는 필살기는 받는 쪽도 살짝 떠오른다.
 func pose(item,u,i,age):
-	var origin=D.cell(i)-Vector2(0,13)
-	var caster=origin.distance_to(item.origin)<1.
+	# The red dragon's recoil and the stream must follow the same sprite.
+	var caster:bool
+	if item.kind=="dragon":caster=item.get("caster",-1)==u.uid
+	else:caster=(D.cell(i)-Vector2(0,13)).distance_to(item.origin)<1.
 	var peak=item.peak
 	var charge=bell(age,0.,peak)
 	var after=bell(age,peak,peak+.26)

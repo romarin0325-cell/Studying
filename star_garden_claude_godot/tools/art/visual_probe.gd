@@ -100,6 +100,7 @@ func launch():
 		return
 	if mode=="gallery":await gallery()
 	if mode=="chains":await chain_check()
+	if mode=="dragons":await dragon_check()
 	if mode=="screens":await screens()
 	if mode=="inputs":
 		preload_check()
@@ -307,6 +308,103 @@ func gallery():
 	await wait_frames(4)
 	await capture("boss")
 	board.queue_free()
+
+func dragon_check():
+	await begin(12)
+	var fx=layer_.field.effects
+	var actors=layer_.field.actors
+	var witness=load(get_script().resource_path.get_base_dir().path_join("breath_layers.gd"))
+	check(witness!=null,"paint observers")
+	if not witness:return
+	fx.front.queue_free()
+	fx.over.queue_free()
+	fx.front=fx.layer(witness.Red,20)
+	fx.over=fx.layer(witness.Gold,22)
+	for side in [-1,1]:
+		populate("red_dragon",false,12)
+		var s=run_.s
+		s.gauge=s.gaugeMax
+		var uid=s.board[12].uid
+		s.board[4]=run_.make_unit("red_dragon",1)
+		s.board[4].cooldown=99.
+		for foe in s.enemies:foe.progress=1950. if side<0 else 845.
+		await wait_frames(18)
+		# Rightward cast is issued before a pose exists at the new cell.
+		var slot=12 if side<0 else 17
+		if slot!=12:
+			# Queue both combat events before the renderer consumes this batch.
+			check(run_.move(12,slot).ok,"move immediately before cast")
+			check(actors.poses[uid].index==12 and s.board[slot].uid==uid,"cast between movement and redraw")
+		check(app.command(run_.cast("red_dragon")),"red cast "+str(side))
+		var spells=fx.skills.filter(func(a):return a.kind=="dragon")
+		check(spells.size()==1,"one red spell")
+		if not spells:continue
+		var event=spells[0]
+		check(event.get("caster",-1)==uid and signf(event.main.x-event.origin.x)==side,"red caster UID and direction "+str(side))
+		var matched=0
+		var samples=0
+		var max_error=0.
+		var moved=0.
+		var pull=0.
+		var push=0.
+		var first=Vector2.ZERO
+		var other_still=true
+		for i in 42:
+			if i==12:check(layer_.drop_unit(slot,slot+1),"move while breathing")
+			await process_frame
+			await RenderingServer.frame_post_draw
+			var sprite=actors.busy[uid]
+			var span=float(run_.textures["unit-red_dragon"].get("span",sprite.texture.get_width()/float(sprite.hframes)))
+			var jaw=sprite.transform*(Vector2(side*.1,-.426)*span)
+			if i==0:first=jaw
+			moved=maxf(moved,jaw.distance_to(first))
+			var recoil=(sprite.position.x-actors.poses[uid].cell.x)*side
+			if i>=7 and i<12:pull=minf(pull,recoil)
+			if i>=24:push=maxf(push,recoil)
+			if fx.pose(s.board[4],4)!=null:other_still=false
+			if i<30 and sprite.frame==(2 if side<0 else 3) and event.has("mouth"):
+				if event.mouth.distance_to(jaw)<.01 and actors.poses[uid].mouth.distance_to(jaw)<.01:matched+=1
+			# After contact the trailing end leaves the jaw by design.
+			if fx.front.drawn_at==fx.front.clock and fx.front.clock-event.birth<=event.peak+.15:
+				samples+=1
+				max_error=maxf(max_error,jaw.distance_to(fx.front.nozzle))
+			if i==29:await capture("red_left" if side<0 else "red_right")
+		print("RED side=",side," uid=",uid," caster=",event.get("caster",-1)," mouth_matches=",matched," travel=",moved," pull=",pull," push=",push," painted=",samples," max_error=",max_error)
+		check(matched==30 and moved>60.,"red follows rendered mouth across move "+str(side))
+		check(pull< -3. and push>5. and other_still,"red recoil only on caster "+str(side))
+		check(samples>=20 and max_error<.05,"red painted nozzle "+str(side))
+		await wait_frames(140)
+	for side in [-1,1]:
+		populate("gold_dragon",false,12)
+		var s=run_.s
+		s.gauge=s.gaugeMax
+		for foe in s.enemies:foe.progress=1950. if side<0 else 845.
+		await wait_frames(18)
+		check(app.command(run_.cast("gold_dragon")),"gold cast "+str(side))
+		check(s.goldCharge!=null and s.goldCharge.source==s.board[12].uid,"gold charge UID")
+		var samples=0
+		var max_error=0.
+		var oriented=true
+		for i in 410:
+			await process_frame
+			if s.goldCharge!=null:continue
+			await RenderingServer.frame_post_draw
+			var layer=fx.over
+			var rings=fx.rings.filter(func(r):return r.kind=="breathOut")
+			if not rings:continue
+			var breath=rings[0]
+			# The tail deliberately detaches after contact. Measure through impact.
+			if layer.clock-breath.birth>breath.meta.flight+.12:break
+			if layer.drawn_at!=layer.clock or layer.head_at!=layer.clock:continue
+			samples+=1
+			oriented=oriented and layer.flipped==(side<0) and signf(breath.meta.dest.x-layer.jaw.x)==side
+			max_error=maxf(max_error,layer.jaw.distance_to(layer.nozzle))
+			if samples==20:await capture("gold_left" if side<0 else "gold_right")
+		print("GOLD side=",side," flipped=",fx.over.flipped," painted=",samples," max_error=",max_error)
+		check(samples>=20 and oriented and max_error<.5,"gold painted jaw and nozzle "+str(side))
+		await wait_frames(170)
+	await wait_frames(120)
+	check(not app.write_failed and layer_.playing(),"live battle, valid memory checkpoints")
 
 func chain_check():
 	await begin(12)
