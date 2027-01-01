@@ -216,6 +216,7 @@ func make_pots():
 	grow_control.button_down.connect(start_hold)
 	grow_control.button_up.connect(end_hold)
 	grow_control.mouse_exited.connect(exit_grow)
+	grow_control.focus_exited.connect(exit_grow)
 	grow_control.sound=""
 	tray=layer(grow_control,Rect2(Vector2.ZERO,grow_control.size))
 
@@ -360,7 +361,10 @@ func end_hold():
 
 func exit_grow():
 	# Losing keyboard focus or dragging outside cancels the repeat.
-	if holding:end_hold()
+	if holding:
+		# A drag back over the button must not turn a cancelled press into a tap.
+		repeated=true
+		end_hold()
 
 func tap_bed():
 	if repeated:return
@@ -634,4 +638,4 @@ func leaving():
 
 
 func _notification(what):
-	if what in [NOTIFICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:end_hold()
+	if what in [NOTIFICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_WM_WINDOW_FOCUS_OUT]:exit_grow()
