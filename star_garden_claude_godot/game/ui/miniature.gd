@@ -18,6 +18,7 @@ var label_px=16
 var day=false
 var memory=false
 var portrait=false
+var formation_face=false
 var figure=""
 var order=0
 # 넓은 화면에서 왼쪽 판에 펼쳐진 카드
@@ -51,7 +52,8 @@ func mount(page,id,stamp,mark,boost):
 func enlist(page,id,power,slot):
 	var item=page.P.H[id]
 	owned=true
-	portrait=true
+	portrait=false
+	formation_face=true
 	caption=item.name
 	grade=item.rarity
 	figure=page.fmt(power)
@@ -62,7 +64,7 @@ func enlist(page,id,power,slot):
 	day=page.bright
 	label_px=15
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	ink=A.thumb(id,"figures")
+	ink=A.thumb(id,"faces")
 	return self
 
 func fit_text(value,at,px,col,weight,width,outline=0,family="body"):
@@ -96,7 +98,7 @@ func _draw():
 			A.slab(self,Rect2(w*(.60-.36*i),4.,n*(.62-.12*i),top-4.),Color(1,1,1,a*(1.-.25*i)),0.,.32)
 	var frame=Rect2(w*.13,h*.09,w*.74,top-h*.12) if relic else Rect2(5.,7.,w-10.,top-12.)
 	if not owned:frame=frame.grow(-3.)
-	var art=A.fit(frame,ink,Vector2(.5,.62) if relic else Vector2(.5,1.))
+	var art=A.fit(frame,ink,Vector2(.5,.62) if relic else Vector2(.5,.5) if formation_face else Vector2(.5,1.))
 	if owned:draw_texture_rect(ink,art,false)
 	else:draw_texture_rect(ink,art,false,Color(.38,.47,.63,.42) if day else Color(.42,.48,.68,.62))
 	var base=Color.WHITE if day else Color("1a2350")

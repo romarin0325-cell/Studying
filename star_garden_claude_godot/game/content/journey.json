@@ -60,7 +60,7 @@
       "color": "#f7b6d4",
       "pattern": "starlust",
       "warning": "사랑의 시험 · 별빛이 가득 차 있으면 60 감소",
-      "trait": "별빛이 가득 차 있으면 60 감소",
+      "trait": "사랑의 시험 발동 시 별빛이 최대치면 60을 빼앗음",
       "frame": 1
     },
     "curse_iris": {
