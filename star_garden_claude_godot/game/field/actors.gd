@@ -287,6 +287,10 @@ func advance(t,alpha):
 		var hand=Stance.socket(sprite_id,node.frame,width,p+offset,angle,squash)
 		if wind>.01 and not arena.app.low:gathering.append([hand,colors[id],wind])
 		poses[uid]={"hand":hand,"foot":foot+offset,"cell":cell,"id":id,"hero":u,"stun":stun,"index":i,"charge":is_charge,"focus":selected,"opacity":opacity,"scale":ease,"color":shade}
+		if id=="red_dragon":
+			# Facing, recoil, squash and the mouth use exactly the same sprite transform.
+			var socket=Vector2([0.,0.,-.1,.1][node.frame]*width/squash,-.426*width*squash)
+			poses[uid].mouth=p+offset+socket.rotated(angle)
 	for e in s.enemies:
 		if e.hp>0:
 			foe(e,lerpf(old_foes.get(e.uid,e.progress),e.progress,alpha),t)

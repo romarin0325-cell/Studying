@@ -291,9 +291,6 @@ func _replace_print(texture,id):
 	var fitted=span/maxf(span.x/dims.x,span.y/dims.y)
 	print_surface.texture=A.cut(texture,Rect2(rect.position*ratio+(dims-fitted)*Vector2(.5,.18),fitted))
 
-func _matches_stand(id,owner):
-	return is_inside_tree() and not is_queued_for_deletion() and current==id and is_instance_valid(owner) and is_instance_valid(preview) and preview.is_ancestor_of(owner)
-
 func preview_item(id):
 	if id==current or not is_inside_tree() or not is_visible_in_tree():return
 	if is_instance_valid(tiles.get(current)):tiles[current].chosen=false
@@ -334,7 +331,7 @@ func preview_item(id):
 		return
 	var stage_h=bottom_*(.62 if not memory else .74)
 	if not relic:
-		bust_stand(canvas,id,Rect2(0,0,span,stage_h),on)
+		figure_stand(canvas,id,Rect2(0,0,span,stage_h),on)
 		stand_plate(canvas,id,stage_h,span,bottom_,item,entry,relic,memory)
 		return
 	var pair=A.tints(item.rarity,on)
@@ -350,24 +347,22 @@ func preview_item(id):
 	if not on:p0.modulate=Color(.45,.53,.68,.55)
 	stand_plate(canvas,id,stage_h,span,bottom_,item,entry,relic,memory)
 
-# 상반신 그림은 뒤에서 읽어 온다. 그 전에는 같은 자리의 카드 그림을 먼저 깐다.
-func bust_stand(canvas,id,box,on):
-	var slot=cutout(canvas,A.thumb(id,"cards"),box,0.,8.,Vector2(.5,.4),{"round":Vector4(1,1,0,0),"wash":Color("14204f",.62),"wash_axis":Vector2(.25,1.),"wash_from":.80,"wash_to":1.25,"gray":0. if on else .85})
-	if not on:slot.modulate=Color(.86,.90,1.,.72)
-	var path=A.bust_path(id)
-	if ResourceLoader.has_cached(path):_bust_ready(load(path),id,slot)
-	else:app.stream.inspect_picture(path,_bust_ready.bind(id,slot))
-	var n=clampf(box.size.y*.36,120.,178.)
-	var spot=Rect2(box.end.x-n-6.,box.end.y-n-9.,n,n)
-	image(canvas,A._light,A.center(Vector2(spot.get_center().x,spot.end.y-5.),Vector2(n*.86,n*.18)),Color(.06,.10,.28,.46))
-	var small=art(canvas,A.thumb(id,"figures"),spot,Vector2(.5,1.))
+# 빠르게 동료를 바꿀 때도 같은 도감 속 전신 조각만 쓴다.
+func figure_stand(canvas,id,box,on):
+	var item=catalog[id]
+	var pair=A.tints(item.rarity,on)
+	gradient(canvas,box,[pair[0],pair[1]])
+	var span=minf(box.size.y-28.,box.size.x-16.)
+	var center_=box.get_center()-Vector2(0,7)
+	var ring=place(canvas,Astrolabe.new(),A.center(center_,span))
+	ring.set_ring(A.GRADE[item.rarity],1.45,true)
+	var spot=A.center(center_,span*.93)
+	image(canvas,A._light,A.center(Vector2(center_.x,spot.end.y),Vector2(span*.77,span*.14)),Color(.06,.10,.28,.5))
+	var small=art(canvas,A.thumb(id,"figures"),spot)
 	small.material=Doll.print_material()
 	if not on:small.modulate=Color(.60,.66,.82,.80)
 	if not reduced and Time.get_ticks_usec()-last_stand>150000:pulse_in(small,0.,Vector2(10,0),.16)
 	last_stand=Time.get_ticks_usec()
-
-func _bust_ready(tex,id,slot):
-	if tex and _matches_stand(id,slot):slot.texture=A.bust(id,slot.size,2.0,Vector2(.47,.42))
 
 func stand_plate(canvas,id,stage_h,span,bottom_,item,entry,relic,memory):
 	# 이름판은 그림 위로 비스듬히 올라온다.

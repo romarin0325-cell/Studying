@@ -4,6 +4,7 @@ extends Node2D
 const D=preload("res://field/palette.gd")
 const A=D.A
 const B=D.B
+const Landmarks=preload("res://field/landmarks.gd")
 const FloorShader=preload("res://field/floor.gdshader")
 const STONE=preload("res://art/vfx/floor-stone.png")
 const INLAY=preload("res://art/vfx/floor-inlay.png")
@@ -35,7 +36,8 @@ func bind(field):
 	chapter=B.chapter_for(arena.s)
 	morning=chapter.part==2
 	daylight=arena.app.bright
-	var tex=A.scenery(chapter,daylight)
+	var id=arena.s.get("rule","")
+	var tex=A.scenery(Landmarks.place(chapter,id),daylight)
 	var surface=Sprite2D.new()
 	surface.name="Stone"
 	surface.centered=false
@@ -49,6 +51,8 @@ func bind(field):
 	surface.material=paving
 	var way=ROADS.get(int(chapter.world),ROADS[0])
 	hue=way[0] if daylight else way[1]
+	var palette=Landmarks.SITES.get(id,[])
+	if palette:hue=Color(palette[1 if daylight else 2])
 	set_ink("sdr",not arena.use_hdr_2d)
 	set_ink("frame",Vector4(FRAME.position.x,FRAME.position.y,FRAME.size.x,FRAME.size.y))
 	set_tone("road",hue)
@@ -93,6 +97,18 @@ func bind(field):
 		set_tone("moon_line",Color("b9c9ff"))
 		set_tone("moon_glow",Color("6f8cff"))
 	add_child(surface)
+	if palette:
+		# The stone and metalwork change, while the simulation and the floor mask stay identical.
+		var edge=Color(palette[3])
+		set_tone("tile_low",Color("f5f8ff").lerp(hue,.42) if daylight else Color(palette[4]))
+		set_tone("tile",Color.WHITE.lerp(hue,.09) if daylight else edge.darkened(.25))
+		set_tone("groove",edge if daylight else hue.lightened(.42))
+		set_tone("tile_line",Color.WHITE if daylight else hue.lightened(.55))
+		set_tone("road_line",Color("fff2c1") if id in ["empire","temple"] else Color("d5f9ff"))
+		var silhouette=Landmarks.new()
+		add_child(silhouette)
+		silhouette.bind(id,daylight)
+
 	shade_=.92 if daylight else .80
 	polish()
 	gate=preload("res://field/archway.gd").new()

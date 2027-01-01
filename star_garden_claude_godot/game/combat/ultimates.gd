@@ -323,7 +323,7 @@ func cast(id: String) -> Dictionary:
 			strike.call(F.REQUIEM.factor)
 			event("requiem",{"points":points})
 		"lemonade":
-			var seconds=duration(F.LEMONADE.seconds*control)
+			var seconds=duration(F.LEMONADE.seconds*control)*chapter_ult_factor("lemonade")
 			for a in s.board:
 				if a:
 					a.disabled=0
@@ -381,5 +381,6 @@ func cast(id: String) -> Dictionary:
 	event("skill",plus({"hero":id,"name":F.RUMI_DREAM.name if dream else title,"kind":"dream" if dream else type,
 		"rank":u.rank,"goldCost":gold_cost,"origin":cell_point(s.board.find(u)),"support":support,
 		"locked":type in LOCKED,"targets":points},look))
+	_rule_after_cast(id)
 	return {"ok":true}
 

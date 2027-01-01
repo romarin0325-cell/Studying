@@ -1,0 +1,109 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+F,0,1,1,승,2630,1.000,great_detective+night_rabbit+star_boy+mushroom_king+snow_rabbit
+C,0,1,1.4,1,2630,1.000,0,0,0,1,20
+F,0,2,1,승,3467,1.040,lightning_sage+time_magician+avalanche_maid+santa+snow_rabbit
+C,0,2,2.6,1,3467,1.040,0,30,0,1,20
+F,0,3,1,승,3850,1.155,lightning_sage+time_magician+avalanche_maid+santa+snow_rabbit
+C,0,3,3.8,1,3850,1.155,0,40,0,1,20
+F,0,4,1,승,4134,1.229,lightning_sage+time_magician+avalanche_maid+santa+snow_rabbit
+C,0,4,5.1,1,4134,1.229,0,40,10,1,20
+F,0,5,1,승,4261,1.250,lightning_sage+time_magician+avalanche_maid+santa+snow_rabbit
+C,0,5,12.0,1,4261,1.250,0,50,30,1,20
+F,0,6,1,승,4394,1.282,lightning_sage+time_magician+avalanche_maid+santa+snow_rabbit
+C,0,6,14.8,1,4394,1.282,0,50,50,1,20
+F,0,7,1,승,4723,1.332,lightning_sage+phantom+time_magician+santa+snow_rabbit
+C,0,7,18.3,1,4723,1.332,0,70,50,1,20
+F,0,8,1,패 5웨이브,4723,1.332,lightning_sage+phantom+time_magician+santa+snow_rabbit
+F,0,8,2,패 5웨이브,5473,1.410,queen+lightning_sage+phantom+santa+snow_rabbit
+F,0,8,3,패 5웨이브,5473,1.477,queen+lightning_sage+phantom+santa+snow_rabbit
+F,0,8,4,승,5515,1.556,queen+lightning_sage+phantom+santa+snow_rabbit
+C,0,8,58.8,4,5515,1.556,1,90,50,0,14
+F,0,9,1,패 5웨이브,5603,1.364,queen+lightning_sage+phantom+santa+snow_rabbit
+F,0,9,2,패 5웨이브,5469,1.485,queen+phantom+santa+night_rabbit+snow_rabbit
+F,0,9,3,승,5511,1.568,queen+phantom+santa+night_rabbit+snow_rabbit
+C,0,9,84.2,3,5511,1.568,1,90,70,0,5
+F,0,10,1,승,5689,1.385,queen+lightning_sage+phantom+santa+snow_rabbit
+C,0,10,87.9,1,5689,1.385,1,100,70,0,5
+F,0,11,1,승,5869,1.417,queen+lightning_sage+phantom+santa+snow_rabbit
+C,0,11,91.9,1,5869,1.417,1,130,90,0,7
+M,0,1.5,11,5869,29,130,90,34
+F,0,12,1,승,6052,1.411,queen+storm_sage+lightning_sage+phantom+snow_rabbit
+C,0,12,187.9,1,6052,1.411,1,170,110,0,7
+F,0,13,1,승,6220,1.433,queen+storm_sage+lightning_sage+phantom+snow_rabbit
+C,0,13,191.6,1,6220,1.433,1,190,120,1,20
+F,0,14,1,승,6235,1.433,queen+storm_sage+lightning_sage+phantom+snow_rabbit
+C,0,14,195.5,1,6235,1.433,1,210,130,0,3
+F,0,15,1,패 5웨이브,6119,1.447,queen+storm_sage+cure_master+phantom+snow_rabbit
+F,0,15,2,승,6119,1.519,queen+storm_sage+cure_master+phantom+snow_rabbit
+C,0,15,209.0,2,6119,1.519,1,250,140,0,4
+F,0,16,1,패 5웨이브,6545,1.457,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,16,2,패 5웨이브,6545,1.530,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,16,3,승,6545,1.603,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,16,233.3,3,6545,1.603,1,260,160,0,9
+F,0,17,1,패 5웨이브,6603,1.468,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,17,2,승,6603,1.541,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,17,239.9,2,6603,1.541,1,280,170,0,1
+F,0,18,1,패 5웨이브,6678,1.478,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,18,2,패 5웨이브,6678,1.552,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,18,3,패 5웨이브,6678,1.626,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,18,4,패 5웨이브,6727,1.712,queen+storm_sage+phantom+flame_sage+snow_rabbit
+M,0,4.5,17,6727,56,300,180,41
+F,0,18,5,승,6915,1.831,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,18,451.8,5,6915,1.831,1,350,200,0,2
+F,0,19,1,승,6930,1.526,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,19,455.0,1,6930,1.526,1,360,210,0,13
+F,0,20,1,승,7033,1.541,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,20,459.4,1,7033,1.541,1,420,240,0,13
+F,0,21,1,패 5웨이브,7113,1.553,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,21,2,승,7113,1.630,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,21,466.9,2,7113,1.630,1,440,250,0,13
+F,0,22,1,패 5웨이브,7129,1.553,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,22,2,패 5웨이브,7129,1.630,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,22,3,패 5웨이브,7129,1.708,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,22,4,승,7179,1.798,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,22,513.6,4,7179,1.798,1,460,260,0,13
+F,0,23,1,승,7196,1.564,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,23,517.4,1,7196,1.564,1,480,270,0,6
+F,0,24,1,패 5웨이브,7298,1.579,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,24,2,승,7298,1.658,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,24,525.2,2,7298,1.658,1,500,280,0,5
+F,0,25,1,패 5웨이브,7385,1.594,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,25,2,패 5웨이브,7385,1.673,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,25,3,승,7385,1.753,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,25,545.3,3,7385,1.753,1,520,300,0,7
+M,0,9.0,25,7385,88,520,300,43
+F,0,26,1,패 5웨이브,7433,1.594,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,26,2,승,7433,1.673,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,26,1467.1,2,7433,1.673,1,640,350,0,9
+F,0,27,1,패 5웨이브,7444,1.594,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,27,2,패 5웨이브,7444,1.673,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,27,3,패 5웨이브,7496,1.765,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,27,4,승,7496,1.846,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,27,1512.7,4,7496,1.846,1,660,370,0,1
+F,0,28,1,패 5웨이브,7507,1.605,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,28,2,승,7507,1.685,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,28,1520.6,2,7507,1.685,1,670,390,0,3
+F,0,29,1,승,7574,1.620,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,29,1524.6,1,7574,1.620,1,700,390,0,5
+F,0,30,1,패 5웨이브,7582,1.620,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,30,2,패 5웨이브,7582,1.701,queen+storm_sage+phantom+flame_sage+snow_rabbit
+M,0,25.5,29,7582,110,720,400,44
+F,0,30,3,패 5웨이브,7696,1.807,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,30,4,승,7696,1.889,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,30,1666.3,4,7696,1.889,1,770,420,0,7
+F,0,31,1,패 5웨이브,7708,1.643,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,31,2,패 5웨이브,7708,1.725,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,31,3,패 5웨이브,7719,1.807,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,31,4,패 5웨이브,7719,1.889,queen+storm_sage+phantom+flame_sage+snow_rabbit
+M,0,28.5,30,7719,133,790,450,45
+F,0,31,5,패 5웨이브,7930,2.022,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,31,6,패 5웨이브,7930,2.106,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,31,7,패 5웨이브,7930,2.106,queen+storm_sage+phantom+flame_sage+snow_rabbit
+F,0,31,8,승,7930,2.106,queen+storm_sage+phantom+flame_sage+snow_rabbit
+C,0,31,1956.2,8,7930,2.106,1,900,490,0,9
+F,0,32,1,패 5웨이브,7667,1.653,venom+queen+phantom+flame_sage+snow_rabbit
+F,0,32,2,패 5웨이브,7667,1.735,venom+queen+phantom+flame_sage+snow_rabbit
+F,0,32,3,패 5웨이브,7667,1.818,venom+queen+phantom+flame_sage+snow_rabbit
+M,0,33.0,31,7667,163,930,510,46
+W,0,32,3

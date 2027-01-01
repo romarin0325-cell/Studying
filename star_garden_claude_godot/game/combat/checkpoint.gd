@@ -175,7 +175,7 @@ func _load_board() -> bool:
 		if not u is Dictionary or closed(i) or u.get("hero") not in s.deck: return false
 		u.merge({"birthWave":s.wave,"invincible":0})
 		if not _id(u.get("uid")) or not _id(u.get("rank"),C.MAX_RANK) or not _id(u.birthWave,latest) or not _id(u.get("mergedWave",1),latest): return false
-		if not _numeric(u,NUM_PIECE) or not _in(u.invincible,0,10) or not is_natural(u.get("clock",0),11): return false
+		if not _numeric(u,NUM_PIECE) or not _in(u.invincible,0,maxf(10,duration(F.LEMONADE.seconds*special("cure_master"))*chapter_ult_factor("lemonade"))) or not is_natural(u.get("clock",0),11): return false
 		if u.get("facing") not in ["down","up","left","right"]: return false
 		if u.hero=="miracle_larva":
 			if not u.has("form"): u.form="miracle_larva"

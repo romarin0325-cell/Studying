@@ -326,7 +326,12 @@ func act_dragon():
 	if ground:
 		if t>e.peak:form(CRACK,p,330.,c,1.-ramp(t,e.life-.35,e.life),1.,ramp(t,e.peak+.05,e.life-.1))
 		return
-	breath_cone(e.origin-Vector2(0,30),p,c,e.peak-.20,e.peak+.34)
+	var mouth=e.get("mouth",e.origin-Vector2(0,16))
+	var pose_=field.actors.poses.get(e.get("caster",-1))
+	if pose_ and pose_.has("mouth"):
+		mouth=pose_.mouth
+		e.mouth=mouth
+	dragon_stream(mouth,p,c,t,e.peak,.48,false)
 	each(func(q,age,j,_m):hit(FLAME,q,age,106.,j,.52,Color.WHITE,true))
 	if t>e.peak:
 		for j in 6:
@@ -522,14 +527,3 @@ func clock_hands(p,r,c,minute,hour,a):
 		draw_colored_polygon(PackedVector2Array([tail+d*4.,p+d*r*.18+side*.74,tip-d*6.,p+d*r*.18-side*.74]),Color(c.lightened(.55),a*alpha_gain))
 	draw_circle(p,r*.065,Color(.10,.08,.28,a*alpha_gain),true,-1,true)
 	draw_circle(p,r*.035,Color(c.lightened(.6),a*alpha_gain),true,-1,true)
-
-# 입에서 뻗어 나가 부딪히는 숨결. 그림의 왼쪽 끝이 입이다.
-func breath_cone(from,to,c,at,end,tone=Color.WHITE,wide=1.):
-	if t<at or t>end+.16:return
-	var d=to-from
-	var k=rise(t,at,at+.18)
-	var span=d.length()*k+60.*wide
-	var gone_=ramp(t,end-.06,end+.16)
-	var beat=1.+.05*sin(t*61.)
-	streak(from,from+d*k,c,30.*wide,1.,0.,1.-gone_)
-	prop("fire_breath",from,span,1.,d.angle(),gone_,false,Vector2(.02,.5),Vector2(1.,beat*wide*clampf(330./maxf(span,60.),.55,1.5)),tone)

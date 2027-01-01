@@ -67,6 +67,10 @@ func act_inferno():
 	sweep(tip,at,c,30.)
 	if ground:
 		form(HAZE,HEART,980.,Color("6a1006"),gate(t,.05,.30,e.life-.6,e.life-.1))
+		var fall=smoothstep(.14,at,t)
+		var shade=gate(t,.10,.32,at,at+.18)
+		form(HAZE,tip,Vector2(260,67)*(.56+.44*fall),Color("270929"),shade)
+		ring(tip,164.-109.*fall,Color("ffcc6d"),shade*.81,3.+fall*3.,.35)
 		if t>at:form(CRACK,tip,470.,c,1.-ramp(t,e.life-.45,e.life),rise(t,at,at+.16),ramp(t,at+.25,e.life-.05))
 		return
 	rush(tip,Color("ffdca6"),.12,at+.02,.36)
@@ -108,7 +112,13 @@ func act_execute():
 		var q=focus(m)
 		var age=t-m.at
 		var dir=(q-last).normalized() if q.distance_to(last)>4. else Vector2.RIGHT
-		streak(last,q,c,15.,ramp(age,-.085,.0),ramp(age,-.02,.15))
+		var extended=j>=5
+		var shade_=Color("ffdea4") if extended else c
+		streak(last,q,shade_,15.,ramp(age,-.085,.0),ramp(age,-.02,.15))
+		if extended and age>-.04 and age<.32:
+			var f=ramp(age,-.04,.32)
+			glyph("crescent",q,62.+57.*f,shade_,dir.angle()+f*.72,bell(f))
+			spark(q+dir*27.,13.,PEARL,bell(f),dir.angle(),1.7)
 		if age>-.05 and age<.20:
 			var shade=atlas.pose_frame("luna",2 if dir.x<0 else 3)
 			stamp(shade,q-dir*34.*(1.-ramp(age,-.05,.05))-Vector2(0,10),118.,0.,1.-ramp(age,.03,.20),Color(.62,.45,1.25))

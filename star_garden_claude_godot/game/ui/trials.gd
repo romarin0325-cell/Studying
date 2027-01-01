@@ -163,7 +163,7 @@ func pick_cards(base,w,h):
 		node.pivot_offset=box.size*.5
 		node.rotation=(i*2-1)*.055
 		plate(node,box.grow(4.),"tag",{"fill":GRADE_FILL.UR,"corner":9.,"lean":8.,"steep":true,"drop":Color("14204f66"),"depth":5.,"soft":14.})
-		cutout(node,A.bust(id,Vector2(cw-4.,ch-4.),1.9,Vector2(.5,.44)),Rect2(2,2,cw-4.,ch-4.),8.,5.)
+		art(node,A.thumb(id,"figures"),Rect2(6.,8.,cw-12.,ch-(34. if wide else 16.)))
 		badge(node,"UR",ch*.115,7.,clampf(cw*.30,28.,52.))
 		if wide:
 			# 이름은 카드 아랫변에 걸친 남색 띠 위에 놓는다. 편성 카드와 같은 방식이다.

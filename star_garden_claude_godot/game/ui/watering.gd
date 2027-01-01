@@ -5,18 +5,28 @@ var t=.0
 var tint
 var big=false
 var dimension=100.
-func pour(parent,pos,n,color,special):
+# 한 화단 위에는 물줄기 하나와 파문 하나만 유지한다. 새 입력이 오면 흐르던 물줄기를 연장한다.
+var until=0.
+var bloom_until=0.
+func pour(pos,n,color,special):
 	mouse_filter=MOUSE_FILTER_IGNORE
-	parent.add_child(self)
+	if not visible or position!=pos or t>=until:
+		t=.0
+		bloom_until=.0
 	position=pos
 	tint=color
-	big=special
 	dimension=n
-	return self
+	if special:bloom_until=t+.57
+	until=t+.62
+	visible=true
+	set_process(true)
+	queue_redraw()
 
 func _process(dt):
 	t+=dt
-	if t>=1.06:queue_free()
+	if t>=until:
+		hide()
+		set_process(false)
 	else:queue_redraw()
 
 func drop(at,n,c):
@@ -37,19 +47,23 @@ func leaf(at,n,angle,c):
 func _draw():
 	var x=dimension
 	var soil=Vector2(0.,.12)*x
-	for i in range(9 if big else 6):
-		var life=clampf((t-i*.045)/.40,0.,1.)
-		if life<=0. or life>=1.:continue
-		var at=soil+Vector2((.34*sin(i*4.17))*x*(.6+.4*life),-.98*x*(1.-life*life))
-		drop(at,x*(.034+.012*(i%3)),Color(Color("35c9ea") if i%2 else Color("8fe8fb"),smoothstep(0.,.12,life)*(1.-smoothstep(.9,1.,life))))
-	if t<=.26:return
-	var u=clampf((t-.26)/.8,0.,1.)
+	big=t<bloom_until
+	var tail=until-t
+	for i in range(8 if big else 5):
+		var age=t-i*.038
+		if age<0.:continue
+		var life=fposmod(age,.32)/.32
+		if tail<.23+(1.-life)*.32:continue
+		var at=soil+Vector2(.29*sin(i*4.17)*x*(.6+.4*life),-.84*x*(1.-life*life))
+		drop(at,x*(.033+.011*(i%3)),Color(Color("35c9ea") if i%2 else Color("8fe8fb"),smoothstep(0.,.12,life)*(1.-smoothstep(.85,1.,life))))
+	if t<=.11:return
+	var u=fposmod(t-.11,.51)/.51
 	var out=1.-pow(1.-u,3.)
-	var fade=1.-smoothstep(.45,1.,u)
+	var fade=smoothstep(0.,.08,u)*(1.-smoothstep(.46,1.,u))*smoothstep(0.,.21,tail)
 	draw_set_transform(soil,0.,Vector2(1.,.32))
 	for i in 2:
 		var r=x*(.14+(.46-.15*i)*out)
-		draw_arc(Vector2.ZERO,r,0.,TAU,52,Color(Color("35c9ea") if i==0 else Color.WHITE,fade),x*(.034-.012*i)*(1.-u*.8),true)
+		draw_arc(Vector2.ZERO,r,0.,TAU,36,Color(Color("35c9ea") if i==0 else Color.WHITE,fade),x*(.034-.012*i)*(1.-u*.8),true)
 	draw_set_transform(Vector2.ZERO)
 	for i in range(12 if big else 6):
 		var side=-1. if i%2 else 1.

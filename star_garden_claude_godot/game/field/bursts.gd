@@ -226,33 +226,22 @@ func strike(r,k,age):
 				prop("dream_star",p,(190.+230.*rise(k,0.,.34))*(1.+.10*bell(k,0.,.18)),1.,.06*sin(k*20.),ramp(k,.26,.68))
 				spray(p,r.seed,k,30,420.,Color("ffd0f0"),5.,20.)
 		"breathOut":
-			# 용이 고개를 젖혔다가 내밀며 실제 입에서 숨결을 뿜는다. 맞은 뒤에도 잠깐 이어지다가 입 쪽부터 끊긴다.
 			var to=r.meta.dest
 			var flight=r.meta.flight
-			var left=to.x<p.x-4.
-			var d=(to-p).angle()
-			var way=axis(d)
-			var draw_=bell(age,-.02,flight*.34)
-			var push=rise(age,flight*.26,flight*.46)
-			var loose=1.-ramp(k,.72,1.)
-			var beat=Vector2(sin(age*67.),cos(age*79.))*2.4*push*loose
-			var n=292.*clampf(swell(age,0.,flight*.30),0.,1.15)
-			var centre=p-Vector2(0,30.)-way*(18.+34.*draw_-22.*push)+beat
-			var jaw=Vector2(.355,-.150 if not left else .150)*n
-			var mouth=centre+jaw.rotated(d)
-			var line=to-mouth
-			var reach_=rise(age,flight*.30,flight)
-			var cut=ramp(k,.62,.96)
-			if reach_>0. and cut<1.:
-				var from=mouth+line*cut*.72
-				var span=(line.length()*(1.-cut*.72)+118.)*lerpf(.16,1.,reach_)
-				var wide=(1.+.06*sin(age*58.))*r.meta.power*(1.-.42*cut)
-				form(HAZE,mouth,210.,c,.9*loose)
-				streak(from,from+line.normalized()*span*.9,PEARL,40.*r.meta.power*(1.-cut),1.,0.,1.-cut)
-				# 위아래를 번갈아 뒤집어 불길이 일렁이게 한다.
-				var turn=fposmod(floorf(age*15.),2.)>.5
-				prop("gold_breath",from,span,1.,line.angle()+(PI if turn else 0.),ramp(k,.70,1.),turn,Vector2(.004,.46),Vector2(1.,wide*clampf(300./maxf(span,60.),.72,1.5)))
-			prop("gold_dragon",centre,n,1.,d if not left else d-PI,ramp(k,.66,1.),left,Vector2(.5,.5))
+			var rest=p-Vector2(0,31.)
+			var way=rest.direction_to(to)
+			var d=way.angle()
+			var left=way.x<0.
+			var inhale=bell(age,0.,flight*.35)
+			var push=smoothstep(flight*.18,flight*.50,age)
+			var recoil=bell(age,flight*.48,flight+.42)
+			var n=292.*smoothstep(-.04,flight*.25,age)
+			var reach=minf(74.,rest.distance_to(to)*.28)
+			var mouth=rest+way*(reach*(.57+.43*push)-24.*inhale-11.*recoil)
+			var gone_=smoothstep(flight+.33,flight+.62,age)
+			# Painted gold dragon jaw is at (633,250) in its 760 by 532 source.
+			prop("gold_dragon",mouth,n,1.-gone_,d-PI if left else d,gone_,left,Vector2(.833,.47))
+			dragon_stream(mouth,to,c,age,flight,.54,true,r.meta.power)
 
 # 보스의 방해. 색과 모양이 필살기와 섞이지 않게 짙은 자주와 노랑만 쓴다.
 func trouble(r,k,age):

@@ -42,7 +42,7 @@ func mount(page,id,stamp,mark,boost):
 	label_px=17 if wide else 15
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	portrait=not memory and not relic
-	var book=("album" if owned else "cards") if memory else "relics" if relic else "cards"
+	var book=("album" if owned else "figures") if memory else "relics" if relic else "figures"
 	ink=A.thumb(id,book)
 	if memory:wash=A.gradient([Color("16245000"),Color("162450d9"),Color("162450f2")],false,[0.,.62,1.])
 	return self
@@ -62,7 +62,7 @@ func enlist(page,id,power,slot):
 	day=page.bright
 	label_px=15
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	ink=A.thumb(id,"cards")
+	ink=A.thumb(id,"figures")
 	return self
 
 func fit_text(value,at,px,col,weight,width,outline=0,family="body"):
@@ -84,19 +84,20 @@ func _draw():
 	var strip=47. if figure else clampf(h*.215,28.,38.)
 	var top=h-strip
 	var tone=A.GRADE[grade]
-	# 동료는 상반신 그림이 칸을 채우고, 유물은 등급 바탕 위에 놓인다.
+	# Small lists share one SD atlas. Keep the entire silhouette visible.
 	if portrait:
-		draw_texture_rect(A.cover(ink,Vector2(w-4.,top-2.),Vector2(.5,.4)),Rect2(2.,2.,w-4.,top-2.),false,Color.WHITE if owned else Color(.62,.72,.90,.34) if day else Color(.50,.58,.86,.30))
+		var aura=Color(tone,.20 if day else .37)
+		draw_texture_rect(A._light,Rect2(2.,2.,w-4.,top-2.),false,aura)
+		draw_texture_rect(A._light,Rect2(w*.14,top-15.,w*.72,15.),false,Color(.09,.11,.32,.38))
 	elif owned:
 		var n=w*.34
 		var a=.55 if day else .16
 		for i in (3 if grade=="UR" else 2 if grade=="SR" else 1):
 			A.slab(self,Rect2(w*(.60-.36*i),4.,n*(.62-.12*i),top-4.),Color(1,1,1,a*(1.-.25*i)),0.,.32)
-	var frame=Rect2(w*.13,h*.09,w*.74,top-h*.12) if relic else Rect2(3.,4.,w-6.,top+3.)
+	var frame=Rect2(w*.13,h*.09,w*.74,top-h*.12) if relic else Rect2(5.,7.,w-10.,top-12.)
 	if not owned:frame=frame.grow(-3.)
 	var art=A.fit(frame,ink,Vector2(.5,.62) if relic else Vector2(.5,1.))
-	if portrait:pass
-	elif owned:draw_texture_rect(ink,art,false)
+	if owned:draw_texture_rect(ink,art,false)
 	else:draw_texture_rect(ink,art,false,Color(.38,.47,.63,.42) if day else Color(.42,.48,.68,.62))
 	var base=Color.WHITE if day else Color("1a2350")
 	A.slab(self,Rect2(1.,top,w-2.,strip-1.),base,7.,0.,Color.TRANSPARENT,0,Vector4(0,0,1,1))
@@ -137,7 +138,7 @@ func _draw_page():
 		draw_texture_rect(wash,Rect2(3,h-50,w-6,47),false)
 		fit_text(caption,Vector2(w*.5,h-18),15 if wide else 13,Color.WHITE,800,w-10.)
 		return
-	draw_texture_rect(A.cover(ink,Vector2(w-4.,h-48.),Vector2(.5,.4)),Rect2(2.,2.,w-4.,h-48.),false,Color(.62,.72,.90,.30) if day else Color(.50,.58,.86,.26))
+	draw_texture_rect(ink,A.fit(Rect2(5.,6.,w-10.,h-57.),ink),false,Color(.62,.72,.90,.30) if day else Color(.50,.58,.86,.26))
 	var base=Color.WHITE if day else Color("1a2350")
 	A.slab(self,Rect2(1.,h-46.,w-2.,45.),base,7.,0.,Color.TRANSPARENT,0,Vector4(0,0,1,1))
 	draw_rect(Rect2(1.,h-47.,w-2.,2.),Color("d5e0ee") if day else Color("3c4b85"))

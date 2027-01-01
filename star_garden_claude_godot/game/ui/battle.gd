@@ -54,7 +54,7 @@ func build():
 func backdrop(chapter,layout):
 	var full=outer
 	block(self,full,Color("dcecf8") if bright else Color("141d46"))
-	vista=image(self,A.scenery(chapter,bright),full)
+	vista=image(self,A.scenery(Terrace.Landmarks.place(chapter,s.get("rule","")),bright),full)
 	vista.material=ShaderMaterial.new()
 	vista.material.shader=preload("res://ui/vista.gdshader")
 	var unit=area.size.x/D.GROUND.x

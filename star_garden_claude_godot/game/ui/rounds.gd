@@ -97,14 +97,18 @@ func show_face():
 		face.queue_free()
 		face=null
 	if not main:return
-	var tex=A.boss(main)
-	var ts=Vector2(tex.get_size())
-	# 보스 그림의 얼굴과 어깨가 띠에 꽉 차게 잘라 쓴다.
-	var span=ts.x*.74
-	var tall=span*card.size.y/photo_w
-	var crop=A.cut(tex,Rect2((ts.x-span)*.5,ts.y*.36-tall*.5,span,tall))
 	var box=Rect2(card.position+Vector2(3,2.5),Vector2(photo_w,card.size.y-5.))
+	var crop=wave_portrait(main,box.size)
 	face=fight.cutout(self,crop,box,SLOPE*50.,3.,Vector2(.5,.5))
+
+## 도감 원형 메달의 공통 눈높이는 54%다. 위쪽 왕관보다 눈을 기준으로 띠를 자른다.
+static func wave_portrait(id,area):
+	var tex=A.boss(id)
+	var ts=Vector2(tex.get_size())
+	var span=ts.x*.74
+	var tall=span*area.y/area.x
+	var eye=.56 if id=="poseidon" else .54
+	return A.cut(tex,Rect2((ts.x-span)*.5,ts.y*eye-tall*.48,span,tall))
 
 func ink(c):
 	return Day.text(c) if sunrise else Day.light(c)

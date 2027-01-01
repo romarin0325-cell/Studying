@@ -182,7 +182,7 @@ func draw_arrival():
 		tilt(c+Vector2(-w*.5+tw*.5+20.*u,h*.5+w*.5*K-2.*u),Vector2.ONE*lerpf(1.5,1.,out(k)))
 		A.slab(self,Rect2(-tw*.5,-15.*u,tw,30.*u),Color.WHITE,3.,.2)
 		A.slab(self,Rect2(-tw*.5,-15.*u,36.*u,30.*u),Color(r.color),3.,.2)
-		draw_texture_rect(A.icon("rule-"+rule),A.center(Vector2(-tw*.5+18.*u,0),20.*u),false,NAVY if rule in ["shower","mist"] else Color.WHITE)
+		draw_texture_rect(A.icon("rule-"+rule),A.center(Vector2(-tw*.5+18.*u,0),20.*u),false,NAVY if rule in ["shower","mist","temple","ruins","canyon"] else Color.WHITE)
 		A.draw_label(self,r.name,Vector2(18.*u,0),px,NAVY,860)
 		upright()
 
