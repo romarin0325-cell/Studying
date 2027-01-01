@@ -1,5 +1,5 @@
 base a3a85a77c9b564548002a243f6a75853d7dc70ca
-visual 73b6b0cdcb76f91b50484d537fd165a60adb0c46 (game tree)
+visual 59820a62eb4511165f9df629ec48996e48338be4 (game tree)
 rules c88940f5ac193ab9d09f68cbdd266eea6f1fde31
 overlap 0
 OK 31abd419132e24ec800e24a91120acffdda2e7ba art/cast/cinderella.png
@@ -24,8 +24,8 @@ OK d85e8a5234794ae6937364739fd20f8b4e5b623f field/brush.gd
 OK 926c65ba8322869516bae5ad4b0ef6a105a7f476 field/bursts.gd
 OK 596554c301e42bf308e019c38d8688e4c543dac5 field/climate.gd
 OK 8747eb93dbcb6ec1942443f40e1243709ebf9c5c field/crew.gd
-OK 161c1bca96d43b0887e7d064c6dafbfff3691dba field/director.gd
-OK b9ae25a219476c85e7e26bddd1d6e53021714592 field/grammar.gd
+OK bfcbbc783cf4c0d08f9f3aa1e95da44f116b4f5a field/director.gd
+OK c2dba37562e57b2c72204cbe5270c9092e27ccf7 field/grammar.gd
 OK 0e50e419c9a5911a701e2871bc706dd75b303f1b field/ink.gdshader
 OK c6db45adcdc713362f9d53204b051db270b14d17 field/landmarks.gd
 OK be77025cc820568a35b9e1a77c7b76606bcaa2cb field/landmarks.gd.uid
