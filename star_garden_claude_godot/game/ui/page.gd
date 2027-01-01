@@ -535,7 +535,7 @@ func five(parent,area,deck,select=null,prefix="member_",hide_text=false):
 		var col=A.GRADE[item.rarity] if item else MUTE
 		if item:
 			var frame=plate(b,Rect2(0,0,w,n),"tag",{"fill":GRADE_FILL[item.rarity],"corner":7.,"lean":7.,"facet":0.,"drop":Color("24407f2e"),"depth":2.,"soft":6.})
-			art(frame,A.thumb(id,"figures"),Rect2(4,3,w-8,n-7))
+			art(frame,A.thumb(id,"faces"),Rect2(4,3,w-8,n-7))
 			if not hide_text:badge(frame,item.rarity,-1,n-19,33)
 		else:
 			plate(b,Rect2(0,0,w,n),"dark",{"lean":7.})

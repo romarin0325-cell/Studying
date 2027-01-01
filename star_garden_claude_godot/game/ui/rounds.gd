@@ -27,7 +27,6 @@ var next_boss=0
 var done=false
 var sunrise=false
 var wide=false
-var draw_hint=false
 var last=[]
 var live=false
 var row=26.
@@ -44,7 +43,6 @@ func bind(page):
 	total=B.last_wave(s.mode)
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	mouse_filter=MOUSE_FILTER_IGNORE
-	draw_hint=page.p.cleared<3
 	row=24. if size.y<110. else 28.
 	card=Rect2(0,row+5.,size.x,size.y-row-5.)
 	photo_w=clampf(card.size.y*1.14,72.,112.)
@@ -179,6 +177,10 @@ func plain(soft,deep):
 	label("누적 피해 %s"%fight.fmt(s.stats.damage),x-3.,mid+12.,15,soft,700)
 	label("축복 %d개"%s.blessings.size(),card.end.x-24.,mid,16,ink(A.GOLD),800,2)
 
+static func boss_detail(id,forecast_line=""):
+	var info=B.C.BOSSES[id]
+	return forecast_line if forecast_line else info.get("trait",info.get("warning",""))
+
 func royal(soft,deep):
 	var info=B.C.BOSSES[main]
 	var hue=Color(info.color)
@@ -189,9 +191,8 @@ func royal(soft,deep):
 	var x=photo_w+h*SLOPE*.5+12.
 	var right=card.end.x-h*SLOPE*.5-10.
 	var sigil=glance.line!=""
-	var text=glance.line if sigil else info.get("trait",info.get("warning",""))
-	if draw_hint and not live and s.phase not in ["defeat","victory"]:
-		text="이름과 성급이 같은 동료를 겹치면 합성됩니다" if s.wave<2 else "초상화를 길게 누르면 필살기 정보를 볼 수 있습니다"
+	var text=boss_detail(main,glance.line)
+	# 이 띠는 보스의 능력과 대응법만 알린다. 조작 안내는 초보 안내/도움말에서 맡는다.
 	var tx=x-h*SLOPE*.22+(23. if sigil else 0.)
 	# 좁은 화면에서는 글자를 줄이고, 그래도 넘치면 두 줄로 나눈다.
 	var px=15 if h>=70. else 14

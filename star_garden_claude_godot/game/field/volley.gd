@@ -142,19 +142,20 @@ func spread(id,p,c,gain,q,wake):
 		var radius=B.H[id].radius
 		# The blade is the focus of Zeke's spin. Let the outline recede behind it.
 		if id=="zeke":amount*=.86-.37*minf(1.,wake*2.)
+		if id=="guardian":amount*=.72*(1.-.30*smoothstep(0.,.72,wake))
 		var progress=rise(wake,0.,1.)
 		var r=radius*(.09+.91*travel+.065*progress)
 		var inner=radius*(.06+.52*travel+.37*progress)
 		# Both rims and the gradient share one quad. A stack of pulses no longer
 		# composites three separate glows over every face in the formation.
-		form(RIPPLE,p,r*2.24,c,amount,clampf(3.8*gain/r,.006,.31),inner/r)
+		form(RIPPLE,p,r*2.24,c,amount,clampf((2.9 if id=="guardian" else 3.8)*gain/r,.006,.31),inner/r)
 		if id=="guardian":
 			var n=3 if low else 6
-			var tint=c.lightened(.51)
+			var tint=c.lightened(.35)
 			var orbit=lerpf(inner,r,.64)
 			for j in n:
 				var a=j*TAU/n+.28*(q+wake)
-				spark(p+axis(a)*orbit,7.*gain,tint,.7*amount,a,1.26)
+				spark(p+axis(a)*orbit,5.5*gain,tint,.55*amount,a,1.26)
 		elif id=="zeke":
 			part("zeke-spin",mini(2,int(q*3)),p,r*1.30,amount*.62,(q+wake)*2.)
 		elif id=="behemoth":part("effects-behemoth",2,p,r*1.66,amount*.70,(q+wake)*.6)
@@ -197,13 +198,13 @@ func trace(e):
 			elif hit=="cinderella":
 				part("ur-kit",11,pos,e.size,alpha,angle,hue)
 			elif hit in ["guardian","behemoth","zeke"]:
-				ring(pos,e.size*(.17+.43*rise(k,0.,1.)),hue,alpha*.64,3.*(1.-k),.62)
+				ring(pos,e.size*(.17+.43*rise(k,0.,1.)),hue,alpha*(.46 if hit=="guardian" else .64),3.*(1.-k),.62)
 			elif hit in ["time_ruler","time_magician"]:glyph("gear",pos,e.size,hue,k*PI,alpha)
 			elif hit=="galaxy_whale":part("orbit-sea",0,pos,e.size,alpha,angle+k)
 			elif hit=="venom":glyph("lily",pos,e.size,hue,angle,alpha)
 			elif hit=="gold_dragon":part("gold-breath",5,pos,e.size*.83,alpha*.68,angle)
 			elif hit=="frost_witch":glyph("spikes",pos,e.size,FROST,0.,alpha)
-			stamp(atlas.contact(hit,e.form),pos,e.size*(.45+.8*rise(k,0.,.69)),angle,alpha*(.54 if hit in ["guardian","gold_dragon"] else .84))
+			stamp(atlas.contact(hit,e.form),pos,e.size*(.45+.8*rise(k,0.,.69)),angle,alpha*(.40 if hit=="guardian" else .54 if hit=="gold_dragon" else .84))
 			spray(pos,e.seed,k,5 if e.size>90 else 3,e.size*.67,hue,2.,14.,angle,4.)
 		"fire":
 			var dir=axis(e.angle)
@@ -213,11 +214,14 @@ func trace(e):
 			ring(pos,32.-17.*rise(k,0.,1.),hue,alpha,2.)
 			glyph("ring",pos,86.,hue,k*TAU,alpha)
 
-# 황금용의 숨결은 bursts의 breathOut이 용의 입에서부터 그린다. 움직임을 줄이면 곧은 빛줄기 하나로 대신한다.
+# 움직임 줄이기에서도 낙하 지점을 가리킨다. 전장을 가로지르는 광선/큰 섬광은 생략한다.
 func breath(v):
 	if not reduced:return
-	var from=D.unit_point(v.origin)-Vector2(0,60)
-	streak(from,D.lane_point(v.to),Color("ffb41f"),40.,1.,0.,1.)
+	var target=D.lane_point(v.to)
+	var k=ramp(v.total-v.life,0.,v.total)
+	ring(target,float(v.radius),Color("ffb41f"),.55,2.5)
+	if k>.46:
+		stroke(target-Vector2(0,72),target,Color("ffe4a3"),5.,.45*smoothstep(.46,1.,k))
 
 # Trace the same curve the projectile follows. Both sides use the same
 # perpendicular so the strip never folds while approaching a nearby target.

@@ -16,9 +16,17 @@ class Red extends "res://field/royals.gd":
 class Gold extends "res://field/bursts.gd":
 	var nozzle
 	var jaw
+	var inlet
+	var leg=""
+	var drawn_leg=""
 	var flipped
 	var head_at=-1.
 	var drawn_at=-1.
+
+	func dragon_stream(mouth,to,c,age,arrival,hold,gold,power=1.,head_progress=-1.):
+		inlet=mouth
+		leg="rise" if to.y<mouth.y else "fall"
+		super.dragon_stream(mouth,to,c,age,arrival,hold,gold,power,head_progress)
 
 	func stamp(tex,p,n,theta=0.,alpha=1.,c=Color.WHITE,flip=false,mode=-1,gone=0.):
 		super.stamp(tex,p,n,theta,alpha,c,flip,mode,gone)
@@ -31,4 +39,5 @@ class Gold extends "res://field/bursts.gd":
 			head_at=clock
 		elif tex==atlas.prop("gold_breath"):
 			nozzle=p+(Vector2(-.496,0.)*n).rotated(theta)
+			drawn_leg=leg
 			drawn_at=clock

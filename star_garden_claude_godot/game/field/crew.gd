@@ -322,7 +322,10 @@ func act_dragon():
 	var c=Color("ff5a22")
 	var p=e.main
 	cast(c)
+	var opacity_before=alpha_gain
+	if ground and t<e.peak:alpha_gain*=.40
 	area(p,e.cue.get("radius",180.),c,.06,e.peak,.60)
+	alpha_gain=opacity_before
 	if ground:
 		if t>e.peak:form(CRACK,p,330.,c,1.-ramp(t,e.life-.35,e.life),1.,ramp(t,e.peak+.05,e.life-.1))
 		return
@@ -331,12 +334,9 @@ func act_dragon():
 	if pose_ and pose_.has("mouth"):
 		mouth=pose_.mouth
 		e.mouth=mouth
-	dragon_stream(mouth,p,c,t,e.peak,.48,false)
-	each(func(q,age,j,_m):hit(FLAME,q,age,106.,j,.52,Color.WHITE,true))
-	if t>e.peak:
-		for j in 6:
-			var dir=axis(j*TAU/6.+.4)
-			blaze(p+dir*112.+Vector2(0,26),72.,110.,c,ramp(t,e.peak+.16,e.life-.15),j*3.+e.seed,ramp(t,e.peak+j*.02,e.peak+.08+j*.02))
+	dragon_stream(mouth,p,c,t,e.peak,.14,false)
+	dragon_bloom(p,c,t-e.peak,e.cue.get("radius",180.),e.seed)
+	each(func(q,age,j,_m):hit(FLAME,q,age,78.,j,.40,Color.WHITE,true))
 
 func act_mirror():
 	# 퍼펙트플랜: 가장 센 적에게 거울을 겨눈다. 5초 뒤 모인 피해를 되돌린다

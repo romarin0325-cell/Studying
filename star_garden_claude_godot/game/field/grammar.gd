@@ -296,9 +296,9 @@ func pose(item,u,i,age):
 			out.facing="down"
 	return out
 
-# Mouth and target remain in field space. The painted nozzle never changes
-# orientation or jumps between mirrored frames. Front and tail move separately.
-func dragon_stream(mouth,to,c,age,arrival,hold,gold,power=1.):
+# 입에서 나오는 숨결은 작게, 도착 뒤의 폭발은 따로 그린다. 같은 붓과 물감은 유지한다.
+# 머리/꼬리와 불꽃 조각이 따로 움직여 한 그림을 길게 늘린 인상을 줄인다.
+func dragon_stream(mouth,to,c,age,arrival,hold,gold,power=1.,head_progress=-1.):
 	if age<0. or age>arrival+hold:return
 	var line=to-mouth
 	var length=line.length()
@@ -306,37 +306,74 @@ func dragon_stream(mouth,to,c,age,arrival,hold,gold,power=1.):
 	var normal=line.normalized().orthogonal()
 	var f=ramp(age,0.,arrival)
 	var after=ramp(age,arrival,arrival+hold)
-	var breath=smoothstep(.0,.28,f)*(1.-smoothstep(.56,.98,after))
+	var breath=smoothstep(0.,.18,f)*(1.-smoothstep(.30,1.,after))
 	var heat=Color("fff39c" if gold else "ffac45")
-	var head=ramp(f,.19,1.)
-	head*=1.+.25*(1.-head)
-	var tail=smoothstep(.37,1.,after)
+	var head=clampf(head_progress,0.,1.) if head_progress>=0. else rise(f,.08,1.)
+	var tail=smoothstep(.38,1.,after)
 	var source=mouth+line*tail
 	var tip=mouth+line*head
 	var span=length*(head-tail)
-	var charge=bell(f,0.,.52)
-	mist(mouth,52.+75.*charge,c,(.43*breath+.51*charge)*(1.-tail))
-	spark(mouth,(11.+8.*charge)*power,heat,maxf(breath,charge)*(1.-tail),line.angle(),1.13)
+	var charge=bell(f,0.,.32)
+	mist(mouth,28.+20.*charge,c,(.30*breath+.26*charge)*(1.-tail))
+	spark(mouth,(7.+4.*charge)*power,heat,maxf(breath*.60,charge)*(1.-tail),line.angle(),1.13)
 	if span<1.:return
-	var girth=power*(.93+.044*sin(21.*age))*(1.-.65*tail)
-	var width=minf(242. if gold else 166.,span*.66)*girth
+	var width=minf(68. if gold else 46.,span*.47)*power*(1.+.09*sin(age*24.))*(1.-.65*tail)
 	var key="gold_breath" if gold else "fire_breath"
-	var pin=Vector2(.004,.50 if gold else .52)
 	var ratio=.6444 if gold else .5814
-	# Draw the stream behind the mouth. The head is bounded by the live target.
-	streak(source,tip,c,width*.30,1.,0.,breath*.49)
-	prop(key,source,span,breath,line.angle(),.24*tail,false,pin,Vector2(1.,width/(span*ratio)))
-	streak(source,tip,heat,clampf(width*.046,2.,12.),.94,.0,breath*(.54 if gold else .38))
-	for j in (4 if low else 10):
-		var q=fposmod(age*(2.5 if gold else 3.1)+j*.38197,1.)
+	# 그림의 입구는 입에 고정한다. 안쪽 곡선과 입자만 앞으로 흐른다.
+	prop(key,source,span,breath*.86,line.angle(),.32*tail,false,Vector2(.004,.50 if gold else .52),Vector2(1.,width/(span*ratio)))
+	for j in (3 if low else 6):
+		var q=fposmod(age*(3.4 if gold else 4.1)+j*.38197,1.)
 		var side=-1. if j%2==0 else 1.
-		var band=normal*side*(.29+.08*sin(j*3.1+q*TAU))*width
-		var tip_=source.lerp(tip,q)+band*q
-		var rear=maxf(q-.18,0.)
-		var alpha=breath*bell(q)
-		stroke(source.lerp(tip,rear)+band*rear,tip_,heat,2.8*power,alpha*.78)
-		if gold:spark(tip_,5.7,PEARL,alpha,line.angle(),1.45)
-		else:mist(tip_,15.,heat,alpha*.8)
-	if f>=1.:
-		mist(to,width*.78,c,breath*.62)
-		ring(to,13.+46.*rise(after,0.,.73),heat,breath*.67,3.8,.65)
+		var drift=normal*side*sin(q*PI)*width*.22
+		var pos=source.lerp(tip,q)+drift
+		var alpha=breath*bell(q)*.70
+		# 짧고 굽은 불꽃이 앞선과 함께 흘러간다. 딱딱한 직선의 두께를 늘리지 않는다.
+		form(TONGUE,pos,Vector2(width*(.32+.24*q),minf(span*.46,54.+48.*q)),heat,alpha,q*.60,fposmod(j*.317,1.),line.angle()+PI*.5)
+		if gold:spark(pos,3.6*power,PEARL,alpha*.65,line.angle(),1.5)
+		else:mist(pos,13.*power,heat,alpha*.30)
+
+# 웹판의 발사→머리 위 섬광→낙하 박자를 사용하되, 클로드판의 불꽃 붓을 쓴다.
+static func gold_sky(target):
+	return Vector2(target.x,maxf(120.,target.y-330.))
+
+func gold_sky_breath(mouth,to,c,age,flight,power,side):
+	var q=age/maxf(flight,.001)
+	var sky=gold_sky(to)
+	if q<.55:
+		dragon_stream(mouth,mouth+Vector2(side*84.,-220.),c,age,flight*.48,flight*.07,true,power*.52)
+	var opening=gate(q,.29,.50,.62,.85)
+	if opening>.004:
+		var swell_=rise(q,.29,.50)
+		ring(sky,22.+31.*swell_,Color("ffe8ac"),opening*.78,2.8,.28)
+		mist(sky,Vector2(98.,38.),c,opening*.35)
+		spark(sky,19.*bell(q,.34,.64),PEARL,opening,.0,.65)
+	# 0.46에서 내려오기 시작해 실제 전투 타격 시각(1.0)에 닿는다.
+	if q>=.46:
+		var fall=clampf((q-.46)/.54,0.,1.)
+		# 앞선은 처음에 가늘게, 마지막에 빠르게 내려꽂힌다.
+		dragon_stream(sky,to,c,age-flight*.46,flight*.54,.18,true,power*1.10,pow(fall,1.65))
+
+func dragon_bloom(p,c,age,radius,seed_value,gold=false):
+	var life=.76 if gold else .68
+	if age<0. or age>=life:return
+	var k=age/life
+	var heat=Color("fff1bd" if gold else "ffd384")
+	# 짧은 핵 → 부푼 불꽃 → 위로 흩어짐. 모든 부분을 함께 확대하는 큰 원은 쓰지 않는다.
+	smite(p,radius*.84,c,ramp(age,-.025,.23),seed_value,Vector2(1.,.73))
+	var core=gate(age,-.01,.025,.07,.19)
+	mist(p,radius*.98,heat,core*.70)
+	var count=4 if low else 6
+	for j in count:
+		var f=ramp(age,j*.013,.42+j*.037)
+		if f<=0. or f>=1.:continue
+		var a=j*TAU/count+.28+rand01(seed_value,j)*.35
+		var reach=radius*(.18+.43*rand01(seed_value+3,j))*rise(f,0.,.75)
+		var pos=p+axis(a)*reach-Vector2(0,32.*f)
+		puff(pos,radius*(.32+.12*rand01(seed_value+6,j)),c if j%2 else heat,f,seed_value+j,.76,.83)
+		if j%2==0:
+			tongue(pos+Vector2(0,22),radius*.31,radius*(.40+.37*rise(f,0.,.5)),heat,f,seed_value+j,.65*bell(f))
+	var remain=1.-ramp(k,.42,1.)
+	if gold:part("gold-breath",3,p-Vector2(0,22),radius*1.20,remain*.66,0.,Color.WHITE,ramp(k,.22,.86))
+	else:hit_art("fx-hits_a",FLAME,p-Vector2(0,22),radius*.88,remain*.66,0.,ramp(k,.22,.86))
+	spray(p,seed_value,k,5 if low else 9,radius*.86,c,3.5,46.)

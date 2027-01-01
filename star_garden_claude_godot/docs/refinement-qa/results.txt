@@ -1,0 +1,75 @@
+Follow-up verification, 2027-01-02 JST
+Base: 5632f7885628396ed2df6015e7ddc18760197b66
+Godot 4.8.stable Linux cloud, headless Dummy renderer
+No new rendered capture/visual acceptance; Xorg local socket creation failed.
+Synthetic geometry and existing battle fixtures only. Real Windows replay is still required.
+
+=== parse ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+scripts=193 bad=0
+
+=== refinement ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+refinement checks=95 failures=0
+
+=== chapter_rules_check ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RULE_TEST seed=20270101 step=0.05 engine=4.8-stable (official)
+OBS empire opening=110.0 requested=20 capped_event=3
+OBS temple siren scale=2.0 duration=9.9
+OBS temple ancient_dragon scale=2.0 duration=9.9
+OBS temple silver_rabbit scale=2.0 duration=9.9
+OBS temple santa scale=2.0 duration=5.9
+OBS temple jasmine scale=2.0 duration=9.9
+OBS temple harmonious scale=2.0 duration=9.9
+OBS temple rumi scale=2.0 duration=9.9
+OBS ruins Santa all-existing-protected warning=유적 각성 · 새로 소환되는 동료가 기절할 수 있습니다. new_stun=1.5
+OBS ruins warning=8 active=[10,14) repeat=18 stun=1.5 direct_resolves=true
+OBS canyon cells=[7,11,12,13,17] warning=2.5 impact=12 repeat=12 stun=2
+OBS luna enemies=12 enemy_hp=1000000 hit=5 kills=0
+OBS luna enemies=12 enemy_hp=1 hit=10 kills=10
+OBS luna enemies=3 enemy_hp=1 hit=3 kills=3
+OBS luna basic_factors normal=1 low_hp=2 boss=1.35 low_boss=2.7 ultimate_low_boss=30*1.35
+OBS library total=67 replay_receipts=[{"perfect":false,"star":{"constellation":"boat","stars":1,"of":7,"completed":null},"firstPerfect":false},{"perfect":true,"star":{"constellation":"boat","stars":2,"of":7,"completed":null},"firstPerfect":true},{"perfect":true,"star":{"constellation":"boat","stars":3,"of":7,"completed":null},"firstPerfect":false}]
+CHAPTER_RULES checks=334 errors=0
+
+=== check_release ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+EDITION public tests 15 errors 0
+
+=== forecast_check ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FORECAST waves=216 paid={ "dividend": 144, "edict": 111, "feather": 108, "crown": 108 } wrong=0
+
+=== boss_ahead_check ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+AHEAD bosses=390 wrong=0 { "main": 30, "weekly": 72, "monthly": 204, "oath": 36, "twin": 48 }
+
+=== modes_digest ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+D plan_weekly 1bf8d4928000b1ff
+D plan_monthly 302f5b8919e75dc5
+D plan_oath 30ec0b7786714940
+D plan_twin a2375735ee33cc85
+D plan_legacy_main 1ab66aa79037d032
+D play_weekly 1e6df8f094713657 [[18,13,411.30000000005924],[18,20,335.65000000004204],[18,20,304.45000000003495]]
+D play_monthly bc4fd94c57ebd965 [[14,7,439.6000000000657],[12,0,431.20000000006377],[13,7,440.40000000006586]]
+D play_oath c66ba322407a6771 [[9,20,139.29999999999742],[9,20,155.20000000000104],[9,20,132.24999999999582]]
+D play_twin 5489684a867f2159 [[6,20,115.84999999999556],[6,20,133.54999999999612],[6,20,112.09999999999577]]
+
+=== probe-parse ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+
+=== observer-parse ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+
+MODE_PARITY 9/9 exact match to docs/visual-qa/results.txt
