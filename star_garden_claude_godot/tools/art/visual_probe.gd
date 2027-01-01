@@ -365,6 +365,10 @@ func maps(stage):
 	s.gauge=s.gaugeMax
 	await wait_frames(28)
 	check(region==["empire","temple","ruins","canyon"][int((stage-1)/9)],"chapter")
+	var note=layer_.controls.sub.get_child(-1)
+	var dims=measure_label(note)
+	print("RULE LABEL ",note.text," measured=",dims)
+	check(dims[1]<=dims[2],"full rule label")
 	await capture(region)
 	if region=="empire":
 		var fx=layer_.field.effects

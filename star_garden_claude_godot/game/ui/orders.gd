@@ -94,9 +94,9 @@ func ranks(rect):
 	var main=s.mode=="main"
 	var x=bleed+(4. if bleed else 14.)
 	var name_=B.chapter_for(s).name if main else mode_name(s.mode,s.side)
-	var region=B.trail_rules.get(s.get("rule",""),{})
-	var current=main and region and s.rule in ["empire","temple","ruins","canyon"]
-	if current:name_=region.name
+	var law=B.trail_rules.get(s.get("rule",""),{})
+	var current=main and law and s.rule in ["empire","temple","ruins","canyon"]
+	if current:name_=law.name
 	var lead_px=14
 	var lead_w=ceilf(A.measure("STAGE",lead_px,850,"slant",1))+3. if main else 46.
 	if main:
@@ -111,7 +111,6 @@ func ranks(rect):
 	var room=stage_label.size.x-x-12.
 	# 글자 칸이 줄 높이보다 낮으면 글자가 아래로 밀린다. 두 줄 모두 가운데 높이를 정해 놓는다.
 	controls.stage_name=txt(stage_label,name_,Rect2(x,high*.335-14.,room,28),roundf(clampf(high*.44,17.,22.)),WHITE,840,LEFT,"title")
-	var law=B.trail_rules.get(s.get("rule",""),{})
 	var line=Rect2(x,high*.755-9.,room,18)
 	controls.sub=layer(stage_label,line)
 	var inset=0.
@@ -119,7 +118,10 @@ func ranks(rect):
 		# 장 규칙 표식은 동료를 고른 동안에도 남는다.
 		inset=18.
 		icon(stage_label,"rule-"+s.rule,line.position.x+7.,line.position.y+9.,13,Color(law.color).lerp(Color.WHITE,.35))
-		txt(controls.sub,law.short if current else law.name,Rect2(inset,0,room-inset,18),12.5,WHITE,740,LEFT)
+		var note=law.short if current else law.name
+		if current and s.rule=="ruins" and A.measure(note,13,740)>room-inset:
+			note="각성 중 필살기 · 전원 %s초 기절"%str(law.stun)
+		txt(controls.sub,note,Rect2(inset,0,room-inset,18),12.5,WHITE,740,LEFT)
 	else:txt(controls.sub,part_name(),Rect2(0,0,room,18),12,SKY,700,LEFT)
 	# 동료 정보 칸이 웨이브 띠를 덮는 동안에는 이 줄이 웨이브와 남은 적을, 보스가 나와 있으면 보스의 남은 생명력을 알려 준다.
 	controls.wave_note=txt(stage_label,"",Rect2(line.position+Vector2(inset,0.),line.size-Vector2(inset,0.)),12.5,GOLD,820,LEFT)
