@@ -3,6 +3,7 @@ extends RefCounted
 ## Rendering a page never depends on a request being ready. A regular load()
 ## reuses the same cache and owned resources outlive the itinerary.
 const P=preload("res://profile/journal.gd")
+const Landmarks=preload("res://field/landmarks.gd")
 const Library=preload("res://field/library.gd")
 const A=preload("res://ui/art.gd")
 const Drape=preload("res://ui/drape.gd")
@@ -91,12 +92,10 @@ func _lobby(app,p,day):
 		_key("bright-summon-altar" if app.bright else "event-oath")
 		if app.wide:_key("unit-"+day.guardian)
 
-func _map(app,stage):
-	var site=P.chapters[clampi(stage-1,0,P.chapters.size()-1)]
+func _map(_app,stage):
 	_key("map-%d"%(int((stage-1)/P.C.CHAPTER_STAGES)%4+1))
 	_sheet("royal")
-	_file(A.bust_path("boss-"+site.bosses[0]))
-	_file(A.scenery_path(site))
+	for path in stage_art(stage):_file(path)
 
 func _heroes():
 	_sheet("figures")
@@ -159,9 +158,10 @@ func plan(app):
 			stage=app.top().vm.get("stage",stage)
 		elif sheet=="twin_prepare" and app.top().side:
 			deck=P.twin_party(p)[app.top().side].deck
+		var mode=p.active.mode if p.active else app.top().vm.get("mode","main") if sheet=="prepare" else ""
+		var region_id=app.run.s.get("rule","") if app.run else stage_rule(stage,mode,p.active)
 		var site=P.chapter_for(p.active) if p.active and p.active.has("legacyMainStage") else P.chapters[clampi(stage-1,0,P.chapters.size()-1)]
-		var region_id=app.run.s.get("rule","") if app.run else P.rule_of(stage-1) if sheet=="prepare" and app.top().vm.get("mode","main")=="main" else ""
-		_file(A.scenery_path(preload("res://field/landmarks.gd").place(site,region_id)))
+		for path in field_art(site,region_id):_file(path)
 		_sheet("royal")
 		for id in Library.itinerary(deck):_key(id)
 		_key("blessings")
@@ -211,9 +211,24 @@ func plan(app):
 func on_press(node,list_paths:Callable):
 	if not disabled:node.button_down.connect(func():soon(list_paths.call()))
 
+static func stage_rule(stage,mode,active=null):
+	if mode!="main" or (active and active.has("legacyMainStage")):return ""
+	# Resuming an older chapter must warm its saved rule, even when it was empty.
+	if active and active.get("run"):
+		var state=P.decode(active.run) if active.run is String else active.run
+		if state is Dictionary:return state.get("rule","")
+	return P.rule_of(stage-1)
+
+static func field_art(site,region_id):
+	var paths=[A.scenery_path(Landmarks.place(site,region_id))]
+	if region_id in P.trail_rules:paths.append("res://art/ui/rule-"+region_id+".svg")
+	return paths
+
 func stage_art(n):
 	var site=P.chapters[clampi(n-1,0,P.chapters.size()-1)]
-	return [A.bust_path("boss-"+site.bosses[0]),A.scenery_path(site)]
+	var paths=field_art(site,stage_rule(n,"main"))
+	paths.append(A.bust_path("boss-"+site.bosses[0]))
+	return paths
 
 func hero_art(app,id):
 	var worn="" if app.reduced else Drape.path_for(id)
@@ -222,7 +237,9 @@ func hero_art(app,id):
 ## 지금 화면이 곧 쓸 그림을 목록에 더한다.
 func soon(paths):
 	if disabled:return
-	for path in paths:
+	# Preserve caller order when prepending a group of on-press requests.
+	for i in range(paths.size()-1,-1,-1):
+		var path=paths[i]
 		if path and path not in held and path not in pending:
 			# 곧 쓸 그림이므로 줄의 맨 앞에 세운다.
 			var rest=wanted
