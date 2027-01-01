@@ -185,7 +185,7 @@ func apply_hit(shot: Dictionary):
 		if type=="miracle" and bell:
 			strike=shot.get("bellPower",amount)*(F.CINDERELLA.bell if target.uid==e.uid else F.CINDERELLA.splash)
 		normal_hit(target,strike,shot,seen,gift)
-		if divine and target.hp>0: add_status(target,"divine",src,id,1,6)
+		if divine and target.hp>0: add_status(target,"divine",src,id,chapter_ult_factor("march") if buff("march")>0 and proc else 1,6)
 		if type=="permafrost" and proc and target.hp>0 and target.slowTime>0 and target.frostLock-s.time<=EPS:
 			add_control(target,"freeze",src,id,witch_freeze(lv,special(id),rank_control(shot.rank)))
 			target.frostLock=s.time+F.FROST_RELOCK
