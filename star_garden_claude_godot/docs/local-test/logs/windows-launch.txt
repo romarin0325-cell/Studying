@@ -1,0 +1,4 @@
+EXE C:\Users\BOMHANA\sgt0102-qa\Play\Normal\StarGarden.exe
+windows-StarGarden pid=320224 exit=0 errors=0
+EXE C:\Users\BOMHANA\sgt0102-qa\Play\Tester\StarGardenTest.exe
+windows-StarGardenTest pid=343952 exit=0 errors=0

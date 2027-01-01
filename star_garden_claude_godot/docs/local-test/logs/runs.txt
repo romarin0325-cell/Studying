@@ -1,0 +1,43 @@
+Normal-final-import exit=0 bad=0
+Normal-final-parse_all exit=0 bad=0
+Normal-final-check_release exit=0 bad=0
+Normal-final-refinement_check exit=0 bad=0
+Normal-final-export exit=0 bad=0
+Normal-final-chapter_rules_check exit=0 bad=0
+Normal-final-modes_digest exit=0 bad=0
+Tester-final-import exit=0 bad=0
+Tester-final-parse_all exit=0 bad=0
+Tester-final-check_release exit=0 bad=0
+Tester-final-export exit=0 bad=0
+profiles-final-Normal exit=0 bad=0
+profiles-final-Tester exit=0 bad=0
+ui-Normal-wide exit=0 bad=0
+ui-Normal-portrait exit=0 bad=0
+ui-Tester-wide-ready exit=0 bad=0
+ui-Tester-portrait-ready exit=0 bad=0
+dragons4 exit=0 bad=0
+frames-original exit=0 bad=0
+frames-integrated exit=0 bad=0
+frames-followup exit=0 bad=0
+frames-revision exit=0 bad=0
+baselineimpact exit=0 bad=0
+v3impact exit=0 bad=0
+motion3 exit=0 bad=0
+
+tracked preexisting files=6 unchanged=6 removed=0 added=0 (at QA close)
+digest rows=9 identical to sgi0101-qa/modes_digest-current.log
+dragons checks=27 failures=0
+original vs revision: 279/279 identical shot id, frame, simulation time and shot count
+integrated vs revision: 279/279 identical shot id, frame, simulation time and shot count
+followup vs revision: 279/279 identical shot id, frame, simulation time and shot count
+red_dragon_cast: 19/19 RGBA16F matches motion3 vs revision
+gold_dragon_cast: 30/30 RGBA16F matches motion3 vs revision
+guardian_attack: 1/1 RGBA16F matches motion3 vs revision
+ui-Normal-wide PNGs=2
+ui-Normal-portrait PNGs=2
+ui-Tester-wide-ready PNGs=12
+ui-Tester-portrait-ready PNGs=12
+native probe copy exe/pck match delivery
+normal export: test_tools resource absent
+tester export: test_tools resource present
+desktop report: Edge loaded local 2-up video metadata; report-qa.png
