@@ -155,7 +155,7 @@ static func laboratory(p,op,args,now):
 				if op=="trial":
 					saved.trial=true
 					saved.labBackup=encode(p)
-				hint="신규 플레이 체험을 시작합니다. 홈에서 F8로 돌아올 수 있습니다." if op=="trial" else "테스트 계정을 초기화했습니다."
+				hint="신규 플레이 체험을 시작합니다. 홈 왼쪽 위에서 체험을 끝낼 수 있습니다." if op=="trial" else "테스트 계정을 초기화했습니다."
 			saved.revision=p.revision
 			p.clear()
 			p.merge(saved)

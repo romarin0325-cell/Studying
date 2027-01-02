@@ -154,8 +154,16 @@ func exercise():
 	await tap("accept",60)
 	ok(j.value.trial and j.value.cleared==0,"temporary fresh play")
 	await shot("trial")
-	await hotkey()
-	if not ok(app.top().page_id=="laboratory","F8 opens account over tutorial"):return
+	if touch:
+		# 390 x 844 portrait. Touch the coaching overlay's skip button.
+		var pos=root.get_final_transform().affine_inverse()*Vector2(322,554)
+		pointer(pos,true)
+		await wait_frames(3)
+		pointer(pos,false)
+		await wait_frames(40)
+		if not await tap("lab_tools"):return
+	else:await hotkey()
+	if not ok(app.top().page_id=="laboratory","touch return via home" if touch else "F8 opens account over tutorial"):return
 	await tap("test_return")
 	await tap("accept",65)
 	if not ok(not j.value.trial and j.value.cleared==18 and j.value.dreams==10000 and j.value.heroes.guardian.enhance==15,"return to prior account"):return

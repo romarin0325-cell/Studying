@@ -28,6 +28,13 @@ def render(destination):
     change("project.godot", "Star Garden • Renewal", "Star Garden • TEST")
     change("project.godot", "별빛 정원 · 체험판", "별빛 정원 · 테스트 전용")
     change("export_presets.cfg", "../Windows/StarGarden.exe", "../Tester/StarGardenTest.exe")
+    # Keep the APK installable beside the public edition. Use the original
+    # tester application ID and a higher version code for in-place upgrades.
+    change("export_presets.cfg", "local.stargarden.renewal36", "local.stargarden.claude36.tester")
+    change("export_presets.cfg", 'package/name="별빛 정원 체험판"', 'package/name="별빛 정원 테스트"')
+    change("export_presets.cfg", "StarGarden-unsigned.apk", "StarGardenTest-unsigned.apk")
+    change("export_presets.cfg", "version/code=6", "version/code=7")
+    change("export_presets.cfg", 'version/name="1.2.0"', 'version/name="1.2.0-test.2"')
     edition = "core/edition.gd"
     change(edition, "TESTER = false", "TESTER = true")
     change(edition, 'ID = "public"', f'ID = "{EDITION}"')

@@ -1,7 +1,7 @@
 extends "res://ui/sheet.gd"
 const TABS={"lab":"진행","team":"성장","cycle":"콘텐츠","stage":"출격","reset":"계정"}
 const CONFIRM={
-	"trial":"테스트 기록을 보관하고 처음부터 플레이합니다. 홈에서 F8을 누르면 체험을 끝낼 수 있습니다.",
+	"trial":"테스트 기록을 보관하고 처음부터 플레이합니다. 홈 왼쪽 위에서 체험을 끝낼 수 있습니다.",
 	"return":"신규 플레이 체험 중의 기록을 지우고 보관된 테스트 기록으로 돌아갑니다.",
 	"team":"현재 편성을 가디언, 골드 드래곤, 레드 드래곤, 루나, 지크로 바꿉니다.",
 	"reset":"테스터의 현재 기록을 지우고 모든 동료와 유물을 가진 기본 테스트 계정으로 돌아갑니다.",
@@ -34,7 +34,9 @@ func build():
 		end()
 		return
 	pane=vm.get("tab","lab")
-	frame("테스트 도구","신규 플레이 체험 중   ·   F8" if p.trial else "테스트 전용   ·   F8",638,863,{"head":135.,"fit":false,"foot":80.})
+	var title_hint="신규 플레이 체험 중" if p.trial else "테스트 전용"
+	if not OS.has_feature("mobile"):title_hint+="   ·   F8"
+	frame("테스트 도구",title_hint,638,863,{"head":135.,"fit":false,"foot":80.})
 	icon_btn.position.y=17
 	tabs(top_bar,Rect2(0,76,bw,45),TABS,pane,select_tab,15,"labtab_")
 	match pane:
@@ -93,7 +95,7 @@ func build():
 		"reset":
 			section("테스트 계정","신규 플레이 체험 중" if p.trial else "테스트 전용")
 			options([["return","체험 끝내고 이전 기록으로"]] if p.trial else [["trial","신규 플레이 체험"]])
-			prose("신규 체험 중에도 홈에서 F8로 이 메뉴를 열 수 있습니다. 체험을 끝내면 보관된 테스트 계정으로 돌아갑니다.")
+			prose("튜토리얼을 마치거나 건너뛴 뒤 홈 왼쪽 위에서 체험을 끝낼 수 있습니다. 체험을 끝내면 보관된 테스트 계정으로 돌아갑니다.")
 			divider()
 			section("부분 초기화")
 			options([["onboarding","튜토리얼 다시 시작"],["board","초보자 미션 처음부터"]])
