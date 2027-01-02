@@ -321,21 +321,22 @@ func act_dragon():
 	# 용의 숨결: 적이 몰린 곳을 불길로 태운다
 	var c=Color("ff5a22")
 	var p=e.main
-	cast(c)
-	var opacity_before=alpha_gain
-	if ground and t<e.peak:alpha_gain*=.40
-	area(p,e.cue.get("radius",180.),c,.06,e.peak,.60)
-	alpha_gain=opacity_before
+	cast(c,false)
+	var radius=e.cue.get("radius",180.)
 	if ground:
-		if t>e.peak:form(CRACK,p,330.,c,1.-ramp(t,e.life-.35,e.life),1.,ramp(t,e.peak+.05,e.life-.1))
+		if t<e.peak:
+			zone(p,radius,c,.23*gate(t,.03,.16,e.peak,e.peak+.53),rise(t,.08,e.peak),0.)
+		else:
+			area(p,radius,c,.06,e.peak,.60)
+			form(CRACK,p,330.,c,1.-ramp(t,e.life-.35,e.life),1.,ramp(t,e.peak+.05,e.life-.1))
 		return
 	var mouth=e.get("mouth",e.origin-Vector2(0,16))
 	var pose_=field.actors.poses.get(e.get("caster",-1))
 	if pose_ and pose_.has("mouth"):
 		mouth=pose_.mouth
 		e.mouth=mouth
-	dragon_stream(mouth,p,c,t,e.peak,.14,false)
-	dragon_bloom(p,c,t-e.peak,e.cue.get("radius",180.),e.seed)
+	red_stream(mouth,p,c,t,e.peak,.14)
+	red_bloom(p,c,t-e.peak,radius,e.seed)
 	each(func(q,age,j,_m):hit(FLAME,q,age,78.,j,.40,Color.WHITE,true))
 
 func act_mirror():

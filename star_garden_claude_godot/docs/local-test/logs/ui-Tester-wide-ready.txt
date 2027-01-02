@@ -1,0 +1,115 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+
+PASS no user save
+PASS edition resource boundary
+PASS edition menu boundary
+SHOT title page=splash size=(1280, 800)
+PASS action start on splash
+HIT start xy=(640.0, 400.0)
+HOME home activeGuide=false
+SHOT home page=home size=(1280, 800)
+PASS no modal after title
+PASS action wallet_dreams on home
+HIT wallet_dreams xy=(969.1378, 37.03704)
+PASS wallet tap +10000 once
+PASS action settings on home
+HIT settings xy=(1210.411, 37.03704)
+PASS action lab_tools on settings
+HIT lab_tools xy=(640.0, 217.5926)
+SHOT editor page=laboratory size=(1280, 800)
+PASS action stage_18 on laboratory
+HIT stage_18 xy=(640.0, 280.0926)
+PASS action dreams_10000 on laboratory
+HIT dreams_10000 xy=(640.0, 494.9074)
+PASS action dust_1000 on laboratory
+HIT dust_1000 xy=(529.7829, 648.6111)
+PASS action lab_apply on laboratory
+HIT lab_apply xy=(640.0, 734.2593)
+SHOT confirm page=laboratory_confirm size=(1280, 800)
+PASS action accept on laboratory_confirm
+HIT accept xy=(727.2938, 530.0926)
+APPLIED 18 10000 1000 top=arrival
+PASS lower progress and both balances
+PASS action confirm on arrival
+HIT confirm xy=(479.5832, 631.9445)
+PASS action lab_tools on home
+HIT lab_tools xy=(113.5829, 37.03704)
+PASS action labtab_team on laboratory
+HIT labtab_team xy=(532.191, 116.2037)
+SHOT growth page=laboratory size=(1280, 800)
+PASS action test_elite on laboratory
+HIT test_elite xy=(640.0, 385.1852)
+PASS +15
+PASS action labtab_cycle on laboratory
+HIT labtab_cycle xy=(640.0, 116.2037)
+SHOT content page=laboratory size=(1280, 800)
+PASS action test_event on laboratory
+HIT test_event xy=(640.0, 495.3704)
+PASS event
+PASS action test_arrival on laboratory
+HIT test_arrival xy=(640.0, 677.7778)
+PASS preview stage 18
+PASS action confirm on arrival
+HIT confirm xy=(479.5832, 631.9445)
+PASS action test_late on laboratory
+HIT test_late xy=(640.0, 677.7778)
+PASS preview late notice
+PASS action close on late
+HIT close xy=(904.8914, 61.11111)
+PASS action labtab_reset on laboratory
+HIT labtab_reset xy=(855.6179, 116.2037)
+SHOT account page=laboratory size=(1280, 800)
+PASS action test_trial on laboratory
+HIT test_trial xy=(640.0, 221.2963)
+PASS action accept on laboratory_confirm
+HIT accept xy=(727.2938, 475.9259)
+PASS temporary fresh play
+SHOT trial page=home size=(1280, 800)
+PASS F8 opens account over tutorial
+PASS action test_return on laboratory
+HIT test_return xy=(640.0, 221.2963)
+PASS action accept on laboratory_confirm
+HIT accept xy=(727.2938, 475.9259)
+PASS return to prior account
+PASS action lab_tools on home
+HIT lab_tools xy=(113.5829, 37.03704)
+PASS action labtab_stage on laboratory
+HIT labtab_stage xy=(747.809, 116.2037)
+PASS action test_team on laboratory
+HIT test_team xy=(640.0, 677.7778)
+PASS action accept on laboratory_confirm
+HIT accept xy=(727.2938, 475.9259)
+SHOT stages page=laboratory size=(1280, 800)
+PASS action lab_stage_12 on laboratory
+HIT lab_stage_12 xy=(640.0, 384.7222)
+SHOT prepare page=prepare size=(1280, 800)
+PASS action begin on prepare
+HIT begin xy=(1003.216, 653.2407)
+PASS enter main stage 12
+PASS action pause on battle
+HIT pause xy=(1221.164, 44.87407)
+PASS action settings on battle
+HIT settings xy=(310.8307, 462.037)
+PASS action lab_tools on settings
+HIT lab_tools xy=(640.0, 217.5926)
+PASS action lab_gold on laboratory
+HIT lab_gold xy=(640.0, 223.1481)
+PASS action lab_mana on laboratory
+HIT lab_mana xy=(640.0, 168.5185)
+PASS action rank_3 on laboratory
+HIT rank_3 xy=(640.0, 330.5555)
+PASS action lab_place_red_dragon on laboratory
+HIT lab_place_red_dragon xy=(640.0, 493.5185)
+SHOT battle-tools page=laboratory size=(1280, 800)
+PASS paused grant
+PASS one selected 3-star unit
+PASS checkpoint round trip
+PASS action lab_back on laboratory
+HIT lab_back xy=(640.0, 734.2593)
+PASS action resume on battle
+HIT resume xy=(375.6642, 400.9259)
+SHOT battle page=battle size=(1280, 800)
+PASS return to play
+PASS tester exercise reached its final assertion
+UI edition=claude_tester_36 checks=58 failures=0

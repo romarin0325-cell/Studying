@@ -1,0 +1,12 @@
+6884312 853x533,
+client 853x533
+title after click=640,400 edition=claude_tester_36 cleared=36 dreams=99999 dust=99999
+wallet after click=969,37 edition=claude_tester_36 cleared=36 dreams=109999 dust=109999
+tools after click=113,37 edition=claude_tester_36 cleared=36 dreams=109999 dust=109999
+stage18 after click=640,280 edition=claude_tester_36 cleared=36 dreams=109999 dust=109999
+dreams10000 after click=640,495 edition=claude_tester_36 cleared=36 dreams=109999 dust=109999
+dust1000 after click=530,649 edition=claude_tester_36 cleared=36 dreams=109999 dust=109999
+apply after click=640,734 edition=claude_tester_36 cleared=36 dreams=109999 dust=109999
+accept after click=727,530 edition=claude_tester_36 cleared=18 dreams=10000 dust=1000
+mouse-3 pid=282368 exit=0 errors=0
+PASS native Windows pointer workflow

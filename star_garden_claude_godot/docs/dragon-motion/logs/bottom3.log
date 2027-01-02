@@ -1,0 +1,75 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+
+RUN compare seed=20270101 size=(1280, 800) store=C:/Users/BOMHANA/AppData/Roaming/StarGardenQA0102/normal-editor/
+PASS memory profile
+PASS begin 12
+CASE stage=12 speed=1 deck=["star_boy", "gold_dragon", "red_dragon", "behemoth", "zeke"] seed=20270101 field=(785, 851) rule=
+PASS cast red_dragon
+SHOT red_dragon_cast_004 frame=192 sim=8.3 shots=0
+SHOT red_dragon_cast_009 frame=197 sim=8.3 shots=0
+SHOT red_dragon_cast_013 frame=201 sim=8.35000000000001 shots=0
+SHOT red_dragon_cast_015 frame=203 sim=8.35000000000001 shots=0
+SHOT red_dragon_cast_017 frame=205 sim=8.40000000000001 shots=0
+SHOT red_dragon_cast_019 frame=207 sim=8.40000000000001 shots=0
+SHOT red_dragon_cast_021 frame=209 sim=8.45000000000001 shots=0
+SHOT red_dragon_cast_025 frame=213 sim=8.50000000000001 shots=0
+SHOT red_dragon_cast_029 frame=217 sim=8.50000000000001 shots=0
+SHOT red_dragon_cast_034 frame=222 sim=8.60000000000001 shots=0
+SHOT red_dragon_cast_040 frame=228 sim=8.70000000000001 shots=0
+SHOT red_dragon_cast_047 frame=235 sim=8.80000000000001 shots=0
+SHOT red_dragon_cast_055 frame=243 sim=8.95000000000001 shots=0
+SHOT red_dragon_cast_063 frame=251 sim=9.05000000000001 shots=0
+PASS cast gold_dragon
+SHOT gold_dragon_cast_007 frame=396 sim=8.3 shots=0
+SHOT gold_dragon_cast_103 frame=492 sim=9.80000000000003 shots=0
+SHOT gold_dragon_cast_219 frame=608 sim=11.7500000000001 shots=0
+SHOT gold_dragon_cast_301 frame=690 sim=13.1000000000001 shots=0
+SHOT gold_dragon_cast_315 frame=704 sim=13.3500000000001 shots=0
+SHOT gold_dragon_cast_321 frame=710 sim=13.4500000000001 shots=0
+SHOT gold_dragon_cast_325 frame=714 sim=13.5000000000001 shots=0
+SHOT gold_dragon_cast_329 frame=718 sim=13.6000000000001 shots=0
+SHOT gold_dragon_cast_333 frame=722 sim=13.6500000000001 shots=0
+SHOT gold_dragon_cast_337 frame=726 sim=13.7000000000001 shots=0
+SHOT gold_dragon_cast_341 frame=730 sim=13.8000000000001 shots=0
+SHOT gold_dragon_cast_343 frame=732 sim=13.8000000000001 shots=0
+SHOT gold_dragon_cast_345 frame=734 sim=13.8500000000001 shots=0
+SHOT gold_dragon_cast_347 frame=736 sim=13.9000000000001 shots=0
+SHOT gold_dragon_cast_351 frame=740 sim=13.9500000000001 shots=0
+SHOT gold_dragon_cast_355 frame=744 sim=13.9500000000001 shots=0
+SHOT gold_dragon_cast_360 frame=749 sim=14.0000000000001 shots=0
+SHOT gold_dragon_cast_366 frame=755 sim=14.1000000000001 shots=0
+SHOT gold_dragon_cast_373 frame=762 sim=14.2000000000001 shots=0
+SHOT gold_dragon_cast_381 frame=770 sim=14.3500000000001 shots=0
+SHOT gold_dragon_cast_389 frame=778 sim=14.5000000000001 shots=0
+PASS cast star_boy
+SHOT star_boy_cast_015 frame=931 sim=8.55000000000001 shots=0
+SHOT star_boy_cast_019 frame=935 sim=8.60000000000001 shots=0
+SHOT star_boy_cast_023 frame=939 sim=8.65000000000001 shots=0
+SHOT star_boy_cast_028 frame=944 sim=8.75000000000001 shots=0
+SHOT star_boy_cast_034 frame=950 sim=8.85000000000001 shots=0
+SHOT star_boy_cast_041 frame=957 sim=8.95000000000001 shots=0
+SHOT star_boy_cast_049 frame=965 sim=9.10000000000002 shots=0
+SHOT star_boy_cast_057 frame=973 sim=9.20000000000002 shots=0
+PASS cast behemoth
+SHOT behemoth_cast_012 frame=1123 sim=8.35000000000001 shots=0
+SHOT behemoth_cast_016 frame=1127 sim=8.35000000000001 shots=0
+SHOT behemoth_cast_020 frame=1131 sim=8.35000000000001 shots=0
+SHOT behemoth_cast_025 frame=1136 sim=8.45000000000001 shots=0
+SHOT behemoth_cast_031 frame=1142 sim=8.55000000000001 shots=0
+SHOT behemoth_cast_038 frame=1149 sim=8.60000000000001 shots=0
+SHOT behemoth_cast_046 frame=1157 sim=8.75000000000001 shots=0
+SHOT behemoth_cast_054 frame=1165 sim=8.85000000000001 shots=0
+PASS cast zeke
+SHOT zeke_cast_034 frame=1337 sim=8.65000000000001 shots=0
+SHOT zeke_cast_038 frame=1341 sim=8.70000000000001 shots=0
+SHOT zeke_cast_042 frame=1345 sim=8.70000000000001 shots=0
+SHOT zeke_cast_047 frame=1350 sim=8.80000000000001 shots=0
+SHOT zeke_cast_053 frame=1356 sim=8.90000000000001 shots=0
+SHOT zeke_cast_060 frame=1363 sim=9.00000000000001 shots=0
+SHOT zeke_cast_068 frame=1371 sim=9.15000000000002 shots=0
+SHOT zeke_cast_076 frame=1379 sim=9.30000000000002 shots=0
+SHOT dense_014 frame=1514 sim=8.25 shots=6
+SHOT dense_040 frame=1540 sim=8.70000000000001 shots=5
+SHOT dense_108 frame=1608 sim=9.80000000000003 shots=2
+DONE failures=0

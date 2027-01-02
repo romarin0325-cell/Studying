@@ -1,0 +1,70 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS public 36 / 42 / 30
+PASS reject other save with no state change
+PASS unlocked
+PASS gift scenarios
+PASS relics and gifts
+PASS tester code present
+PASS round-trip wallet
+PASS round-trip dreams
+PASS round-trip dust
+PASS wallet deltas
+PASS round-trip edit
+PASS round-trip wallet
+PASS caps and lower stage
+PASS invalid edit atomic
+PASS invalid edit atomic
+PASS invalid edit atomic
+PASS round-trip stage24
+PASS stardust threshold
+PASS round-trip stage36
+PASS round-trip spares
+PASS round-trip elite
+PASS round-trip bond
+PASS team and memorials
+PASS round-trip base
+PASS round-trip dawn
+PASS dawn caps
+PASS round-trip bare
+PASS dawn reset preserves first garden
+PASS round-trip event
+PASS event swap
+PASS round-trip request
+PASS request arrival
+PASS dispatch before hour
+PASS round-trip hour
+PASS one hour local timers
+PASS round-trip dispatch
+PASS dispatch ready
+PASS round-trip rest
+PASS round-trip first
+PASS round-trip day
+PASS daily reset
+PASS round-trip board
+PASS round-trip team
+PASS begin weekly
+PASS round-trip week
+PASS closed weekly
+PASS begin monthly
+PASS round-trip month
+PASS closed monthly
+PASS round-trip season
+PASS clear both seasons
+PASS main 12
+PASS save active battle
+PASS round-trip trial
+PASS fresh trial
+PASS restart during trial
+PASS no nested trial
+PASS round-trip onboarding
+PASS round-trip roster
+PASS round-trip dust
+PASS round-trip return
+PASS full test account restored
+PASS restored battle
+PASS cannot lower stage mid-run
+PASS round-trip cancel
+PASS round-trip reset
+PASS clean reset
+PROFILES claude_tester_36 checks=67 failures=0

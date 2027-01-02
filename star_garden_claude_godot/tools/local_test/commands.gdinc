@@ -1,0 +1,164 @@
+# The journal validates the whole result before committing any tester operation.
+const LAB_CAP=9999999
+
+static func laboratory(p,op,args,now):
+	var hint="적용했습니다."
+	match op:
+		"edit":
+			for key in ["dreams","dust"]:
+				if not is_natural(args.get(key),LAB_CAP):return no("재화는 0~9,999,999 사이의 정수로 입력하세요.")
+				p[key]=args[key]
+			var limit=args.get("stage")
+			if not is_natural(limit,C.MAIN_STAGES):return no("클리어 수를 확인하세요.")
+			if limit!=p.cleared:
+				if p.active:return no("먼저 진행 중인 원정을 끝내거나 테스트 메뉴에서 취소해 주세요.")
+				p.cleared=limit
+				p.erase("stageGate")
+				p.erase("stageLegacyCleared")
+				p.perfect=p.perfect.filter(func(n):return n<=limit)
+				p.dispatches=p.dispatches.filter(func(d):return d.slot<dispatch_slots(limit))
+				p.ftue=fresh_ftue(false)
+				p.ftue.done=G.FTUE_STEPS.duplicate()
+				p.ftue.skipped=true
+				for id in G.UNLOCKS:
+					if G.UNLOCKS[id]<=limit:p.ftue.seen.append(id)
+				p.ftue.tours=G.TOUR_IDS.duplicate()
+				grant_clear_unlocks(p)
+			hint="클리어 %d / %d   ·   재화 반영 완료"%[p.cleared,C.MAIN_STAGES]
+		"stage24","stage36":
+			if p.active:return no("원정을 마치거나 취소한 뒤 변경해 주세요.")
+			p.cleared=maxi(p.cleared,T.beds.stardust.unlock if op=="stage24" else C.MAIN_STAGES)
+			grant_clear_unlocks(p)
+			hint="%d 스테이지까지 클리어했습니다."%p.cleared
+		"hour":
+			p.idleAt=maxi(0,p.idleAt-HOUR)
+			p.basket.at=maxi(0,p.basket.at-HOUR)
+			for d in p.dispatches:
+				var delta_=mini(HOUR,d.start)
+				d.start-=delta_
+				d.end-=delta_
+			if p.get("requests") is Dictionary:
+				p.requests.next=maxi(0,p.requests.next-HOUR)
+				for r in p.requests.active:r.at=maxi(0,r.at-HOUR)
+			hint="방치 보상, 바구니, 파견과 부탁을 1시간 앞당겼습니다."
+		"dreams","dust":
+			var value=100000 if op=="dreams" else 1000000
+			p[op]=mini(LAB_CAP,p[op]+value)
+			hint="꿈의결정 %s개"%fmt(p[op]) if op=="dreams" else "별가루 %s개"%fmt(p[op])
+		"team":
+			var preset=["guardian","gold_dragon","red_dragon","luna","zeke"]
+			if p.active or not owns(preset,p.heroes) or not all_ready(p,preset):
+				return no("원정을 종료하고 다섯 동료의 해금과 파견 상태를 확인해 주세요.")
+			p.deck=preset
+			hint="가디언, 골드·레드 드래곤, 루나, 지크를 편성했습니다."
+		"wallet":
+			for k in ["dreams","dust"]:p[k]=mini(LAB_CAP,p[k]+10000)
+			hint="꿈의결정과 별가루를 10,000씩 지급했습니다."
+		"roster":
+			test_roster(p)
+			p.noticeLate=C.LATE_COMPANIONS.duplicate()
+			hint="모든 동료와 유물을 해금했습니다."
+		"bond":
+			test_roster(p)
+			for h in p.heroes.values():
+				h.bond=G.BOND_MAX
+				h.bondXp=0
+			hint="모든 동료의 기억을 열었습니다."
+		"spares":
+			for h in p.heroes.values():
+				if h.owned:h.copies=mini(LAB_CAP,h.copies+30)
+			for r in p.relics.values():
+				if r.owned:r.copies=mini(LAB_CAP,r.copies+30)
+			for k in p.gifts:p.gifts[k]=mini(999,p.gifts[k]+100)
+			hint="강화 재료 30개와 선물 100개를 종류별로 지급했습니다."
+		"elite","base":
+			for h in p.heroes.values():
+				if h.owned:h.enhance=15 if op=="elite" else 0
+			hint="동료 강화 +15" if op=="elite" else "동료 강화를 0으로 되돌렸습니다."
+		"dawn","bare":
+			if op=="dawn":
+				p.cleared=maxi(p.cleared,T.beds.stardust.unlock)
+				grant_clear_unlocks(p)
+			var levels={"crit":30,"critDamage":25,"stardust":49}
+			for key in levels:p.beds[key]=levels[key] if op=="dawn" else 0
+			hint="온실 성장치를 변경했습니다."
+		"dispatch":
+			for d in p.dispatches:
+				d.end=now
+				d.start=now-T.dispatchHours*HOUR
+			hint="파견 중인 동료가 귀환했습니다. 정원에서 보상을 받으세요."
+		"rest":
+			p.idleAt=now-T.idleHours*HOUR
+			p.basket.at=now-24*HOUR
+			hint="방치 보상과 선물 바구니를 채웠습니다."
+		"event":
+			p.eventFlip=not p.eventFlip
+			p.eventSeen=period("event",now).id
+			hint="별빛 서약을 열었습니다." if active_event(now,p.eventFlip)=="oath" else "쌍성 원정을 열었습니다."
+		"day":
+			p.daily=fresh_daily(now)
+			p.petDay=""
+			p.study.library.day=""
+			hint="일일 보상, 무료 소환과 쓰다듬기를 다시 열었습니다."
+		"onboarding":
+			p.ftue=fresh_ftue()
+			p.firstTen=false
+			p.erase("guardianTen")
+			hint="튜토리얼과 첫 10회 소환을 초기화했습니다."
+		"first":
+			p.firstTen=false
+			p.erase("guardianTen")
+			p.daily.free=false
+			p.daily.relicFree=false
+			hint="무료 소환을 다시 이용할 수 있습니다."
+		"board":
+			p.beginner=fresh_beginner(now)
+			hint="초보자 미션을 첫 단계로 되돌렸습니다."
+		"week":
+			if p.active and p.active.mode=="weekly":p.active=null
+			p.weekly=null
+			p.weeklyRuns=0
+			p.weeklyBest=null
+			hint="유성 드래프트 기록을 초기화했습니다."
+		"month":
+			if p.active and p.active.mode=="monthly":p.active=null
+			p.monthly=null
+			p.monthlyBest=null
+			p.monthlyClaim=null
+			hint="이번 만월 토벌전 기록을 초기화했습니다."
+		"season":
+			p.erase("oath")
+			if p.has("twin") and p.twin is Dictionary and p.twin.get("party"):p.twin={"party":p.twin.party}
+			else:p.erase("twin")
+			if p.active and p.active.mode in ["oath","twin"]:p.active=null
+			hint="서약과 쌍성 시즌 기록을 초기화했습니다."
+		"request":
+			p.requests=request_state(p,now)
+			p.requests.next=0
+			var arrived=_request_arrive(p,now)
+			hint="새 부탁이 도착했습니다." if arrived.arrived else "지금 받을 수 있는 새 부탁이 없습니다."
+		"cancel":
+			p.active=null
+			hint="진행 중인 원정을 취소했습니다."
+		"trial","return","reset":
+			var saved
+			if op=="return":
+				if not p.trial or not p.get("labBackup") is String:return no("보관된 테스트 기록이 없습니다.")
+				saved=decode(p.labBackup)
+				if not saved is Dictionary or saved.get("trial",true) or saved.has("labBackup") or saved.get("godotEdition")!=Edition.ID:
+					return no("보관된 테스트 기록을 확인해 주세요.")
+				hint="보관해 둔 테스트 기록으로 돌아왔습니다."
+			else:
+				if p.trial:return no("먼저 신규 플레이 체험을 끝내 주세요.")
+				saved=plain_profile(now) if op=="trial" else create_profile(now)
+				saved.settings=p.settings.duplicate()
+				if op=="trial":
+					saved.trial=true
+					saved.labBackup=encode(p)
+				hint="신규 플레이 체험을 시작합니다. 홈 왼쪽 위에서 체험을 끝낼 수 있습니다." if op=="trial" else "테스트 계정을 초기화했습니다."
+			saved.revision=p.revision
+			p.clear()
+			p.merge(saved)
+		_:return no("지원하지 않는 조작입니다.")
+	p.godotEdition=Edition.ID
+	return {"ok":true,"message":hint}

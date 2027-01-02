@@ -1,0 +1,101 @@
+{
+  "sha256": "01d51bc8efadea986c2f0a257dd2a992ff593cb8be5a258204228896a2e112dd",
+  "singleItems": 33,
+  "manifest": {
+    "versionCode": 7,
+    "versionName": "1.2.0-test.2",
+    "installLocation": 0,
+    "compileSdkVersion": 36,
+    "compileSdkVersionCodename": "16",
+    "package": "local.stargarden.claude36.tester",
+    "platformBuildVersionCode": 36,
+    "platformBuildVersionName": 16
+  },
+  "launcher": {
+    "name": "com.godot.game.GodotAppLauncher",
+    "exported": true,
+    "targetActivity": "com.godot.game.GodotApp"
+  },
+  "activity": {
+    "theme": "@0x7f0c0008",
+    "name": "com.godot.game.GodotApp",
+    "exported": false,
+    "excludeFromRecents": false,
+    "launchMode": 4,
+    "screenOrientation": 1,
+    "configChanges": 1342193652,
+    "windowSoftInputMode": 16,
+    "resizeableActivity": true,
+    "supportsPictureInPicture": true
+  },
+  "application": {
+    "label": "@0x7f0b0008",
+    "icon": "@0x7f0a0000",
+    "name": "com.godot.game.app.GodotApplication",
+    "allowBackup": false,
+    "isGame": true,
+    "extractNativeLibs": true,
+    "appCategory": 0,
+    "appComponentFactory": "androidx.core.app.CoreComponentFactory",
+    "hasFragileUserData": false,
+    "requestLegacyExternalStorage": false
+  },
+  "permissions": [
+    "android.permission.VIBRATE"
+  ],
+  "sdk": [
+    {
+      "minSdkVersion": 24,
+      "targetSdkVersion": 36
+    }
+  ],
+  "features": [
+    {
+      "glEsVersion": 196608,
+      "required": true
+    },
+    {
+      "name": "android.hardware.vulkan.level",
+      "required": "false",
+      "version": "1"
+    },
+    {
+      "name": "android.hardware.vulkan.version",
+      "required": "false",
+      "version": "0x401000"
+    }
+  ],
+  "libs": [
+    {
+      "name": "lib/arm64-v8a/libc++_shared.so",
+      "compressed": true,
+      "loadAlignment": 16384,
+      "archiveAligned": null
+    },
+    {
+      "name": "lib/arm64-v8a/libgodot_android.so",
+      "compressed": true,
+      "loadAlignment": 16384,
+      "archiveAligned": null
+    },
+    {
+      "name": "lib/x86_64/libc++_shared.so",
+      "compressed": true,
+      "loadAlignment": 16384,
+      "archiveAligned": null
+    },
+    {
+      "name": "lib/x86_64/libgodot_android.so",
+      "compressed": true,
+      "loadAlignment": 16384,
+      "archiveAligned": null
+    }
+  ],
+  "bytes": 327999695,
+  "uncompressedOff4ByteBoundary": [],
+  "entries": 2025,
+  "tablesCompared": 22,
+  "fontCredits": 5,
+  "textures": 259,
+  "scripts": 159
+}

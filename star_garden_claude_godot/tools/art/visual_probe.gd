@@ -452,6 +452,7 @@ func dragon_check():
 		check(event.get("caster",-1)==uid and signf(event.main.x-event.origin.x)==side,"red caster UID and direction "+str(side))
 		var matched=0
 		var samples=0
+		var intake=0
 		var max_error=0.
 		var moved=0.
 		var pull=0.
@@ -473,15 +474,16 @@ func dragon_check():
 			if fx.pose(s.board[4],4)!=null:other_still=false
 			if i<30 and sprite.frame==(2 if side<0 else 3) and event.has("mouth"):
 				if event.mouth.distance_to(jaw)<.01 and actors.poses[uid].mouth.distance_to(jaw)<.01:matched+=1
+			if fx.front.intake_at==fx.front.clock and jaw.distance_to(fx.front.intake)<.05:intake+=1
 			# After contact the trailing end leaves the jaw by design.
 			if fx.front.drawn_at==fx.front.clock and fx.front.clock-event.birth<=event.peak+.045:
 				samples+=1
 				max_error=maxf(max_error,jaw.distance_to(fx.front.nozzle))
 			if i==29:await capture("red_left" if side<0 else "red_right")
-		print("RED side=",side," uid=",uid," caster=",event.get("caster",-1)," mouth_matches=",matched," travel=",moved," pull=",pull," push=",push," painted=",samples," max_error=",max_error)
+		print("RED side=",side," uid=",uid," caster=",event.get("caster",-1)," mouth_matches=",matched," travel=",moved," pull=",pull," push=",push," intake=",intake," painted=",samples," max_error=",max_error)
 		check(matched==30 and moved>60.,"red follows rendered mouth across move "+str(side))
 		check(pull< -3. and push>5. and other_still,"red recoil only on caster "+str(side))
-		check(samples>=18 and max_error<.05,"red painted nozzle "+str(side))
+		check(intake>=12 and samples>=9 and intake+samples>=22 and max_error<.05,"red intake and painted nozzle "+str(side))
 		await wait_frames(140)
 	for side in [-1,1]:
 		populate("gold_dragon",false,12)
@@ -494,6 +496,7 @@ func dragon_check():
 		var counts={"rise":0,"fall":0}
 		var max_error=0.
 		var oriented=true
+		fx.over.stray=false
 		for i in 410:
 			await process_frame
 			if s.goldCharge!=null:continue
@@ -504,16 +507,22 @@ func dragon_check():
 			var breath=rings[0]
 			var age=layer.clock-breath.birth
 			if age>breath.meta.flight+.05:break
-			if layer.drawn_at!=layer.clock or layer.head_at!=layer.clock:continue
-			# Both tails detach after arrival; compare the rooted emission only.
-			if layer.drawn_leg=="rise" and age>breath.meta.flight*.48:continue
+			if layer.drawn_at!=layer.clock:continue
+			var q=age/breath.meta.flight
+			var dest=breath.meta.dest
+			var start=actors.poses[s.board[12].uid].cell-Vector2(0.,78.)
+			var expected
+			if layer.drawn_leg=="rise":
+				var end=layer.ascent_end(start,dest,side)
+				expected=start.lerp(end,1.-pow(1.-clampf(q/.484,0.,1.),3.))
+			else:
+				expected=layer.gold_sky(dest).lerp(dest,pow(clampf((q-.46)/.54,0.,1.),1.65))
 			counts[layer.drawn_leg]+=1
-			oriented=oriented and layer.flipped==(side<0)
-			var origin=layer.jaw if layer.drawn_leg=="rise" else layer.gold_sky(breath.meta.dest)
-			max_error=maxf(max_error,origin.distance_to(layer.nozzle))
-			if counts[layer.drawn_leg]==8:await capture("gold_%s_%s"%["left" if side<0 else "right",layer.drawn_leg])
-		print("GOLD side=",side," flipped=",fx.over.flipped," painted=",counts," max_error=",max_error)
-		check(counts.rise>=6 and counts.fall>=10 and oriented and max_error<.5,"gold jaw ascent and sky descent "+str(side))
+			oriented=oriented and layer.direction==side
+			max_error=maxf(max_error,expected.distance_to(layer.tip))
+			if counts[layer.drawn_leg]==(6 if layer.drawn_leg=="rise" else 10):await capture("gold_%s_%s"%["left" if side<0 else "right",layer.drawn_leg])
+		print("GOLD side=",side," direction=",fx.over.direction," painted=",counts," max_error=",max_error)
+		check(counts.rise>=6 and counts.fall>=10 and oriented and not fx.over.stray and max_error<.5,"gold charged source and sky descent "+str(side))
 		await wait_frames(170)
 	await wait_frames(120)
 	check(not app.write_failed and layer_.playing(),"live battle, valid memory checkpoints")
