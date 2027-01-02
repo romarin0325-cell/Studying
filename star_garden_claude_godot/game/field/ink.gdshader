@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded, blend_premul_alpha;
 // 전투 이펙트 전부가 쓰는 한 장의 셰이더.
-// 그림 조각: COLOR.a에 2씩 더한 값이 칠하는 법이다. 0 그대로, 1 검은 바탕 그림, 2 빛 조각, 3 물건 조각.
+// 그림 조각: COLOR.a에 2씩 더한 값이 칠하는 법이다. 0 그대로, 1 검은 바탕 그림, 2 빛 조각, 3 물건 조각, 4 황금용 원화.
 //            UV의 2배수 자리에 지워진 정도(0~255)를 싣는다.
 // 모양:      1x1 텍스처로 그리면 UV의 2배수 자리가 (첫째 값, 모양 번호*256 + 둘째 값)이 된다.
 // 색은 화면에서 보이는 값으로 섞고 마지막에 한 번만 선형으로 돌린다. 밝은 바닥에서는 어두운 테두리가, 어두운 바닥에서는 빛이 남는다.
@@ -174,45 +174,6 @@ vec4 shape(float id, vec2 uv, float a, float b, vec3 h) {
 		lobe = mix(lobe, vec3(1.13, .92, .54), smoothstep(.18, .26, t2));
 		lobe = mix(lobe, vec3(1.18, 1.15, 1.06), smoothstep(.43, .58, t2));
 		return vec4(lobe * alpha, alpha);
-	} else if (id > 24.5) {
-		// 25 금빛 소용돌이. 틈이 회전하며 열리고 잔광이 가장자리로 빠진다.
-		float phase = atan(p.y, p.x) + b * TAU;
-		float u = phase * 3. - r * 10. + a * 8.;
-		float swirl = .47 * sin(u) + .20 * sin(phase * 7. - a * 10. - r * 15.);
-		float rad = r - .068 * swirl;
-		float front = .20 + .53 * (1. - pow(1. - a, 3.));
-		float dist = abs(rad - front);
-		float flick = .45 + .55 * smoothstep(-.52, .7, sin(u + .45));
-		float wing = abs(rad - front * .78 + sin(u) * .13);
-		float rim = 1. - smoothstep(.018, .038 + aa, dist);
-		float spiral = 1. - smoothstep(.035, .081 + aa, wing);
-		m = max(rim * flick, spiral * flick);
-		m = max(m, .7 * (1. - smoothstep(.0, .25, dist)) * flick);
-		m *= 1. - smoothstep(.88, 1., r);
-		t = .40 + .58 * max(rim, spiral * .81);
-		glow = (.32 + .56 * flick) * (1. - smoothstep(.0, .46, dist)) * (1. - smoothstep(.84, .99, r));
-	} else if (id > 23.5) {
-		// 24 폭발. 바깥쪽의 불꽃과 안쪽으로 말리는 불씨는 서로 다른 속도로 분리된다.
-		float angle = atan(p.y, p.x);
-		float flow = b * TAU - a * 3.4;
-		float v = sin(7. * angle + flow - r * 4.) + .56 * sin(12. * angle - flow + r * 8.);
-		float teeth = pow(.5 + .5 * sin(19. * angle - r * 8. + flow + v * 1.2), 3.);
-		float n = textureLod(grain, p * .62 / (.56 + .48 * a) + vec2(b, .25 * a), 1.).r;
-		float front = (.16 + .79 * (1. - pow(1. - a, 3.))) * (.81 + v * .091 + teeth * .13);
-		float shell = r + .25 * (.50 - n) * a;
-		float edge = front - shell;
-		float void_r = smoothstep(.13, .93, a) * 1.03;
-		float split = smoothstep(void_r - .23, void_r + .01, shell + .09 * v + .17 * teeth);
-		float cover_ = smoothstep(-aa, .038, edge) * split;
-		float heat = smoothstep(.0, .24, edge + .09 * v + teeth * .15);
-		vec3 red = mix(vec3(.64, .063, .043), vec3(1., .25, .035), smoothstep(.01, .05, edge));
-		vec3 yellow = mix(vec3(.88, .37, .045), vec3(1., .76, .15), smoothstep(.01, .05, edge));
-		vec3 hue = mix(red, yellow, smoothstep(.46, .63, h.g));
-		hue = mix(hue, vec3(1., .78, .18), smoothstep(.12, .29, heat));
-		hue = mix(hue, vec3(1.25, 1.13, .82), smoothstep(.60, .81, heat) * (1. - a * .63));
-		cover_ *= 1. - smoothstep(.91, 1., r);
-		float fire = (1. - smoothstep(.0, .19, abs(edge))) * (1. - a) * (1. - smoothstep(.83, 1., r));
-		return vec4(hue * cover_ + h * fire * .48, cover_ + fire * .1);
 	} else if (id > 22.5) {
 		// 23 용의 숨결. 길이가 고정된 공간 속에서 유체의 앞선만 움직인다.
 		// a는 앞선, b는 흐름의 위상. 밝은 심, 휘말리는 두 가닥, 가장자리 불티를 따로 계산한다.
@@ -442,6 +403,19 @@ void fragment() {
 			c = vec4(dye(h, L * L * .92 + L * .08), m);
 			float haze = L * (1. - m) * (1. - cover);
 			c.rgb += vivid(h) * haze;
+		} else if (mode > 3.5) {
+			// Keep neighbouring atlas cells out of the plume at lower mip levels.
+			vec2 st = fract(uv * 2.);
+			vec2 edge = min(st, 1. - st);
+			float mask = smoothstep(.006, .036, min(edge.x, edge.y));
+			if (uv.x > .5 && uv.y < .5) mask *= smoothstep(.0, .20, st.y);
+			// Specular highlights travel across the painted facets. The silhouette
+			// and outlines stay rigid, even at the highest charge level.
+			float local_phase = st.y * .65 + st.x * .37;
+			float sweep = fract(local_phase + clock * (uv.y < .5 ? 1.88 : 1.16));
+			float glint = (1. - smoothstep(.0, .14, abs(sweep - .5))) * smoothstep(.32, .8, ink.g);
+			vec3 gold = ink + vec3(.075, .18, .38) * glint;
+			c = vec4(gold * h, tx.a * mask);
 		} else {
 			c = vec4(dye(h, clamp(tx.r * 1.12 - .04, 0., .97)), tx.a);
 		}

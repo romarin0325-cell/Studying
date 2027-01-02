@@ -496,7 +496,7 @@ func dragon_check():
 		var counts={"rise":0,"fall":0}
 		var max_error=0.
 		var oriented=true
-		fx.over.used_bitmap=false
+		fx.over.stray=false
 		for i in 410:
 			await process_frame
 			if s.goldCharge!=null:continue
@@ -508,18 +508,21 @@ func dragon_check():
 			var age=layer.clock-breath.birth
 			if age>breath.meta.flight+.05:break
 			if layer.drawn_at!=layer.clock:continue
-			# Both tails detach after arrival; compare the rooted emission only.
-			if layer.drawn_leg=="rise" and age>breath.meta.flight*.42*.56:continue
+			var q=age/breath.meta.flight
+			var dest=breath.meta.dest
+			var start=actors.poses[s.board[12].uid].cell-Vector2(0.,78.)
+			var expected
+			if layer.drawn_leg=="rise":
+				var end=layer.ascent_end(start,dest,side)
+				expected=start.lerp(end,1.-pow(1.-clampf(q/.484,0.,1.),3.))
+			else:
+				expected=layer.gold_sky(dest).lerp(dest,pow(clampf((q-.46)/.54,0.,1.),1.65))
 			counts[layer.drawn_leg]+=1
 			oriented=oriented and layer.direction==side
-			var origin=actors.poses[s.board[12].uid].cell-Vector2(0.,78.) if layer.drawn_leg=="rise" else layer.gold_sky(breath.meta.dest)
-			# The .13 s falling tail starts peeling away after its first quarter.
-			if layer.drawn_leg=="fall" and age>breath.meta.flight:
-				origin=origin.lerp(breath.meta.dest,smoothstep(.0325,.13,age-breath.meta.flight))
-			max_error=maxf(max_error,origin.distance_to(layer.nozzle))
+			max_error=maxf(max_error,expected.distance_to(layer.tip))
 			if counts[layer.drawn_leg]==(6 if layer.drawn_leg=="rise" else 10):await capture("gold_%s_%s"%["left" if side<0 else "right",layer.drawn_leg])
 		print("GOLD side=",side," direction=",fx.over.direction," painted=",counts," max_error=",max_error)
-		check(counts.rise>=6 and counts.fall>=10 and oriented and not fx.over.used_bitmap and max_error<.5,"gold charged source and sky descent "+str(side))
+		check(counts.rise>=6 and counts.fall>=10 and oriented and not fx.over.stray and max_error<.5,"gold charged source and sky descent "+str(side))
 		await wait_frames(170)
 	await wait_frames(120)
 	check(not app.write_failed and layer_.playing(),"live battle, valid memory checkpoints")

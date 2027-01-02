@@ -19,12 +19,12 @@ class Paint extends "res://field/grammar.gd":
 	func prop(key,p,width,a=1.,angle=0.,gone=0.,flip=false,pin=Vector2(.5,.5),squash=Vector2.ONE,c=Color.WHITE):
 		commands.append({"prop":key,"p":p,"width":width,"squash":squash,"opacity":a})
 	func part(book,index,p,n,a=1.,angle=0.,c=Color.WHITE,gone=0.,flip=false):
-		commands.append({"book":book,"n":n,"opacity":a})
+		commands.append({"book":book,"index":index,"p":p,"angle":angle,"n":n,"opacity":a})
 	func hit_art(key,index,p,n,a=1.,angle=0.,gone=0.,flip=false,c=Color.WHITE):
 		commands.append({"art":key,"n":n,"opacity":a})
-	func dragon_stream(mouth,to,c,age,arrival,hold,gold,power=1.,head_progress=-1.):
-		streams.append({"from":mouth,"to":to,"age":age,"arrival":arrival,"gold":gold,"head":head_progress})
-		super.dragon_stream(mouth,to,c,age,arrival,hold,gold,power,head_progress)
+	func gold_comet(origin,to,progress,power,fall,opacity):
+		streams.append({"from":origin,"to":to,"head":progress,"fall":fall})
+		super.gold_comet(origin,to,progress,power,fall,opacity)
 
 class Page extends RefCounted:
 	const P=preload("res://profile/journal.gd")
@@ -44,10 +44,10 @@ func _init():
 	var red=Color("ff5a22")
 	var from=Vector2(360,400)
 	var dest=Vector2(620,520)
-	paint.dragon_stream(from,dest,red,.19,.4,.14,false)
+	paint.red_stream(from,dest,red,.19,.4,.14)
 	check(not paint.commands.any(func(v):return v.get("shape")==G.JET),"intake has no early jet")
 	paint.commands.clear()
-	paint.dragon_stream(from,dest,red,.31,.4,.14,false)
+	paint.red_stream(from,dest,red,.31,.4,.14)
 	var jets=paint.commands.filter(func(v):return v.get("shape")==G.JET)
 	check(jets.size()==1 and not paint.commands.any(func(v):return v.has("prop")),"red moving front without a bitmap")
 	if jets:
@@ -55,12 +55,14 @@ func _init():
 		check((jet.p-Vector2.from_angle(jet.angle)*jet.n.x*.5).distance_to(from)<.01,"red rooted at mouth")
 		check(jet.n.y<51. and jet.head>0. and jet.head<1.,"red narrow travel envelope")
 	paint.commands.clear()
-	paint.dragon_bloom(dest,red,.12,180.,51.)
+	paint.red_bloom(dest,red,.12,180.,51.)
 	var big=paint.commands.any(func(c):return c.get("shape",0)==paint.FLASH and c.n.x>250.)
 	check(big,"red distinct large impact")
-	check(paint.commands.any(func(v):return v.get("shape")==G.FIREBALL),"red secondary fireballs")
+	check(paint.commands.any(func(v):return v.get("art")=="fx-hits_a"),"red restored flame contact")
+	check(paint.commands.filter(func(v):return v.get("shape")==G.PUFF).size()==6,"red six staggered blasts")
+	check(not paint.commands.any(func(v):return v.get("shape")==G.FIREBALL),"no secondary jet fireballs at impact")
 	paint.commands.clear()
-	paint.dragon_bloom(dest,red,.8,180.,51.)
+	paint.red_bloom(dest,red,.8,180.,51.)
 	check(paint.commands.is_empty(),"red impact finishes")
 	for side in [-1,1]:
 		for flight in [.62,.31]:
@@ -77,14 +79,14 @@ func _init():
 			if paint.streams:
 				var v=paint.streams[0]
 				check(v.from==G.gold_sky(target) and v.to==target,"gold drops over intended target")
-				check(v.age<v.arrival,"gold before impact")
-				check(is_equal_approx(v.head,pow((.75-.46)/.54,1.65)),"gold front accelerates without cubic-out")
-				var falling=paint.commands.filter(func(cmd):return cmd.get("shape")==G.JET)
-				check(not falling.is_empty() and is_equal_approx(falling[0].head,v.head) and is_equal_approx(falling[0].n.x,v.from.distance_to(v.to)),"fixed field with moving front")
-				check(not paint.commands.any(func(cmd):return cmd.has("prop")),"golden fall has no beam stamps")
+				check(v.fall and v.head<1.,"gold before impact")
+				check(is_equal_approx(v.head,pow((.75-.46)/.54,1.65)),"gold front accelerates")
+				var falling=paint.commands.filter(func(cmd):return cmd.get("book")=="gold-descent" and cmd.index==1)
+				check(falling.size()==1 and (falling[0].p+Vector2.DOWN.rotated(falling[0].angle)*falling[0].n.y*.46).distance_to(v.from.lerp(target,v.head))<.01,"painted star tip")
+				check(not paint.commands.any(func(cmd):return cmd.has("prop") or cmd.get("shape")==G.JET),"no dragon head or fluid jet")
 			paint.streams.clear()
 			paint.gold_sky_breath(from,target,Color("ffb41f"),flight,flight,1.,side)
-			check(is_equal_approx(paint.streams[0].age,paint.streams[0].arrival),"gold arrival matches battle event")
+			check(paint.streams.size()==1 and paint.streams[0].head==1.,"gold arrival matches battle event")
 	for offset in [-10.,0.,10.]:
 		var side=-1. if offset<0. else 1.
 		var mouth=from+Vector2(side*2.,-50.)
@@ -92,8 +94,16 @@ func _init():
 		paint.gold_sky_breath(mouth,from+Vector2(offset,-220.),Color("ffb41f"),.12,.62,1.,side)
 		check(signf(paint.streams[0].to.x-mouth.x)==side,"near-vertical target preserves launch direction "+str(offset))
 	paint.commands.clear()
-	paint.dragon_bloom(dest,Color("ffb41f"),.12,180.,51.,true)
-	check(paint.commands.any(func(cmd):return cmd.get("shape")==G.ERUPTION) and not paint.commands.any(func(cmd):return cmd.has("book") or cmd.has("prop")),"gold impact drawn in motion")
+	paint.gold_impact(dest,Color("ffb41f"),.12,180.,51.)
+	var crown=paint.commands.filter(func(cmd):return cmd.get("book")=="gold-descent" and cmd.index==2)
+	check(crown.size()==1 and (crown[0].p+Vector2(0.,crown[0].n.y*.32)).distance_to(dest)<.01,"gold crown planted at impact")
+	paint.commands.clear()
+	paint.gold_impact(dest,Color("ffb41f"),.52,180.,51.)
+	check(paint.commands.any(func(cmd):return cmd.get("book")=="gold-descent" and cmd.index==3),"rolling smoke outlasts crown")
+	check(not paint.commands.any(func(cmd):return cmd.get("book")=="gold-descent" and cmd.index==2),"crown retired")
+	paint.commands.clear()
+	paint.gold_impact(dest,Color("ffb41f"),.8,180.,51.)
+	check(paint.commands.is_empty(),"gold impact finished")
 	for target in [Vector2(360,142),Vector2(76,420),Vector2(644,420),Vector2(360,706)]:
 		var sky=G.gold_sky(target)
 		check(sky.x==target.x and sky.y>=30. and target.y-sky.y>=100.,"visible fall on all four lanes "+str(target))

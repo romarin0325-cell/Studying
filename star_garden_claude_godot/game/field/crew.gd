@@ -324,25 +324,20 @@ func act_dragon():
 	cast(c,false)
 	var radius=e.cue.get("radius",180.)
 	if ground:
-		var a=gate(t,.03,.16,e.peak+.19,e.peak+.53)
-		zone(p,radius,c,a*(.23+.39*rise(t,e.peak,e.peak+.055)),rise(t,.08,e.peak),0.)
-		if t>e.peak:
-			var spread=rise(t,e.peak,e.peak+.19)
-			form(CRACK,p,radius*2.,c,(.72-.57*ramp(t,e.peak+.17,e.life-.15))*(1.-ramp(t,e.life-.35,e.life)),spread,ramp(t,e.peak+.16,e.life-.1))
+		if t<e.peak:
+			zone(p,radius,c,.23*gate(t,.03,.16,e.peak,e.peak+.53),rise(t,.08,e.peak),0.)
+		else:
+			area(p,radius,c,.06,e.peak,.60)
+			form(CRACK,p,330.,c,1.-ramp(t,e.life-.35,e.life),1.,ramp(t,e.peak+.05,e.life-.1))
 		return
 	var mouth=e.get("mouth",e.origin-Vector2(0,16))
 	var pose_=field.actors.poses.get(e.get("caster",-1))
 	if pose_ and pose_.has("mouth"):
 		mouth=pose_.mouth
 		e.mouth=mouth
-	dragon_stream(mouth,p,c,t,e.peak,.14,false)
-	dragon_bloom(p,c,t-e.peak,radius,e.seed)
-	each(func(q,age,j,_m):
-		if age<0. or age>.52:return
-		var f=age/.52
-		var height=(48.+28.*rand01(e.seed,j))*rise(f,0.,.29)
-		form(FIREBALL,q-Vector2(0.,height*.25),Vector2(height*.86,height),c,bell(f),f,rand01(e.seed+5,j))
-	)
+	red_stream(mouth,p,c,t,e.peak,.14)
+	red_bloom(p,c,t-e.peak,radius,e.seed)
+	each(func(q,age,j,_m):hit(FLAME,q,age,78.,j,.40,Color.WHITE,true))
 
 func act_mirror():
 	# 퍼펙트플랜: 가장 센 적에게 거울을 겨눈다. 5초 뒤 모인 피해를 되돌린다

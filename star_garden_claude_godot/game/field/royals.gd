@@ -330,7 +330,7 @@ func act_crush():
 		return
 	rush(e.origin,Color("fff1b4"),.02,.26,.20)
 
-# ---- 황금용, 얼티밋브레스: 용이 솟구쳐 포효하고 5초 동안 빛을 모은다. 숨결은 bursts의 breathOut이 그린다
+# ---- 황금용, 얼티밋브레스: 5초 동안 별빛을 모은다. 숨결은 bursts의 breathOut이 그린다
 func act_ultimate_breath():
 	var c=HOLY
 	cast(c,false)
@@ -338,7 +338,7 @@ func act_ultimate_breath():
 	var focus_=charge_position(e.origin)
 	if ground:
 		form(HAZE,e.origin,Vector2(460,460),Color("905116"),bell(k)*.64)
-		form(VORTEX,e.origin+Vector2(0,20),Vector2(238.,88.),c,bell(k),rise(k,0.,.43),k)
+		part("gold-breath",4,e.origin+Vector2(0,20),Vector2(238.,88.)*rise(k,0.,.43),bell(k)*.86)
 		return
 	for j in (5 if low else 11):
 		var u=ramp(t,.012*j,.66+j*.038)
@@ -405,23 +405,19 @@ func embers_of_charge():
 		var k=clampf(1.-(charge.ends-field.s.time)/D.B.F.GOLD_DRAGON.charge,0.,1.)
 		var seat=charge_position(item.cell)
 		var phase=(field.s.time-charge.started)
-		var pulse=1.+.064*sin(phase*7.+k*k*13.)
-		var r=(25.+31.*k)*(1.-.23*smoothstep(.92,1.,k))*pulse
+		var pulse=1.+.045*sin(phase*6.+k*k*9.)
+		var size=(65.+94.*k)*(1.-.26*smoothstep(.92,1.,k))*pulse
 		var glow=smoothstep(.71,1.,k)
-		mist(seat,Vector2(4.,4.)*r,HOLY,.64+.28*k)
-		form(VORTEX,seat,Vector2(2.6,2.4)*r,HOLY,.72+.28*k,.64+.36*k,fposmod(phase*.21+k*k,1.))
-		spark(seat,r*.50,PEARL,.90,phase*.82,1.14)
-		spark(seat,r*.37,BRIGHT,glow,0.,1.53)
-		for j in (5 if low else 12):
-			var phase_=phase*.67+k*k*2.1+j*.38197
+		mist(seat,size*1.57,HOLY,.51+.28*k)
+		part("gold-descent",0,seat,size,.97,-phase*.48-k*k*1.82)
+		if glow>.01:
+			flash(seat,size*.65,PEARL,glow*.77)
+		for j in (4 if low else 8):
+			var phase_=phase*.64+k*k*1.6+j*.38197
 			var f=fposmod(phase_,1.)
 			var dir=axis(j*2.399+f*1.9+floorf(phase_))
-			var q=seat+dir*(r*.23+104.*(1.-f))
+			var q=seat+dir*(size*.16+104.*(1.-f))
 			spark(q,2.+4.*f,HOLY,bell(f),dir.angle(),.68)
-			streak(q+dir*13.*(1.-f),q,PEARL,2.2,1.,0.,bell(f)*.88)
-		if glow>.01:
-			var intake=1.-smoothstep(.77,1.,k)
-			form(VORTEX,seat,Vector2(184.,85.)*(.40+.60*intake),HOLY,glow*.80,1.-intake,fposmod(phase*.6,1.))
 
 # ---- 타임룰러, 아직 오지 않은 순간: 거대한 시계가 거꾸로 돌고 적들이 지나온 길로 되돌아간다
 func act_rewind():

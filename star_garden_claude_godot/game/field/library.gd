@@ -13,7 +13,7 @@ const OBJECTS=["slipper","rose","petal2","vine","coin","crown","lily","envelope"
 const JOKER={"red":Color("ff635d"),"blue":Color("6ce1ff"),"green":Color("7fffaf"),"black":Color("dc8bff"),"white":Color("eeffff"),"chaos":Color("f98cff")}
 const ADD_SHEETS=["effects","effects-trio","effects-expansion","fx-emblems","finishers"]
 const BONUS={
-	"gold_dragon":["gold-breath","ancient-cross"],
+	"gold_dragon":["gold-breath","gold-descent","ancient-cross"],
 	"ancient_dragon":["ancient-cross"],
 	"zeke":["zeke-spin","zeke-cone","zeke-ragnarok"],
 	"luna":["luna-blade"],
@@ -73,7 +73,8 @@ func _index(key):
 		var rect=Rect2(Vector2(i%grid[0],i/grid[0])*dim,dim)
 		var piece=A.cut(t,rect.grow(-2))
 		frames.append(piece)
-		if key in ADD_SHEETS:modes[piece]=1
+		if key=="gold-descent":modes[piece]=4
+		elif key in ADD_SHEETS:modes[piece]=1
 		elif key in ["ur-kit","ur-kit2","ur-kit3"]:
 			var words=[KIT,KIT2,KIT3][["ur-kit","ur-kit2","ur-kit3"].find(key)]
 			modes[piece]=3 if i<words.size() and words[i] in OBJECTS else 2

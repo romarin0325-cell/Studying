@@ -41,6 +41,13 @@
       2
     ]
   },
+  "gold-descent": {
+    "file": "res://art/vfx/gold-descent.png",
+    "grid": [
+      2,
+      2
+    ]
+  },
   "gold-breath": {
     "file": "res://art/vfx/gold-breath.webp",
     "grid": [

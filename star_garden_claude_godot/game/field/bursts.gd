@@ -191,32 +191,20 @@ func strike(r,k,age):
 			# 앞발에 가려도 실제 반경은 보이게, 테두리만 위에 한 번 더 긋는다.
 			ring(p,r.meta.radius,Color("f6ffd0"),1.-ramp(age,.34,.60),4.5)
 		"goldMark":
-			# 숨결이 떨어질 자리. 모으는 동안 다 차오른 원이 그대로 남아 숨결을 맞는다.
 			var R=r.meta.radius
-			zone(p,R,c,.44*(1.-ramp(k,.30,.84)),1.,0.)
+			var open=rise(age,0.,r.meta.flight*.65)
+			zone(p,R,c,.36*(1.-ramp(k,.30,.84)),1.,0.)
+			part("gold-breath",4,p,R*2.20*open,.42*open)
 		"goldCrater":
 			var R=r.meta.radius
-			var heat=.75*(1.-smoothstep(.05,.68,k))
-			var spread=rise(age,0.,.15)
-			form(HAZE,p,R*2.6,c,.68*heat)
-			form(CRACK,p,R*2.14,c,heat,spread,smoothstep(.03,.70,k))
-			form(VORTEX,p,Vector2(R*2.28,R*1.96),c,.66*heat,spread,fposmod(.13+.28*k,1.))
-			zone(p,R,c,.28*heat,1.,0.)
+			var heat=1.-smoothstep(.22,1.18,age)
+			var spread=rise(age,0.,.19)
+			form(HAZE,p,R*2.75,Color("6d3214"),.7*heat)
+			form(CRACK,p,R*2.37,Color("ffb435"),heat,spread,smoothstep(.31,1.22,age))
+			part("gold-breath",4,p,R*2.2,.42*(1.-ramp(age,.2,.9)))
+			part("gold-breath",4,p,Vector2(2.94,1.23)*R*(.39+.61*spread),bell(age,0.,.42)*.76)
 		"goldBreathImpact":
-			var R=r.meta.radius
-			dragon_bloom(p,c,age,R,r.seed,true)
-			# 관통한 빛의 꼬리를 말아 올리면서 위에서부터 걷어 낸다.
-			var collapse=smoothstep(.065,.26,age)
-			var upper=gold_sky(p)
-			var beam=p-upper
-			var root=upper.lerp(p,collapse)
-			if collapse<1.:
-				form(JET,root.lerp(p,.5),Vector2(beam.length()*(1.-collapse),137.-100.*collapse),c,1.-collapse,1.,age*3.,PI*.5)
-			var crest=bell(age,0.,.44)
-			for side in [-1.,1.]:
-				var arc=rise(age,.02,.33)
-				var pivot=p+Vector2(side*R*.47*arc,-26.*crest)
-				arc_cut(pivot,R*.55,Color("ffdf78"),-1.6,side*3.6,arc,crest,6.,.64,side*.34)
+			gold_impact(p,c,age,r.meta.radius,r.seed)
 		"dreamPhase":
 			var last=r.meta.phase==3
 			for j in r.meta.targets.size():
@@ -235,10 +223,8 @@ func strike(r,k,age):
 			# 차지하던 별의 중심이 곧 발사점이다. 별도 용 그림을 붙이지 않는다.
 			var source=charge_position(p)
 			var side=signf(to.x-source.x)
-			var jet=gate(age,-.02,.03,flight*.16,flight*.39)
-			mist(source,128.,c,jet*.73)
-			spark(source,25.*jet,PEARL,jet,.0,1.44)
-			form(VORTEX,source,Vector2(102.,81.)*(.6+.4*jet),c,jet,.89,fposmod(age*2.,1.))
+			var glow=1.-smoothstep(.02,flight*.32,age)
+			part("gold-descent",0,source,124.*glow,glow)
 			gold_sky_breath(source,to,c,age,flight,r.meta.power,side)
 
 # 보스의 방해. 색과 모양이 필살기와 섞이지 않게 짙은 자주와 노랑만 쓴다.

@@ -299,82 +299,77 @@ func pose(item,u,i,age):
 # 비행은 배경을 뚫고 달리는 앞선과 그 뒤를 쫓는 꼬리로 그린다.
 # 진행률에 따라 텍스처를 늘리지 않는다. 흐름의 위상도 시전 시간에 묶인다.
 const JET=23
-const ERUPTION=24
-const VORTEX=25
 const FIREBALL=26
 const FALL_START=.46
 const RED_LAUNCH=.60
 
-func dragon_stream(origin,to,c,age,arrival,hold,gold,power=1.,head_progress=-1.):
+func red_stream(origin,to,c,age,arrival,hold):
 	if age<0. or age>arrival+hold:return
 	var v=to-origin
-	var length=v.length()
-	if length<1.:return
-	var dir=v/length
+	if v.length()<1.:return
 	var theta=v.angle()
-	var normal=dir.orthogonal()
+	var normal=v.normalized().orthogonal()
 	var f=ramp(age,0.,arrival)
 	var after=ramp(age,arrival,arrival+hold)
-	var fall=gold and head_progress>=0.
-	var begin=0. if gold else RED_LAUNCH
-	var release=ramp(f,begin,1.)
-	var head=clampf(head_progress,0.,1.) if fall else (rise(f,0.,.82) if gold else 1.-pow(1.-release,1.40))
-	var tail=smoothstep(.56,1.32,age/arrival) if gold and not fall else smoothstep(.25 if gold else .36,1.,after)
+	var release=ramp(f,RED_LAUNCH,1.)
+	var head=1.-pow(1.-release,1.40)
+	var tail=smoothstep(.36,1.,after)
 	var fade=1.-smoothstep(.10,1.,after)
 	var source=origin.lerp(to,tail)
 	var tip=origin.lerp(to,head)
-	var heat=Color("fff3a0" if gold else "ffad38")
+	var heat=Color("ffad38")
 	var phase=fposmod(age*1.85,1.)
-	if not fall:
-		var intake=bell(f,.03,.74) if not gold else bell(f,0.,.36)
-		mist(origin,39.+52.*intake,c,(.50+.35*intake)*fade)
-		spark(origin,6.+10.*intake,heat,fade,theta+age*4.,1.25)
-		if not gold and f<.72:
-			for j in (4 if low else 8):
-				var pull=ramp(f,.01*j,.60+.01*j)
-				var a=j*2.4+pull*1.4
-				var pos=origin+axis(a)*(61.-56.*pull)
-				spark(pos,2.+3.*pull,heat,bell(pull),a,.72)
-	if head<=tail or length*(head-tail)<.75:return
+	var intake=bell(f,.03,.74)
+	mist(origin,39.+52.*intake,c,(.50+.35*intake)*fade)
+	spark(origin,6.+10.*intake,heat,fade,theta+age*4.,1.25)
+	if f<.72:
+		for j in (4 if low else 8):
+			var pull=ramp(f,.01*j,.60+.01*j)
+			var a=j*2.4+pull*1.4
+			var pos=origin+axis(a)*(61.-56.*pull)
+			spark(pos,2.+3.*pull,heat,bell(pull),a,.72)
+	if head<=tail or v.length()*(head-tail)<.75:return
 	var open=smoothstep(0.,.23,release)
-	var width=(122. if fall else (76. if gold else 46.))*power*(.72+.28*open)*(1.-.46*tail)
+	var width=46.*(.72+.28*open)*(1.-.46*tail)
 	var reach=source.distance_to(to)
 	var front=(head-tail)/(1.-tail)
-	var at=source.lerp(to,.5)
-	# A single tapered jet with advected contours, never a stretched spray sprite.
-	form(JET,at,Vector2(reach,width),c,fade,front,phase,theta)
-	if fall:
-		# Smaller streamers slide past the core and converge at the moving tip.
-		for side in [-1.,1.]:
-			var elbow=normal*side*width*(.26+.12*sin(phase*TAU+side))
-			var start=source+elbow*.70
-			var end=tip-elbow*.12
-			var ray_=end-start
-			form(JET,start.lerp(end,.5),Vector2(ray_.length(),width*.38),heat,.84*open*fade,1.,fposmod(phase+side*.28,1.),ray_.angle())
+	form(JET,source.lerp(to,.5),Vector2(reach,width),c,fade,front,phase,theta)
 	var flare=fade*smoothstep(0.,.1,release)
-	var size=(28. if fall else (16. if gold else 9.))*power*flare
+	var size=9.*flare
 	mist(tip,size*4.,heat,.64*flare)
 	spark(tip,size,PEARL,flare,theta,1.35)
-	if fall:
-		var wave=bell(head,.08,1.)
-		spark(tip,21.*wave,BRIGHT,flare,.0,1.8)
-		for j in (3 if low else 7):
-			var side=1. if j%2 else -1.
-			var reach_=width*(.36+.29*rand01(j,42))
-			var travel=fposmod(release*1.8+j*.38,1.)
-			var pos=origin.lerp(tip,travel)+normal*side*reach_*(1.-.48*travel)
-			streak(pos-dir*minf(90.,length*head*travel),pos,heat,3.6,1.,0.,bell(travel)*flare)
-	elif not gold and head<1.:
-		form(FIREBALL,tip,27.*open,heat,.97,.21,phase)
-	for j in (4 if low else (12 if fall else 7)):
+	if head<1.:form(FIREBALL,tip,27.*open,heat,.97,.21,phase)
+	for j in (4 if low else 7):
 		var u=fposmod(age*3.8+j*.38197,1.)
 		var turn=sin(10.*u-age*22.+j*1.27)
 		var offset=normal*(.35+.19*turn)*width*bell(u)*(-1. if j%2==0 else 1.)
 		var pos=source.lerp(tip,u)+offset
 		var alpha=fade*bell(u)*open
 		var size_=minf(source.distance_to(tip)*.20,13.+32.*u)
-		if gold:spark(pos,2.4+3.*u,PEARL,alpha,theta+turn*.6,.56)
-		else:form(TONGUE,pos,Vector2(13.,size_),heat,alpha,u*.5,j*.13,theta+PI*.5+turn*.19)
+		form(TONGUE,pos,Vector2(13.,size_),heat,alpha,u*.5,j*.13,theta+PI*.5+turn*.19)
+
+func red_bloom(p,c,age,radius,seed_value):
+	var life=.68
+	if age<0. or age>=life:return
+	var k=age/life
+	var heat=Color("ffd384")
+	# 짧은 핵 → 부푼 불꽃 → 위로 흩어짐. 모든 부분을 함께 확대하는 큰 원은 쓰지 않는다.
+	smite(p,radius*.84,c,ramp(age,-.025,.23),seed_value,Vector2(1.,.73))
+	var core=gate(age,-.01,.025,.07,.19)
+	mist(p,radius*.98,heat,core*.70)
+	var count=4 if low else 6
+	for j in count:
+		var f=ramp(age,j*.013,.42+j*.037)
+		if f<=0. or f>=1.:continue
+		var a=j*TAU/count+.28+rand01(seed_value,j)*.35
+		var reach=radius*(.18+.43*rand01(seed_value+3,j))*rise(f,0.,.75)
+		var pos=p+axis(a)*reach-Vector2(0,32.*f)
+		puff(pos,radius*(.32+.12*rand01(seed_value+6,j)),c if j%2 else heat,f,seed_value+j,.76,.83)
+		if j%2==0:
+			tongue(pos+Vector2(0,22),radius*.31,radius*(.40+.37*rise(f,0.,.5)),heat,f,seed_value+j,.65*bell(f))
+	var remain=1.-ramp(k,.42,1.)
+	hit_art("fx-hits_a",FLAME,p-Vector2(0,22),radius*.88,remain*.66,0.,ramp(k,.22,.86))
+	spray(p,seed_value,k,5 if low else 9,radius*.86,c,3.5,46.)
 
 # 최상단 길은 y=142. 웹의 고정 하한 120을 그대로 쓰면 22밖에 낙하하지 않는다.
 static func charge_position(cell):
@@ -388,110 +383,91 @@ static func ascent_end(origin,to,side):
 	var dx=minf(absf(dest.x-origin.x)*.36,origin.y*.20)
 	return Vector2(clampf(origin.x+side*dx,15.,705.),minf(dest.y,38.))
 
+# 황금 별의 끝은 원화 한 칸의 (50%, 96%). 상승할 땐 뒤집고 낙하할 땐
+# 본래 방향을 써서 먼저 움직이는 끝점과 적의 위치가 착탄 순간 포개진다.
+const GOLD_TIP=.46
+func gold_comet(origin,to,progress,power,fall,opacity):
+	var dir=origin.direction_to(to)
+	var tip=origin.lerp(to,progress)
+	var tilt=dir.angle()-PI*.5
+	var size=Vector2(148.,205.) if fall else Vector2(100.,143.)
+	var growth=rise(progress,0.,.78)
+	var span=size*power*Vector2(.74+.26*growth,.48+.52*growth)
+	if fall:
+		# On the nearest lane keep the face of the star below the top of the field.
+		span*=lerpf(.70,1.,smoothstep(110.,340.,to.y-origin.y))
+		span.y*=.9+.21*progress
+		span.x*=1.+.11*bell(progress)
+	var mid=tip-dir*(span.y*GOLD_TIP)
+	mist(mid,span*1.53,Color("ffae2c"),.64*opacity,tilt)
+	part("gold-descent",1,mid,span,opacity,tilt)
+	var core=tip-dir*span.y*.26
+	flash(core,span.x*(.46+.21*growth),PEARL,opacity*(.48+.5*growth))
+
 func gold_sky_breath(origin,to,c,age,flight,power,side):
-	if age<0. or age>flight+.13:return
-	var q=age/maxf(flight,.001)
+	if age<0. or age>=flight+.085:return
+	var q=age/flight
 	var sky=gold_sky(to)
 	var apex=ascent_end(origin,to,side)
-	var phase=fposmod(q*.81,1.)
-	if q<.57:
-		dragon_stream(origin,apex,c,age,flight*.42,flight*.15,true,power*.90)
-	# First the comet clears the roof of the board. Its ember crosses the canopy,
-	# ignites the gate once, then falls vertically above the actual locked target.
-	if q>.22 and q<.62:
-		var arc=ramp(q,.22,.465)
-		var bridge=apex.lerp(sky,arc)-Vector2(0,30.*bell(arc))
-		var light=gate(q,.22,.31,.44,.62)
-		var v=bridge-apex
-		if v.length()>6.:
-			form(JET,apex.lerp(bridge,.5),Vector2(v.length(),39.),c,light*.73,1.,phase,v.angle())
-		mist(bridge,92.,c,light*.72)
-		spark(bridge,16.*light,PEARL,light,q*1.3,.62)
-	var opening=gate(q,.29,.456,.78,1.14)
-	if opening>.004:
-		var r=rise(q,.29,.51)
-		var flash_=bell(q,.335,.64)
-		var size=Vector2(221.,84.)*power*r
-		form(VORTEX,sky,size,c,opening,r,phase)
-		mist(sky,Vector2(260.,116.),c,opening*.62)
-		smite(sky,115.*r,PEARL,ramp(q,.36,.70),41.3,Vector2(1.54,.57))
-		spark(sky,62.*flash_,BRIGHT,flash_,0.,1.1)
-		spark(sky,21.*flash_,BRIGHT,flash_,PI*.5,8.8)
-		for j in (5 if low else 10):
-			var turn=float(j)*2.4+q*3.8
-			var spot=sky+axis(turn)*size*Vector2(.41,.48)*(.82+.14*sin(j*4.))
-			spark(spot,3.+4.*flash_,PEARL,opening,turn,.7)
+	# 웹의 .30초 상승, .18~.31초 개방, .29초부터 가속 낙하를 비행 시간에 맞춘다.
+	if q<.55:
+		var lift=rise(q,0.,.484)
+		gold_comet(origin,apex,lift,power,false,1.-smoothstep(.36,.55,q))
+	var open=rise(q,.29,.50)
+	if open>0.:
+		var flash_=bell(q,.32,.61)
+		var a=open*(1.-smoothstep(.74,1.,q))
+		var gate_size=Vector2(235.,88.)*power*open
+		mist(sky,gate_size*1.53,c,a*.67)
+		part("gold-breath",4,sky,gate_size,a)
+		part("gold-descent",0,sky,116.*power*open,flash_,-q*.74)
+		flash(sky,194.*flash_,PEARL,flash_*.9)
 	if q>=FALL_START:
 		var fall=ramp(q,FALL_START,1.)
-		dragon_stream(sky,to,c,age-flight*FALL_START,flight*(1.-FALL_START),.13,true,power,pow(fall,1.65))
+		# A hit lands on the next simulation tick. Let the leading star compress
+		# into the impact point until that tick instead of leaving a blank frame.
+		var landing=smoothstep(flight,flight+.085,age)
+		gold_comet(sky,to,pow(fall,1.65),power*(1.-.58*landing),true,smoothstep(0.,.16,fall)*(1.-landing))
 
-# 실루엣이 먼저 터지고 충격 전선과 불티가 그 뒤를 따라간다.
-func dragon_bloom(p,c,age,radius,seed_value,gold=false):
-	var life=.76 if gold else .68
-	if age<0. or age>=life:return
-	var k=age/life
-	var heat=Color("ffea85" if gold else "ff9428")
-	var burst=ramp(age,-.018,.41 if gold else .48)
-	var centre=p-Vector2(0.,(18. if gold else 36.)*bell(k))
-	var hit=1.-ramp(age,.05,.26)
-	var size=radius*(1.82 if gold else 2.32)
-	var seed_=fposmod(seed_value*.137,1.)
-	var rise_=rise(age,0.,.16)
-	var push=ramp(age,0.,.33)
-	var front=radius*(.17+.86*rise(push,0.,1.))
-	mist(p,Vector2(radius*2.65,radius*1.88),c,.76*hit)
-	if burst<1.:
-		form(ERUPTION,centre,Vector2(size,size*(.62+.32*rise_)),c,1.-smoothstep(.53,1.,burst),burst,seed_)
-		smite(p,radius*(1.05 if gold else 1.13),heat,ramp(age,-.015,.21),seed_value,Vector2(1.,.82))
-		tide(p,front,heat,.53*(1.-push),lerpf(49.,5.,push),.26)
-		spark(p,39.*hit,BRIGHT,hit,0.,.66)
-	var count=7 if low else 11
-	for j in count:
-		var which=rand01(seed_value,j)
-		var f=ramp(age,.018+.075*which,life*(.62+.38*rand01(seed_value+2,j)))
-		if f<=0. or f>=1.:continue
-		var theta=(j+.36*which)*TAU/count
-		var dir=axis(theta)
-		var dist=radius*(.54+.46*which)
-		var start=centre+dir*dist*(.24+.70*rise(f,0.,.92))
-		var pos=start+Vector2(0.,-radius*(.12+.22*which)*bell(f))
-		var alpha=gate(f,0.,.10,.46,1.)
-		if gold:
-			var aim=dir+Vector2(0.,-.59+f)
-			var span=Vector2(57.+28.*which,156.+84.*which)*(1.-.70*f)
-			form(SLASH,pos,span,heat,alpha,.29+.49*f,f*.66,aim.angle()+PI*.5)
-			spark(pos,8.*(1.-f),PEARL,alpha,theta+f*3.,1.9)
-			var chip=pos+dir*radius*.09
-			spark(chip,(4.+5.*which)*(1.-f),heat,alpha,theta-f*4.,1.3)
-		else:
-			var scale_=(.58+.42*rise(f,.0,.39))*(1.-.34*f)
-			var size_=radius*(.37+.44*which)
-			form(FIREBALL,pos,Vector2(size_,size_*1.14)*scale_,c,alpha,f,which,theta)
-			if j%2==0:
-				var ember=pos+dir*(19.+26.*f)-Vector2(0.,56.*f)
-				form(TONGUE,ember,Vector2(30.,48.+32.*which),heat,alpha,f*.58,which,theta+PI*.5)
-	if not gold:
-		# 늦게 떠오르는 불기둥을 서로 추월하는 불덩어리와 두 줄기의 불꽃으로 그린다.
-		for j in (3 if low else 5):
-			var f=ramp(age,.017*j,.42+j*.035)
-			var spread=rise(f,0.,.51)
-			var sign_=1. if j%2 else -1.
-			var offset=Vector2(sign_*(.14+.19*sin(j*6.7+f*4.))*spread,-.68*f-.27*spread)
-			var pos=p+offset*radius
-			var alpha=gate(f,0.,.07,.54,1.)
-			var n=radius*(.77+.31*sin(j+f*3.))*(.39+.72*spread)
-			form(FIREBALL,pos,Vector2(n,n*1.18),c,alpha,f,rand01(seed_value,j+9),sign_*.27)
-		var arc=rise(age,.02,.42)
-		for side in [-1.,1.]:
-			var start=p+Vector2(side*radius*.25,-radius*.23)
-			arc_cut(start,radius*.64,heat,1.64,side*3.42,arc,bell(age,.02,.46),5.,.84,.14*side)
-	else:
-		var flare=gate(age,-.012,.041,.061,.255)
-		var spread=rise(age,.0,.175)
-		for j in (5 if low else 9):
-			var theta=PI*(1.06+.88*j/(4. if low else 8.))
-			var tip=p+axis(theta)*radius*(.72+.48*rand01(seed_value+13,j))*spread
-			streak(p.lerp(tip,.23),tip,heat,4.+6.*rand01(seed_value,j),1.,smoothstep(.05,.30,age),flare*.68)
-		spark(p,31.*flare,BRIGHT,flare*.93,.0,1.63)
-		smite(p,radius*1.29,c,ramp(age,.032,.31),seed_value+7.,Vector2(1.02,.82))
-	spray(p,seed_value,k,18 if gold else 21,radius*1.24,heat,4.5,109.)
+# 그림마다 다른 폭심 높이를 지면에 맞춘다. 결정은 먼저 박히고,
+# 뒤에서 솟은 화염이 갈라지는 동안 부서진 조각은 각자의 궤도로 떨어진다.
+func gold_impact(p,c,age,radius,seed_value):
+	if age<0. or age>=.80:return
+	var hot=1.-smoothstep(.04,.18,age)
+	var lift=rise(age,.012,.155)
+	var spread=rise(age,0.,.11)
+	var settle=smoothstep(.16,.44,age)
+	var edge=1.-smoothstep(150.,320.,p.y)
+	var base=Vector2(1.21+1.01*spread,.57+1.32*lift-.39*settle)*radius
+	base.y*=1.-.42*edge
+	mist(p,Vector2(3.15,2.45)*radius,c,.85*(1.-smoothstep(.09,.54,age)))
+	# 늦게 따라오는 연기. 처음엔 불꽃 뒤에 감추고 양쪽 어깨부터 드러낸다.
+	var plume=rise(age,.045,.39)
+	var cooling=smoothstep(.24,.78,age)
+	var recoil=Vector2(0.,-radius*(.13*plume+.37*cooling))
+	if plume>0.:
+		var cloud=radius*Vector2(.68+1.16*plume,.42+1.12*plume)
+		cloud*=1.-.24*edge
+		var at=p+recoil*(1.-edge)-Vector2(0.,cloud.y*(.37-.19*edge))
+		part("gold-descent",3,at,cloud,plume*(1.-cooling)*.92,0.,Color.WHITE,smoothstep(.28,.76,age))
+	if age<.48:
+		var scorch=smoothstep(.14,.46,age)
+		part("gold-descent",2,p-Vector2(0.,base.y*.32),base,1.-scorch,0.,Color.WHITE,scorch)
+		if edge>.01:
+			# On the upper road the forward lip of the blast fans into the board.
+			var lip=Vector2(base.x*.81,base.y*.66)
+			part("gold-descent",2,p+Vector2(0.,lip.y*.31),lip,(1.-scorch)*edge*.88,PI,Color.WHITE,scorch)
+	if hot>0.:
+		flash(p,radius*1.57,PEARL,hot)
+		part("gold-descent",0,p,Vector2(1.35+.76*spread,.51)*radius,hot*.64)
+	for j in (4 if low else 8):
+		var s=rand01(seed_value,j)
+		var k=ramp(age,.025+.06*s,.46+.31*rand01(seed_value+4,j))
+		if k<=0. or k>=1.:continue
+		var dir=-1. if j%2 else 1.
+		var side=dir*radius*(.36+.87*s)*(.13+.87*rise(k,0.,1.))
+		var height=radius*(.36+.73*rand01(seed_value+9,j))*4.*k*(1.-k)
+		var piece=p+Vector2(side,-height)
+		var n=radius*(.066+.114*s)*(1.-.65*k)
+		part("gold-descent",1,piece,Vector2(n*.78,n*1.38),gate(k,0.,.14,.5,.95),dir*(.36+2.6*k))
+		if j%2==0:mist(piece,n*1.6,PEARL,bell(k)*.5)
