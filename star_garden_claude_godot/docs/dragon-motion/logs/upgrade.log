@@ -1,0 +1,2 @@
+PASS both signatures and same signer, v2/v3 verified
+PASS local.stargarden.claude36.tester 6 -> 7 CRC OK 2025 incl. new atlas and tester

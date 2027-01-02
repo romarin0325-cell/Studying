@@ -1,0 +1,64 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.344 - Forward Mobile - Using Device #0: AMD - AMD Radeon(TM) 860M Graphics
+
+RUN compare seed=20270101 size=(1280, 800) store=C:/Users/BOMHANA/AppData/Roaming/StarGardenQA0102/normal-editor/
+PASS memory profile
+PASS begin 12
+CASE stage=12 speed=1 deck=["guardian", "gold_dragon", "red_dragon", "luna", "zeke"] seed=20270101 field=(785, 851) rule=
+PASS attack guardian
+SHOT guardian_attack_043 frame=229 sim=8.95000000000001 shots=0
+PASS cast red_dragon
+SHOT red_dragon_cast_005 frame=307 sim=8.3 shots=0
+SHOT red_dragon_cast_011 frame=313 sim=8.35000000000001 shots=0
+SHOT red_dragon_cast_015 frame=317 sim=8.35000000000001 shots=0
+SHOT red_dragon_cast_017 frame=319 sim=8.40000000000001 shots=0
+SHOT red_dragon_cast_019 frame=321 sim=8.40000000000001 shots=0
+SHOT red_dragon_cast_021 frame=323 sim=8.45000000000001 shots=0
+SHOT red_dragon_cast_023 frame=325 sim=8.50000000000001 shots=0
+SHOT red_dragon_cast_025 frame=327 sim=8.50000000000001 shots=0
+SHOT red_dragon_cast_027 frame=329 sim=8.50000000000001 shots=0
+SHOT red_dragon_cast_029 frame=331 sim=8.50000000000001 shots=0
+SHOT red_dragon_cast_031 frame=333 sim=8.55000000000001 shots=0
+SHOT red_dragon_cast_035 frame=337 sim=8.60000000000001 shots=0
+SHOT red_dragon_cast_039 frame=341 sim=8.65000000000001 shots=0
+SHOT red_dragon_cast_043 frame=345 sim=8.75000000000001 shots=0
+SHOT red_dragon_cast_047 frame=349 sim=8.80000000000001 shots=0
+SHOT red_dragon_cast_051 frame=353 sim=8.85000000000001 shots=0
+SHOT red_dragon_cast_057 frame=359 sim=8.95000000000001 shots=0
+SHOT red_dragon_cast_065 frame=367 sim=9.10000000000002 shots=0
+SHOT red_dragon_cast_101 frame=403 sim=9.70000000000002 shots=0
+PASS cast gold_dragon
+SHOT gold_dragon_cast_005 frame=546 sim=8.3 shots=0
+SHOT gold_dragon_cast_011 frame=552 sim=8.35000000000001 shots=0
+SHOT gold_dragon_cast_059 frame=600 sim=9.10000000000002 shots=0
+SHOT gold_dragon_cast_169 frame=710 sim=10.9 shots=0
+SHOT gold_dragon_cast_271 frame=812 sim=12.6000000000001 shots=0
+SHOT gold_dragon_cast_291 frame=832 sim=12.9500000000001 shots=0
+SHOT gold_dragon_cast_309 frame=850 sim=13.2500000000001 shots=0
+SHOT gold_dragon_cast_313 frame=854 sim=13.3000000000001 shots=0
+SHOT gold_dragon_cast_317 frame=858 sim=13.4000000000001 shots=0
+SHOT gold_dragon_cast_321 frame=862 sim=13.4500000000001 shots=0
+SHOT gold_dragon_cast_325 frame=866 sim=13.5000000000001 shots=0
+SHOT gold_dragon_cast_329 frame=870 sim=13.6000000000001 shots=0
+SHOT gold_dragon_cast_331 frame=872 sim=13.6000000000001 shots=0
+SHOT gold_dragon_cast_333 frame=874 sim=13.6500000000001 shots=0
+SHOT gold_dragon_cast_335 frame=876 sim=13.7000000000001 shots=0
+SHOT gold_dragon_cast_337 frame=878 sim=13.7000000000001 shots=0
+SHOT gold_dragon_cast_339 frame=880 sim=13.7500000000001 shots=0
+SHOT gold_dragon_cast_341 frame=882 sim=13.8000000000001 shots=0
+SHOT gold_dragon_cast_343 frame=884 sim=13.8000000000001 shots=0
+SHOT gold_dragon_cast_345 frame=886 sim=13.8500000000001 shots=0
+SHOT gold_dragon_cast_347 frame=888 sim=13.9000000000001 shots=0
+SHOT gold_dragon_cast_349 frame=890 sim=13.9000000000001 shots=0
+SHOT gold_dragon_cast_351 frame=892 sim=13.9500000000001 shots=0
+SHOT gold_dragon_cast_353 frame=894 sim=13.9500000000001 shots=0
+SHOT gold_dragon_cast_355 frame=896 sim=13.9500000000001 shots=0
+SHOT gold_dragon_cast_357 frame=898 sim=13.9500000000001 shots=0
+SHOT gold_dragon_cast_361 frame=902 sim=14.0000000000001 shots=0
+SHOT gold_dragon_cast_367 frame=908 sim=14.1000000000001 shots=0
+SHOT gold_dragon_cast_377 frame=918 sim=14.3000000000001 shots=0
+SHOT gold_dragon_cast_405 frame=946 sim=14.7500000000001 shots=0
+SHOT dense_014 frame=1081 sim=8.25 shots=6
+SHOT dense_040 frame=1107 sim=8.70000000000001 shots=7
+SHOT dense_108 frame=1175 sim=9.80000000000003 shots=4
+DONE failures=0
